@@ -58,7 +58,5 @@ theorem leave_single (keep : Finset (Fin n)) (unique : Set.InjOn (blockId v) (â†
   unfold blockId
   omega
 
-#print axioms leave_cost
-#print axioms leave_single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

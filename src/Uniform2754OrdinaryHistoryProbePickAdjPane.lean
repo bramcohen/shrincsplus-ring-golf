@@ -39,7 +39,6 @@ theorem adjPane (c : ℕ) (a : Full D G N W → Vectors)
     (fun k => Y ++ X k) proof
   simpa only [Fintype.card_coe,card_compl] using k
 
-#print axioms adjPane
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

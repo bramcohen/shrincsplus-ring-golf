@@ -16,14 +16,11 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
-
 open PhysicalRanks
 variable {X : Type} [DecidableEq X]
     (q z : ℕ) (d : Fin 4) (r : H → Choice) (b : H → Run)
     (m : Paired.Mask) (s : Selection)
     (p : X → Path) (w : Path) (Z : H → Finset X)
-
 
 variable {P R : Finset (H → X)} {S V : Finset H} {score : H → ℕ}
 
@@ -65,8 +62,6 @@ theorem farPool (sub : R ⊆ Fintype.piFinset Z) (y : H)
   rw [if_neg hj]
   exact z
 
-#print axioms nearPool
-#print axioms farPool
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

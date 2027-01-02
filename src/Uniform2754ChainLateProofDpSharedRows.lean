@@ -2329,6 +2329,5 @@ theorem weightedProjection : pooled projected ≤ 89609654 := by
   rw [sharedSum] at h
   exact_mod_cast h
 
-#print axioms weightedProjection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

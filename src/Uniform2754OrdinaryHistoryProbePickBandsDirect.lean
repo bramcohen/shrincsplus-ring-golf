@@ -58,8 +58,6 @@ theorem directExit (direct : j.val < 3) (u k : ℕ) (d : Fin 4)
     rw [he]
   exact badMask direct _ _ _ _ _ _ _ _ _ (.inr (nonempty_iff_ne_empty.mpr ‹_›))
 
-#print axioms directStep
-#print axioms directExit
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

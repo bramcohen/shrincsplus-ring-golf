@@ -62,6 +62,5 @@ theorem mandatory_exact (caps img : List ℕ) (C A : ℕ → ℕ) (e : ℕ)
   change (xs.tail.foldl max (xs.headD 0) - 4*(e:ℤ)).toNat = (Icc 2 6).sup val - 4*e
   omega
 
-#print axioms mandatory_exact
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

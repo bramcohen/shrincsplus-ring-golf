@@ -78,7 +78,6 @@ theorem shared {sz : Sizes} {D H : Type} (a : Service sz D) (b : Service sz H)
       rw [next,next,←prev]
       exact next_eq _ _ _ _ _ (ok j h prev)
   exact congrArg (fun s : Session sz => s.2.reverse.map code) (same n le_rfl)
-#print axioms shared
 end Run
 end Joint
 end Outer

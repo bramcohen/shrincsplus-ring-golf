@@ -61,8 +61,5 @@ theorem forced_reads (b : Retained.Bits) (f : Option (Fin 4))
       uniq,prod_singleton,Option.getD_some]
     exact padded_count b l.succ (x j) w
 
-#print axioms entry_reads
-#print axioms extra_reads
-#print axioms forced_reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

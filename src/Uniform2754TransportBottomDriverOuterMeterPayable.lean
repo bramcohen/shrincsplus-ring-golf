@@ -45,7 +45,6 @@ theorem payable (U : Table) (L : ℕ) (perm : permitted (Q-2) L)
     (x.machine (Q-2) U).invoice g U Q L r h (x.due Q g r h tag U) := by
   exact Engine.billable (x.machine (Q-2) U) g U Q L r h (x.capped Q U L perm)
     (x.observed Q g r h) (x.cells g r h) tag baseTable (x.wired (Q-2) h U (config g) r) fires
-#print axioms payable
 end Services.Network
 end Joint
 end Outer

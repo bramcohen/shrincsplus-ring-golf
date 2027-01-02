@@ -7,7 +7,6 @@ set_option maxHeartbeats 2150000
 set_option maxRecDepth 14500
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {r : H → Choice} {b : H → Run} {m : Paired.Mask}
 
-
 namespace Witness.Discount
 variable {P : Plan H → Prop}
 structure Menu7 (q z : ℕ) (r : H → Choice) (b : H → Run) (P : Plan H → Prop) where
@@ -62,7 +61,6 @@ def mergeMenus (A B : Menu7 q z r b P) : Menu7 q z r b P where
     simp only at m
     unfold payOf
     split_ifs <;> simp_all
-
 
 def eligible (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (U : Finset H)
     (k : Fin 4) (o : Plan H) := ∃ (a : H → Path) (w : Path) (A : Finset H),
@@ -119,7 +117,6 @@ def retain (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (U :
       mergeMenus (anySlot q z r b m U k d h.1 h.2) (retain q z r b m U k ds)
     else retain q z r b m U k ds
 
-#print axioms retain
 end Witness.Discount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

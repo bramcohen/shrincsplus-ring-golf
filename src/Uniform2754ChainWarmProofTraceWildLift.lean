@@ -47,4 +47,3 @@ theorem fromMatrix {D : WarmCore.Cube} {M : WarmCore.Token.Ledger} (ok : WarmCor
     limb large (weights q v w) j = projected q 26 (charges (fromBook D)) w j :=
   replayMatrix (assembled (priced ok hq).1 data) (assembled (priced ok hq).2 bound) w fits j hj
 
-#print axioms fromMatrix

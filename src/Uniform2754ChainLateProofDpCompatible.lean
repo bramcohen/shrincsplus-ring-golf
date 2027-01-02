@@ -73,7 +73,6 @@ theorem compatible_zero (coarse : Bool) (d : Sample n j) (hd : d ∈ samples k p
   rw [←seed_swap k d.1 d.2.1 u]
   exact describe_zero k coarse _ _ _ _ h.2.1
 
-#print axioms compatible_zero
 end Ranked
 end StopCover
 end

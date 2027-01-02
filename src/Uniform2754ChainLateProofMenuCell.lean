@@ -22,7 +22,5 @@ theorem pricedCell (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   fromProfiles j k i hj mass fun h p m =>
     (censusMenu k (Nat.succ_pos i.val) j.isLt p).trans (upper h p m)
 
-#print axioms menuCell
-#print axioms pricedCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

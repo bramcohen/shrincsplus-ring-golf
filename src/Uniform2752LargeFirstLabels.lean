@@ -54,6 +54,5 @@ theorem pick_labels {q t : ℕ} {p : Tapes (Fin q)} {f : FrameOf}
   have lim : ∀ i, pickAge xs ys i ≤ 9 := by rintro (i|i) <;> simp only [pickAge] <;> omega
   exact ⟨⟨lbl,FrameOf.injectiveMarks _ _ _ h lim (pick_inj nd hy)⟩,h⟩
 
-#print axioms pick_labels
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

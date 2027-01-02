@@ -49,6 +49,5 @@ theorem clippedBound {u : ℕ} (k : ℕ) {z : ℚ} (hz : 1 ≤ z)
     normalized u false (earlyRows u b Y) ≤ clipped u b Y k z (maximum b.val Y) :=
   rawBound k hz hu hq (le_max_left ..) (exitBound _ _)
 
-#print axioms clippedBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

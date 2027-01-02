@@ -59,4 +59,3 @@ theorem evalDot {D : WarmCore.Cube} {M : WarmCore.Token.Ledger}
   exact fromMatrix ok hq (fun l => (v l).1) (fun l => (v l).2) w
     (fun l h => (eq l h).1) (fun l h => (eq l h).2) run.2 j hj
 
-#print axioms evalDot

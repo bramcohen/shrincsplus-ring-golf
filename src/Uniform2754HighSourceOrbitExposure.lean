@@ -35,7 +35,5 @@ theorem observed (x : Bucket 3) (active : 0 < marginal s k y i hn hi x) :
   have z := avgMono (f:=fun b => due s k y i hn hi b x) (g:=fun _ => 0) h
   rw [avgConst] at z
   exact (not_le_of_gt active) z
-#print axioms physicalStops
-#print axioms observed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

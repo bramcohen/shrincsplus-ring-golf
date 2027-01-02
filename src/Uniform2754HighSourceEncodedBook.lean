@@ -172,7 +172,5 @@ theorem tested : certified 78 receipt tuned = true := by decide +kernel
 theorem priceTest (k h : ℕ) (q : k+h≤78) :
     limit receipt k h ≤ charge radius (fun j => j.factorial * prices tuned (terminal k j)) h :=
   charged tested k h q
-#print axioms tested
-#print axioms priceTest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

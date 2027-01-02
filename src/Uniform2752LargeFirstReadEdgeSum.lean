@@ -43,7 +43,6 @@ theorem arc_sum (w : Path) (j : ℕ) (v : Interval)
   rw [not_nonempty_iff_eq_empty.mp pos,sum_empty]
   exact div_nonneg nn (by norm_num)
 
-#print axioms arc_sum
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

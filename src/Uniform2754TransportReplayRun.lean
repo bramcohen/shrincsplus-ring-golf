@@ -61,6 +61,5 @@ theorem replay_run (reads : w.Reads (accepted t) u x U)
   Chains.replay (t k).chains (t k).stop _ _ _ (fun _ _ _ => rfl)
     (w.clean_both t u x U reads hx k) _ _ State.initial rfl
 
-#print axioms replay_run
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

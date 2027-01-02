@@ -29,8 +29,5 @@ theorem seededMargin {cs : Fin 3 → ℕ → ℕ} (total : tickSum cs ≤ 222076
   have bound := tick_total total
   linarith only [bound]
 
-#print axioms seededLimit
-#print axioms seededPrice
-#print axioms seededMargin
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

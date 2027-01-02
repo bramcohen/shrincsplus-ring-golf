@@ -177,9 +177,5 @@ theorem oriented (p : Tariff) (k : Fin 3) (q e j : ℕ) (t : Timeline)
 
 end Tariff
 
-#print axioms Rank.direct_eq
-#print axioms Tariff.charge_eq
-#print axioms Cases.mixture_eq
-#print axioms Tariff.oriented
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

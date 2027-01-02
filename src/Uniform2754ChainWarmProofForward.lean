@@ -129,8 +129,6 @@ theorem rootExact :
   simp only [RowPlan.initial,RowPlan.read,canonical,readChosen]
   rfl
 
-#print axioms rootExact
-
 /-- Exact forward evaluation for the same local policy, without any state-count assumption. -/
 def invoice (unit : ℕ) (i : Fin 28) (K : Local) :=
   (∑ a : Fin 3,Load.commonPrice a i *
@@ -147,4 +145,3 @@ theorem invoiceExact (unit : ℕ) (i : Fin 28) (hi : 3 ≤ i.val+1) (K : Local) 
   unfold localCharge charge invoice
   simp only [planRate,if_neg (show ¬ i.val+1 ≤ 2 by omega),scheduled,rootExact]
 
-#print axioms invoiceExact

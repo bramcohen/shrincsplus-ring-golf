@@ -29,6 +29,5 @@ def firstRule (i : ℕ) (hi : i<44) : Rule (fun b : Bucket n =>
 def deepRule (i : ℕ) (hi : i<44) : Rule (fun b : Bucket n => deepAt i k n b x) :=
   (((allValidRule k n x).both (guardRule k n x)).both (firstRule k n x i hi)).applyIff
     (by intro b;simp only [List.mem_range,deepAt,Event.regular])
-#print axioms deepRule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -65,7 +65,5 @@ theorem drawPaid [Fintype H] (paid : k ≤ ∑ i ∈ S,f i) (pos : 0<k) (bound :
   have := bound i hi
   omega
 
-#print axioms splitPaid
-#print axioms drawPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

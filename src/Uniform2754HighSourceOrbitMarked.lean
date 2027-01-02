@@ -105,6 +105,5 @@ theorem aggregate (n c m : ℕ) (L : List Test) :
   rw [card_powersetCard,card_univ,Fintype.card_fin,Nat.descFactorial_eq_factorial_mul_choose,
     Nat.cast_mul]
   ring
-#print axioms aggregate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

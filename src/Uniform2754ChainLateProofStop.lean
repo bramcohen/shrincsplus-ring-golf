@@ -97,6 +97,5 @@ theorem lastLog (h : prior k j x b) {a : Schedule n j}
       rw [eq]
     exact .inr (resume 0 (by omega) init (fun t g => (none t g).elim))
   exact .inl ⟨eq,none⟩
-#print axioms lastLog
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

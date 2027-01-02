@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Panel
 abbrev Mask := Fin 4 → Prop
 
@@ -67,6 +66,5 @@ theorem byMasksEq : rankFactor k j a i = byMasks k j a i := by
   simp only [Panel.finished,atSlot,localWin,winMask]
   by_cases e : slotTime i d=j <;> simp [e]
 
-#print axioms byMasksEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

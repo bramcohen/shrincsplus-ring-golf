@@ -40,7 +40,6 @@ theorem fixed (A : Driver) (g : Rows) (m : Message) (v : Salt → Answer) :
 theorem retry_price (A : Driver) :
     umean Rows (retryLoss h t r (visits r δ dec q A)) ≤ (q:ℚ)*(1/2^272) :=
   predictable h t r q _ (fixed r δ dec q A) (fun _ => length _ _ _ _ _)
-#print axioms retry_price
 
 end Fresh
 end

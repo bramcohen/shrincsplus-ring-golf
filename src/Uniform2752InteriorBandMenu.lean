@@ -44,8 +44,6 @@ theorem expand (g : Pick n → ℚ) :
   obtain ⟨f,_,eq⟩ := mem_image.mp hq
   exact h (congrArg Prod.fst eq.symm)
 
-#print axioms expand
-#print axioms valid
 end Menu
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

@@ -50,7 +50,6 @@ theorem owner_law (base : ∀ x y, u.base x = u.base y)
   rw [total,z.contribution hx,mul_div_mul_right _ _ (list_positive z.fixed).ne',prod_div_distrib]
   rfl
 
-#print axioms owner_law
 end QueueSite.Layout
 end
 end Uniform2754.Menu.Transport

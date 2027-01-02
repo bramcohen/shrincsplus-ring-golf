@@ -52,7 +52,6 @@ theorem trial_binary (x : ℕ → Answer) (n : ℕ) (s : Wide.Scan2754.Cache) (k
       split
       · exact Or.inr rfl
       · exact ih _ _ _
-#print axioms trial_eq
 
 end Fresh
 end

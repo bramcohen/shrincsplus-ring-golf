@@ -119,8 +119,6 @@ theorem RoundedTrace.bound (T : RoundedTrace rows τ q L start) (hL : 1 < L)
       ((mul_le_mul_of_nonneg_right ha hz).trans
         (mul_le_mul_of_nonneg_left ((T.cube n x).bound hsample) ha0))
 
-#print axioms RoundedTrace.bound
-
 /-- Integer ceiling used at the root, sample and unpacked fee digit. -/
 theorem ceil_div_upper (m d : ℕ) (hd : 0 < d) :
     (((m + (d - 1)) / d : ℕ) : ℚ) ≤ (m : ℚ) / d + 1 := by
@@ -140,9 +138,6 @@ theorem RoundedTrace.formal_bound {N : ℕ} (hq : q ≤ N) (p : ℚ) (seed : σ 
   rw [← eval_formalRun rows hq p seed n] at h
   exact h
 
-#print axioms ceil_div_upper
-#print axioms RoundedTrace.formal_bound
-
 /-- A common inflation for all loads whose individual late cutoffs exceed L.
 Take the output row to be the indicator sum for an eligible live count. -/
 theorem RoundedTrace.gross_six {N : ℕ} (hq : q ≤ N) (p : ℚ) (seed : σ → ℕ → ℚ)
@@ -156,7 +151,5 @@ theorem RoundedTrace.gross_six {N : ℕ} (hq : q ≤ N) (p : ℚ) (seed : σ →
     rw [div_le_div_iff₀ (by linarith : 0 < late - 1) (by linarith : 0 < L - 1)]
     nlinarith
   exact gross.bound (T.formal_bound hq p seed (hL.trans_le hlate) ha hp hs 6)
-
-#print axioms RoundedTrace.gross_six
 
 end WarmCore.Intake.Shadow

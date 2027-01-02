@@ -55,7 +55,5 @@ theorem ordered_path {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs)
     (unique : SingleZero S) : ordered S ∈ paths start 69 :=
   mem_paths.mpr ⟨walk m valid unique,by rw [length_ordered,← arcs_size]; exact card_le_card valid⟩
 
-#print axioms ordered_path
-#print axioms paths_sum
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

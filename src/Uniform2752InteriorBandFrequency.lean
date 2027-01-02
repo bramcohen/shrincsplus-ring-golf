@@ -26,5 +26,4 @@ theorem frequency {X : Type} (w : X → ℕ) (n : ℕ) (x : ℕ → X)
   rw [← eq,card_image_of_injOn (inj.mono sub)]
   simp [F]
 
-#print axioms frequency
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

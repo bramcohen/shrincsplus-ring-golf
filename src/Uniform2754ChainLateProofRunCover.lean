@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def admitsKey (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ)
     (key r : Fin n → ℕ) :=
   ∃ a : Schedule n j, admissibleStops k x y a r ∧ runKey k x y a = key
@@ -49,7 +48,5 @@ theorem coverRun (p : Profile) (y : Bucket n) (T : Finset (Fin n → ℕ))
   obtain ⟨hh,hit⟩ := mem m
   exact discount k hn hj x hh hit _ (upper _ (has m) _
     ⟨_,assignedPlan k hn hj x hh hit,rfl⟩)
-#print axioms coverRun
-#print axioms uniqueStops
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

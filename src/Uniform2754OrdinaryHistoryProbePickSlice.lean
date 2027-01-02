@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 abbrev Rest (X : Type) := (X × PhysicalRanks.Column) × Vector11
 def atoms (a : Fin n → BidRow I p w q) := Fintype.piFinset (fun k => (a k).choices)
 def fields (a : Fin n → BidRow I p w q) (i : Fin n → I) :=
@@ -48,7 +47,6 @@ theorem splitAtoms (a : Fin n → BidRow I p w q) (g : (Fin n → Atom I X) → 
     (fun k => (mem_sigma.mp (Fintype.mem_piFinset.mp hy k)).1),
     Fintype.mem_piFinset.mpr (fun k => (mem_sigma.mp (Fintype.mem_piFinset.mp hy k)).2)⟩
 
-#print axioms splitAtoms
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

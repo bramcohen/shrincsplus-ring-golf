@@ -27,4 +27,3 @@ theorem fixed (p x m s j : Nat) (h : part p m j = 2^(p-s)-1) :
   have hi' : ¬s+i<p := by omega
   simp [hi,hi',show ¬i+s<p by omega]
 
-#print axioms fixed

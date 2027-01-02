@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -90,6 +85,3 @@ theorem frontEq (L q : ℕ) (d : Fin 4) (count : ℕ) (m : Mask) (big : Bool) :
       foldPair (frontLayer L q d m big) (front L q d count ∅ big) (front L q d count ∅ big) :=
   (merge (firstPart L q d m big false _) (firstPart L q d m big true _)).eq
 
-#print axioms frontEq
-#print axioms ending
-#print axioms rolled

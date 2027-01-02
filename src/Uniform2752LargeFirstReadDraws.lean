@@ -49,7 +49,6 @@ theorem ordered_product (law : Law) :
   rw [prod_div_distrib,b.draw_product e z sorted,prod_const,card_univ,Fintype.card_fin]
   rfl
 
-#print axioms ordered_product
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

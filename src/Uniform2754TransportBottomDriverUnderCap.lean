@@ -56,6 +56,5 @@ theorem replay_length (low : ∀ m, 1 ≤ calls h (pg .sign (sk,m)))
       have := ih (evalWithAnswerFn h (pg .sign (sk,m))) (u+calls h (pg .sign (sk,m))) i
       have := low m
       omega
-#print axioms replay_length
 end
 end Uniform2754.Compiler

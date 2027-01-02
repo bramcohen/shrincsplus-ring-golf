@@ -93,7 +93,5 @@ theorem oneSlot (x : Ticket) (m : ℚ) :
   rw [Nat.cast_sub (Event.limits k).1]
   push_cast
   ring
-#print axioms ticketAxes
-#print axioms oneSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

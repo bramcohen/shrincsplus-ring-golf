@@ -48,6 +48,5 @@ theorem recoverMiss {X : Type} [Fintype X] (H : X → WordMask) (M : WordMask) (
   simp_rw [mul_sum]
   rw [sum_comm]
   exact sum_congr rfl fun x _ => sum_congr rfl fun D _ => mul_left_comm _ _ _
-#print axioms recoverMiss
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

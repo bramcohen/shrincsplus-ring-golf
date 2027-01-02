@@ -57,7 +57,6 @@ theorem exactTable (f : Panel.Mask → ℚ) :
   intro s _
   rw [←sum_mul,div_mul_eq_mul_div]
 
-#print axioms exactTable
 end Debt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

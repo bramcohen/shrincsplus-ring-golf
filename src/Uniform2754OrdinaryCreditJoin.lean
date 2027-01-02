@@ -56,6 +56,5 @@ theorem weightedLater (e : Test d w a (fun j => j ∈ m)) (hq : Fintype.card H �
   · exact ⟨0,by decide,0,by decide,root⟩
   obtain ⟨k,_,u,x,_,xu,hit,_⟩ := h j (hv j m')
   exact ⟨k,u,x,xu,hit⟩
-#print axioms weightedLater
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

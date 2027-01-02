@@ -52,8 +52,6 @@ theorem exact_mask (R : Table) (k : Mask) :
   simp only [accepted,chunk,sliceGood,mem_filter,status,surroundings_mem]
   exact and_congr_right (fun hU => by rw [Network.seen_same,x.consistent R U hU])
 def tag (U : Table) := (x.applyAt U).tag Q g r h U
-#print axioms uniform
-#print axioms exact_mask
 end Dispatch
 end Services
 end Joint

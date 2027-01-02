@@ -35,7 +35,6 @@ theorem close_crowd (long : 12 ≤ j) (hj : j < 44) (coarse : Bool)
   rw [←A] at prices
   rw [desc.1,last,←A,schedule_final plan long real coarse prices]
 
-#print axioms close_crowd
 end Ranked
 end StopCover
 end

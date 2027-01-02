@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance stillProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} (rho : Ranks J) (w : Path) (d : Rim.Draw J)
 variable {B : Finset Probe} {t n : ℕ} {L : List Rim.Label}
@@ -41,7 +40,6 @@ theorem idleCount (guard : ∀ q ∈ B,∀ i,Rim.future i q)
     by_cases m : rho.helper d.2 t < rho.goal t <;>
     simp [g,h,k,m,escapes,not_le,mass,add_comm] <;> ring
 
-#print axioms idleCount
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -94,4 +94,3 @@ theorem submitted (u q k : ℕ) (K : PolicyRow) (hq : q ≤ 28) (hk : 0 < k) :
   rw [exactStage u q k K hq hk,expanded]
   exact dispatch _ _ _ _ _ _ _ _ (fun e he => (fibres e he).1) (fun e he => (fibres e he).2)
 
-#print axioms submitted

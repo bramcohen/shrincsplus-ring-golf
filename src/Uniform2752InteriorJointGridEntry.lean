@@ -66,7 +66,4 @@ theorem foldEntry {α : Type} (g : α → List Nat) (l : List α) (z : List Nat)
   | nil => simp
   | cons a l ih => simp only [List.foldl_cons, ih, vaddEntry, Nat.add_assoc,
       List.map_cons, List.sum_cons]
-#print axioms gridEntry
-#print axioms vaddEntry
-#print axioms foldEntry
 end Uniform2752InteriorBandCore.Exact

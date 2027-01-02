@@ -60,6 +60,5 @@ theorem bridge [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   refine le_trans ?_ (paid hu hw (fun j x hx => hp j x (sub j hx)) nx (by simpa using cap) policy)
   exact sum_le_sum fun _ _ => twelve (by simpa using hq) v (by decide : (7:Fin 11).val ≤ 7)
 
-#print axioms bridge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

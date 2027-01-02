@@ -54,7 +54,5 @@ theorem merged (b c d j : ℕ) (F : ℕ → ℚ) :
   intro s hs
   have e : r+s ∈ range (c+d+1) := by simp only [mem_range] at *;omega
   simp [e,show r+s<c+d+1 from mem_range.mp e]
-#print axioms weights
-#print axioms merged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

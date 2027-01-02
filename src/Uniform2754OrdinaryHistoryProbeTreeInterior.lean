@@ -62,8 +62,6 @@ theorem distinctIndex (e f : Boundary) (g : layer e=layer f) (h : index e=index 
       have k : a=b := by cases a <;> cases b <;> simp at h ⊢ <;> omega
       subst b
       rw [ih f g (Nat.add_left_cancel h)]
-#print axioms limited
-#print axioms distinctIndex
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

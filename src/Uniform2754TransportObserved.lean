@@ -59,6 +59,5 @@ theorem group_iff {x : K × Coord → Label} (hx : x ∈ box (w.build a u).exclu
       rw [w.unmarked a _ hn]
       simp only [evalTag,refineAt,dif_pos hd,b]
 
-#print axioms group_iff
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

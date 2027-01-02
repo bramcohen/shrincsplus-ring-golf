@@ -50,5 +50,4 @@ theorem sorted_index (ne : S.Nonempty) :
   rw [← List.map_map,listEq]
   exact sorted
 
-#print axioms sorted_index
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

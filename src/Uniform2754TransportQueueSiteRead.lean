@@ -83,7 +83,6 @@ theorem no_alias (hx : ∀ j, (marks a j).ok (x j)) {p q : Output K}
     have l := q_distinct hx ((a k).quarter_mem hp false) ((a k).quarter_mem hq false) e.2.2.1
     have r := q_distinct hx ((a k).quarter_mem hp true) ((a k).quarter_mem hq true) e.2.2.2
     rw [show p=q from Prod.ext l r]
-#print axioms no_alias
 
 /-- The owner of a private call, leaving owner-root calls outside the private menu. -/
 def ownerSlot {I : Type} : Read I → Option (Position × ℕ)
@@ -192,6 +191,5 @@ theorem checked_cost [Fintype K] [DecidableEq K] (hx : ∀ j, (marks a j).ok (x 
   rw [List.nil_append] at hj
   exact w.isolated u hx hp (valid j hj)
 
-#print axioms checked_cost
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

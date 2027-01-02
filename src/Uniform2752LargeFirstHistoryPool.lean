@@ -30,6 +30,5 @@ theorem pool_histories {I H : Type} [Fintype H] (D : Finset I) (fits : I â†’ H â
       (mul_le_mul_of_nonneg_right (budget x) (price0 x)).trans_eq (one_mul _)) scale0
 
 end Tariff
-#print axioms Tariff.pool_histories
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

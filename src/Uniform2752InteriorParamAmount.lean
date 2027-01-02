@@ -48,8 +48,5 @@ theorem paid {H : ρ → ℚ} {P : ι → ℚ}
   obtain ⟨a,ha⟩ := D.toAssignment fallback h b0 g p hit
   exact ha.trans ((a.compare (Fintype.card_pos_iff.mpr ⟨fallback⟩) h).trans budget)
 
-#print axioms liveRate
-#print axioms toAssignment
-#print axioms paid
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Histories

@@ -83,8 +83,6 @@ theorem siblingTail (e : firstContact k B r x v) (ys : List Bool) (l : B≤t)
     branchHit (solo k x) () ys (t+1) (Sibling (Event.path k r) t) := by
   rw [brother (k:=k) l (by omega) p]
   exact tailTestEq e ys (by omega) (by omega) (next l (primaryReach _ _ l))
-#print axioms directTestEq
-#print axioms siblingTail
 end AnyCut
 end Suffix
 namespace Suffix
@@ -164,7 +162,6 @@ theorem guardCheckEq (e : firstContact k B r x v) (l : B≤44) (i : Fin 4)
   rw [guardSideEq e l p a b,midEq e,brother (k:=k) l (by decide) p,
     ←normalStep _ (B:=B) (t:=45) (by omega),normalPair _ (B:=B) (t:=45) (by omega)]
   rfl
-#print axioms guardCheckEq
 end AnyCut
 end Suffix
 namespace Suffix
@@ -266,7 +263,6 @@ theorem finiteCeiling (k : Fin 3) (l : B≤44) {C : ℕ → ℚ}
   intro e _ _
   unfold Plan.cost
   positivity
-#print axioms finiteCeiling
 end AnyCut
 end Suffix
 

@@ -33,7 +33,6 @@ open _root_.Uniform2754.Menu.Transport.QueueSite.Layout
 open _root_.Uniform2754.Compiler.Tape (gate)
 set_option backward.isDefEq.respectTransparency false
 
-
 open _root_.Uniform2754.Compiler.Tape (MiddleBlock)
 def statePlayer {q L : ℕ} {w : Row} (B : MiddleBlock q L w) (live : Prop)
     (d : _root_.Uniform2754.Compiler.Tape q) (i : FibTab) :=
@@ -47,7 +46,6 @@ theorem priced {q L : ℕ} {w : Row} (B : MiddleBlock q L w) (live : Prop)
     exact make_public B d
   · simp only [if_neg h]
     exact empty_public B d
-#print axioms priced
 
 end Fresh
 end

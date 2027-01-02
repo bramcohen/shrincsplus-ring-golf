@@ -54,7 +54,6 @@ theorem slice_eq (law : ∀ e, (x e).dist = decodeLaw (dec e))
   unfold Joint.residualMean
   rw [Joint.mean_avg _ _ mass _ nn,draw_avg ξ dec x law]
   simp only [agree,feeValue]
-#print axioms slice_eq
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

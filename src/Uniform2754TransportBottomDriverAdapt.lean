@@ -68,7 +68,6 @@ theorem adapt :
   rw [sub_le_iff_le_add,add_sub_cancel]
   exact ok.trans_eq (mul_comm _ _)
 
-#print axioms adapt
 end Config
 end
 end Uniform2754.Compiler.Tape

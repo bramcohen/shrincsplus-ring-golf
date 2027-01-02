@@ -63,7 +63,5 @@ theorem Assignment.bound (a : M.Assignment I b Λ) (q0 : 0 < Fintype.card Λ)
     a.amount ≤ (∏ t ∈ I, H' t) * ∏ y ∈ M.Y, Q y / M.B :=
   (a.compare q0 h).trans (elim (h.discount nonneg le drop) I b b0 budget)
 
-#print axioms Assignment.priced_eq
-#print axioms Assignment.bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

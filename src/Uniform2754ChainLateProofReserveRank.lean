@@ -56,8 +56,6 @@ theorem Reserve.clamp {a b c : ℕ}
     omega
   · exact le_min u z
 
-
-
 def Reserve.outstanding (s : Finset (Fin n)) := s.filter fun i => r.fee i < priorFee (v.d i)
 
 theorem Reserve.unpaid {i : Fin n} {t : ℚ} (ht : 2 ≤ t) (e : t < r.net i) :
@@ -74,7 +72,5 @@ theorem Reserve.unpaid {i : Fin n} {t : ℚ} (ht : 2 ≤ t) (e : t < r.net i) :
     split <;> decide
   have a := (lt_div_iff₀ (zero_lt_one.trans_le (r.one i))).mp (ht.trans_lt e)
   linarith
-#print axioms Reserve.clamp
-#print axioms Reserve.unpaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

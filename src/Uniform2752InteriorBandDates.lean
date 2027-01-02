@@ -36,5 +36,4 @@ theorem demand_le {j q blocked : ℕ} {K images : ℕ → ℕ} (hj : j ≤ 27)
   rw [Nat.div_lt_iff_lt_mul p, Nat.succ_mul, Nat.mul_comm blocked]
   omega
 
-#print axioms demand_le
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

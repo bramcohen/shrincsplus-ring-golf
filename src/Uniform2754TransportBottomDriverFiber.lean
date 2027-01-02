@@ -48,6 +48,5 @@ theorem average (stable : Stable k s) (f : (C → Answer) → ℚ) (fee : Coins 
   rw [mul_comm]
   exact upper'
 
-#print axioms average
 end
 end Uniform2754.Menu.Transport.Fiber

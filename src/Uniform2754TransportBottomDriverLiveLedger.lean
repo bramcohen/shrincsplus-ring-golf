@@ -76,7 +76,5 @@ def liveHistory (hx : Menu.c ≤ x) (safe : pg.Safe L)
   ⟨e.frame,e.initial,e.clear,fun i hi => causal_step w a u draw pg g c δ L init x safe hx
     ⟨i,hi⟩ _ _ (e.next ⟨i,hi⟩)⟩
 
-#print axioms hitAt_iff
-#print axioms liveHistory
 end
 end Uniform2754.Compiler.Tape

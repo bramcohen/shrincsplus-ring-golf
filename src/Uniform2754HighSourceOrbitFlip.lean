@@ -56,6 +56,5 @@ theorem foldAverage (out : Bool) (A : Bucket 3 → Prop) :
   rw [avgPlus,avgPlus,inv,inv] at z
   change avg f=avg g
   linarith only [z]
-#print axioms foldAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

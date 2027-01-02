@@ -59,7 +59,5 @@ theorem valueMono {P G : Grid} (x : Grant) (valid : x.ok) (lag r f d : ℕ)
     (mul_le_mul_of_nonneg_left (le _ _ _ _ (by omega)) c))
     (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (le _ _ _ _ (by omega)) e)
       (by positivity))
-#print axioms exactTerm
-#print axioms valueMono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

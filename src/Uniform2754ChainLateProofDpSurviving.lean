@@ -24,7 +24,6 @@ theorem pay_survivors (R : Sample n j → E → Prop) (cost : E → ℚ)
     exact ⟨_,mem_powerset.mpr (filter_subset _ _),mem_filter.mpr ⟨m,rfl⟩⟩
   · exact fun S s => part S (mem_powerset.mp s)
 
-#print axioms pay_survivors
 end Ranked
 end StopCover
 end

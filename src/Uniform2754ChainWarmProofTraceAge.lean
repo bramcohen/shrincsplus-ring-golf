@@ -75,8 +75,6 @@ theorem atMostTwo {q : ℕ} (I : Finset Arrival) (valid : ∀ a ∈ I,a.legal q)
       exact Or.inr e.symm
     _ = _ := by rw [sum_insert (by simpa using neq),sum_singleton]
 
-#print axioms atMostTwo
-
 theorem gatherTwo {q : ℕ} (I : Finset Arrival) (J : Finset Key)
     (w : Arrival → ℕ) (v : Key → ℕ) (den : ℕ)
     (valid : ∀ a ∈ I,a.legal q)
@@ -90,4 +88,3 @@ theorem gatherTwo {q : ℕ} (I : Finset Arrival) (J : Finset Key)
     (fun b hb => (atMostTwo I valid w b).trans (total b hb))
     (fun b => f (.inl b)) (fun b => nn _)
 
-#print axioms gatherTwo

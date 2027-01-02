@@ -36,6 +36,5 @@ theorem encode_inj (W : Finset Ω) (p : Ω → M.Plan I) (s : ∀ x, (p x).Sourc
   simp only [encode,dif_pos hc,hi] at e
   exact e
 
-#print axioms encode_inj
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Assignment

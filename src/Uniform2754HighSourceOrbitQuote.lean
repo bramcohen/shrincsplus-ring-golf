@@ -74,6 +74,5 @@ def package (early : i<8) : Part k i y n where
     exact assignedBudget k i y W.u W.C (W.F x) early x W.c (W.nn x) (W.duty x)
   grid := W.grid
   nextStep := W.nextStep
-#print axioms package
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

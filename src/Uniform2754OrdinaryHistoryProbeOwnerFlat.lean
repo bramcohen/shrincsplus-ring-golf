@@ -68,7 +68,6 @@ theorem flat (v : Vector11 → ℚ)
     exact headCap _ _
   exact expanded v tot low left right C a size
 
-#print axioms flat
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

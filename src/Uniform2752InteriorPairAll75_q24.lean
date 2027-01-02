@@ -27,8 +27,4 @@ theorem pair_2_24 :
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 24 * 2 ^ 200)) ≤ (cs75 2 24 : ℚ) :=
   pairBound_of_cached 2 24 0xe19c930d4431bf3572054192be385edc438c92b4d2fcad6e30c2cb7949adf62dc648237 0x1247e8fbf900000000000000000000000000000 sieveQ_24 coverQ_24 rfl rfl (by decide) weight_2_24 (by decide +kernel)
 
-#print axioms pair_0_24
-#print axioms pair_1_24
-#print axioms pair_2_24
-
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

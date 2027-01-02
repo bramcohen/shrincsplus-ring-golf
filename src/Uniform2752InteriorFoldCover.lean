@@ -182,11 +182,6 @@ theorem claim1 (t : ℕ) (ht : t < 44) (ok : Valid p w u v t) (un : Unres p w u 
     · exact nS ⟨g, a⟩
     · exact nO ⟨g, a⟩
 
-#print axioms parents
-#print axioms unres_at_first
-#print axioms pre_slots
-#print axioms claim1
-
 end Cover
 end
 end Short2755.Primary.RootGame.Alias29.Contacts
@@ -215,8 +210,6 @@ theorem deep_slots (k : Fin 3) {n : ℕ} (a : Batch.Bucket n) (r : Ticket) {j : 
         Joined p (44-t) (t+2) (outer w t) ∧ ¬ Visited p (t+2) (outer w t) :=
   ⟨unres_at_first _ _ _ _ j h.2, pre_slots _ _ _ _ j h.2,
     fun t ht => claim1 _ _ _ _ t ht (h.1.1 t ht)⟩
-
-#print axioms deep_slots
 
 theorem ind_le_one (P : Prop) : Masks.ind P ≤ 1 := by unfold Masks.ind; split_ifs <;> norm_num
 theorem ind_nonneg (P : Prop) : 0 ≤ Masks.ind P := by unfold Masks.ind; split_ifs <;> norm_num
@@ -259,9 +252,6 @@ theorem post_ind (k : Fin 3) {n : ℕ} (a : Batch.Bucket n) (r : Ticket) {j : �
       ind_nonneg (Visited (Event.tapes k a) (t+1) (siteO (Event.path k r) t)),
       ind_nonneg (Joined (Event.tapes k a) (44-t) (t+2) (outer (Event.path k r) t) ∧
         ¬ Visited (Event.tapes k a) (t+2) (outer (Event.path k r) t))]
-
-#print axioms pre_ind
-#print axioms post_ind
 
 end InteriorFold
 end

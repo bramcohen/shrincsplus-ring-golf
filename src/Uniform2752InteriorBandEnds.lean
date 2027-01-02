@@ -55,7 +55,6 @@ structure Ends (u q : ℕ) (p : Inputs) (guard : ℕ → ℕ → ℚ) : Prop whe
   T0 : Terminal p.T0 (guard 0)
   T4 : Terminal p.T4 (guard 4)
 
-#print axioms mix_exists
 end Boundary
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

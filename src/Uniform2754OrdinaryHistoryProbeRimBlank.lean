@@ -45,7 +45,6 @@ theorem blankEq (tot : ∑ j,v j=1) (lo : 44 ≤ stamp u) :
     card_univ,PhysicalRanks.cardColumn,blankCols]
   push_cast
   ring
-#print axioms blankEq
 def available (U : Span) (u : StampKey w) (Q : Finset Probe) :=
   if flagged U (w.site 44) (stamp u-44) (pt u) then 0 else (blankCols ranks w u Q).card
 
@@ -66,7 +65,6 @@ theorem guardPanel (tot : ∑ j,v j=1) (w : Path) (U : Span) (Q : Finset Probe) 
   intro u hu
   rw [localBill,available,blankEq v ranks tot (liveMark.mp hu).1]
   split <;> simp
-#print axioms guardPanel
 end Rim
 end Seam
 end

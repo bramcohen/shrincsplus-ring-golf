@@ -123,6 +123,5 @@ theorem weightedBoth (prior : ∀ i,before (r i) d) (e : Test d w a (fun j => j 
   rcases weightedLater prior e hq v hx hy rule depth with ⟨s,p,h⟩|⟨y,free,root,s,p,h⟩
   · exact Or.inl ⟨s,one_le_mul_of_one_le_of_one_le p l,h⟩
   exact Or.inr ⟨y,free,root,s,one_le_mul_of_one_le_of_one_le p l,h⟩
-#print axioms weightedBoth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Discount

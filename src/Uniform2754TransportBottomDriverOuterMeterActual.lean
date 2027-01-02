@@ -54,7 +54,6 @@ theorem uncapped (ok : x.Valid sk oracle U) (h : x.success Q sk oracle U) :
          v.1 = true ∧ v.2 ≤ Q
   rw [under_exact x.c.pg (oracle U) x.c.tp sk x.c.adv x.c.pk Q ok.pk ok.floor ok.low h]
   exact h
-#print axioms uncapped
 end Network
 namespace Dispatch
 variable {Q : ℕ} (x : Dispatch Q) (g : DigGame) (r : Starts) (H : DigTab)
@@ -71,7 +70,6 @@ theorem positive (R : Table) (k : Mask) (U : Table) (h : x.applyAt U = x.select 
     rw [if_pos e]
     exact ⟨le_rfl,by rw [←h]; exact Network.uncapped _ Q g r H sk oracle U ok e⟩
   exact (lt_irrefl _ good).elim
-#print axioms positive
 end Dispatch
 end Services
 end Joint

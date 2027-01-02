@@ -134,9 +134,5 @@ theorem edgeStep (S : Source k q) (c : Case) {phys : PhysicalRow} {p : Inputs}
   rw [← ad]
   exact (edgeFlags S c b s x (hit x hx)).2
 
-#print axioms edgeFlags
-#print axioms edgeQuote
-#print axioms edgeDate
-#print axioms edgeStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

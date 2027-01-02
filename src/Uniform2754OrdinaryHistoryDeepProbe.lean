@@ -34,7 +34,6 @@ theorem admittedDeep : enough j (collect k j r a) ↔ deepAt j k n a r := by
   intro h
   exact ((earlySome k j r a le_rfl).mp h).elim d p
 
-#print axioms admittedDeep
 variable {M : Type} [Fintype M] (f : Ticket → M) (g : M → Probe → Prop)
 
 def freq (x : M) := massAt (fun (_ : Unit) (_ : Ticket) => 1) f () x
@@ -64,7 +63,6 @@ theorem expandOrdinary (n : ℕ) : occurrenceCost (deepAt j) k n =
   rw [←sum_div,←sum_div,sum_comm]
   exact div_right_comm _ _ _
 
-#print axioms expandOrdinary
 variable {M : Type} [Fintype M] (f : Ticket → M) (g : M → Probe → Prop)
     (P : (Probe → Prop) → Prop)
 def combineProbe (x y : Probe → Prop) := fun q => x q ∨ y q
@@ -111,7 +109,5 @@ theorem startStage (n : ℕ) : stage f g P n (fun _ => False) = folded f g n P :
     simp [combineProbe]
   simp_rw [e]
 
-#print axioms atNext
-#print axioms startStage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -73,7 +73,5 @@ theorem feeBound (m : Mode i) (a : track k x i m y) :
     unfold baseFee;dsimp;split <;> decide
   simp [multiplier,p,Masks.ind,z]
   exact_mod_cast f
-#print axioms trackUnique
-#print axioms feeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -9,7 +9,6 @@ set_option maxHeartbeats 2200000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 abbrev RowCost (H : Type) :=
   Paired.Mask → (H → Status) → (H → Choice) → (H → Run) → ℚ
 
@@ -52,6 +51,5 @@ theorem costReplay (k : Fin 3) (n : ℕ) (d : Fin 4) (C : RowCost (Fin n))
     exact unusedBound k n d V c m g r T A ne nx prior
   unfold maskedRaw
   rw [ignoreUnused]
-#print axioms costReplay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Discount

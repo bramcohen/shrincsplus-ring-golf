@@ -49,7 +49,6 @@ theorem complete
     funext fun e => ((games k e).trans ((p k e).rare_game _ ns h)).symm
   rw [eq]
   exact (a k).rated _ (.inl rfl)
-#print axioms complete
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

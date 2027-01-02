@@ -71,7 +71,6 @@ theorem used_table (x : D → Menu.Label) (a : Cell → Answer)
   rw [e] at consistent ⊢
   rw [on_read t.ctrl (t.cell x) (w:=visibleAt (t.cell x) mask a) _ _ _ consistent]
   exact memo_probability _ _ _ _ _ _
-#print axioms used_table
 end Prefix
 end
 end Uniform2754.Menu.Transport

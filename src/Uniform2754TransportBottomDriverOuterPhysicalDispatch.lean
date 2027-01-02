@@ -65,7 +65,6 @@ theorem actor (U : Table) (d : _root_.Uniform2754.Compiler.Tape (Q-2)) :
       direct (z.applyAt U) Q U d (sampled (z.applyAt U)) b := by
   rw [applied]
   rfl
-#print axioms actor
 
 end Fresh
 end

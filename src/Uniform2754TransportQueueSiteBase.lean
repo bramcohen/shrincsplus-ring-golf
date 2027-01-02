@@ -104,6 +104,5 @@ theorem reset_event :
   simp only [event,Finset.mem_biUnion,part,Finset.mem_filter,Finset.mem_univ,true_and,reset_observes b c w a u ub]
   rfl
 
-#print axioms reset_event
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

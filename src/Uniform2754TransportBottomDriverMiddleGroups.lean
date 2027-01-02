@@ -54,7 +54,6 @@ theorem middle_group_le (p : MiddleGroups ν g A q L w amount) :
     exact (p.block j).charged_le
   exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr all)).mp bound)
 
-#print axioms middle_group_le
 end Split
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

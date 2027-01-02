@@ -58,7 +58,5 @@ theorem tape_eval (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width k)
   exact h
 
 end Refresh
-#print axioms Refresh.recover_draw
-#print axioms Refresh.tape_eval
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

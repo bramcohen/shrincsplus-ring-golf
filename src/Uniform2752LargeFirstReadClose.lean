@@ -45,8 +45,5 @@ theorem Incoming.close (r : Incoming p w s i d) (t : ℕ)
     (lo : s+i < t) (hi : t ≤ s+min 4 (d+1)) :
     adjacent w t (p.site t).val := r.run.close t (by omega) hi
 
-#print axioms adjacent_ne
-#print axioms Reading.close
-#print axioms Incoming.close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

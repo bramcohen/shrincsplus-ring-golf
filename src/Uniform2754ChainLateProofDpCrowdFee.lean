@@ -55,7 +55,6 @@ theorem crowd_pair (hj : j < 44) (x : Ticket) (target : b.cell.target = pathPref
     rw [prev,show s.val+2 = j+1 by omega,hs] at f
     exact f
 
-#print axioms crowd_pair
 end Ranked
 end StopCover
 end

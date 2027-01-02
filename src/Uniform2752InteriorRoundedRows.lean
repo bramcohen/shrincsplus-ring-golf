@@ -80,12 +80,5 @@ theorem flagLe {l m z t} (h : F l m) (k : Z z t) (den front : Nat) (first : Bool
     rintro x y eq; subst y
     exact mixLe all _ _
 
-#print axioms ceiling
-#print axioms scaledLe
-#print axioms rowLe
-#print axioms advanceLe
-#print axioms mixLe
-#print axioms flagLe
-
 end
 end Uniform2752InteriorBandTargets.Rounding

@@ -52,6 +52,5 @@ theorem layout_rows (hide : G → Prop)
   · exact (miss (mem_filter.mpr ⟨mem_univ _,trivial⟩)).elim
   exact row_guard_closed age src endSite fallback labels date near geom i g (guarded i hi g)
 
-#print axioms layout_rows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -24,6 +24,5 @@ theorem actual_bound {X : Type} {k : X → Key} {S : Finset X}
     (keys T) peak (fun K _ => peak_top K) (fun _ hm => (mem_filter.mp hm).2.2.2)
     P p p0 pay (fun m => coeff u T (shape k m)) (coeff u T) (fun _ _ => coeff_nonneg _ _ _) (fun _ _ => le_rfl) J
 
-#print axioms actual_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

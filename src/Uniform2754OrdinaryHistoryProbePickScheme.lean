@@ -68,7 +68,6 @@ theorem slotOk (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
     PricesAt (run J C rule n h S k) C S (stages J C rule n h k) :=
   ⟨compiled J C rule n h S k,linearStages J C rule n h k,monoStages J C rule n h k⟩
 
-#print axioms slotOk
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

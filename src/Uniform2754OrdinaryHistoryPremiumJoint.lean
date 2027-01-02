@@ -127,8 +127,5 @@ theorem cheapDefer {f : Fin 4 → Bool} (un : unique g) (hu : Width u) (h : doma
   exact div_le_div_of_nonneg_right ((div_le_div_of_nonneg_right
     (cap r t) (by linarith : 0 ≤ couponFactor r 2)).trans (div_le_self hB p)) o.le
 
-#print axioms cheapDefer
-#print axioms cheap28
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

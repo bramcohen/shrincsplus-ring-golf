@@ -50,6 +50,5 @@ theorem ownerPath {cut : ℕ} (atSite : (Event.path k a).site t.val=u)
     rw [followTail w d le,Path.follows,atSite]
     change walk (step u (Event.turn a t.val)) _ _ _ = _
     rw [q]
-#print axioms ownerPath
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

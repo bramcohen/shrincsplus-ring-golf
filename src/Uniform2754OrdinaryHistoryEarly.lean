@@ -7,7 +7,6 @@ set_option maxHeartbeats 2150000
 set_option maxRecDepth 14500
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {r : H → Choice} {b : H → Run} {m : Paired.Mask}
 
-
 namespace Early
 structure Menu7 (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) where
   choices : Finset (Plan H × ℚ)
@@ -111,7 +110,6 @@ theorem fromPart (B V : Finset H) (t : H → Wide.Ticket) (d : Fin 4)
   obtain ⟨a,b,c,_⟩ := p.2 j hj
   exact listed _ _ _ a (b.trans l) c
 
-
 def anySlot (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (d : Fin 4)
     (bad : d ∈ m) (pos : 0 < floorDue q z d (Fintype.card H)) : Menu7 q z r b m where
   choices := offers (ceilingDepth d) (floorDue q z d (Fintype.card H)) (bothDark r b) d
@@ -153,7 +151,6 @@ def retain (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) :
     if h : d ∈ m ∧ 0 < floorDue q z d (Fintype.card H) then
       mergeMenus (anySlot q z r b m d h.1 h.2) (retain q z r b m ds)
     else retain q z r b m ds
-#print axioms retain
 end Early
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754
@@ -188,6 +185,5 @@ theorem support (p : permits a w 28 q z (fun j => j ∈ m))
     exact Run.definite (hx j).1.1 le_rfl x (((hx j).1.2 _ (x.trans_le y)).symm.trans
       (dark.2 _ (x.trans_le y)))
   simp [grant7,subplan]
-#print axioms support
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Early

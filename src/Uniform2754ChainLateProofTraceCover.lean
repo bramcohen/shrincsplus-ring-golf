@@ -92,7 +92,6 @@ theorem bySchedule (seen : ι → Fin n → ℕ → Prop) (weight : ι → ℚ)
     exact fun u hu => eq i u (Nat.le_of_lt_succ (mem_range.mp hu))
   exact (congrArg (fun S : Finset ℕ => S.sup id) e).trans (lastDate_eq (plan.2.2 i))
 
-#print axioms bySchedule
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

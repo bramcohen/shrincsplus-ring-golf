@@ -80,7 +80,5 @@ theorem distinct (base : ∀ x y, u.base x = u.base y)
     rw [w.marked]
     exact diff
 
-#print axioms distinct
-#print axioms earlier
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

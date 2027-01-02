@@ -81,7 +81,6 @@ theorem rollThreshold (short : ∀ t,(S t).card≤37) (need : ∀ t,∀ q ∈ S 
     mass gn
     (fun t x y => if suffix (ranks t) (c t) (j t) p (target t) x y then 1 else 0)
     (by intros;split <;> norm_num)
-#print axioms rollThreshold
 end Center
 end Seam
 end
@@ -142,6 +141,5 @@ theorem dualScore {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
   intro f
   rw [←avgConst (A:=Ticket) 0]
   exact avgMono (fun y => (R y j).nn f)
-#print axioms dualScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

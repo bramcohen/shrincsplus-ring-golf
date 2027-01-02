@@ -102,7 +102,5 @@ theorem pickedBefore {g : H → Status} {u b : ℕ} {f : Fin 4 → Bool} {d : Fi
     exact v
   simp [Paired.offers] at h
 
-#print axioms pickedBefore
-#print axioms mutedCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

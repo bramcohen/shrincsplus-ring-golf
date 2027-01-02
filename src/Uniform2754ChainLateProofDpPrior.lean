@@ -42,7 +42,6 @@ theorem prior_eq (l : ℕ) : prior b l t = counted k x y a l t := by
 theorem groups_eq : groups b t = poolsAt k x y a t := by
   rw [groups,poolsAt,prior_eq k desc eq past,occupied,desc.2.1,pair_set_eq desc.2.2.1]
 
-#print axioms groups_eq
 end Ranked
 end StopCover
 end

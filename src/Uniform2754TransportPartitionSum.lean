@@ -24,6 +24,5 @@ theorem sum_classes {I : Type} [DecidableEq I] (s : Finset I) (C : Finset I → 
   rw [eq,sum_biUnion dis,card_biUnion dis,Nat.cast_sum,mul_sum]
   exact sum_le_sum fun c hc => localBound c ((iff _).mp hc)
 
-#print axioms sum_classes
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

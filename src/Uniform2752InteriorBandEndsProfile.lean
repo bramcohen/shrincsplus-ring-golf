@@ -49,6 +49,5 @@ theorem present {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs)
     exact ⟨fun h => alone m valid side h.1 hx h.2 a,by rintro rfl; exact ⟨hx,a⟩⟩
   simp [tag,eq]
 
-#print axioms present
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

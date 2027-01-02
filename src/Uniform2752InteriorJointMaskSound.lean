@@ -112,6 +112,4 @@ theorem maskSound (K : Consts) (P : Profiles) (M : MaskIn)
   exact finishEq _ _ _ _ (fun h => tab (mass (counts h (X c m)) 15))
     (fun h => maskTotal (X c m) _ h (ok.bound c hc' m hm'))
 
-#print axioms vectorEq
-#print axioms maskSound
 end Uniform2752InteriorBandCore.Exact

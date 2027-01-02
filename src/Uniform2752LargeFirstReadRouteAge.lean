@@ -39,7 +39,6 @@ theorem eligible_age {xs : List Arc} {k : Fin 3} {z j : ℕ} (hz : z < 7) (tag :
   dsimp only [low]
   omega
 
-#print axioms eligible_age
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -56,7 +56,6 @@ theorem contract_of_quote (early : t < j) (hr : ∀ u d v, 0 ≤ rate u d v)
   exact mul_le_mul_of_nonneg_left (quote_le k p coarse rate price V t b early hr mono hp nn d m)
     (mul_nonneg (probNN _) (prod_nonneg fun _ _ => probNN _))
 
-#print axioms contract_of_quote
 end Ranked
 end StopCover
 end

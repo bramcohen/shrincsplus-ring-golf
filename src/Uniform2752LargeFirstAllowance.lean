@@ -67,8 +67,5 @@ theorem near_census (hj : j < 36) (a : Fin 6) (e : Bool)
   obtain ⟨mem,eq⟩ := BoundaryFrame.assign_fits hj a e mark share z
   exact ⟨mem,eq,p.tape_support k r v z⟩
 
-#print axioms tape_support
-#print axioms zero_census
-#print axioms near_census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

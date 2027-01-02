@@ -105,8 +105,5 @@ theorem covers_of_paid {q : â„•} (p : Tariff) (P : Plan q) (k : Fin 3) (e j : â„
     (paid_schedule_quote P k j b t r S K _ hj)
 
 end Tariff
-#print axioms Refresh.label_mean
-#print axioms Refresh.paid_schedule_quote
-#print axioms Tariff.covers_of_paid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

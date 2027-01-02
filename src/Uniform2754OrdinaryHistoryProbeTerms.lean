@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (b : Bool)
 
 def avoids (a : Ticket) (T : Finset Probe) :=
@@ -56,6 +55,5 @@ theorem signedSweep (n : ℕ) (U : Finset Probe) :
     change signedRow k j r b n T * singleAvoid k j r b T = _
     rw [signedRow,signedRow,pow_succ _ n,mul_assoc]
 
-#print axioms signedSweep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

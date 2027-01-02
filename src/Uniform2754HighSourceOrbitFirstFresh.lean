@@ -74,6 +74,5 @@ theorem freshPrice (k : Fin 3) (H : Family n) (s : Finset Spot) (T : Finset (Fin
   obtain ⟨x,rfl⟩ := e.surjective i
   rw [e.symm_apply_apply]
   exact (m x).2
-#print axioms freshPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

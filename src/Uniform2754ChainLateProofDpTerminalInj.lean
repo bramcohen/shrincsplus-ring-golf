@@ -20,7 +20,6 @@ theorem paid_off {d : Sample n j} (hd : d ∈ samples k p n j) (t : ℕ) (late :
   obtain ⟨u,a,h⟩ := paid_witness k p m
   rw [←h.2.2.2,eligibility,dif_neg (not_lt.mpr late.le),if_neg late.ne']
 
-
 theorem terminal_inj (U : Finset (Sample n j)) (paid : ∀ d ∈ U, d ∈ samples k p n j)
     (z : ∀ d ∈ U, ∀ e ∈ U, d.2.2.1 = e.2.2.1)
     (a : ∀ d ∈ U, ∀ e ∈ U, ∀ t ≤ j, d.2.2.2 t = e.2.2.2 t) :
@@ -45,7 +44,6 @@ theorem terminal_inj (U : Finset (Sample n j)) (paid : ∀ d ∈ U, d ∈ sample
   cases masks
   rfl
 
-#print axioms terminal_inj
 end Ranked
 end StopCover
 end

@@ -61,6 +61,5 @@ theorem choices_interior (G : Finset ℤ) (n c : ℕ) (pay : List Marker → ℚ
   refine mul_eq_zero_of_left (prod_eq_zero (mem_univ i) ?_) _
   simp [Contacts.Sieve.Small.weight,part,hi]
 
-#print axioms choices_interior
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

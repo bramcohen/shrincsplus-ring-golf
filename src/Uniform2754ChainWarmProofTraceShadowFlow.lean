@@ -117,11 +117,4 @@ theorem trim_price_upper (late : ℕ) (V : Samples) (B : Cube) (k i g c F G C ra
   apply Nat.cast_le.mpr
   split_ifs <;> omega
 
-#print axioms start_gap
-#print axioms trim_gap
-#print axioms start_upper
-#print axioms sample_upper
-#print axioms sample_zero
-#print axioms trim_price_upper
-
 end WarmCore.Intake.Shadow

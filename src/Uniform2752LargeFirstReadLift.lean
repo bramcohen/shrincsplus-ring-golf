@@ -64,9 +64,6 @@ theorem tail (a : G ↪ H) (b : F ↪ B) (hide : G → Prop)
   · exact mem_union_right _ (mem_image_of_mem _ (mem_univ z))
   · simp [usable] at hz
 
-#print axioms image_lift
-#print axioms separate
-#print axioms tail
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -52,6 +52,5 @@ theorem resumePrice (tr : g ∈ Cover.triples) (ts : t.val=i+1+(g.get p).1)
   refine ⟨u,?_⟩
   rw [restored t cut out e]
   exact h
-#print axioms resumePrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

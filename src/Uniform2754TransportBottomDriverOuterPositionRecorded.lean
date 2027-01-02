@@ -60,7 +60,6 @@ theorem synchronized (r : P → Table) (log : List ℕ)
   obtain ⟨y,h,eq⟩ := recorded _ _ _ _ _ ha
   rw [all p hp y h] at eq
   simp only [eq,Option.getD_some]
-#print axioms synchronized
 theorem from_logs (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
     (traces : ∀ r, vector ok r = k → ∃ log, ∀ p, r p ∈ ok p → ∀ y h, completed d (frozen z blank p r) (r p) y h = log)
     (distinct : ∀ r, Function.Injective fun p => (frozen z blank p r).pos) :
@@ -70,7 +69,6 @@ theorem from_logs (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
   intro r h
   obtain ⟨log,all⟩ := traces r h
   exact ⟨_,synchronized ok z blank d r log all⟩
-#print axioms from_logs
 end Adaptive
 end Joint
 end Outer

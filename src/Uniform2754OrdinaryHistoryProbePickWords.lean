@@ -65,7 +65,6 @@ theorem assignSum [DecidableEq D] (C : Finset Wide.Ticket) (f : Wide.History2754
   symm
   simpa only [if_neg b,mem_singleton] using a
 
-#print axioms assignSum
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -63,5 +63,4 @@ theorem excluded {i r : Fin 8} (lt : i < r) (large : width i ≠ 1)
     rw [start,if_neg nz,if_neg (by omega)]]
   exact contained a d lo hi pos
 
-#print axioms excluded
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

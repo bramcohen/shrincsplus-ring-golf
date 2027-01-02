@@ -58,8 +58,6 @@ theorem triple {x : ι → Arc} (h : (g.layout w).model.Hyp H P)
   obtain ⟨coords,inj,mini,xs,mem,sub⟩ := sets m (g.markers_of w hm)
   exact ⟨g.represent w coords inj mini,sub.trans (triple_sub xs mem)⟩
 
-#print axioms mixed
-#print axioms triple
 end Family
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

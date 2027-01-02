@@ -31,6 +31,5 @@ theorem physicalHistory (h : 0 < due s k y i hn hi b x) (cut : i≤42) (lag : �
   intro r hr
   rw [show r=⟨i+1+v.age,by omega⟩ from Fin.ext hr]
   exact p.trans (realContacts s k y i (x j) v m).symm
-#print axioms physicalHistory
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

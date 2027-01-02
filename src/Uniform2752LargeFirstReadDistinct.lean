@@ -59,6 +59,5 @@ theorem run_distinct (a b : Runs t c) (block : runBlock t c a = runBlock t c b)
   have le : must (compulsory c z) ≤ 1 := by unfold must; split <;> omega
   rw [show i = j from Fin.ext (by omega)]
 
-#print axioms run_distinct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

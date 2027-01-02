@@ -50,8 +50,6 @@ theorem scaled_triple (w : Path) (j : ℕ) (v : Interval) (g : Bool)
   rw [one_mul]
   exact rate_triple w j (shortHead v) g good S m ok early
 
-#print axioms scaled_direct
-#print axioms scaled_triple
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

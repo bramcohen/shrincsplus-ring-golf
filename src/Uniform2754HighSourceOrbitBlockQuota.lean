@@ -26,6 +26,5 @@ theorem block (hs : s+4 ≤ 36) (hq : Fintype.card I ≤ q) (v : Wave.valid q z)
   intro d ds A old free V t dis part keep
   obtain ⟨xs,plan⟩ := charge d ds A old free V t dis part keep
   exact replay plan (fromPart part) ((card_le_univ V).trans hq)
-#print axioms block
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

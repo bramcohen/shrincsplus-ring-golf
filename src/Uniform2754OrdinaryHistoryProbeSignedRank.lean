@@ -71,8 +71,6 @@ theorem Good.tagged (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   split
   · exact mul_nonneg (e.1 x u) (conditionalLow d j0 v low x j)
   exact le_rfl
-#print axioms Good.tagged
-#print axioms Lift.tagged
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

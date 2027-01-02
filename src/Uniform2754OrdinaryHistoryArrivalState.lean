@@ -87,8 +87,5 @@ theorem obligated {m : Mask} {a : Labeling m H} (i : Choices g u b f (role a)) :
     exact mem_filter.mpr ⟨mem_univ _,Bool.eq_false_iff.mpr (not_or.mp h).1,
       (reserveList t o (f t)).2 _ e⟩
 
-#print axioms empty
-#print axioms next
-#print axioms obligated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 abbrev Claims := Probe → Prop
 variable {M : Type} [Fintype M] (f : Ticket → M)
 theorem freqLaw (F : M → ℚ) :
@@ -65,7 +64,6 @@ theorem Ledger.sound (n : ℕ) : probeOrdinary k j r n ≤ L.quote n L.empty := 
   rw [billFrom,startStage] at b
   exact b
 
-#print axioms Ledger.sound
 variable {S : Type}
 abbrev Ledgers (S : Type) := ∀ k j r,Ledger k j r S
 
@@ -93,6 +91,5 @@ theorem ledger26 (choose : Guide) (L : Ledgers S) {x y : ℚ}
     smallBill deepRate ≤ (x+y+123/1000)/10^6 :=
   timed26 choose new ((restLedger L).trans rest)
 
-#print axioms ledger26
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

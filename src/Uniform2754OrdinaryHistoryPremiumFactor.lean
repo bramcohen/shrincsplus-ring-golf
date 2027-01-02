@@ -58,7 +58,5 @@ theorem factorCheap (un : unique g) (hu : Width u) (old : ∀ j,History p key w 
     exact (reserved hu (old j) l f).trans (le_mul_of_one_le_left (by norm_num)
       (one_le_mul_of_one_le_of_one_le (by linarith) lo))
 
-#print axioms factorCheap
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

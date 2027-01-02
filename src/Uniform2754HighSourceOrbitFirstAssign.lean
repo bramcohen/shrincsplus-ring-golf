@@ -63,6 +63,5 @@ theorem consume (k : Fin 3) (P : Bucket n → Prop) (T : Finset (Fin n)) (a : Fi
     rename_i hk hq hr
     exact False.elim ((z hk).elim hq hr)
   exact disj.trans (add_le_add_right (bucketUnion _ s R _ (fun _ e => e) (fun _ _ => le_rfl)) _)
-#print axioms consume
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

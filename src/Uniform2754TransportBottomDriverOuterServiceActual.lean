@@ -60,7 +60,6 @@ theorem actual_iff (y : Cursor (Owner m) (Book m)) :
   rw [(physicalLayout m p).drive_ext (Bottom.base sk (r p)) (Bottom.base sk (r p)) (r p)
     (control m p (evidence policy (r p))) (readAll r) (chain_eq (read_local r p) m _)
     (ret_eq (read_local r p) m _)]
-#print axioms actual_iff
 variable {sz : Sizes} (c : Common sz) (ss : Place → Spec sz)
 def actualMask (U : Table) (i : Place) : Prop := U ∈ bits c ss i
 include h in
@@ -69,7 +68,6 @@ theorem mask_eq : actualMask c ss (readAll r) = vector (bits c ss) r := by
   apply propext
   simp only [actualMask,vector,bits,Config.good,core,successes,mem_filter,mem_univ,true_and]
   exact exists_congr (fun y => actual_iff R r h _ i _ _ _ y)
-#print axioms mask_eq
 end Services
 namespace Services
 variable {P X V : Type} [DecidableEq P] [DecidableEq X] [Fintype P] [Fintype X] [Fintype V]
@@ -101,7 +99,6 @@ theorem normalized (ne : S.Nonempty) (f : (X → V) → ℚ) :
   have eq := masked sel S hs mask ok coupled k (fun _ => 1)
   simp only [sum_const,nsmul_eq_mul,mul_one] at eq
   rw [←mul_div_mul_left _ _ hp.ne',masked sel S hs mask ok coupled k,eq,mul_div_mul_left _ _ hu.ne']
-#print axioms normalized
 end Services
 end Joint
 end Outer

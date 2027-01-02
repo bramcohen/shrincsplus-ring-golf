@@ -43,6 +43,5 @@ theorem calendar {a c d y : ℕ} (h : valid a c) (lo : 2 ≤ d) (hi : d ≤ 9) (
   rw [noFar h.1 lo (by omega) w]
   simp [below]
 
-#print axioms calendar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

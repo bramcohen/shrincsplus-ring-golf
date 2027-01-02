@@ -54,7 +54,6 @@ theorem relabel (r : Ranks J) (a : K → Path) (c : K → PhysicalRanks.Column) 
         (forall_congr' fun v =>
           transport onto (fun i => GuardX (endAt (a i) (r.column (c i))) (endAt w r.last) v))))
 
-#print axioms relabel
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

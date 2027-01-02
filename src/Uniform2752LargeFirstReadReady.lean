@@ -63,7 +63,6 @@ theorem bill_of_ready (hide : ∀ y : Bundle P, Positions y → Prop)
   exact mul_nonneg (mul_nonneg (mul_nonneg nn (by positivity))
     (prod_nonneg fun _ _ => net_nonneg ..)) (prod_nonneg fun _ _ => by positivity)
 
-#print axioms bill_of_ready
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

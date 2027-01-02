@@ -34,7 +34,5 @@ theorem keptCode (e : Complete f p t 11 xs) (m : ℕ) (hm : xs.length=m) :
 
 theorem member {a : Mark (Fin n)} {m : ℕ} (h : a ∈ kept m xs) : a ∈ xs :=
   (List.mem_filter.mp (List.mem_of_mem_take h)).1
-#print axioms keptCode
-#print axioms sameLabels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

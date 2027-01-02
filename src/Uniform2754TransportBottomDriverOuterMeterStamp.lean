@@ -49,8 +49,6 @@ theorem tagged (L : ℕ) (perm : permitted (Q-2) L) :
   unfold tag alarm endingAt Channel.ending
   rw [Scene.both (Q-2) r h _ _ (2^40) (Q-2) _ hq le_rfl]
   exact id
-#print axioms seen_same
-#print axioms tagged
 end Network
 end Services
 end Joint

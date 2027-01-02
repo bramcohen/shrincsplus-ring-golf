@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (r : Ticket) (D : Finset Atom)
 def beforeWords (n : ℕ) := univ.filter fun b : Fin 11 => b.val < n
 def pastWords (n : ℕ) (c : Core k) :=
@@ -67,7 +66,5 @@ theorem dpPrice : corePrice k r D =
   change avg (fun y : Bits 44 => pastWords k r D 0 (x,y) * tableStep k r D 11 (startVertex k x)) = _
   simp [pastWords,beforeWords,avgConst]
 
-#print axioms peel
-#print axioms dpPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

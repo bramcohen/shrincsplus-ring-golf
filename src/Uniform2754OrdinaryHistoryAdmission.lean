@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 def acceptsProbes (j : ℕ) (m : Probe → Prop) :=
   j<44 ∧ ¬(∀ b,m (.early j b)) ∧
   (∀ i < j,∀ b,m (.early i b)) ∧
@@ -54,7 +53,5 @@ theorem admission (v : Names n) :
   rintro ⟨e,t⟩
   exact ⟨e,(t _).1 rfl,(t _).2.1 rfl,(t _).2.2 rfl⟩
 
-#print axioms acceptance
-#print axioms admission
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

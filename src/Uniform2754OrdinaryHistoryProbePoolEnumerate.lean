@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance enumProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 theorem regroup {Y Z U V C B I :Type} (W:Finset Y)(X :Finset Z)
@@ -39,7 +38,6 @@ theorem enumerate {J : Type} (d : Targets J) (g : FullDraw→ℚ) :
     (fun y z => (stack (d.second y z) 40 4).powerset) univ guardSet.powerset univ
     (fun y z D E c B i j => g (draw y z D E c B i j))
 
-#print axioms enumerate
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

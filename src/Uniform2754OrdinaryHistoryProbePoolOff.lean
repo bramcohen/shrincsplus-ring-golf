@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance offProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 open RimArithmetic (Word clears)
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
@@ -50,7 +49,6 @@ theorem offFee (guard : ∀ q ∈ B,∀ i,Rim.future i q)
   rw [sideValue,if_neg (show (!w.dir t)≠w.dir t by cases w.dir t <;> decide)]
   exact congrArg (v d.2 / 1020 * ·) (offValue (w:=w) d p eq l)
 
-#print axioms offFee
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

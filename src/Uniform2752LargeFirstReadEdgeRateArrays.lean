@@ -40,8 +40,6 @@ theorem rate_small (w : Path) (j : ℕ) (v : Interval) (b : Bool) (dest : Reads.
   rename_i h
   exact (nz (if_neg h)).elim
 
-#print axioms rate_large
-#print axioms rate_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

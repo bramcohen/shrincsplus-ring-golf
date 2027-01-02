@@ -35,7 +35,6 @@ theorem regular (p : Ticket → ℚ) (h : ∀ r,Charge j k n r (p r)) :
   obtain ⟨t,X,Y,H,ix,iy,ih,dh,D,E,f,U,V,ht,rep,dom,fee⟩ := h a
   exact (twoParts D E f ht rep U V dom).trans fee
 
-#print axioms regular
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

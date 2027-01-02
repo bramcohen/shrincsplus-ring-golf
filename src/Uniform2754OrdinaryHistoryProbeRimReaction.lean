@@ -57,7 +57,6 @@ theorem acts {b : Center.Word} (d : Draw J) (start : a.site 36=w.site 36)
     rintro ⟨u,g⟩
     rw [serves,p (eq.mpr u)]
     exact g
-#print axioms acts
 end Rim
 end Seam
 end

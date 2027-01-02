@@ -66,7 +66,5 @@ theorem slotCheap (hu : Width u) (old : History p key w Z b M (g j))
     unfold enter
     split_ifs <;> push_cast <;> solve | linarith | linarith [two (by assumption)] | linarith [three (by assumption)]
 
-#print axioms slotCheap
-#print axioms bumpUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

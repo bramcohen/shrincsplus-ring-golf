@@ -54,5 +54,4 @@ theorem Fits.sum (fit : Fits j t coarse h a S E)
     · simp [laneRate,e,m]
   · simp [laneRate,costAt,e,sum_const,nsmul_eq_mul]
 
-#print axioms Fits.sum
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

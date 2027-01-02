@@ -70,7 +70,6 @@ theorem slices (S : Finset H) :
   | inl i => exact a (mem_image_of_mem _ (mem_univ i))
   | inr j => exact (mem_sdiff.mp (b (mem_image_of_mem _ (mem_univ j)))).1
 
-#print axioms slices
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

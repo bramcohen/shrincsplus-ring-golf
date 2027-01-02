@@ -45,7 +45,6 @@ theorem adjAll (small : n ≤ q) (size : q ≤ 28)
   obtain ⟨K,cov,perm,total⟩ := proof x hx
   exact ⟨List.ofFn K,scheduledCover small size _ _ _ _ K cov,perm,total⟩
 
-#print axioms adjAll
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

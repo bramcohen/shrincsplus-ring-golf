@@ -51,7 +51,6 @@ theorem read_step {p} (hp : p ∈ support (hqStep d r m s)) :
     · refine' status (m:=m) _ ?_ ?_ ?_ <;> try rfl
       rw [he]; exact .early .. 
     all_goals simp [earlyUpd,MState.hon,MState.dig]
-#print axioms read_step
 
 theorem sign_step {p} (hp : p ∈ support (signStep d m s)) :
     Later s.core p.2.core ∧ Issued p.2.core m p.1 := by
@@ -92,6 +91,5 @@ theorem other_step {y} (h : y ∈ support (otherStep d s)) : Later s.core y.core
   simp only [otherStep,mem_support_bind_iff,support_pure,Set.mem_singleton_iff] at h
   obtain ⟨v,_,rfl⟩ := h
   exact ⟨fun _ => .same _,fun _ _ r => r⟩
-#print axioms sign_step
 end
 end Uniform2754.Compiler.Channel.Live

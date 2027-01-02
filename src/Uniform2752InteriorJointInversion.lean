@@ -84,5 +84,4 @@ theorem invert (xs : List (Fin 16 × Nat)) :
   have c : step (tab (mass xs 3)) 4 = some (tab (mass xs 7)) := oneStep xs 2
   have d : step (tab (mass xs 7)) 8 = some (tab (mass xs 15)) := oneStep xs 3
   simp [List.foldlM,a,b,c,d]
-#print axioms invert
 end Uniform2752InteriorBandCore.Exact

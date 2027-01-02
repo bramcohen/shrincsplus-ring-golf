@@ -12,7 +12,6 @@ namespace Seam.Pool
 open Uniform2754.HighSource
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Signed
 
 def linear (x y : ℚ) (a : ℚ × ℚ) := (a.1+a.2*x,a.2*y)
@@ -64,8 +63,6 @@ theorem restore (e : ℚ) (L : Rolling.Rates) (f : ℕ → ℚ) :
     ring
   rw [t]
 
-#print axioms shifted
-#print axioms restore
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

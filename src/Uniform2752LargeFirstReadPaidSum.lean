@@ -60,7 +60,6 @@ theorem paid_sum (w : Path) (j n f : ℕ) (g : Bool) (M : Fin 11 → Miss)
   refine (incoming_bound (a s.val) (ha _) (D s.val) (supp _) loc atPaid z fresh).trans ?_
   rw [offer,Retained.Prefix.scale,mul_div_mul_left _ _ (by norm_num : (2048:ℚ) ≠ 0)]
 
-#print axioms paid_sum
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

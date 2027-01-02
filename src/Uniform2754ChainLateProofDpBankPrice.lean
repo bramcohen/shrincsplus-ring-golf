@@ -32,7 +32,5 @@ theorem bank_prices (h : bankColumns banks) (hj : j < 44)
     (A : ℕ → Finset (Fin n)) (off : ∀ u > j, A u = ∅) :
     Prices j A (bankCost banks) := prices_of_blocks hj off (bank_blocks h n)
 
-#print axioms bankCost_eq
-#print axioms bank_prices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

@@ -60,8 +60,6 @@ theorem shared {R : Table} {r : Place → Table}
   intro k hk
   simp only [surroundings_mem] at h
   exact (h (owner k) k hk).trans (h p k hk).symm
-#print axioms read_local
-#print axioms shared
 theorem loaded {sz : Sizes} {n : ℕ} (c : Common sz) (ss : Place → Spec sz)
     (d : Tape n) (R b : Table) (k : Place → Prop) :
     let g := family c ss d
@@ -75,7 +73,6 @@ theorem loaded {sz : Sizes} {n : ℕ} (c : Common sz) (ss : Place → Spec sz)
       (fun p _ y h => Run.same (supplied c ss d r b p y h))⟩
   intro r p q h
   exact h
-#print axioms loaded
 end Services
 namespace Services
 open Uniform2754.Calls
@@ -122,7 +119,6 @@ theorem del_eq (k : Owner m) (v : Menu.Half × Menu.Half) :
 theorem ret_eq (k : Owner m) (e : Search.Event) :
     (physicalLayout m p).returned b U k e = (physicalLayout m p).returned b T k e := by
   cases e <;> simp only [returned,del_eq loc]
-#print axioms ret_eq
 end Services
 namespace Services
 variable {P X V : Type} [DecidableEq P] (select : X → P)
@@ -155,7 +151,6 @@ theorem reassemble (S : Finset (X → V)) (stable : Stable select S)
     exact congrArg (fun v : (X → V) × (P → X → V) => f v.1) (inverse select z).symm
   unfold B at eq
   simpa only [sum_product,sum_const,nsmul_eq_mul,←mul_sum] using eq
-#print axioms reassemble
 end Services
 end Joint
 end Outer

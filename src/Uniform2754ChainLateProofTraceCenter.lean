@@ -107,10 +107,6 @@ theorem pairRestart (plan : admissibleStops k x y a r) (d : Fin j)
     exact ⟨fun h => off (pairCenter plan d pair h).1,
       mem_filter.mpr ⟨mem_univ _,.double d p b pair rfl,off⟩⟩
 
-#print axioms pairRestart
-#print axioms finalCenter
-#print axioms pairCenter
-#print axioms service
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

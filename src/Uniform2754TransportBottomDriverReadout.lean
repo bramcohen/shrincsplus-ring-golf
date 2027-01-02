@@ -89,7 +89,6 @@ theorem done_read (ok : TInv d r T b) :
     · simp only [if_neg eq]
       exact fresh_not_relevant T c x m (by simp [IsHon,he,MState.hon,Ne.symm eq])
 
-#print axioms done_read
 end
 end Uniform2754.Compiler.Channel
 

@@ -70,9 +70,4 @@ theorem allKeys (K : Consts) (q left : ℕ) :
   have root := liftStage (w := 128) (by decide) middle
   exact (root [] [] left (by simp [Below])).1
 
-#print axioms copies
-#print axioms branchRange
-#print axioms lastStage
-#print axioms liftStage
-#print axioms allKeys
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.TariffKeys

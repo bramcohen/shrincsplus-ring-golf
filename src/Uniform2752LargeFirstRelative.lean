@@ -110,8 +110,5 @@ theorem mean_le_trial (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timelin
       (fun r => massAll P k j b t r S K T))
 
 end Tariff
-#print axioms UnionLaw.columns_zero
-#print axioms UnionLaw.pool_target
-#print axioms Tariff.mean_le_trial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

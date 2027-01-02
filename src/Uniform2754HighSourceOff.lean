@@ -8,7 +8,6 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 20000
 variable (k : Fin 3)
 
-
 def offHits (t : ℕ) (s : Site) (o : Fin (Event.width k)) :=
   (hits k t s).filter (fun x => x.1≠o)
 def reducedIndex (o : Fin (Event.width k)) (t : ℕ) (x : Core k) :=
@@ -85,6 +84,5 @@ theorem offCount {t : ℕ} (ht : t≤44) (s : Site) (o : Fin (Event.width k)) :
   rw [←Window.patchBits k (a:=0) (by omega : 0+t≤44) x.1 x.2.2,
       ←Window.patchBits k (a:=0) (by omega : 0+t≤44) y.1 y.2.2,d]
 
-#print axioms offCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

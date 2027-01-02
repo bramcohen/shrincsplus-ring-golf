@@ -70,5 +70,4 @@ theorem releaseAge {a j h : ℕ} {d : ℤ} (lo : -4≤d) (hi : d≤4)
     have r := mul_le_mul_of_nonneg_right (show (1:ℤ)≤h by exact_mod_cast last (by omega)) (show (0:ℤ)≤2^j by positivity)
     omega
   exact ⟨dd,zero,by omega⟩
-#print axioms releaseAge
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

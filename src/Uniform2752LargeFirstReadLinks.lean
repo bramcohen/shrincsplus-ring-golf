@@ -47,7 +47,6 @@ theorem link (i : I) (hi : i ∈ D) (a : Visits t c P N) (ha : (b.loc a).continu
     exact Or.inr (b.point_link D h i hi _ dur (h.forced i hi a))
   exact Or.inr (b.point_link D h i hi _ (Nat.lt_succ_self _) (h.declined i hi n))
 
-#print axioms link
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

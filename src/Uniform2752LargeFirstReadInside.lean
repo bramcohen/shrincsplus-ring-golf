@@ -38,8 +38,6 @@ theorem inside (a : Visits t c P N) (ha : (b.loc a).continued = false) (i : I) (
     (b.tape i) (h.active i hi) _ mem
   exact ⟨.inr (.inl (.inl e)),earlier_priority (zero.trans_lt (b.positive D h i hi a ha)),eq⟩
 
-#print axioms inside
-#print axioms nonzero
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -92,7 +92,6 @@ theorem siteLaw (ht : t < 46) (F : Site → Bool → ℚ) :
     sparseSegment _ _ _ univ (fun s m => (m (mem_univ s)).elim)]
   simp only [visitFormula,h,copies]
 
-#print axioms siteLaw
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

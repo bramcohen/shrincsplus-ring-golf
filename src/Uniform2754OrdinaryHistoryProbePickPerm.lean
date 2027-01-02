@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 theorem swapSuffix (e : Equiv.Perm (Fin n)) (r : Ranks Vector11)
     (c : N → PhysicalRanks.Column) (j : N → Vector11) (p : X → Path) (w : Path)
     (x : N → X) (y : Fin n → Blend.Draw X Vector11) :
@@ -67,7 +66,6 @@ theorem swapCost (v : Vector11 → ℚ) (C : N → Center.Row p w) (q : Vector11
     p (Pool.target (futureTargets w q) z.1) x
     (fun k => ((y k).1.1,(y k).1.2,(y k).2))).symm rfl rfl
 
-#print axioms swapCost
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

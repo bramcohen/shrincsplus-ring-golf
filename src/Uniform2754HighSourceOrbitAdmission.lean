@@ -49,6 +49,5 @@ theorem funded (p : Ticket → Path) (h : Seeded p (Event.path k y) (i+1))
     have d : 0≤avg f := div_nonneg (sum_nonneg fun z _ => nn z) (by positivity)
     change avg f ≤ 2 * avg f
     linarith only [d]
-#print axioms funded
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

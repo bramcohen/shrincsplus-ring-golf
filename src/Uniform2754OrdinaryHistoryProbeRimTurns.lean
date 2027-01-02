@@ -50,7 +50,6 @@ theorem alongEq {b : Center.Word} (c : PhysicalRanks.Column) (h : tailBits a 0=b
   intro i
   refine forall_congr' fun z => forall_congr' fun u => ?_
   rw [turnEq c h z (by omega)]
-#print axioms alongEq
 end Rim
 end Seam
 end

@@ -33,6 +33,5 @@ theorem tail_price (R m g k i t : ℕ) (c : ℤ) (legal : ∀ j < k, 8*j < c.toN
   rw [falling_eq,show min 7 (i+t) - min 7 i = min t (7-i)-0 by omega]
   exact h
 
-#print axioms tail_price
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

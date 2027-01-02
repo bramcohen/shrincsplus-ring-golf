@@ -58,6 +58,5 @@ theorem groupTerminal (hu : Width u) (hw : (w.site 0).val < u)
   rw [l] at two bb
   exact darkOld (old j) ((sz j).trans (sv j)) (nz j) (fun x hx => (mm x (sz j hx)).1)
     (darkOld one (sz j) (nz j) bb two)
-#print axioms groupTerminal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

@@ -55,7 +55,6 @@ theorem resolved_size (plan : admissibleStops k x y a r) (h : takes k x y a d ac
   rw [←resolved_live plan h res survive,Action.nextLive,card_union_of_disjoint new,
     card_union_of_disjoint old,res.size,Action.joiners_card,joined]
 
-#print axioms resolved_size
 end Ranked
 end StopCover
 end

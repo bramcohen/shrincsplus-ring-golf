@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 abbrev FinishTrace := ℕ → ℕ → ℕ → ℕ → ℚ
 
 def finishRoll (g : H → Status) (u k : ℕ) (b : Fin 11) (m : Mask) (V : FinishTrace) :=
@@ -92,8 +91,6 @@ theorem finishBound (hu : Width u) (b : Fin 11) (h : Well b.val g) (m : Mask) (k
   · exact le_max_left ..
   exact le_rfl
 
-
-#print axioms finishBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

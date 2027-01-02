@@ -24,5 +24,4 @@ theorem all_masks (n : ℕ) : (range (2^n)).image (mask n) = (range n).powerset 
     mem_powerset.mpr (filter_subset _ _)) ?_
   rw [card_image_of_injOn (unique_mask n),card_range,card_powerset,card_range]
 
-#print axioms all_masks
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

@@ -40,6 +40,5 @@ theorem swapEqual (tr : g ∈ Cover.triples) (ts : t.val=i+1+(g.get p).1)
   have original : Function.update B (f p) (b (f p))=b := by simp [B]
   rw [original] at w a
   exact ⟨⟨a.1,w⟩,a.2⟩
-#print axioms swapEqual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

@@ -75,6 +75,5 @@ theorem fixed_rate (safe : pg.Safe L) (i : Fin n) (W : Segment i sz K → ℚ)
   have z := a1.symm.le.trans (e.trans a2.le)
   exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr
     (sum_nonneg (fun j _ => mul_nonneg ((μ).pos j) (h _))))).mp z)
-#print axioms fixed_rate
 end
 end Uniform2754.Compiler.Tape

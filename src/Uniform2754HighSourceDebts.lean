@@ -61,6 +61,5 @@ theorem advance_iff {t : ℕ} (ht : t<44)
     · exact .inr g
     exact .inl (rest _ (mem_insert_self _ _) (.inr g))
 
-#print axioms advance_iff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Debt

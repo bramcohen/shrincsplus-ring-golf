@@ -96,8 +96,6 @@ theorem listed (c : Chart n k (j+1) (j+12) B) (h : c ∈ d.ledger s B) :
     ∃ x b,d.applied s B x b ∧ d.ordered s B x b c :=
   (BatchPlan.compact (d.applied s B) (d.ordered s B) (d.firstPrint s B)).choose_spec.2 c h
 
-#print axioms sameFirst
-#print axioms listed
 end Plan
 end AnyCut
 end Suffix

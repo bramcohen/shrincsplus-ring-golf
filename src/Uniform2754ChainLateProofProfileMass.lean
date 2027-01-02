@@ -51,6 +51,5 @@ theorem byProfile {h : ℕ} (hn : n ≤ 28) (hj : j < 46) (lo : 2 ≤ h) (hh : h
   price hn hj lo hh last c s v cover _ (fun d _ => fromParts s v label S mass all rates paid d)
     (fun d _ => sum_nonneg fun p hp =>
       mul_nonneg (nn p hp) (mul_nonneg (by norm_num) (p.quoteNN ..)))
-#print axioms byProfile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -49,6 +49,5 @@ theorem counts_ofKeys (column : ℕ → ℕ → ℚ)
     rw [show keys[keyIndex n key z]'(seen z hz) = key z from List.getElem_idxOf (seen z hz)]
     exact agree z hz m hm
 
-#print axioms counts_ofKeys
 end Bank
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

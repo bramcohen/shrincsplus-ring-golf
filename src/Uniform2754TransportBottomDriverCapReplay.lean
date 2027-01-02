@@ -31,7 +31,6 @@ theorem replay_cap (n L : ℕ) (t : Raw sz Bool) (es : History sz)
   dsimp only at h
   rw [public_prefix,public_prefix] at h
   exact h
-#print axioms replay_cap
 end Channel
 end
 end Uniform2754.Compiler

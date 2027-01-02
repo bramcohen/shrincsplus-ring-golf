@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 abbrev AtomTrace := Atom → Prop
 def unionTrace (x y : AtomTrace) := fun q => x q ∨ y q
 def reads (k : Fin 3) (j : ℕ) (r : Ticket) (x : AtomTrace) : Claims :=
@@ -100,7 +99,5 @@ theorem readsIff : enough j (reads k j r x) ↔ allGates k j r x := by
     fun i l h => (readLate k j r x i l h).mpr (post i l h),
     fun h => by simpa [reads,compileProbe] using last h⟩
 
-#print axioms joinedReports
-#print axioms readsIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

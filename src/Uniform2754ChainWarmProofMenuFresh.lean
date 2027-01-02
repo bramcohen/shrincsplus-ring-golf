@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -113,7 +108,6 @@ theorem cooked (R : Recipe) {V : ℕ → NOp} {x : Tickets}
       simp only [if_neg e]
       exact hx
 
-#print axioms cooked
 open Wide.History2754.Witness.Repeated
 
 theorem uniformSlot (t : Wide.Ticket) : slotUnits 2 t ≤ 4 := by
@@ -186,4 +180,3 @@ theorem final (q h : ℕ) (v : Mask) (big : Bool) : Above (finalRows q h v big) 
     simp only [if_neg g]
     exact tail _
 
-#print axioms final

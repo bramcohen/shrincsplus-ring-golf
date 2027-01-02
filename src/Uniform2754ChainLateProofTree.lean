@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def firstCoin (m : ℕ) : Bits (m+1) ≃ Bool × Bits m where
   toFun f := (f 0,fun i => f i.succ)
   invFun p := Fin.cons p.1 p.2
@@ -60,8 +59,6 @@ theorem passPath (A : Passage) (p : Path) (t m : ℕ)
     rw [tails]
     simpa [Reentry.read] using step
 
-#print axioms propagateEq
-#print axioms passPath
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -127,6 +124,5 @@ theorem routeUpper (x : Ticket) (v : Label k j) (hj : j < 44) :
     intro w
     exact le_of_eq (if_neg (fun m => no ⟨y w,m,root w⟩))
 
-#print axioms routeUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

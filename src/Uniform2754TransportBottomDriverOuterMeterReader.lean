@@ -78,7 +78,6 @@ theorem to_reader (route : Routed c ss U d f (config g) r H z tt) (safe : c.tree
   rw [Rat.cast_sum,ENNReal.ofReal_sum_of_nonneg
     (fun i _ => Rat.cast_nonneg.mpr (nonnegative U Q d z tt b i))]
   exact sum_le_sum (fun i _ => tick_pay c ss U d f (config g) r H z tt L route safe b i)
-#print axioms to_reader
 end Services
 end Joint
 end Outer

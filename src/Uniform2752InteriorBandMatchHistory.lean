@@ -37,6 +37,5 @@ theorem histories {H : ρ → ℚ} {P : ι → ℚ} (h : M.Hyp H P)
   exact prod_nonneg fun t _ =>
     mul_nonneg (h.κ0 t _) (prod_nonneg fun _ _ => edge_nonneg h _ _)
 
-#print axioms histories
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Assignment

@@ -52,6 +52,5 @@ theorem footprint_guard {w : Path} {S : Finset ℕ} {j : ℕ} {T : ℕ → Terms
   obtain ⟨s,_,h⟩ := mem_biUnion.mp hv
   exact pick_guard (live s.val s.property) (Fintype.mem_piFinset.mp mem s) h date off
 
-#print axioms footprint_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

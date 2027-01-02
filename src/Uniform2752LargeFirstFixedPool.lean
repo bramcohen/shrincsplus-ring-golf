@@ -88,6 +88,5 @@ theorem fixed_pool {q : ℕ} {I : Type} (p : Tariff) (k : Fin 3) (j : ℕ) (t : 
         (mul_nonneg front0 price0)
 
 end Tariff
-#print axioms Tariff.fixed_pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 omit [DecidableEq D] [DecidableEq F] in
 theorem joint (U : Finset D) (E F W : Type) [Fintype E] [Fintype F] [Fintype W]
     [DecidableEq E] [DecidableEq W] (r : ℕ) {w : N → ℚ} {z : N → ℕ}
@@ -33,7 +32,6 @@ theorem joint (U : Finset D) (E F W : Type) [Fintype E] [Fintype F] [Fintype W]
   rw [e,sum_filter]
   simp only [mul_ite,mul_zero,m]
 
-#print axioms joint
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

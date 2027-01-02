@@ -55,7 +55,6 @@ theorem departFee (tot : ∑ j,v j=1) (lo : 36 ≤ t) (hi : t<44)
   change (if stopped _ _ (stamp u) (pt u) then (1:ℚ) else 0)=_
   rw [z]
   split_ifs <;> rfl
-#print axioms departFee
 end Rim
 end Seam
 end

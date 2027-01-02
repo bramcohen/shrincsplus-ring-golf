@@ -94,6 +94,5 @@ theorem repriced (extra : Fin 3 → ℕ → ℚ)
   unfold current
   push_cast
   linarith only [e.cover,g,e.gapOK,e.skipOK,l]
-#print axioms repriced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -41,7 +41,6 @@ theorem wire_total (w : Path) (e j : ℕ) (b : Bool) (l f : ℕ) (T : ℕ → Te
   rw [empty,sum_empty]
   exact div_nonneg (Nat.cast_nonneg _) (by norm_num)
 
-#print axioms wire_total
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

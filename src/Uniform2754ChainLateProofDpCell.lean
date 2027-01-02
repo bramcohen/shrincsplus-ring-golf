@@ -35,7 +35,6 @@ theorem leaf_bound (U : Finset (Sample n j)) (b : Cell n j)
     exact ((sub d hd).2.2 t (Nat.lt_succ_of_le ht)).trans
       ((sub e he).2.2 t (Nat.lt_succ_of_le ht)).symm
 
-#print axioms leaf_bound
 end Ranked
 end StopCover
 end

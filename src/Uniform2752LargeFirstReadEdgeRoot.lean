@@ -33,8 +33,6 @@ theorem ordinary_rate (j : ℕ) (g : Bool) (v : Interval) :
   · ring
   simp only [Bool.false_eq_true,if_false,add_div,mul_div_assoc]
 
-#print axioms rootRate_nn
-#print axioms ordinary_rate
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

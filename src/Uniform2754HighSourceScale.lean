@@ -67,7 +67,5 @@ theorem lateOff {t : ℕ} (lo : 19≤t) (hi : t≤44) (s : Site) (o : Fin (Event
   have z : degreeScale k.val 19 = 1 := scaleLate k ⟨19,by decide⟩ le_rfl
   rw [z,mul_one_div] at h
   exact h
-#print axioms scaledOff
-#print axioms lateOff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

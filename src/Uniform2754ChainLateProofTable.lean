@@ -88,6 +88,5 @@ theorem tableBounds (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ)
         simpa only [sum_singleton,oneSlotCost,h,if_false,c] using z
     simpa only [rankCost,Nat.zero_le,filter_true,c] using
       tableProduct _ _ (slotNN j q) c cn up 11 0 rfl false
-#print axioms tableBounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

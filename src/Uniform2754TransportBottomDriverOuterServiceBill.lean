@@ -45,7 +45,6 @@ theorem averageCompare (S : Finset Table) (pick : Table → Exchange.Schedule Ce
   simp only [a] at b
   simp only [fair_ev]
   exact b
-#print axioms averageCompare
 end Services
 namespace Services
 variable {sz : Sizes} (c : Common sz) (ss : Place → Spec sz) (Q : ℕ)
@@ -89,7 +88,6 @@ theorem chargedBound (b R : Table) (k : Mask)
   simp only [RootGame.add,sum_add_distrib] at h
   rw [sum_sub_distrib,sub_le_iff_le_add]
   exact h.trans (add_le_add (joint_budget c ss b R k _ x hx lo hi) le_rfl)
-#print axioms chargedBound
 end Services
 end Joint
 end Outer

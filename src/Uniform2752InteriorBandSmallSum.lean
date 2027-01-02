@@ -10,7 +10,6 @@ set_option autoImplicit false
 
 variable {X : Type} [Fintype X] {k l : ℕ}
 
-
 def cost (w : X → ℚ) (edge : Fin l → X → ℚ) (p : Fin k → X) (e : Fin l ↪ Fin k) :=
   (∏ j, w (p j)) * ∏ i, edge i (p (e i))
 
@@ -39,7 +38,5 @@ theorem small_bound (w : X → ℚ) (edge : Fin l → X → ℚ)
   exact mul_le_mul_of_nonneg_left (mul_le_mul (pow_le_pow_left₀ sw freeCap _)
     namedLe (prod_nonneg fun i _ => sn i) (pow_nonneg (sw.trans freeCap) _)) (Nat.cast_nonneg _)
 
-#print axioms ordered_sum
-#print axioms small_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

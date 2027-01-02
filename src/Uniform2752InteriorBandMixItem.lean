@@ -43,6 +43,5 @@ theorem item {p : Pick i} {R : Finset Arc} (h : Deletes R p)
   have eq : R = p.1 := eq_of_subset_of_card_le sub (by omega)
   simp [eq]
 
-#print axioms item
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref.Prices

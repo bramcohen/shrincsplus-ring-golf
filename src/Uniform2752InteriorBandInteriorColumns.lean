@@ -48,5 +48,4 @@ theorem column (hi : i ≤ 8) (lo : 10 ≤ n) (dest : n = 10 → 1536 ≤ y ∧ 
   rw [not_nonempty_iff_eq_empty.mp h,sum_empty]
   exact mul_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num))) (mul_nonneg (rho_nonneg _) c0)
 
-#print axioms column
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

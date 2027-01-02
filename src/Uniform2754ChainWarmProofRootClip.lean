@@ -15,7 +15,6 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 
 open PhysicalSum.ChainRim.PackedRow
 
-
 namespace RootClip
 
 theorem liftHead (F : ℕ → ℚ) (a : ℚ) (n i : ℕ)
@@ -65,4 +64,3 @@ theorem fallbackRoot (unit u q k l : ℕ) (hq : q ≤ 28) (hl : l ≤ q) (hk : 0
     rw [rootMajor _ _ _ _ _ (by omega) hn (by omega),zero_mul]
   rfl
 
-#print axioms fallbackRoot

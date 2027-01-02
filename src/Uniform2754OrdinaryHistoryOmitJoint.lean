@@ -43,6 +43,5 @@ theorem omitJoint (hu : Width u) (h : domain b g) (un : unique g) (hq : Fintype.
   split
   · simpa using le a i t
   simpa using (cap a i t).trans (le_add_of_nonneg_left hE)
-#print axioms omitJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

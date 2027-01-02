@@ -95,7 +95,6 @@ theorem oneOutput (i : Fin n) :
   simp only [preservedAt,mark,unaffected c ss U t i _ i.val le_rfl,
     Function.update_self,←mul_sum,mul_div_assoc]
   exact mul_le_mul_of_nonneg_left (targetRate _) (intervalAt c ss U t i.val).1
-#print axioms oneOutput
 end Services
 end Joint
 end Outer

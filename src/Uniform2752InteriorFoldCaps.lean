@@ -101,10 +101,6 @@ theorem capsOfValid {q z : ℕ} (hq : Fintype.card H ≤ q) (v : valid q z) :
   have g := globalCap p hq v (46-s) (by omega)
   rwa [show 46-(46-s) = s by omega] at g
 
-#print axioms spanK
-#print axioms vacanciesK
-#print axioms window_eq
-#print axioms capsOfValid
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave
 
@@ -160,9 +156,6 @@ theorem coverage' (t : ℕ) (ht : t ≤ 36) (ok : Valid p w u v t) (un : Unres p
   rw [Wave.window_eq q z _ (by omega)]
   exact coverageK p w u v t ht ok un nD nO f hf hq (Wave.capsOfValid hq vz)
 
-#print axioms open_countK
-#print axioms coverageK
-#print axioms coverage'
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover
 
@@ -185,7 +178,5 @@ theorem digits_draw (z : Core k × Vector11 × Column × Event.Other k) :
     (Paths.splitRanks ((draw k).symm z).2).1 = z.2.1 :=
   congrArg (fun y => y.2.1) ((draw k).apply_symm_apply z)
 
-#print axioms dir_draw
-#print axioms digits_draw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

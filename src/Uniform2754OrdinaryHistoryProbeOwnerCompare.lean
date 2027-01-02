@@ -49,7 +49,6 @@ theorem cap {L R : List Cost} {K : List (ℚ × Cost)} (h : List.Forall₂ Cover
   rw [←commute order]
   exact (compare h lo i).2
 
-#print axioms cap
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

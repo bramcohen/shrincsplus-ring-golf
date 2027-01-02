@@ -39,7 +39,5 @@ theorem scaleRoom {p q u : ℚ} (source : p ≤ factor13^3 * q)
   refine source.trans ((mul_le_mul_of_nonneg_left leaf (pow_nonneg a 3)).trans ?_)
   rw [←mul_assoc]
   exact mul_le_mul_of_nonneg_right roundingRoom positive
-#print axioms roundUp
-#print axioms scaleRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

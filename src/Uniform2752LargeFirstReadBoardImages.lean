@@ -37,7 +37,6 @@ theorem large_image (hy : y ∈ D) {R : Finset Arc} (sub : R ⊆ y.1.toFinset) :
   obtain ⟨x,_,rfl⟩ := mem_image.mp hz
   exact mem_image.mpr ⟨⟨x.val,sub x.property⟩,mem_filter.mpr ⟨mem_univ _,x.property⟩,rfl⟩
 
-#print axioms large_image
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

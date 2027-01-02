@@ -42,7 +42,6 @@ theorem routed_member (hj : j < 44) {rebate : Bool} (yes : coherent e.val b s k 
     rw [prefix_evaluate past,outEq,hist,surv,desc.2.1,desc.1,←w.2.2.2]
     exact evaluate_schedule w.2.1 e.isLt coarse hp cont
 
-#print axioms routed_member
 end Ranked
 end StopCover
 end

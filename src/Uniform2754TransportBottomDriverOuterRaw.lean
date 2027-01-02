@@ -33,7 +33,6 @@ def imageEquiv {A B : Type} [Fintype A] [DecidableEq B] (f : A → B) (hi : Func
     · rintro ⟨q,h⟩
       obtain ⟨z,_,e⟩ := mem_image.mp h
       exact ⟨z,Subtype.ext e⟩
-#print axioms imageEquiv
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

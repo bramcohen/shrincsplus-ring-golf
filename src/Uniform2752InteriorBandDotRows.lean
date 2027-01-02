@@ -36,5 +36,4 @@ theorem sum_scan (g : ℕ → ℕ) (k : ℕ) :
   | succ k ih => rw [List.range_succ,List.foldl_append,List.foldl_cons,List.foldl_nil,
       sum_range_succ,ih]
 
-#print axioms dot_blocks
 end Uniform2752InteriorBandTransport

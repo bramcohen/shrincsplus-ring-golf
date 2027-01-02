@@ -54,7 +54,6 @@ theorem noGuard (e : Boundary) (time : 36+n=t+1+layer e)
   · exact side h
   · exact side h
   exact ender h
-#print axioms noGuard
 end Tree
 end Seam
 end

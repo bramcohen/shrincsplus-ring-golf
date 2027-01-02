@@ -49,8 +49,6 @@ theorem trace_mean (f : Run → ℚ) :
   intro r hr
   simp only [rows,band,mem_filter,surroundings_mem] at hr
   exact congrArg f (equivalent R c ss d r hr.2)
-#print axioms equivalent
-#print axioms trace_mean
 end Services
 end Joint
 end Outer

@@ -64,7 +64,6 @@ theorem group_le (p : Groups ν g A q L w amount) :
       (p.rewards j) (p.law j) (p.ready j)
   exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff (Rat.cast_nonneg.mpr all)).mp bound)
 
-#print axioms group_le
 end Split
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -76,8 +76,5 @@ theorem tape_schedule {q : ℕ} {p : Tapes (Fin q)} {w : Path} {t : Timeline}
   exact (notMem_erase _ _) mem
 
 end BoundaryFrame
-#print axioms BoundaryFrame.same_run
-#print axioms BoundaryFrame.forced_turn
-#print axioms BoundaryFrame.tape_schedule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

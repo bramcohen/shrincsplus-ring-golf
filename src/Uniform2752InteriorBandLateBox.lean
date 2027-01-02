@@ -47,5 +47,4 @@ theorem siblings (i h : ℕ) (x : ℤ) {A B : Term}
     (A ∩ B).card ≤ 1 :=
   overlap (boxes _ _ _ _ rfl A a) (boxes _ _ _ _ rfl B b)
 
-#print axioms siblings
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

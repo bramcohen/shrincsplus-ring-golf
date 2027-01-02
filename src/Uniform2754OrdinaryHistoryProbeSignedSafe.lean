@@ -58,7 +58,6 @@ theorem safe (dark : hit d=∅) (n : ℕ) : Safe hit d n := by
     rw [insert_erase hq] at e
     rw [←e] at h
     linarith
-#print axioms safe
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -64,9 +64,5 @@ theorem envelope_step (S : Finset ι) (rank : ι → ℕ) (y : ι) (f : ι → �
     · exact le_rfl
   · exact fun l h => if_pos h
 
-#print axioms credit_nn
-#print axioms credit_ge
-#print axioms credit_sum
-#print axioms envelope_step
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Replay

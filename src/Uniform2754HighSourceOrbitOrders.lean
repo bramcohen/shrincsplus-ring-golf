@@ -40,6 +40,5 @@ theorem coverOrders [DecidableEq (Wire L H c a d e)] (hits : Wire L H c a d e â†
     rw [ordersCard,same]
   Â· exact fun w => orderPos L _
   exact copies
-#print axioms coverOrders
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

@@ -49,7 +49,6 @@ theorem terminalBill {q : ℚ} (hq : 1≤q) (w : WindowPlan j i) (cut : j+12≤3
   refine (windowBill hq w P shapeOk).trans (sum_le_sum fun s u => ?_)
   apply mul_le_mul_of_nonneg_left _ (factorNN hq _ _ _)
   exact Cell.union cut (U s) (C s) _ (fun x b h => cov s (mem_powerset.mp u) x b h.1 h.2)
-#print axioms terminalBill
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

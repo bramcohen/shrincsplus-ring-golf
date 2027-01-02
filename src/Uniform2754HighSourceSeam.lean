@@ -42,7 +42,5 @@ theorem seamSend (p : f.atSite j u (1024+size j)) (q : f.atSite j v (size j))
   have r : (!(f.turnBit false))=f.turnBit true := by rw [←flipIn,Bool.not_not]
   rw [e.2.1,outward,r,flipIn]
   exact ⟨meetEdge p q,w,keepDigit t cut _ e⟩
-#print axioms seamVisit
-#print axioms seamSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

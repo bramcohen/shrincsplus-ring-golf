@@ -69,5 +69,4 @@ theorem ordered (zs : List Offer) (b c d : ℕ) :
       ring
     rw [polynomial,B,C,D,linear,linear,linear,chooseOrdered,ih,ih,ih,ih]
     ring
-#print axioms ordered
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

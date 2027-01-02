@@ -65,7 +65,6 @@ theorem triggered {w a : Path} (start : a.site 36≠w.site 36) {q : Probe}
       show (tick k).val=i-36 by dsimp [tick,k];omega,Sibling,←h]
     exact ⟨f,rfl⟩
 
-#print axioms triggered
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

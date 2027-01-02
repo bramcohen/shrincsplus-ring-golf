@@ -42,6 +42,5 @@ theorem agrees (copied : Installed w a u draw s pg d U)
   rw [consistent q c key,copied i c idx]
   simp [taped,e,i.isLt,gate,use]
 
-#print axioms agrees
 end
 end Uniform2754.Compiler.Tape

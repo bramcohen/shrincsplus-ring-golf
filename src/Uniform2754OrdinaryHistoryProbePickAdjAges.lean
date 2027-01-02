@@ -14,7 +14,6 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 theorem nextDark {w k i r : ℕ} {m : Bool} (recent : b-w ≤ 1) :
     (Status.released w k r m).rate u b i=0 := by simp [Status.rate,enter,recent]
 
@@ -38,8 +37,6 @@ theorem oldGuard {w k r : ℕ} {m : Bool} (old : w ≤ 7) :
   simp [Status.guardRate,Paired.guard,show ¬ 11-w ≤ 1 by omega,show 11-w ≠ 2 by omega,
     show 11-w ≠ 3 by omega]
 
-#print axioms twoLate
-#print axioms oldGuard
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

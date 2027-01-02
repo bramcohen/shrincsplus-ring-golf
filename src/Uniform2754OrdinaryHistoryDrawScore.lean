@@ -47,6 +47,5 @@ theorem scoreInput (hu : Width u) (hw : (w.site 0).val < u)
   exact reachInput (d:=d) (D:=allowed far j n) hu hw old ((filter_subset _ _).trans sub)
     small (fun a ha => (mem_filter.mp ha).2) o (fun t ht a ha => hit t ht a (mem_filter.mp ha).1)
 
-#print axioms scoreInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

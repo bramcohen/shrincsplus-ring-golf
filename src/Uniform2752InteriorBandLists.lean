@@ -77,7 +77,6 @@ theorem bound (h : L.model.Hyp H P) (a1 : ∀ i, 1 ≤ a i) (W U : Finset ι)
   unfold m
   exact le_of_eq (by ring)
 
-#print axioms bound
 end Lists
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

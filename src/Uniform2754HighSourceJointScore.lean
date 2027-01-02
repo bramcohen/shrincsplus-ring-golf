@@ -9,8 +9,6 @@ def score (u : Joint.Query) (p : ℕ → ℚ) (P : Grid) :=
     ∑ d ∈ range (u.total-f+1),
       ((u.total-f).descFactorial d : ℚ) / 2048^d * priceAt P u.grant u.lag u.floorAge f d
 
-
-
 theorem priceNN {P : Grid} (ok : Joint.valid P) {x : Grant} (hx : x.ok) (lag r f d : ℕ) :
     0 ≤ priceAt P x lag r f d := by
   have a := priceMono (P:=fun _ _ _ _ => 0) x hx lag r f d (fun h y i j _ => ok h y i j)
@@ -52,6 +50,5 @@ theorem roundedScore (u : Joint.Query) (hu : u.grant.ok) {p q : ℕ → ℚ} {P 
   have a := scoreMono u hu (P:=P) (G:=Joint.scale (factor13^2) G) pp va pq pg
   rw [scaledScore,←pow_succ'] at a
   exact a
-#print axioms roundedScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

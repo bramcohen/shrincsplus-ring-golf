@@ -55,7 +55,5 @@ theorem observed_search_law {x : K × Coord → Label}
     (s.covers base fallback f _) T (w.concrete T base p h s fallback f)
     (fun _ _ => rfl) hx
 
-#print axioms observed_reads
-#print axioms observed_search_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

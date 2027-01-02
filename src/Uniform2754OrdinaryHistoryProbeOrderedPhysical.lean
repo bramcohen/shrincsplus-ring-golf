@@ -43,7 +43,6 @@ theorem physicalNewton (need : ∀ t,∀ q ∈ S t,required q) (tot : ∑ j,v j=
     commonRates rates (diff f) (fun _ _ => le_rfl)
   exact h.trans (Pool.positiveBound e A rates small f F exactValues)
 
-#print axioms physicalNewton
 end Center
 end Seam
 end

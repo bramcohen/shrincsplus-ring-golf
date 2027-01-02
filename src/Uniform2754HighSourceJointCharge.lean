@@ -70,6 +70,5 @@ theorem singleBound {lag i j l u : ℕ} {a : Stop} (e : suitable P lag i j l u a
     refine ⟨⟨probNN _,probNN _,probNN _⟩,w,?_⟩
     rw [adm,if_pos a]
     exact ⟨_,_,b,h⟩
-#print axioms singleBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

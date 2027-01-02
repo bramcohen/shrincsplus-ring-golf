@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {n : ℕ}
 
 abbrev Roster (n : ℕ) := Bucket n × Ticket
@@ -48,7 +47,5 @@ theorem panelProduct (F : ∀ i,Panel n i → ℚ) :
   rw [prod_div_distrib,Fintype.prod_sum F]
   simp only [Panels,Fintype.card_pi,Nat.cast_prod]
 
-#print axioms panelProduct
-#print axioms panelAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

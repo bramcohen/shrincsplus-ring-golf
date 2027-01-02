@@ -72,7 +72,6 @@ theorem Checked.value_bound (h : p.Checked inputs J v e) {x : ℕ}
     (eval : inputs.roundedValue = some x) : p.amount inputs.blocks.length ≤ x :=
   h.exact_bound.trans (inputs.rounded recur eval)
 
-#print axioms Checked.value_bound
 end Program
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

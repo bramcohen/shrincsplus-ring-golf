@@ -47,6 +47,5 @@ theorem long_mass (d : Menu) (i : ℕ) (f : GroupKey → ℕ → ℚ) (T : Finse
   rw [← e]
   exact ⟨(Nat.add_sub_cancel _ _).symm,rfl,rfl,rfl⟩
 
-#print axioms long_mass
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

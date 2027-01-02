@@ -50,6 +50,5 @@ theorem terminal (kg : evalWithAnswerFn h (pg .keygen sk) = some pk)
   dsimp only [real]
   rw [walk_done pg sk h p _ [] (fun _ => false) (Q-2) (n.trans (by omega)),ok,List.append_nil]
 
-#print axioms terminal
 end
 end Uniform2754.Compiler

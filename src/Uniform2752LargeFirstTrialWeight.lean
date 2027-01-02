@@ -56,7 +56,5 @@ theorem near_trials (a : Fin 6) (e : Bool) (l : Fin q)
     rw [eq]
   rfl
 
-#print axioms zero_trials
-#print axioms near_trials
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

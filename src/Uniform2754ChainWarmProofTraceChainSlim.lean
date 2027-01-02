@@ -100,4 +100,3 @@ theorem panelStep (D : Books) (q u n late : ℕ) (W : ℕ → Occupancy)
   rw [←add_assoc]
   exact (hr.2 k).trans (Nat.add_le_add_right (Nat.add_le_add_right h _) _)
 
-#print axioms panelStep

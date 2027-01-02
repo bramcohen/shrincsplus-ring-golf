@@ -54,7 +54,5 @@ theorem cheapRawBound (k : ℕ) (hz : 1 ≤ z)
     split <;> trivial
   exact rootsUnique _
 
-#print axioms cheapRawBound
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

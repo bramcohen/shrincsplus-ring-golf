@@ -53,7 +53,5 @@ theorem guard_sum {C : List H} (g : Contacts.Guard a b) :
     1 ≤ ∑ x : InjTuple 4 H, orderMass (guardMin a b C) x :=
   order_sum _ (guardMin_card a b g).2
 
-#print axioms guardMin_card
-#print axioms guard_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint

@@ -30,8 +30,6 @@ theorem coeff_le_eval_one (p : Polynomial Nat) (m : Nat) : p.coeff m ≤ p.eval 
   · rw [coeff_eq_zero_of_natDegree_lt (by omega)]
     exact Nat.zero_le _
 
-#print axioms coeff_le_eval_one
-
 theorem evalL_range (B : Nat) :
     ∀ (n : Nat) (f : Nat → Nat),
       WarmCore.Bits.evalL B ((List.range n).map f) = ∑ i ∈ Finset.range n, f i * B ^ i := by
@@ -51,13 +49,9 @@ theorem evalL_range (B : Nat) :
     intro i _
     ring
 
-#print axioms evalL_range
-
 theorem eval_eq_evalL (p : Polynomial Nat) (B : Nat) :
     p.eval B = WarmCore.Bits.evalL B ((List.range (p.natDegree + 1)).map p.coeff) := by
   rw [evalL_range, eval_eq_sum_range]
-
-#print axioms eval_eq_evalL
 
 theorem part_eval_coeff (p : Polynomial Nat) (m : Nat) (h : p.eval 1 < 2 ^ 1024) :
     WarmCore.Bits.part 1024 (p.eval (2 ^ 1024)) m = p.coeff m := by
@@ -70,15 +64,11 @@ theorem part_eval_coeff (p : Polynomial Nat) (m : Nat) (h : p.eval 1 < 2 ^ 1024)
     obtain ⟨j, _, rfl⟩ := List.mem_map.1 hc
     exact lt_of_le_of_lt (coeff_le_eval_one p j) h
 
-#print axioms part_eval_coeff
-
 theorem foldAge_part_coeff (W : Occupancy) (q a b k i g F G m : Nat)
     (h : foldAge W q a b 1 k i g F G < 2 ^ 1024) :
     WarmCore.Bits.part 1024 (foldAge W q a b (2 ^ 1024) k i g F G) m
       = (foldPoly W q a b k i g F G).coeff m := by
   rw [foldAge_eq_eval] at h ⊢
   exact part_eval_coeff _ m h
-
-#print axioms foldAge_part_coeff
 
 end WarmCore.Intake.Light

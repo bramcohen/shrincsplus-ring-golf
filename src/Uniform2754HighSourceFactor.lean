@@ -40,6 +40,5 @@ theorem mixMoment {D : Type} [Fintype D] (n j : ℕ) (p c : D → ℚ) :
   rw [sum_congr rfl one,sum_const,nsmul_eq_mul,card_powersetCard,card_univ,Fintype.card_fin,
     Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul]
   ring
-#print axioms mixMoment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -48,7 +48,6 @@ theorem allDraws (v : Vector11 → ℚ)
     size g L h all r part (R B r) (proof B r hr)
   simpa only [Fintype.card_coe,card_compl] using h0
 
-#print axioms allDraws
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

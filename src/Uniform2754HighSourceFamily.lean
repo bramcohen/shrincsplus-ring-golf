@@ -63,6 +63,5 @@ theorem historyFamily (k : Fin 3) (n i h : ℕ) (hh : h≤11) (last : i+h≤44) 
     obtain ⟨a,m,z⟩ := cover x b t
     exact ⟨a,m,t.1,z⟩
   exact fun x a _ => (v x a).complete hh last
-#print axioms historyFamily
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

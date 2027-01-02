@@ -34,6 +34,5 @@ def assemble (routes : supply k i hn hi y W early) :
     intro j
     exact (activeBill k i hn hi y early s x b v z h (W j).u (W j).C
       (actual k i hi y (W j) x v) (F j)).mpr (q j)
-#print axioms assemble
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

@@ -45,6 +45,5 @@ theorem run_apart (a b : Runs t c) (diff : a ≠ b) (eq : name a = name b) :
   · exact Or.inl (p.run_precedes k t r S c labels x y fallback v ok a b diff eq le)
   exact Or.inr (p.run_precedes k t r S c labels x y fallback v ok b a diff.symm eq.symm le)
 
-#print axioms run_apart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

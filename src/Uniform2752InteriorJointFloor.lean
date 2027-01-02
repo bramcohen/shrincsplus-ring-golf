@@ -93,7 +93,5 @@ theorem lowerDate {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ} {p : In
     rw [← marking] at steps
     exact .first ad atB nd hf fst hc r0 cap steps (fun x => (le x).2.trans (up x))
 
-#print axioms quoteFloor
-#print axioms lowerDate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

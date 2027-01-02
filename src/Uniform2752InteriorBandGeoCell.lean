@@ -41,5 +41,4 @@ theorem witness {z : ℤ} (lo : 0 ≤ z) (hi : z < 256) (h : f.blocked p (t+2) 8
   rw [cast]
   exact c
 
-#print axioms witness
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

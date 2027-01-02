@@ -71,4 +71,3 @@ theorem replayMatrix {q k R : ℕ} {V : Quote} {data bound : ℕ → ℕ}
   rw [weightsEq safe] at fits
   exact direct q k V w R fits j hj
 
-#print axioms replayMatrix

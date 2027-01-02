@@ -81,11 +81,5 @@ theorem pair_mem (fields : DrawBounds F) (offset : Bucket q → Ticket → Fin q
   rw [init,← (mem_filter.mp mem).2,eq]
   exact (fields a r event).1
 
-#print axioms flag_fill
-#print axioms trace_fill
-#print axioms support_fields
-#print axioms final_change
-#print axioms terminal_good
-#print axioms pair_mem
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

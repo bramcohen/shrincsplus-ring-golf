@@ -79,7 +79,6 @@ theorem guess_eq :
   rw [guesses,input,expense,z.get_eq T out h,z.get_eq T out h]
   exact add_sub_cancel_right _ _
 
-#print axioms guess_eq
 end Config
 end
 end Uniform2754.Compiler.Tape

@@ -74,6 +74,4 @@ theorem blockWeight (M : MaskIn) (T : Nat → List Atom) (w c m : Nat)
   apply Nat.le_of_eq
   rw [Nat.mul_pow 4 (16*M.n) m, Nat.pow_add, Nat.pow_add]
   ac_rfl
-#print axioms blockWeight
-#print axioms blockEval
 end Uniform2752InteriorBandCore.Exact

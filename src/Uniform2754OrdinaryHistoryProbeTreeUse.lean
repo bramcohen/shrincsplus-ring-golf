@@ -40,7 +40,6 @@ theorem seamUse (tot : ∑ j,v j=1) (lo : 36≤t) (hi : t<44)
       Nat.cast_ofNat,Nat.cast_pow]
     rw [mul_comm (1020:ℚ),mul_one,div_self (by positivity)]
   simp [z]
-#print axioms seamUse
 end Tree
 end Seam
 end

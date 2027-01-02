@@ -49,8 +49,6 @@ theorem early_of_reaches {s : ℕ} {v : Interval} {g : Bool}
   have low := active.1
   cases g <;> simp at low guard <;> omega
 
-#print axioms window_zero
-#print axioms early_of_reaches
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

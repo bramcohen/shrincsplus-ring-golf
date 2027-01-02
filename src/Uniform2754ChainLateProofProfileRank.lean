@@ -47,6 +47,5 @@ theorem Profile.ofCounts {p : Profile} {v : Population k n j x}
       · exact le_of_not_gt fun gt => m ((rank v.base a 2 gt).trans_le mid)
       next r => exact le_of_not_gt fun gt => r ((rank v.base a 1 gt).trans_le recent)
 
-#print axioms Profile.ofCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

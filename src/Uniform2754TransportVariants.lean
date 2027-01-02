@@ -71,6 +71,5 @@ theorem variants (base : ∀ x y, u.base x = u.base y)
   intro c _
   exact Slice.separate (w.family a u f covers b) (u:=w.family a u f covers c) (x:=y) (y:=z) hy hz (w.across a u base (f b) (f c) (covers b) (covers c) ne)
 
-#print axioms variants
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

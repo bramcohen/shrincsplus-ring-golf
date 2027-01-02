@@ -123,33 +123,4 @@ theorem checked25 : bill 25 := by unfold bill;decide +kernel
 theorem checked26 : bill 26 := by unfold bill;decide +kernel
 theorem checked27 : bill 27 := by unfold bill;decide +kernel
 theorem checked28 : bill 28 := by unfold bill;decide +kernel
-#print axioms checked0
-#print axioms checked1
-#print axioms checked2
-#print axioms checked3
-#print axioms checked4
-#print axioms checked5
-#print axioms checked6
-#print axioms checked7
-#print axioms checked8
-#print axioms checked9
-#print axioms checked10
-#print axioms checked11
-#print axioms checked12
-#print axioms checked13
-#print axioms checked14
-#print axioms checked15
-#print axioms checked16
-#print axioms checked17
-#print axioms checked18
-#print axioms checked19
-#print axioms checked20
-#print axioms checked21
-#print axioms checked22
-#print axioms checked23
-#print axioms checked24
-#print axioms checked25
-#print axioms checked26
-#print axioms checked27
-#print axioms checked28
 end WarmMini.Tail

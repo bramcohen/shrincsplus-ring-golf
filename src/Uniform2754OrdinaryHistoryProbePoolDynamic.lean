@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 namespace BidRow
 variable {X I N : Type} {p : X → Path} {w : Path} {q : Vector11}
 
@@ -71,7 +70,6 @@ theorem dynamic [Fintype N] [DecidableEq N] (v : Vector11 → ℚ)
   simp_rw [←samePrice v a L]
   exact z
 
-#print axioms dynamic
 end BidRow
 end Seam.Pool
 end

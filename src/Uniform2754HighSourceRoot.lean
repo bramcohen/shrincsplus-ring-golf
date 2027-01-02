@@ -105,6 +105,5 @@ theorem earlyPoint (t : ℕ) (lo : 1024 < Event.width k * 2^t) (hi : t≤44) (s 
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
   rw [div_le_div_iff₀ hpos (by norm_num : (0:ℚ)<2048),one_mul]
   exact_mod_cast h
-#print axioms earlyPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

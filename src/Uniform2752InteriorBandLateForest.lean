@@ -30,5 +30,4 @@ theorem relabel {X : Type} (k : Mark → X) (P : X → ℚ) (p : ℚ)
   rw [prod_image (inj A ha),← prod_const]
   exact prod_le_prod (fun a ha' => (pay A ha a ha').1) (fun a ha' => (pay A ha a ha').2)
 
-#print axioms relabel
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

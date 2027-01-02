@@ -110,7 +110,5 @@ theorem guard_bound (a : M → End) (b : End)
 
 end Witness
 
-#print axioms Witness.charge
-#print axioms Witness.guard_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

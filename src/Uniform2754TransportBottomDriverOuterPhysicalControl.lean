@@ -41,7 +41,6 @@ theorem same_abstract (decode : Query → Option (Salt × Message)) (es : Histor
     (z.substitute g).issued q U decode es m y = z.issued q U decode es m y := by
   exact fallback_sign (z.runtime q baseH (fun _ => y) decode) (z.rows baseH (fun _ => y)) U (fun _ : Fin q => 0)
     ((z.substitute g).runtime q baseH (fun _ => y) decode).fallback es m rfl
-#print axioms same_abstract
 end Services.Network
 end Joint
 end Outer

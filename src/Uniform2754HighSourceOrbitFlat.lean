@@ -28,7 +28,6 @@ theorem flatSeed {K k : ℕ} (big : K≤k) (A : List (ℚ × ℚ)) :
   | nil => simp [Signed.mix,cappedSeed,atSeed,if_neg (not_lt.mpr big)]
   | cons a L ih =>
     rw [Signed.mix,ih,dropPositive big L 1 (by decide),mul_zero,add_zero,List.map_cons,List.prod_cons]
-#print axioms flatSeed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
@@ -128,7 +127,6 @@ theorem rollFlat (K : ℕ) (big : K≤Fintype.card N) (tot : ∑ j,v j=1) (low :
     exact Blend.spinMass v tot low (L t) (f t x) (le t x)
   rw [sum_const,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (poolMass (C t)) gn
-#print axioms rollFlat
 end Center
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam

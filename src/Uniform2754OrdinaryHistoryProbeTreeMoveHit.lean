@@ -41,7 +41,6 @@ theorem moveHit (lo : 36 ≤ t) (hi : t<44) {u : ↥(entire w)}
     exact ⟨zs,jz,(p zs (selected hy jz)).mpr (Or.inl z)⟩
   obtain ⟨zs,jz,m⟩ := moveTrace lo hi free eq g ((memWords _ _).mp (selected hx g)) l z
   exact ⟨zs,jz,(p zs (selected hy jz)).mpr (Or.inr ⟨l,m⟩)⟩
-#print axioms moveHit
 end Tree
 end Seam
 end

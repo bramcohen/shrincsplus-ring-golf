@@ -82,9 +82,6 @@ theorem injective (sub : M ⊆ J) : Function.Injective (e.mon len M) := by
   subst j
   exact hj.symm
 
-#print axioms places
-#print axioms recover
-#print axioms injective
 end Encoding
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

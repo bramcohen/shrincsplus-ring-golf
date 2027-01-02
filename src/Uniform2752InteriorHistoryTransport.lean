@@ -81,9 +81,6 @@ theorem RankedFee.cut {R : Finset ρ} {r fee : ℚ} {d : ι → ℚ}
       · simp [edge,prune,ly]
   rw [prod_eq_zero hy zero,mul_zero]
 
-#print axioms Hyp.prune
-#print axioms prune_delta
-#print axioms RankedFee.cut
 end
 
 /-! Apply the staged elimination directly to a history sum. The falling
@@ -111,7 +108,6 @@ theorem RankedFee.sweep (pay : M.RankedFee v R r fee direct) (h : M.Hyp H P)
     (fun cv hc => number _ (mem_filter.mp hc).2.1.1)
     (fun cv hc => cap _ (mem_filter.mp hc).2.1.1) (pay c ok)
 
-#print axioms RankedFee.sweep
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
 
@@ -151,8 +147,6 @@ theorem payment_cut {D : Finset Slot} {triple : Bool} {fee r : ℚ}
       (fun y => f.quote triple (L.atSite y)) := pay
   exact original.cut live _ (first_window eq)
 
-#print axioms first_window
-#print axioms payment_cut
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame
 
@@ -217,8 +211,5 @@ theorem live_budget {A R : Finset Slot} (left : ∀ t ∈ A, t < L.first)
   have inc := (ordinary_transport left right y).trans transport
   linarith only [fee,inc,site_bill pos v s b flag z live]
 
-#print axioms split_fee
-#print axioms ordinary_transport
-#print axioms live_budget
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame

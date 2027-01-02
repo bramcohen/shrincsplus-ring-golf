@@ -169,5 +169,4 @@ theorem forecast (n : ℕ) (lo : 3 ≤ n) (hi : n ≤ 28) :
   · exact forecast28
 
 def gapLimit (n t : ℕ) := if t = 46 then 0 else Wave.allowance (digits n) (45-t)
-#print axioms forecast
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

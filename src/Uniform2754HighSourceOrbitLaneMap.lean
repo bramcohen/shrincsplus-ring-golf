@@ -40,7 +40,5 @@ theorem laneMap : (∑ x : LaneTag w p,byLabel endBlock w p z x)=Rolling.lane en
   rw [Fintype.sum_sigma,←Fin.sum_univ_eq_sum_range]
   refine sum_congr rfl fun s _ => ?_
   exact channelSum endBlock w p z j.val r.val s.val
-#print axioms channelSum
-#print axioms laneMap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

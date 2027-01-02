@@ -55,6 +55,5 @@ theorem valid_rows
   intro i hi
   exact row_safe age src endSite fallback labels date near geom i (ordinary i hi) (safe i hi)
 
-#print axioms valid_rows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

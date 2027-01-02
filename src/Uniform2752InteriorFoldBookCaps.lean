@@ -60,7 +60,6 @@ theorem bookCaps_caps {q z u d : ℕ} (p : Tapes (Fin q)) (v : valid q z)
   rename_i n46 n45
   exact le_min (le_min (zc (by omega)) (uc (by omega))) (dc (by omega))
 
-#print axioms bookCaps_caps
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave
 
@@ -81,7 +80,6 @@ theorem coverageBook {q z u d : ℕ} (p : Tapes (Fin q)) (w : Path) (uu : Fin q 
   coverageK p w uu v t ht ok un nD nO f hf (Fintype.card_fin q).le
     (Wave.bookCaps_caps p vz book)
 
-#print axioms coverageBook
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover
 

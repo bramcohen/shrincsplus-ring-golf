@@ -58,6 +58,5 @@ theorem advanceNN (e : Bool) {w : Block} (v : w.valid) (p z : Census) (j l : ℕ
   split
   · exact localNN e v _
   exact le_rfl
-#print axioms conservation
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

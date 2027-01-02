@@ -86,8 +86,5 @@ theorem estimated26 (choose : Guide) {x y : ℚ}
     (by linarith only [otherEstimate,rest])
   linarith only [h]
 
-#print axioms unitSum
-#print axioms otherEstimate
-#print axioms estimated26
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

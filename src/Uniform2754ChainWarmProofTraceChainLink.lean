@@ -113,4 +113,3 @@ theorem retained (u q early late : ℕ) (W : ℕ → Occupancy) (V : Prices)
     rw [Fast.run,e,nextW]
     exact res.1
 
-#print axioms retained

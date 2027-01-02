@@ -54,5 +54,4 @@ theorem final_eq (j pi ph pz : ℕ) (h : Hist) (hl : h.liveMasks.length ≤ h.li
   rw [full_thin _ _ hl]
   rfl
 
-#print axioms final_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

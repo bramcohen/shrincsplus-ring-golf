@@ -40,7 +40,6 @@ theorem dualExtension (sub : T ⊆ S) {k : ℕ} (small : T.card ≤ k) (fits : k
   · exact paid j t
   exact (ordinary j (us uj) t).trans (by norm_num)
 
-#print axioms dualExtension
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

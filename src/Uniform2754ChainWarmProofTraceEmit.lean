@@ -76,4 +76,3 @@ theorem posted (P : Shelf) (unit u p d scale q : ℕ) (K : PolicyRow)
   obtain ⟨hb,hp⟩ := mem_sigma.mp he
   exact (Nat.lt_succ_iff.mp (mem_range.mp (mem_product.mp hp).2)).trans (size _ hb)
 
-#print axioms posted

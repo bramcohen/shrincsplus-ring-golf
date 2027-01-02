@@ -27,8 +27,6 @@ theorem accumulate_eq_sum (f : Nat → Nat) (n : Nat) :
   | zero => simp [accumulate]
   | succ n ih => simp [accumulate, ih, Finset.sum_range_succ]
 
-#print axioms accumulate_eq_sum
-
 noncomputable def foldPoly (W : Occupancy) (q a b k i g F G : Nat) : Polynomial Nat :=
   ∑ c ∈ Finset.range (q - (k + i + g) + 1), ∑ C ∈ Finset.range (min c 1 + 1),
     Polynomial.C (W k i g c F G C * a ^ c) *
@@ -47,8 +45,6 @@ theorem foldAge_eq_eval (W : Occupancy) (q a b R k i g F G : Nat) :
   simp only [eval_mul, eval_C, eval_pow, eval_add, eval_one, eval_X, eval_ofNat]
   ring
 
-#print axioms foldAge_eq_eval
-
 theorem foldPoly_coeff_mono (W W' : Occupancy)
     (hW : ∀ k i g c F G C, W k i g c F G C ≤ W' k i g c F G C)
     (q a b k i g F G m : Nat) :
@@ -62,7 +58,5 @@ theorem foldPoly_coeff_mono (W W' : Occupancy)
   intro C _
   rw [coeff_C_mul, coeff_C_mul]
   exact Nat.mul_le_mul (Nat.mul_le_mul (hW _ _ _ _ _ _ _) (Nat.le_refl _)) (Nat.le_refl _)
-
-#print axioms foldPoly_coeff_mono
 
 end WarmCore.Intake.Light

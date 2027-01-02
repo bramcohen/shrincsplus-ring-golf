@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -94,8 +89,6 @@ theorem splitBridge {h k a d n : ℕ} (hd : h+n ≤ d)
   rw [mem_range] at hm hn
   rw [jumpClosed _ _ ht,if_neg (by omega),mul_zero]
 
-#print axioms splitBridge
-
 def mode (z h k : ℕ) : Move :=
   let i := (z >>> (2*(k-1))) % 4
   if i=1 then .draw else if i=2 then .split ((k+h-1)/h) else .stop
@@ -141,4 +134,3 @@ theorem realizeRow {z h a : ℕ} {M : WarmMini.Draw} {lower : WarmMini.Row}
       exact splitBridge (by omega) down ht before
     simp only [if_neg h2,hw]
 
-#print axioms realizeRow

@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -59,6 +58,5 @@ theorem avg_put (f : Tape (n+1) → ℝ≥0∞) :
 
 theorem avg_plus (μ : Law (Tape n)) (a : ℝ≥0∞) (f : Tape n → ℝ≥0∞) :
     avg μ (fun t => a + f t) = a + avg μ f := by rw [avg_add,avg_const]
-#print axioms avg_put
 end
 end Uniform2754.Compiler.Tape

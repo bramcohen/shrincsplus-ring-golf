@@ -72,7 +72,6 @@ theorem total (z : Scale) (lo : 29 ≤ n) (hi : n ≤ 73)
   rw [←averageSum]
   exact avgMono fun x => bucketUnion _ W (fun c => c.row f g m x) _
     (cov x) (fun _ _ => le_rfl)
-#print axioms total
 end Chart
 end AnyCut
 end Suffix

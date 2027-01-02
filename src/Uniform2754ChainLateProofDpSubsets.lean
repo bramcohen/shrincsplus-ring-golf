@@ -45,6 +45,5 @@ theorem labeled_stepOp (A : ℕ → Finset (Fin n)) (C : Finset (Fin n))
   unfold evaluate evaluateSet resultMasks
   rw [live,d]
 
-#print axioms labeled_stepOp
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

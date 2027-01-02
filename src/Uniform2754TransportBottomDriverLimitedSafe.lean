@@ -46,6 +46,5 @@ theorem safe_play (p : Play sz) (L i : ℕ) (log : SigningLog sz) :
 
 theorem limited_safe : (compile pg (limited adv) tp pk).Safe LIFETIME :=
   safe_play pg tp pk (adv pk) LIFETIME 0 []
-#print axioms limited_safe
 end
 end Uniform2754.Compiler

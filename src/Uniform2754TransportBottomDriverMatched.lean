@@ -61,7 +61,6 @@ def prefixOf (h : Salt × Message → Option Answer) (s : Message → Option (Sa
 theorem prefix_succ (h : Salt × Message → Option Answer) (s : Message → Option (Salt × Answer)) (n : ℕ) :
     c.prefixOf x decode h s (n+1) = c.step x decode h s (c.prefixOf x decode h s n) := rfl
 
-#print axioms prefix_succ
 end Channel
 end
 end Uniform2754.Compiler

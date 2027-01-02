@@ -50,6 +50,4 @@ theorem step_nn (hr : ∀ t d v, 0 ≤ rate t d v) (hp : ∀ l r t b, 0 ≤ pric
   rw [←step_zero n j t coarse h rate price]
   exact step_mono _ _ _ _ _ hr hp nf
 
-#print axioms step_mono
-#print axioms step_nn
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -85,9 +85,6 @@ theorem found (q : Query) (p : Place) (hp : locate q = p)
     rfl
   rename_i r
   exact (r ⟨y,h⟩).elim
-#print axioms Run.peek_eq
-#print axioms observed
-#print axioms found
 end Services
 end Joint
 end Outer

@@ -85,7 +85,6 @@ theorem refineMass {I : Type} (k : Fin 3) (hn : 0 < n) (hj : j < 44) (hp : p ∈
     rw [average_sum U (fun t x => avg (price t x))]
     exact sum_le_sum fun t ht => budget t (mem_filter.mp ht).1
 
-#print axioms refineMass
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

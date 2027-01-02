@@ -45,7 +45,6 @@ theorem resolved_code {d : Fin j} {act : Action n} {pend : Bool} {m : ℕ} {S J 
       exact (mem_filter.mp (mem_sdiff.mp hi).1).2.2
     · exact takes_joiners plan h
 
-#print axioms resolved_code
 end Ranked
 end StopCover
 end

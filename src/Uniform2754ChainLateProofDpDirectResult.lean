@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 2400000
 namespace StopCover
 
-
 def directLaneTurn (c center hit : Bool) := if center = hit then !c else c
 
 def directPoint (s : Site) (c center : Bool) := if center then s else alternate s (!c)
@@ -55,8 +54,6 @@ theorem direct_result {k : Fin 3} {x y : Ticket} {t : ℕ} {hit : Bool} (j : ℕ
   cases b <;> cases c <;> cases center <;> cases hit <;>
     norm_num [directGap,directLaneTurn,shift,releaseFee]
 
-#print axioms direct_direction
-#print axioms direct_result
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

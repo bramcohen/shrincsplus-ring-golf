@@ -46,11 +46,8 @@ set_option maxRecDepth 950
 variable (g : _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 set_option maxHeartbeats 500000
 
-
 def sampled (es : _root_.Uniform2754.Compiler.History z.sz) (k : Query) (y : Option _root_.Alias29.Digest.Answer) :=
   takeAt (frame k) b y (z.fallback.digest es k y)
-
-
 
 variable (G : FibTab → _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 def respects := ∀ (i j : FibTab) s l k, frame k = some (s,l) → ∀ es y, i ((s,l),y) = j ((s,l),y) → G i es k y = G j es k y
@@ -67,7 +64,6 @@ theorem adapted_public (hp : respects z G) : Public (fun i => altChannel z Q U d
   diverse ((z.machine (Q-2) U).channels U Q d)
     (fun i => (((z.substitute (G i)).machine (Q-2) U).channels U Q d))
     (fun i j s l k h es _ y he => hp i j s l k h es y he)
-#print axioms adapted_public
 
 end Fresh
 end

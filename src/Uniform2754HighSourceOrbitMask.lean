@@ -126,7 +126,6 @@ theorem weighted (i : ℕ) (hi : i<44) (W : Fin n → Ticket → ℚ) :
   rw [←calculate,←calculate]
   unfold avg
   rw [sum_sub_distrib,sub_div]
-#print axioms weighted
 end PriorMask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
@@ -222,7 +221,5 @@ theorem factorBudget (p : ℕ → ℚ) (x : Bucket 3)
   dsimp only at q ⊢
   rw [←mixture k y i hi] at q
   exact q
-#print axioms testCount
-#print axioms factorBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

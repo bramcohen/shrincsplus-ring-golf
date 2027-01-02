@@ -36,7 +36,6 @@ theorem power_volume :
   simp only [block_volume,Nat.cast_mul,Nat.cast_prod,prod_mul_distrib,Runs,Entries,Extras,Fixed,
     Fintype.prod_sum_type,Fintype.prod_sigma,mul_assoc]
 
-#print axioms power_volume
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

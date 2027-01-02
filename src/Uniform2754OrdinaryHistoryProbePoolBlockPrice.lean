@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance pricesProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {α : Type} (w : List Bool → Path) (t A : ℕ)
     (Z : List Bool → Rim.Span → Family α) (T : RimArithmetic.Rates)
@@ -51,7 +50,6 @@ theorem blockPrices (lo : 36≤t) (hi : t+4≤44)
       (((A:ℚ)-m.count)/256+B.active a+primary p (digitsLast i.val) (B.center a)/256)^h)
   ring
 
-#print axioms blockPrices
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

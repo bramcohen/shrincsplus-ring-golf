@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Paired Reentry.Paired.Forest Paths
 
 theorem trafficTransfer (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : Fin n → ℕ)
@@ -20,8 +19,6 @@ theorem trafficTransfer (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : F
   refine le_trans ?_ (tableStep _ _ b u).ge
   exact sum_le_sum_of_subset_of_nonneg (trafficSandwich k x y j r b u).1
     (fun d _ _ => mul_nonneg (slotNN _ _ _ _) (nonnegTable _ _ (slotNN _ _) _ _))
-
-
 
 def trafficCost (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (p : Profile) (r : Fin n → ℕ) :=
   if h : r ∈ freeEnds k x y j p then
@@ -81,6 +78,5 @@ theorem trafficMultiset (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
   apply countPrice n h m _ (nn x h) _ _ _ (up x)
   intro v
   exact div_nonneg (sum_nonneg (fun y _ => Nat.cast_nonneg _)) (Nat.cast_nonneg _)
-#print axioms trafficMultiset
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

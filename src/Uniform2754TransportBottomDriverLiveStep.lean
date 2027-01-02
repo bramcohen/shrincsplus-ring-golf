@@ -91,6 +91,5 @@ def causal_step (safe : pg.Safe L) (hx : Menu.c ≤ x) (i : Fin n) (p r : Frame 
     refine (sub_le_iff_le_add'.mp h).trans (add_le_add ?_ le_rfl)
     simp only [a1.earlier]
     exact fixed_rate w a u draw pg g c δ L init safe i a1.predict a1.nn
-#print axioms causal_step
 end
 end Uniform2754.Compiler.Tape

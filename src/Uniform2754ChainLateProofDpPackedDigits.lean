@@ -39,5 +39,4 @@ theorem shifted (x d : ℕ) : digit (x*radix) (d+1) = digit x d := by
 
 theorem first (x : ℕ) : digit (x*radix) 0 = 0 := by simp [head_digit]
 
-#print axioms lin
 end Uniform2754.ProfileFit.Packed

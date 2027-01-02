@@ -55,8 +55,6 @@ theorem rate_triple (w : Path) (j : ℕ) (v : Interval) (g : Bool)
   rename_i other
   exact regular_triple w j v (short_regular w j v g dest other) S m ok early
 
-#print axioms rate_direct
-#print axioms rate_triple
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

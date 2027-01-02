@@ -50,7 +50,5 @@ theorem profile_bits (j live count f pi ph pz : ℕ) :
     Bool.decide_eq_true]
   by_cases h : j%4 = 0 <;> simp [h] <;> omega
 
-#print axioms step_bit
-#print axioms profile_bits
 end CensusDp
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

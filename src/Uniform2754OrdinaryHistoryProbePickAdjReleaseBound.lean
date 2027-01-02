@@ -14,7 +14,6 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 theorem recentUpper (hu : Width u) (h : regularSend g) (un : Paired.History2754Arrival.unique g)
     (S : Finset H) (off : ∀ j ∈ S,(g j).live=false) (indices : H → ℕ)
     (f : ℕ → ℚ) (pos : ∀ i,0 ≤ f i) :
@@ -28,7 +27,6 @@ theorem recentUpper (hu : Width u) (h : regularSend g) (un : Paired.History2754A
   intro j hj
   exact (newRate (b:=b) hu h S (sub hj) (off j (sub hj)) (indices j)).trans_eq (if_pos hj)
 
-#print axioms recentUpper
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

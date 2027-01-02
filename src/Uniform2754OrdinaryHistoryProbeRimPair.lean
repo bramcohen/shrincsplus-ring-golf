@@ -61,7 +61,6 @@ theorem guardInside (f : frontier w n (a.site (36+n))) (k : n ≤ 9)
   refine ⟨b.toNat+d.toNat,by cases b <;> cases d <;> decide,Fin.ext ?_⟩
   simp only [incoming,step,mark,pow_one]
   omega
-#print axioms guardInside
 end Rim
 end Seam
 end

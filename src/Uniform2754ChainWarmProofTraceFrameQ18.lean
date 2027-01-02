@@ -47,23 +47,17 @@ def frame16 : Frame 16 18 :=
       rw [Stream16Q18.h6.costs]
       exact Stream16Q18.lost)
 
-#print axioms frame16
-
 def frame32 : Frame 32 18 :=
   pack 32 18 1 9900206370836513681627255 (by unfold Width;decide) (by decide)
     Stream32Q18.w6 Stream32Q18.d6 Stream32Q18.wild Stream32Q18.h6 (by
       rw [Stream32Q18.h6.costs]
       exact Stream32Q18.lost)
 
-#print axioms frame32
-
 def frame64 : Frame 64 18 :=
   pack 64 18 16 303546076560533031818327804 (by unfold Width;decide) (by decide)
     Stream64Q18.w6 Stream64Q18.d6 Stream64Q18.wild Stream64Q18.h6 (by
       rw [Stream64Q18.h6.costs]
       exact Stream64Q18.lost)
-
-#print axioms frame64
 
 def book : Frames 17 := triple 17 frame16 frame32 frame64
 
@@ -74,4 +68,3 @@ theorem payable (fee : Row → ℚ)
     Tight.Witness (2^500) 17 x :=
   Frames.finish book (by decide) fee fine wild x hx
 
-#print axioms payable

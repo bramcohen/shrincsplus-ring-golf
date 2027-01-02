@@ -45,6 +45,5 @@ theorem Logged.release {b : Bucket n} {a : Schedule n j}
     apply only
     rw [eq]
     simpa only [eq] using val
-#print axioms Logged.release
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

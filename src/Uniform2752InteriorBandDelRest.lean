@@ -51,6 +51,5 @@ theorem rest_set {S E : Finset Arc} (valid : S ⊆ arcs) (sub : E ⊆ S)
   obtain ⟨a,b⟩ := mem_sdiff.mp hx
   exact ⟨mem_image_of_mem _ a,mt (dis x a).mp b⟩
 
-#print axioms rest_set
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

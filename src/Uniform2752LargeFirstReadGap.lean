@@ -54,7 +54,5 @@ theorem entry_gap (a : Runs t c) (i : Entries t)
   rw [hit,finish] at endSite
   exact ⟨finish,endSite.symm.trans (p.run_witness k t r S c labels x y fallback v ok (.inl i)).1⟩
 
-#print axioms run_gap
-#print axioms entry_gap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

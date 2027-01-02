@@ -90,8 +90,5 @@ theorem plan_le_mean {q : ℕ} (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t 
     (fun M => target_plan P k j b t r M S K T hj)
 
 end Tariff
-#print axioms Refresh.mean_le
-#print axioms Refresh.target_plan
-#print axioms Tariff.plan_le_mean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

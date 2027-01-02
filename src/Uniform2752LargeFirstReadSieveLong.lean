@@ -58,6 +58,5 @@ theorem long_charge (lo : 29 ≤ q) (hiq : q ≤ 45) (valid : Profile.Valid xs.t
   exact div_le_div_of_nonneg_right ((physical_level lo hiq valid nodup i z hz).trans
     (div_le_div_of_nonneg_right (Nat.cast_le.mpr bound) (Nat.cast_nonneg _))) (by positivity)
 
-#print axioms long_charge
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

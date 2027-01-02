@@ -59,7 +59,6 @@ theorem envelope (hp : 0 ≤ p) (hd : ∀ x, 0 ≤ d x) (hr : ∀ y x, 0 ≤ r y
     rw [eraseBase hp hd s x hx]
     apply le_of_eq
     ring
-#print axioms envelope
 end Extra
 
 theorem envelopeQuote {Y : Type} {q o c : ℚ} (hq : 1 ≤ q) (ho : 0 ≤ o) (hc : 0 ≤ c)
@@ -80,6 +79,5 @@ theorem envelopeQuote {Y : Type} {q o c : ℚ} (hq : 1 ≤ q) (ho : 0 ≤ o) (hc
   intro s hs
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left (book s (mem_powerset.mp hs)) (factorNN hq _ _ _)
-#print axioms envelopeQuote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

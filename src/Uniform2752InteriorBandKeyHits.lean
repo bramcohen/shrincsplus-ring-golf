@@ -34,6 +34,5 @@ theorem remnant_unique {R S : Finset Arc} (r : R ⊆ arcs) (s : S ⊆ arcs)
     rwa [← inject (b hy) (a hx) ey]
   exact Subset.antisymm (sub r s eq) (sub s r eq.symm)
 
-#print axioms hits_pick
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

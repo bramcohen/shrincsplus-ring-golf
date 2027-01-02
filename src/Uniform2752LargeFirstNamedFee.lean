@@ -64,10 +64,5 @@ theorem namedFee_live (l : Fin q) (live : namedFee P k j xs t r M S K T v a l â‰
     exact mark.2.2
   exact (live rfl).elim
 
-#print axioms raw_nonneg
-#print axioms raw_counts
-#print axioms namedFee_total
-#print axioms namedFee_nonneg
-#print axioms namedFee_live
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

@@ -71,8 +71,5 @@ theorem simultaneous (p : Tapes (Fin q)) (w : Path) (S : Finset ℕ) (j : ℕ)
 
 end Refresh
 
-#print axioms Refresh.present_iff
-#print axioms Refresh.paid_plans
-#print axioms Refresh.simultaneous
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

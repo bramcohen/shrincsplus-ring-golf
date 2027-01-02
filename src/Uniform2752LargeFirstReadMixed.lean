@@ -38,7 +38,5 @@ theorem point_extra_tie (i : Extras t c) (d : ℕ)
   subst d
   exact miss (p.run_witness k t r S c labels x y fallback v ok (.inr (.inl i))).1
 
-#print axioms point_run_apart
-#print axioms point_extra_tie
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

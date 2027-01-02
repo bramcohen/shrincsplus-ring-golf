@@ -73,6 +73,5 @@ theorem projected_win : w.Won T base (w.policies base T d g) := by
     rw [w.projected base T d g]
     exact g.select k
 
-#print axioms projected_win
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

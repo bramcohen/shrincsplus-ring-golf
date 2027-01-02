@@ -9,7 +9,6 @@ set_option maxRecDepth 18000
 
 variable {n : ℕ} (k : Fin 3) (i : ℕ) (y : Ticket)
 
-
 def signature (x : Ticket) (t : Fin (i+1)) :=
   if t.val=i then (decide (send k y i x),false,false)
   else PriorMask.signature k i y x t
@@ -96,11 +95,9 @@ theorem sectionBound (F G : Bucket (n-3) → ℚ)
   · simpa [Masks.ind,m] using each a m
   simp [Masks.ind,m]
 
-
 variable (P : Test) (Q : Ticket → ℚ) (u : Joint.Query)
     (C : Programs (firstFrame k y i) k (i+1) u)
     (F : Ticket → Demands u C (n-3))
-
 
 def amount (n c m : ℕ) :=
   (n.descFactorial 3:ℚ) * ((1:ℚ)/2048)^3 *
@@ -171,7 +168,5 @@ theorem groupedBudget (early : i<8) (x : Bucket 3) (c : ℕ)
   unfold W
   simp_rw [mul_left_comm (Masks.ind _) (dated u a d * (C a d s e).w j),avgMultiple]
   exact le_of_eq (by ring)
-#print axioms groupedBudget
-#print axioms sectionProduct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

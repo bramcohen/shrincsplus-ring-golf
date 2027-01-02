@@ -63,6 +63,5 @@ theorem physical_erase (w : Target) (t : Slot) (early : t.val ≤ 27) (b : Fin n
   simpa only [edge,Target.intensity,mul_one_div] using! w.large_column t early
     (b i) a (c := 1/2048) (by norm_num) (real i)
 
-#print axioms physical_erase
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

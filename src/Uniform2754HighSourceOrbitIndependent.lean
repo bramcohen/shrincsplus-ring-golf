@@ -50,7 +50,5 @@ theorem branchBridge (v : Bool) (e : Event.turn x t.val=out) :
       have n : (!out) ≠ out := by cases out <;> decide
       simp only [actualTicket,virtualTicket,if_true,invertTime,edge,e,if_neg n]
       exact ⟨fun j m => (h.1 j m).symm,fun j m => (h.2.1 j m).symm,h.2.2.symm⟩
-#print axioms branchBridge
-#print axioms independent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

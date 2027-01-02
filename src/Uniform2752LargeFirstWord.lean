@@ -82,7 +82,5 @@ theorem word_average (p : Change → ℚ) (d j : ℕ) :
   push_cast
   exact mul_div_cancel_left₀ _ (by positivity)
 
-#print axioms word_average
-#print axioms quote_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

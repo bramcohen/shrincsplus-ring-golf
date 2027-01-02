@@ -31,7 +31,6 @@ theorem initial_average (f : ℕ → ℚ) (n : ℕ) :
   unfold initialSet
   rw [select_mean,on,off]
 
-#print axioms initial_average
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

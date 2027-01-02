@@ -48,8 +48,6 @@ theorem excluded_run (a : Extras t c) :
     (fun z => priority (p.runPoint k t r c x z)) (fun _ => rfl) (fun _ => rfl)
     inj _ (.inr (.inl a))
 
-#print axioms reserved_first
-#print axioms excluded_run
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

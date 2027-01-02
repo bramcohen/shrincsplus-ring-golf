@@ -36,5 +36,4 @@ theorem fresh_cap {u q s : ℕ} (hu : 2 ≤ u) (hq : 0 < q) (live : 1024 < u * 2
   exact div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left
     (Nat.cast_le.mpr (owner_count hw hz _)) (by positivity)) (by positivity)
 
-#print axioms fresh_cap
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

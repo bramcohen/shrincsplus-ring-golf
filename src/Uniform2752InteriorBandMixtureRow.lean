@@ -37,6 +37,5 @@ theorem mixture_row (den front c : ℕ) (V : QFlags) (Z : QChanges) (fi : FlagIn
   obtain ⟨r,h⟩ := rows d hd
   exact (r.local_bound (w0 d hd) h).2
 
-#print axioms mixture_row
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

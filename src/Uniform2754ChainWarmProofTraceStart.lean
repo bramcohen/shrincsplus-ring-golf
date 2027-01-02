@@ -49,8 +49,6 @@ theorem seedRound {u q scale : ℕ} (K : PolicyRow) (hu : 0 < u) (hs : 0 < scale
   · simp only [Nat.cast_pow,le_refl]
   exact mul_le_mul_of_nonneg_right (upTight _ (by positivity) hs).1 (nn (.inr l) trivial)
 
-#print axioms seedRound
-
 theorem Below.plus {q : ℕ} {a b c d : SumAt Row} (x : Below q a b) (y : Below q c d) :
     Below q (a+c) (b+d) :=
   fun g nn => add_le_add (x g nn) (y g nn)
@@ -65,4 +63,3 @@ theorem parallel {u k q p : ℕ} {A : PairCharges} {K : PolicyRow}
     (y : Below q (push u k q A K p c) d) :
     Below q (push u k q A K p (a+c)) (b+d) := x.plus y
 
-#print axioms parallel

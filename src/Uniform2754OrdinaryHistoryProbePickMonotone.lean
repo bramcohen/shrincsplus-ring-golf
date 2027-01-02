@@ -41,7 +41,6 @@ theorem scoreMono (rule : ℕ → ℕ → Move) (n h k : ℕ) (g f : Scored H �
         exact ih _ _ _ _ (fun a => le _)
       exact le _
 
-#print axioms scoreMono
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

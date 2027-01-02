@@ -75,6 +75,5 @@ theorem align (n : ℕ)
     (good i same) clear
   exact (walk_step pg sk h p ((t,[]),fun _ => false) i.val).trans e
 
-#print axioms align
 end
 end Uniform2754.Compiler

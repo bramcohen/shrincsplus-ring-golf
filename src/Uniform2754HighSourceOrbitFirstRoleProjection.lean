@@ -65,7 +65,6 @@ theorem projected (b : Bucket n) (e : Exposed k a H) (lo : 29  ≤  n) (hi : n �
   rw [Nat.sub_eq_zero_of_le stop,pow_zero] at w
   rw [eq,le_div_iff₀ (by positivity)]
   exact w.trans (mul_le_mul_of_nonneg_right (routeUpper b e lo hi h) (by positivity))
-#print axioms projected
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

@@ -50,7 +50,6 @@ theorem trieCost (g : Data A B d n → ℚ) :
   intro i _
   exact (trieRead f (x i)).symm
 
-#print axioms trieCost
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

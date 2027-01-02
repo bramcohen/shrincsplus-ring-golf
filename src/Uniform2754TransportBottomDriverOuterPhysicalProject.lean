@@ -60,7 +60,6 @@ theorem shadow (c b : Channel sz D) (u : D → _root_.Uniform2754.Menu.Label) (p
     rw [Channel.sign_project,Channel.sign_project]
     funext es rel
     simp only [ih,Channel.signBranch,g,p]
-#print axioms shadow
 
 end Fresh
 end

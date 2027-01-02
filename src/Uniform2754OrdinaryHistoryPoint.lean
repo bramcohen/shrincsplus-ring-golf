@@ -72,8 +72,5 @@ theorem mature {a c d : ℕ} (h : valid a c) (hd : 13 ≤ d) (bit y : ℕ) :
   unfold below profile price
   simp only [show 11-(d-a)=0 by omega,show 11-(d-1)=0 by omega,show 11-(d-c-1)=0 by omega,pow_zero]
   split_ifs <;> omega
-#print axioms pointFee
-#print axioms late
-#print axioms mature
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

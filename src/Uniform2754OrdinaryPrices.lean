@@ -229,7 +229,6 @@ def gapNum (k q : ℕ) : ℕ :=
   | 2,28 => 7228261009897398609741761
   | _,_ => 0
 
-
 def edgeNum (k q : ℕ) : ℕ :=
   if q < 3 then 0 else fifthOrdinaryNum k q + 3 - (shortNum k q + longNum k q + gapNum k q)
 
@@ -240,6 +239,5 @@ def quoted : Rates := fun k i =>
   quote shortNum k i + quote longNum k i + quote gapNum k i + quote edgeNum k i
 
 theorem total : tableCost quoted ≤ 261270 / 10^8 := by decide +kernel
-#print axioms total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

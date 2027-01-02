@@ -37,7 +37,6 @@ def readRows (g : Hash) : Rows := fun m r => (g (address (m,r)).val).toFin
 def combined (fib : FibTab) (H : DigTab) : Rows :=
   fun m r => (fib ((r,m),H (r,m))).toFin
 
-#print axioms rowEquiv
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -44,7 +44,6 @@ theorem suppliesAll (h : terminal r a c j w) :
       obtain ⟨i,d⟩ := e ys (by omega)
       exact ⟨i,lo,hi,len,Or.inr ((oneBranch a i ys _ _).mpr d)⟩
     exact ⟨i,lo,hi,len,Or.inl (Or.inr ⟨(),f,g⟩)⟩
-#print axioms suppliesAll
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

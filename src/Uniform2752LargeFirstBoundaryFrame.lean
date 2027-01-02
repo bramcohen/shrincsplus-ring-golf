@@ -96,7 +96,5 @@ theorem boundary_run {w : Path} {j i x : ℕ} {y : Site}
     exact last.1
 
 end BoundaryFrame
-#print axioms BoundaryFrame.shared
-#print axioms BoundaryFrame.boundary_run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

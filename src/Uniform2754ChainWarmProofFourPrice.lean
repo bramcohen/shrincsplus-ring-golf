@@ -63,12 +63,6 @@ theorem frontMenu (d : Fin 4) (m : Mask) (h : m ∈ Bands.first d) : Front d m :
   obtain ⟨e, rfl⟩ := ordering (maskSlot m) d h
   exact fronts _ e
 
-#print axioms frontMenu
-
-
-
-
-
 theorem rears : ∀ x : Fin 16, Rear 0 (masked x) := by
   intro x
   fin_cases x
@@ -108,11 +102,6 @@ theorem backMenu (w : Mask) (n : ℕ) (hn : n ≤ 2) : Rear (lateClass w n) w :=
     · exact rear8At1
     exact rear8At2
   · simp [lateClass,h] at e
-
-#print axioms backMenu
-
-
-
 
 theorem rate0 : ∀ l : Fin 5,∀ n j : Fin 5,l.val+n.val ≤ 4 → j.val ≤ l.val+n.val →
     majorant (A3 (Event.width 0)) 0 l.val n.val j.val = tab 0 l.val n.val j.val := by
@@ -163,7 +152,6 @@ theorem rate4 : ∀ l : Fin 5,∀ n j : Fin 5,l.val+n.val ≤ 4 → j.val ≤ l.
   · exact rate4L2
   · exact rate4L3
   · exact rate4L4
-
 
 def laneId (i : Fin 3) (p : Fin 7) := if p.val < 5 then 0 else if p.val = 5 then i.val+1 else 4
 
@@ -216,15 +204,10 @@ theorem allRolls : ∀ i,localSweep i := by
   have e := variants i p l ⟨n,by omega⟩ ⟨j,by omega⟩ (by simp;omega) (by simp;omega)
   exact le_of_eq (congrArg (· * cutoffQ4 i p.val j) e)
 
-#print axioms allRolls
-
 theorem checkedQ4 :
     localCharge (2^500) 3 poolPolicy ≤ 37353309/10^9 :=
   (pooledInvoice ⟨frontMenu,backMenu⟩ panelChecks initialCheck allRolls).trans billQ4
 
 theorem loadFour : Tight.Witness (2^500) 3 (37353309/10^9) :=
   ⟨poolPolicy,checkedQ4⟩
-
-#print axioms checkedQ4
-#print axioms loadFour
 

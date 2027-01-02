@@ -53,7 +53,6 @@ theorem exact_law (f : I × Y → ℝ≥0∞) :
   intro j _
   simp only [law,event,Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (μ.pos i))]
   simp only [mul_assoc,mul_left_comm,mul_comm]
-#print axioms exact_law
 end Mixed
 namespace Mixed
 def uniformLaw (n : ℕ) : Law (Fin (n+1)) := ⟨fun _ => ((n:ℚ)+1)⁻¹,fun _ => by positivity,by
@@ -90,7 +89,6 @@ theorem exists_sample {Y : Type} (p : ProbComp Y) : Nonempty (Sample p) := by
       intro i _
       exact mul_comm _ _
 def fixedSample {Y : Type} (p : ProbComp Y) := Classical.choice (exists_sample p)
-#print axioms fixedSample
 end Mixed
 end
 end Uniform2754.Compiler.Tape

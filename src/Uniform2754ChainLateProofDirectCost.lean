@@ -61,8 +61,6 @@ theorem directJoins (obs : directObservation (Event.path k x) (Event.path k y) t
   cases u <;> cases (Event.path k y).dir t <;> cases (Event.path k x).dir t <;>
     simp [directOffset]
 
-#print axioms directCost
-#print axioms directJoins
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

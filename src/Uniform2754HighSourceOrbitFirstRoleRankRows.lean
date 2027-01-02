@@ -60,7 +60,6 @@ theorem refreshed {Q : Ticket → Prop} {A : Family n} {d : ℕ}
   · rw [show Masks.ind (common Q A z)=1 by simp [Masks.ind,m],one_mul,mul_one]
     exact price z m
   simp only [Masks.ind,if_neg m,zero_mul,mul_zero,le_refl]
-#print axioms refreshed
 end AnyCut
 end Suffix
 end

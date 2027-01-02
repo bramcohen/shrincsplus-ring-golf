@@ -57,8 +57,6 @@ theorem fullRate_bound (z : X) (fresh : (loc z).continued = false)
   rw [fullRate,eq,firstExtra,if_neg (by simp [fresh])]
   exact basic_limit k q m date (loc z) (guarded z) d hd le_rfl incoming cap
 
-#print axioms fullRate_bound
-#print axioms fullRate_continued
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

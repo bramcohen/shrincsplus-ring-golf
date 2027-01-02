@@ -70,7 +70,5 @@ theorem certAvg (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
     exact twelve hq v (by decide : (7:Fin 11).val ≤ 7)
   simp [satisfied,h,Masks.ind,avg]
 
-#print axioms jointCover
-#print axioms certAvg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

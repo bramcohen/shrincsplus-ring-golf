@@ -57,6 +57,5 @@ theorem uncovered {S : Finset Arc} (h : Profile.Valid S)
   obtain ⟨x,hx,c⟩ := mem_biUnion.mp inS
   exact no _ (mem_ordered.mpr hx) c
 
-#print axioms uncovered
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

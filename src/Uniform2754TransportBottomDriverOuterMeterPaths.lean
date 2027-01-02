@@ -36,7 +36,6 @@ theorem target_same :
   funext k
   simp only [atQuery,Config.menus,Config.layout,Config.actual,core,baseline,specs,rows,master]
 
-#print axioms target_same
 end Services.Network
 end Joint
 end Outer

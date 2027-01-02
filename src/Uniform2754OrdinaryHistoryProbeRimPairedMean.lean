@@ -26,8 +26,6 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
-
 variable [DecidableEq N]
 
 theorem pairedMean (r : ℚ) (w : Path) (k : ℕ) (S : Finset Probe) :
@@ -42,7 +40,6 @@ theorem pairedMean (r : ℚ) (w : Path) (k : ℕ) (S : Finset Probe) :
   apply sum_congr rfl
   intro d _
   rw [mul_left_comm]
-#print axioms pairedMean
 end Rim
 end Seam
 end

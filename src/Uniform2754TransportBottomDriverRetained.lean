@@ -94,6 +94,5 @@ theorem retained_run (ret : Retained w a u T draw) (n : ℕ) :
       simp only [s,y,x,Service.machine,Service.next,install]
       rw [same_resolver w a u T draw ret r hr q]
 
-#print axioms retained_run
 end
 end Uniform2754.Compiler

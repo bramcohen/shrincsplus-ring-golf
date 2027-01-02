@@ -68,7 +68,5 @@ theorem placed (e : interiorD k q a r) : shared k a r (placement k a r) := by
 def fromTickets (k : Fin 3) (q : ℕ) (lo : 4 ≤ q) (hi : q ≤ 28)
     (menu : Finset Arc → ℕ) := physicalSource k q lo hi (placement k) menu
 
-#print axioms sharingExists
-#print axioms placed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

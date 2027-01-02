@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
     {b : H → Run} {r : H → Choice} {A B : Chart} (d : Fin 4) (Z : H → Finset X)
@@ -28,7 +27,6 @@ variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
 open Wide.History2754.Witness.Discount (Selection)
 variable (Q z : ℕ)
     (m : Paired.Mask) (x : Row H 8) (s : Selection)
-
 
 include outside fixedC in
 theorem menuMean :
@@ -47,7 +45,6 @@ theorem menuMean :
   rw [meanPacket]
   exact packetMean d Z e C q outside fixedC root score A B u
 
-#print axioms menuMean
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

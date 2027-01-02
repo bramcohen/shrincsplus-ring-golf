@@ -56,6 +56,5 @@ theorem separate (D : Finset (Bucket n)) (q : Labels n → Ticket)
   next h =>
     exact le_of_eq (sum_eq_zero fun j _ => by
       simp [Masks.ind,show ¬includesLine u a d S q j from fun z => h (inside j z)])
-#print axioms separate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

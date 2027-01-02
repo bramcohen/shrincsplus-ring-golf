@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {B : Type} [Fintype B] [DecidableEq B]
 
 def windowCount (h : B → ℕ) (R : B → ℕ) (l u : ℕ) :=
@@ -72,6 +71,5 @@ theorem readProfile {y : Bucket n} {r : Fin n → ℕ} {s : Finset (Fin n)}
     w (b-8) (b-4) (by unfold b;omega) (by unfold b;omega),
     w (b-12) (b-8) (by unfold b;omega) (by unfold b;omega)]
 
-#print axioms readProfile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

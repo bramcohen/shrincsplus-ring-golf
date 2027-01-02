@@ -62,7 +62,6 @@ theorem raiseDark (d : X) (p q : I → X → ℚ) (fee : (I → X) → ℚ)
   have t : (∏ i,T i (x i) (y i)) = 0 := prod_eq_zero (mem_univ i) (by simp [T,transport,u,v])
   simp [t]
 
-#print axioms raiseDark
 end Sparse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

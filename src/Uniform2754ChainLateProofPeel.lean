@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Paired Reentry.Paired.Forest Paths Single
 open _root_.Alias29.CDF
 variable {B D : Type} [Fintype B] [DecidableEq B]
@@ -61,6 +60,5 @@ theorem peelSlot (w : B → ℚ) (P : (B → ℕ) → ℚ) (n j : ℕ)
   funext a
   exact peelExpansion w univ c (F a) P n
 
-#print axioms peelSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

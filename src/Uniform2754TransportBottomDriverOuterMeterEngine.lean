@@ -62,8 +62,6 @@ theorem posted_total (safe : a.c.tree.Safe L) (quiet : g.oth = pure false)
       avg (fair (Q-2)) (Stopped.Reader.posted g (a.driver U Q) (Q-2) L w) :=
   Meter.posted_pay (a.meter U) a.c.tree g L (a.channels U Q) w safe quiet
     (in_time a.c a.ss U a.f) dd law
-#print axioms billable
-#print axioms posted_total
 end Engine
 end Services
 end Joint

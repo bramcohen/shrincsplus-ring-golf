@@ -25,15 +25,11 @@ namespace Fresh
 open _root_.Alias29.Contest ShrincsGolf
 attribute [local irreducible] frame msg frames
 
-
-
 theorem combined_read (D : Finset Query) (a : Message × Salt ≃ ↥D)
     (e : ∀ m r, frame (a (m,r)).val = some (r,m)) (g : Hash) (fib : FibTab) (H : DigTab) :
     readWith D a (mergeH g fib H) = combined fib H := by
   funext m r
   rw [readWith,combined,rawReply g fib H (a (m,r)).val (e m r)]
-
-#print axioms combined_read
 
 end Fresh
 end

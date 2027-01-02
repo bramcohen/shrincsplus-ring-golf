@@ -51,7 +51,6 @@ theorem paidSet {S : Finset (Fin n)} {t : ℕ} {c j : Fin n → ℕ}
   exact prod_le_prod (fun i _ => pow_nonneg (extraNN _ _ _) _)
     (fun i m => weighted (lp _ _) (vp _ _) (age U u i m) (gain U u i m))
 
-#print axioms paidSet
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

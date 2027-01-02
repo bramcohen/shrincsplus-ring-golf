@@ -58,10 +58,6 @@ theorem closed_guard (z : P) (i : I) (date : (b.point z).finish = 44)
   · exact (p.run_times k t r c x u).2.1.le.trans (p.run_stop k t r c x u)
   exact Bool.noConfusion (show true = false from fresh)
 
-#print axioms closed_guard
-#print axioms allowed_point
-#print axioms closed_fixed
-#print axioms closed_decline
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

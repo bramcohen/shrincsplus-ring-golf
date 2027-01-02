@@ -62,6 +62,5 @@ theorem tripleBound (hi : i<44) {h : ℕ} (hh : h≤11) (lo : 2≤h) :
   intro y
   exact (probMono (fun b e => tripleNecessary k n y i b hh lo e)).trans_eq
     (joinedThreeRule k n y i hi).pass.total
-#print axioms tripleBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -52,7 +52,6 @@ theorem grouped (v : Vector11 → ℚ)
   rw [Assignment.peel,←factor]
   exact PhysicalSum.cap ok order zero 0
 
-#print axioms PhysicalSum.grouped
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

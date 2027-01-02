@@ -55,6 +55,5 @@ theorem charged {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs) :
   rw [side_prod m valid far (Or.inl rfl) left (by norm_num [left]),
     side_prod m valid near (Or.inr rfl) right (by norm_num [right])]
 
-#print axioms charged
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

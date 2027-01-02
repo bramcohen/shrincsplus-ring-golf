@@ -52,7 +52,6 @@ theorem paid (h : Supported d q) : mass d i p.rate ≤ p.bill := by
   exact add_le_add (short_mass d (fun S hs => (h.valid S hs).2.1) _ _ p.short_nn i)
     (long_mass d i _ _ h.valid (h.into i) (fun _ hk => key_ok hk) p.long_nn p.stop)
 
-#print axioms paid
 end Prices
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

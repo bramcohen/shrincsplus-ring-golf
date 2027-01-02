@@ -45,7 +45,5 @@ theorem of_ranked (h : M.Hyp H P) {N : Finset ι} {C : Finset (Conf ι)}
     (falling_bound cv.1 h.B0 (number cv e) b0 (cap cv e)) (h.κ0 _ _))
     (prod_nonneg fun y _ => edge_nonneg h _ y)
 
-#print axioms of_ranked
-#print axioms falling_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

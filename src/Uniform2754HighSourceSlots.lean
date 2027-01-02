@@ -111,7 +111,5 @@ theorem omittedTail (s : Finset α) (r : α → ℚ) (hr : ∀ i, 0≤r i) (n la
   refine le_min one (union.trans ((subsetFactorial s r hr n).trans ?_))
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact pow_le_pow_left₀ (sum_nonneg fun i _ => hr i) mass n
-#print axioms subsetAverage
-#print axioms omittedTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

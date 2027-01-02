@@ -39,6 +39,5 @@ theorem Program.exitMarks.markedPath {p : Program X} {u : Program.Trace X n}
   obtain ⟨b,hb⟩ := witness
   exact ⟨b.castLE hn,by rw [Nat.zero_add]; exact marks b hb⟩
 
-#print axioms Program.exitMarks.markedPath
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -80,7 +80,6 @@ theorem unaffected (j : ℕ) (le : j ≤ i.val) :
     | done => trivial
     | ask q _ => exact fun _ => earlier c ss U d i z h q len
     | sign m _ => exact issued c ss U d i z h m
-#print axioms unaffected
 end Services
 end Joint
 end Outer

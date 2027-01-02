@@ -41,5 +41,4 @@ theorem resolve_perm (T : Terms) (length : (resolve T).length = T.length) :
   rw [s.eq_of_length (length.trans p.length_eq.symm)]
   exact p
 
-#print axioms resolve_perm
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

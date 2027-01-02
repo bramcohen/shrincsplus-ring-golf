@@ -49,7 +49,6 @@ theorem chainLaw (h : Full2754.InteriorClub p w U i j M) (lo : 28 ≤ i) (hi : i
     rw [if_neg nz]
     exact (positive h a nz).cross (J:=8) (n:=t.n) (by omega) (by omega) t.small (Subset.refl _) b
 
-
 end
 
 variable {X : Type} {p : X → Path} {w : Path} {Z L : Finset X}
@@ -101,9 +100,6 @@ theorem lawRoot (hu : Width u) (hw : (w.site 0).val < u)
   lawReach (d:=d) (j:=0) (D:={0}) hu hw old sub (by decide)
     (fun a ha => ⟨0,mem_singleton_self _,by decide,group a ha⟩) o hit
 
-
-#print axioms lawReach
-#print axioms lawRoot
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

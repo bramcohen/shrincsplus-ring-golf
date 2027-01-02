@@ -57,6 +57,5 @@ theorem pooled (C : Costs) (p : priced C) {x y : ℚ}
     smallBill deepRate ≤ (x+y)/10^6 := by
   rw [add_div]
   exact (wholeBill C p).trans (add_le_add new rest)
-#print axioms pooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

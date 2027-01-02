@@ -63,7 +63,5 @@ theorem demand_positive [Fintype H] (j : ℕ) (hj : j ≤ 27)
   positive eq k c (budget.trans (Nat.sub_le_sub_right
     (demand_bound j hj joined unseen K known S) _)) legal
 
-#print axioms demand_positive
-#print axioms positive
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

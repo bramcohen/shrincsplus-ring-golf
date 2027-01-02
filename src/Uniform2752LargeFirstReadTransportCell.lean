@@ -53,8 +53,6 @@ theorem port_delta (w : Path) (v : Interval) (s : ℕ) (g : Bool)
     omega
   exact cell_delta w v s k hp
 
-#print axioms cell_delta
-#print axioms port_delta
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

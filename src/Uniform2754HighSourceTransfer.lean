@@ -73,6 +73,5 @@ theorem transfer (k : Fin 3) {n i height : ℕ} {xs : List (Cover.Mark (Fin n))}
   refine ⟨?_,fun a ha => h.2 a (mem_union_right _ ha)⟩
   rw [e₂,e₁]
   exact ⟨⟨h.1,fun a ha => h.2 a (left a ha)⟩,fun a ha => h.2 a (right a ha)⟩
-#print axioms transfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

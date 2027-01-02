@@ -72,7 +72,5 @@ theorem survives (z : Fin 11) (l : Fin q)
     done,Rank.releaseSite,Nat.mul_succ]
   constructor <;> rfl
 
-#print axioms run_witness
-#print axioms survives
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

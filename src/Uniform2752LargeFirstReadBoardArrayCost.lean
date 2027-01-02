@@ -28,7 +28,6 @@ theorem array_cost (k : Fin 3) (w : Path) (j r : ℕ)
   exact mul_le_mul_of_nonneg_right
     (mul_le_mul_of_nonneg_right (marker_falling w j r p nn cap y hy) pos) (factor_nn P y)
 
-#print axioms array_cost
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

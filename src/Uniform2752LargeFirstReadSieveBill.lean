@@ -38,7 +38,6 @@ theorem bill (q r col h : ℕ) (lo : 29 ≤ q) :
   rw [← eq]
   exact sum_le_sum fun i _ => (short_sum q r col h i).trans (scaled_round _ _)
 
-#print axioms bill
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -71,6 +71,5 @@ theorem tape_part (ps : Plays s rs) (pt : Plays t rs)
       rfl
     rw [same y V r (sub r hr),ref,obs.2 r hr]
 
-#print axioms tape_part
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

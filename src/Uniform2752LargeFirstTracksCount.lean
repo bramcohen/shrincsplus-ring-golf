@@ -43,6 +43,5 @@ theorem tracks_count (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width
     fun j => ⟨slots j,arr j⟩,forced.mpr last⟩
 
 end Refresh
-#print axioms Refresh.tracks_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

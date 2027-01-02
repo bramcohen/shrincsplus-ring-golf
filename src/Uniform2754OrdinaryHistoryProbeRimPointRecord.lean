@@ -54,7 +54,6 @@ theorem recordedPoint {b : Bool} (hi : stamp u < 44)
     rw [←f,exactRecord k ((fullNeed _).mpr h),and_iff_right h]
     exact pointIff ranks (z.1,j) v rfl hi (e.trans p) (fun i => patternDir (i:=i) z f) rfl rfl h g
   simp only [recorded,mem_filter,fullNeed,h,false_and]
-#print axioms recordedPoint
 def returnSite (u : StampKey w) (c : PhysicalRanks.Column) :=
   if stamp u=44 then pt u else (previous (pt u) c.1).choose
 
@@ -93,7 +92,6 @@ theorem recordedGuard (lo : 44 ≤ stamp u) (z : Pattern u.val) (j : J)
   cases q with
   | last => exact False.elim (h trivial)
   | _ => simp [atGuard]
-#print axioms recordedGuard
 end Rim
 end Seam
 end

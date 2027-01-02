@@ -64,6 +64,4 @@ theorem entry_len (shape : P.shape.length = 8) (t f : ℕ) :
     simp [Uniform2752InteriorBandPrice.price,shape,h]
   simp [lastFew,zero10]
 
-#print axioms per_map
-#print axioms entry_len
 end Uniform2752InteriorBandRates

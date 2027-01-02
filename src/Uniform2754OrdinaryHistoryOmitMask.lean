@@ -67,7 +67,5 @@ theorem omitMask (hu : Width u) (h : domain 7 g) (un : unique g) (hq : Fintype.c
   rw [mul_add]
   exact add_le_add le_rfl (mul_le_of_le_one_left p (avgOne fun _ => by unfold Masks.ind;split <;> norm_num))
 
-#print axioms maskNine
-#print axioms omitMask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

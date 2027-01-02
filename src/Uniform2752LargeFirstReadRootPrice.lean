@@ -51,6 +51,5 @@ theorem root_price (B : Finset Y) (first : Y → Finset X) (fee : Y → ℚ)
     rw [← hm]
     exact le_of_eq (by ac_rfl)
 
-#print axioms root_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

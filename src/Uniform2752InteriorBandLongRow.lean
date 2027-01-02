@@ -45,6 +45,5 @@ theorem paid_lows (i M b c : ℕ) (le : i ≤ M) (key : keyIn M b = true)
   exact mul_le_mul_of_nonneg_right
     (paid_row i M b l c le key (Nat.le_of_lt_succ (mem_range.mp hl)) A valid mem enough) (pos l)
 
-#print axioms paid_lows
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

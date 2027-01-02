@@ -85,7 +85,6 @@ theorem replay (j : z.Joined Q T out h d U) (ok : z.External Q sk oracle T out h
   exact Action.single w (w.build a u).excluded (dummy z.m) (z.tests d T out h draw) _ i
     (Action.clash_hit w (dummy z.m) _ a u _ (admitted _) clash)
 
-#print axioms replay
 end Config
 end
 end Uniform2754.Compiler.Tape

@@ -50,7 +50,5 @@ theorem output_eq (i : Fin n) :
   cases t with
   | done b => simp [observation,observe,outputAt]
   | ask | sign => rfl
-#print axioms fee_eq
-#print axioms output_eq
 end
 end Uniform2754.Compiler.Tape

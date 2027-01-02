@@ -92,7 +92,6 @@ theorem day_facts (hj : j < 44) (yes : coherent e.val b s k (routeRebate e b))
     rw [←swapFactor k d.1 (d.2.1 i) u.2 (fun l => u.1 l i) _ hj (by omega)]
     exact (direct_result j obs.1 c route.2.2).2
 
-#print axioms day_facts
 end Ranked
 end StopCover
 end

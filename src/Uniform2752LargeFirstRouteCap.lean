@@ -173,9 +173,5 @@ theorem one_capped (P : Plan q) (k : Fin 3) (j : ℕ) (xs : List Arc) (t : Timel
     (fun _ hu => footprint_date (route_live _ _ _ _) hm hu)
 
 end Refresh
-#print axioms Refresh.capped_transfer
-#print axioms Refresh.routeWeight_before
-#print axioms Refresh.route_capped
-#print axioms Refresh.one_capped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

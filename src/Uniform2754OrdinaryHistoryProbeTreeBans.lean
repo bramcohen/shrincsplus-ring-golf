@@ -47,7 +47,6 @@ theorem banCount (x : Leaves) : (banned x).card = blocked x := by
   induction x with
   | leaf b => simp [banned,blocked]
   | node x y ix iy => rw [banned,mergedCard,ix,iy,blocked]
-#print axioms banCount
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

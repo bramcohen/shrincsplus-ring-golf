@@ -37,8 +37,6 @@ theorem centerLaw
     Reentry.Sparse p blank U 36 M := by
   exact old.2
 
-#print axioms basicLaw
-#print axioms centerLaw
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

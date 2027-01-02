@@ -43,5 +43,4 @@ theorem qualify (s : Shape) (d : ℕ) (p : ℤ) (w : Weights) (lo : 2≤d)
   next t =>
     rw [show 11-(d-s.b-1)=0 by omega] at z
     exact ⟨u,v,z⟩
-#print axioms qualify
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

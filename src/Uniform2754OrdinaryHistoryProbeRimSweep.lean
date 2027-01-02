@@ -45,7 +45,6 @@ theorem sweepEq (tot : ∑ i,v i=1) (w : Path) (need : ∀ q ∈ S,required q) (
   apply sum_congr rfl
   intro D hD
   rw [margin v ranks j0 tot w need (mem_powerset.mp hD)] <;> rfl
-#print axioms sweepEq
 end Rim
 end Seam
 end

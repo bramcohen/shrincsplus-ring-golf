@@ -55,5 +55,4 @@ theorem Positive.live (h : Positive K I) (sel : List (List ℕ)) (s b f : ℕ) (
     apply ceil <;> simp only [radd] <;> positivity
   apply ceil <;> simp only [radd] <;> positivity
 
-#print axioms Positive.live
 end Uniform2752InteriorBandRates

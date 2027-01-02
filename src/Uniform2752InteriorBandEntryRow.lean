@@ -48,6 +48,5 @@ theorem entry_row {phys : PhysicalRow} (fit : EntryFit p.den p.blocks phys)
   rw [advance_at]
   exact scalar_row _ _ _ _ _ _ (continuation_nn _ _ _ _) (continuation_nn _ _ _ _) full marked
 
-#print axioms entry_row
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

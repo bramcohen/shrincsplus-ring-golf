@@ -116,7 +116,6 @@ theorem valid_stopped (f : Stopped w) {r} (hr : r ∈ f.reads w) :
     rw [List.mem_singleton.mp hr'] at bad
     contradiction
 
-
 variable [Fintype K]
 open Finset
 def script (again : List K) (loss : List (Stopped w)) :=
@@ -197,7 +196,6 @@ theorem law {x : K × Coord → Label}
   exact w.requested_law (accepted t) (s.setup base fallback fixed) (fun _ _ => rfl)
     (s.valid base fallback fixed _) (s.covers base fallback fixed _) hx
 
-#print axioms law
 end Schedule
 end Layout
 end

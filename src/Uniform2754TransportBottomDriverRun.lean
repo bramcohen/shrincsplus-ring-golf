@@ -121,6 +121,5 @@ theorem complete {n} {s : Cursor (Owner m) (Book m)}
   obtain ⟨v,hv⟩ := (accepted f pos req hp).2.2 k
   exact records_run f pos req w b T records_initial run k _ v hv
 
-#print axioms complete
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

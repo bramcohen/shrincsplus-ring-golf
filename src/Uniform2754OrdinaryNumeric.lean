@@ -9,7 +9,6 @@ set_option maxHeartbeats 2200000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 open Discount (Selection)
 abbrev Terminal (H : Type) := Option H → Finset H → (H → ℕ) → ℚ
 
@@ -51,6 +50,5 @@ theorem numericalBound (p : X → H → Path) (W : Finset X)
   intro y hy
   exact priceTreeBound _ (fun R V => terminalSum q z d m r b p w s R (insert y V))
     _ scale (far y hy) _ _ _ ⟨by simp,by simp,Subset.refl _,by simp,by simp⟩
-#print axioms numericalBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

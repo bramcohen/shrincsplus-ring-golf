@@ -55,7 +55,6 @@ theorem exact_billed (law : ∀ e, (x e).dist = decodeLaw (dec e))
   funext r
   rw [←Joint.Services.commute]
   simp only [avg_nonneg (counting Table) _ (nn _)]
-#print axioms exact_billed
 
 end Fresh
 end

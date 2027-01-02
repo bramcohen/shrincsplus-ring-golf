@@ -48,7 +48,5 @@ theorem centerTooLate {H : Type} {w : Path} {p : Tapes H} {i j : ℕ} {u : H} {x
   have age := releaseAge (by decide) (by decide) (by omega) b l t
   have impossible := (age.2.2 (by decide)).1
   contradiction
-#print axioms releasedPoint
-#print axioms centerTooLate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

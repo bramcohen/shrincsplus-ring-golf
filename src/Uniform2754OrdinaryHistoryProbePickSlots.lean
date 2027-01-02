@@ -58,7 +58,6 @@ theorem stackOK (ds : List (Fin 4)) (nodup : ds.Nodup) :
     apply PricesAt.combine (slotOk _ _ _ _ _ _ _) (ih b)
     exact disjoint_left.mpr (fun t h e => a ((atSlot h) ▸ atList J e))
 
-#print axioms stackOK
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

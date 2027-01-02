@@ -9,7 +9,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 10000
 
-
 abbrev RowData (k : Fin 3) (q h : ℕ) (t : Timeline) (c : Change) (L F G : Type) :=
   ((Fin q → Donor.Tape45 (Event.width k)) × L × (Fin h → Fin q) ×
     ((z : Fin 11) → Naming q t c z)) × (F → Fin q) × (G ↪ Fin q)
@@ -62,7 +61,5 @@ theorem first_inj [Fintype G] [DecidableEq G] [DecidableEq F] (i : RowData k q h
   obtain ⟨z,_,rfl⟩ := mem_image.mp hb
   exact congrArg Sum.inl (i.2.2.injective eq)
 
-#print axioms recover_rows
-#print axioms first_inj
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

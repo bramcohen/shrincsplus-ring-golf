@@ -80,8 +80,6 @@ theorem moves_price (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (c : Chang
   dsimp only
   rw [← mul_assoc,Rank.price_cancel]
 
-#print axioms moves_price
-#print axioms pad_volume
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

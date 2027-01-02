@@ -79,8 +79,6 @@ theorem upperCellBound {p y s r count lim : ℕ} {d : Fin 4} {m w : Mask}
     split <;> simp
   exact le_rfl
 
-#print axioms upperCellBound
-
 open PhysicalSum.ChainRim (broadCost sleepingNN)
 
 def accum (f : ℕ → ℚ) : ℕ → ℚ
@@ -146,5 +144,4 @@ theorem roughBounded {c v n j : ℕ} {d : Fin 4} {m w : Mask}
   intro b _ hb
   simp only [smallCell sharedRaw (by decide : 3 ≤ 12) d c (v+n) m w b _ _ _ hb,abs_zero,zero_mul,sum_const_zero]
 
-#print axioms roughBounded
 theorem smoke : bound 1 1 0 1 1 1 ≤ 1 := by decide +kernel

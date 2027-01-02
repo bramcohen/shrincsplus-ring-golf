@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 abbrev EndPrices := Mask → FinishTrace
 
 def profile (z : H → Run) (g : H → Status) (Y : FinishTrace) :=
@@ -61,7 +60,6 @@ theorem endBound (hu : Width u) (h : Well 8 g) (k : ℕ) (F : (H → Run) → �
   (feeMove g u k F Y p).trans (sum_le_sum fun v _ =>
     finishBound hu 8 h v k (Y v) (pos v))
 
-#print axioms endBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -72,7 +70,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 abbrev WordPrice := Marked → Mask → ℕ → ℕ → ℕ → ℕ → ℕ → EndPrices
 
@@ -127,7 +124,6 @@ theorem priceCheck (hu : Width u) {d : Fin 4} {C : RowCost H} {j : Band} {Y : Wo
   · exact le_max_left ..
   exact le_rfl
 
-#print axioms priceCheck
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -138,7 +134,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def matrixEnd (u k n : ℕ) (j : Band) (d : Fin 4) (Y : WordPrice)
     (a : ℕ) (s : Marked) :=
@@ -178,7 +173,6 @@ theorem matrixBound (C : Costs) {j : Band} (direct : j.val < 3) (Y : Tables)
   rw [Fintype.card_fin] at p
   exact p
 
-#print axioms matrixBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

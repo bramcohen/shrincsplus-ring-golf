@@ -31,5 +31,4 @@ theorem table : Erasures erasures := by
 theorem erasures_eval (i : ℕ) (f : ℕ → ℚ) :
     ∑ d ∈ range 129, (erasures i d : ℚ) * f d = bins f i 0 := table.eval i f
 
-#print axioms erasures_eval
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

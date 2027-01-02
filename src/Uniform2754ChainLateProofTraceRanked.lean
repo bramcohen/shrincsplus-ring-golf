@@ -100,7 +100,6 @@ theorem budget (hn : 0 < n) (hj : j < 44) (hp : p ∈ grid n) :
   rw [averageRanks k (fun x y => terminalCharge k x y p z)]
   exact avgMono fun x => avgMono fun y => cost_bound k p x y z hj
 
-#print axioms budget
 end Ranked
 end StopCover
 end

@@ -96,12 +96,5 @@ theorem endpointResidual (F : Front) (n cap i v : ℕ) (h : F.rate n cap ≤ v) 
   unfold Uniform2752InteriorBandFirstTerms.Front.rate at h
   omega
 
-#print axioms dataAt
-#print axioms traceMass
-#print axioms traceSupported
-#print axioms traceSplit
-#print axioms quoteTrace
-#print axioms pickFront_trace
-#print axioms endpointResidual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

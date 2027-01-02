@@ -85,8 +85,5 @@ theorem jointOfLedgers (L : Ledgers) (tests : LedgerTests L)
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
   jointOfFixed (fixedOfLedgers tests) books
 
-#print axioms Ledger.shape
-#print axioms fixedOfLedgers
-#print axioms jointOfLedgers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

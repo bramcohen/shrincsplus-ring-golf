@@ -76,7 +76,5 @@ theorem delta (i : Fin n) :
   unfold flag
   split_ifs <;> norm_num <;> tauto
 
-#print axioms predict
-#print axioms delta
 end
 end Uniform2754.Compiler.Tape

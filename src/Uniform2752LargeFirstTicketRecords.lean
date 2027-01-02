@@ -67,7 +67,5 @@ theorem bound (R : Records p k q j t n r c front) (front0 : 0 ≤ front) :
     R.weight0 R.counts R.fits R.budget
 
 end Records
-#print axioms sum_records
-#print axioms Records.bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -73,8 +73,6 @@ theorem pay_pair (i q : Fin n) (ne : i ≠ q) (oi : i ∉ C) (oq : q ∉ C)
     norm_num
     ring
 
-#print axioms pay_single
-#print axioms pay_pair
 end Ranked
 end StopCover
 end

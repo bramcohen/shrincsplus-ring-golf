@@ -56,7 +56,6 @@ theorem firstIff (lo : 36 ≤ t) (hi : t ≤ 44) :
   · rintro rfl
     exact ⟨le_rfl,(firstSpec b w).2.2⟩
   exact fun h => Nat.le_antisymm (Nat.find_min' (eventual b w) ⟨lo,h.2⟩) h.1
-#print axioms firstIff
 end Rim
 end Seam
 end

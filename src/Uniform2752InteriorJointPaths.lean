@@ -108,8 +108,6 @@ theorem Family.cover (F : Family k q) {a : Bucket q} {r : Ticket} (e : F.E a r)
   simp only [Family.mass, if_pos e]
   exact (F.data a r).cover (F.pos a r e) o1 o2 o3 o4
 
-#print axioms Family.valid'
-#print axioms Family.cover
 end InteriorFold.Joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

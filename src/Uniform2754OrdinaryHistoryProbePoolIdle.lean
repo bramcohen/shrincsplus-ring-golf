@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance idleProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} (rho : Ranks J) (w : Path) (d : Rim.Draw J)
 variable {B : Finset Probe} {t : ℕ} {L : List Rim.Label}
@@ -50,7 +49,6 @@ theorem stillIff (guard : ∀ q ∈ B,∀ i,Rim.future i q)
   have y := (pointIff rho w d lo f b (Rim.tagDate guard L (t+1) q m) z.1).mp z.2
   exact h y.1 q m ⟨z.1,y.2⟩
 
-#print axioms stillIff
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

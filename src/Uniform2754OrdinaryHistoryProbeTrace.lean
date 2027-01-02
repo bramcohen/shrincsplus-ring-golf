@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket)
 
 def tracePrice : ℕ → AtomTrace → ℚ
@@ -66,9 +65,6 @@ theorem closurePreserves (x y : AtomTrace) (t n : ℕ) (z : Site) (h : t+n=46) :
     unfold unionTrace at m
     tauto
 
-#print axioms traceCharge
-#print axioms closurePreserves
-
 theorem closeGates (x y : AtomTrace) :
     allGates k j r (unionTrace (saturated j x) y) ↔ allGates k j r (unionTrace x y) := by
   have a (i) (hi : i ≤ j) (b) :
@@ -104,6 +100,5 @@ theorem traceClosure (x y : AtomTrace) (n : ℕ) :
       simp only [unionTrace,or_assoc]
     rw [e,e x,ih]
 
-#print axioms traceClosure
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

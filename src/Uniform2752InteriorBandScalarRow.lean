@@ -41,6 +41,5 @@ theorem scalar_row (w : X → ℚ) (m : X → Prop) (v e : X → ℚ) (a b : ℚ
   refine le_trans (le_of_eq (sum_congr rfl fun x _ => ?_)) mark
   by_cases hx : m x <;> simp [r,Allowance.eval,hx]
 
-#print axioms scalar_row
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -61,6 +61,5 @@ theorem parts_prod (sub : W ⊆ S) (f : ↥S → X) (e : X → X → ℚ) :
   rw [← full,← prod_sdiff sub,mul_comm,eq W sub,eq _ sdiff_subset]
   rfl
 
-#print axioms parts_prod
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

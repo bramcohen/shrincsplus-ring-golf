@@ -36,7 +36,6 @@ theorem action_output {d : Fin j} {act : Action n} {S J : Finset (Fin n)} {m : â
     state_count,flags,resolved_code plan h res survive]
   rfl
 
-#print axioms action_output
 end Ranked
 end StopCover
 end

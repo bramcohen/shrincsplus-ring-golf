@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 variable {D W : Type} [Fintype D] [Fintype W] [DecidableEq W] {n : ℕ}
 
@@ -69,7 +67,6 @@ theorem localRealization (early late : Chart) (y : Named D early.D late.D r b) (
   · exact fun _ _ => rfl
   · exact fun _ _ => (Equiv.prod_comp e weight).trans paid
 
-#print axioms localRealization
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

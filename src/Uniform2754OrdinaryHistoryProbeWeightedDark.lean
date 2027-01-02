@@ -47,7 +47,6 @@ theorem weighted (d : X) (u : X → ℚ) (z : I → ℚ) (p : I → X → ℚ)
   rw [sum_comm]
   simp [paid,sum_mul,mul_assoc]
 
-#print axioms weighted
 end Sparse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -33,7 +33,6 @@ theorem rate1L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
     majorant (A3 (Event.width 0)) 5 3 n.val j.val = tab 1 3 n.val j.val := by decide +kernel
 theorem rate1L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 0)) 5 4 n.val j.val = tab 1 4 n.val j.val := by decide +kernel
-#print axioms rate1L4
 
 theorem rate2L0 : ∀ n j : Fin 5, 0+n.val ≤ 4 → j.val ≤ 0+n.val →
     majorant (A3 (Event.width 1)) 5 0 n.val j.val = tab 2 0 n.val j.val := by decide +kernel
@@ -45,7 +44,6 @@ theorem rate2L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
     majorant (A3 (Event.width 1)) 5 3 n.val j.val = tab 2 3 n.val j.val := by decide +kernel
 theorem rate2L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 1)) 5 4 n.val j.val = tab 2 4 n.val j.val := by decide +kernel
-#print axioms rate2L4
 
 theorem rate3L0 : ∀ n j : Fin 5, 0+n.val ≤ 4 → j.val ≤ 0+n.val →
     majorant (A3 (Event.width 2)) 5 0 n.val j.val = tab 3 0 n.val j.val := by decide +kernel
@@ -57,7 +55,6 @@ theorem rate3L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
     majorant (A3 (Event.width 2)) 5 3 n.val j.val = tab 3 3 n.val j.val := by decide +kernel
 theorem rate3L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 2)) 5 4 n.val j.val = tab 3 4 n.val j.val := by decide +kernel
-#print axioms rate3L4
 
 theorem rate4L0 : ∀ n j : Fin 5, 0+n.val ≤ 4 → j.val ≤ 0+n.val →
     majorant (A3 (Event.width 0)) 6 0 n.val j.val = tab 4 0 n.val j.val := by decide +kernel
@@ -69,5 +66,4 @@ theorem rate4L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
     majorant (A3 (Event.width 0)) 6 3 n.val j.val = tab 4 3 n.val j.val := by decide +kernel
 theorem rate4L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 0)) 6 4 n.val j.val = tab 4 4 n.val j.val := by decide +kernel
-#print axioms rate4L4
 

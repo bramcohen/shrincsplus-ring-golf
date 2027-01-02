@@ -65,7 +65,6 @@ theorem lift_price (A : FibTab → Driver)
   intro H ht
   unfold debit retryLoss seen observed
   rw [decoded dec hf ht,same fib H]
-#print axioms lift_price
 
 end Fresh
 end

@@ -46,6 +46,5 @@ theorem assigned (e : Cover.Complete (siblingFrame w i) p (i+1) height xs) (hh :
   apply div_le_div_of_nonneg_right _ (by positivity)
   have g := once e hh s z r d inner marks valid site unique
   exact_mod_cast g
-#print axioms assigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

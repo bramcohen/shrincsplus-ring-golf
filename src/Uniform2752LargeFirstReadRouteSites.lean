@@ -46,6 +46,5 @@ theorem route_sites
   exact marker_not_guard early pos z (markers i hi z) (g := i.1.2.2.1)
     (fun g => guard_residue pathR _ _ (shift i hi g)) time
 
-#print axioms route_sites
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

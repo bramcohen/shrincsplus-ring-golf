@@ -61,6 +61,5 @@ theorem tags_eq {S : Finset Arc} (h : Profile.Valid S) :
   refine ⟨(left_read _ valid).trans (congrArg Profile.Key.a (Profile.decode h)),?_,e⟩
   exact r
 
-#print axioms tags_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

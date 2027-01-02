@@ -48,7 +48,6 @@ theorem contracts_empty (nn : ∀ t h, 0 ≤ V t h) (empty : members k p ok t b 
   rw [empty]
   exact Pays.empty (capacity_nn V t b nn)
 
-#print axioms contracts_of_cover
 end Ranked
 end StopCover
 end

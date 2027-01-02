@@ -40,7 +40,6 @@ theorem graded (sub : T ⊆ S) (marks : B ⊆ T) (f : ℕ → ℚ) :
   simp_rw [m] at x
   exact x
 
-#print axioms graded
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

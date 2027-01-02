@@ -38,7 +38,6 @@ open _root_.Uniform2754.Compiler.Tape (fair meanOf)
 variable {E : Type} [Fintype E] (ξ : Law E) (dec : E → BitVec 256 → Option Answer)
     (x : E → Scene) (Q : ℕ) (a : ∀ y, PhysicalData (freshScenes x) Q y)
 
-
 open Physical
 
 variable (p : E → Basis) {f : Failures} (h : usable f)
@@ -52,9 +51,6 @@ theorem effective (supplied : ∀ y, PhysicalData (freshScenes (originalScenes (
       (supplied ((e,fib),r,H)).fee T d ≤ retryBill (originalScenes (f:=f) p) Q h (fun e => (p e).t) e r T d fib H + other e r T d fib H) :
     residualMean (fibLaw ξ (encoded (f:=f) p)) (freshScenes (originalScenes (f:=f) p)) Q supplied ≤ ((Q-2:ℕ):ℚ)*(1/2^272) + b := by
   exact charged_rows ξ (encoded (f:=f) p) (originalScenes (f:=f) p) Q supplied h (fun e => (p e).t) (supply_eq p h) nn other b pos rest due
-#print axioms effective
-#print axioms charged_rows
-#print axioms supply_eq
 
 end Fresh
 end

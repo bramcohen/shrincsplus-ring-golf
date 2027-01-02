@@ -47,7 +47,5 @@ theorem entry_link (i : Entries t) :
     p.predecessor k t r S c labels x y fallback v ok i (by omega)
   exact Or.inr ⟨a,eq,endAt,site⟩
 
-#print axioms entry_link
-#print axioms entry_source
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

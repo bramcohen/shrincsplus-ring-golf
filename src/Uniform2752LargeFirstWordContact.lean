@@ -43,7 +43,6 @@ theorem history_le {n : ℕ} {A B : Fin n → Pieces S U} (le : ∀ z, below (A 
 
 end
 
-
 theorem Rank.bill0 (words : List Rank.Letter) (L : Law) (f : Option (Fin 4))
     (i h : FirstState) (m : Fin 15) (p : Miss → ℚ) (hp : ∀ D, 0 ≤ p D) :
     0 ≤ Rank.bill words L f i h m p := by
@@ -109,7 +108,6 @@ theorem lower_history {r : Rates} {words : Fin 11 → List Rank.Letter}
 
 end Rates
 
-
 theorem word_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
     (he : e ∈ MiddleBand.endpoints false (fourth k q)) (hj : j < 36)
     {r : Rates} {words : Fin 11 → List Rank.Letter}
@@ -125,7 +123,5 @@ theorem word_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
   exact Rates.lower_history ok v k j (past (fourth k q) e) e (firstMass k q)
     (firstMass_nonneg k q) hg t.state t.arrivals
 
-#print axioms Rates.lower_history
-#print axioms word_contact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

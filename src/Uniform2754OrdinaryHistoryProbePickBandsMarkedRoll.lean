@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 abbrev Trace := ℕ → ℕ → ℕ → ℕ → ℕ → ℚ
 
 def taggedRoll (g : H → Status) (u k : ℕ) (b : Fin 11) (m : Mask) (V : Trace) :=
@@ -69,7 +68,6 @@ theorem byMarks (b : Fin 11) (h : Well b.val g) (m : Mask) (u k : ℕ)
     exact sub (by rw [←(mem_filter.mp hr).2];exact member (validRow b h m ok))
   rw [off,zero_mul]
 
-#print axioms byMarks
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

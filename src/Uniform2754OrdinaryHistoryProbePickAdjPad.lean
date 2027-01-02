@@ -43,7 +43,6 @@ theorem scheduledCover {n q : ℕ} (small : n ≤ q) (size : q ≤ 28)
   exact ⟨lo.trans (le_max_left _ _),hi,w,max_le left
     ((mul_le_mul_of_nonneg_right fewer hi).trans pad),right⟩
 
-#print axioms scheduledCover
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

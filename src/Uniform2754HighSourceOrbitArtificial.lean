@@ -78,7 +78,5 @@ theorem realSeed (k : Fin 3) (y : Ticket) (i : Fin 46) (early : i.val<8) (cut : 
     exact congrArg _ (edge i cut y x)
   intro x j l u
   exact (forcedTail i cut y x).1 ⟨j,u⟩ l
-#print axioms centeredCount
-#print axioms realSeed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.Twin

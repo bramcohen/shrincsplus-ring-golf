@@ -36,7 +36,6 @@ theorem pairMean (a rebate : Bool) (f : Fin 3 → ℚ) :
     norm_num [avg,Fintype.sum_bool,pairCost,paidPair,innerGap,outerGap,pairGap,
       shift,releaseFee,outcome] <;> ring
 
-#print axioms pairMean
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

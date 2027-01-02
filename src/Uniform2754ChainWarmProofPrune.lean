@@ -91,4 +91,3 @@ theorem sparseEq {q p y s r : ℕ} (budget : p+s ≤ q) (degree : y ≤ q)
   intro j hj
   exact off _ _ (by simpa using hj) (by simp [z])
 
-#print axioms sparseEq

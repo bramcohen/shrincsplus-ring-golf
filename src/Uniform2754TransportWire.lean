@@ -55,6 +55,5 @@ theorem packet_same (a b : Wire.Position → Fin 256 → Bool → Menu.Label)
   all_goals
     try simp only [Fin.val_inj] at *
   all_goals grind [Same]
-#print axioms packet_same
 end
 end Uniform2754.Menu.Transport

@@ -63,7 +63,6 @@ theorem replaceAll (dark : hit d=∅) {n : ℕ} {L K : List (X → ℚ)}
     rw [eval,eval]
     exact sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (ih (by omega) h _) (a.1 x)
 
-#print axioms replaceAll
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -108,7 +108,6 @@ def schedule (proper : ∀ q k, pick q = some k → one q = some k) (n : ℕ) :
     rw [before_time c ss U v j t same j.val le_rfl]
   distinct t l j k h g :=
     Fin.ext (le_antisymm (orderedAt c ss U t pick proper j l k g h) (orderedAt c ss U t pick proper l j k h g))
-#print axioms schedule
 end Services
 end Joint
 end Outer

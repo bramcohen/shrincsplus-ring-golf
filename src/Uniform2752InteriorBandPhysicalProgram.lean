@@ -24,6 +24,5 @@ theorem physical_program {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ}
   exact address_check h hq g a w0 init0
     (fun L lt s => (dates L lt s).check h fit mix lt) terminal legal mass entry
 
-#print axioms physical_program
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

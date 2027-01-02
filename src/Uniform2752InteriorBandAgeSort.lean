@@ -42,6 +42,5 @@ theorem weight_of_perm {n : ℕ} {g : Fin n → Fin 3} {l : List ℕ}
     fin_cases j <;> norm_num [units,f]
   exact eq _
 
-#print axioms weight_of_perm
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -36,8 +36,6 @@ theorem fresh_off (m : i ∈ fresh k x y a t) : i ∉ occupied k x y a t := by
   obtain ⟨hit,out⟩ := mem_sdiff.mp m
   exact fun h => (mem_union.mp h).elim (mem_filter.mp hit).2.2 out
 
-#print axioms next_off
-#print axioms next_previous
 end Ranked
 end StopCover
 end

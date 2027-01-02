@@ -66,9 +66,6 @@ theorem different_of_bit (i : I)
     Rank.incomingDir,Rank.incomingInterval,if_true] at bad
   exact (Bool.eq_not_self _).mp bad
 
-#print axioms later_of_active
-#print axioms different_of_miss
-#print axioms different_of_bit
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

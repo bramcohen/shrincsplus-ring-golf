@@ -22,7 +22,6 @@ theorem double_count {A B : Type} [Fintype A] [Fintype B] (P : A → B → Prop)
   simp_rw [one]
   rw [Fintype.sum_prod_type]
 
-
 theorem rankVolume_pos (t : Timeline) : 0 < (rankVolume t : ℚ) := by
   have h : 0 < rankVolume t :=
     prod_pos fun z _ => pow_pos (Paths.limits z.val).1 _
@@ -49,8 +48,5 @@ theorem move_bound {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket
     (p.fill k t (Event.path k r) c a x)
 
 end Tariff
-#print axioms Tariff.double_count
-#print axioms Tariff.rankVolume_pos
-#print axioms Tariff.move_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -39,6 +39,4 @@ theorem shift (f : ℕ → ℚ) (n k : ℕ) :
   | zero => simp
   | succ k ih => rw [← Nat.add_assoc,sum_Ico_succ_top (by omega),sum_range_succ,ih]
 
-#print axioms row_at
-#print axioms row_mem
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

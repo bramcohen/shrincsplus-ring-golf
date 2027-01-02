@@ -37,7 +37,6 @@ theorem centerSweep (w : Path) (fee : Finset Probe → ℚ) :
   apply sum_congr rfl
   intro U _
   rw [←sum_filter,wordCount,sum_const,nsmul_eq_mul,Fintype.card_piFinset,Nat.cast_prod]
-#print axioms centerSweep
 end Center
 end Seam
 end

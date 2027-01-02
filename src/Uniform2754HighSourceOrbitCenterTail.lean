@@ -49,6 +49,5 @@ theorem spillCost (early : i<8) :
   have z := initialMass s k i y early
   rw [markerRate k i early] at z
   exact mul_le_mul z (tooMany k y (n-3) m) (probNN _) (by positivity)
-#print axioms spillCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

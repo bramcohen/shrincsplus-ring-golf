@@ -46,8 +46,6 @@ theorem pair_fees (hj : j < 44) (u : Ranks (Fin n)) (a : Schedule n j)
   simpa only [rerankBucket,swapFactor _ _ _ _ _ _ hj (by omega : d.val+2 ≤ j+1),
     same _ _ d.val (by omega),same _ _ (d.val+1) (by omega)] using h
 
-#print axioms weight_pair
-#print axioms pair_fees
 end Ranked
 end StopCover
 end

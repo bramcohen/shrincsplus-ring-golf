@@ -64,9 +64,5 @@ theorem offset_count (a : X → ℕ) (m : Fin 6 × Y → ℕ)
   rw [← Fintype.sum_prod_type']
   exact Fintype.sum_equiv (interleave h) _ _ (fun _ => rfl)
 
-#print axioms sumHead
-#print axioms finish_count
-#print axioms strict_count
-#print axioms offset_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

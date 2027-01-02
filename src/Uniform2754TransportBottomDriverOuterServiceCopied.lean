@@ -66,7 +66,6 @@ theorem copied_row (coupled : Coupled c ss U d V) (p : Place)
     change ((answers c ss d U).peek i.val).bind (slot c ss U) = some k
     rw [hp,sb,slot_iff]
     exact ⟨one,p,y,h,used,vac⟩
-#print axioms copied_row
 end Services
 end Joint
 end Outer

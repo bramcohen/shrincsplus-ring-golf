@@ -81,10 +81,5 @@ theorem requested {p : Tapes (Fin q)} {w : Path} {u : Fin q → ℕ → ℕ} {v 
       exact h.2.2.2.2.2.2 _ i.property
     · exact (nz rfl).elim
 
-#print axioms lateFive
-#print axioms tooMany
-#print axioms labelSpec
-#print axioms splitRecord
-#print axioms requested
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

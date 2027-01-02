@@ -39,7 +39,5 @@ theorem peel (h : trimmed V credit target) (maxCount : V.card ≤ limit)
   intro i hi
   have z := h.2 i (mem_sdiff.mp hi).1
   omega
-#print axioms peel
-#print axioms fromPart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

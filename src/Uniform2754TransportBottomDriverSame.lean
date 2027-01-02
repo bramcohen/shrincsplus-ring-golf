@@ -84,7 +84,6 @@ theorem same_walk (safe : AgreesOff w T U a u) (s : Service sz (K × Coord))
   dsimp only at he
   rw [← he,sel,install_same w a c u v m]
 
-#print axioms same_walk
 end
 end Uniform2754.Compiler.Tape
 

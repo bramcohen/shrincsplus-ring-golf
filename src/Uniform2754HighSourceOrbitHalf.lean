@@ -47,7 +47,5 @@ theorem fixedInitial (b : Bucket n) (x : Bucket 3) (h : 0 < due s k y i hn hi b 
       simp [Masks.ind,w,z] at h
     exact ⟨m.2.2,dir⟩
   exact False.elim ((lt_irrefl 0) h)
-#print axioms half
-#print axioms fixedInitial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

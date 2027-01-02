@@ -63,6 +63,5 @@ theorem rest (slip : Fin 3 → ℕ → ℚ)
   simp only [OrbitSpare.optionRow,Bool.false_eq_true,if_false,tsub_zero,Nat.cast_add]
   simp only [earlyPrice,Nat.cast_add] at left
   linarith only [left,right]
-#print axioms rest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitBill

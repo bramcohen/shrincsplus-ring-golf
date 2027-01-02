@@ -63,7 +63,6 @@ theorem subsets {X : Type} (K : Finset X) (q r first z : ℕ) (lo : 29 ≤ q) (h
   unfold g
   exact le_of_eq (by field_simp)
 
-#print axioms subsets
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

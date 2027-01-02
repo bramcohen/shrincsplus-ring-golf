@@ -43,7 +43,6 @@ theorem averagedTicket (k : Fin 3) (n : ℕ) (d : Fin 4) :
   funext a
   exact throughPrice ..
 
-#print axioms averagedTicket
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

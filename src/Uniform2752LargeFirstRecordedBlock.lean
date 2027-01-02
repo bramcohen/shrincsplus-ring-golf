@@ -46,7 +46,6 @@ theorem block_factor (z : Fin 11) :
     rw [← sum_filter,sum_const,nsmul_eq_mul,Nat.cast_id]
   simp only [blockReads,blockNames,dif_neg h,card_empty,zero_mul]
 
-
 theorem count_names :
     (univ.filter fun y : (z : Fin 11) → Naming q t c z =>
       ∀ z, y z ∈ p.blockNames k t r v c labels x z).card =
@@ -59,8 +58,6 @@ theorem count_names :
   ext l
   simp
 
-#print axioms block_factor
-#print axioms count_names
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

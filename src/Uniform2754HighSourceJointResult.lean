@@ -30,8 +30,5 @@ theorem fixedRoles {lag i j l : ℕ} {x y z : Stop}
       div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left t (by positivity)) (by norm_num)
     _ = prior P * ((scale i j l:ℚ) * perm (rates P x) (rates P y) (rates P z)) / (6*2048^3) := by ring
     _ ≤ _ := div_le_div_of_nonneg_right (mul_le_mul_of_nonneg_left u (positive P)) (by norm_num)
-#print axioms fixedRoles
-#print axioms checked
-#print axioms repriced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -80,6 +80,4 @@ theorem actions_mul (i : ℕ) (w a : ℚ) (f : Output → ℚ) :
   have move (x : ℚ) (o : Output) : x * (a * f o) = a * (x * f o) := mul_left_comm _ _ _
   simp only [actions,mul_sum,mul_add,ite_a,mul_zero,move]
 
-#print axioms actions_scale
-#print axioms actions_mul
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

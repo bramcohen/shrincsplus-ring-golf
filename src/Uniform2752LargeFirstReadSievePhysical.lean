@@ -71,7 +71,5 @@ theorem physical_level (lo : 29 ≤ q) (hi : q ≤ 45) (valid : Profile.Valid xs
   rw [List.toFinset_card_of_nodup nodup,eq,cost]
   exact tail_price _ _ _ _ _ _ _ ok ht
 
-#print axioms physical_tail
-#print axioms physical_level
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -64,7 +64,6 @@ theorem portion_safe (matchA : MatchSlots a c)
     rfl
   funext es msg
   rw [view]
-#print axioms portion_safe
 end Services
 end Joint
 end Outer

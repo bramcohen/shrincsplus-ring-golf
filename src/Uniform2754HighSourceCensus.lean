@@ -63,6 +63,5 @@ theorem census (e : Cover.Complete f p t h xs) (hh : h≤11) :
   have nd : xs.Nodup := List.Nodup.of_map _ (Cover.Band.Trail.unique _ e)
   rw [←left,←right,card_image_iff.mpr il,card_image_iff.mpr ir]
   exact (List.toFinset_card_of_nodup nd).symm.trans (card_filter_add_card_filter_not first).symm
-#print axioms census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

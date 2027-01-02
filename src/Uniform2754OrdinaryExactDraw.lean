@@ -7,7 +7,6 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 13500
 variable {H : Type} [Fintype H] [DecidableEq H]
 
-
 section
 variable {S : Finset H} {f : H → ℕ} {k : ℕ}
 def actualDraw (S : Finset H) (f : H → ℕ) (k : ℕ) (F : Finset H → ℕ → ℚ) :=
@@ -72,7 +71,6 @@ theorem exactCreditPaid (rule : ℕ → ℕ → Move) (f : H → ℕ)
         (ih _ V r).2 pay fun i hi => below (support i) (v i hi)
     simp
 
-#print axioms exactCreditPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second
@@ -84,7 +82,6 @@ noncomputable section
 set_option maxHeartbeats 2000000
 variable {H : Type} [Fintype H] [DecidableEq H] {a : H → Path} {w : Path}
     {q z : ℕ} {d : Fin 4}
-
 
 theorem exactCreditPlan (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
     (e : possible a w d) (rule : ℕ → ℕ → Move) (depth : ℕ) :
@@ -131,6 +128,5 @@ theorem exactCreditPlan (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
   intro b hb
   obtain ⟨j,l,u,x,t,xl,xu,eq⟩ := (h b hb).2
   exact ⟨j,l,u,x,xl,xu,t,eq.symm⟩
-#print axioms exactCreditPlan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

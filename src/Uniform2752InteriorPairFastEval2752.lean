@@ -985,13 +985,4 @@ theorem pairBound_of_cached (k : Fin 3) (q : ℕ) (a b : ℕ)
       ((16 * 2 ^ k.val : ℚ) ^ q * 2 ^ 200)) ≤ (cs75 k q : ℚ) :=
   pairBound_of_nat k q a b hb hw (by rw [pairY_fastJointKernelCached_eq k q, ← hs, ← hc]; exact hcached)
 
-#print axioms masks_bookProfiles_eq
-#print axioms lookupMaskTab_eq
-#print axioms buildMatInCached_eq
-#print axioms sieveCacheFast_eq
-#print axioms upperRefCached_eq
-#print axioms fastJointKernelCached_eq
-#print axioms pairY_eq_pairYList
-#print axioms pairY_fastJointKernelCached_eq
-
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

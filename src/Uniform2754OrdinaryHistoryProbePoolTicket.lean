@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance splitProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 variable (w : Path) {D E B : Finset Probe}
@@ -68,7 +67,6 @@ theorem joined (g : Rim.Key → ℚ) :
   intro B b
   rw [ticketEq w (mem_powerset.mp d) (mem_powerset.mp e) (mem_powerset.mp b)]
 
-#print axioms joined
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

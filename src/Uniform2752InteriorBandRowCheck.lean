@@ -45,6 +45,5 @@ theorem row_check (den : ℕ) (H : Finset ℕ) (L R : QVec) (es : List Entry)
     exact sum_attach H _
   exact ⟨fit,full,marked,le_of_eq (eq false),le_of_eq (eq true)⟩
 
-#print axioms row_check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

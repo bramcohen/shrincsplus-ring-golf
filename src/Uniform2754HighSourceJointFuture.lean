@@ -57,6 +57,5 @@ theorem continuation {n : ℕ} (R : Fin n → Release) (k : Fin 3) (z : Fin n �
   apply separatePins R k z H _ _ past
   intro a y _ h e
   exact iff_of_eq (congrArg T (funext fun i => sameTrace (R i) k (h i) (e i)))
-#print axioms continuation
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

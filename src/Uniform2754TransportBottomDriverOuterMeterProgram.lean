@@ -72,7 +72,6 @@ def recordOf (a : x.Inputs g r h) : x.Record g r h where
     intro T t d W w cp n p
     obtain ⟨lo,b⟩ := hit W _ (a.nn T d) p
     exact (cmp T t d W w cp n lo b).2
-#print axioms recordOf
 end Services.Dispatch
 end Joint
 end Outer

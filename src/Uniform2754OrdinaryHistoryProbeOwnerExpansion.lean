@@ -48,7 +48,6 @@ theorem expanded (v : Vector11 → ℚ)
   intro y _
   simp only [exactSuffix]
 
-#print axioms expanded
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

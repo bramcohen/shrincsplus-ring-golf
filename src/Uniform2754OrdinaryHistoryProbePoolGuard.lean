@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Cut GuardRank)
 
 def alignedMid (x y : Site) (m : ℕ) := y.val=(2*x.val+m)%2049
@@ -72,7 +71,6 @@ theorem hitList {g q : GuardRank} (hg : HasRank w g) (hq : HasRank a q)
     hg.first,hg.second,hg.third,hq.first,hq.second,hq.third,
     Bool.toNat_false,Bool.toNat_true,Nat.add_zero,oppose,opposite]
 
-#print axioms hitList
 def helperEnd (w : Path) (u : Rim.StampKey w) (c : PhysicalRanks.Column) (q : GuardWord) : End :=
   ⟨Rim.returnSite u c,c.1,c.2.1,q⟩
 def firstSpot (w : Path) := Rim.spot (t:=44) (n:=0) w (by decide) (by decide)
@@ -110,8 +108,6 @@ theorem backCoord (w : Path) (j : Fin 3) (c : PhysicalRanks.Column) (g q : Guard
     omega
   · simp only [backPair];omega
   simp only [backPair];omega
-#print axioms frontCoord
-#print axioms backCoord
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

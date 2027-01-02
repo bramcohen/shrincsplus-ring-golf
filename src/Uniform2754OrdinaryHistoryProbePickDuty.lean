@@ -61,7 +61,6 @@ theorem fundedDuty [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   intro r T N h i j k paid sets z
   exact (sum_le_sum (fun x _ => hi a x z)).trans (next r T N h i j k paid sets z)
 
-#print axioms fundedDuty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired
 

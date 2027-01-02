@@ -12,7 +12,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 theorem bucketRestricted (hu : Width u) (hw : (w.site 0).val < u)
     (old : ∀ j,Paired.History p key w (S j) 7 (M j) (g j))
     (sv : ∀ j,V j ⊆ S j) (nv : ∀ j,(V j).Nonempty)
@@ -41,6 +40,5 @@ theorem bucketRestricted (hu : Width u) (hw : (w.site 0).val < u)
   have nn : 0 ≤ N j := (Nat.cast_nonneg _).trans (Paired.totalHistory hu hw (next j))
   exact raiseInput oldPay fun y => mul_le_mul_of_nonneg_left (allRatesBucket hu U v B (i.1,e.1) j y (next j)) nn
 
-#print axioms bucketRestricted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

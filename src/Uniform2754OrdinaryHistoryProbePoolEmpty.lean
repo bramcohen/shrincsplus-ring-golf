@@ -12,14 +12,12 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 variable {J N X : Type} [Fintype N] [DecidableEq N] [Fintype J] [DecidableEq J]
     {p : X → Path} {v : J → ℚ} {r : Routing J} {d : Targets J}
     (j0 : J) (a : Aligned d v r) (tot : ∑ j,v j=1)
     (m : SampleIndex → ℚ) (C : ∀ t,N → Center.Row p (target d t))
     (mass : ∀ t,m t * Center.total (C t)=scale (Fintype.card N))
 include a tot mass
-
 
 include j0
 theorem centersAlone (low : ∀ j,0≤v j) (pos : ∀ t,0 ≤ m t)
@@ -41,7 +39,6 @@ theorem centersAlone (low : ∀ j,0≤v j) (pos : ∀ t,0 ≤ m t)
   exact Center.price (I:=Unit) v (routed r z.1) (twoMenu (target d z.1))
     (fun u => (z.2 u).1) (fun u => (z.2 u).2) (twoNeed _) low (C z.1) []
 
-#print axioms centersAlone
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

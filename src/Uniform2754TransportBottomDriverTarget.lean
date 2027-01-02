@@ -78,8 +78,6 @@ theorem target_eq (n : ℕ) (o : Output K) (h : w.addresses n o) :
   rw [target,dif_pos g,w.pin_unique a g.choose o
     ((w.same_place n _ g.choose_spec).symm.trans (w.same_place n _ h))]
 
-#print axioms target_eq
-#print axioms pin_alias
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout
 

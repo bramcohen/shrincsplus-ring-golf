@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance menuProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 theorem laterStack (w : Path) (t n : ℕ) {q : Probe} (h : q ∈ stack w t n) :
@@ -57,7 +56,6 @@ theorem guardAway (w : Path) : Disjoint (stack w 40 4) guardSet := by
   obtain ⟨i,ys,rfl,_⟩ := laterStack _ _ _ y
   exact noLater i ys
 
-#print axioms menuEq
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

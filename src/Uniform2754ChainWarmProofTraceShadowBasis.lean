@@ -26,14 +26,10 @@ theorem fall_add (q s m : ℕ) :
       Nat.sub_sub]
     ring
 
-#print axioms fall_add
-
 theorem fall_choose (q s m : ℕ) :
     q.descFactorial s * ((q - s).choose m * m.factorial) = q.descFactorial (s + m) := by
   rw [fall_add, Nat.descFactorial_eq_factorial_mul_choose (q - s) m]
   ring
-
-#print axioms fall_choose
 
 theorem root_shape (u q m : ℕ) (hm : m ≤ q) :
     ((q.choose m : ℚ) * ((u : ℚ) - 1) ^ (q - m)) * ((m.factorial : ℚ) * ((u : ℚ) - 1) ^ m)
@@ -44,7 +40,5 @@ theorem root_shape (u q m : ℕ) (hm : m ≤ q) :
     rw [← pow_add, Nat.sub_add_cancel hm]
   rw [h1, ← h2]
   ring
-
-#print axioms root_shape
 
 end WarmCore.Intake.Shadow

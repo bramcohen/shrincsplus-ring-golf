@@ -48,7 +48,5 @@ theorem deferredCut (hu : Width u) (h : domain b g) (k : ℕ)
   exact div_le_div_of_nonneg_right ((div_le_div_of_nonneg_right
     (cap r t) (by linarith : 0 ≤ couponFactor r 2)).trans (div_le_self hB p)) o.le
 
-#print axioms adjusted
-#print axioms deferredCut
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

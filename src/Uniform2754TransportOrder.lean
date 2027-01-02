@@ -50,6 +50,5 @@ theorem apart (order : z.Causal) :
   intro x hx y hy ne
   exact z.separate hx hy (z.diff order hx hy ne)
 
-#print axioms apart
 end
 end Uniform2754.Menu.Transport.Slice

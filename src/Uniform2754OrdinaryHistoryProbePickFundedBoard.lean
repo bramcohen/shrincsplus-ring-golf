@@ -62,7 +62,6 @@ theorem fromBoards (k : Fin 3) (n : ℕ) (d : Fin 4) (C : RowCost (Fin n))
     exact cert.trans limit
   exact unit.trans (le_mul_of_one_le_right nn (le_of_not_gt cheap))
 
-#print axioms fromBoards
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

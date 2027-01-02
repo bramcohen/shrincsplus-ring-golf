@@ -36,7 +36,6 @@ theorem sample_cover {K : Type} (hj : j < 44)
   · exact sum_le_sum fun b _ => carry_cover _ _ _ nodes cap carry atom_nn
       (fun t _ d => sample_nn k t d) one endAt leaf step 0 (Nat.zero_le _) b
 
-#print axioms sample_cover
 end Ranked
 end StopCover
 end

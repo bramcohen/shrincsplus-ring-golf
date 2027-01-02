@@ -78,8 +78,5 @@ theorem counts_before (k : Fin 3) (a : Bucket q) (r : Ticket) (t : Timeline)
   rw [same 0 (by decide),same 4 le_rfl,hs]
 
 end Refresh
-#print axioms route_before
-#print axioms selected_before
-#print axioms Refresh.counts_before
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -118,7 +118,5 @@ theorem priced (small old : Bool) (ceiling : ℚ)
   unfold optionRow
   simp only [Nat.cast_add]
   linarith only [e.cover,g,e.gapOK,e.skipOK,l]
-#print axioms priced
-#print axioms allThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitSpare

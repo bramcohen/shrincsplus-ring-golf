@@ -122,5 +122,3 @@ theorem emptyReady (D : Books) (u q early late : ℕ) : ready D q u (emptied D u
   simp only [emptied,if_neg e,if_pos hn,clip,WarmCore.Intake.Flow.trim,WarmCore.Intake.read,
     WarmCore.Bits.part,if_pos (Nat.mod_lt _ (by positivity : 0<(2:ℕ)^1024)),ite_self]
 
-#print axioms allRows
-#print axioms emptyReady

@@ -50,6 +50,5 @@ theorem collapseStage (hn : 0<n) (hi : i<44) (hh : h≤11) :
 theorem collapsedBound (hn : 0<n) (hi : i<44) (hh : h≤11) (last : i+h≤44) :
     occurrenceCost (whole i h) k n ≤ collapsed k n i hh :=
   (completeStage k hn hi hh last).trans_eq (collapseStage k hn hi hh)
-#print axioms collapsedBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

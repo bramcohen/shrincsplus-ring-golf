@@ -49,7 +49,6 @@ theorem badRun (direct : j.val < 3) (u k : ℕ) (d : Fin 4)
     simp only [run,step,jointSum,Paired.History2754Arrival.kept,quoteWord,
       Paired.paid,Bool.true_or,ih,mul_zero,ite_self,sum_const_zero,zero_div,avg]
 
-#print axioms badRun
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -64,8 +64,6 @@ theorem flatOk (j r : ℕ) (high : 2≤r) : ((2:ℚ)^j-1)^(r-1) ≤ flat r j ^ r
     have h := pow_le_pow_right₀ (by norm_num : (1:ℚ) ≤ 2) (show 1≤j+1 by omega)
     rw [pow_one] at h
     exact pow_le_pow_right₀ (by linarith) (by omega)
-#print axioms simple
-#print axioms flatOk
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

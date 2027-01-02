@@ -31,7 +31,6 @@ theorem supplies (z : report (entire w) a c=some r) {t : ℕ} (lo : 36≤t) (hi 
   rw [beforeOrAfter z lo hi u,time,site]
   simp [show ¬ t+1+layer e ≤ t by omega,show t<t+1+layer e by omega,eq_comm]
 
-#print axioms supplies
 end Tree
 end Seam
 end

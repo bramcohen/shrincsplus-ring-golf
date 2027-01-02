@@ -66,7 +66,6 @@ theorem first (J : DigTab) (m : Message)
       by_cases h : l = m
       · simp [h]
       rw [same_open δ r H J l (fun s => eq s l h),ih]
-#print axioms first
 
 end Fresh
 end

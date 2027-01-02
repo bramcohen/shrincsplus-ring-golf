@@ -59,8 +59,6 @@ theorem lawScore (hu : Width u) (hw : (w.site 0).val < u)
   exact lawReach (d:=d) (D:=allowed far j n) hu hw old ((filter_subset _ _).trans sub)
     small (fun a ha => (mem_filter.mp ha).2) o (fun t ht a ha => hit t ht a (mem_filter.mp ha).1)
 
-
-#print axioms lawScore
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

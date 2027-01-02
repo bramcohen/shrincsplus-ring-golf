@@ -58,6 +58,4 @@ theorem kept_length (m : I → ℕ) (L : List I) (distinct : L.Nodup) {K : Finse
   simp only [partitionMasks,List.length_map]
   exact (List.toFinset_card_of_nodup (distinct.filter _)).symm.trans (congrArg card eq)
 
-#print axioms split_sum
-#print axioms kept_length
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

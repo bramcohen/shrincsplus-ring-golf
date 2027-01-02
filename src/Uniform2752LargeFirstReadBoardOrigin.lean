@@ -45,7 +45,6 @@ theorem marker_position (w : Path) (j : ℕ) (y : Bundle P) (en : Enumerated y.1
   rw [show j+(i+1) = j+1+i by omega]
   rfl
 
-#print axioms marker_position
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

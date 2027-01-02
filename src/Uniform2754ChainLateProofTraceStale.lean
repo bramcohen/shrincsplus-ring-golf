@@ -72,8 +72,6 @@ theorem stale_bound (plan : admissibleStops k x y a r) {l t : ℕ}
   · simpa using card_le_univ (counted k x y a 0 t \ counted k x y a l t)
   · omega
 
-#print axioms occupied_count
-#print axioms stale_bound
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

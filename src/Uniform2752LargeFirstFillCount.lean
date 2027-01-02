@@ -83,8 +83,5 @@ theorem padded_count (b : Retained.Bits) (a : Fin 5) (x : Draw n) (w : Retained.
   rw [sum_const,card_univ,nsmul_eq_mul,Nat.cast_id]
   rfl
 
-#print axioms flip_count
-#print axioms complete_count
-#print axioms padded_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

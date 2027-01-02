@@ -89,6 +89,5 @@ def retain (q z : ℕ) (r : H → Run) (x : Row H 8) : List (Fin 4) → Menu q z
       mergeMenus (anySlot q z r x d h.1 h.2) (retain q z r x ds)
     else retain q z r x ds
 
-#print axioms retain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

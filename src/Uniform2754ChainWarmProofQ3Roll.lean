@@ -65,4 +65,3 @@ theorem allRolls : ∀ i,localSweep i := by
   · exact passedSweep1 1
   · exact passedSweep2 0
   · exact passedSweep2 1
-#print axioms allRolls

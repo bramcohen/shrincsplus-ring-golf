@@ -65,8 +65,5 @@ theorem shortClass (hi : i<44) (j : Fin 9) (short : j.val < 8) :
   rw [←len]
   exact ⟨_,List.mem_toFinset.mpr key,
     injectRoles k y i hh b ⟨e.1.1.2,fun t _ l => e.1.1.1.1 t l,e.1.1.1.2⟩ _ w (by omega)⟩
-#print axioms exactClasses
-#print axioms three
-#print axioms shortClass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitBill

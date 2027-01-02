@@ -44,7 +44,6 @@ theorem conditional (ok : P → Finset A) (k : P → Prop) (u v : (P → A) → 
   rw [eq,eq] at h
   exact div_le_div_of_nonneg_right
     ((div_le_div_iff_of_pos_right (Nat.cast_pos.mpr Fintype.card_pos)).mp h) (Nat.cast_nonneg _)
-#print axioms conditional
 section
 variable {Q : ℕ} (ok : P → Finset Table) (z : P → (P → Table) → Charge Q)
     (blank : Table) (fallback : (P → Table) → Fin (Q-2) → Action.Pair)
@@ -78,7 +77,6 @@ theorem billed (k : P → Prop) (aligned : Aligned ok z)
   by_cases h : vector ok r = k
   · simp only [only,h,if_true,extra,jointBill,←splitPrice,sum_add_distrib,add_assoc]
   simp [only,h]
-#print axioms billed
 end
 end Joint
 end Outer

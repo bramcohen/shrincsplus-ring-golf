@@ -90,8 +90,5 @@ theorem front_split (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
   exact (weight_before P k j b t r M S hj a _ (bundle45 k v) own pos dir).symm.le
 
 end Refresh
-#print axioms Refresh.frontWeight_nonneg
-#print axioms Refresh.weight_before
-#print axioms Refresh.front_split
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -77,7 +77,6 @@ theorem passed (hd : d ≤ j) (rep : faithful d j D E k r encode)
   obtain ⟨z,m⟩ := last i
   exact ⟨z,(rep.2.2.2 _ i).mpr m⟩
 
-#print axioms passed
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

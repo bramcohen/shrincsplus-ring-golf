@@ -63,6 +63,5 @@ theorem checksPrice (A : ℕ → Finset (Fin n)) {j : ℕ} (hj : j < 44) :
   rw [←jointPrice univ (helperMask A) (requiredDates A j) (lastDateMask j)]
   exact congrArg probability (funext fun z => propext (maskChecks A hj z))
 
-#print axioms checksPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

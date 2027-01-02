@@ -62,7 +62,5 @@ theorem trackSite (m : Mode i) (u : m≠none) (c : m≠some none) (y : Ticket)
   · contradiction
   · contradiction
   cases b <;> exact q.2
-#print axioms trackStable
-#print axioms trackOpen
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

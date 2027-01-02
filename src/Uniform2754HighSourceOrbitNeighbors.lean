@@ -50,6 +50,5 @@ theorem predecessor (s : ℕ) (hs : s < 46) :
   refine (Nat.add_le_add_right h (exits A).card).trans ?_
   rw [exits,add_comm,card_sdiff_add_card_inter]
   exact card_image_le
-#print axioms predecessor
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

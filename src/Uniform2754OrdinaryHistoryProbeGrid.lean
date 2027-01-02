@@ -43,7 +43,6 @@ theorem gridPrice (u : B → ℚ) (g : Fin d → A → ℚ) (s : T) :
     simp only [e,Fin.consEquiv_apply,Fin.cons_zero,Fin.cons_succ]
     ring
 
-#print axioms gridPrice
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

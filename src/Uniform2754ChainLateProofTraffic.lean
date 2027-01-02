@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Paired Reentry.Paired.Forest Paths
 
 structure Traffic where
@@ -60,6 +59,5 @@ theorem trafficSandwich (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : F
       obtain ⟨l,_,e⟩ := (dut i hi).2 o
       exact ⟨l,e⟩
 
-#print axioms trafficSandwich
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

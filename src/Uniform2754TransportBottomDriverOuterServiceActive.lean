@@ -83,7 +83,6 @@ theorem on_menu (p : Place) (y : (row c ss U d p).Outcome)
     · exact congrArg Fin.val (Option.some.inj hk)
     contradiction
   rw [agree k addrEq,cp.copied i k key]
-#print axioms on_menu
 end Services
 namespace Services
 variable {sz : Sizes} {n : ℕ} (c : Common sz) (ss : Place → Spec sz) (U : Table) (d : Tape n)
@@ -123,7 +122,6 @@ theorem reads (b : Table) (calm : quiet c ss U d b) (V : Table) (H : Hash)
   · obtain ⟨p,⟨y,h⟩,use⟩ := e
     exact on_menu c ss U d V H cp ok i q t es eq fresh p y h use (quiet_row c ss U d b calm p y h)
   exact (fallback_read c ss U d es q e).trans (outside e)
-#print axioms reads
 end Services
 end Joint
 end Outer

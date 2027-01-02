@@ -72,7 +72,6 @@ theorem priced (ok : Witnessed mask f side main Q) :
     exact individual f side main Q S w R k e
   rw [RootGame.sub,RootGame.sub,sub_nonpos,sub_le_iff_le_add] at h
   exact h
-#print axioms priced
 end Services
 end Joint
 end Outer

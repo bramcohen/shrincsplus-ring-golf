@@ -39,5 +39,4 @@ theorem long_need (S : Finset Arc) {q : ℕ} (hq : q ≤ 28) (K : ℕ → ℕ) :
   rw [resid_two] at d
   omega
 
-#print axioms long_need
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

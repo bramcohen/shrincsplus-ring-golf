@@ -34,6 +34,5 @@ theorem count_centers (t : A) (c : ℕ) :
     _ = ∑ _s ∈ T, (Fintype.card A - 1) ^ (Fintype.card Λ - c) := sum_congr rfl eq
     _ = _ := by simp [T,binomial,card_powersetCard]
 
-#print axioms count_centers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Boundary

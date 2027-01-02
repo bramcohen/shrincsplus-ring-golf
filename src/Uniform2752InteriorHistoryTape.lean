@@ -60,12 +60,6 @@ theorem avg_endpoint (x n y : ℕ) :
   rw [avg,bitCount,← sum_filter]
   simp [fiber]
 
-#print axioms avg_transport
-#print axioms avg_restrict
-#print axioms avg_factors
-#print axioms avg_intervals
-#print axioms avg_prescribed
-#print axioms avg_endpoint
 end
 
 /-! Turn intervals for one fixed history. Different labels use
@@ -109,8 +103,6 @@ theorem factors (w : ∀ i, Bits (D.len i) → ℚ) :
   exact (avg_transport e (fun b => ∏ i, w i (fun j => b (D.slot ⟨i,j⟩)))).trans
     (avg_intervals D.len D.slot D.injective w)
 
-#print axioms injective
-#print axioms factors
 end Intervals
 end
 
@@ -146,7 +138,6 @@ theorem vector_law (label : ∀ i, T i → Fin q) (inj : ∀ i, Function.Injecti
   haveI : Nonempty (Digit i) := ⟨⟨0,(Paths.limits i.val).1⟩⟩
   exact avg_restrict (label i) (inj i) (g i)
 
-#print axioms vector_law
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law
 
@@ -207,8 +198,5 @@ theorem vector_bound {T : Fin 11 → Type} [∀ i, Fintype (T i)]
   rw [vector_law (label o) (inj o) test,mul_comm _ (rest o)] at h
   exact h
 
-#print axioms ticket_split
-#print axioms avg_times
-#print axioms vector_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law

@@ -47,6 +47,5 @@ theorem restrict_eval (p : Play sz) (u i L : ℕ)
         simp only [reply,OracleComp.construct_query_bind] at ih ⊢
         rw [ih (evalWithAnswerFn h (pg .sign (sk,m))) (u+calls h (pg .sign (sk,m))) i L (by omega)]
 
-#print axioms restrict_eval
 end
 end Uniform2754.Compiler

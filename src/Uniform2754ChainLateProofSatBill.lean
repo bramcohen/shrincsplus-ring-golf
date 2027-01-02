@@ -75,8 +75,6 @@ theorem satCompute (lo : 32 ≤ p.val) (eq : 4*b.val+c=p.val) (hc : c<4)
     (W:=totalBill k p (coarse b.val)) (fun _ => min_le_right ..) a e g).trans
     (cap a e g (Badges.boost w) r t hr hi)
 
-#print axioms satCompute
-
 def satUnit (n : ℕ) := (4096:ℕ)^n * (4 * (16*2025)^(n+1) * (2^72 * 2048^n))
 
 theorem satScale (u n : ℕ) (hb : 8 ≤ b.val) :
@@ -135,7 +133,6 @@ theorem satPrice (k : Fin 3) (i : Fin 28) (p : Fin 44) (hp : 32 ≤ p.val) :
     exact min_le_of_left_le (H.readyBill (k:=k) le_rfl hn g' tr f m l q hq)
   exact selectedBill d _ H hn z
 
-#print axioms satPrice
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

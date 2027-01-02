@@ -28,7 +28,6 @@ theorem before_menu (w : Path) (j s : ℕ) (lt : s < j) (K : Consts) (T : Terms)
   simp only [pickSites,free,one_mul,prod_singleton]
   exact direct_pair _ _ ne (fun u => P u.1) a v hv ha both left right R
 
-#print axioms before_menu
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

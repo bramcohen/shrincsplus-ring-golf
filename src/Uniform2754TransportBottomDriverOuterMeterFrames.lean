@@ -51,8 +51,6 @@ theorem framed (j : Salt × Message) (e : frame k = some j) :
     rintro ⟨p,_,_,_,b,v,r,eq,_⟩
     exact no_frame e b v r eq
   exact ((fallback_read _ _ _ _ _ _ ho).trans (fixed2 x q h o es k frame j e)).symm
-#print axioms ordinary
-#print axioms framed
 end Services.Network
 end Joint
 end Outer

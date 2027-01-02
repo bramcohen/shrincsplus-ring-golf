@@ -60,7 +60,6 @@ theorem net26 (C : Costs) (p : NetLedger C) {x : ℚ}
   obtain ⟨nn,check⟩ := p k n lo hi d
   exact ⟨nn,netChecks _ _ _ _ check⟩
 
-#print axioms net26
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

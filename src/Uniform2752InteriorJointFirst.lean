@@ -91,7 +91,5 @@ theorem seq_sum (A : Finset Arc) {c k : ℕ} (hk : k ≤ 28) (legal : k = 0 ∨ 
   exact sum_le_sum_of_subset_of_nonneg (subset_univ _)
     (fun y _ _ => seqMass_nonneg A legal S y)
 
-#print axioms first_sum
-#print axioms seq_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint

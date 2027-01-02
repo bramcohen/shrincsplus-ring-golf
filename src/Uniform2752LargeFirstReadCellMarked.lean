@@ -33,7 +33,6 @@ theorem cell_marked (w : Path) (s : ℕ) (K : Consts) (T : Terms) (P : ℕ → �
   exact (cell_bound w s K T P p p0 nn pay J).trans
     (marked _ (by rw [shape_size]; exact card_pos.mpr ne) (by rwa [shape_size]))
 
-#print axioms cell_marked
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

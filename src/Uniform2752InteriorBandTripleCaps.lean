@@ -108,5 +108,4 @@ theorem triple_sum (h : Minimal S) (sub : S ⊆ early) (hit : ∀ x ∈ S, Hit n
     change _ ≤ (2:ℚ)
     exact_mod_cast le
 
-#print axioms triple_sum
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

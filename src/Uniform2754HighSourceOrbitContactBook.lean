@@ -46,7 +46,5 @@ theorem bookedWitness
   obtain ⟨j,a,d,r,l,p⟩ := assign x s b v z h
   obtain ⟨o,c,g⟩ := detachedHistory k i y hn hi early s x b v z h _ l
   exact ⟨j,a,d,r,o,c,p o c g⟩
-#print axioms detachedHistory
-#print axioms bookedWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

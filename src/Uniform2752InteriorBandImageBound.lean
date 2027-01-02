@@ -44,6 +44,5 @@ theorem images_bound {S : Finset Arc} (valid : Profile.Valid S) {k : ℕ} (hk : 
     List.getElem_map,List.getElem_range]
   exact popc_bound valid _
 
-#print axioms images_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

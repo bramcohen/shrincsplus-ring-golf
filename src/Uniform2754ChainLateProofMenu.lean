@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def peakSet (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : Fin n → ℕ)
     (s : Finset (Fin n)) :=
   (∀ i ∈ s, 1 < rawFactor k x (y i) j (r i)) ∧
@@ -52,6 +51,5 @@ theorem included (p : Profile) (y : Bucket n) (a : Schedule n j)
   exact mem_filter.mpr ⟨Fintype.mem_piFinset.mpr (keyMem z.1),
     _,_,⟨_,z,rfl⟩,isPeak g hit,(labelByPeriod g).symm.trans label⟩
 
-#print axioms included
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

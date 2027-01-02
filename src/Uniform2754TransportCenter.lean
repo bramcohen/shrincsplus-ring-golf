@@ -49,6 +49,5 @@ theorem history_center (hx : x ∈ box (w.build (w.menus b T d g) (w.summary b T
   have exc : (w.build a s).excluded = (w.build c t).excluded := fixed a m.loss
   rw [exc,funext parts]
 
-#print axioms history_center
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

@@ -575,12 +575,6 @@ theorem elim (h : M.Hyp H P) (I : Finset ρ) : ∀ b : ι → ℚ, (∀ y, 0 ≤
       _ = (∏ t ∈ insert v I', H t) * ∏ y ∈ M.Y, P y / M.B := by
           rw [prod_insert hv]; ring
 
-#print axioms total_empty
-#print axioms total_split
-#print axioms inner_le
-#print axioms step
-#print axioms elim
-
 end Model
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim

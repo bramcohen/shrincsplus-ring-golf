@@ -70,7 +70,6 @@ theorem line_cost (m : I → Table → ℚ) (p : Priced u emit a g Q L m) :
   rw [p.salt e]
   exact (a e U).reader_bound (g e) U Q L w (p.safe e U) (p.quiet e) (u e).answer
     (p.distribution e) (fun r H => m (emit e r H) U) (p.caps e U)
-#print axioms line_cost
 end Services
 end Joint
 end Outer

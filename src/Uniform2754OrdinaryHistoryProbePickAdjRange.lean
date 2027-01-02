@@ -44,8 +44,6 @@ theorem capacity (d e s n m r : ℕ) (h : feasible d e s n m r) :
   by_cases p : d>12 ∨ e>12 <;> by_cases t : s>3 <;>
     simp only [if_pos,if_neg,p,t,↓reduceIte] <;> omega
 
-#print axioms feasibleSide
-#print axioms capacity
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

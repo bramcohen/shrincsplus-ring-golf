@@ -30,7 +30,5 @@ theorem actualOrder (g : Fin 6) :
   simp only [e]
   rw [←Equiv.sum_comp (shiftBucket (shuffle g))]
   rfl
-#print axioms actualSeats
-#print axioms actualOrder
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

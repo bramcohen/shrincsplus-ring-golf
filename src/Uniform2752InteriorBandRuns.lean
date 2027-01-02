@@ -37,5 +37,4 @@ theorem run_count (J : List ℕ) (p : ℕ × ℕ) (hp : p ∈ runs J) :
       · simp
       exact old _ (by rw [h]; exact mem)
 
-#print axioms run_count
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

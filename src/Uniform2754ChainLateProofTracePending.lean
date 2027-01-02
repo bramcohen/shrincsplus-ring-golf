@@ -75,8 +75,6 @@ theorem realizedPending {p : Profile} {z : Trace n j} {s : Finset (Fin n)}
     subst v
     exact pairCenter plan d hq hi
 
-#print axioms pending_iff
-#print axioms realizedPending
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -70,7 +70,5 @@ theorem sieveFirst {X : Type} [Fintype X] (k : Fin 3) (q : ℕ) (c : Case)
   · unfold before at hn
     split_ifs at hn <;> omega
 
-#print axioms sieveCap
-#print axioms sieveFirst
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

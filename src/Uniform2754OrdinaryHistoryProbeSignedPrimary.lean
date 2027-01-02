@@ -53,7 +53,6 @@ theorem pairPrimary (start : a.site 36 ≠ w.site 36) (lo : 36≤t) (up : t≤44
   apply primary lo up
   rcases p with p|p <;> exact aliasNeeded h p.symm
 
-#print axioms pairPrimary
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

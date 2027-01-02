@@ -63,7 +63,6 @@ theorem Plan.priced {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n}
   intro c v
   obtain ⟨x,b,_,_,l,u,S,w,a,e,rfl⟩ := d.bookActual _ v
   exact ⟨a,rfl⟩
-#print axioms Plan.priced
 end AnyCut
 end Suffix
 end

@@ -42,7 +42,5 @@ theorem forcedTail (x z : Ticket) : holds t c (refillTail t c x z) z := by
   unfold holds refillTail
   rw [Equiv.apply_symm_apply]
   exact ⟨fun j h => if_pos h,fun j h => if_pos h,rfl⟩
-#print axioms refreshed
-#print axioms forcedTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

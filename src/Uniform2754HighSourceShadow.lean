@@ -50,6 +50,5 @@ theorem shadowPrice (tr : g ∈ Cover.triples)
   refine ⟨preserveFront k x i g f p t cut tr ts cc b y ⟨h.1.1,h.2⟩ q.1,b (f p),?_,?_⟩
   · simpa only [Function.update_self] using q
   simpa using h.1.2
-#print axioms shadowPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

@@ -94,7 +94,6 @@ theorem dynamic :
   rw [←add_sub_assoc,sub_le_iff_le_add,add_comm (∑ T ∈ s, z.f T)] at a
   exact le_of_add_le_add_left a
 
-#print axioms dynamic
 end Charge
 end
 end Uniform2754.Compiler

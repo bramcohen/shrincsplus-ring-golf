@@ -64,8 +64,6 @@ theorem restart_skip (center : ∀ i ∈ (z d).1, together k x (y i) d.val)
   rw [eq] at e
   exact (daily_skip k x y z d.val h).trans e.le
 
-#print axioms restart_full
-#print axioms restart_skip
 end Ranked
 end StopCover
 end

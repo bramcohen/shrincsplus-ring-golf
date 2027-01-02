@@ -37,7 +37,5 @@ theorem orbitSize : ∀ e ∈ Joint.terms,∀ g : Fin 6,(orbit e g).card=copies 
 theorem copiesScale : ∀ e ∈ Joint.terms,
     used e≤3 ∧ copies e * scale e.1 e.2.1 e.2.2 = 6 * 2048^(3-used e) := by
   decide +kernel
-#print axioms orbitSize
-#print axioms copiesScale
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

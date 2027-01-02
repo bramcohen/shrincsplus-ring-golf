@@ -72,7 +72,6 @@ theorem long_zero (q r col h i : ℕ) (hi : h < min i CUT) :
     ∑ k ∈ domain (min q 33) i, longBill i (columnPrices q r col h i).long k = 0 := by
   simp [longBill,columnPrices,not_le.mpr hi]
 
-#print axioms long_sum
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -40,6 +40,5 @@ theorem onto_mass {X : Type} (w : X → ℕ) (d n : ℕ) (x : ℕ → X)
   rw [card_image_of_injOn small,sum_image small]
   rfl
 
-#print axioms onto_mass
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

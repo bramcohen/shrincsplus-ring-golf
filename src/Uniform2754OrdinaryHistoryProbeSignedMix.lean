@@ -60,8 +60,6 @@ theorem mixLe (L : List (ℚ × ℚ)) (low : ∀ a ∈ L,0 ≤ a.1 ∧ 0 ≤ a.2
       (mul_le_mul_of_nonneg_left
       (ih e (i+1) (fun j h k => bound j (by omega) (by omega))) t.2)
 
-#print axioms collect
-#print axioms mixLe
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

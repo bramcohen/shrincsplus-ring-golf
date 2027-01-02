@@ -37,6 +37,5 @@ theorem premiumSelection :
     let b : ↥B := ⟨blockId v i,mem_image_of_mem _ hi⟩
     exact ⟨g b,mem_image_of_mem _ (mem_attach _ _),(spec b).2,
       best b.val b.property i (mem_filter.mpr ⟨hi,rfl⟩)⟩
-#print axioms premiumSelection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

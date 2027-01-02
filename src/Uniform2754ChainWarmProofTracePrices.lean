@@ -56,4 +56,3 @@ theorem Receipts.witness {unit : ℕ} {i : Fin 28} {K : Local} {cost : Fin 3 →
     {z : ℚ} (check : totalPrice i cost ≤ z) : Witness unit i z :=
   ⟨K,(r.bound hu hi).trans check⟩
 
-#print axioms Receipts.witness

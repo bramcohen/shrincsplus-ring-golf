@@ -8,9 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
-
-
 variable {n : ℕ} (k : Fin 3) (x : Routes n)
 def guardMask (target : Fin 255) (h : Fin n) (u : Fin 255) : Panel.Mask :=
   fun d => Masks.supplies
@@ -46,6 +43,5 @@ theorem panelTotal (j : ℕ) (hj : j<44) (n : ℕ) :
   simp_rw [routeFee,routeInside,byMasksEq,guardPrice]
   rfl
 
-#print axioms panelTotal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

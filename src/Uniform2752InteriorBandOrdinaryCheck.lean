@@ -35,6 +35,5 @@ theorem ordinary_check (hb : b < 11) (atB : p.blocks[10-b]? = some B)
       Inputs.ordinary_value hb atB nd hf ordinary unique src plain]
   exact paid
 
-#print axioms ordinary_check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -107,9 +107,5 @@ theorem rerank_tests (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ) (t : Time
 
 end Refresh
 
-#print axioms Refresh.rebuild
-#print axioms Refresh.selected_fixed
-#print axioms Refresh.required
-#print axioms Refresh.rerank_tests
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

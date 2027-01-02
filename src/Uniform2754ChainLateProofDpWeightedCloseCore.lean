@@ -11,5 +11,4 @@ theorem weightedLateTicks (d : pooled direct ≤ 723609753) (inc : pooled incomp
     Edge.late * 10^6 ≤ (1199570944 : ℚ) / 2^20 :=
   weightedLateTicksAt d inc (by norm_num)
 
-#print axioms weightedLateTicks
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

@@ -58,10 +58,6 @@ theorem density_rooted (w : Path) (j : ℕ) (T : ℕ → Terms) (A : ℕ → Pri
   obtain ⟨m,hm,hy⟩ := mem_biUnion.mp h
   exact pick_rooted hm hy
 
-#print axioms density_nn
-#print axioms density_support
-#print axioms density_late
-#print axioms density_rooted
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

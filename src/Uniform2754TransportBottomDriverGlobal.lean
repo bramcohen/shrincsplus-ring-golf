@@ -25,6 +25,5 @@ theorem global_bound (price : WalkRates m pos sk policy fuel again fs f cap) :
     (fun T => positive_bound m pos sk policy T fuel again fs f cap
       (rates_of_walk m pos sk policy fuel again fs f cap price T))
 
-#print axioms global_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

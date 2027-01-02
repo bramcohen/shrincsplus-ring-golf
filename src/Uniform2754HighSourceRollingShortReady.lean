@@ -33,7 +33,6 @@ theorem readySmall {hit : Report (entire w) → Finset Probe} {fire : Leaf w J �
     have tail : light L := fun x hx => bound x (List.mem_cons_of_mem a hx)
     exact ⟨Signed.Good.tagged hit none j0 v tot low (suff a h _) (scope ok).dark sub,ih tail⟩
 
-#print axioms readySmall
 end Blend
 end Seam
 end

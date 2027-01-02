@@ -47,7 +47,6 @@ theorem compressed {k : Fin 3} {t d n : ℕ} {r : Ticket}
     grouped (n:=n) (extension i a U) (extension j b V) (before d D) (after d t E) :=
   twoParts D E f hd rep _ _ (lift i j a b L R U V f pos nonneg counts matrix)
 
-#print axioms compressed
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

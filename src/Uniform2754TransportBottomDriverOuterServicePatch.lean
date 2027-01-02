@@ -95,8 +95,6 @@ theorem patch_mask : actualMask c ss V = actualMask c ss U := by
   unfold vector
   rw [patch_idle c ss U V keep p hy]
   rfl
-#print axioms patch_safe
-#print axioms patch_mask
 end Services
 end Joint
 end Outer

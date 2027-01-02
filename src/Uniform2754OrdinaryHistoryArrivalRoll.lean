@@ -68,8 +68,5 @@ theorem rawBound (k : ℕ) (hz : 1 ≤ z)
   unfold rootGroup
   split <;> trivial
 
-#print axioms rollCap
-#print axioms rollBound
-#print axioms rawBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance suffixProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 open RimArithmetic (Word)
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
@@ -70,7 +69,6 @@ theorem firstLaw (law : helperLaw v rho) (guard : ∀ q ∈ B,∀ i,Rim.future i
   simp only [wordValue,avgAffine] at e
   exact e
 
-#print axioms firstLaw
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

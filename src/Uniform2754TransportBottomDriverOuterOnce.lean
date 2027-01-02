@@ -44,7 +44,6 @@ theorem one_bound (r : Salt) :
     umean (Salt → Answer) (failAt h t r) ≤ 1/2^272 := by
   rw [one_mean]
   exact Wide.Scan2754.once _ _
-#print axioms one_bound
 
 end Fresh
 end

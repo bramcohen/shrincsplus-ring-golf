@@ -175,10 +175,5 @@ def fall (r : ℚ) (n : ℕ) : ℚ := ∏ l ∈ range n, max (r - l) 0
 theorem fall_mono {r R : ℚ} (h : r ≤ R) (n : ℕ) : fall r n ≤ fall R n :=
   prod_le_prod (fun l _ => le_max_right _ _) fun l _ => max_le_max (by linarith) le_rfl
 
-#print axioms desc_cover
-#print axioms cone_card
-#print axioms cone_known
-#print axioms ordSum_ge
-#print axioms fall_mono
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

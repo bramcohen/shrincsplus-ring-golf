@@ -45,6 +45,5 @@ theorem assigned (p : keeps P) :
       continuationFee U T := by
   simp only [sumSeats,scaledEq P U T p,atSeat,total]
   ring
-#print axioms assigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

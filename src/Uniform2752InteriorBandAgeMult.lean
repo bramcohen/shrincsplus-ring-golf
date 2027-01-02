@@ -30,6 +30,5 @@ theorem paid_orders {n : ℕ} (F : Finset (Fin n → Fin 3)) (l : List ℕ)
       rw [Nat.cast_mul]
       exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr bound) (Nat.cast_nonneg _)
 
-#print axioms paid_orders
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

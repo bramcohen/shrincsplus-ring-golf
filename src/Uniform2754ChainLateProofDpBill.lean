@@ -27,10 +27,6 @@ theorem measured_dpMass (k : Fin 3) {n j h : ℕ} (hn : 0 < n) (long : 12 ≤ j)
       projectedBill n j h c (total (grid n) (dpMass k n j coarse) k n j) :=
   measured k hn hj up lo hh last c _ (census_le_dpMass k hn long hj coarse)
 
-#print axioms book_le_dpMass
-#print axioms measured_dpMass
-
-#print axioms census_le_dpMass
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -48,6 +44,5 @@ theorem fromDpMass (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   fromProfiles j k i hj (StopCover.dpMass k (i.val+1) j.val coarse) fun _ =>
     StopCover.census_le_dpMass k (Nat.succ_pos i.val) (show 12 ≤ j.val by omega) j.isLt coarse
 
-#print axioms fromDpMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

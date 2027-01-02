@@ -35,8 +35,6 @@ theorem rare_decoder (v : Input) (f : Failures) (h : ¬strong f) (z : usable f) 
     𝒮[accDist (config (Wide.Scan2754.game (Wide.data z) v))] = 𝒮[decodeLaw (decoder v f)] := by
   rw [decoder,dif_neg h,dif_pos z,game_equiv]
   exact Projection.lawFor _ (Wide.Scan2754.exists_live (Wide.data z) v.t)
-#print axioms normal_decoder
-#print axioms rare_decoder
 end Physical
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

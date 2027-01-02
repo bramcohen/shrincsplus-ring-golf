@@ -41,7 +41,6 @@ theorem moveTrace (lo : 36 ≤ t) (hi : t<44) {u : ↥(entire w)}
   rw [e] at p
   have i := (traceIff f xs b z (t+1) (Sibling w t) (g.trans l) (by omega)).mpr ⟨r,k.symm⟩
   exact False.elim (free (interior lo f e (p.trans i)))
-#print axioms moveTrace
 end Tree
 end Seam
 end

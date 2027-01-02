@@ -55,7 +55,6 @@ theorem checked (p : Script) (n L : ℕ) (b : CoreState) (ok : TInv d r T b) :
         rw [erun,(askSign_ok d r T m b ok).1]
         have h := (sign_later m ok).valid
         exact ⟨sign_reply m ok (later (k (opening d r T m)) n L h),ih _ _ _ h⟩
-#print axioms checked
 end Channel
 end
 end Uniform2754.Compiler

@@ -49,7 +49,5 @@ theorem required29 {xs : List Arc} (valid : Profile.Valid xs.toFinset)
     requiredCells 29 xs = Small.FirstLists.required Q29.K 29 xs.toFinset :=
   requiredQ 29 le_rfl (by decide) valid nodup
 
-#print axioms requiredQ
-#print axioms required29
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

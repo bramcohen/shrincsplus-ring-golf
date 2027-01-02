@@ -121,11 +121,5 @@ theorem flag_max {F K : Type} [Fintype F] [Nonempty F] (α : F → K → ℚ) (B
 /-- The first ordinary lag is ten: donors are strictly earlier roots. -/
 theorem order_of_lags {t v s : ℕ} (hv : s ≤ v + 9) (ht : t + 10 ≤ s) : t < v := by omega
 
-#print axioms deduct_site
-#print axioms deduct_prod
-#print axioms deduct_poly
-#print axioms deduct_charge
-#print axioms deduct_zero
-#print axioms flag_max
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootDeduct

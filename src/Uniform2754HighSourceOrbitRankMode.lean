@@ -49,7 +49,6 @@ theorem restrictedReceipt {k n : ℕ} (b : Population (Old X) (New X) k n) (M : 
   split
   · rfl
   simp
-#print axioms restrictedReceipt
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

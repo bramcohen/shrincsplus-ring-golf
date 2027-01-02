@@ -90,8 +90,5 @@ theorem shuffle_pool {q : ℕ} {I : Type} (p : Tariff) (k : Fin 3) (j : ℕ) (t 
   exact p.direction_charge k j t r (v i) n c (labels i) (counts i hi) (fits i hi)
 
 end Tariff
-#print axioms Tariff.average_histories
-#print axioms Tariff.shuffle_card
-#print axioms Tariff.shuffle_pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -84,7 +84,6 @@ theorem output_point (b e : List D) (hb : b.length = L) (he : e.length = w.cap)
     next i => exact (ind_of_not i).le
   exact bot_le
 
-#print axioms output_point
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped.Reader
 

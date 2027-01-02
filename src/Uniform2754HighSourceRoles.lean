@@ -38,6 +38,5 @@ theorem assignmentCost (hi : i<44) (r : Fin g.length ↪ Fin n) :
     (fun f _ => shiftCost k x i g f r)) ?_
   rw [sum_const,nsmul_eq_mul,card_univ,Fintype.card_embedding_eq,
     Fintype.card_fin,Fintype.card_fin,(roleRule k x i g hi r).pass.total]
-#print axioms assignmentCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

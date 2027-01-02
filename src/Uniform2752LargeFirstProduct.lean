@@ -218,8 +218,5 @@ theorem raw_eq {n : ℕ} (ys : Fin n → Digits) (b : Fin 4 → Bool)
 
 end Rank
 
-#print axioms Rank.independent
-#print axioms Rank.block_eval
-#print axioms Rank.raw_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

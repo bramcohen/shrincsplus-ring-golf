@@ -72,7 +72,3 @@ theorem checkEntry (q cap : ℕ) (b : Key) (hb : Sized q cap b)
   rw [cellEq W u q p d hd ha]
   exact ok
 
-#print axioms readEq
-#print axioms packedAge
-#print axioms cellEq
-#print axioms checkEntry

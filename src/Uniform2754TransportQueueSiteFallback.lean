@@ -97,7 +97,6 @@ theorem ordinary_outside {r : Read Half} {j : Location}
   have ne := e.symm.trans h
   exact ho k (Prod.ext (congrArg (@Prod.fst Position ℕ) ne) (Fin.ext (congrArg Prod.snd ne)))
 
-
 theorem logs_key (key : Read Half → ℕ) (v : Read Half → Option Label)
     (c : Control (Read Half) S) (n : ℕ) (s : S) (log : List (Read Half))
     {r} (hr : r ∈ asked c key v n s log) :
@@ -158,6 +157,5 @@ theorem outside_read {j : Location} (ho : w.outside j)
   change publicValue i (label (U (t.cell x i))) = publicValue i (label (T (t.cell y i))) at hi'
   rw [cx,cy,sh.2] at hi'
   exact hi'
-#print axioms outside_read
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

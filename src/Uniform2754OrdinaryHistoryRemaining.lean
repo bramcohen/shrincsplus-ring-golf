@@ -93,7 +93,5 @@ theorem collect (e : Test d w a (fun j => j ∈ m)) (hq : Fintype.card H ≤ q)
     exact Run.definite (hx j).1.1 le_rfl x (((hx j).1.2 _ (x.trans_le y)).symm.trans
       (dark.2 _ (x.trans_le y)))
   simp [Early.grant7,subplan]
-#print axioms collect
-#print axioms clear
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

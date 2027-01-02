@@ -36,7 +36,6 @@ theorem hT_0_4 : ∀ c ∈ cases selected 0 4,
 theorem sum_0_4 : ∑ c ∈ cases selected 0 4, tOf bands_0_4 c = 0xc7c := by
   decide +kernel
 
-
 @[irreducible] def bands_1_4 : List TickRow := eval% decTickRows "'Q#'V#'[#'b0k#5vsPhwcG:Y$'g1'TPtgQ{fIr?bs''l1)@rv'[|f^7s<6('q1.:#;NG0>a*%vM,'v1&$rZZcBAjXs[P&'{1&[&IBFVfuFdfI&($1'b7}dW7{#RgXN'()1*B<]{xm9y~S{E)(/1$q/2#[Z.L3?:4%(41%1,Ae){Uq;Q:e%(91%k>'v,M`{n#PV&(>1'?9HGNTuignAr'(C1$?HgkF+$kWP5`%(H1$Si=Sc853oypn%(M1${trP*2_if2P=%(R1%}3$`Tp[hFqrk&(W0xt{TKa71Vb/{$(]1$'k]5r7pHZ|FF$(b1$@xcI:p>bu1Yd%(g1$wh%/ZW8N~I]j%(l0YY<Us9Hu0}nV$(q0bSR*0n8MA*B+$(v0mZlG|&WoA?|.$({1$(xvd.D_:|VM/$Rb01M^h~sd%)u#V$Rg0ZN,fEQ38MNC|$Rl0wZc'1ZG,*%PN$Rq1$F+;*Vd'Q_5X&%Rv0POtY~/Nm1<Kb$R{1*B)m7od=ou6Pk)S$1.)}pi1b:@}N<L+S)12j8a2;XDFeVi{0S/1'4iUi=US+Y~M+'S41'rO;5'b1CrV@P'S91)h'5jTmiD>{El)S>1,sM2[cdBvZ3US+SC1&N]KA[X.`KnG3&SH1%w,gC12O^ID9`&SM1&~UzU&UvaOLX|'SR1(o.IBGffFH)W$(SW1%FCji1K0J6[6g%S]1%SQPv<7.B$f20%Sb1&DS31}3q0F)IV&Sg1'q}^Dv23$DFl&'Sl1%%no&mSPx,C5[%Sq1%/GbJf:G(oM;W%Sv1%jT~af)TPo1Ey&S{1&|)X2`NS]ir?<'"
 
 theorem weight_1_4 : W 1 4 = (0xf558c44b2d74fcff47fa2627e526af2cdca6f85c4098cba4b6c54e267709871ab96cf36bd : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
@@ -56,7 +55,6 @@ theorem hT_1_4 : ∀ c ∈ cases selected 1 4,
 theorem sum_1_4 : ∑ c ∈ cases selected 1 4, tOf bands_1_4 c = 0x9c := by
   decide +kernel
 
-
 @[irreducible] def bands_2_4 : List TickRow := eval% decTickRows "'Q#'V#']12=e?z1:p/Aq:j$'b16{T7X|^F.1e5T$'g1=[Z9KG[(f`nOy$'l1G755|dhmn;S]@$'q1^6sE1(F2|YUJa$'v13b|q`y[2hLi/F$'{16WVtN2`Jx_8&'$($1<#imd;ppK'HfX$()1IP[o8)){dlSH`$(/1+y(HtoP'}3#S.$(41.;m8XutPIug&q$(911AI&8yGEJqbY<$(>18YfQ{[gic#Zw$$(C1)0j@p^8aK7)64$(H1*4qXst]R`XlKp$(M1,8.j=^VJhba?q$(R11}.v'`p#g@@vc$(W1'CqS61#'LxGUA$(]1'wDvNY<++nL@.$(b1)2yt;G|nlV@d?$(g1+z{Dqyo;lj}u[$(l1%jsDiy5[_9036$(q1&4m?&Dg,#.Qyl$(v1&iK<xP60s'l`~$({1'|0/3WSh)|wxt$R]1%@o%{gi}^UoyZ$Rb1%jPvZf8W6G)x3$Rg1&Q.OeY2Es%<=z$Rl1(7N[zwzpnV//`$Rq1*ru>piwPMG:=l$Rv1%X{tM|r7^1Up{$R{1IqH<zUq>]aZpp$S$1WpE_;O&*)6uK#$S)1pglfjUA*?v;.&$S/1;74?(g/%IikbR$S41<F8QS9~B{6#yS$S91Er/D]6iXS:=MF$S>1S),C&{Y7TN.j^$SC10Px4xSc^<wln0$SH12(*b)GmS6=wNF$SM17/K=(}vPk[_8P$SR1?sfW~g:.O?0aq$SW1/BselXRU^64/o$S]1/{$HBTIm5$7pl$Sb13r#TmBMonCx=e$Sg1:v'k^O^Hau#/`$Sl1,VN+UYbwFoT.k$Sq1,{^y%+/^8fWkK$Sv10|0^|cI9ErKDW$S{16V$M1qWu&k(U#$"
 
 theorem weight_2_4 : W 2 4 = (0xdf859916e67fe9c952c18970f8f594d4b929b6fac5f5a374dec546d023cb6be534990b2d : ℚ) / 0x923f47dfc80000000000000000000000000000 := by
@@ -75,7 +73,6 @@ theorem hT_2_4 : ∀ c ∈ cases selected 2 4,
 
 theorem sum_2_4 : ∑ c ∈ cases selected 2 4, tOf bands_2_4 c = 0x32 := by
   decide +kernel
-
 
 end InteriorFold.Bands
 end

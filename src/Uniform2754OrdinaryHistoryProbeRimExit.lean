@@ -52,7 +52,6 @@ theorem sumExit (lo : 36 ≤ t) (g : StampKey w → ℚ) (d : ℕ) (k : d ≤ 45
   rw [mem_range] at hi
   obtain ⟨u,hu,p⟩ := makeExit (n:=i) w lo (by omega)
   exact ⟨u,mem_filter.mpr ⟨hu,by omega⟩,by omega⟩
-#print axioms sumExit
 end Rim
 end Seam
 end

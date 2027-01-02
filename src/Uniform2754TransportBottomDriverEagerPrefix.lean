@@ -52,7 +52,6 @@ theorem replay_prefix (n L : ℕ) (t : Raw sz Bool) (es : History sz)
   exact c.cap_agree x frame (fun z => digestAt f z.1 z.2) T (signedAt f) (opening d r T)
     n L t es rel (all_replies d r T (c.proj x frame t es rel).player n L b ok)
 
-#print axioms replay_prefix
 end Channel
 end
 end Uniform2754.Compiler

@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 abbrev Owners (D E F N W : Type) := (D ↪ N) × (E ↪ N) × (F ↪ W)
 
 def whereShared (x : Owners D E F N W) := univ.filter fun e => ∃ d,x.2.1 e=x.1 d
@@ -76,7 +75,6 @@ theorem emitInj : Function.Injective (emit (U:=U) (B:=B) (F:=F) (N:=N) (W:=W)) :
   have s := q.2.1.injective he
   exact Subtype.ext (by simpa [linkEq,e.property] using s)
 
-#print axioms emitInj
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

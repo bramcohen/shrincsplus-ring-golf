@@ -69,6 +69,5 @@ theorem integrate_choices (is : List I) (D : Finset Y) (C : ℚ)
     refine h.trans_eq (congrArg (_ * ·) (prod_congr rfl fun z hz => ?_))
     rw [Function.update_of_ne (show z ≠ i from fun e => absent (e ▸ List.mem_toFinset.mp hz))]
 
-#print axioms integrate_choices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

@@ -49,8 +49,6 @@ theorem out_close (i : I) (hi : i ∈ D) (a : Visits t c P N) (ha : b.out a) :
     exact close
   exact False.elim ha
 
-#print axioms active_neighbor
-#print axioms out_close
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

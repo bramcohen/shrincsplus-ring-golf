@@ -72,4 +72,3 @@ theorem signedInvoice (now : Current) {unit : ℕ} (hu : 0<unit)
   · rw [sum_add_distrib,capSum,slippage]
     exact le_of_eq (by ring)
 
-#print axioms signedInvoice

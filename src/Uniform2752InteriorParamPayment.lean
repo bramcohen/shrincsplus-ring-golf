@@ -57,8 +57,5 @@ theorem guardedStep (pos : ∀ f, 0 ≤ g f) (nn : ∀ b s x, b < 11 → 0 ≤ w
   obtain ⟨A,fin,d⟩ := data t live
   exact ⟨A,fin,Offsets,d⟩
 
-#print axioms guardStrings
-#print axioms guardRate_nonneg
-#print axioms guardedStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

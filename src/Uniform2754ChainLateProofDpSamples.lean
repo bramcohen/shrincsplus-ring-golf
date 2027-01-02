@@ -56,8 +56,6 @@ theorem mem_samples (d : Sample n j) : d ∈ samples k p n j ↔
 -- Keep later membership goals from expanding the finite ticket spaces.
 attribute [irreducible] samples
 
-#print axioms sample_sum
-#print axioms sample_nn
 end Ranked
 end StopCover
 end

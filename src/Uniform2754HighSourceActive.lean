@@ -58,7 +58,5 @@ theorem reducedBaseline (extra : Fin 3 → ℕ → ℚ)
   unfold LateBound
   rw [zero]
   positivity
-#print axioms sourceKept
-#print axioms reducedBaseline
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

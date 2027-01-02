@@ -63,4 +63,3 @@ theorem invoice (now : Current) {unit : ℕ} (hu : 0<unit) (keep : Policy)
     (∑ i : Fin 26,retainedAt i) ≤ 920097/1000 + dutyPrice E + 123/1000 :=
   (sharedInvoice now hu (covers hu keep) due).trans
     (add_le_add (add_le_add (perLoad ok) le_rfl) le_rfl)
-#print axioms invoice

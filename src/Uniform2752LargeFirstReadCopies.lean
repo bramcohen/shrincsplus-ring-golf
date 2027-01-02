@@ -67,8 +67,6 @@ theorem copies_reads :
   simp_rw [filled_count]
   rw [prod_mul_distrib]
 
-#print axioms filled_count
-#print axioms copies_reads
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

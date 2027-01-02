@@ -36,7 +36,6 @@ theorem debit_rank (hj : j < 44) (u : Ranks (Fin n)) {s : Finset (Fin n)}
     rw [returnPart,if_pos (by omega),datedFee,if_pos ⟨by rwa [e],no⟩,e]
   · rw [if_neg (fun g => pos g.2),rawFactor,if_pos (.inl (by omega))]
 
-#print axioms debit_rank
 end Ranked
 end StopCover
 end

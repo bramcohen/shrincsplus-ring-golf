@@ -53,8 +53,6 @@ theorem duo_mass {q : Bool → Fin n} (ne : q false ≠ q true)
     (zero_le_one.trans (debit_one _ _ _ _ _ _)) (point_nn _ _ _ _)
     (pt s.turn _ _ (.inr (.inl rfl)) inner) (pt (!s.turn) _ _ (.inr (.inr rfl)) outer)
 
-#print axioms single_mass
-#print axioms duo_mass
 end Ranked
 end StopCover
 end

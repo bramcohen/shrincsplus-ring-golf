@@ -14,5 +14,4 @@ def archive : List (List ℕ) := [[154618822656, 276824064, 159744, 30, 60397977
 
 theorem checked : ((List.range 4).flatMap fun lag => (List.range 2).map (numbers lag)) = archive := by
   decide +kernel
-#print axioms checked
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

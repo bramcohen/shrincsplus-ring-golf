@@ -38,6 +38,5 @@ theorem limited_exact (kg : evalWithAnswerFn h (pg .keygen sk) = some pk)
   unfold limited
   rw [e]
 
-#print axioms limited_exact
 end
 end Uniform2754.Compiler

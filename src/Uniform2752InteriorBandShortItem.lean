@@ -31,7 +31,5 @@ theorem key_fields {S : Finset Arc} (h : Large.Profile.Valid S) (E : Finset Arc)
   rw [colOf,feeOf,l,z,a,premium h]
   exact ⟨rfl,rfl⟩
 
-#print axioms item_mem
-#print axioms key_fields
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

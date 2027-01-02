@@ -44,7 +44,5 @@ theorem children_nonneg {W : QFlags} (h : Positive.flags W) (f n : ℕ) (b : Boo
   · exact (Positive.kids h f).1 n
   exact (Positive.kids h f).2 n
 
-#print axioms continuation_nn
-#print axioms children_nonneg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

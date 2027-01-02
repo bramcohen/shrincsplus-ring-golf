@@ -48,4 +48,3 @@ theorem lifted15At0 : Rear 0 (masked 15) := by
   rw [z]
   simp [test,BatchMenu.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
-#print axioms lifted15At0

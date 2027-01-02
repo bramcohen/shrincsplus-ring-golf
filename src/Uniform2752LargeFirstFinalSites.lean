@@ -120,9 +120,5 @@ theorem bill_distribute (s : V → L → Site) (x : Site) (D : Finset I)
   by_cases h : goodColumns (s v) x g t a <;> simp [h]
 
 end UnionLaw
-#print axioms Refresh.as_columns
-#print axioms Refresh.mean_bound
-#print axioms Refresh.final_count
-#print axioms UnionLaw.bill_distribute
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

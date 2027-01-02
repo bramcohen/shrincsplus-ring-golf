@@ -17,11 +17,9 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D]
   {start : H → Choice} {b : H → Run} {A B : Chart}
-
 
 def sliceCost (v : Vector11 → ℚ) (C : N → Center.Row p w) (q : Vector11)
     (T : Fin n → Finset X) :=
@@ -55,7 +53,6 @@ theorem fixedCost (v : Vector11 → ℚ) (C : N → Center.Row p w)
       mul_left_comm (Pool.scale 0) (∏ k,(a k).pay (i k))]
   all_goals first | rfl | (congr 6 <;> apply Subsingleton.elim)
 
-#print axioms fixedCost
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

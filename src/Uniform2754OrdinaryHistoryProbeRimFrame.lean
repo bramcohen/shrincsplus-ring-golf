@@ -62,7 +62,6 @@ theorem atFront (h : AliasSite y x) : ∃ j ≤ 2^0,y=mark x 0 j := by
   simp only [mark,pow_zero,mul_one]
   unfold Geometry.same at h
   omega
-#print axioms firstAlias
 end Rim
 end Seam
 end

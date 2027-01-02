@@ -158,8 +158,5 @@ theorem covers_of_plan {q : â„•} (p : Tariff) (P : Plan q) (k : Fin 3) (e j : â„
     (schedule_quote P k j b t r S K _ hj)
 
 end Tariff
-#print axioms Refresh.fixed_mask
-#print axioms Refresh.schedule_quote
-#print axioms Tariff.covers_of_plan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

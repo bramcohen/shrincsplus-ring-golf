@@ -70,6 +70,5 @@ theorem occupied_choices {H : Type} {p : Tapes H} {f : FrameOf} {t : ℕ} {S : F
     unfold weight at h
     exact_mod_cast h
 
-#print axioms occupied_choices
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small
 end

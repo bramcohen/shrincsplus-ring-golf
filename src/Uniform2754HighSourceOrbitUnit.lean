@@ -85,7 +85,6 @@ theorem allUnit (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
     prod_const,card_univ,Nat.cast_pow,Nat.cast_ofNat]
   exact le_of_eq (by field_simp)
 
-#print axioms allUnit
 end Center
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam

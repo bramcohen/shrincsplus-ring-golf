@@ -48,7 +48,6 @@ theorem complete (tot : ∑ i,v i=1) (w : Path) (r : ℕ) :
     simp [guardSet] at e
   exact congrArg (fun z => (-1:ℚ)^R.card * z)
     (reduceAll v ranks c j R j0 tot w r slots (by decide +kernel) fullSlots k 0).symm
-#print axioms complete
 end Tree
 end Seam
 end

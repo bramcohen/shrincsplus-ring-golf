@@ -77,6 +77,5 @@ theorem namedCost (j : ℕ) (k : Fin 3) (n : ℕ) :
     exact le_trans (if_pos hv).symm.le (single_le_sum nn (mem_univ v))
   exact sum_nonneg nn
 
-#print axioms namedCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -75,7 +75,6 @@ theorem injectPrice (t B h : ℕ) (V : ℕ → Fin n → ℚ) :
   have l := (mem_Icc.mp m).2
   rw [←sum_div,marginal r h _ l,countEq n h r l,Nat.cast_mul]
   ring
-#print axioms injectPrice
 end AnyCut
 end Suffix
 end

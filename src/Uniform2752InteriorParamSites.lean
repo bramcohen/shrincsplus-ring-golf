@@ -118,16 +118,5 @@ theorem noArrival (start : site k x t = site k r t) {s : ℕ}
   exact short_arith b i j (Event.turn r s).toNat (Nat.lt_of_lt_of_le hi' cap) (Nat.lt_of_lt_of_le hj cap)
     (by cases Event.turn r s <;> decide) eq
 
-#print axioms congruent
-#print axioms short_arith
-#print axioms next_site
-#print axioms child_unique
-#print axioms other_child
-#print axioms arrival_arith
-#print axioms moves
-#print axioms arrival_iff
-#print axioms appendBit
-#print axioms translated
-#print axioms noArrival
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History.Sites

@@ -52,6 +52,5 @@ theorem afterSend (t d : ℕ) (lt : t<d) (word : t/4=d/4)
   refine ⟨1,by decide,by decide,?_⟩
   unfold Geometry.same at a ⊢
   omega
-#print axioms afterSend
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

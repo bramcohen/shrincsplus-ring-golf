@@ -57,7 +57,6 @@ theorem rimIff (ys : List Bool) (t : ℕ) (x : Site) (r : Bool)
   rw [List.length_append,List.length_singleton] at i
   rw [List.length_replicate] at j
   rw [(sameBit xs b r).mpr (i.symm.trans (m.trans j))]
-#print axioms rimIff
 end Rim
 end Seam
 end

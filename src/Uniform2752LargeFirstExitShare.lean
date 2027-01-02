@@ -86,9 +86,5 @@ theorem assign_fits {w : Path} {j : ℕ} (hj : j < 36) (a : Fin 6)
     rw [hc]
     simp [assign,Cases.compulsory]
 
-#print axioms share_nonneg
-#print axioms share_sum
-#print axioms arrival_slot
-#print axioms assign_fits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.BoundaryFrame

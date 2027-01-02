@@ -44,7 +44,6 @@ theorem assembled
     Comparison fail (law ξ Q) (values (basisValue p) Q) (driver Q (families Q (portfolio fail p Q x a))) n Q amount gap := by
   exact complete ξ fail p Q (portfolio fail p Q x a) n amount gap raw side (fun _ _ => rfl)
     decomp debit main rare other
-#print axioms assembled
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

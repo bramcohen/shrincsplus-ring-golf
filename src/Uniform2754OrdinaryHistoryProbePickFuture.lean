@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Full2754.Positive
 theorem aheadFrame (w : Path) (y z : List Bool) (i : ℕ) (lo : i < 36) :
     Reentry.Partial.frame (futurePath w y z false false) i = Reentry.Partial.frame w i := by
@@ -52,8 +50,6 @@ theorem aheadBox (w : Path) (y z : List Bool) (Z : H → Finset X) (o : Wide.Bid
   funext j
   simp only [Wide.pairBox,aheadKeep w y z 28 (by decide),aheadKeep w y z 32 le_rfl]
 
-#print axioms aheadBox
-#print axioms aheadPool
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

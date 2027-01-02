@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 inductive Probe where
   | early (i : ℕ) (b : Bool)
   | later (i : ℕ) (ys : List Bool)
@@ -92,8 +91,5 @@ theorem allBlocked : (∀ z,0 ≤ z → z < size (min 11 (45-j)) →
   obtain ⟨i,e,x,h,g,u⟩ := b z l t
   exact ⟨h,i,e,x,(),g,u⟩
 
-#print axioms earlySome
-#print axioms laterSome
-#print axioms allBlocked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

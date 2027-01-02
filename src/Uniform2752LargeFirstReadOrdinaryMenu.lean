@@ -54,7 +54,6 @@ theorem ordinary_menu (D : Finset Y) (A : Y → Finset (ℕ × ℕ)) (fee : Y �
   rw [sum_eq_zero (fun y hy => if_neg (fun h => hit ⟨y,hy,h⟩))]
   exact mul_nonneg hv (prod_nonneg fun _ _ => ha _)
 
-#print axioms ordinary_menu
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

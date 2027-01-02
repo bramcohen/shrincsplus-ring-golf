@@ -11,7 +11,6 @@ variable (rules : Draws.Rules) (fuel : ℕ)
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 def nearHit (a : H → Path) (w : Path) (i : ℕ) (j : H) (n : ℕ) :=
   ∃ k, 1 ≤ k ∧ k ≤ 8 ∧ ∃ x, markAt (a j) w i k x ∧
     x < size k ∧ n = Wave.amount 512 10 k x - 2
@@ -87,6 +86,5 @@ theorem openPrice (prior : ∀ i,before (r i) d) (hq : Fintype.card H ≤ q)
     exact ⟨eq ▸ (supported l u xl.le xu).2,h j pos⟩
   rw [verifiedSuffix,if_neg e]
   exact mul_nonneg (firstPositive ..) (nextPositive Y)
-#print axioms openPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

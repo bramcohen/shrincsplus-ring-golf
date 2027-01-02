@@ -180,7 +180,5 @@ theorem uniqueCodes (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (b : ℕ) (hb : 
     have := sameDay st sl
     omega
 
-#print axioms stateCodes
-#print axioms uniqueCodes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

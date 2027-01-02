@@ -46,8 +46,6 @@ theorem live_off (y : Bundle P) (hy : y ∈ U) (out : y ∉ A) :
     firstWeight P k j w 1 y = 0 := by
   exact if_neg (fun h => out ((live_iff P k w j L z y).mpr ⟨hy,h⟩))
 
-#print axioms live_iff
-#print axioms live_off
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

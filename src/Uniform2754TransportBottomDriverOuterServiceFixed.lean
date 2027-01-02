@@ -25,7 +25,6 @@ variable (m : Width) (pos : Place) (key : Menu.Answer)
     {sz : Sizes} (pg : Programs sz)
     (tp : Coins) (adv : Adversary sz) (Q : ℕ)
 
-
 variable (setup : SetupAt m sz)
 theorem mixed_fixed (R : Table) (f : Table → ℚ)
     (bound : ∀ T out (h : Success m pos key policy T fuel out) draw,
@@ -69,7 +68,6 @@ theorem mixed_fixed (R : Table) (f : Table → ℚ)
   · intro d _
     exact Action.combined w E (dummy m) (tests d) (Menu.Transport.QueueSite.card a)
 
-#print axioms mixed_fixed
 end
 end Uniform2754.Compiler
 
@@ -144,7 +142,6 @@ theorem fixed_adapt (R : Table) :
   rw [sub_le_iff_le_add,add_sub_cancel]
   exact ok.trans_eq (mul_comm _ _)
 
-#print axioms fixed_adapt
 end Config
 end
 end Uniform2754.Compiler.Tape

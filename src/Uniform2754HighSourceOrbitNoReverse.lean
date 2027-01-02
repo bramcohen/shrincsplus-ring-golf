@@ -56,6 +56,5 @@ theorem priorCheck (a : Seat) (x : Ticket) (h : prep (base s k y i) a x)
   · obtain rfl := atRight s a w
     exact ⟨rfl,z.symm⟩
   omega
-#print axioms priorCheck
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

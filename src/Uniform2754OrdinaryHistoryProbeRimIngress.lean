@@ -55,7 +55,6 @@ theorem atEntry {j : J} {c : PhysicalRanks.Column} {b : Bool}
       fun p => p.imp (fun h => ⟨(),h⟩) (fun h => ⟨(),h⟩)⟩
   rw [z,a.follows,e,entry,entry]
   cases b <;> cases a.dir t <;> cases w.dir t <;> simp
-#print axioms atEntry
 end Rim
 end Seam
 end

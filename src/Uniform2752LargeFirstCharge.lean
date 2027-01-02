@@ -142,9 +142,5 @@ theorem projected_charge {k : Fin 3} {a : Bucket q} {r : Ticket}
 
 end Refresh
 
-#print axioms Refresh.request_cover
-#print axioms Refresh.charge_of_request
-#print axioms Refresh.projected_follow
-#print axioms Refresh.projected_charge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

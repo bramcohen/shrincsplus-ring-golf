@@ -39,6 +39,5 @@ theorem exterior_bound (P : Table → Prop) [DecidablePred P] (f : Table → ℚ
   · rintro _ ⟨T,rfl⟩
     exact each T
 
-#print axioms exterior_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

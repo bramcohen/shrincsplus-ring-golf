@@ -42,6 +42,5 @@ theorem double (n : ℕ) : ((2*n : ℕ) : ℚ) * ceiling ≤ (n : ℚ) * c := by
   rw [Nat.cast_mul,Nat.cast_ofNat,mul_comm (2 : ℚ),mul_assoc]
   exact mul_le_mul_of_nonneg_left exact_limits.2.2.2.2 (Nat.cast_nonneg n)
 
-#print axioms batch
 end
 end Uniform2754.Menu.Transport.Probe

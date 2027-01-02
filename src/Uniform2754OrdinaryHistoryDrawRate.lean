@@ -76,6 +76,5 @@ theorem rootInput (hu : Width u) (hw : (w.site 0).val < u)
   reachInput (d:=d) (j:=0) (D:={0}) hu hw old sub (by decide)
     (fun a ha => ⟨0,mem_singleton_self _,by decide,group a ha⟩) o hit
 
-#print axioms rootInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

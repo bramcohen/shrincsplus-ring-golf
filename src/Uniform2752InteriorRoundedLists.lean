@@ -108,15 +108,4 @@ theorem changeLe {l m} (h : Z l m) (d f : Nat) {a b} (v : V a b) :
     · exact ⟨rfl,ij.2.join (.cons ⟨rfl,v⟩ .nil)⟩
     · exact ij
 
-#print axioms same
-#print axioms Aligned.join
-#print axioms Aligned.maps
-#print axioms Aligned.folds
-#print axioms Aligned.read
-#print axioms Aligned.zipped
-#print axioms search
-#print axioms zero
-#print axioms lookupLe
-#print axioms changeLe
-
 end Uniform2752InteriorBandTargets.Rounding

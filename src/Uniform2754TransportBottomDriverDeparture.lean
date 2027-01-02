@@ -77,7 +77,6 @@ theorem departure_bound :
   refine ⟨out,h,?_⟩
   exact departed _ _ _ _ _ _ _ ok diff
 
-#print axioms departure_bound
 end Bottom.Active
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

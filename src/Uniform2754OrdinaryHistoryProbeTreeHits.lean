@@ -36,7 +36,6 @@ theorem hitsOne (g : report (entire w) a c=some r)
     exact oneSide lo low (by omega) (bornPair e time k l p)
       ⟨le_rfl,by rw [Nat.sub_self];exact here _⟩
   exact oneSlot e time k lo low (by omega) l ys len (pos.trans d)
-#print axioms hitsOne
 end Tree
 end Seam
 end

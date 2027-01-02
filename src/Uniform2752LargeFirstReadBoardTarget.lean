@@ -50,7 +50,6 @@ theorem board_target (r : Ticket) (x : p.History k t c) (j : ℕ) (U : Finset �
   · exact (Bool.false_ne_true fresh.symm).elim
   exact (Bool.false_ne_true fresh.symm).elim
 
-#print axioms board_target
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -43,7 +43,6 @@ theorem first_bracket_iff {extra : Bool} {e m : ℕ} (he : e ∈ MiddleBand.endp
     have le : f ≤ past extra e := Finset.le_sup (f := id) (mem_filter.mpr ⟨hf,lt⟩)
     omega
 
-
 def localCap (k : Fin 3) (e : ℕ) (z : Fin 11) (i j : Fin 34 × Fin 8) (u : Fin 15) :=
   z.val < 9 → i.1.val + u.val - j.1.val -
     (if k.val = 0 ∧ z.val = 0 then 2 else 0) ≤ e
@@ -133,7 +132,5 @@ theorem fixed_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
   rw [split_value,row_difference,← levels,← path_difference he up down]
   exact sum_le_sum fun t ht => contact t (mem_filter.mp ht).2
 
-#print axioms path_difference
-#print axioms fixed_contact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

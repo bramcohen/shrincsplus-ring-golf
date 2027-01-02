@@ -12,7 +12,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 open Discount (Selection)
 abbrev CostOfHit := ℕ → Status → Fin 4 → Bool → ℕ → Option Wide.Ticket → Bool → ℚ
 abbrev CostOfRoot := ℕ → Status → Fin 4 → Option Wide.Ticket → Bool → ℚ
@@ -44,7 +43,6 @@ theorem quoted (hu : Width u) (hw : (w.site 0).val < u)
     (mid : ∀ j,Paired.History p key w (V j) 8 (A j) (afterwards 7 g defer r j))
     (next : ∀ j,Paired.History p key w (Z j) 9 (N j)
       (plainAfter (afterwards 7 g defer r) 8 b (fun _ => true) j))
-
 
     (cost : CostOfHit) (root : CostOfRoot)
     (sc : ∀ j,Paired.History p key w (Z j) 7 (N j) (g j) →
@@ -86,6 +84,5 @@ theorem quoted (hu : Width u) (hw : (w.site 0).val < u)
     exact (mem_filter.mp (h.subset ha)).2
   rw [show D j (p (a j)) = atScore (p (a j)) w d true (f j) from if_neg e]
   exact h.hit a ha j ((mem_insert.mp hj).resolve_left (Ne.symm e))
-#print axioms quoted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

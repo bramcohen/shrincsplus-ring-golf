@@ -68,7 +68,6 @@ theorem prefixCount (limit : width ≤ 11) {a : ℕ} (ha : a+width ≤ 44) (s : 
     simpa only [patch,dif_neg h] using e
   rw [←patchBits k ha x.1.1 x.2,←patchBits k ha y.1.1 y.2,he]
 
-
 def rewriteBits (a : ℕ) (x : Ticket) (b : Bits width) :=
   (draw k).symm (patch k a (draw k x).1 b,(draw k x).2)
 
@@ -87,7 +86,6 @@ theorem prefixPoint (limit : width ≤ 11) {a : ℕ} (ha : a+width ≤ 44) (s : 
   rw [le_div_iff₀ (by positivity : (0:ℚ)<(2^width)),div_mul_eq_mul_div]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast h
-#print axioms prefixPoint
 end Window
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -47,7 +47,5 @@ theorem mirrored (hi : i<44) (x : Bucket 3) (m : markerTriple s k y i (mirror (c
   change (Event.path k (invert (clock s i hi) (x 2))).site (i+1+s.b)=(Event.path k (x 2)).site (i+1+s.b) at eq
   rw [eq] at m
   exact m
-#print axioms threeHere
-#print axioms mirrored
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

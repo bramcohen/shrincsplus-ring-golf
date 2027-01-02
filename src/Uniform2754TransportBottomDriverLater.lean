@@ -71,6 +71,5 @@ theorem later (p : Script) (n L : ℕ) (ok : TInv d r T b) :
         rw [erun,(askSign_ok d r T a b ok).1]
         exact (sign_later a ok).append (ih _ L (sign_later a ok).valid)
 
-#print axioms later
 end
 end Uniform2754.Compiler.Channel

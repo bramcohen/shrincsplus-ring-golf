@@ -50,7 +50,6 @@ theorem total :
   refine (sum_le_sum (fun i _ => (prices w E (p i) x (fallback i)).2)).trans_eq ?_
   simp
 
-#print axioms total
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Action
 

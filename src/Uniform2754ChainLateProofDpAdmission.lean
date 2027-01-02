@@ -91,7 +91,6 @@ theorem dpAdmission (long : 12 ≤ j) {p : Profile} {count live : ℕ}
     simpa only [cur,eq4,eq8,eq12,e,if_true,admits,mark] using h
   · simpa only [cur,eq4,eq8,e,if_false,admits,mark] using h
 
-#print axioms dpAdmission
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

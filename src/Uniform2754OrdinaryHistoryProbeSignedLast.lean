@@ -37,7 +37,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 section
 variable {D R K : Finset X} {v : Status} {a z₈ : ℚ} {l : Run}
 omit [DecidableEq X] in
@@ -65,8 +64,6 @@ theorem lastLaw (hu : Width u) (hw : (w.site 0).val < u)
     exact feeLaw (fromClub h) (by omega) (Reentry.Partial.Flex.Wide.History2754.Witness.Repeated.reaches (hit t rfl))
 end
 
-
-#print axioms lastLaw
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

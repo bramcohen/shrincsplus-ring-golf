@@ -50,7 +50,6 @@ theorem Listed.lists (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col xs)
   rw [largeSum,sum_mul,sum_mul]
   exact sum_congr rfl fun g _ => (mul_assoc ..).symm
 
-#print axioms Listed.lists
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

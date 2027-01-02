@@ -39,8 +39,6 @@ theorem start_age (k : Fin 3) (w : Path) (j : ℕ) {y : Bundle P} (live : firstL
   obtain ⟨i,rfl⟩ := List.mem_iff_get.mp hx
   exact live.2 (.inl i)
 
-#print axioms marker_falling
-#print axioms start_age
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

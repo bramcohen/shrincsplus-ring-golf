@@ -69,8 +69,6 @@ theorem mean_avg (mass : ∀ i, (b i).mass = (b i).cfg.good.card)
   split
   · rfl
   · exact (congrArg ENNReal.ofReal (Rat.cast_zero (α:=ℝ))).trans ENNReal.ofReal_zero
-#print axioms mean_avg
-
 
 end Joint
 end Outer

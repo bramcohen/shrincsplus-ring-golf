@@ -42,7 +42,5 @@ theorem thin_weight (S : Finset X) {c : ℕ}
   refine h.trans (card_biUnion_le.trans ?_)
   exact sum_le_sum fun x _ => by simp [weight,Grid.segment,cells]
 
-#print axioms thin_anti
-#print axioms thin_weight
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

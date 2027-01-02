@@ -64,8 +64,5 @@ theorem projFits_of_tariff (B : Budget)
   rw [projectedZero j k i r.1 np]
   exact Nat.cast_nonneg _
 
-#print axioms tariff_nn
-#print axioms tariff_sum
-#print axioms projFits_of_tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

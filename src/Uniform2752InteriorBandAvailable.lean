@@ -43,6 +43,5 @@ theorem extension_bound (r : Kind) (rel : X → X → Prop)
     rw [(legal m hm).2,endAt i gt]
   rw [card_eq_zero.mp zero]
 
-#print axioms extension_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

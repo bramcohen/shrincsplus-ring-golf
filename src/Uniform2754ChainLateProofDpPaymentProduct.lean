@@ -32,8 +32,6 @@ theorem paid_witness {x : Ticket} {y : Bucket n} {z : Trace n j}
   obtain ⟨u,a,h,_⟩ := mask_witness m
   exact ⟨u,a,h⟩
 
-#print axioms trace_product
-#print axioms paid_witness
 end Ranked
 end StopCover
 end

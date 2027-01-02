@@ -33,6 +33,5 @@ theorem coveredActual (he : e ∈ Joint.terms) (w : Bucket 3 → ℚ)
   apply le_of_mul_le_mul_left _ (show (0:ℚ)<copies e by exact_mod_cast copiesPos e)
   rw [←avgMultiple,←fullAverage c he]
   exact avgMono fun x => supports c he x _ (h x)
-#print axioms coveredActual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

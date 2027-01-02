@@ -41,7 +41,6 @@ theorem path_hash (q : Query) (k : BitVec 256 → Raw sz Bool) (e : decode q = s
   have he := (run_later d _ _ _ hy).stored r m (read_step d r m hp).2
   rw [he]
   rfl
-#print axioms path_hash
 
 theorem path_other (q : Query) (k : BitVec 256 → Raw sz Bool) (e : decode q = none) :
     path d c x decode (.ask q k) es rel (n+1) L state F =
@@ -69,6 +68,5 @@ theorem path_sign (k : Option (Signature sz) → Raw sz Bool) :
   have he := (run_later d _ _ _ hy).issued m (sign_step d m hp).2
   rw [he]
   rfl
-#print axioms path_sign
 end
 end Uniform2754.Compiler.Channel.Live

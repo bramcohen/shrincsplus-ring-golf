@@ -61,7 +61,5 @@ theorem quotePieces (n j : ℕ) (i : Fin 63) (k : Fin 3) (fees : Ticket → ℤ 
     (bill : ∀ r y, y∈starts i → probability (piece (n:=n) j i k r y) ≤ fees r y) :
     occurrenceCost (lengthEvent j i) k n ≤ Load.unitCap k * avg (fun r => ∑ y∈starts i, fees r y) :=
   casesCost k n (lengthEvent j i) (fun _ => starts i) (piece j i k) fees (pieces j i k) bill
-#print axioms central
-#print axioms quotePieces
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

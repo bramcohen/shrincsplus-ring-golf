@@ -74,6 +74,5 @@ theorem hash_eval (h : Hash) (pg : Programs sz) (sk : SecretKey)
     · rw [t.2.1,Nat.add_assoc]; rfl
     · rw [t.2.2,Nat.add_comm _ 1,Nat.add_assoc]; rfl
 
-#print axioms hash_eval
 end
 end Uniform2754.Compiler

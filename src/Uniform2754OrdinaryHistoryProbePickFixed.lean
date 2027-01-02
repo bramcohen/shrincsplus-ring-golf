@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 def fixed (v : Vector11 → ℚ) (C : N → Center.Row p w) (a : Fin n → BidRow I p w q) (i : Fin n → I) :=
     ∑ z : SampleIndex × (N → Rim.Draw Vector11), (Pool.scale 0 * Rim.drawMass v z.2) *
       ∑ x ∈ Center.pool C,∑ y ∈ fields a i,
@@ -25,7 +24,6 @@ def fixed (v : Vector11 → ℚ) (C : N → Center.Row p w) (a : Fin n → BidRo
         (if labeled (routed (futureRouting q) z.1)
           (fun u => (z.2 u).1) (fun u => (z.2 u).2)
           p (Pool.target (futureTargets w q) z.1) x (fun k => read (zipAtoms i y k)) then (1:ℚ) else 0)
-
 
 theorem byChoice (v : Vector11 → ℚ) (C : N → Center.Row p w) (a : Fin n → BidRow I p w q) :
     direct v C a = ∑ i ∈ atoms a, fixed v C a i := by
@@ -53,8 +51,6 @@ theorem fixedLow (v : Vector11 → ℚ) (low : ∀ j,0 ≤ v j)
       div_nonneg (low _) (by positivity))
   exact div_nonneg (mul_nonneg ((a k).low _ (Fintype.mem_piFinset.mp hi k)) (low _)) (by positivity)
 
-#print axioms byChoice
-#print axioms fixedLow
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

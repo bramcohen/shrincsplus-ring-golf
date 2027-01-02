@@ -103,9 +103,5 @@ theorem grouped (v : Fin q → Tape45 (Event.width k)) (M : Fin 11 → Miss) :
     h.records.grouped v M = ∑ l, w v M l := live_group w v M
 
 end Census
-#print axioms live_sum
-#print axioms live_group
-#print axioms live_charge
-#print axioms Census.grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

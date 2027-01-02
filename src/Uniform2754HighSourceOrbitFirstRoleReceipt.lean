@@ -82,7 +82,6 @@ theorem emitted (sub : s⊆slotsHere d.w.width d.w.depth) (e : d.ready x b S v a
   · intro l
     exact ⟨⟨(e.2.2.2 l).1,fun _ => rfl⟩,(e.2.2.2 l).2⟩
   exact fun l m => (e.2.2.1 l m).2
-#print axioms emitted
 end BatchPlan
 end Suffix
 end

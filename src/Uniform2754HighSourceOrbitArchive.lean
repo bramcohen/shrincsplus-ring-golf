@@ -55,6 +55,5 @@ theorem invoicedArchive {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
       avg (fun y => ∑ j,archiveScore k i (R y j) (M y j)) :=
   selectedArchive k i hn hi R hh lo early
     (fun y => producerCover k i hn hi y (R y) (P y)) M
-#print axioms invoicedArchive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

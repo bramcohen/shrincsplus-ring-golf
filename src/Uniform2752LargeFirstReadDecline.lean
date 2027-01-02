@@ -89,7 +89,5 @@ theorem decline_run (a : Runs t c) (d : ℕ)
   rw [arr] at near
   exact (arrival_far _ _ near).elim
 
-#print axioms decline_point
-#print axioms decline_run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

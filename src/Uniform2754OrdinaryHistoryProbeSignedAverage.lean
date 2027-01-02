@@ -42,7 +42,6 @@ theorem averagePrice (L : List (ℚ × ℚ)) (low : ∀ a ∈ L,0 ≤ a.1 ∧ 0 
   rw [avgDiff]
   exact Signed.mixLe L low _ (fun j _ h => cap j (by simpa using h))
 
-#print axioms averagePrice
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

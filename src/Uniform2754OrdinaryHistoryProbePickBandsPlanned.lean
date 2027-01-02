@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 theorem markExpand (g : H → Status) (u b : ℕ) (f : ℕ → ℕ → ℕ → ℚ) :
     byCount g u b f =
       ∑ x ∈ (layer b 2 g).powerset,charge g u b x *
@@ -54,8 +53,6 @@ theorem markExpand (g : H → Status) (u b : ℕ) (f : ℕ → ℕ → ℕ → �
   rw [prod_union xyz,prod_union yz]
   ring
 
-
-#print axioms markExpand
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -66,7 +63,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def planned (S : Marked) (n : ℕ) (rate : ℚ) (f : ℕ → ℕ → ℕ → ℚ) :=
   dualScan S.base.two S.two fun i p =>
@@ -106,7 +102,6 @@ theorem tagBound (hu : Width u) (b : Fin 11) (h : Well b.val g) (m : Mask) (k : 
   · exact le_max_left ..
   exact le_rfl
 
-#print axioms tagBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

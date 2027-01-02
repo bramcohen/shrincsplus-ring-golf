@@ -83,7 +83,5 @@ theorem paid_cover {p : Tapes (Fin q)} {w : Path} {j s : ℕ} {K : Consts} {T : 
 
 end Refresh
 
-#print axioms Refresh.pricePick_nonneg
-#print axioms Refresh.paid_cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

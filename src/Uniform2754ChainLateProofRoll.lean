@@ -53,7 +53,6 @@ theorem rollSlot (s : B → ℕ → Signal) (q : Fin 11 → B → Choice) (n j :
   simp only [← allLabelsSum,unfoldRow s q j b u P,sum_mul]
   rw [sum_comm]
 
-#print axioms rollSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -141,7 +140,6 @@ theorem rollCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
   simp only [Pi.zero_apply,zero_add,priceUnfold]
   exact le_rfl
 
-#print axioms rollCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -210,7 +208,5 @@ theorem waiveEq (h : B → ℕ) (f : B → ℚ) (r : B → ℕ) :
     waiveMarks (marked h f r) = waived h f r := by
   simp only [waiveMarks,paidMarks,markFactor,waived]
 
-#print axioms waiveEq
-#print axioms markedStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

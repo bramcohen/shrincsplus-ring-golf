@@ -265,11 +265,5 @@ theorem cnt_tuples {X Y : Type} [Fintype X] [Fintype Y] (m : X → ℕ) (n : Y �
     funext p; simp
   rw [k, cnt_congr]
 
-#print axioms guard_iff_union
-#print axioms guard_select
-#print axioms mask_eq_zero_iff
-#print axioms cnt_pair
-#print axioms cnt_stages
-#print axioms cnt_tuples
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.GuardMask

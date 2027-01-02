@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -69,6 +68,5 @@ theorem expose {Y : Type} (dist : ProbComp Y) (next : Answer → Y → RunState 
   exact avg_ev (fair n) dist (fun t y => path (config game) (U (put z t)) (original (w.build a u)) frame
     (next z y).1.1 (next z y).1.2 (next z y).2 n l (future y)
     (finalPay w a u t game C (winNext w a u pg es rel past z)))
-#print axioms expose
 end
 end Uniform2754.Compiler.Tape

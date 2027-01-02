@@ -25,7 +25,6 @@ variable (m : Width) (pos : Place) (key : Menu.Answer)
     {sz : Sizes} (pg : Programs sz)
     (tp : Coins) (adv : Adversary sz) (Q : ℕ)
 
-
 variable (setup : SetupAt m sz)
 
 variable (sk : SecretKey) (oracle : Table → Hash)
@@ -65,6 +64,5 @@ theorem lost_price (f : Table → ℚ) (one : ∀ T, f T ≤ 1)
   exact (installed_transfer w a u draw z.1 pg sk (oracle T) T tp adv z.2 cons ht ret
     kg floor low Q win good).resolve_left diff
 
-#print axioms lost_price
 end
 end Uniform2754.Compiler

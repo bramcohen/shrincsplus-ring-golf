@@ -68,8 +68,6 @@ theorem eval_push {N q : ℕ} (hq : q ≤ N) (p : ℚ) (e : Edge r) (K : ℕ →
   push_cast
   ring
 
-#print axioms eval_push
-
 /-- Each output row gathers finitely many incoming terms. Repeated sources
 are allowed, for example for distinct decompositions of the same R-degree. -/
 structure Row (σ : Type) (size : σ → ℕ) (y : σ) where
@@ -131,8 +129,5 @@ theorem eval_formalRun (rows : ℕ → (x : σ) → Row σ size x) {N q : ℕ} (
     funext x
     rw [idealRun, ← ih, formalRun]
     exact (rows n x).eval_nextK hq p _
-
-#print axioms formalRun_nonneg
-#print axioms eval_formalRun
 
 end WarmCore.Intake.Shadow

@@ -73,6 +73,5 @@ theorem patternMenu (hh : h≤11) (i : ℕ) (A : Bucket n → Prop)
   apply patternPrice k x _ _ _ _ _ _ (pos u) (nn u)
   rintro xs m rfl
   exact each xs m
-#print axioms patternMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

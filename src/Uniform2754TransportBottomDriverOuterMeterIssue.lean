@@ -51,7 +51,6 @@ theorem target_rt :
     atQuery (x.start q) x.specs U = atQuery (x.runtime q h o frame) (x.rows h o) U := by
   funext k
   simp only [atQuery,Config.menus,Config.layout,Config.actual,core,start,specs,rows,runtime]
-#print axioms issue
 end Services.Network
 namespace Services.Network
 open Channel
@@ -69,7 +68,6 @@ theorem wired (δ : Dig) (r : Starts) (d : Tape q) :
   ordinary := ordinary x q h (opening δ r h) U d
   framed := framed x q h (opening δ r h) U d
   issue := issue x q h (opening δ r h) U d }
-#print axioms wired
 end Services.Network
 end Joint
 end Outer

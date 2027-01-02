@@ -59,6 +59,5 @@ theorem sectionPays (D : Finset (Bucket n)) (F : Bucket n → Ticket → ℚ)
       exact (linePays _ _ c).trans (single_le_sum (fun x _ => nn x) (mem_univ j))
     exact (le_of_not_gt p).trans e
   exact e
-#print axioms sectionPays
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

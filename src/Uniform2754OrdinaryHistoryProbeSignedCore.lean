@@ -71,8 +71,6 @@ theorem Good.restrict {p : X → ℚ} {n : ℕ} (h : Good hit d (n+1) p)
   intro x _
   by_cases hx : q ∈ hit x <;> simp [cut,hx]
 
-#print axioms dropTest
-#print axioms Good.restrict
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

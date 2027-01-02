@@ -69,9 +69,6 @@ theorem earlier {j : ℕ} {b : Bucket n} {A : Family n} {xs : Demand n}
   change (firstFrame k r j).atSite _ _ _
   rw [←e]
   exact h z m
-#print axioms serve
-#print axioms frameStable
-#print axioms earlier
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

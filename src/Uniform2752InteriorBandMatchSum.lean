@@ -48,6 +48,5 @@ theorem regroup {H : ρ → ℚ} {P : ι → ℚ} (h : M.Hyp H P)
       rw [← sum_image (inj c good)]
       exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun l _ _ => a.history_nonneg c good l)
 
-#print axioms regroup
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Assignment

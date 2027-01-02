@@ -34,6 +34,5 @@ theorem Root.joint_step (v : Root X) (b inc : X → ℚ) (hb : ∀ x, 0 ≤ b x)
   rw [← edge_product,(mem_filter.mp hf).2]
   ac_rfl
 
-#print axioms Root.joint_step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

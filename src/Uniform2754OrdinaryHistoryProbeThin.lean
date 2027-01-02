@@ -8,8 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
-
 abbrev Thin := _root_.Alias29.Digest.Route × Fin 255
 abbrev Bare (n : ℕ) := (Fin n → Thin) × Thin
 variable {n : ℕ}
@@ -54,6 +52,5 @@ theorem thinPrice (k : Fin 3) (j : ℕ) (hj : j<44) (n : ℕ) :
   simp_rw [changePanel] at h
   exact h
 
-#print axioms thinPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

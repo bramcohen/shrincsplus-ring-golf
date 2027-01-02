@@ -37,6 +37,5 @@ theorem direct_bound (e : X → X → ℚ) (nn : ∀ x y, 0 ≤ e x y)
   rw [← prod_univ_sum (fun _ : ↥S => A) edge,← prod_attach S]
   exact prod_le_prod (fun y _ => sum_nonneg fun x _ => en y x) (fun y _ => cap _ y.property)
 
-#print axioms direct_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

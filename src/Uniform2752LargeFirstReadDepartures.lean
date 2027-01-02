@@ -50,6 +50,5 @@ theorem departure_count (z : Fin 11) :
   unfold V at lower
   omega
 
-#print axioms departure_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

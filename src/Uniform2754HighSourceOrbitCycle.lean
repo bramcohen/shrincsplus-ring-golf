@@ -44,6 +44,5 @@ theorem wrap {A : Finset Site} {j : ℕ} {y u : Site} (l : j ≤ 11)
   have w := residueStep y j x
   dsimp only
   omega
-#print axioms wrap
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

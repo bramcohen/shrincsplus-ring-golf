@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 structure Screen (j : ℕ) where
   U : Bool → Finset Probe
   need : ∀ b,∀ q ∈ U b,selected j b q
@@ -46,7 +45,5 @@ theorem screenStart (n : ℕ) (hj : j<44) :
 def screenBook (S : ∀ (_ : Fin 3) (j : ℕ) (_ : Ticket),Screen j) : Ledgers Claims :=
   fun k j r => screened k j r (S k j r)
 
-#print axioms screened
-#print axioms screenStart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

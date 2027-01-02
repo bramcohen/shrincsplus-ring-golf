@@ -67,7 +67,6 @@ theorem recorded (y : (core c s p).Outcome) (h : (core c s p).actual T s.fuel y)
   have e := Option.some.inj (h.1.symm.trans r.choose_spec.1)
   subst y
   rfl
-#print axioms recorded
 theorem serves (parts : Panel sz) (incl : parts p = entry c s p T d)
     (y : (mounted c s p parts).Outcome)
     (h : (mounted c s p parts).actual T (mounted c s p parts).fuel y) :
@@ -76,7 +75,6 @@ theorem serves (parts : Panel sz) (incl : parts p = entry c s p T d)
   let b := core c s p
   exact matched s.m p (b.menus T y h) (b.study T y h) T (b.cfg T y h).1 d
     c.choice c.fallback parts (incl.trans (recorded c s p T d y h)) c.tree
-#print axioms serves
 end Services
 end Joint
 end Outer

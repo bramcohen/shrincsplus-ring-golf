@@ -111,6 +111,5 @@ theorem safeRun (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
       exact safeEnlarge (ih _ _ _) sdiff_subset
     exact safeUnit
 
-#print axioms safeRun
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

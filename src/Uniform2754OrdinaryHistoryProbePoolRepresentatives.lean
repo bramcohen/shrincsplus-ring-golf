@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance repsProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 variable {w a : Path} {t n : ℕ}
@@ -47,7 +46,6 @@ theorem stackNoGuard (w : Path) (t n : ℕ) (i : Fin 4) : Probe.last i ∉ stack
   | zero => simp [stack]
   | succ n ih => simp [stack,tests,ih]
 
-#print axioms bitsStack
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

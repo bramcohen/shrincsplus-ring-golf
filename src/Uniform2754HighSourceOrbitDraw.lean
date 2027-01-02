@@ -41,6 +41,5 @@ theorem drawAverage (A : Bucket n → Prop) :
   rw [avgProd,avgProd] at e
   simp only [v,avgConst] at e
   exact e
-#print axioms drawAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

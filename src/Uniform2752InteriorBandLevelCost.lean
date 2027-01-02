@@ -27,6 +27,5 @@ theorem level_eq (R m k N c i z : ℕ) (u : ℚ) (hz : z ≤ k) (live : N = 0 �
         (((3:ℚ)*N)^(k-z) * (3*1024)^z * (divisor N : ℚ)^z) / (26^i*26^z) := by ring
     _ = _ := by rw [e]; field_simp
 
-#print axioms level_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

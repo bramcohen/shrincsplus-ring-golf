@@ -54,8 +54,6 @@ theorem pathCount (x : Leaves) : (paths x).card = count x := by
   induction x with
   | leaf s => cases s <;> simp [paths,count]
   | node x y i j => rw [paths,extend,card_union_of_disjoint (distinct _ _),card_map,card_map,i,j,count]
-#print axioms runEq
-#print axioms pathCount
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

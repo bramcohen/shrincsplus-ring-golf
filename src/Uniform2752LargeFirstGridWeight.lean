@@ -76,7 +76,5 @@ theorem grid_cover {p : Tapes (Fin q)} {w : Path} {j s z u d : ℕ}
 
 end Refresh
 
-#print axioms Refresh.cell_event
-#print axioms Refresh.grid_cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

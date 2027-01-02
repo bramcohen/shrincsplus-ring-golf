@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment
 variable {D : Type} [Fintype D] {early late : Chart}
 def palette (r : H → Choice) (b : H → Run) (early late : Chart)
@@ -51,7 +49,6 @@ def BidRow.localRow (early late : Chart) (y : Named D early.D late.D r b) (v0 : 
     (fun t => N j * preciseRates (firstOwners r b y) v u B (Assignment.clip r b y t) j false)
     (fun _ => ownerAway _ v j away _) (fun _ => le_rfl)
 
-#print axioms BidRow.localRow
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -40,8 +40,6 @@ theorem ten_triple (w : Path) (j : ℕ) (v : Interval) (ten : v.start-j = 10)
       exact ten_three minimal (inc.trans early) hit)
   simpa only [div_one] using step
 
-#print axioms ten_direct
-#print axioms ten_triple
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -46,6 +46,5 @@ theorem exit_sum (I : Inputs) (k : Fin 3) (width : I.u = 16 ↔ k = 0)
     rw [max_eq_right (sub_nonpos.mpr (not_lt.mp big))]
     cases g <;> norm_num
 
-#print axioms exit_sum
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

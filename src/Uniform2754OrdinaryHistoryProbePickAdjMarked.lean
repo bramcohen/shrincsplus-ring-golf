@@ -52,7 +52,6 @@ theorem allHits (sub : T ⊆ S) (d : ℕ) :
   rw [sum_const,nsmul_eq_mul]
   exact le_rfl
 
-#print axioms allHits
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

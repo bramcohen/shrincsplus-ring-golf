@@ -223,7 +223,5 @@ def accept (s : State) (v : s.Valid) (clean : t.Clean s) (p : Half × Half)
   hc := clean.h
 
 end Chains
-#print axioms State.next_valid
-#print axioms Chains.run_valid
 end
 end Uniform2754.Menu.Transport.QueueSite.Search

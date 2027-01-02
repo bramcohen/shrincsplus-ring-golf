@@ -53,8 +53,5 @@ theorem row_guard_closed [DecidableEq N] [Subsingleton N] (i : RowData k q h t c
   · exact stop v eq
   exact le_rfl
 
-#print axioms row_safe
-#print axioms row_center_stop
-#print axioms row_guard_closed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

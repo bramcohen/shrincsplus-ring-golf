@@ -47,7 +47,6 @@ theorem remain {A B : Chart} {X Y : Finset Wide.Ticket} (a : respects A X)
   intro y hy
   exact if_neg (fun t => h ((separatePay a b sep v u x y hx hy).mp t))
 
-#print axioms remain
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

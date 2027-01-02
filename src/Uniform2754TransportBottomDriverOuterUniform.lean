@@ -75,7 +75,6 @@ theorem mean_avg (mass : ∀ i, (b i).mass = Fintype.card Table)
   split
   · rfl
   · exact (congrArg ENNReal.ofReal (Rat.cast_zero (α:=ℝ))).trans ENNReal.ofReal_zero
-#print axioms mean_avg
 
 end Outer
 end

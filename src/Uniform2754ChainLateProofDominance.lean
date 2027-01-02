@@ -64,8 +64,6 @@ theorem jointFilter {y : Bucket n} {d : Pattern} {r : Fin n → ℕ}
   rw [← pendingIff a b c next]
   exact pairCount (mem_filter.mp ha).2 c
 
-#print axioms jointBetter
-#print axioms jointFilter
 def jointBill (k : Fin 3) (n j : ℕ) (p : Profile) :=
   Load.unitCap k * avg (fun x => avg (fun y : Bucket n =>
     ∑ r ∈ endSet k x y j p, costAt k x y j p r * jointCharge k x y j p r))
@@ -86,7 +84,6 @@ theorem jointCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
     rw [jointCharge,physicalMass,dif_pos hr,dif_pos hr]
     exact mul_le_mul_of_nonneg_left (jointBetter k x y j r _) (chargedEnd hr).1
 
-#print axioms jointCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
@@ -112,7 +109,5 @@ theorem jointPriceCell (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   fromProfiles j k i hj mass fun h p m =>
     ((jointCensus k (Nat.succ_pos i.val) j.isLt p).1).trans (upper h p m)
 
-#print axioms jointCell
-#print axioms jointPriceCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

@@ -74,7 +74,6 @@ theorem latest_exit (u : Runs t c) (a : Visits t c P N)
   exact b.replaced D h e sorted i hi (.inr (.inl u)) (.inr (.inl (.inl j))) a time.symm eq.symm rfl
     (p.run_times k t r c x (.inl j)).2.1 last fresh
 
-#print axioms latest_exit
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

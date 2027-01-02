@@ -73,4 +73,3 @@ theorem invoice (now : Current) {E : LossDeck} (due : Due guide E)
   rw [sum_sub_distrib,PackedInvoice.tailSum]
   ring
 
-#print axioms invoice

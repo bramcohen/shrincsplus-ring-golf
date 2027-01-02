@@ -45,5 +45,4 @@ theorem grid_cover {X : Type} {k : X → Key} {S : Finset X}
   obtain ⟨subU,mem⟩ := mem_filter.mp hm
   exact mem_filter.mpr ⟨mem,(mem_powerset.mp subU).trans (thin_sub k occupied)⟩
 
-#print axioms grid_cover
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

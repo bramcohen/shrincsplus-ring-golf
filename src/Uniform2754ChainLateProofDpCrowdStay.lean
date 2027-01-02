@@ -40,8 +40,6 @@ theorem previous_turn {t : ℕ} (hj : j < 44) (ht : t+1 = j) (x : Ticket)
   rw [swap_turn k _ _ t (by omega)]
   exact consecutive_turn k x d.1 t (m _ (by omega)) (m _ (by omega))
 
-#print axioms crowd_stay
-#print axioms previous_turn
 end Ranked
 end StopCover
 end

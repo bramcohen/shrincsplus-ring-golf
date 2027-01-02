@@ -38,7 +38,5 @@ theorem forced_exists (s : ℕ) (hc : c = .forced s) : Nonempty (Fixed c) := by
   subst c
   exact ⟨Cases.block s,⟨0,by simp [must,compulsory]⟩⟩
 
-#print axioms forced_start
-#print axioms forced_exists
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

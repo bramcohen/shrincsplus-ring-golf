@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def evalPowers (u : ℕ) (b : Fin 11) (m : Mask) (n : ℚ)
     (k total t : ℕ) (F : ℕ → ℚ) :=
   avg fun a => ∑ x : Masks.Mask,orientation m x *
@@ -60,7 +59,6 @@ theorem countedBound (hu : Width u) (b : Fin 11) (h : Well b.val g) (m : Mask) (
   rw [sliceValue u b m S sub]
   exact le_max_right ..
 
-#print axioms countedBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -71,7 +69,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def Counts.size (s : Counts) := s.lit+s.one+s.two+s.three
 
@@ -108,7 +105,6 @@ theorem countTotal (g : H → Status) (b : ℕ) :
   rw [eq,old,card_sdiff_of_subset (subset_univ _),card_univ]
   exact Nat.add_sub_of_le (card_le_univ S)
 
-#print axioms countTotal
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

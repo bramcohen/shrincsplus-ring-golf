@@ -92,9 +92,5 @@ theorem jointOfFixed {s : Dated.Supply} (check : FixedChecks s)
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
   joint_of_kernel pooledPos pooledDom (scheduleOfFixed check tests) bookCertified
 
-#print axioms FixedCase.source
-#print axioms liveOfFixed
-#print axioms scheduleOfFixed
-#print axioms jointOfFixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

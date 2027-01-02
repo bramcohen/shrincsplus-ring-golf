@@ -57,7 +57,6 @@ theorem centerPass (plan : admissibleStops k x y a r) (d : Fin j)
     exact ⟨i,hi,((centerTest (mem_filter.mp hi).2.2).mp send).resolve_left
       (not_not.mpr (mem_filter.mp (stay hi)).2.2)⟩
 
-#print axioms centerPass
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -41,7 +41,6 @@ theorem ticketPrice (S : Finset Probe) (need : ∀ q ∈ S,required q)
   rw [reduceDiff]
   refine le_trans (le_of_eq (sum_congr rfl fun t _ => ?_)) (cap k hk)
   rw [Rim.reduce v (ranks t) (c t) (j t) j0 tot (target t) need]
-#print axioms ticketPrice
 end Center
 end Seam
 end

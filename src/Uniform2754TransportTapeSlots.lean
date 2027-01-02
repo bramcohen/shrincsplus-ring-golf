@@ -75,6 +75,5 @@ theorem slot_batch (v : K → Winner) (e : MatchSlots (accepted v) c)
     have r : i.2 ∈ ((f k).low true).examined := (f k).half_mem hi true
     simp only [packet,operand,root_input,f,e.leaf k false _ l,e.leaf k true _ r]
 
-#print axioms slot_batch
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

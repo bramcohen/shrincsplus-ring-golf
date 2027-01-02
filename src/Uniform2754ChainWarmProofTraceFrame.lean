@@ -91,9 +91,6 @@ theorem memUniverse (s : Marked) (q : ℕ) : s ∈ allMarked q ↔ Sound s q := 
     exact ⟨k,by omega,i,by omega,g,by omega,c,by omega,F,by omega,G,by omega,C,by omega,
       ⟨rfl,rfl,rfl,rfl⟩,rfl,rfl,rfl⟩
 
-#print axioms pack
-#print axioms memUniverse
-
 abbrev Frames (i : Fin 28) := (a : Fin 3) → Frame (Event.width a) (i.val+1)
 
 def triple (i : Fin 28) (a : Frame 16 (i.val+1)) (b : Frame 32 (i.val+1))
@@ -142,4 +139,3 @@ theorem finish (T : Frames i) (hi : 3 ≤ i.val+1) (fee : Row → ℚ)
   refine le_trans ?_ (wild k hk)
   exact sum_le_sum fun d _ => Send.looseUpper validated.m WarmCore.Cube16B8.valid hq d hk
 
-#print axioms finish

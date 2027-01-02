@@ -45,7 +45,6 @@ theorem agreesEnd (e : report (entire w) a c = some r)
   have site := singleStep t
   have col := (active e).2.1.trans (active g).2.1.symm
   rw [endAt,endAt,site,agreesDir e g (Or.inr le_rfl),agreesDir e g (Or.inr (by decide : 44≤45)),col]
-#print axioms agreesEnd
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -56,7 +56,6 @@ theorem signedOK (e : Fits w hit) {n : ℕ} {b M : ℚ} (low : 0 ≤ b)
     Signed.Good hit none n (table (entire w) 1033 M b) :=
   (scope e).good (by norm_num) (by exact_mod_cast entireBound w) low reserve
 
-#print axioms signedOK
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

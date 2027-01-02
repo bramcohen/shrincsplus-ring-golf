@@ -51,5 +51,4 @@ theorem envelope {s : Shape} {d j : ℕ} {p : ℤ} {w : Weights}
     subst d
     exact ⟨late s,by simp [window],e⟩
   exact ⟨(1,1,1),by simp [window,show d≥13 by omega],e⟩
-#print axioms envelope
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

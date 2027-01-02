@@ -91,8 +91,6 @@ theorem bound {Λ : Type} [Fintype Λ] {H H' : Slot → ℚ}
     (fun y => max_le (sub_le_self _ (bill.fits y).1) (price0 y)) drop
     (fun y => add_nonneg (le_max_right _ _) (bill.exits0 y)) bill.budget
 
-#print axioms budget
-#print axioms bound
 end Bill
 end Layout
 end

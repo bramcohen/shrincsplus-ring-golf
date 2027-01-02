@@ -58,7 +58,6 @@ theorem groupsOf {L : ℕ} (perm : permitted (Q-2) L) (w : Row)
     · exact fun t => ((x e).hit_iff (Q-2) T L w perm r H t).mp
   · rw [exact_fee]
     exact paid
-#print axioms groupsOf
 
 end Outer
 end

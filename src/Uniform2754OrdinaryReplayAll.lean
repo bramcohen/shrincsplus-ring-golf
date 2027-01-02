@@ -10,8 +10,6 @@ set_option maxHeartbeats 2200000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
-
 /-- A local strategy can depend on the history, both run patterns and the mask.
     No selected paths are known when choosing these rules. -/
 structure Selection where
@@ -67,6 +65,5 @@ theorem replayAll (k : Fin 3) (n : ℕ) (d : Fin 4) (C : RowCost (Fin n))
     occurrenceCost (deepAt (28+d.val)) k n ≤ Load.unitCap k *
       maskedRaw (Event.width k) d (costRows (Event.width k) C) :=
   costReplay k n d C lo (fromPrices k n d C l h prices)
-#print axioms replayAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Discount

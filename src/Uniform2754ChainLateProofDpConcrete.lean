@@ -62,5 +62,4 @@ theorem lane_choices_le {coarse : Bool} (p : Pools j t h P E coarse)
       · simp only [pairChoices,Bool.and_eq_true,Bool.or_eq_true,decide_eq_true_eq,ok,if_false,le_refl]
     · exact le_rfl
 
-#print axioms lane_choices_le
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

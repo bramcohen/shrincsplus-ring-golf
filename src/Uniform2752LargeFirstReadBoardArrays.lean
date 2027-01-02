@@ -44,7 +44,6 @@ theorem largeArray_arc (w : Path) (j : ℕ) (v : Interval) (x : Arc) (hx : Conta
     exact Fin.ext (Nat.add_sub_of_le hx.1)
   rw [largeArray,eq,if_pos hx]
 
-#print axioms largeArray_arc
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

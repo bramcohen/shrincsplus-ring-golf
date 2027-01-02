@@ -54,7 +54,6 @@ theorem Ratio.sound (R : Ratio M L) (w : List A) (b : B) (s : S) (t : T)
     rw [Machine.price,←e,zero_mul]
     exact mul_nonneg (R.pos _ _ _ live) (L.positive _ _ _)
 
-#print axioms Ratio.sound
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

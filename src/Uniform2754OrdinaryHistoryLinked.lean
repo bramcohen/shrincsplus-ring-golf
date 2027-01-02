@@ -74,6 +74,5 @@ theorem combined (k : Fin 3) (d : Fin 4) {n : ℕ} (lo : 3 ≤ n) (hi : n ≤ 28
     (linkedPrice k d le_rfl (Ordinary2754.forecast n lo hi).limits
       (T:=table8) (fun _ _ _ => le_rfl) (simple (Fin n) n (Ordinary2754.cap n)))
 
-#print axioms combined
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

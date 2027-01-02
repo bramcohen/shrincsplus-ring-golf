@@ -70,7 +70,5 @@ theorem lateLift {e : ℕ} (h : n ≤ e) :
     refine ih.trans ?_
     rw [show e+1-n = e-n+1 by omega,pow_succ,mul_assoc]
     exact mul_le_mul_of_nonneg_left (lateStep k e) (by positivity)
-#print axioms ticketStep
-#print axioms lateLift
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

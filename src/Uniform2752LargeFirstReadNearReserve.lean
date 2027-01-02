@@ -56,9 +56,6 @@ theorem initial_limit {N : Type} [Fintype N] [Subsingleton N] {date : N → ℕ}
       (fun h => (h (mem_univ _)).elim)]
     exact immediate_limit (ok n).1 (ok n).2 g v.start
 
-#print axioms near_nn
-#print axioms immediate_limit
-#print axioms initial_limit
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

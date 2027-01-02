@@ -17,10 +17,8 @@ open Paired Wide.History2754.Witness
 variable (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (U : Finset H)
   (k : Fin 4) (x : Row H 8) (rule : Rules) (n : ℕ)
 
-
 variable {D : Type} [Fintype D] (lateRule : Rules) (fuel : ℕ)
   (ds : List (Fin 4)) (nodup : ds.Nodup) (f : Job D H)
-
 
 include nodup in
 theorem menusBound (K : Chart → Chart → ℚ)
@@ -35,7 +33,6 @@ theorem menusBound (K : Chart → Chart → ℚ)
   apply (fineOK q z b x lateRule fuel).mono
   exact fun B hB => cost A B hA hB
 
-#print axioms menusBound
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

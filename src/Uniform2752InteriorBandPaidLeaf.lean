@@ -45,5 +45,4 @@ theorem paid_leaf (hu : 0 < K.weight) (c0 : ∀ m ⊆ U, 0 ≤ c m)
   exact paid _ m (card_union_le _ _ |>.trans (by omega)) _ _ aj
     (fun T => Loop.leaf_mem K q T Ks left rfl listedA)
 
-#print axioms paid_leaf
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

@@ -54,9 +54,6 @@ theorem prior_sum (q : ℕ) :
     rw [Fin.sum_univ_castSucc]
     simp only [Fin.val_castSucc,Fin.val_last,ih,Nat.cast_succ]
     ring
-#print axioms rates
-#print axioms charge_fit
-#print axioms prior_sum
 end Expense
 end JointServices
 end

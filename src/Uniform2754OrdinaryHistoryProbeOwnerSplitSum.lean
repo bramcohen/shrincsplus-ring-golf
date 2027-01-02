@@ -42,7 +42,6 @@ theorem decompose (f : Full D G N W → ℚ) :
   have e (y : Side D N W B) : mayShare univ y := fun _ _ _ => mem_univ _
   simp only [rows,e,true_and]
 
-#print axioms decompose
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

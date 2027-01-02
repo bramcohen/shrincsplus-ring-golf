@@ -49,11 +49,6 @@ theorem dotLe {x y} (h : F x y) (initial : List Nat) :
   rw [ij.1, Nat.cast_add, Nat.cast_mul]
   exact add_le_add e (mul_le_mul_of_nonneg_left ij.2.2 (Nat.cast_nonneg _))
 
-
-#print axioms blockLe
-#print axioms vecLe
-#print axioms finalLe
-#print axioms dotLe
 end Rounding
 
 theorem recurTarget_of_some (den front : Nat) (T0 T4 : Vec)
@@ -82,7 +77,5 @@ theorem recurTarget_iff (den front : Nat) (T0 T4 : Vec)
     | none => simp [ev] at ok
     | some x => exact recurTarget_of_some den front T0 T4 blocks initial ev
 
-#print axioms recurTarget_of_some
-#print axioms recurTarget_iff
 end
 end Uniform2752InteriorBandTargets

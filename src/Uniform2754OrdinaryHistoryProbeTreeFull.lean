@@ -71,7 +71,6 @@ theorem fullSlots : ∀ u ∈ slots,36 ≤ u ∧ u<44 ∧ slot u ⊆ full := by
   intro q hq
   obtain ⟨ys,g,rfl⟩ := mem_image.mp hq
   exact (fullNeed _).mpr ⟨a,b,(memWords _ _).mp g⟩
-#print axioms fullNeed
 end Tree
 end Seam
 end

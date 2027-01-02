@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -62,7 +61,6 @@ theorem digest_move {Y : Type} (dist : ProbComp Y) (future : Y → State)
     exact add_le_add le_rfl (le_mul_of_one_le_right bot_le
       (seenMainPay _ _ _ (a.resolve_left (fun h => e (.inl h)))))
   exact le_self_add
-#print axioms digest_move
 theorem fresh_move :
     atFee w a u (some ((pg,es),rel)) + avg singleDraw (fun z =>
       reserve X n (winNext w a u pg es rel past z ∨ seen init)) ≤ reserve X (n+1) (past ∨ seen init) := by
@@ -102,6 +100,5 @@ theorem fresh_move :
     simp only [avg,mul_sum,mul_assoc]
   rw [eq,←add_assoc]
   exact (add_le_add le_rfl (mul_le_mul' le_rfl (average_flag w a q))).trans (local_add lo hi small n)
-#print axioms fresh_move
 end
 end Uniform2754.Compiler.Tape

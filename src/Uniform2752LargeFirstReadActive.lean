@@ -47,6 +47,5 @@ theorem entering_lineup :
   exact ⟨(Ordering.listing C size).choose_spec.1,(Ordering.listing C size).choose_spec.2,
     p.named_lineup k t r v c labels x z C size eq (ok.fits z).1 (ok.fits z).2 (y z) (ok.names z)⟩
 
-#print axioms entering_lineup
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

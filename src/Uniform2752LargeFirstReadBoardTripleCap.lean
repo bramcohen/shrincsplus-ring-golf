@@ -36,7 +36,6 @@ theorem triple_cap (w : Path) (j : ℕ) (loc : X → Interval)
     (atLarge_inj hy) (fun _ => 1) d (fun _ => le_rfl) cap
   simpa only [prod_const_one,one_mul] using step
 
-#print axioms triple_cap
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

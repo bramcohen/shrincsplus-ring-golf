@@ -50,7 +50,6 @@ theorem roots_cover {K : Type} (hj : j < 44)
       exact ⟨s,m,mem_singleton_self _,le_rfl⟩)
   simpa only [sum_singleton] using pay
 
-#print axioms roots_cover
 end Ranked
 end StopCover
 end

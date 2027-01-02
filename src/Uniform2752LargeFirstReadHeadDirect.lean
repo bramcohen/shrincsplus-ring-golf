@@ -37,6 +37,5 @@ theorem named_direct (D : Finset Y) (site A B : Y → Finset X) (fee : Y → ℚ
     (mul_le_mul_of_nonneg_left le (assign_nonneg e nn W (A y))) (cost y hy)).trans
       (le_of_eq (by ring))
 
-#print axioms named_direct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

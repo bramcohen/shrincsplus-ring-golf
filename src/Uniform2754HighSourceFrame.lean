@@ -54,7 +54,5 @@ theorem siblingSuffix (w : Path) (i r : ℕ) (time : r ≤ i+1) :
     omega
   rw [show ((2*u.toNat+1:ℕ):ℤ)-1=2*u+(↑(0:ℕ):ℤ) by push_cast;omega]
   exact step
-#print axioms siblingSuffix
-#print axioms combineFrames
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

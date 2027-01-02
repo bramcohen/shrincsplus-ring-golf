@@ -32,5 +32,4 @@ theorem live_step {u q s : ℕ} (hu : 2 ≤ u) (hq : 0 < q) (card : Fintype.card
 theorem forced_step (x : Λ) {f : Λ → ℚ} (bound : f x ≤ 1)
     (only : ∀ y, y ≠ x → f y = 0) : StepBound f 1 := Or.inl ⟨x,bound,only⟩
 
-#print axioms live_step
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

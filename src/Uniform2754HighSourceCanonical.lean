@@ -53,6 +53,5 @@ theorem canonicalThree (hi : i<44) {h : ℕ} (hh : h≤11) (lo : 2≤h) :
   obtain ⟨w,_,_⟩ := (physicalShapes k n i h y b e.1 hh).choose_spec
   exact ⟨_,List.mem_toFinset.mpr (Cover.triple w hh lo len),
     injectRoles k y i hh b ⟨e.1.1.2, fun t _ u => e.1.1.1.1 t u,e.1.1.1.2⟩ _ w (by omega)⟩
-#print axioms canonicalThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

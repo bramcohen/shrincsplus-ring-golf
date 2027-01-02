@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Word rankRate rationalRow)
 
 theorem listRange (f : ℕ → ℚ) (n : ℕ) :
@@ -52,7 +51,6 @@ theorem rowValue (p : RimArithmetic.Pattern) (A c h d : ℕ) (v : RimArithmetic.
   intro i _
   ring
 
-#print axioms rowValue
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

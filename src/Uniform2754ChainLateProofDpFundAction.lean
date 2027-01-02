@@ -81,7 +81,6 @@ theorem fund_action (price : List ℕ → List ℕ → ℕ → Bool → ℚ)
     _ _ pos (fun d m => (move d m).2.symm)
     (fun d m => pay d (mem_filter.mp m).1 (mem_filter.mp m).2)
 
-#print axioms fund_action
 end Ranked
 end StopCover
 end

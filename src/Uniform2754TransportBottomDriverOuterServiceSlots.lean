@@ -65,8 +65,6 @@ theorem generated (i : Fin n) (k : Cell) (h : (assignment c ss U n).key d i = so
   obtain ⟨a,p,y,hy,use,v⟩ := (slot_iff c ss U q k).mp e
   rw [place_eq (ss p).m p q k use a]
   exact ⟨v.1,q,y,hy,use,v⟩
-#print axioms assignment
-#print axioms generated
 end Services
 end Joint
 end Outer

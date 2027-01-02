@@ -53,7 +53,6 @@ theorem total (tot : ∑ j,v j=1) (w : Path)
   rw [←pass (n:=8) v ranks tot (by decide : 36 ≤ 36) (by decide) (beginAt w) h
     (fun _ => by decide) X live B base,panelEq v ranks tot (beginAt w) h,initial,
     empty_union,Center.marginEq j0 v S tot]
-#print axioms total
 end Rim
 end Seam
 end

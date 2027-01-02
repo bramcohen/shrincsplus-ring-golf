@@ -28,7 +28,6 @@ theorem homLarge {X : Type 1} (K : (X → ℚ) → ℚ)
   rw [←nat,←mul_assoc,rep]
   simp only [←mul_assoc,rep,nat]
 
-#print axioms homLarge
 end Seam.Assignment
 namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
@@ -43,8 +42,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
-
-
 
 open Assignment PhysicalSum
 namespace BatchData
@@ -85,7 +82,6 @@ theorem figureScale (near far : Board H) {c : ℚ} (hc : 0 ≤ c) :
     (step _ (fun t => menuFare (r:=r) (b:=b) d Q z m s x (near x t)))
     (step _ (fun t => menuFare (r:=r) (b:=b) d Q z m s x (far x t)))
 
-#print axioms figureScale
 end BatchData
 end Seam.Pool
 end

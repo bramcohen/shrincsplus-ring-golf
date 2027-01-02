@@ -75,6 +75,5 @@ theorem pointAt (t : ℕ) (lo : 11≤t) (hi : t≤44) (s : Site) :
   rw [←sum_filter,sum_const,nsmul_eq_mul,mul_one]
   rw [div_le_div_iff₀ hpos (by norm_num : (0:ℚ)<2048),one_mul]
   exact_mod_cast h
-#print axioms pointAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

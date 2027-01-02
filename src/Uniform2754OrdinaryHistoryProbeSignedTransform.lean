@@ -53,7 +53,6 @@ theorem transform (dark : hit (none,j0)=∅) (S : Finset B) (L : List (Account p
     exact eq
   rw [price,Signed.collect hit (none,j0) dark]
   simp_rw [h]
-#print axioms transform
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

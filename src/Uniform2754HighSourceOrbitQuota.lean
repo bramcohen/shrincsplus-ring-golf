@@ -41,7 +41,5 @@ theorem physical (hs : s+4 ≤ 36) (hq : Fintype.card I ≤ q) (v : Wave.valid q
   rw [goalEq]
   have b : invoice q z s d A.card ≤ ∑ i∈V,(t i).credit (depth s d A.card) := h.1
   exact_mod_cast b
-#print axioms goalEq
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

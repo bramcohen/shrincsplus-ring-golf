@@ -71,7 +71,6 @@ theorem degree (d : ↥s ↪ Fin n) (z : Scale) (m : ℕ) (p : ℚ) (f : FrameOf
   unfold amount bare
   rw [v,l,(mem_powersetCard.mp u).2]
   ring
-#print axioms degree
 end Chart
 end AnyCut
 end Suffix

@@ -71,7 +71,5 @@ theorem forceUpper (out : Bool) (f : Ticket → ℚ) (nn : ∀ z,0≤f z) :
   intro z
   unfold Masks.ind
   split <;> simp [nn]
-#print axioms pathCount
-#print axioms forceUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.Twin

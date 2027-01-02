@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 
 structure BatchData (p : X → Path) (w : Path) (r : H → Choice) (b : H → Run) where
@@ -86,7 +84,6 @@ theorem exhaustive (j : H) (hj : (a.v j).live=false) : ∃ k,a.labels k=j := by
   | inl j => exact Bool.noConfusion (j.property.symm.trans hj)
   | inr k => exact ⟨k,rfl⟩
 
-#print axioms exhaustive
 end BatchData
 end Seam.Pool
 end

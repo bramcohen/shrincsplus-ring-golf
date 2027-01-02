@@ -58,7 +58,6 @@ theorem answered (safe : AgreesOff (physicalLayout m p) U (patch U V p) a u)
     rw [consistent ((w.build a u).cell (original (w.build a u)) (w.read e.choose)) seen.2.2.2.symm,he]
   · rename_i none
     exact unseen (fun o ho => none ⟨o,clear o ho⟩)
-#print axioms answered
 end Services
 namespace Services
 variable {sz : Sizes} {n : ℕ} {m : Width} {p : Place}
@@ -85,7 +84,6 @@ theorem reproduced (included : parts p = some (portion m p a u U s d)) (t : Raw 
     unfold l at eq
     rw [eq]
     exact stepAt m p a u U s d choice fallback parts included _ hlen _
-#print axioms reproduced
 end Services
 
 end Joint

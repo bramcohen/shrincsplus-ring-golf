@@ -58,6 +58,5 @@ theorem exactProduct (S : Finset I) (M : WordMask) :
   funext A
   rw [factors,Fintype.prod_sum]
   exact sum_congr rfl fun b _ => rollProduct weight miss live S A b
-#print axioms exactProduct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

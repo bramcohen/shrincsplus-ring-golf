@@ -63,7 +63,5 @@ theorem initial_bound (i : List ℕ) (v : QVec) (init E : X → ℚ) (count : X 
   · simp [z]
   rw [sum_ite_eq _ (count s),if_pos (mem_range.mpr (nz s z))]
 
-#print axioms initial_bound
-#print axioms rat_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

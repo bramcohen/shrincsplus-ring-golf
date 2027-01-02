@@ -26,5 +26,4 @@ theorem cap_le {q : ℕ} (hq : q ≤ 28) (K : ℕ → ℕ) {k : ℕ} (hk : k < 5
   apply (member_max _ _).2
   exact List.mem_map.mpr ⟨j,List.mem_range.mpr (mem_range.mp hj),rfl⟩
 
-#print axioms cap_le
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

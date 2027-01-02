@@ -64,8 +64,5 @@ theorem physical (k : Fin 3) {n i : ℕ} {a : Bucket n} {r : _root_.Alias29.Dige
   obtain ⟨w,m,p,_⟩ := two j (fun x => d (Or.inl x)) h.2.2.2.1 (by omega) (by omega)
     (by simpa using hn)
   exact ⟨w,m,p⟩
-#print axioms physical
-#print axioms noRoot
-#print axioms withRoot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

@@ -57,7 +57,5 @@ theorem point_distant
     exact ord r
   exact guard_distant _ _ _ (shift i)
 
-#print axioms point_unique
-#print axioms point_distant
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

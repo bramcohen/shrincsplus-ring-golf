@@ -56,7 +56,6 @@ theorem minimal_fast (m g a1 z1 e : Nat) : minimal m g a1 z1 e = minFast m g a1 
     intro h0
     exact h (minimal_box h0)
 
-
 def buildAggTab (z1 e eta' : Nat) : List (Nat × Nat) :=
   let arr := (List.range 7).foldl (fun (a : Array Nat) a1 =>
     if Uniform2752InteriorBandSieveBinsRef.eta a1 z1 == eta' then

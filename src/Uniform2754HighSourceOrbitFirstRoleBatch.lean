@@ -86,7 +86,6 @@ theorem emitted (l : B≤44) (sub : s⊆slotsHere d.w.width d.w.depth) (e : d.re
   intro i u
   change i∈S at u
   simpa only [make,if_pos u] using (e.2.2.1 i u).2
-#print axioms emitted
 end Plan
 end AnyCut
 end Suffix

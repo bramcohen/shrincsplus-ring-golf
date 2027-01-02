@@ -9,7 +9,6 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open BandSites
 set_option autoImplicit false
 
-
 open Finset
 open scoped Classical
 noncomputable section
@@ -74,8 +73,6 @@ theorem large_column (a : Fin 3) {c : ℚ} (hc : 0 ≤ c) (real : w.Realizes j b
   have e := w.sum_charge j early b 33 ⟨3+a.val,by omega⟩ hc real
   simpa only [Large.units,show 3+a.val+1 = 4+a.val by omega] using e
 
-#print axioms small_column
-#print axioms large_column
 end Target
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

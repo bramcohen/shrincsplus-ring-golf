@@ -48,7 +48,6 @@ theorem hushEq (w : Path) (e : Key) (d : Draw J) :
 theorem meanEq (w : Path) (e : Key) :
     mean v ranks w e = ∑ d : Draw J,(v d.2/1020)*(quiet ranks w e d).card := by
   simp only [mean,hushEq]
-#print axioms meanEq
 end Rim
 end Seam
 end

@@ -48,8 +48,6 @@ theorem idle_code (C V : Finset (Fin n)) (s : Bool) :
       sub,and_false,if_false,if_true,group_code,Bool.and_eq_true,decide_eq_true_eq] <;>
     simp [testCode]
 
-#print axioms takes_mask
-#print axioms idle_code
 end Ranked
 end StopCover
 end

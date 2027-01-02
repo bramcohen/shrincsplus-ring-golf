@@ -50,7 +50,6 @@ theorem forFrame {j : ℕ} {i : Fin 63} {y : ℤ} {xs : Demand n} {A : Family n}
   intro x b u
   obtain ⟨v,hb,fr,⟨pc,sh⟩,m⟩ := keep x b u
   exact ⟨⟨v,fr⟩,⟨earlier hb fr sh,fromAll m⟩,pc.1.1.1.1.1⟩
-#print axioms forFrame
 end AnyCut
 end Suffix
 end

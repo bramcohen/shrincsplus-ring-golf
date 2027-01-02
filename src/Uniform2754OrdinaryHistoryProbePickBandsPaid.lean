@@ -58,7 +58,6 @@ theorem paidRun (u k : ℕ) (d : Fin 4) (C : RowCost H) (j : Band) (hj : 3 ≤ j
     simp only [run,step,jointSum,Paired.History2754Arrival.kept,quoteWord,
       Paired.paid,Bool.true_or,ih,e,if_false,mul_zero,ite_self,sum_const_zero,zero_div,avg]
 
-#print axioms paidRun
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

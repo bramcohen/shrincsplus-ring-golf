@@ -75,4 +75,3 @@ theorem traceBound (h : Accounts u q A D) (T : ℕ → SumAt Row)
   rw [←traverseExact]
   exact (start _ (safeCost d W K h 7)).trans (down 7 le_rfl)
 
-#print axioms traceBound

@@ -106,8 +106,5 @@ theorem carry_labels {q : ℕ} {p : Tapes (Fin q)} {w : Path}
 
 end Refresh
 
-#print axioms Refresh.footprint_date
-#print axioms Refresh.guard_date
-#print axioms Refresh.carry_labels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

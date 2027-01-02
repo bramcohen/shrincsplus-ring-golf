@@ -55,7 +55,6 @@ theorem hold {x : Leaves} (h : x ∈ all (45-t)) :
   unfold survive
   exact prod_congr rfl fun i _ => congrArg (fun z : Finset Center.Word => (z.card : ℚ))
     (switchCenter (w:=w) ranks lo hi keep hy h e R c j i)
-#print axioms hold
 end Tree
 end Seam
 end

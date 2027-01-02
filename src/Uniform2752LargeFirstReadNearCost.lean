@@ -91,6 +91,5 @@ theorem near_bound (T : ℕ → Terms) (early : j < 36) (en : Enumerated xs)
   intro i hi u hu eq
   exact (label i hi).symm.trans ((congrArg (fun e => e z) eq).trans (label u hu))
 
-#print axioms near_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -57,7 +57,6 @@ theorem union {I : Type} (cut : t≤36) (U : Finset I) (C : I → Cell n k t)
   rw [←averageSum]
   exact avgMono fun x => bucketUnion _ U (fun i => (C i).row f g x) _
     (cov x) (fun _ _ => le_rfl)
-#print axioms union
 end Cell
 end Suffix
 end

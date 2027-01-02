@@ -85,7 +85,6 @@ theorem redraw {d : ℕ} {P : Ticket → Prop} (free : loose d P) (F : Ticket �
     avg (fun x => Masks.ind (P x)*F x) =
       avg (fun x => Masks.ind (P x)*avg (fun v => F (rerank d x v))) :=
   rankAverage F (exchange d) (twice d) (fun z => stable free z.1 z.2)
-#print axioms redraw
 end AnyCut
 end Suffix
 end

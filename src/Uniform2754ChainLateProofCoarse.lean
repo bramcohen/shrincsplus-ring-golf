@@ -103,7 +103,5 @@ theorem collapse (hn : 0<n) (hi : i<44) (d : ℕ) :
   rw [historyProb]
   change ((∏ a, probability (track k x i (M a))) * 2) * _ = _
   ring
-#print axioms collapse
-#print axioms coarseCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

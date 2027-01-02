@@ -42,6 +42,5 @@ theorem pairSite (w y : Path) (t j : ℕ) (b : Bool)
   simp only [Sibling,Alias29.step] at key
   simp only [Alias29.step,Geometry.same,pairGap,shift]
   split <;> omega
-#print axioms pairSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

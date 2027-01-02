@@ -81,7 +81,5 @@ theorem mean_parts :
   funext d
   unfold coveredPart otherPart
   ring
-#print axioms mean_parts
-#print axioms Config.represented
 end
 end Uniform2754.Compiler.Tape

@@ -70,6 +70,5 @@ theorem row_lift (r : Ticket) (S : Finset (Fin q)) (a : G ↪ H) (f : ↥A ↪ B
       same (fun z => (b.rate_lift a f m loc rank same key z).le)
   · exact Board.bill_nn ..
 
-#print axioms row_lift
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

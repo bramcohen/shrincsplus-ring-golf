@@ -61,7 +61,5 @@ theorem earlierStable (A : Finset (ℕ × Site)) (a : ℕ) (ha : a ≤ 44)
   apply and_congr_right
   intro hc
   rw [rewriteEarlier k (prior c hc) ((prior c hc).trans ha)]
-#print axioms targetsTail
-#print axioms earlierStable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

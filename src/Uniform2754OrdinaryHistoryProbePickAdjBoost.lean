@@ -34,7 +34,6 @@ theorem upperBoost (sub : T ⊆ S) (few : T.card ≤ 3) (d : ℕ)
   rw [←sum_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast tripleBoost sub few d) nn
 
-#print axioms upperBoost
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

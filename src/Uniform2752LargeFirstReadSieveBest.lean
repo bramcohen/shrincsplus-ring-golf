@@ -33,6 +33,5 @@ theorem best_price {P : List (ℕ × Tail)} {low g : ℕ} {s : Tail}
   exact (aux (P.filter fun e => decide (low ≤ e.1)) _ (List.length_replicate ..)).2
     (List.mem_filter.mpr ⟨entry,decide_eq_true ok⟩)
 
-#print axioms best_price
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -104,7 +104,6 @@ theorem conserve (U : Table) (safe : AgreesOff z.layout T U (z.menus T out h) (z
     (same_walk w a c u v m sel T U safe f.1 t d i.val).symm).trans
       (same_at w a c u v m sel _).symm
 
-#print axioms conserve
 end Config
 end
 end Uniform2754.Compiler.Tape

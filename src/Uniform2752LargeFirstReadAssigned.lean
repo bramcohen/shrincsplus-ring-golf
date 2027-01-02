@@ -63,7 +63,5 @@ theorem edges_source {f : ↥R → Option X} (hf : f ∈ assigned R T) (e : X �
   rw [dif_pos (mem_sdiff.mp z.property).1,at_source hf z]
   rfl
 
-#print axioms source_inj
-#print axioms edges_source
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

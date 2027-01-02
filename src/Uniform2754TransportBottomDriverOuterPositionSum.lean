@@ -61,7 +61,6 @@ theorem aggregate (k : P → Prop) (cost bill : P → (P → A) → ℚ)
   split
   · exact bound _ ‹_›
   exact le_rfl
-#print axioms aggregate
 end Joint
 end Outer
 end

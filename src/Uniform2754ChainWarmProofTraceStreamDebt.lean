@@ -55,9 +55,6 @@ theorem mapEq {f : Nat → Nat} {v : List Nat} {q : Nat}
   have hi' : i < q+1 := by simpa using hi
   simpa [List.getD,List.getElem?_eq_getElem hv] using h i (by omega)
 
-#print axioms pinned
-#print axioms mapEq
-
 def b90Step (acc : Nat × List Nat) (c : Char) : Nat × List Nat :=
   let n := c.toNat
   if n == 126 then (0, acc.1 :: acc.2)
@@ -84,4 +81,3 @@ theorem stepSaved {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
       (cache (pin s n w (patch s.q (s.rank n w) cached) debt fine closed) s.q spent) :=
   pinned (advance h hq hrows) hf hc ht
 
-#print axioms stepSaved

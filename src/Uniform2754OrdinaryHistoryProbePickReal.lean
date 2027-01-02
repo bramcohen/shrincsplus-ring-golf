@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D]
   {start : H → Choice} {b : H → Run} {A B : Chart}
@@ -45,7 +44,6 @@ theorem packetDirect (v : Vector11 → ℚ) (low : ∀ j,0 ≤ v j)
   obtain ⟨e,he,rfl⟩ := mem_image.mp hi
   exact Fintype.mem_piFinset.mpr (member e he)
 
-#print axioms packetDirect
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

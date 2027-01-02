@@ -9,7 +9,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 10000
 
-
 variable {q : ℕ} (k : Fin 3) (r : Ticket) (v : Fin q → Donor.Tape45 (Event.width k))
 
 theorem initial_site (l : Fin q) : ((paths45 k v l).site 0).val = (v l).1.val := rfl
@@ -39,8 +38,5 @@ theorem extra_far (s : ℕ) : Donor.distant (Event.path k r) s (Rank.arrivalSite
   · cases (Event.path k r).dir s <;> decide
   simp [Rank.arrivalSite,Nat.add_assoc]
 
-#print axioms initial_set
-#print axioms far_time
-#print axioms extra_far
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

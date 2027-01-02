@@ -101,8 +101,5 @@ theorem paid_count (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
   simp only [paidMass,oneMass,assigned,no,ite_self,sum_const_zero,mul_zero]
 
 end Refresh
-#print axioms Refresh.joint_paid
-#print axioms Refresh.paid_nonneg
-#print axioms Refresh.paid_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

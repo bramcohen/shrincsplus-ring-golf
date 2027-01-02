@@ -27,8 +27,4 @@ theorem pair_2_5 :
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 5 * 2 ^ 200)) ≤ (cs75 2 5 : ℚ) :=
   pairBound_of_cached 2 5 0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d 0x1247e8fbf900000000000000000000000000000 sieveQ_5 coverQ_5 rfl rfl (by decide) weight_2_5 (by decide +kernel)
 
-#print axioms pair_0_5
-#print axioms pair_1_5
-#print axioms pair_2_5
-
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

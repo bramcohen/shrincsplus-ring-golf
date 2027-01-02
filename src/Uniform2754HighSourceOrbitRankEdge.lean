@@ -35,7 +35,6 @@ theorem rankEdge
       (sum_le_sum fun i _ => sum_le_sum fun b _ => localPrice i b) (by positivity)
     _ ≤ _ := e
     _ = _ := by unfold remainder; ring
-#print axioms rankEdge
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

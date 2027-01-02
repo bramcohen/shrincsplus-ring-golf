@@ -28,5 +28,4 @@ def archive : List (List ℕ) := [[25769803776, 46137344, 26624, 5, 218103808, 2
 theorem exactTable :
     ((List.range 4).flatMap fun lag => (List.range 2).map (coeff lag)) = archive := by
   decide +kernel
-#print axioms exactTable
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

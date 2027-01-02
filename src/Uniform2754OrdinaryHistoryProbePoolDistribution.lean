@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Word)
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J}
 
@@ -62,7 +61,6 @@ theorem lateIndependent (law : helperLaw v rho) (z : Word → PhysicalRanks.Colu
   rw [distribution law (fun x y c => f x+g x*z y c)]
   simp only [columnLin,avgLinear]
 
-#print axioms lateIndependent
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

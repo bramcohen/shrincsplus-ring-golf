@@ -35,5 +35,4 @@ theorem active_lag {v : List (List ℕ)} {s m b f t : ℕ} {z : Bool}
   rw [incoming_lag _ _ _ _ _ _ lo hi,lag,if_neg (by omega),Nat.sub_sub_self le,
     take_active ht hm flag]
 
-#print axioms active_lag
 end Uniform2752InteriorBandRates

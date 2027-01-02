@@ -57,7 +57,5 @@ theorem fixedPanel :
     funext (fun h => sameTerminal k (a.1 h) (fun i => (w i).1 h))
   rw [fixedTest,fixedTest,e,c,t,f]
 
-
-#print axioms fixedPanel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

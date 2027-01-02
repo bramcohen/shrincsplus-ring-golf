@@ -40,6 +40,5 @@ theorem gap_covered {S : Finset Arc} (valid : Profile.Valid S) {z : ℤ} (hz : z
   exact gap_interval _ _ _ (Nat.zero_le _) (by omega) en.valid
     fun x hx mem => no (mem_biUnion.mpr ⟨x,mem_ordered.mp hx,mem⟩)
 
-#print axioms gap_covered
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

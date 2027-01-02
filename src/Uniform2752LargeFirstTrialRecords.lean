@@ -107,7 +107,5 @@ theorem joint_count (xs : List Arc) :
   refine sum_congr rfl fun a _ => congrArg (_ * ·) (sum_congr rfl fun e _ => ?_)
   exact marker_ite _ _ Iff.rfl
 
-#print axioms footprint_hits
-#print axioms joint_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -86,6 +86,5 @@ theorem raw_joint (E : D → Finset Label)
       ∏ i, mass (x i) / norm (E i) := by
   exact raw_invariant E h (replay_invariant E hr) adm wt hx hp
 
-#print axioms raw_joint
 end
 end Uniform2754.Menu.Transport

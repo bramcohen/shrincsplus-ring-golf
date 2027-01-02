@@ -62,7 +62,6 @@ theorem sends (g : H → Status) (u b : ℕ) (r : H → Run) :
   change (∏ j,Paired.cost (g j) u b false (a j)) = ((∏ j,Paired.cost (g j) u b false (a j)) + ∏ j,Paired.cost (g j) u b false (a j))/2
   ring
 
-#print axioms sends
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

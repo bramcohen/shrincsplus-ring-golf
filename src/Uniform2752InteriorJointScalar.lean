@@ -140,7 +140,5 @@ theorem scalar_iff (hg : ∀ f, 0 ≤ g f) :
     exact mul_le_mul_of_nonneg_left (prod_le_prod (fun i _ => pos i) (fun i _ => fit i))
       (allowancePos hg o)
 
-#print axioms token_iff
-#print axioms scalar_iff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

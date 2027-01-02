@@ -34,7 +34,6 @@ theorem noAxes {A : Type} (s : Fin 0 → Finset A) :
   rw [Fintype.mem_piFinset,mem_singleton]
   exact ⟨fun _ => funext fun i => Fin.elim0 i,fun _ i => Fin.elim0 i⟩
 
-#print axioms axes
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

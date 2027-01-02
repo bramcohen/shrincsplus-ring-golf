@@ -76,8 +76,6 @@ theorem trace_finalOp (long : 12 ≤ j) {p : Profile} {z : Trace n j} {s : Finse
   apply final_eq _ _ _ _ _ _ sub
   exact lastProfile long (final_test long h) _ (by simp [finalHistory])
 
-#print axioms lastProfile
-#print axioms trace_finalOp
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

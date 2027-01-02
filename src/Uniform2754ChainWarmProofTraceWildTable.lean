@@ -20,4 +20,3 @@ theorem receipt {D : Cube} {M : Ledger} (ok : checked D M)
     pairOK (D (l+n) n) (l+n) n (packed M l n) (totalAt M l n) = true :=
   ok (l+n) (by omega) n (by omega)
 
-#print axioms receipt

@@ -56,6 +56,5 @@ theorem censusBound {h : ℕ} (up : n≤28) (lo : 2≤h) (hh : h≤11)
     occurrenceCost (completeClass j h hh c) k n ≤
       projectedBill n j h c (total (grid n) (census k hn hj) k n j) :=
   measured k hn hj up lo hh last c _ (fun _ _ => le_rfl)
-#print axioms censusBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -33,9 +33,6 @@ theorem emptyRow (w : (Fin 0 → D) → ℚ) :
     (fun x _ ne => (ne (funext fun i => Fin.elim0 i)).elim)]
   simp [divisor]
 
-#print axioms mandatoryRow
-#print axioms ordinaryRow
-#print axioms emptyRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival
 
@@ -75,8 +72,5 @@ theorem stepE (pos : ∀ a b, 0 ≤ G a b) (nn : ∀ b s x, b < 11 → 0 ≤ w b
       (program n q G w).charge u :=
   marked_payment F c _ rfl (allTraces pos nn rows) u
 
-#print axioms state_size
-#print axioms allTraces
-#print axioms stepE
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

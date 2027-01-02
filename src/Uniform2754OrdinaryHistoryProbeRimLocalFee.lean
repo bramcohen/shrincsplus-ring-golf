@@ -81,7 +81,6 @@ theorem feeEq (h : u ∈ primaryAt w t ∨ t=44 ∧ u ∈ activeAt w 44)
     omega
   have p := f q k
   cases q <;> simp only [future] at p ⊢ <;> first | exact p | omega
-#print axioms feeEq
 end Rim
 end Seam
 end

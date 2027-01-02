@@ -103,13 +103,6 @@ theorem trace_marks (g : Program State) (hm : g.mark = mark) (x : Desc k q) (c :
   simp only [admits, dif_pos b.isLt, decide_eq_true_eq]
   exact hb
 
-#print axioms mark_early
-#print axioms mark_tail
-#print axioms late_test
-#print axioms trace_tail
-#print axioms trace_tail_clear
-#print axioms state_size
-#print axioms trace_marks
 end
 
 /-! The entering change is nonzero strictly after the first block
@@ -164,14 +157,6 @@ theorem trace_vertex (x : Desc k q) (c : Case) (b : Fin 12) :
   · simp only [vert,Fin.cons_succ]
     exact ⟨rfl,rfl,rfl⟩
 
-#print axioms compulsory_code
-#print axioms released_code
-#print axioms no_code
-#print axioms entering
-#print axioms same_block
-#print axioms consume
-#print axioms propagate
-#print axioms trace_vertex
 end
 
 /-! The trace-fiber obligation of InteriorHistory2752 and its connection
@@ -198,7 +183,6 @@ theorem marked_payment (hm : g.mark = mark) (full : FullPayment F c g)
     (trace c) (fee F) exits9 (fun _ hx => (mem_filter.mp hx).2)
     (fun _ _ => rfl) (fun x _ => trace_marks g hm x c) full u
 
-#print axioms marked_payment
 end
 
 /-! The terminal address correction is invisible on admissible
@@ -264,12 +248,6 @@ def terminal_step {phys : PhysicalRow} {p : Inputs} {c : ℕ} {fi : FlagIn} {op 
     rw [addr_live support nz]
     exact step.link x nz
 
-#print axioms last_change
-#print axioms quiet_flag
-#print axioms last_flag
-#print axioms trace_end
-#print axioms addr_live
-#print axioms side_unchanged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 end

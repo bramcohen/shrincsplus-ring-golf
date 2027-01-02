@@ -54,6 +54,5 @@ theorem shiftSides (σ : Equiv.Perm (Fin n)) (b : Bucket n) (e : sides k x i b) 
       intro c
       obtain ⟨l,r⟩ := v c
       exact ⟨σ.symm l,by simpa using r⟩⟩
-#print axioms shiftSides
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

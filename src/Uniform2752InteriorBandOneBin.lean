@@ -46,6 +46,5 @@ theorem one_bin (A : Finset (Finset Arc)) (valid : ∀ R ∈ A, R ⊆ arcs)
   rw [sum_eq_zero (fun R hr => by rw [ex R hr,sum_empty,zero_mul])]
   exact mul_nonneg (Nat.cast_nonneg _) pos
 
-#print axioms one_bin
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

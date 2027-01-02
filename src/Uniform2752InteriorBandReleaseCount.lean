@@ -41,6 +41,4 @@ theorem short_lag (a d z : ℕ) (hd : d ≤ 10) : released a d z ≤ 2^(11-d) :=
   have e : ((fiber a (2^d) z).card : ℚ) ≤ 1 := by exact_mod_cast b
   linarith
 
-#print axioms long_lag
-#print axioms short_lag
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

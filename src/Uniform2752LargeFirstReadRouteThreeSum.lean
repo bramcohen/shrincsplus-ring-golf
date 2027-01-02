@@ -34,7 +34,6 @@ theorem three_sum (q : ℕ) (k : Fin 3) (r j z : ℕ) (D : Finset (List Arc))
   rw [sum_const,nsmul_eq_mul,← three_front q k,Nat.cast_mul,mul_div_assoc]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (card_le_card sub)) (by positivity)
 
-#print axioms three_sum
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

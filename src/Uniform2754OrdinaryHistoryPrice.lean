@@ -32,6 +32,5 @@ theorem physical (k : Fin 3) (d : Fin 4) (lo : 3 ≤ n) (hi : n ≤ 28) :
     (T:=table8) (fun _ _ _ => le_rfl)
     (cheaper (Event.width k) table8 (simple (Fin n) n (Ordinary2754.cap n)))
 
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

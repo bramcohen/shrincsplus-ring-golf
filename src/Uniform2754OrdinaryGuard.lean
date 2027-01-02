@@ -107,8 +107,5 @@ theorem quad (h : Complete f p t 11 [a,b,c,d]) (lo : 32 ≤ t) (hi : t ≤ 34) :
     rw [units,←pow_succ']
     exact Nat.pow_le_pow_right (by decide) (by omega)
 
-#print axioms guardPoint
-#print axioms triple
-#print axioms quad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

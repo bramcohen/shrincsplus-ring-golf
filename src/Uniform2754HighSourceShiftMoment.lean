@@ -48,6 +48,5 @@ theorem compress (u : fits s h) (i j : ℕ) :
   apply le_min
   · simpa only [←Nat.add_assoc] using (gridStep u i (j+1)).1
   simpa only [Nat.add_right_comm i 1 j] using (gridStep u (i+1) j).2
-#print axioms compress
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

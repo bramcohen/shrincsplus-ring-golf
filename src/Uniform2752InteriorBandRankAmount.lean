@@ -27,6 +27,5 @@ theorem amount_bound (r : Rules M I b Λ) (fallback : Λ) {H : ρ → ℚ} {P : 
     (fun x hx A sub c eq hc => fits r fallback label x c hc A _
       (step x hx A sub c eq hc))
 
-#print axioms amount_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Rules

@@ -49,8 +49,6 @@ theorem twoShort (w : Path) : (twoMenu w).card ≤ 37 := by
   · apply le_trans card_image_le
     apply le_trans card_image_le
     simp
-#print axioms twoShort
-#print axioms twoNeed
 end Tree
 end Seam
 end

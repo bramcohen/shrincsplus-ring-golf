@@ -37,6 +37,5 @@ theorem coveredScore {x y : Ledger} (a : coverAll x y=true)
   rw [div_le_iff₀ (by positivity : (0:ℚ)<h.factorial),div_mul_eq_mul_div]
   apply div_le_div_of_nonneg_right _ (by positivity)
   exact_mod_cast b
-#print axioms coveredScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

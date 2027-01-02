@@ -77,7 +77,6 @@ theorem roles (l : B≤44) {b : Bucket n} (h : Event.regular k b r) :
     exact ⟨⟨0,0,[]⟩,fun z => (a z).elim⟩
   choose v hv using w
   exact ⟨S,v,m,e,hv⟩
-#print axioms roles
 end AnyCut
 end Suffix
 end

@@ -45,6 +45,5 @@ theorem word_count (F : Finset (Fin n → α)) (m : α → ℕ)
   rw [size,Fintype.card_prod,Fintype.card_coe] at bound
   simpa only [V,Fintype.card_pi,Fintype.card_perm,Fintype.card_fin] using bound
 
-#print axioms word_count
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

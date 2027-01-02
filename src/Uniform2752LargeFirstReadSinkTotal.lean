@@ -34,7 +34,6 @@ theorem sink_total (nn : ∀ z, 0 ≤ P z)
   · simp only [f,Fintype.prod_sum_type,Sum.elim_inl,Sum.elim_inr,prod_const,
       card_univ,Fintype.card_fin,le_refl]
 
-#print axioms sink_total
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

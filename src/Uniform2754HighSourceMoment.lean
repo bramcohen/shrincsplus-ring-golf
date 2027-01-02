@@ -81,6 +81,4 @@ theorem initialZero (m u q : ℕ) (w : ℕ → ℕ) :
     initialNumerator w m u q 0 =
       ∑ i ∈ range m, w i * (priorCount w i+(u-1)*(2*priorCount w m))^q := by
   simp [initialEq,initialClosed]
-#print axioms initialEq
-#print axioms topTotal
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

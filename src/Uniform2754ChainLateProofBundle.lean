@@ -107,9 +107,6 @@ theorem recentPrice (n : ℕ) (p : Profile) :
   funext h
   exact recentRead _ _ _ _ _ _
 
-#print axioms recentPrice
-#print axioms demandEq
-#print axioms FilterFold.evaluate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -182,8 +179,5 @@ theorem startFold (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
   simp only [foldVal,recentPrice]
   exact rollCensus k hn hj p
 
-#print axioms startFold
-#print axioms foldNext
-#print axioms foldEnd
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

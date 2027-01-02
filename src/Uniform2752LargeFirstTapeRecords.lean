@@ -93,9 +93,5 @@ theorem recover_turn (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.width
   rw [turn,dif_neg h,turn,dif_neg hn]
 
 end Refresh
-#print axioms Refresh.recover_mask
-#print axioms Refresh.recover_active
-#print axioms Refresh.recover_fresh
-#print axioms Refresh.recover_turn
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

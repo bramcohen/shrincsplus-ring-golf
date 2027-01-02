@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 def suffixBit {n : ℕ} (t : ℕ) (z : Fin n → Bool) (i : ℕ) :=
   if h : i-t < n then z ⟨i-t,h⟩ else false
 
@@ -60,7 +59,6 @@ theorem projectSum (lo : 36 ≤ t) (hi : t < 44) (size : t+n=44)
     rw [if_neg (by omega),Nat.add_sub_of_le (by omega),e]
   · exact fun _ _ => rfl
 
-#print axioms projectSum
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -50,8 +50,6 @@ theorem noCenter (e : frontier w n (a.site (36+n))) (lo : n ≤ 9) :
   unfold Geometry.same at *
   omega
 
-#print axioms unique
-#print axioms noCenter
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

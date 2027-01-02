@@ -54,7 +54,6 @@ theorem reduceDiff (m : T → ℚ) (target : T → Path) (ranks : T → Ranks J)
     (rest (ranks t) S (c t) (j t) (target t) b)) k) = _
   simp_rw [expand]
   exact centerSweep (ranks t) S (c t) (j t) (target t) _
-#print axioms reduceDiff
 end Center
 end Seam
 end

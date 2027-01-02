@@ -52,7 +52,6 @@ theorem vacanciesFirst (v : valid q z) (bill : Book q z u d) (time : t+h ≤ 46)
   · exact (different a (by omega) m).elim
   · exact a
   exact (different a (by omega) m.symm).elim
-#print axioms vacanciesFirst
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits
@@ -96,6 +95,5 @@ theorem occupancyFirst {u d : ℕ} (bill : Wave.Cyclic.Book n (cap n) u d) (lo :
   have late := unpaidFirst bill lo hi l r hg time sites
   have u := area (f:=f) (p:=p) (g:=g) (t:=t) (h:=h)
   omega
-#print axioms occupancyFirst
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

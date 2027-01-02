@@ -64,7 +64,6 @@ theorem firstSet (w : Path) (lo : 36 ≤ t) (hi : t ≤ 44) :
   simp only [bitMenu,Nat.add_sub_of_le lo,lt_self_iff_false,if_false,if_true,mem_singleton] at k
   rw [turn,dif_pos (by omega : t-36 < 8),k]
   simp
-#print axioms firstSet
 end Rim
 end Seam
 end

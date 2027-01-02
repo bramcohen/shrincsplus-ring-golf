@@ -12,7 +12,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 def pairRate (v : Status) (u : ℕ) : Option Wide.Ticket → Option Wide.Ticket → Bool → ℚ
   | none,none => basicWeight v 1
   | none,some c => fee (32+c.d.val) c.j (options 8 c.j c.n) (c.rate u 8 v)
@@ -129,6 +128,5 @@ theorem preciseRestricted (hu : Width u) (hw : (w.site 0).val < u)
   exact preciseOwner hu hw old sv nv sz nz sl mv mz mid next U B selected i.1 e.1
     ((remaining rules fuel q z d m r b U).dark i hi) ((Y x).dark e he)
 
-#print axioms preciseRestricted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

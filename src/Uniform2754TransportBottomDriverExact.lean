@@ -72,7 +72,5 @@ theorem paid (kg : evalWithAnswerFn h (pg .keygen sk) = some pk)
   have len := count_steps pg h sk low (compile pg adv tp pk)
   exact ⟨win.1,by have := win.2; omega⟩
 
-#print axioms compile_eq
-#print axioms paid
 end
 end Uniform2754.Compiler

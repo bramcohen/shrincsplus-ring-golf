@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 inductive Atom where
   | turn (t : ℕ)
   | pair (t : ℕ) (x : Site)
@@ -59,6 +58,5 @@ theorem probeHit (q : Probe) :
   | last => simp [compileProbe,fires,probe]
   | cover => simp [compileProbe,fires]
 
-#print axioms probeHit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -26,7 +26,6 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
 def rateValue (r : ℚ) (w : Path) (k : ℕ) (e : Key) :=
   silent ranks c j w e * (1-12*r+r*continuation v ranks w e)^k
 
@@ -48,7 +47,6 @@ theorem avoidRate (r : ℚ) (w : Path) (Q : Finset Probe) (k : ℕ) :
   unfold Center.margin
   ring
 
-#print axioms avoidRate
 end Rim
 end Seam
 end

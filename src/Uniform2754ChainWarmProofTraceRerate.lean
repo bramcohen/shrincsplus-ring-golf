@@ -88,4 +88,3 @@ theorem reduced {unit scale : ℕ} (V : Prices) (safe : Safe V unit) (i : Fin 28
     localCharge unit i (Machine.guarded i K) ≤ totalPrice i (endPrice V unit scale i K) :=
   (receipts V safe i K hp hi).bound hp h
 
-#print axioms reduced

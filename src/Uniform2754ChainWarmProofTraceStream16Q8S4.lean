@@ -12,4 +12,3 @@ def d5 := nextLoss s 4 w4 r4 d4
 theorem safe4 : limits s 4 w4 = true := by decide +kernel
 theorem rows4 : (List.range 10).all (scan s.q (s.rank 4 w4) cached4) = true := by decide +kernel
 theorem h5 : Saved s 5 w5 d5 := extend h4 safe4 rows4
-#print axioms h5

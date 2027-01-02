@@ -44,6 +44,5 @@ theorem carrierMass (lo : 8≤v.t) (hi : v.t≤44) (good : PriorMask.Last.target
   rw [show (2:ℚ)/2048=1/1024 by norm_num,←mul_div_assoc,mul_one,le_div_iff₀ (by norm_num)]
   have cast (a b : ℕ) (e : a*1024≤b) : (a:ℚ)*1024≤(b:ℚ) := by exact_mod_cast e
   exact cast _ _ (carrierCount h v lo hi good)
-#print axioms carrierMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.Twin

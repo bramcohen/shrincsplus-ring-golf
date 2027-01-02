@@ -50,8 +50,6 @@ theorem joins (X : Leaves) (t : ℕ) (x : Site) (b : Bool)
   rintro ⟨l,rfl⟩
   rw [(crossing _ h x b _ _ (smallOffset _ (!b)) (smallOffset _ b)).mpr ⟨rfl,rfl⟩]
   exact p.mpr l
-#print axioms inherits
-#print axioms joins
 end Rim
 end Seam
 end

@@ -54,8 +54,6 @@ theorem priceEarly (ds : List (Fin 4)) :
     rw [dif_neg h,if_neg (by simpa using h)]
     exact ih
 
-#print axioms priceEarly
-#print axioms priceLate
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

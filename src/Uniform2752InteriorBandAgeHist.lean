@@ -41,6 +41,5 @@ theorem denom_age (g : Fin n → Fin 3) :
     Nat.factorial_zero,one_mul,mul_one,mul_assoc]
   rfl
 
-#print axioms denom_age
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

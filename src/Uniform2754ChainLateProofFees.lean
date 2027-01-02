@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {B : Type} [Fintype B] [DecidableEq B]
 
 def chargedTypes (h : B → ℕ) (f : B → ℚ) :=
@@ -67,6 +66,5 @@ theorem readFee {y : Bucket n} {r : Fin n → ℕ} {s : Finset (Fin n)}
       have id : a = i := hs.2.1 ha hi (eq.trans e)
       exact id ▸ le
 
-#print axioms readFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

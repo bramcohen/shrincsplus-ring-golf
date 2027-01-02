@@ -48,7 +48,6 @@ theorem physical (need : ∀ q ∈ S,required q) (tot : ∑ j,v j=1) (low : ∀ 
   apply le_trans (mul_le_mul_of_nonneg_left
     (price v (ranks t) S (c t) (j t) need low (C t) (special t :: L t)) (pos t))
   simp only [mul_sum,mul_assoc,le_refl]
-#print axioms physical
 end Center
 end Seam
 end

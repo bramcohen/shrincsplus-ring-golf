@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance sampleProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho sigma : Ranks J}
     {B : Finset Probe}
@@ -53,7 +52,6 @@ theorem fullWeight (d : Targets J) (y z : List Bool) (D E : Finset Probe) (c : C
     (d.domainLaw (fun _ => 0)).weight (draw y z D E c B i j) =
     (-1:ℚ)^D.card*((-1:ℚ)^E.card*((-1:ℚ)^B.card/1020)/32400)/32400 := rfl
 
-#print axioms fullWeight
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

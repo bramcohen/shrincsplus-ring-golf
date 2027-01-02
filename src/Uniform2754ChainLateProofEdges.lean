@@ -45,6 +45,5 @@ theorem twoState (k : Fin 3) (x : Ticket) (y : Bucket n) (j : â„•) (r : Fin n â†
   unfold jointPrice
   simp_rw [vecPrice]
   simpa only [tailProduct,Nat.zero_le,filter_true] using upper
-#print axioms twoState
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

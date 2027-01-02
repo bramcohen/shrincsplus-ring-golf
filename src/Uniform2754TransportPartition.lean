@@ -53,8 +53,5 @@ theorem event_identical {V : Table} {other : Cursor K A}
   subst other
   exact ⟨rfl,e.trans e'.symm,fun y => (f y).trans (f' y).symm,k.trans k'.symm⟩
 
-#print axioms self_member
-#print axioms member_center
-#print axioms event_identical
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

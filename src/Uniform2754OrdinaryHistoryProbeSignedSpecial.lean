@@ -41,7 +41,6 @@ theorem raiseOrdered (dark : hit d=∅) (L : List (X → ℚ)) (g : Ready hit d 
   exact mul_le_mul_of_nonneg_right (e.2.2 x h)
     (sub_nonneg.mpr (monoOrdered hit d dark L g (sdiff_subset)))
 
-
 theorem ordered (dark : hit d=∅) {L K : List (X → ℚ)}
     (e : List.Forall₂ (Lift d) L K) (g : Ready hit d 1 K) (S : Finset B) :
     eval hit L S ≤ eval hit K S := by
@@ -60,7 +59,6 @@ theorem special (dark : hit d=∅) {L K : List (X → ℚ)}
   rw [eval,eval]
   exact sum_le_sum fun x _ => mul_le_mul_of_nonneg_left (ordered hit d dark e g _) (ex.1 x)
 
-#print axioms special
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

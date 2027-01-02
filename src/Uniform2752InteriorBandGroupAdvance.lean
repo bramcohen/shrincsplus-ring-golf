@@ -46,6 +46,5 @@ theorem group_advance {phys : PhysicalRow} (fit : EntryFit p.den p.blocks phys)
   intro x live m
   exact follows ok fi.f a x (side x) m (link x live).1 (link x live).2
 
-#print axioms group_advance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

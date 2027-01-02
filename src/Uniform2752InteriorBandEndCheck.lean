@@ -55,8 +55,6 @@ theorem Ends.checked (h : Ends u q p guard) (hq : q ≤ 28)
   obtain ⟨f,c,ok,hc,_,_,t⟩ := terminal s
   rwa [(h.last_bound ok hc).2] at t
 
-#print axioms Ends.mix
-#print axioms Ends.checked
 end Boundary
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

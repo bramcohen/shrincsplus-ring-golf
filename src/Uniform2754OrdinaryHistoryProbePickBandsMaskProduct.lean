@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 open PhysicalRanks
 
 def tested (b : Fin 11) (a : Fin (radix b.val)) (x : Masks.Mask) (r : Run) :=
@@ -77,7 +76,6 @@ theorem sliceEq (u : ℕ) (b : Fin 11) (m : Mask)
     simp [Masks.ind,e,v]
   simp [Masks.ind,e]
 
-#print axioms sliceEq
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -88,7 +86,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 theorem testedDark (b : Fin 11) (a : Fin (radix b.val)) (x : Masks.Mask) :
     tested b a x .dark = 1 := by
@@ -128,8 +125,6 @@ theorem rowEq (v w : Status) (eq : v.live=w.live) (u : ℕ) (A D E : Prop)
   simp only [row,line,Paired.menu,eq,lineWeight,t,unitFee,still]
   rfl
 
-#print axioms idleLine
-#print axioms rowEq
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

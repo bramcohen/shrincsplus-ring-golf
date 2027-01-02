@@ -35,5 +35,4 @@ theorem polynomial_cover {X : Type} (w : X → ℕ) (K : Consts) (q left : ℕ)
   intro m sub size J v rep emit
   exact pay m sub size J v rep (perm.mem_iff.mpr (emit []))
 
-#print axioms polynomial_cover
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

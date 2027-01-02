@@ -73,7 +73,6 @@ theorem familySum (t : ℕ) (n : ℕ) (f : Finset Probe → ℚ) :
   have e : Function.Injective (Probe.later t) := fun _ _ h => (Probe.later.inj h).2
   rw [family,powerset_image,sum_image (image_injOn_powerset_of_injOn e.injOn)]
   simp only [family,card_image_of_injective _ e]
-#print axioms familySum
 end Tree
 end Seam
 end

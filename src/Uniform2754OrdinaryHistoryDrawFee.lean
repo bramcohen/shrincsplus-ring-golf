@@ -86,6 +86,5 @@ theorem chainInput (h : Full2754.InteriorClub p w U i j M) (lo : 28 ≤ i) (hi :
     rw [if_neg nz]
     exact (positive h a nz).cross (J:=8) (n:=t.n) (by omega) (by omega) t.small (Subset.refl _) b
 
-#print axioms chainInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

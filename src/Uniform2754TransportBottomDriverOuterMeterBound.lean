@@ -25,7 +25,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -61,7 +60,6 @@ theorem issue_bound (ih : IH) (ok : Timed U es.length)
   rw [path_sign]
   have h := ok.agree 0 es (by simp) (put z t) (put z (fun _ => 0)) (by simp [put])
   simp only [h.1,h.2.1,issueNext,pick]
-#print axioms issue_bound
 def otherNext (q : Query) (k : BitVec 256 → Raw sz Bool)
     (z : Answer) (_ : State) : RunState sz (K × Coord) :=
   let v := PublicRun.visible J.x rel
@@ -84,7 +82,6 @@ theorem other_bound (quiet : game.oth = pure false) (ih : IH) (ok : Timed U es.l
     intro z
     rw [expectedValue_pure]
     exact ih _ _ _ _ _ _ _ (tail_timed es U ok z _)
-#print axioms other_bound
 theorem nothing (v : Answer) : ¬ mark J (sz:=sz) v none := by simp [mark,nextLabel]
 
 theorem stopped_pay (endrun : ∀ t, run (config game) ((V t).proj J.x
@@ -107,7 +104,6 @@ theorem stopped_pay (endrun : ∀ t, run (config game) ((V t).proj J.x
     rw [← Rat.cast_one, Rat.cast_le]
     exact le_add_of_nonneg_left h
   exact bot_le
-#print axioms stopped_pay
 theorem bounded (quiet : game.oth = pure false) (n : ℕ) : Bounded J game C n (sz:=sz) := by
   induction n with
   | zero =>
@@ -130,6 +126,5 @@ theorem bounded (quiet : game.oth = pure false) (n : ℕ) : Bounded J game C n (
       cases L with
       | zero => exact stopped_pay J _ game C 0 es rel init past U (fun _ => rfl) (fun _ => rfl)
       | succ L => exact issue_bound J game C L es rel init past U ih ok m k
-#print axioms bounded
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.Meter

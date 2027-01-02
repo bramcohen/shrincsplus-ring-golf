@@ -40,8 +40,5 @@ theorem age_inj {x y : Arc} (a : interior x) (b : interior y)
   simp only [age] at h
   exact Prod.ext (Fin.ext (by omega)) pos
 
-#print axioms bins_bound
-#print axioms erased_width
-#print axioms age_inj
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

@@ -46,7 +46,6 @@ theorem valid_of_schedule
     fun i hi z => far_time k r (b.tape i) _ _ (far i hi z),
     fun i hi => b.later_of_active i (active i hi),forced,declined⟩
 
-#print axioms valid_of_schedule
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

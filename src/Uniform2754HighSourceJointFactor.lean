@@ -50,6 +50,5 @@ theorem separatePins (k : Fin 3) (r : Fin n → Site)
     simp only [past i a b e,knownSite k e _ le_rfl]
   · intro a y h u
     exact lift a y (fun i => (h i).1) (fun i => (h i).2) u
-#print axioms separatePins
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

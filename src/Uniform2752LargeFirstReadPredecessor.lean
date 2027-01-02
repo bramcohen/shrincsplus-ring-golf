@@ -49,7 +49,5 @@ theorem predecessor (i : Entries t) (pos : 0 < i.1.val) :
   rw [prev] at finish dst
   exact ⟨a,ha ▸ prev,eq,finish,dst⟩
 
-#print axioms run_separation
-#print axioms predecessor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

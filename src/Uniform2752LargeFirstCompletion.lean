@@ -91,13 +91,5 @@ theorem eval_complete (ys : Fin n → Digits) (t : Digits) (b : Retained.Bits)
   rw [left,right]
   simp only [completeSamples,complete_forced]
 
-#print axioms diff_cut
-#print axioms readEnd_cut
-#print axioms complete_end
-#print axioms complete_twice
-#print axioms complete_read
-#print axioms complete_forced
-#print axioms complete_invol
-#print axioms eval_complete
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

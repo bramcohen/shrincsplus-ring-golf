@@ -41,7 +41,4 @@ theorem sameLength (T : Terms) (ok : (T.map ticketKey).Nodup) :
 theorem completeEverywhere (K : Consts) (q left : ℕ) : Words.complete K q left = true :=
   beq_iff_eq.mpr (sameLength _ (allKeys K q left))
 
-#print axioms retainAll
-#print axioms sameLength
-#print axioms completeEverywhere
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.TariffKeys

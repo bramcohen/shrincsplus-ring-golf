@@ -47,7 +47,6 @@ theorem wire_reserve (en : ∀ xs ∈ D, Enumerated xs) (valid : validDates date
     (by unfold Retained.Prefix.scale; positivity)),?_⟩
   exact (add_le_add (add_le_add (initial_limit valid e (loc z) (guarded z)) le_rfl) le_rfl).trans bill
 
-#print axioms wire_reserve
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -37,6 +37,5 @@ theorem doubledQuote {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
   unfold score
   rw [mul_sum]
   exact sum_congr rfl fun f _ => mul_assoc _ _ _
-#print axioms doubledQuote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

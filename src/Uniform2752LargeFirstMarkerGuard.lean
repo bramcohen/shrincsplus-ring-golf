@@ -103,8 +103,5 @@ theorem marker_not_guard {xs : List Arc} {ys : List Marker} {j q n : ℕ}
   exact h (off i)
 
 end BoundaryFrame
-#print axioms BoundaryFrame.first_offset
-#print axioms BoundaryFrame.marker_separation
-#print axioms BoundaryFrame.marker_not_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

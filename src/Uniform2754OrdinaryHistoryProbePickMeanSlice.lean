@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 variable {H : Type} [Fintype H] [DecidableEq H] (e : N ⊕ Fin n ≃ H)
     (T : H → Finset X) (C : N → Center.Row p w)
     (cost : ∀ j,T (e (.inl j))=(C j).pool)
@@ -62,7 +61,6 @@ theorem meanSlice (q : Vector11) :
   rw [←mul_sum,withinSlice e T C cost]
   simp only [mul_sum,localValue,outfits,mul_assoc]
 
-#print axioms meanSlice
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

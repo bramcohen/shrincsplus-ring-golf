@@ -42,8 +42,6 @@ theorem first_delta (w : Path) (j : ℕ) (v : Interval) (i x : ℕ)
   exact ⟨fun h => nz (by rw [h,zero_div]),
     div_le_self (Leg.nonneg _) (one_le_pow₀ (by norm_num))⟩
 
-#print axioms fiber_reaches
-#print axioms first_delta
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

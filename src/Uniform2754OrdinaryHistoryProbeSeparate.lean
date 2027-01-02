@@ -46,7 +46,6 @@ theorem separation (h : represents R U n limit s t) (u : represents R U n limit 
   refine le_trans ?_ (mul_le_mul h.2.2 u.2.2 l (r.trans h.2.2))
   exact le_of_eq (by ring)
 
-#print axioms separation
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

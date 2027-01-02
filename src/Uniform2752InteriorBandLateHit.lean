@@ -39,5 +39,4 @@ theorem half {P : Mark → Prop} {n i h : ℕ} {x : ℤ} (e : n = i+(h+1))
     exact (has ((force h x y z b bit lo hi hz) ▸ hy)).elim
   exact ⟨k,lt,kn,y,hy,hz⟩
 
-#print axioms half
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

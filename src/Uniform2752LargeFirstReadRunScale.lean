@@ -45,8 +45,6 @@ theorem continued_rate (a : Runs t c) (cont : (pt a).continued = true) :
   simp only [runRate,Sum.elim_inr,one_div,mul_inv_rev]
   ring
 
-#print axioms extra_scale
-#print axioms continued_rate
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

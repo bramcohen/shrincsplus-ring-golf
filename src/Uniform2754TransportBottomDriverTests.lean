@@ -74,8 +74,5 @@ theorem fresh_bound (q : Choice m) :
     simp only [single,List.length_cons,List.length_nil,Nat.zero_add,Nat.cast_one,one_mul]
     exact exact_limits.2.2.2.1
 
-#print axioms fresh_bound
-#print axioms single_bound
-#print axioms pair_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

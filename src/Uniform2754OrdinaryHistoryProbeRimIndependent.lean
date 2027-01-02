@@ -26,11 +26,8 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
-
 variable [DecidableEq J] (j0 : J)
 variable {X T : Type} [DecidableEq N] [Fintype T] {p : X → Path}
-
 
 theorem independent (tot : ∑ i,v i=1) (r : ℚ)
     (m : T → ℚ) (target : T → Path) (rho : T → Ranks J)
@@ -54,7 +51,6 @@ theorem independent (tot : ∑ i,v i=1) (r : ℚ)
   apply sum_congr rfl
   intro d _
   ring
-#print axioms independent
 end Rim
 end Seam
 end

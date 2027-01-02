@@ -51,6 +51,5 @@ theorem rank_charge (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : Ticke
     (prod_congr rfl fun z _ => (he w z).2.2.symm)
 
 end Tariff
-#print axioms Tariff.rank_charge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

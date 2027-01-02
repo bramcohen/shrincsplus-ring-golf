@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Word Pattern rankRate)
 
 theorem wordPowers (p : RimArithmetic.Pattern) (c f : ℕ) (u : ℚ)
@@ -65,7 +64,6 @@ theorem avgSum {α : Type} (S : Finset α) (g : α → Word → ℚ) (d : α →
     intro i _
     ring
 
-#print axioms avgPowers
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

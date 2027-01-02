@@ -81,7 +81,5 @@ theorem test_alignment (b : Retained.Bits) (x : Samples n S f c m)
       mul_ite,ite_mul,mul_zero,zero_mul,← ite_and] <;>
     apply if_congr _ rfl rfl <;> tauto
 
-#print axioms agrees_cut
-#print axioms test_alignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

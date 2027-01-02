@@ -42,7 +42,6 @@ theorem partial_eq (q r col h i : ℕ) :
     range_sum]
   rfl
 
-#print axioms partial_eq
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

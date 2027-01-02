@@ -60,6 +60,5 @@ theorem firstGeometry (hh : h≤11) (short : h≤10 ∨ m≤11) :
   refine le_trans ?_ (firstCase k n h m x hh short)
   apply probMono
   exact fun b z => ⟨z.1.2.2.1,z.2⟩
-#print axioms firstGeometry
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

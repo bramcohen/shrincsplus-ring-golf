@@ -37,7 +37,6 @@ private theorem sumFold (l : List Nat) (n : Nat) :
 
 def read (s h : Nat) (v : List Nat) := v.map fun x => (x >>> (s*h)) % 2^s
 
-#print axioms conserve
 theorem maskTotal (xs : List Atom) (s h : Nat)
     (bound : (xs.map fun x => x.2.2).sum < 2^s) :
     let raw := tab (mass (emit (2^s) xs) 0)
@@ -55,5 +54,4 @@ theorem maskTotal (xs : List Atom) (s h : Nat)
   have z : raw.getD 0 0 = mass (emit (2^s) xs) 0 0 := by
     simp [raw,tab,List.getD]
   rw [e, sumFold, Nat.zero_add, conserve, z, readMass xs s 0 0 h bound]
-#print axioms maskTotal
 end Uniform2752InteriorBandCore.Exact

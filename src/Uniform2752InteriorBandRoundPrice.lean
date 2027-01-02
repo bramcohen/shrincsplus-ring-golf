@@ -33,7 +33,4 @@ theorem marker_round (t f L E : ℕ) (l : 0 < L) (e : 0 < E) :
   rw [mul_comm (E : ℚ),← div_div]
   exact div_le_div_of_nonneg_right h (by positivity)
 
-#print axioms charge_round
-#print axioms donor_round
-#print axioms marker_round
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Fees

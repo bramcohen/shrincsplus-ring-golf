@@ -33,8 +33,6 @@ theorem live_info (y : Bundle P) (hy : y ∈ A) :
   have data := mem_sigma.mp mem
   exact ⟨mem,live,(mem_filter.mp data.1).1,(mem_filter.mp data.2).2⟩
 
-#print axioms live_data
-#print axioms live_info
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

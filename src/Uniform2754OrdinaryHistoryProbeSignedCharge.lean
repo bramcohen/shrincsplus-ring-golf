@@ -40,8 +40,6 @@ theorem Reach.good (r : Reach R hit) (hd : 0<D) (cover : R.card ≤ D)
   apply mul_le_mul_of_nonneg_right _ low
   gcongr
 
-#print axioms validLift
-#print axioms Reach.good
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

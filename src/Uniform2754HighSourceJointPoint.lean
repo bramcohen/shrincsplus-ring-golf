@@ -52,7 +52,5 @@ theorem rateSupport (f : FrameOf) {j : ℕ} {z : ℤ} (P : Ticket → Prop)
     obtain ⟨v,hv,lv,mv⟩ := u
     exact ⟨v,hv,lv,by rw [mul_comm];exact mv.symm⟩
   contradiction
-#print axioms mass
-#print axioms rateSupport
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

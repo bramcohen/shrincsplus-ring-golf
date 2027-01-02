@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance followProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} (rho : Ranks J) (w : Path) (d : Rim.Draw J)
 variable {t : ℕ}
@@ -54,7 +53,6 @@ theorem followsCount (lo : 36 ≤ t) (hi : t < 44)
   rw [j,sum_const,nsmul_eq_mul,e]
   split <;> simp
 
-#print axioms followsCount
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

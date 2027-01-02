@@ -47,7 +47,5 @@ theorem exit_allowance (en : ∀ xs ∈ D, Enumerated xs) (a : Fin 6) (e : Bool)
   exact le_trans (near_total P k j t S K T δ D r M
     (p.nameSet k q t r c (fun l => BoundaryFrame.assign l c) y) a e en).le (bound y hy)
 
-#print axioms normal_allowance
-#print axioms exit_allowance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -48,6 +48,5 @@ theorem changed_vector (hb : b < 11) (atB : p.blocks[10-b]? = some B)
   simp only [vector,if_neg nz,state_step p hb atB,
     read_change _ _ _ _ nd hf ordinary unique src.entry nz,Option.getD_some]
 
-#print axioms changed_vector
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Inputs

@@ -63,7 +63,6 @@ theorem witnessed : Witnessed t.mask t.reward (feeMean Q t.fee) t.due Q := by
   unfold due
   rw [e U hu]
   exact le_rfl
-#print axioms witnessed
 end Trial
 end Services
 end Joint

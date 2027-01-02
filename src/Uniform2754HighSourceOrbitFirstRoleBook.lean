@@ -65,7 +65,6 @@ theorem complete {q : ℚ} (hq : 1≤q) :
   exact terminalBill (I:=fun _ => Cell n k (j+12)) hq d.w d.cut d.beginAt
     (fun _ _ h => h.2.2) d.book (fun _ c => c)
     (fun s sub x b e a => d.bookCover s sub x b ⟨e,a⟩)
-#print axioms complete
 end BatchPlan
 end Suffix
 end

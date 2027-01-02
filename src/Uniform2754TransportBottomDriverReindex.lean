@@ -55,7 +55,6 @@ theorem compare (safe : OpenOn s p) (reward : (C → Y) → ℚ) (bill : State C
     (fun k hk => spared (p T) (T,d) n k (fun i _ => hk i))
     (fun i k h => installed (p T) i (T,d) n k i.isLt h)
 
-#print axioms compare
 end
 end Uniform2754.Compiler.Exchange
 

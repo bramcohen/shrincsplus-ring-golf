@@ -48,6 +48,4 @@ theorem first_cover (q : ℕ) (d : Fin 6) {m : ℕ} (hm : 0 < m) (hq : m ≤ q) 
   obtain ⟨mem,lt⟩ := mem_filter.mp hf
   exact lt_of_not_ge fun h => (not_le_of_gt lt) (S.min'_le f (mem_filter.mpr ⟨mem,h⟩))
 
-#print axioms mem_cases
-#print axioms first_cover
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

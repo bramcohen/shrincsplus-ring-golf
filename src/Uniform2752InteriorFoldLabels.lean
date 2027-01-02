@@ -134,9 +134,5 @@ theorem deduct_basic {L A P d : ℚ} (dL : d ≤ L) (hP : L + A ≤ P) :
   rw [max_eq_left (by linarith : (0:ℚ) ≤ L - d)]
   exact le_trans (by linarith) (le_max_left _ _)
 
-#print axioms total_succ
-#print axioms chain_bound
-#print axioms nonhead_bound
-#print axioms deduct_basic
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels

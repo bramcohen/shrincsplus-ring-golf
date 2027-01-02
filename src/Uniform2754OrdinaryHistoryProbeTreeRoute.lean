@@ -44,7 +44,6 @@ theorem patternExist (s : Point) (z : Pattern s) :
   obtain ⟨a,g,k⟩ := routeExist d 44 y
   exact ⟨a,by simp only [selectedSite,extendedSite,if_neg l,k,f],h a g⟩
 
-#print axioms patternExist
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -46,6 +46,5 @@ theorem rented (blind : Blind E q)
       rw [transfer]
       exact mul_le_mul_of_nonneg_left (limits E small _ _).2 (positive E small _)
 
-#print axioms rented
 end
 end Uniform2754.Menu.Transport.Probe

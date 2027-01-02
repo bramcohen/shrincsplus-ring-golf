@@ -110,8 +110,6 @@ theorem same_take (r : Rule) (count n : ℕ) (z : State) (v : z.Valid)
         rw [if_pos good] at enough
         exact ih _ vr enough
       · rfl
-#print axioms same_take
-#print axioms same_attempt
 
 structure Visit (w : Layout K) where
   loc : Location

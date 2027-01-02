@@ -96,8 +96,5 @@ theorem reserved (hu : Width u) (old : History p key w Z b M g)
   apply le_trans (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr a) (by norm_num))
   norm_num
 
-#print axioms free
-#print axioms center
-#print axioms reserved
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

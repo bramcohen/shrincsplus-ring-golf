@@ -50,7 +50,6 @@ theorem fund_route {D E : Type} (R : D → E → Prop) (cost : E → ℚ) (U : F
     rw [duo_charge,addition_of_mem C ha ml,addition_of_mem C hb (mem_erase.mp mq).2] at paid
     exact paid
 
-#print axioms fund_route
 end Ranked
 end StopCover
 end

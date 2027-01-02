@@ -55,7 +55,6 @@ theorem empty_key (q : Query) (use : selectedRegion w q)
   obtain ⟨p,hp,hm,rfl⟩ := same_region w a mid et legit
   exact off p ⟨hp,hm,eq.trans er⟩
 
-#print axioms empty_key
 end
 end Uniform2754.Compiler.Tape
 

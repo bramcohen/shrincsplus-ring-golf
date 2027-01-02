@@ -18,7 +18,6 @@ variable [Fintype P] [Fintype N] [DecidableEq P] [DecidableEq N] [Subsingleton N
     {n : ℕ} (e : Fin n ≃ Visits t c P N) (m : ℕ)
     (M A : Finset P) (guard : P → Bool)
 
-
 def bill : ℚ :=
   Donor.direct b.allowed (b.rateAt e m M guard) (b.donor A) (A.image Sum.inl) univ
 
@@ -45,7 +44,6 @@ theorem count [Fintype I] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
     (A.image Sum.inl) b.allowed (b.allowed_of_ne A) e sorted
     (b.rates D valid e sorted m _ _ adm live (b.donor_nn A) paid)
 
-#print axioms count
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

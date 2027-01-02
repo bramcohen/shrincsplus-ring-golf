@@ -105,7 +105,5 @@ theorem match_product {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Tic
   exact Rank.same_card _ _ _ _ (fun _ => Iff.rfl)
 
 end Tariff
-#print axioms Rank.additional_count
-#print axioms Tariff.match_product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

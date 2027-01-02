@@ -55,7 +55,6 @@ theorem initialCheck : ∀ i,localStart i := by
 
 theorem billQ4 : finalInvoice ≤ 37353309 / 10^9 := by decide +kernel
 
-
 theorem panel00At1 : tail 0 0 1 ≤ panel 0 0 1 := by decide +kernel
 theorem panel00At2 : tail 0 0 2 ≤ panel 0 0 2 := by decide +kernel
 theorem panel00At3 : tail 0 0 3 ≤ panel 0 0 3 := by decide +kernel
@@ -128,7 +127,6 @@ theorem panel22 : ∀ f : Fin 4, tail 2 2 (f.val+1) ≤ panel 2 2 (f.val+1) := b
   · exact panel22At3
   · exact panel22At4
 
-
 theorem panelChecks : PanelChecks := by
   intro c hc v hv f lf hf
   let x : Fin 4 := ⟨f-1,by omega⟩
@@ -152,8 +150,4 @@ theorem panelChecks : PanelChecks := by
   · exact panel20 x
   · exact panel21 x
   · exact panel22 x
-
-#print axioms panelChecks
-
-
 

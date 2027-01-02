@@ -51,7 +51,6 @@ theorem newRate (hu : Width u) (h : regularSend g) (S : Finset H)
     rcases tag with t|⟨t,p⟩ <;> rw [t] <;> unfold enter <;>
       split_ifs <;> norm_num <;> exact (by apply ‹j ∉ recentMarks S g b›;apply p;omega)
 
-#print axioms newRate
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

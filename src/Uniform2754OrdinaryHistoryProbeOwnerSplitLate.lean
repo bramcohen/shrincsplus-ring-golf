@@ -64,7 +64,6 @@ theorem packSurj (y : Full D G N W) : ∃ x,pack (fresh y) x=y := by
   · rename_i h;exact (hg ⟨i,h⟩).symm
   rename_i h;exact (hf ⟨i,mem_compl.mpr h⟩).symm
 
-#print axioms packSurj
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

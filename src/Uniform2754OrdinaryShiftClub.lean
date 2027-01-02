@@ -52,7 +52,6 @@ theorem stripInput (hw : (w.site 0).val < u) (old : Paired.History p key w U b M
   obtain ⟨x,le,lt,m,e⟩ := group a ha
   refine ⟨x,mem_filter.mpr ⟨mem_Ico.mpr ⟨by omega,lt⟩,e⟩,?_⟩
   exact locate m.2.2
-#print axioms stripInput
 end
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Full2754.Positive

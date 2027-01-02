@@ -80,6 +80,5 @@ theorem chargeBound (key : Key i) (t : ℕ) (lo : 8 ≤ t) (hi : t≤44) (u : Si
   · have g : ¬survivor k y x := w.2.1
     simp [charge,no,Masks.ind,w,g]
   by_cases z : survivor k y x <;> by_cases e : signature k i y x=key <;> simp [charge,silentFee,no,Masks.ind,w,z,e]
-#print axioms chargeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

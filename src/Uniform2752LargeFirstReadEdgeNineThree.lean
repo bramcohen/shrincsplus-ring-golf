@@ -28,7 +28,6 @@ theorem nine_three (w : Path) (j : ℕ) (v : Interval) (dest : distant w v.start
   simpa only [div_one] using nine_single w j v dest nine S m ok
     (early.trans Direct.early_sub) (fun _ => 1) (15/2048) (by norm_num) bound
 
-#print axioms nine_three
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

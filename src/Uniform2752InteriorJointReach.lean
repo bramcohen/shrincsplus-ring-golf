@@ -78,9 +78,5 @@ theorem restrictDates {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ} {p 
   funext x
   simp [scaled, other]
 
-#print axioms dateTransfer
-#print axioms restrictPos
-#print axioms restrictQuote
-#print axioms restrictDates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

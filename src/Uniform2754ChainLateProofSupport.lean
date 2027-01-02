@@ -38,6 +38,5 @@ theorem impossibleClass (k : Fin 3) (n j h : ℕ) (hh : h ≤ 11)
   have empty (b : Bucket n) (x : Ticket) : ¬completeClass j h hh m k n b x :=
     fun e => no (necessaryClass k n j h hh m b x e)
   simp [occurrenceCost,Masks.ind,empty,avgConst]
-#print axioms impossibleClass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

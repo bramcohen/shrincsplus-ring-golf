@@ -41,7 +41,6 @@ theorem small_weighted {X : Type} [Fintype X] {k z : ℕ}
   rw [prod_div_distrib,eq,mul_sum,mul_sum]
   exact le_of_eq (sum_congr rfl fun e _ => by unfold Small.cost; ring)
 
-#print axioms small_weighted
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

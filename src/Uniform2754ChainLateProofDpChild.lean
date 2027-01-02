@@ -76,8 +76,6 @@ theorem child_within (d : Sample n j) (h : withinCell t b.cell d)
     next e => exact e.symm ▸ m
     next => exact h.2.2 u (by omega)
 
-#print axioms child_overlap
-#print axioms child_within
 end Ranked
 end StopCover
 end

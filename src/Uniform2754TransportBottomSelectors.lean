@@ -99,8 +99,5 @@ theorem outside_condition {B : Type} {f : Table → B} (h : Outside f) (test : B
   intro T U e
   simp only [condition,mem_filter,mem_univ,true_and,h T U e]
 
-#print axioms outside_prepared
-#print axioms outside_header
-#print axioms outside_condition
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom

@@ -62,7 +62,6 @@ def tally (S : Finset Probe) (w : Path) (X : ℕ → Leaves) (B : Finset Probe) 
       (tally S w X B (t+1) n (updateSpan U (w.dir t) (X t)) +
        ((blocked (X t):ℚ)+lost U (w.dir t) (X t)))
 
-#print axioms rangeNext
 end Rim
 end Seam
 end

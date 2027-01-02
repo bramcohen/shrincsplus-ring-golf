@@ -68,7 +68,6 @@ theorem adaptive_mean (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
     obtain ⟨trace,same⟩ := traces r h
     exact togetherAt ok z blank d r trace same (distinct r)
   exact le_rfl
-#print axioms adaptive_mean
 end Adaptive
 end Joint
 end Outer

@@ -67,5 +67,4 @@ theorem unfold_score (l p : ℕ) (z : Bool) (f : Test) :
   refine sum_congr rfl fun j _ => ?_
   by_cases h : ok l p z j = true <;> simp [child,score,h,prior,seen]
 
-#print axioms unfold_score
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

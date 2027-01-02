@@ -76,7 +76,5 @@ def retain8 (q z : ℕ) (b : H → Run) (x : Row H 8) (rule : Rules) (n : ℕ) :
       mergeMenus (late q z b x d h rule n) (retain8 q z b x rule n ds)
     else retain8 q z b x rule n ds
 
-#print axioms retain7
-#print axioms retain8
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

@@ -31,7 +31,5 @@ theorem price_dates (block : t/4 = b.val) (hi : t ≤ j) (endAt : t%4 = 3 ∨ t 
   rw [←Bool.not_eq_true,fail_bit]
   tauto
 
-#print axioms price_dates
-#print axioms fail_dates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

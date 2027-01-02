@@ -53,7 +53,5 @@ theorem onEdge (atSite : (Event.path k a).site t.val=u)
   change step _ (!(Event.turn a t.val))=_ at send
   rw [atSite,h] at send
   simp [pivot,send]
-#print axioms activeDigit
-#print axioms onEdge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

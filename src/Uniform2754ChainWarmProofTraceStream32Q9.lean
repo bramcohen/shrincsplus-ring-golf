@@ -15,6 +15,3 @@ theorem paid : (List.range 10).map (gross (eligible (s.state 6)) 9) = fine := by
 theorem lost : (List.range 10).map (s.old 6) = wild := by
   rw [← h6.costs]
   decide +kernel
-#print axioms allStages
-#print axioms paid
-#print axioms lost

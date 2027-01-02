@@ -47,7 +47,6 @@ theorem pooledSmall (sets : T → Finset Probe) (short : ∀ t,(sets t).card≤3
   intro t
   rw [←commonRates t]
   exact invoiceSmall j0 v (ranks t) (sets t) (short t) tot low (L t) (bound t) (special t) (U t)
-#print axioms pooledSmall
 end Blend
 end Seam
 end

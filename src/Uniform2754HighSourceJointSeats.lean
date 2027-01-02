@@ -73,7 +73,5 @@ theorem startPast : keeps (starts s f k t) := by
   · rw [knownSite k e (t+s.a) (by omega)]
   · rw [knownSite k e (t+1) (by omega)]
   · rw [knownSite k e (t+(s.b+1)) (by omega)]
-#print axioms stopTrace
-#print axioms startPast
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

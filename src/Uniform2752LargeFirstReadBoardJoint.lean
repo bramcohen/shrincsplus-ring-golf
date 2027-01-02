@@ -49,7 +49,6 @@ theorem joint_lift (xs : List Arc) (a : Fin (P.len xs) → Marker) (hy : ⟨xs,a
   rw [firstSites,dif_pos hy]
   exact le
 
-#print axioms joint_lift
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

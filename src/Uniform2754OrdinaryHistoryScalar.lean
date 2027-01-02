@@ -76,6 +76,5 @@ theorem terminalBound (hu : Width u) (hw : (w.site 0).val < u)
   · exact suffixEnd (by decide) _ _
   exact Wide.finalNN ..
 
-#print axioms terminalBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

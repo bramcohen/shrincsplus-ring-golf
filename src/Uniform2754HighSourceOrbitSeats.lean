@@ -47,6 +47,5 @@ theorem occupiedBound (p : Ticket → Path) (h : Seeded p (Event.path k y) (i+1)
     rw [←sum_mul,div_mul_eq_mul_div]
   rw [e]
   exact mul_le_mul_of_nonneg_right q (prod_nonneg fun _ _ => indPos _)
-#print axioms occupiedBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

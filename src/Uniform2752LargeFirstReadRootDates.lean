@@ -50,7 +50,5 @@ theorem compatible_of_dates (E : X → X → Prop) (s : I → Finset X) (date : 
         exact (top k (List.mem_toFinset.mp hk)).asymm (later i k x hx y mem edge)
       exact lt_irrefl _ (later i i x hx y same edge)
 
-#print axioms newest_first
-#print axioms compatible_of_dates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

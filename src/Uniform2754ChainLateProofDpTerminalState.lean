@@ -61,7 +61,6 @@ theorem schedule_final (plan : admissibleStops k x y a r) (long : 12 ≤ j)
   rw [←pr,eq]
   exact fin
 
-#print axioms schedule_final
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

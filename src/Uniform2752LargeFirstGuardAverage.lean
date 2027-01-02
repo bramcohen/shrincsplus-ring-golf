@@ -111,8 +111,5 @@ theorem split_guard (k : Fin 3) (r : Ticket)
   intro n g
   exact split_witness k r A f g dates F G nonneg bound
 end Refresh
-#print axioms Refresh.split_witness
-#print axioms Refresh.witness_average
-#print axioms Refresh.split_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

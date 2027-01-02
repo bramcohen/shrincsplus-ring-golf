@@ -44,6 +44,5 @@ theorem fromWitness (live : witness k i y hn hi W) : lateSupply k i y hn hi W ea
   obtain ⟨rfl,rfl,rfl,rfl⟩ := eq
   refine ⟨o,rfl,c,?_⟩
   simpa only [costs,Masks.ind,if_true,and_self] using p
-#print axioms fromWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

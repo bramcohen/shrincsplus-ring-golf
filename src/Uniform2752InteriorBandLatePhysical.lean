@@ -29,5 +29,4 @@ theorem late_term {H : Type} (p : Tapes H) (w : Path) (u : H → ℕ → ℕ)
     exact ⟨_,Finset.mem_singleton_self _,by simpa [P] using endpoint full b bit⟩
   exact witness (by omega) full
 
-#print axioms late_term
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover

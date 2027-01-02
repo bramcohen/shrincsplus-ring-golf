@@ -48,7 +48,6 @@ theorem pay_zero :
     simp only [prefix_succ,step]
     cases decode q <;> rfl
   | sign => cases L <;> rfl
-#print axioms pay_zero
 
 theorem pay_hash (q : Query) (k : BitVec 256 → Raw sz Bool) (e : decode q = some (r,m)) :
     pay d c x decode (.ask q k) es rel (n+1) L (j+1) state F =
@@ -65,7 +64,6 @@ theorem pay_hash (q : Query) (k : BitVec 256 → Raw sz Bool) (e : decode q = so
   have he := (run_later d _ _ _ hy).stored r m (read_step d r m hp).2
   rw [he]
   rfl
-#print axioms pay_hash
 
 theorem pay_other (q : Query) (k : BitVec 256 → Raw sz Bool) (e : decode q = none) :
     pay d c x decode (.ask q k) es rel (n+1) L (j+1) state F =
@@ -93,6 +91,5 @@ theorem pay_sign (k : Option (Signature sz) → Raw sz Bool) :
   have he := (run_later d _ _ _ hy).issued m (sign_step d m hp).2
   rw [he]
   rfl
-#print axioms pay_sign
 end
 end Uniform2754.Compiler.Channel.Live

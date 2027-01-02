@@ -53,7 +53,5 @@ theorem maskAverage (k : Fin 3) (b : Fin 11) (hb : 4*b.val ≤ j)
   · rw [if_neg h]
     split <;> norm_num
 
-#print axioms maskHit
-#print axioms maskAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

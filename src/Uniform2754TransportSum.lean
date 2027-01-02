@@ -74,7 +74,6 @@ theorem conditional (z : Ω → Slice D I S) (E : D → Finset Label)
   rw [val x hx,mul_div_mul_right _ _ (right_ne_zero_of_mul hp.ne'),prod_div_distrib]
   rfl
 
-#print axioms conditional
 end Slice
 end
 end Uniform2754.Menu.Transport

@@ -33,6 +33,5 @@ theorem toll_total (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (M : Fin 11
     · exact one_le_pow₀ (by norm_num)
     · exact le_rfl
 
-#print axioms toll_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

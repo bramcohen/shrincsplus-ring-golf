@@ -155,8 +155,6 @@ theorem avg_rectangle {X Y : Type} [Fintype X] [Fintype Y] (A : X → ℚ) (C : 
   simp_rw [inner]
   exact avg_times A _
 
-#print axioms avg_rectangle
-
 theorem owner_product (g : GuardData k q → ℚ)
     (h : Fin q → Fin (Event.width k) → ℚ) (K : Columns k q → ℚ)
     (bound : ∀ r, g r ≤ (∏ l, h l (r.1 l).1) * K (splitOwners k q r).2) :
@@ -166,11 +164,6 @@ theorem owner_product (g : GuardData k q → ℚ)
   refine (avg_transport (splitOwners k q) (fun z => A z.1 * K z.2)).trans ?_
   exact (avg_rectangle A K).trans (congrArg (· * avg K) (avg_factors h))
 
-#print axioms owner_product
-#print axioms visible_eq
-#print axioms fixed_read
-#print axioms original_cover
-
 theorem tape_bound (used : Fin q → Bool) (g : Outside k q → ℚ)
     (A : (Fin q → Bits 45) → ℚ) (C : GuardData k q → ℚ)
     (cover : ∀ o d, g o ≤ A (augmented k used (o,d)).1 * C (augmented k used (o,d)).2) :
@@ -179,11 +172,6 @@ theorem tape_bound (used : Fin q → Bool) (g : Outside k q → ℚ)
   refine (avg_mono (fun p : Outside k q × Bits q => cover p.1 p.2)).trans_eq ?_
   refine (avg_transport (augmented k used) (fun z => A z.1 * C z.2)).trans ?_
   exact avg_rectangle A C
-
-#print axioms tape_early
-#print axioms tape_last
-#print axioms column_first
-#print axioms tape_bound
 
 variable {T : Fin 11 → Type} [∀ i, Fintype (T i)]
 
@@ -210,7 +198,6 @@ theorem positive_product (label : Outside k q → ∀ i, T i → Fin q)
     exact div_nonneg (sum_nonneg fun v _ => div_nonneg
       (sum_nonneg fun t _ => nn i t v) (by positivity)) (by positivity)
 
-#print axioms positive_product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law
 
@@ -271,11 +258,6 @@ theorem total_units (z : ℕ) (hz : z ≤ 5) :
     (∑ i ∈ range (z+1), 2^(6-i)) + 2*2^(5-z) = (128 : ℕ) := by
   interval_cases z <;> decide +kernel
 
-#print axioms free_probability
-#print axioms endpoint_probability
-#print axioms free_units
-#print axioms endpoint_units
-#print axioms total_units
 end
 
 /-! Each alternative receives contributions from every admissible
@@ -327,9 +309,5 @@ theorem forced_sum (xs : List ℕ) (i : ℕ) (hi : i ≤ 5) :
   push_cast
   ring
 
-#print axioms normalize_list
-#print axioms plain_sum
-#print axioms released_sum
-#print axioms forced_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Law.Near

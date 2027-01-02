@@ -56,7 +56,6 @@ theorem marginEq (tot : ∑ j,v j=1) (w : Path) (r : Ranks J) (U : Finset Probe)
   · rfl
   simp [p,homogeneous,Signed.tag,Signed.conditional,model]
   ring
-#print axioms marginEq
 end Center
 end Seam
 end

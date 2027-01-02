@@ -82,8 +82,5 @@ theorem pad_pair_count {n m : ℕ} {S : Miss} (x : Fin m → ↥S × Draw n)
   simp [h]
 
 end Rank
-#print axioms Rank.forced_count
-#print axioms Rank.forced_iff
-#print axioms Rank.pad_pair_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

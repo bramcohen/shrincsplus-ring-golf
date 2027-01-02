@@ -109,7 +109,6 @@ theorem groupPlus (P Q : Catalogue) (k m t : ℕ) (i : Fin 16) (z w : ℤ)
   rw [eval_add]
   exact lt_of_le_of_lt (add_le_add (groupBound _ _ _ _ _ _ h ok) (groupBound _ _ _ _ _ _ h oq))
     (by unfold cap _root_.Uniform2754.ChainRimPack.scale;decide +kernel)
-#print axioms groupPlus
 
 theorem groupOne (P : Catalogue) (k m t : ℕ) (i : Fin 16) (z : ℤ)
     (h : k+m+t≤28) (ok : ∀ j, admissible (P j)) (j : ℕ) :
@@ -138,4 +137,3 @@ theorem proj (P : Catalogue) (k m t : ℕ) (i : Fin 16)
       (by unfold cap _root_.Uniform2754.ChainRimPack.scale;decide +kernel)
   have s : ∀ a b, mixSign a b = 1 ∨ mixSign a b = -1 ∨ mixSign a b = 0 := by decide +kernel
   rcases s i x with a|a|a <;> simp [e,a]
-#print axioms proj

@@ -55,9 +55,6 @@ theorem modelCap (h : Law p w U A) (hd : 0<D)
   refine (freqCap (r:=r) h (front _ r.1.property)).trans (le_of_eq ?_)
   rw [model,←mul_div_assoc,←mul_div_assoc,mul_one,mul_comm D,mul_div_cancel_right₀ _ hd.ne']
 
-#print axioms freqTotal
-#print axioms modelMass
-#print axioms modelCap
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

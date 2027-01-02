@@ -43,7 +43,6 @@ theorem tableCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
     rw [tableMass,physicalMass,dif_pos hr,dif_pos hr]
     exact mul_le_mul_of_nonneg_left (tableBounds k x y j r _).2 (chargedEnd hr).1
 
-#print axioms tableCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
@@ -69,7 +68,5 @@ theorem tablePriceCell (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   fromProfiles j k i hj mass fun h p m =>
     ((tableCensus k (Nat.succ_pos i.val) j.isLt p).1).trans (upper h p m)
 
-#print axioms tableCell
-#print axioms tablePriceCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

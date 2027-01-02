@@ -129,10 +129,6 @@ theorem joint_of_cases (A : (k : Fin 3) → (n : ℕ) → Bucket n → Ticket �
     (fun k i hq => hcs_of_cases k (i.val+1) (A k (i.val+1)) (sched k (i.val+1)) (pos k _)
       (dom k i hq) (X k (i.val+1)) (ticks k (i.val+1)) (hX k i hq) (hT k i hq)) total
 
-#print axioms cases_card
-#print axioms hcs_of_cases
-#print axioms joint_of_cases
-
 end InteriorFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

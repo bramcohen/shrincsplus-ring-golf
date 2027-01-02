@@ -59,8 +59,6 @@ theorem Ends.first_entry (h : Ends u q p guard)
   apply mul_le_mul_of_nonneg_left _ (init0 s)
   simpa [scale,index,centers,Nat.sub_eq_zero_of_le hc.le,min_eq_left hc.le] using bound
 
-#print axioms Ends.last_bound
-#print axioms Ends.first_entry
 end Boundary
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

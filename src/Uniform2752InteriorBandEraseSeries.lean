@@ -47,5 +47,4 @@ theorem Erasures.eval {v : ℕ → ℕ → ℕ} (e : Erasures v) (i : ℕ) (f : 
     have mem (a : ℕ) : min 128 (s+a) ∈ range 129 := mem_range.mpr (by omega)
     simp [mul_add,add_mul,sum_add_distrib,ite_mul,mul_ite,mem,pushAge,mul_assoc]
 
-#print axioms Erasures.eval
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

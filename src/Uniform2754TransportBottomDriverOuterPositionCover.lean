@@ -61,7 +61,6 @@ theorem covers (k : P → Prop) (cost : (P → Table) → ℚ)
   rw [Function.update_self]
   intro hs
   exact h (ht.symm.trans ((success_iff ok p r T).mpr hs))
-#print axioms covers
 end Joint
 end Outer
 end

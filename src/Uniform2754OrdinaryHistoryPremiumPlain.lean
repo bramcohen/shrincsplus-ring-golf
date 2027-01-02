@@ -60,8 +60,6 @@ theorem cheapPlain (un : unique g) (hu : Width u) (h : domain b g) (hz : 1 ≤ z
     _ = B/z^k*((∏ j,fee u b (g j) (r j))*z^k) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left p (by positivity)
 
-#print axioms cheapPlain
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
@@ -87,8 +85,6 @@ theorem cheapLastBound (un : unique g) (hu : Width u) (h : domain 7 g) (hq : Fin
     costRows u (capped C) m g (picked i) ≤ cheapLast u k z C m g (picked i) :=
   le_min (totalCap hu (next h i) hq (fun _ _ => min_le_right ..))
     (cheapPlain (retainUnique h un i) hu (next h i) hz (scalarPos _) (fun _ _ => min_le_right ..))
-
-#print axioms cheapLastBound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

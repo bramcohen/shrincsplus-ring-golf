@@ -41,6 +41,5 @@ theorem replay {xs : List ℕ} (scheme : Policy credit price xs V target limit n
       exact (mem_sdiff.mp hi).2 (mem_filter.mpr ⟨(mem_sdiff.mp hi).1,e⟩)
     obtain ⟨bound,size,trim⟩ := peel h maxCount sub same pos
     exact attach sub (ih G sub same off bound trim size)
-#print axioms replay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

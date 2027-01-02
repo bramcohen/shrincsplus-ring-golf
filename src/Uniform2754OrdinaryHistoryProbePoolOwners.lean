@@ -22,7 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 omit [Fintype H] [DecidableEq X] in
 theorem allOwners (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val < u)
     (old : ∀ j,Paired.History p key w (S j) 7 (M j) (g j))
@@ -55,7 +54,6 @@ theorem allOwners (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val < u)
   exact selected k hk o dark D sub
     (fun d hd x hx => (futureKeeps w v0 t 32 le_rfl (p x) d).mp (kept d hd x hx)) t
 
-#print axioms allOwners
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

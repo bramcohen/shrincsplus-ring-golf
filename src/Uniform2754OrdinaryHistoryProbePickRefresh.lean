@@ -60,7 +60,6 @@ theorem refreshTail (k : Fin 3) (F : Path → ℚ) :
   funext z
   exact congrArg F (redrawPath k c y z)
 
-#print axioms refreshTail
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

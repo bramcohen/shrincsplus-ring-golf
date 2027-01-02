@@ -71,7 +71,5 @@ theorem staged (h : M.Hyp H P) (L R : Finset ρ)
     · simpa only [sum_insert xl,add_assoc] using budget
     · simpa only [sum_insert xl,add_assoc] using charge
 
-#print axioms hyp_with_dummy
-#print axioms staged
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

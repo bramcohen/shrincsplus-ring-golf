@@ -57,7 +57,6 @@ theorem shift (tot : ∑ i,v i=1) (w : Path) (r : ℕ)
   rw [marginShift v ranks lo hi keep R j0 tot w other g,
     marginShift v ranks lo hi keep R j0 tot w other hx,h.1,h.2]
   ring
-#print axioms shift
 end Tree
 end Seam
 end

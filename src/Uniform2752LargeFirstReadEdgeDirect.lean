@@ -39,8 +39,6 @@ theorem regular_triple (w : Path) (j : ℕ) (v : Interval) (reg : regular w j v)
       (regular_range w j v reg))
   simpa only [div_one] using step
 
-#print axioms regular_direct
-#print axioms regular_triple
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

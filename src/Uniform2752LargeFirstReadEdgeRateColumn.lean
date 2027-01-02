@@ -44,7 +44,6 @@ theorem rate_column {m : ℕ} (w : Path) (j : ℕ) (v : Interval) (g : Bool)
   rw [eq,← mul_one_div (Sieve.Columns.rho _)]
   exact regular_column w j v (short_regular w j v g dest short) i hi a edge
 
-#print axioms rate_column
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -65,4 +65,3 @@ theorem record (D : Books) (u q early late : ℕ)
     rfl
   · rw [trace]
 
-#print axioms record

@@ -75,7 +75,6 @@ theorem lower_cost :
     exact t.exact_billing S R k v same eq b
   rw [RootGame.sub,RootGame.sub,sub_nonpos,sub_le_iff_le_add] at h
   exact h
-#print axioms lower_cost
 end Trial
 end Services
 end Joint

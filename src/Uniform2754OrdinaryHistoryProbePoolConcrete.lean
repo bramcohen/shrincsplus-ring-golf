@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 def futurePath (w : Path) (y z : List Bool) (b g : Bool) : Path :=
   let d (t : ℕ) :=
     if t < 36 then w.dir t else
@@ -66,8 +65,6 @@ theorem futureAligned (w : Path) (q : Vector11) (v : Vector11 → ℚ)
   last := fun _ _ _ _ _ => rfl
   col := fun _ _ _ _ _ => rfl
 
-#print axioms through36
-#print axioms futureAligned
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

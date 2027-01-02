@@ -47,7 +47,6 @@ theorem headMean {r : ℕ} (k : Fin 3) (h : r ≤ 44) (f : FirstBits k r → ℚ
   simp only [Equiv.apply_symm_apply]
   exact meanFirst f
 
-#print axioms headMean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
@@ -72,7 +71,6 @@ theorem groupedCell (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val) :
       (if j.val < 34 then incomplete j k i else 0) :=
   fromProfiles j k i hj _ (fun _ p _ => groupedCensus k (Nat.succ_pos i.val) j.isLt p)
 
-#print axioms groupedCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -82,7 +80,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 set_option maxRecDepth 12000
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
@@ -126,7 +123,6 @@ theorem countRate (x : Ticket) (v : Label k j) :
   rw [show wordMultiplicity k x j (labelCode k j x) v = (fun y => if hasLabel x y v then 1 else 0) from funext (fun y => multiplicityOne x y v)]
   rw [indicatorCard]
 
-#print axioms countRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -136,7 +132,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 open Reentry.Paired Reentry.Paired.Forest Paths
 
@@ -201,8 +196,6 @@ theorem singlePrefix (a : SamePrefix k y z r) (x : Ticket) (j : ℕ) :
   · have e : r-1<r := by omega
     simp only [singleEnd,together,a.pos r le_rfl,a.pos (r-1) e.le,directPrefix a x (r-1) e]
 
-#print axioms labelPrefix
-#print axioms singlePrefix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -212,7 +205,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 set_option maxRecDepth 12000
 local instance : DecidableEq TraceLabel := Classical.typeDecidableEq _
@@ -263,6 +255,5 @@ theorem prefixRate (x : Ticket) (v : Label k j) (h : v.val.stop ≤ 44) :
     simp only [labelCode,imageCode,Nat.mod_eq_of_lt (stopLe v),labelPrefix same x j]
   simp only [hasLabel,choicesAt,mem_filter,singlePrefix same x j,eq]
 
-#print axioms prefixRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

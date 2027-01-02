@@ -45,6 +45,5 @@ theorem cleanFirst (a b : Bucket n) (m : ∀ u, clean k x i (a u) (b u)) :
   exact and_congr Iff.rfl (and_congr (not_congr (D i le_rfl))
     (and_congr (not_congr (I i le_rfl)) (forall_congr' (fun d =>
       forall_congr' (fun l => or_congr (D d l.le) (I d l.le))))))
-#print axioms cleanFirst
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

@@ -57,8 +57,6 @@ theorem pair_stay (i q : Fin n) (ne : i ≠ q) (oi : i ∉ C) (oq : q ∉ C)
     norm_num [avg,Fintype.sum_prod_type,Fintype.sum_bool,pow_succ (1/2:ℚ)]
     ring
 
-#print axioms all_stay
-#print axioms pair_stay
 end Ranked
 end StopCover
 end

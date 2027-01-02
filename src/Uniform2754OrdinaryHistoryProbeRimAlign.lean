@@ -21,8 +21,6 @@ variable {S R : Finset Probe} {U : Span} {X : Leaves}
 
 variable {u : StampKey w}
 
-
-
 variable {b d : Bool}
 
 theorem together (start : a.site 36=w.site 36) (lo : 36≤t) (hi : t≤45)
@@ -57,7 +55,6 @@ theorem aligned (start : a.site 36=w.site 36) (lo : 36≤t) (hi : t≤46) :
       exact (ih (by omega)).mp p i g (by omega)
     intro e
     rw [e t ht (by omega),(ih (by omega)).mpr (fun i g h => e i g (by omega))]
-#print axioms aligned
 end Rim
 end Seam
 end

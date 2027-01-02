@@ -50,7 +50,5 @@ theorem projectValid (L : List Step) (x : Ledger) (H k : ℕ) :
     Joint.valid (Joint.packed (project (run L (prices x)) H k)) := by
   intro h d i j
   exact sum_nonneg fun a ha => mul_nonneg ((projectFits L x H k h d a ha).1) (by positivity)
-#print axioms projection
-#print axioms projectValid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

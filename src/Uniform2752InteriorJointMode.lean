@@ -86,8 +86,5 @@ theorem ordinaryDate {S : Source k q} {c : Case} {phys : PhysicalRow}
   · change decide (b = c.2.2/4) = false
     exact decide_eq_false ord
 
-#print axioms sourceMode
-#print axioms modeStep
-#print axioms ordinaryDate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

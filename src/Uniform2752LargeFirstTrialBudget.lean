@@ -41,6 +41,5 @@ theorem budget_of_priced (size : S.card = (t.state 0).1.val) (pos : 0 ≤ β)
     positivity
   exact price y ok
 
-#print axioms budget_of_priced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

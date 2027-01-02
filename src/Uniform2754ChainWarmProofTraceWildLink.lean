@@ -59,4 +59,3 @@ theorem cachedEq (M : WarmCore.Cube) (l n w m : ℕ)
   simp only [pairOK,Bool.and_eq_true,beq_iff_eq,WarmCore.Token.lane,blockEq] at ok
   exact ⟨ok.1.symm,ok.2.symm⟩
 
-#print axioms cachedEq

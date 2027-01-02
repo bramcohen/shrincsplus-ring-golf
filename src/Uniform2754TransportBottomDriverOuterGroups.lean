@@ -76,7 +76,6 @@ def groups (game : Coin E Q → Game _root_.Alias29.Digest.Answer)
   matched := matched_pick emit b block tag matchData
   reindex f nn := (reindex ξ u emit b block mass salt answer f nn).le
   residual := residual
-#print axioms groups
 
 end Outer
 end

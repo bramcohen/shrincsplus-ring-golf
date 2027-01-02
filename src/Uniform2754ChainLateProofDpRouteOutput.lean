@@ -52,7 +52,6 @@ theorem output_count {d : Fin j} {act : Action n} (plan : admissibleStops k x y 
   rintro q rfl
   exact (pairRestart plan d h.2).1
 
-#print axioms output_count
 end Ranked
 end StopCover
 end

@@ -68,4 +68,3 @@ theorem projEq (q k : ℕ) (V : Quote) (w : ℕ → ℕ) (j : ℕ) :
     projection q k V w j = projected q k (charges V) w j := by
   simp only [projection,projected,addEq,top,peakEq,charges,share,bandWeight,chooseEq,together]
 
-#print axioms projEq

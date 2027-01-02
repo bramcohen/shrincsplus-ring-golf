@@ -70,5 +70,4 @@ theorem tailBound (ck : MenuChecks) {c v : ℕ} (hc : c ≤ 3) (hv : v ≤ c)
   intro j _
   exact mul_le_mul_of_nonneg_left (max_le_max le_rfl (e j)) (peakNN ..)
 
-#print axioms tailBound
 theorem testTail : tail 1 1 1 ≤ 1 := by decide +kernel

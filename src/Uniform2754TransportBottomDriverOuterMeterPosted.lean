@@ -25,7 +25,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -86,7 +85,6 @@ theorem posted_pay (row : Row) (safe : pg.Safe L) (quiet : game.oth = pure false
     avg (fair n) (fun t => tables game dd (AA t) n L ((RR) t)) ≤
       avg (fair n) (Stopped.Reader.posted game AA n L row) :=
   averaged _ _ _ _ _ _ _ _ eq (fixed_pay J pg game L V row safe quiet timed)
-#print axioms posted_pay
 
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.Meter

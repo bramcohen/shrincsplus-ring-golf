@@ -45,7 +45,6 @@ theorem untouched (safe : AgreesOff w T U (w.menus b T d g) (w.summary b T d g a
   · intro k hk
     exact safe k (fun h => hk h.1)
 
-#print axioms untouched
 end
 end Uniform2754.Compiler.Tape
 

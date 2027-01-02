@@ -63,7 +63,5 @@ theorem Fixed.unique {g' : ι → Option ι} (hg : Fixed m K g) (hg' : Fixed m K
     simpa [keep,hy,hw] using congrFun (Prod.mk.inj eq).2 y
   exact (not_ne_iff.mp (mt (hg.1 y).mp hy)).trans (not_ne_iff.mp (mt (hg'.1 y).mp hy)).symm
 
-#print axioms Fixed.decompose
-#print axioms Fixed.unique
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

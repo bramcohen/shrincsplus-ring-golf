@@ -82,8 +82,5 @@ theorem eval_pad (ys : Fin n → Digits) (t : Digits) (b : Fin 4 → Bool)
   simp only [padSamples,forced_pad]
 
 end Rank
-#print axioms Rank.diff_suffix
-#print axioms Rank.samples_twice
-#print axioms Rank.eval_pad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -55,7 +55,6 @@ theorem guess_equal :
   exact congrArg₂ (fun (a : Owner c.m → Accepted) (q : Fin n → Action (Owner c.m × Coord)) =>
     Action.hits c.layout (fun j => (QueueSite.marks a j).excluded) (dummy c.m) q
       (fun j => let i := QueueSite.marks a j; i.a.val i.d i.a.selected)) me test
-#print axioms guess_equal
 end Services
 end Joint
 end Outer

@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -109,4 +104,3 @@ theorem combine (T : Recipe) {V W : ℕ → Pass} (p : ∀ i,Compatible (V i) (W
       simp only [if_neg e]
       exact hx
 
-#print axioms combine

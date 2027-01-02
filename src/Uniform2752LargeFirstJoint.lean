@@ -174,9 +174,5 @@ theorem physical_block {q c m : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : 
 
 end Rank
 
-#print axioms Ordering.survivor_count
-#print axioms Rank.joint_mask
-#print axioms Rank.chosen_summary
-#print axioms Rank.physical_block
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

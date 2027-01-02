@@ -40,8 +40,6 @@ theorem meanEq (k n h : ℕ) (M : WordMask) (clean : Bool) :
     meanMode u T k n h M clean =
     (∑ i,∑ b : Outcomes X k n,u i*(T i).share h M clean b)/n.factorial := by
   simp only [meanMode,modeEq,←mul_div_assoc,mul_sum,sum_div]
-#print axioms modeEq
-#print axioms meanEq
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

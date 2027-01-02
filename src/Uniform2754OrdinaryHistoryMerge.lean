@@ -96,6 +96,5 @@ def mergeMenus (A B : Menu q z r x) : Menu q z r x where
     unfold payOf
     split_ifs <;> simp_all
 
-#print axioms mergeMenus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

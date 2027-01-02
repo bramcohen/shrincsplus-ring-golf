@@ -96,6 +96,5 @@ theorem maskBound (hu : Width u) (h : domain 7 g) (k : ℕ) (hz : 1 ≤ z)
       (nonnegAvg (fun y => matchesMask 7 m (picked i) t y)))
   exact le_rfl
 
-#print axioms maskBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

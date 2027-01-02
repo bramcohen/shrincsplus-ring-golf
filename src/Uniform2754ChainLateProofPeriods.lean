@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def period (r : Fin n → ℕ) (l u : ℕ) :=
   univ.filter fun i => l < r i ∧ r i ≤ u
 
@@ -69,6 +68,5 @@ theorem labelByPeriod (g : generated v b) :
     ← periodWindow g (j-j%4-12) (j-j%4-8) (by omega)]
   rfl
 
-#print axioms labelByPeriod
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

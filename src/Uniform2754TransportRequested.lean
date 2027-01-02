@@ -31,6 +31,5 @@ theorem requested_law (base : ∀ x y, u.base x = u.base y)
       ∏ j, mass (x j) / norm (z.t.excluded j) :=
   w.owner_law a u base _ hx
 
-#print axioms requested_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

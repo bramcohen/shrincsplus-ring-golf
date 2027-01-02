@@ -46,7 +46,6 @@ theorem a16 : flat book16_1_0 = true := by decide +kernel
 theorem b16 : flat book16_1_2 = true := by decide +kernel
 theorem a32 : flat book32_1_0 = true := by decide +kernel
 theorem b32 : flat book32_1_2 = true := by decide +kernel
-#print axioms flatRow
 
 def flatSheet : List Nat → Sheet
   | [] => fun _ _ => 0
@@ -72,4 +71,3 @@ theorem flatLayer {a b : Book} (ha : flat a = true) (hb : flat b = true)
   rw [← hlen]
   exact flatLayer_aux ha hb q vs hok
 
-#print axioms flatLayer

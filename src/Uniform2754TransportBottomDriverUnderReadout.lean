@@ -61,7 +61,6 @@ theorem under_readout (b : CoreState) (ok : TInv δ r H b) (adv : Adversary z.sz
   · rename_i e
     rw [if_pos (not_not.mp (mt not_exists.mp e)),sub_zero]
 
-#print axioms under_readout
 end Config
 end
 end Uniform2754.Compiler.Tape

@@ -12,14 +12,12 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 variable {J N X : Type} [Fintype N] [DecidableEq N] [Fintype J] [DecidableEq J]
     {p : X → Path} {v : J → ℚ} {r : Routing J} {d : Targets J}
     (j0 : J) (a : Aligned d v r) (tot : ∑ j,v j=1)
     (C : ∀ t,N → Center.Row p (target d t))
     (M : ℚ) (mass : ∀ t,(∏ i,(C t i).M)=M)
 include a tot mass
-
 
 include j0
 
@@ -59,8 +57,6 @@ theorem bareCenters (low : ∀ j,0 ≤ v j) (size : Fintype.card N ≤ 78) :
   intro z _
   conv_rhs => rw [←mul_assoc,←mul_assoc,show M * m z.1=scale 0 from mul_div_cancel₀ _ h]
 
-
-#print axioms bareCenters
 end Seam.Pool
 
 namespace Seam.PhysicalSum
@@ -71,7 +67,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
-
 
 open Signed
 def wholeList : {k : ℕ} → (Fin k → BidRow I p w q) → List (ℚ × ℚ)
@@ -114,7 +109,6 @@ theorem everyFlat (v : Vector11 → ℚ)
     rw [z0,one_mul]
     exact if_congr hzero.symm rfl rfl
 
-#print axioms everyFlat
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

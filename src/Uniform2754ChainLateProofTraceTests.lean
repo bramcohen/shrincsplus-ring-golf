@@ -76,7 +76,6 @@ theorem realizedTests {p : Profile} {z : Trace n j} {s : Finset (Fin n)}
   rw [←e]
   exact encodeTests h
 
-#print axioms realizedTests
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

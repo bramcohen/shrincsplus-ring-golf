@@ -46,7 +46,6 @@ theorem ten_column {m : ℕ} (w : Path) (j : ℕ) (v : Interval) (ten : v.start-
   exact mul_le_of_le_one_left (mul_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num)))
     (by norm_num)) (by exact_mod_cast count)
 
-#print axioms ten_column
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

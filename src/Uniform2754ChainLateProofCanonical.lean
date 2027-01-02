@@ -116,7 +116,5 @@ theorem replayStop {a : Schedule n j} {b : Bucket n} {i own : Fin n} {y : Ticket
     apply h
     apply Fin.ext
     exact congrArg (fun a : Site => a.val) e
-#print axioms replayStop
-#print axioms canonical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

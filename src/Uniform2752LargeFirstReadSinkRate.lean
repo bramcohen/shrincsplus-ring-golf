@@ -50,8 +50,6 @@ theorem run_total (law : Fin 11 → Law) :
   simp only [Runs,Extras,Fintype.prod_sum_type,Fintype.prod_sigma,
     Sum.elim_inl,Sum.elim_inr,prod_const_one,one_mul,prod_const,card_univ,extra_total]
 
-#print axioms extra_total
-#print axioms run_total
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

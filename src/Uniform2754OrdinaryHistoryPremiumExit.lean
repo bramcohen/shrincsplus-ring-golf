@@ -49,8 +49,6 @@ theorem cheapOneBound (un : unique g) (hu : Width u) (h : domain 7 g) (hq : Fint
       (nonnegAvg (fun y => matchesMask 7 m (picked i) t y)))
   exact le_rfl
 
-#print axioms cheapOneBound
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
@@ -103,8 +101,6 @@ theorem cheapBound (hu : Width u) (hq : Fintype.card H ≤ 28)
   intro j
   unfold rootGroup
   split <;> trivial
-
-#print axioms cheapBound
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

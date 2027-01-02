@@ -64,8 +64,4 @@ theorem pair_eq (c : ℕ) (age : c = 1 ∨ 8 ≤ ageAt j t)
     and_self,if_true]
   ring
 
-#print axioms direct_pool
-#print axioms pair_pool
-#print axioms direct_eq
-#print axioms pair_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

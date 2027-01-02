@@ -31,7 +31,5 @@ theorem rankRefresh (F : Ticket → ℚ) :
   simp_rw [avgConst] at e
   exact e
 
-
-#print axioms rankRefresh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

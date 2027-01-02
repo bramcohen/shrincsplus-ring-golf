@@ -75,6 +75,5 @@ theorem toll_dates (j : ℕ) (t : Timeline) (M : Fin 11 → Miss) {c : Change}
   rw [Slots.toll,if_pos (ok z)]
   rfl
 
-#print axioms toll_dates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

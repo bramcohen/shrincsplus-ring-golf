@@ -61,7 +61,6 @@ def target (T : Table) : Fin (Q-2) → ℕ :=
     targets z T r.choose r.choose_spec (physicalDraw w a u T)
   else fun _ => 2^512
 
-
 theorem paying_at (T : Table) (i : Fin (Q-2)) (h : paying z T i) :
     locus (target z T i) = widen z.pos := by
   unfold paying at h
@@ -72,7 +71,6 @@ theorem paying_at (T : Table) (i : Fin (Q-2)) (h : paying z T i) :
     unfold ticks Action.live at h
     exact positioned z.m z.pos _ _ _ h
   contradiction
-#print axioms paying_at
 end Joint
 end Outer
 end

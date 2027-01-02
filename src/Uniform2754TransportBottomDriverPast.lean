@@ -81,7 +81,5 @@ theorem read_once {D : Type} (p : Service sz D) (t : Raw sz Bool) (x : D → Lab
     cases b <;> simp [PublicRun.step,Service.machine,Service.next,cached,prev]
     split <;> simp [prev]
 
-#print axioms past
-#print axioms read_once
 end
 end Uniform2754.Compiler.Tape

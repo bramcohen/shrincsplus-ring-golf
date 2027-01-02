@@ -50,6 +50,5 @@ theorem link
   refine le_trans (distribute C _ line matchLine bill) (le_of_eq ?_)
   rw [landingTotal,Fintype.sum_prod_type]
   exact sum_congr rfl fun u _ => trailSum seed35 L (landing H c a d e u)
-#print axioms link
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

@@ -71,6 +71,5 @@ theorem combined_cost (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi : x ≤ 1)
   rw [←paired_ev]
   exact (shared μ z x hx b).pay lo hi f terminal
 
-#print axioms combined_cost
 end
 end Uniform2754.Compiler.Tape

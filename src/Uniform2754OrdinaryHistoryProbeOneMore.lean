@@ -77,8 +77,6 @@ theorem oneMore (d : X) (u : X → ℚ) (z M : I → ℚ) (p : I → X → ℚ)
   · exact z0 i
   exact sub_nonneg.mpr (z1 i)
 
-#print axioms single
-#print axioms oneMore
 end Sparse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

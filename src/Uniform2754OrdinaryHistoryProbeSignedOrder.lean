@@ -56,7 +56,6 @@ theorem Ready.total (L : List (X → ℚ)) (g : Ready hit d 0 L) :
     have e := g.1.2 ∅ (by simp)
     exact mul_nonneg (by simpa using e) (ih g.2)
 
-#print axioms Ready.before
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

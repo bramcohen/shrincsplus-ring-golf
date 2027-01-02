@@ -68,7 +68,5 @@ theorem slots (hs : s+4 ≤ 36) (hq : Fintype.card I ≤ q) (v : Wave.valid q z)
     have sub := mem_powerset.mp hS
     exact le_mul_of_one_le_right (nn S sub)
       (ih rest (A ∪ S) (descend old prior dis part keep S sub).1)
-#print axioms descend
-#print axioms slots
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

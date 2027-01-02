@@ -152,9 +152,5 @@ theorem route_fiber (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timelin
 
 end Refresh
 
-#print axioms Refresh.paid_cover_dates
-#print axioms Refresh.paid_clear
-#print axioms Refresh.byRoute_bound
-#print axioms Refresh.route_fiber
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

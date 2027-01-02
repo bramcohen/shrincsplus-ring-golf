@@ -60,6 +60,4 @@ theorem lost (S E : Finset Arc) :
   exact (card_le_card inc).trans ((card_union_le _ _).trans
     (Nat.add_le_add_left ((card_biUnion_le).trans (sum_le_sum fun x _ => cells_width x)) _))
 
-#print axioms Minimal.exposed
-#print axioms lost
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

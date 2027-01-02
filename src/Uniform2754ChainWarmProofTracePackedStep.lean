@@ -70,7 +70,6 @@ theorem divScale (x d unit : ℕ) (hd : 0 < d) (hu : 0 < unit) :
     rw [Nat.mul_comm d unit] at h
     omega
 
-#print axioms readRounded
 def chargeWord (p s : ℕ) (V : Quote) (I : Finset Arrival) (w : Arrival → ℕ)
     (b : Key) (z : Bool) :=
   let R := 2^p
@@ -120,8 +119,6 @@ theorem chargeAt {q : ℕ} (p s d : ℕ) (hd : 0 < d) (V : Quote)
   have h := single_le_sum (f:=fun j => directSum V I w ⟨b,z,j⟩)
     (fun _ _ => Nat.zero_le _) (mem_range.mpr hi)
   omega
-
-#print axioms chargeAt
 
 end Direct
 end RoundedRates
@@ -191,7 +188,6 @@ theorem divide (u k q p cap : ℕ) (hu : Width u) (K : PolicyRow) (ok : permitte
   simp only [if_neg small,zero_add]
   exact le_rfl
 
-#print axioms divide
 def smallLane (cap : ℕ) (f : Slot → ℚ) : Slot → ℚ
   | .inl x => if x.live+x.arrivals≤cap then f (.inl x) else 0
   | .inr _ => 0
@@ -256,8 +252,6 @@ theorem dual {u q : ℕ} (P : Shelf) (unit k p cap d : ℕ) (K : PolicyRow)
   simp only [smallLane,rankAt,compress,Key.next,term,Marked.step,Counts.advance]
   rfl
 
-#print axioms dual
-
 def shortList (cap : ℕ) (I : Finset Arrival) :=
   I.filter (fun a => a.key.live+a.key.arrivals≤cap)
 
@@ -288,7 +282,6 @@ theorem active {u q d scale : ℕ} (k p cap : ℕ) (I Y : Finset Marked) (w R : 
     (fun _ _ => le_rfl) f nn)
   simp only [T,a,shortList,sum_filter,smallLane,mul_ite,mul_zero,le_refl]
 
-#print axioms active
 open Machine (State frontBase keyList pairCost soundGroups bucketSize)
 open RoundedRates (Quote Above offers together charges send validSend posted rankBase issuedMass within)
 
@@ -416,4 +409,3 @@ theorem combine {unit u q scale : ℕ} (P : Shelf) (V : Quote) (k p cap : ℕ)
       (mul_le_mul_of_nonneg_left (le_max_right ..) (chargedNN ..))
   all_goals exact le_rfl
 
-#print axioms combine

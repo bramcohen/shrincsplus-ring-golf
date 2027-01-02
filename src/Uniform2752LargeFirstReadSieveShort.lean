@@ -42,6 +42,5 @@ theorem short_charge (lo : 29 ≤ q) (hiq : q ≤ 45) (valid : Profile.Valid xs.
   exact div_le_div_of_nonneg_right (charge.trans
     (div_le_div_of_nonneg_right (Nat.cast_le.mpr bound) (Nat.cast_nonneg _))) (by positivity)
 
-#print axioms short_charge
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

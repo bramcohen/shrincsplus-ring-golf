@@ -42,6 +42,5 @@ theorem by_age {X : Type} (D : Finset X) (age : X → ℕ) (P : X → Change →
   rw [eq,if_neg (Nat.succ_ne_zero _)]
 
 end Front
-#print axioms Front.by_age
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

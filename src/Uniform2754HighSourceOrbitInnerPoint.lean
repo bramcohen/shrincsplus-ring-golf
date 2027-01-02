@@ -56,6 +56,5 @@ theorem point (h : 0 < credit f p t a) :
   obtain ⟨_,hi'⟩ := mem_Ico.mp hy
   have l := c.1
   interval_cases i <;> norm_num [size] at l ⊢ <;> omega
-#print axioms point
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.InnerQuota

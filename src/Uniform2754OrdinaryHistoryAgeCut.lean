@@ -66,8 +66,5 @@ theorem ordinaryCut (i : ℕ) (m : Bool) (c : Wide.Ticket)
     Nat.pow_le_pow_right (by decide) (by omega)
   omega
 
-#print axioms cohortFee
-#print axioms ticketScoreCut
-#print axioms ordinaryCut
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

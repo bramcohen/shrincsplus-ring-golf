@@ -81,6 +81,5 @@ def recorded (hj : j < 44) (s : ∀ i, Exit k x b a owner i) : Population k n j 
     cases e : s i with
     | follow same => exact frozenExposed k (j+1) (b i) (by omega)
     | _ => simp [e,Exit.status] at hi
-#print axioms recorded
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

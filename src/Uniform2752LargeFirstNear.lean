@@ -59,7 +59,6 @@ theorem interior_price {q : ℕ} (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ)
   have h := pos y hy
   simp [part,outside] at h
 
-
 def nearTag (xs : List Arc) := Contacts.Sieve.Large.Profile.tag Contacts.Sieve.Large.Direct.near xs.toFinset
 
 theorem near_age {xs : List Arc} (e : Enumerated xs) {x : Arc}
@@ -89,8 +88,5 @@ theorem near_average (p : Change → ℚ) {xs : List Arc} (e : Enumerated xs)
       (Fintype.card (Fin (x.1.val+1+1) → Bool) : ℚ) := by
   rw [nearPrice,near_age e hx nx,if_neg (Nat.succ_ne_zero _),word_average]
 
-#print axioms near_average
-#print axioms near_unique
-#print axioms interior_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

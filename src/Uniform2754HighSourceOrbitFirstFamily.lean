@@ -87,6 +87,5 @@ theorem gateFromHistory (k : Fin 3) {o A c : ℚ} (ho : 0 ≤ o) (ha : 0 ≤ A)
     refine le_trans (mul_le_mul_of_nonneg_right b ha) ?_
     rw [mul_right_comm]
     exact mul_le_mul_of_nonneg_right pay (hr _ _)
-#print axioms gateFromHistory
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

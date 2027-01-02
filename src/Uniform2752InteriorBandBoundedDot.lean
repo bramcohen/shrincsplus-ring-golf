@@ -42,7 +42,5 @@ theorem transport_eq (rs : List (List ℕ)) (g : Bool) (D : ℕ) :
   unfold longMax
   rw [show 14+i-9 = 5+i by omega]
 
-#print axioms bounds_of_rows
-#print axioms transport_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

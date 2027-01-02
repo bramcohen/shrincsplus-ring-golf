@@ -11,16 +11,10 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
-
 
 namespace Head
 
@@ -113,7 +107,6 @@ theorem built (J due : Fin 4 → ℕ) (rule : Rules) (n : ℕ)
       (V:=fun h => V (supportedAt (J i) C h)) (W:=fun h => W (supportedAt (J i) C h))
       (fun _ => hv _) ih n (Draws.ceiling (J i) C) (due i)
 
-
 def reduced (L q : ℕ) (big : Bool) (A : Finset Wide.Ticket) : Pass :=
   if A.Nonempty then transfer L (plain (fun n => cif (rateTicket q big A n))) else fun _ => 0
 
@@ -162,7 +155,6 @@ theorem backPlainOk (L q h : ℕ) (v : Mask) (big : Bool) :
     simp only [if_neg g]
     exact T
 
-
 theorem cap (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
     (hj : j ≤ n) (fit : backPlain n q h m big n 1 < radix n) :
     finalRows q h m big n s j ≤ (n.choose s * 4^s) * pull (backPlain n q h m big) n 0 j := by
@@ -171,4 +163,3 @@ theorem cap (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
   rw [e]
   exact Fresh.final _ _ _ _ n s j
 
-#print axioms cap

@@ -60,7 +60,6 @@ theorem unique_mask (hn : 0 < n) (hj : j < 44) :
   intro e he f hf same
   exact Prod.ext same (le_antisymm (le e f he hf) (le f e hf he))
 
-
 local instance masksDecidable : DecidableEq (ℕ → Finset (Fin n)) := Classical.typeDecidableEq _
 
 theorem cost_le (hn : 0 < n) (hj : j < 44) {c : ℚ}
@@ -78,7 +77,6 @@ theorem cost_le (hn : 0 < n) (hj : j < 44) {c : ℚ}
   next pos => exact mul_le_mul_of_nonneg_right (label_le hn hj he pos pay) nn
   next nonpos => exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt nonpos) nn
 
-#print axioms cost_le
 end Ranked
 end StopCover
 end

@@ -81,7 +81,6 @@ theorem recent_count {k : Fin 3} {x : Ticket} {b : Bucket n} {z : Trace n j}
     (historySet z (resetDate j) (j+1)).card = p.recent := by
   rw [history_period h,←h.2.1,profile_recent]
 
-#print axioms recent_count
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

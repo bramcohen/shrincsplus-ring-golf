@@ -9,7 +9,6 @@ variable {H I : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
   {x : Row H 8}
 
-
 def remaining (q z : ℕ) (d : Fin 4) (m : Paired.Mask) (r : H → Choice) (b : H → Run)
     (V : Finset H) := retain q z r b m V d [0,1,2,3]
 
@@ -56,7 +55,5 @@ theorem jointCover (prior : ∀ i,before (r i) d) (e : Test d w a (fun j => j �
     exact le_mul_of_one_le_right (low i hi) (one_le_mul_of_one_le_of_one_le early l)
   exact le_rfl
 
-
-#print axioms jointCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Discount

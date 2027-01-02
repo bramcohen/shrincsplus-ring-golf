@@ -33,7 +33,6 @@ local notation "rates" => Board.base k q b date loc (earlier w j)
 local notation "marks" => (firstSites ys : Bundle P → Finset X)
 local notation "sites" => (fun (i : Keys U) m => ordinary A (pickSites w (Subtype.val i) m) : Keys U → Refresh.Pick → Finset X)
 
-
 local notation "E" => Board.excess loc
 local notation "choices" => (fun i : Keys U => Refresh.menu w j (Subtype.val i) (T (Subtype.val i)))
 
@@ -86,7 +85,6 @@ def makeAccount (front first : ℚ) (pos : 0 ≤ β) (hf : 0 ≤ first)
   ordinaryH _ := rfl
   firstH := share
 
-#print axioms makeAccount
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

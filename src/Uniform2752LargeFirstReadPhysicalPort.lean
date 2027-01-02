@@ -52,9 +52,6 @@ theorem port_sum (w : Path) (s : ℕ) (A : Prices) (f : ℕ × ℕ → ℚ) :
   rw [portSet,sum_image (port_injective w s).injOn]
   exact sum_congr rfl fun p hp => by rw [port_price w s A p (mem_filter.mp hp).2]
 
-#print axioms port_injective
-#print axioms port_price
-#print axioms port_sum
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

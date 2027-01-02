@@ -75,6 +75,5 @@ theorem shared_rate (i : Fin n) (p : Frame (I × Tape n))
   exact screened_loss (z k).w (z k).a (z k).u (z k).draw (z k).s (z k).pg i
     (fun t => p.surv (k,t)) (fun t => (p.interval _).1) (before k)
 
-#print axioms shared_rate
 end
 end Uniform2754.Compiler.Tape

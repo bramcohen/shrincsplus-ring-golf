@@ -50,7 +50,5 @@ theorem book29_cap (k : ℕ) (hk : k < 5) :
     (capsOf 29 Q29.K).getD k 0 = C 29 (k+2) :=
   book_cap 29 le_rfl (by decide) k hk
 
-#print axioms book_cap
-#print axioms book29_cap
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

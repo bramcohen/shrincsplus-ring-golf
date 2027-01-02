@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Seam.Tree
 
 inductive Leaves where
@@ -52,7 +51,6 @@ theorem aggregateJoin (X Y : Finset Leaves) :
   rintro ⟨x,y⟩ _ ⟨u,v⟩ _ h
   simp [pair] at h
   exact Prod.ext h.1 h.2
-#print axioms aggregateJoin
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

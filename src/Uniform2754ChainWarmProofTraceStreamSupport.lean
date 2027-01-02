@@ -80,8 +80,6 @@ theorem support (s : Setup) (n i g : Nat) (h : gone n i g = true) :
     rw [valueZero m _ _ _ _ _ (by omega)]
     simp [Bits.part]
 
-#print axioms support
-
 def atom (s : Setup) (n : Nat) (w : Occupancy) (l i g F G : Nat) :=
   let a := (Setup.age s.u n).1
   let b := (Setup.age s.u n).2
@@ -149,4 +147,3 @@ theorem advance {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat} {cach
   intro l hl i hi g hg F hF G hG
   exact beq_iff_eq.mpr ((verified h.seen (ok l (by omega) i hi g hg F hF G hG)).2 hl)
 
-#print axioms advance

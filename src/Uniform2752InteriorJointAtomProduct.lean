@@ -71,8 +71,4 @@ theorem copiesEval (xs : List Atom) (B i n : Nat) (hi : i < 16) :
     simp [copies,evalAt,mass,emit]
     exact h
   | succ n ih => rw [copies,crossEval,ih,Nat.pow_succ]
-#print axioms crossWeight
-#print axioms crossEval
-#print axioms copiesWeight
-#print axioms copiesEval
 end Uniform2752InteriorBandCore.Exact

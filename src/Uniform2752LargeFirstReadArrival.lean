@@ -57,8 +57,5 @@ theorem Incoming.directions {p' : Path} (h : Incoming p w s i d) (h' : Incoming 
   · exact h.start.2.trans h'.start.2.symm
   exact h.run.directions h'.run j (by omega) hi
 
-#print axioms other_parent
-#print axioms Incoming.not_before
-#print axioms Incoming.directions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

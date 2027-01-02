@@ -36,6 +36,5 @@ theorem static_sites (early : j < 36) (young : ∀ z, ages z ≤ 8)
   intro z
   exact guard_distant w (siteOf (δ z) + w.site 44) (δ z) (by simp)
 
-#print axioms static_sites
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

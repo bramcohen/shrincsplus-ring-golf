@@ -118,6 +118,4 @@ theorem innerMono {q Q i p allow : ℕ} (tier : q ≤ Q) :
     256-allow-4*Q-(if i=3 then 4*p else 0) ≤ 256-allow-4*q-(if i=3 then 4*p else 0) := by
   omega
 
-#print axioms shortened
-#print axioms witnessesSuffice
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

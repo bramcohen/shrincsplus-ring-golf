@@ -29,7 +29,6 @@ namespace Inverse
 open WarmCore.Token (large accumulate)
 open _root_.Uniform2754.Small.Packed (limb)
 
-
 def pair (b : Key) (w : Arrival → ℕ) (n t : ℕ) :=
   accumulate (fun h => w (reconstruct b ⟨n,t,h⟩)) (min t 1+1)
 
@@ -103,8 +102,6 @@ theorem replay {l d : ℕ} (hd : 0 < d) (W D A B : WarmCore.Sheet) (r : ℕ)
   rw [←ok.2,divScale _ _ _ hd (by positivity)]
   exact Lane.roundedFee l X ok.1 j hj
 
-#print axioms replay
-
 theorem issueUpper {q d p : ℕ} (hd : 0 < d)
     (I : Finset Arrival) (w : Arrival → ℕ) (valid : ∀ a ∈ I,a.legal q)
     (W : Arrival → ℕ) (cap : ∀ a ∈ I,w a ≤ W a)
@@ -128,8 +125,6 @@ theorem issueUpper {q d p : ℕ} (hd : 0 < d)
   apply sum_congr rfl
   intro t _
   exact congrArg (pair e.1 W n t * ·) (column D t e.2.1 (Nat.le_of_lt_succ (mem_range.mp hn)) he)
-
-#print axioms issueUpper
 
 /-- The retained entries and the rejected mass use the same packed output. Only the
     enumerated cover of buckets is needed, independent of actual state support. -/
@@ -187,8 +182,6 @@ theorem account {q u k p d : ℕ} (hd : 0 < d)
   intros
   exact Nat.zero_le _
 
-#print axioms account
-
 open WarmCore.Intake (Samples)
 
 def seed (v : Samples) (a : Arrival) :=
@@ -225,9 +218,6 @@ theorem asSeed {q : ℕ} (u p d scale : ℕ) (W : Marked → ℕ) (R : ℕ)
   change _ * up (limb R (cover u q p W (young a.y) R) a.extra)
       (d*(denom u (index p))^(q-(young a.y).base.size)) scale = _
   rw [eq]
-
-#print axioms asEntries
-#print axioms asSeed
 
 open Machine (State)
 open Limit (shortList limitedPrice totals extraWeight)
@@ -334,4 +324,3 @@ theorem step {q u cap k p d R : ℕ} (hd : 0 < d)
   rw [asEntries,intervalPass]
   exact ok b hb
 
-#print axioms step

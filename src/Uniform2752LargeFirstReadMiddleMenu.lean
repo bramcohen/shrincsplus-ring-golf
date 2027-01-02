@@ -47,7 +47,6 @@ theorem middle_menu (w : Path) (j s : ℕ) (lo : j < s) (hi : s < 36)
   rw [prod_image (cellPoint_injective w s).injOn]
   rfl
 
-#print axioms middle_menu
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

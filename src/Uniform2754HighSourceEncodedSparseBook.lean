@@ -172,7 +172,5 @@ theorem sparseTested : certified 78 sparseReceipt sparseTuned = true := by decid
 theorem sparsePriceTest (k h : ℕ) (q : k+h≤78) :
     limit sparseReceipt k h ≤ charge radius (fun j => j.factorial * prices sparseTuned (terminal k j)) h :=
   charged sparseTested k h q
-#print axioms sparseTested
-#print axioms sparsePriceTest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

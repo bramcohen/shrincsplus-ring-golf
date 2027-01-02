@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -68,8 +67,6 @@ theorem tail_timed (ok : Timed U es.length) (z : Answer) (v : Event sz) :
 def pathAvg :=
   avg (fair n) (fun t => path (config game) (V t) (original (w.build a u)) frame pg es rel n L init
     (finalPay w a u t game C past))
-#print axioms wrapped_timed
-#print axioms tail_timed
 
 open Uniform2754.Menu.Transport (packet Read Field)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg words frame_eq)
@@ -118,6 +115,5 @@ theorem no_frame {q : Query} {z} (e : frame q = some z) : Outside (addr q) := by
   rcases z with ⟨r,m⟩
   rw [← frame_eq.mp e]
   exact frame_tag _ rfl (query_word 1 (by decide) (words r m) (j:=0) (by decide))
-#print axioms no_frame
 end
 end Uniform2754.Compiler.Tape

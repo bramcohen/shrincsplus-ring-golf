@@ -61,9 +61,6 @@ theorem entry_rt (p : Place) :
     if ht : x.has U p then some (x.branch q h o U d p ht) else none := by rfl
 def start := x.runtime q baseH (fun _ => none) frame
 def machine : Engine := ⟨x.sz,x.start q,x.specs,x.feed q U⟩
-#print axioms fixed
-#print axioms fixed2
-#print axioms entry_rt
 end Services.Network
 end Joint
 end Outer

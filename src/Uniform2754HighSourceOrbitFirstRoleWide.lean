@@ -93,7 +93,6 @@ theorem atEnd (l : B≤44) {g f : GuardWord} {i : Fin 4}
   · exact side e
   · exact side e
   exact guard l e
-#print axioms atEnd
 end AnyCut
 end Suffix
 end

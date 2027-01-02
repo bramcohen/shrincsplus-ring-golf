@@ -66,6 +66,5 @@ theorem tightMarkers (S : Finset (Fin n)) (z : Ticket → Fin n → Cover.Mark (
   intro x i hi
   obtain ⟨l,u,h⟩ := legal x i hi
   exact firstMarker k x (z x i) l u h
-#print axioms tightMarkers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

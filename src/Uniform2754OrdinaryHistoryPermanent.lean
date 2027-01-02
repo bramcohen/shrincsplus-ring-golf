@@ -72,8 +72,5 @@ def coefficient (a c lag i j k : ℕ) : ℚ :=
   (top a c (calendarSlots lag i j k) : ℚ) /
     (2048^(i+j+k) * i.factorial * j.factorial * k.factorial)
 
-#print axioms fee1
-#print axioms fee2
-#print axioms fee3
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

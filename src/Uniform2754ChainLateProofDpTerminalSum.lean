@@ -63,7 +63,6 @@ theorem terminal_sum (long : 12 ≤ j) (hj : j < 44)
     exact mul_le_mul_of_nonneg_right
       (crowd_pair k p coarse b hj x shape.target q pair (j-1) (by omega) d hd) pos
 
-#print axioms terminal_sum
 end Ranked
 end StopCover
 end

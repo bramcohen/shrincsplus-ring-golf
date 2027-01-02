@@ -8,7 +8,6 @@ set_option maxRecDepth 15000
 variable {H : Type} [Fintype H] [DecidableEq H] {S U : Finset H} {o : Plan H}
   {C : Finset Wide.Ticket} {J h k : ℕ}
 
-
 def coveredScores (J : ℕ) (C : Finset Wide.Ticket) (o : Plan H) (f : H → ℕ) (S : Finset H) :=
   ∀ i ∈ S,0 < f i → ∃ t ∈ C,t.credit J = f i ∧ o i=some t
 
@@ -103,6 +102,5 @@ theorem paidCatalogue (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ →
   rw [←sum_filter,filter_mem_eq_inter,inter_eq_right.mpr sub]
   exact pay
 
-#print axioms paidCatalogue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

@@ -45,7 +45,6 @@ theorem groupedRate (j : ℕ) :
   simp only [chance,slotsAt,mem_filter,mem_univ,true_and]
   rfl
 
-#print axioms groupedRate
 end Panel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -87,17 +87,6 @@ theorem transfers (K : Uniform2752InteriorBandMatrix.Consts)
   | nil => rfl
   | cons B l ih => rw [List.map_cons, List.foldl_cons, List.foldl_cons, transfer, ih]
 
-#print axioms mapEmpty
-#print axioms appEmpty
-#print axioms insertDirty
-#print axioms changesEmpty
-#print axioms emits
-#print axioms updateEmpty
-#print axioms flagsEmpty
-#print axioms blockEmpty
-#print axioms blocksEmpty
-#print axioms transfer
-#print axioms transfers
 end Residual
 
 theorem success (den front : Nat) (T0 T4 : Vec) (blocks : List BlockIn)
@@ -131,7 +120,4 @@ theorem reset (before after : List BlockIn) (B : BlockIn) (first : B.first = tru
     rw [List.foldl_cons, step]
     exact ih (fun b hb => ok b (List.mem_cons_of_mem _ hb))
 
-#print axioms success
-#print axioms sourceRecur
-#print axioms reset
 end Uniform2752InteriorBandTargets

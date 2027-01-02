@@ -64,6 +64,5 @@ theorem close_product (A : ℕ → Finset (Fin n)) (hj : j < 44) :
       intro b hb out
       exact block_unused A b (lt_of_not_ge fun le => out (mem_filter.mpr ⟨hb,le⟩))
 
-#print axioms close_product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

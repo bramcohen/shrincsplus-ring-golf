@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -58,7 +56,6 @@ theorem ratio (paid : a.Funded) (root : Option H) (score : H → ℕ) :
   unfold offerAt
   rw [paid j,one_mul,mul_div_mul_left _ _ (a.startPositive j).ne']
 
-#print axioms ratio
 end BatchData
 end Seam.Pool
 end

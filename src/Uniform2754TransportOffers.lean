@@ -115,6 +115,5 @@ theorem reveal_offer {k : K} {v : Half × Half} (hv : Event.offer v ∈ (t k).to
     rw [e x hx,e y hy] at l
     exact Option.some.inj l
 
-#print axioms reveal_offer
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

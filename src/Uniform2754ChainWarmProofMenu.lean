@@ -36,5 +36,3 @@ theorem firstBound : frontRow 3 0 2 (masked 1) false 2 0 ≤ 2^128 := by
   rw [g]
   simp [frontRow,initialRows,initialFees,stackFees]
   decide +kernel
-#print axioms slotPositive
-#print axioms firstBound

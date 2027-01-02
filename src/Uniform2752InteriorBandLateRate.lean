@@ -43,5 +43,4 @@ theorem fee_le (C D h r : ℕ) (pc : 0 < C) (pd : 0 < D) (pr : 0 < r) :
   rw [eq]
   exact ceil_price _ _ _ pos pc
 
-#print axioms fee_le
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

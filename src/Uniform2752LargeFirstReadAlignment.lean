@@ -56,6 +56,5 @@ theorem alignment_reads (b : Retained.Bits) (x : Samples n S f c m)
     ac_rfl
   simp only [alignment,completeSamples,readAlignment,h,and_false,if_false,sum_const_zero,mul_zero]
 
-#print axioms alignment_reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

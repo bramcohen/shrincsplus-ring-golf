@@ -83,7 +83,6 @@ theorem kept_data (safe : AgreesOff z.layout T U (z.menus T y h) (z.study T y h)
   unfold localPart
   rw [st]
   exact portion_safe a c u v T U _ d m sel safe
-#print axioms kept_data
 end Services
 end Joint
 end Outer

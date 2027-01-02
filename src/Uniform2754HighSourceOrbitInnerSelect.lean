@@ -51,6 +51,5 @@ theorem quarter (hs : s+4 ≤ 36) (hq : Fintype.card I ≤ q) (v : Wave.valid q 
   unfold trimmed
   rw [←m]
   exact ⟨sel.paid,fun i hi => by rw [←eq i hi];exact sel.trim i hi⟩
-#print axioms quarter
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

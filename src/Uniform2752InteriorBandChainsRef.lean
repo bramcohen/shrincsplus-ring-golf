@@ -57,6 +57,5 @@ theorem short_mem {S : Finset Arc} (h : Profile.Valid S)
   rw [gap_eq h]
   exact decide_eq_true gap
 
-#print axioms short_mem
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

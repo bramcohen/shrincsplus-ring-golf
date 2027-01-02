@@ -56,8 +56,6 @@ def order : Fin k ≃ Fin k := Equiv.ofBijective (rank date)
 theorem sorted (i j : Fin k) (lt : date i < date j) : order date i < order date j :=
   (lt_iff date i j).mpr (Or.inl lt)
 
-#print axioms sorted
-#print axioms order
 end ByDate
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

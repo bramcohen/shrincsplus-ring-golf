@@ -93,7 +93,6 @@ def rootInputs (f : Upper) (pos : Place) (a : Book m) :
   | [] => ⟨[],none⟩
   | (b,c)::ls => childInputs b (branch f pos a ls 0 c) (branch f pos a ls 1 c)
 
-
 def FromBook (a : Book m) (n i : ℕ) (sel : Selection m) :=
   ∀ k : Owner m, i*2^n ≤ k.val → k.val < (i+1)*2^n → ∃ v, (sel k,v) ∈ a k
 
@@ -154,7 +153,5 @@ theorem fields_in_range (depth index : ℕ) (h : depth < (levels m).length - 1)
     Nat.pow_le_pow_right (by decide) (by omega)
   exact ⟨Nat.mod_eq_of_lt (by omega),Nat.mod_eq_of_lt (hi.trans_le t)⟩
 
-#print axioms root_picks
-#print axioms coarse_eq
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

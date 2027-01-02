@@ -83,4 +83,3 @@ theorem looseUpper {B C : WarmCore.Cube} (b : MidOK B) (c : EndOK C)
     exact add_le_add (midBound b m lq ht h false) (midBound b m lq ht h true)
   exact le_rfl
 
-#print axioms looseUpper

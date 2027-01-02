@@ -39,7 +39,6 @@ theorem nine_price (w : Path) (j : ℕ) (v : Interval) (nine : v.start-j = 9)
   exact div_le_div_of_nonneg_right (nine_raw w j v nine x nz)
     (zero_le_one.trans (Direct.surcharge_ge _))
 
-#print axioms nine_price
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

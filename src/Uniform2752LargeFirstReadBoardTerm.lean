@@ -37,7 +37,6 @@ theorem joint_term (pos : 0 ≤ β) (xs : List Arc) (a : Fin (P.len xs) → Mark
       xs a hy hide rfl m hm
   · exact support P p k j t S δ r M c labels x fallback date near b xs a hide m
 
-#print axioms joint_term
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

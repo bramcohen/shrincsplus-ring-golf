@@ -77,8 +77,5 @@ theorem retained27 (choose : Guide) {x y : ℚ}
   exact (retainedWhole _ (bucketComputedPrices choose) 27 (by norm_num : (1:ℚ) ≤ 3456)).trans
     (add_le_add (add_le_add new rest) error27)
 
-#print axioms retained26
-#print axioms retained27
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

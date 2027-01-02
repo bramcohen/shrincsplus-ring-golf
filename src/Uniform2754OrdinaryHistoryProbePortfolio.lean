@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 abbrev Portfolio := ∀ (_ : Fin 3) (_ : Fin 28) (j : Fin 44) (_ : Ticket) (b : Bool),Config j.val b
 
 def published (S : Portfolio) (j : Fin 44) : Rates := fun k i =>
@@ -44,7 +43,5 @@ def allExact : Portfolio := fun _ _ j _ b =>
     unit := by simp
     specific := fun q h => (allProbes j.val b q).mp h }
 
-#print axioms portfolioBound
-#print axioms pricedPortfolio
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

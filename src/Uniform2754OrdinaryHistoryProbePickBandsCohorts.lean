@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def live (g : H → Status) := univ.filter (fun j => (g j).live=true)
 def entered (g : H → Status) (r : H → Run) :=
   univ.filter fun j => (g j).live=false ∧ r j ≠ .dark
@@ -62,7 +61,6 @@ theorem retained (w : ℕ) (earlier : w < b) :
   obtain ⟨i,a,m,e⟩ := (mem_filter.mp p).2
   exact mem_filter.mpr ⟨mem_univ _,by rw [e];rfl,h⟩
 
-#print axioms retained
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -73,7 +71,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 theorem allActive (h : Well b g) (mem : r ∈ Wide.available u b g) :
     live (moved b g r) ∪ released b (moved b g r) = live g ∪ entered g r := by
@@ -116,7 +113,6 @@ theorem latest (h : Well b g) (mem : r ∈ Wide.available u b g) :
   change _ = (live g).card + (entered g r).card - _
   omega
 
-#print axioms latest
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -127,7 +123,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 theorem fail (j : H) (on : r j ≠ .dark)
     (dead : (g j).rate u b (r j).first = 0) (ix : Fin 11) (e : ix.val=b) (m : Mask) :
@@ -155,7 +150,6 @@ theorem restricted (old : Well b g) (ix : Fin 11) (e : ix.val=b) (m : Mask)
   exact ok (fail j (mem_filter.mp joins).2.2
     (Assignment.twoLate old.plain h (by omega) early) ix e m)
 
-#print axioms restricted
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -166,7 +160,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def layer (b age : ℕ) (g : H → Status) :=
   if age ≤ b then released (b-age) g else ∅
@@ -205,7 +198,6 @@ theorem updated (valid : Well b g) (mem : r ∈ Wide.available u b g)
     rw [layer,layer,if_neg (by omega),if_neg h,empty_sdiff]
   simp only [state,Counts.advance,late,first,second,third,latest valid mem,card_sdiff]
 
-#print axioms updated
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -216,7 +208,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 abbrev Weight := ℕ → ℕ → Counts → ℚ
 
@@ -248,7 +239,6 @@ theorem stable (K : Finset H) :
     by_cases h : j ∈ K <;> simp [Paired.rootGroup,h,Status.live]
   simp [state,layer,eq]
 
-#print axioms follows
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -259,7 +249,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 structure Certificate (u k : ℕ) (d : Fin 4) (C : RowCost H) (j : Band) (q : ℕ → ℚ) where
   value : Weight
@@ -281,7 +270,6 @@ theorem rootClaim {d : Fin 4} {C : RowCost H} {j : Band} {q : ℕ → ℚ}
   rw [stable]
   exact p.init _ (card_pos.mpr h) (card_le_univ K)
 
-#print axioms rootClaim
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

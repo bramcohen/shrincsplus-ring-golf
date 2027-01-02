@@ -53,7 +53,6 @@ theorem different_of_safe (i : I)
     exact b.different_of_fixed i ok z d hd hl a eq
   exact b.different_of_miss i ok z hit a eq
 
-#print axioms different_of_safe
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

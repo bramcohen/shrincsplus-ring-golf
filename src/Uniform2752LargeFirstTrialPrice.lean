@@ -58,6 +58,5 @@ theorem trial_tag_price (share : ℚ) (pos : 0 ≤ β)
   unfold listFee Contacts.Sieve.Small.weight
   exact prod_nonneg fun _ _ => div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-#print axioms trial_tag_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

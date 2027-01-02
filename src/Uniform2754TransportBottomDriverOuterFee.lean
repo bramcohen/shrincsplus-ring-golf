@@ -71,7 +71,6 @@ theorem residual_bound (law : ∀ e, (x e).dist = decodeLaw (dec e))
   split
   · exact le_rfl
   exact bot_le
-#print axioms residual_bound
 
 end Fresh
 end

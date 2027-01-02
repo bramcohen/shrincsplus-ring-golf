@@ -55,8 +55,6 @@ theorem histogramMean {A B : Type} [Fintype A] [Fintype B] [DecidableEq B] (g : 
   intro i hi
   rw [(mem_filter.mp hi).2]
 
-#print axioms histogramMean
-#print axioms factorCensus
 variable {B : Type} [Fintype B] [DecidableEq B]
 
 def wordMultiplicity (k : Fin 3) (x : Ticket) (j : ℕ) (code : Ticket → ℕ → B)
@@ -99,6 +97,5 @@ theorem wordAverage (k : Fin 3) (x : Ticket) (j : ℕ) (code : Ticket → ℕ �
   intro g _
   rw [avgTimes,histogramMean g (wordMultiplicity k x j code)]
 
-#print axioms wordAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

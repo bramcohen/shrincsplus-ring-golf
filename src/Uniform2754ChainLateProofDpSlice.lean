@@ -61,7 +61,6 @@ theorem slice_inside (d : Sample n j) (m : withinCell t b.cell d) (h : s.accepts
 theorem slice_off (i : Fin n) (off : i ∉ activeSet b) : s.lane t b i = b.cell.lane i :=
   if_neg off
 
-#print axioms slice_inside
 end Ranked
 end StopCover
 end

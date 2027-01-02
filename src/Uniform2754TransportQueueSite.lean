@@ -90,7 +90,6 @@ theorem half_val (b : Bool) (d : Fin 7) {i} (hi : i ∈ ((a k).low b).examined) 
   rw [slot_val _ hm]
   rfl
 
-
 theorem child_val (b c : Bool) {p} (hp : p ∈ ((a k).low b).examined) :
     value x (quarter a k b c 0) (tok (pick p c)) =
     if pick p c = pick (pick (a k).chosen b) c then x (k,.inl (b,c,0))
@@ -153,8 +152,6 @@ theorem fixed {a' : K → Accepted} (e : ∀ i, SameLoss (a i) (a' i)) :
   · exact agree ((e i).q b c d)
   · exact agree ((e i).h b d)
 
-#print axioms all_pairs
-#print axioms fixed
 end QueueSite
 end
 end Uniform2754.Menu.Transport

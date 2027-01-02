@@ -47,7 +47,6 @@ theorem safe_at_marker (i : I) (z : P) (l : Fin q) (e : Bool)
     exact Or.inr ⟨d,(forced_start (x := x) (r := r) d _ date (force rfl)).symm,
       by rw [labels,assigned_fixed,hl]⟩
 
-#print axioms safe_at_marker
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

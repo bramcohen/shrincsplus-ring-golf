@@ -60,7 +60,6 @@ theorem markerPrice (a : ↥S ↪ Fin n) (z : Scale) (zero : ∀ r, z.V r 0=0) (
   congr 1
   refine sum_congr rfl fun r _ => ?_
   rw [scheduled a (z.V r) (zero r) r]
-#print axioms markerPrice
 end AnyCut
 end Suffix
 end

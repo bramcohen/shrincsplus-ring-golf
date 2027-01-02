@@ -22,6 +22,5 @@ theorem mon_live (seen : ι → Prop) (large : ∀ i ∈ a.fixed A, seen i)
   obtain ⟨t,_,rfl⟩ := Finset.mem_image.mp h
   exact small t
 
-#print axioms mon_live
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstLists

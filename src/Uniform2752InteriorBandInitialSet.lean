@@ -38,6 +38,5 @@ theorem fixed_centers (t : A) (S : Finset Λ) :
   rw [← prod_filter,prod_const,show univ.filter (fun l => l ∉ S) = univ \ S by ext; simp,
     card_sdiff_of_subset (subset_univ S),card_univ]
 
-#print axioms fixed_centers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Boundary

@@ -72,7 +72,5 @@ theorem roster_eq
     unfold actualSet Refresh.sameSite
     rw [Nat.mul_succ]
 
-#print axioms roster_prefix
-#print axioms roster_eq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

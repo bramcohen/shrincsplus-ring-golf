@@ -53,7 +53,5 @@ theorem placed_layout (live : D.Nonempty) (hide : G → Prop)
     (fun i hi => ordinary_guard (sites.ordinary i hi) sites.dates _ δ (sites.shift i hi))
     blocked
 
-#print axioms placed_valid
-#print axioms placed_layout
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -61,7 +61,5 @@ theorem firstDispatch (S : Source k q) (c : Case) (l : Ledger) (phys : PhysicalR
     (Dated.ageMix _ q s.2.2.1.val (l.menu fi.f) w.v0 w.xs w.row w.H0 w.H
       w.noEnd w.ages offered w.v y (fun d => w.pos d y)) (by unfold scale; positivity))
 
-#print axioms ledgerActive
-#print axioms firstDispatch
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

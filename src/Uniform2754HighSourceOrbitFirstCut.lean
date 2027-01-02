@@ -42,7 +42,6 @@ theorem cutWord (k : Fin 3) {Q : Ticket → Prop} (B : ℕ) (bs : List Bool)
     norm_num] at z
   rw [div_right_comm,le_div_iff₀ (by positivity)]
   simpa only [mul_one_div] using z
-#print axioms cutWord
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

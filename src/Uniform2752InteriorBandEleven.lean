@@ -64,6 +64,4 @@ theorem one_old (h : Minimal S) (sub : S ⊆ donors) (hit : ∀ x ∈ S, Hit 11 
   by_contra ne
   exact (le_total (lo x) (lo y)).elim (bad x y hx hy a b ne) (bad y x hy hx b a (Ne.symm ne))
 
-#print axioms at_most_two
-#print axioms one_old
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

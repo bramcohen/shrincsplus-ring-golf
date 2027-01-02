@@ -53,6 +53,5 @@ theorem cut_diff (P Q : Prop) (first : Bool) (a b : ℚ)
   · simp only [hp,if_false] at hi
     simp [lo,hi]
 
-#print axioms filter_cost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

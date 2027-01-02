@@ -79,8 +79,6 @@ theorem certify (done : Delivered c ss Q sk oracle U d V)
   have bound := outputs_paid c ss U d p y h
   rw [surv,sub_self] at bound
   exact ne_of_lt (lt_of_le_of_lt bound zero_lt_one)
-#print axioms finish
-#print axioms certify
 end Services
 namespace Services
 variable {sz : Sizes} (c : Common sz) (ss : Place → Spec sz) (Q : ℕ)
@@ -110,7 +108,6 @@ theorem clean (cp : Coupled c ss U d V) (ok : Passed c ss Q sk oracle V)
     rw [e,sub_zero] at small
     exact (not_le.mpr small (le_add_of_nonneg_left (low_input c ss Q U d b))).elim
   exact e
-#print axioms clean
 end Services
 end Joint
 end Outer

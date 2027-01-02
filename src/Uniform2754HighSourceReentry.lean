@@ -70,6 +70,5 @@ theorem shapeIff (k : Fin 3) (b : Bucket n)
   rw [late,site]
   rw [late] at v
   exact v
-#print axioms shapeIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

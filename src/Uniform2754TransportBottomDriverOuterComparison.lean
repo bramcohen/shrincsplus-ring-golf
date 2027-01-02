@@ -50,7 +50,6 @@ theorem compare (n : K → Coin E Q → ℕ) (amount gap raw : K → ℝ≥0∞)
         (fun i => (basisAt f p k i.1.1).game) := funext fun i => ((p k i.1.1).rare_game (f k) ns h).symm
     rw [eq]
     exact groupsOf _ _ _ _ (.inl rfl) w _ (rare k ns h)
-#print axioms compare
 
 end Physical
 end

@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -146,8 +141,6 @@ theorem advance (v : ℕ → Ticket) (hx : Rep q x w) :
       rw [show (s+1)*(q+1)+j=s*(q+1)+j+(q+1) by ring,coeff_mul_X_pow,b _ _ _ _ (by omega) hj,
         if_neg (show s+1 ≠ 0 by omega),Nat.succ_sub_one]
 
-#print axioms advance
-
 abbrev Pass := Stream → Stream
 
 def Correct (q : ℕ) (f : NOp) (g : Pass) := ∀ x w, Rep q x w → Rep q (f x) (g w)
@@ -225,8 +218,6 @@ theorem wordLayerOk (J due : Fin 4 → ℕ) (rule : Rules) (n : ℕ)
     exact programOk (basket (J i) C (rule i) M)
       (V:=fun h => V (supportedAt (J i) C h)) (W:=fun h => W (supportedAt (J i) C h))
       (fun _ => hv _) ih n (Draws.ceiling (J i) C) (due i)
-
-#print axioms wordLayerOk
 
 def earlyPass (L q : ℕ) (big : Bool) (A : Finset Wide.Ticket) : Pass :=
   if A.Nonempty then transfer L (advanceCost q big (menu A earlyUnit)) else fun _ => 0
@@ -322,9 +313,6 @@ theorem backOk (L q h : ℕ) (v : Mask) (big : Bool) :
     simp only [if_neg g]
     exact T
 
-#print axioms frontOk
-#print axioms backOk
-
 def radix (n : ℕ) := 2^(64*n+32)
 def pull (w : Stream) (n s j : ℕ) :=
   _root_.Uniform2754.Small.Packed.limb (radix n) (w n (radix n)) (s*(n+1)+j)
@@ -339,5 +327,3 @@ theorem backRead (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
     finalRows q h m big n s j = pull (back n q h m big) n s j :=
   (read (backOk n q h m big) _ n s j le_rfl hs hj fit).symm
 
-#print axioms frontRead
-#print axioms backRead

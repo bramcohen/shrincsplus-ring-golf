@@ -73,6 +73,5 @@ theorem residual_split (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x) (D : Finset ι) :
   rw [← sum_fiberwise_of_maps_to map]
   exact sum_le_sum fun W hW => split_fiber h a1 (mem_powerset.mp hW)
 
-#print axioms residual_split
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

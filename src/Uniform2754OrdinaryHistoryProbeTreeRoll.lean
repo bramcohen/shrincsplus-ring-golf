@@ -67,7 +67,6 @@ theorem rollEq (t r : ℕ) (K : Finset Probe → ℚ → ℚ)
   intro i hi
   exact congrArg (fun z => weight k i * z)
     (h x hx k i (Nat.le_of_lt_succ (mem_range.mp hi)) (Nat.le_of_lt_succ (mem_range.mp hk)))
-#print axioms rollEq
 end Tree
 end Seam
 end

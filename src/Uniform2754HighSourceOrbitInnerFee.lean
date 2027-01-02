@@ -33,7 +33,5 @@ theorem reused {i : I} (small : d.val ≤ 2) (old : exposed (a i) w s d)
       omega
     exact (zeroNotExposed m quiet old).elim
   omega
-#print axioms firstFree
-#print axioms reused
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

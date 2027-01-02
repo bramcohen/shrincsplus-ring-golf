@@ -32,7 +32,6 @@ theorem flags_schedule (plan : admissibleStops k x y a r) (d : Fin j)
   rw [Fin.val_castSucc,forming_iff plan d]
   exact act
 
-#print axioms flags_schedule
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

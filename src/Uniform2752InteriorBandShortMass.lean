@@ -49,6 +49,5 @@ theorem short_mass (d : Menu) (valid : ∀ S ∈ d.sets, S ⊆ arcs)
     exact sum_congr rfl fun R _ => sum_comm]
   exact sum_le_sum fun k hk => one_bin A sub k (v k) (pos k hk) n
 
-#print axioms short_mass
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

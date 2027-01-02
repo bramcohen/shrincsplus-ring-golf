@@ -41,6 +41,5 @@ theorem reference_cover (j : ℕ) (hj : j ≤ 27) (hq : Fintype.card H ≤ 28)
   a.physical j hj joined unseen K known ha eq _ (required_le K hq valid)
     legal cells den incl seen large small
 
-#print axioms reference_cover
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstLists

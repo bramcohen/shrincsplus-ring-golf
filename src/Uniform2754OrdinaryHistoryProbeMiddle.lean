@@ -36,7 +36,6 @@ theorem split (w : A → ℚ) (v : B → ℚ) (X : A → H → ℚ) (Y : B → H
   simp only [side,mul_sum,sum_mul]
   rw [sum_comm]
 
-#print axioms split
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

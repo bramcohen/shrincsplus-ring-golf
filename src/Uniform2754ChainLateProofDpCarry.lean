@@ -48,6 +48,5 @@ theorem carry_cover (stop : ℕ) (fee : ℕ → D → ℚ) (mass : D → ℚ)
       rw [←mul_sum]
       exact mul_le_mul_of_nonneg_left (ih c.1) (nn c hc)
 
-#print axioms carry_cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

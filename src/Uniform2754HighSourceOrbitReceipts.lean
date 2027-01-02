@@ -51,6 +51,5 @@ theorem receipt (D : Demands u C n) (h : charged u p C D) (x : Bucket 3)
     (avgMono (covered s)).trans (invoiceBound u p C D h x s)
   rw [←reserves u p C x age]
   exact add_le_add (z .full) (add_le_add (z .left) (z .right))
-#print axioms receipt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

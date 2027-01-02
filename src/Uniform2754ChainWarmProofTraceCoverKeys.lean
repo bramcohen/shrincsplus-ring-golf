@@ -90,4 +90,3 @@ theorem advanceBound {q u cap k p d : ℕ} (hd : 0 < d)
   apply checkEntry q cap b a W u p d hd ha A B r
   exact ok b.live (by omega) b.one (by omega) b.two (by omega) b.markOne a.one b.markTwo a.two
 
-#print axioms advanceBound

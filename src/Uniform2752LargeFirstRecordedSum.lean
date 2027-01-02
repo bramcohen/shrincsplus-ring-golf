@@ -63,8 +63,5 @@ theorem allowance_of_names (h : p.nameBudget k q j t n r c front w labels) :
   rw [name_sum]
   exact (le_div_iff₀ (p.power_pos k t r c y)).mp (h y hy)
 
-#print axioms power_pos
-#print axioms name_sum
-#print axioms allowance_of_names
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

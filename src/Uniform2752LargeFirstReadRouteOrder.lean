@@ -41,5 +41,4 @@ theorem Enumerated.canonical {xs : List Arc} (h : Enumerated xs) :
 theorem Enumerated.distinct {xs : List Arc} (h : Enumerated xs) : xs.Nodup :=
   h.increasing.imp (fun {x y} h e => by subst y; exact lt_irrefl _ h.1)
 
-#print axioms Enumerated.canonical
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

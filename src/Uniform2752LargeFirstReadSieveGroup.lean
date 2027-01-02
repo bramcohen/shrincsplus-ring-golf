@@ -39,7 +39,6 @@ theorem small_group (q : ℕ) (xs : List Arc) (r : ℕ) (w : Y → ℚ)
   exact small_weighted w edge w0 e0 F (gaps xs.toFinset).card
     (fun j => u (headOrder V j).val) freeCap namedCap _ nn _
 
-#print axioms small_group
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

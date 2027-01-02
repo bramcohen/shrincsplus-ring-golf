@@ -36,6 +36,5 @@ theorem omitStep (hu : Width u) (h : domain b g) (un : unique g) (hq : Fintype.c
   have pp := mul_nonneg hB (errPos (k:=k) hz)
   cases i <;> norm_num <;> linarith
 
-#print axioms omitStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

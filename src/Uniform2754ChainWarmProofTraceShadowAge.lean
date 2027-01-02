@@ -62,9 +62,6 @@ theorem normalize (z : AgeTerm) (q : ℕ) (a b : ℚ) (ha : a ≠ 0)
   field_simp
 
 end AgeTerm
-#print axioms AgeTerm.eval_edge
-#print axioms AgeTerm.normalize
-#print axioms AgeTerm.gap
 
 /-- The root occupies offset zero. D includes the digit, the fixed scale and
 any q-independent eligibility mask. -/
@@ -95,5 +92,4 @@ theorem eval_rootK (N q m u : ℕ) (hu : 1 < u) (D : ℚ) :
   · simp [Nat.choose_eq_zero_of_lt (not_le.mp hm),
       Nat.descFactorial_eq_zero_iff_lt.mpr (not_le.mp hm)]
 
-#print axioms eval_rootK
 end WarmCore.Intake.Shadow

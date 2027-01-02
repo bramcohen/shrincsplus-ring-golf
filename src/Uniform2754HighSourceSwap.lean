@@ -52,7 +52,5 @@ theorem copyDigit {a y : Ticket} (q : holds t cut y a) (j : ℕ) (le : cut≤j/4
       q.2.1 ⟨j/4,u⟩ le
     rw [w]
   rfl
-#print axioms paySwap
-#print axioms copyDigit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

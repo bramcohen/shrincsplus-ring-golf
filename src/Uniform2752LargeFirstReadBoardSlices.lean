@@ -55,7 +55,6 @@ theorem marker_cover (hy : y ∈ D) (nd : y.1.Nodup)
     obtain ⟨a,rfl⟩ := small_onto y i
     exact mem_union_left _ (mem_union_right _ (mem_image.mpr ⟨a,mem_univ _,rfl⟩))
 
-#print axioms marker_cover
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

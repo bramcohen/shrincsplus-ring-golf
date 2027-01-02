@@ -96,7 +96,5 @@ theorem encode_history (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : Ti
   exact ⟨E,inj,fun w z => ⟨(he w z).1,(he w z).2.1,(he w z).2.2.2⟩⟩
 
 end Tariff
-#print axioms Tariff.encode_history_mask
-#print axioms Tariff.encode_history
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

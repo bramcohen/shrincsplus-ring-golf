@@ -80,4 +80,3 @@ theorem rankTable {unit d scale : ℕ} (P : Shelf) (u p k q : ℕ) (K : PolicyRo
     (priceRound _ _ _ (by positivity) hi _ (fun j _ => nn _)).1
     (priceRound _ _ _ (by positivity) hi _ (fun j _ => nn _)).1
 
-#print axioms rankTable

@@ -34,8 +34,6 @@ theorem ten_three (m : Minimal S) (sub : S ⊆ Direct.early) (hit : ∀ x ∈ S,
   simp only [double_raw,sum_add_distrib,← mul_sum,sum_const,nsmul_eq_mul]
   linarith
 
-#print axioms ten_any
-#print axioms ten_three
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

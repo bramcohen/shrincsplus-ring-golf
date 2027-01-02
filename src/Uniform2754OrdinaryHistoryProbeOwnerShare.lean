@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 def earlyShared (x : Owners D E F N W) : Finset D :=
   univ.filter fun d => ∃ e,x.2.1 e=x.1 d
 
@@ -50,8 +49,6 @@ theorem fullRows (r : ℕ) :
   rw [rows,rows,mem_filter,mem_filter]
   simp only [mem_univ,h,true_and,and_comm]
 
-#print axioms earlyCount
-#print axioms fullRows
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

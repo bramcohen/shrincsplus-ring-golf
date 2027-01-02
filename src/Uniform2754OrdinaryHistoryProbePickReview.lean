@@ -16,8 +16,6 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
-
 open PhysicalRanks
 variable {X : Type} [DecidableEq X]
     (q z : ℕ) (d : Fin 4) (r : H → Choice) (b : H → Run)
@@ -63,7 +61,6 @@ theorem rawBound (y : Option H) (V : Finset H) (score : H → ℕ)
   exact shelf p w _ P sub E.choices G.choices E.low G.low
     (fun a => Wide.finalValue w (p ∘ a)) (fun a => Wide.finalNN w (p ∘ a))
 
-#print axioms rawBound
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -67,8 +67,5 @@ theorem scoreDiv (hn : 3≤n) (P : Joint.Grid) :
   apply sum_congr rfl
   intro a _
   rw [←mul_assoc,mul_div_cancel₀ _ l.ne']
-#print axioms invoicesEq
-#print axioms normalizeFees
-#print axioms scoreDiv
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

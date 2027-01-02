@@ -60,7 +60,5 @@ theorem weight_sum (G : Finset ℤ) : ∑ x, weight G x ≤ 3 * G.card := by
   rw [Fintype.sum_prod_type]
   simpa using sum_le_sum (s := univ) (fun i _ => one i)
 
-#print axioms width
-#print axioms weight_sum
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

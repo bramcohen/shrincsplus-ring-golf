@@ -38,8 +38,6 @@ theorem rowLE {n charge cost D z w : ℕ} (hd : 0 < D)
   rw [Nat.add_mul _ w (unitSize n)]
   exact Nat.add_le_add ((ceilLE (x := (charge+12)*D) hu).mp le_rfl) hc
 
-#print axioms rowLE
-
 theorem nextSame (n b : ℕ) (Q : Page) (age : ℕ) (w : Window) (j : ℕ) (o : Bool) (s : ℕ) :
     next n b Q age w j o 2 s = next n b Q age w j o 1 s := by
   simp only [next, shift, show Badges.raise 2 = Badges.raise 1 by rfl]
@@ -71,8 +69,5 @@ theorem resultLE (u n : ℕ) (A : ℕ → Deck) (I : ℕ → Page) (z : ℕ → 
   rw [Nat.mul_assoc _ (z k)]
   exact Nat.mul_le_mul_left _ (roots k (Nat.le_of_lt_succ (mem_range.mp hk)))
 
-#print axioms fineLE
-#print axioms poolLE
-#print axioms resultLE
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

@@ -52,6 +52,5 @@ theorem separate {x : D → Label} {u : Slice D I S} {y : D → Label}
   apply ne
   rw [←ha i hi,←hb j hj,e]
 
-#print axioms separate
 end
 end Uniform2754.Menu.Transport.Slice

@@ -72,8 +72,5 @@ theorem known_data : Known preassigned :=
 theorem known_use {B : Type} (f : EnvironmentData → B) : Known (f ∘ preassigned) :=
   fun T U h => congrArg f (known_data T U h)
 
-#print axioms known_data
-#print axioms known_indexed
-#print axioms region_outside
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom

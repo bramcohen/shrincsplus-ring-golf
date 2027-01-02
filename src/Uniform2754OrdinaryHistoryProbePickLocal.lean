@@ -49,7 +49,6 @@ theorem clipBox {X : Type} (p : X → Path) (L : H → Finset X) (w : Path)
   unfold Wide.pairBox
   rw [a,c]
 
-#print axioms clipBox
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

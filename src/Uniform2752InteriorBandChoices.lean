@@ -38,6 +38,5 @@ theorem choices_bound (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x)
   rw [prod_ite_mem,univ_inter]
   exact prod_le_prod (fun y _ => sum_nonneg fun x _ => reduced_nonneg h a1 y _) cap
 
-#print axioms choices_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

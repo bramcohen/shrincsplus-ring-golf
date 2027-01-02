@@ -83,7 +83,6 @@ theorem realize (x : D ↪ N) (y : E ↪ N) (z : F ↪ W)
   rfl
 end
 
-
 omit [DecidableEq D] [DecidableEq F] in
 theorem overlapBound (U : Finset D) (r : ℕ)
     (s : Finset ((D ↪ N) × (E ↪ N) × (F ↪ W)))
@@ -111,8 +110,5 @@ theorem overlapBound (U : Finset D) (r : ℕ)
     (Prod.ext (Function.Embedding.ext fun i => congrFun k.2.1 i)
       (Function.Embedding.ext fun i => congrFun k.2.2 i)))
 
-#print axioms overlapBound
-#print axioms layoutCount
-#print axioms realize
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated.Overlap

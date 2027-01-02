@@ -62,7 +62,6 @@ theorem rollCongr (t r : ℕ) (K G : Finset Probe → ℚ → ℚ)
 def reduce (r : ℕ) (K : Finset Probe → ℚ → ℚ) : List ℕ → Finset Probe → ℚ → ℚ
   | [],U,b => K U b
   | t::L,U,b => roll t r fun V d => reduce r K L (U ∪ V) (b+d)
-#print axioms rollCongr
 end Tree
 end Seam
 end

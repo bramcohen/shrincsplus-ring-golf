@@ -76,6 +76,5 @@ theorem marked_le (v g : Y → ℚ) (normal : ℚ) (ls : List (Marked Y)) (first
   cases first <;> simp only [term,if_true,Bool.false_eq_true,if_false,crossed_eq,
     mul_sub,sum_sub_distrib,exact_flag,sub_zero]
 
-#print axioms marked_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

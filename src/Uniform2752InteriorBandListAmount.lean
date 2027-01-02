@@ -37,6 +37,5 @@ theorem list_bound (a : M.Assignment I b Λ) (fallback : Λ) {H : ρ → ℚ} {P
     simp only [Assignment.encode,dif_pos hc,hi] at e
     exact e
 
-#print axioms list_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Rules

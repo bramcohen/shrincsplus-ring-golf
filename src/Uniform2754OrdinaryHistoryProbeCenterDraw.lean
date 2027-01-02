@@ -59,7 +59,6 @@ theorem spinBound (low : ∀ i,0 ≤ v i) (L : List (Blend I p w)) (U : Finset P
     rcases List.mem_cons.mp hx with rfl|m
     · exact False.elim (u t)
     exact ⟨x,m,t⟩
-#print axioms spinBound
 end Blend
 end Seam
 end

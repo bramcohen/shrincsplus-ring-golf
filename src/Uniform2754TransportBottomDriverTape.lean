@@ -72,7 +72,6 @@ theorem prefix_eq (i : Fin n) (z : Answer) (j : ℕ) (h : j ≤ i.val) :
     cases r <;> simp only [Service.machine,Service.next,b,c,install,taped,dif_pos hj,
       Function.update_of_ne ne]
 
-#print axioms prefix_eq
 end
 end Uniform2754.Compiler.Tape
 

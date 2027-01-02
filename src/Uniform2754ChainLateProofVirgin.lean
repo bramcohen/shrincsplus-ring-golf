@@ -74,7 +74,6 @@ theorem virginBound (ht : t ≤ 46) (x : Ticket) (s : Site) (dist : ℕ)
     simp only [probability,Masks.ind,if_neg (none _),avgConst,le_refl]
   next => exact offRate k ht _ s
 
-#print axioms virginBound
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

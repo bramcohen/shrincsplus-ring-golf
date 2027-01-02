@@ -50,7 +50,6 @@ theorem crowd_inj : Set.InjOn (tickets (n:=n) (j:=j)) (↑(crowd k p coarse b)) 
     · exact (last_entries k p coarse b d hd).2.trans (last_entries k p coarse b e he).2.symm
     · exact ((mem_filter.mp hd).2.1.2.2 t h).trans ((mem_filter.mp he).2.1.2.2 t h).symm
 
-#print axioms crowd_inj
 end Ranked
 end StopCover
 end

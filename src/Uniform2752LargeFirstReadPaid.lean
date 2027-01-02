@@ -49,7 +49,6 @@ theorem rates (adm : FirstCover.admissible k q m t) (live : D.Nonempty)
   exact le_trans (div_le_div_of_nonneg_right
     (add_le_add le_rfl (b.credit_le D h a g i hi m adm hg)) (Retained.Prefix.scale_pos _).le) bound
 
-#print axioms rates
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

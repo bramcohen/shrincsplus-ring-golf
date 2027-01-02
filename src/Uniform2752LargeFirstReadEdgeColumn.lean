@@ -38,7 +38,6 @@ theorem first_column (w : Path) (j : ℕ) (v : Interval) (i x : ℕ)
   simpa only [Nat.cast_sub (show 1 ≤ (2:ℕ)^(10-d) from one_le_pow₀ (by decide)),
     Nat.cast_pow,Nat.cast_ofNat,Nat.cast_one] using le
 
-#print axioms first_column
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

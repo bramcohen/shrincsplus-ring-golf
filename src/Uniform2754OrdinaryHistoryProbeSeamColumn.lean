@@ -45,7 +45,6 @@ theorem columnCap (h : Law p w U A) (front : frontier w n y) (b : Fin (8-n) → 
     exact singleStep e
   rw [show 8-n=0 by omega,pow_zero,mul_one]
   exact sparseCount (h.point 8 le_rfl _ (Or.inl rfl) _ sub ⟨v,hv⟩ same)
-#print axioms columnCap
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

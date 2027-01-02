@@ -61,8 +61,5 @@ theorem rowsAtStrings
   obtain ⟨A,fin,Z,⟨d⟩⟩ := data v live
   exact ⟨A,fin,Finset (Fin q) × Z,⟨d.rows live⟩⟩
 
-#print axioms TokenSlice.weaken
-#print axioms StringData.rows
-#print axioms rowsAtStrings
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

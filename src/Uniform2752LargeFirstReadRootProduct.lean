@@ -39,6 +39,5 @@ theorem integrate_product (E : X → X → Prop) (is : List (Unit ⊕ I))
   rw [combined_fibre,Fintype.prod_sum_type]
   simp [rootAt,one,many]
 
-#print axioms integrate_product
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

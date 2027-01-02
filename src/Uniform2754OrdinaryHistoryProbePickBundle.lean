@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 def uniformRank (_ : Vector11) : ℚ := 1 / Fintype.card Vector11
 
@@ -66,7 +65,6 @@ theorem uniformAtoms (T : H → Finset X)
     (mem_product.mp (mem_product.mp (Fintype.mem_piFinset.mp hy j)).1).1,
       mem_product.mpr ⟨mem_univ _,mem_univ _⟩⟩
 
-#print axioms uniformAtoms
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

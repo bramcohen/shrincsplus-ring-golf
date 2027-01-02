@@ -49,7 +49,6 @@ theorem Listed.paid (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col xs)
   rw [eq] at result
   exact result
 
-#print axioms Listed.paid
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

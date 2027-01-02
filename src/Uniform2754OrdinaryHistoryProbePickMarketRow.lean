@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -52,7 +50,6 @@ theorem realized :
     uniformRank (fun _ => by unfold uniformRank;positivity) a.centers a.labels order
     a.noncenter a.exhaustive (fun _ => 1) (fun _ => zero_le_one) (fun _ => 1) (by simp)
 
-#print axioms realized
 end BatchData
 end Seam.Pool
 end

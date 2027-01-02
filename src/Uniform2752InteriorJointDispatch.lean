@@ -70,6 +70,5 @@ theorem dispatchDate (S : Source k q) (c : Case) (a : Dated.Data) (m : ℕ → D
     rw [Dated.filledLabels,shape]
     exact labelsNodup b
 
-#print axioms dispatchDate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

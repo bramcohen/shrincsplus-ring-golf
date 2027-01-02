@@ -30,6 +30,5 @@ theorem expand [Fintype ι] (b : ι → ℚ) :
   obtain ⟨y,mem,no⟩ := Finset.not_subset.mp (mt mem_powerset.mpr out)
   rw [prod_eq_zero mem (show s.charge y = 0 from if_neg no),zero_mul,mul_zero]
 
-#print axioms expand
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Plan.Sources

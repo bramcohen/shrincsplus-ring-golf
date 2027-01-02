@@ -77,8 +77,5 @@ theorem paid_exit (w : Path) (j : ℕ) (M : Fin 11 → Miss) (xs : List Arc) (ex
   simp only [routeDates,paidDates,mem_filter,ne_eq,selected_free_iff]
 
 end Refresh
-#print axioms Refresh.route_live
-#print axioms Refresh.byRoute_labels
-#print axioms Refresh.paid_exit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

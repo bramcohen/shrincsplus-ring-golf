@@ -69,6 +69,5 @@ theorem dates_le (lo : 29 ≤ q) (hi : q ≤ 45) (k : Fin 3) (J : Finset ℕ)
   · rw [if_neg h]
     exact unsupported _ _ _ _ _ h
 
-#print axioms dates_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -67,7 +67,6 @@ theorem initial (w : Path) : activeAt w 36=univ := by
   apply Int.ofNat_inj.mp
   push_cast
   omega
-#print axioms initial
 end Rim
 end Seam
 end

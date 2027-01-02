@@ -37,6 +37,5 @@ theorem allowance_of_reads (h : p.readBudget k q j t n r c front w labels) :
   rw [mul_left_comm _ front,← mul_assoc (Fintype.card (Pads t c) : ℚ),← moves_price]
   ac_rfl
 
-#print axioms allowance_of_reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

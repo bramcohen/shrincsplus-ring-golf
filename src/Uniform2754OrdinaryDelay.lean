@@ -236,8 +236,5 @@ theorem InteriorClub.sleep (h : InteriorClub p w U i j M) (lo : 28 ≤ i) (hi : 
 theorem InteriorClub.restrict (h : InteriorClub p w U i j M) (sub : V ⊆ U) : InteriorClub p w V i j M :=
   ⟨h.first,h.width,h.low,fun a ha => h.hit a (sub ha),fun _ s => h.one _ (s.trans sub)⟩
 end
-#print axioms InteriorClub.ticket
-#print axioms InteriorClub.cross
-#print axioms windowInteriorClub
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Full2754.Positive

@@ -46,6 +46,5 @@ theorem average_flag (q : Query) :
   have h := raw_flag w a q
   rw [div_eq_mul_inv,mul_comm,mul_sum] at h
   exact h
-#print axioms average_flag
 end
 end Uniform2754.Compiler.Tape

@@ -55,7 +55,6 @@ theorem productDraw (v : Vector11 → ℚ) (a : Fin n → BidRow I p w q)
     intro y _
     simp only [Fin.prod_univ_succ,List.ofFn_succ,Fin.cons_zero,Fin.cons_succ,mul_assoc]
 
-#print axioms productDraw
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

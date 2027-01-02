@@ -81,7 +81,5 @@ theorem supply_same (y : View (K × Coord)) (o : Output K) (seen : examined a o)
   · rfl
   exact same_loss a c m o seen mid (by assumption)
 
-#print axioms mid_keys
-#print axioms supply_same
 end
 end Uniform2754.Compiler

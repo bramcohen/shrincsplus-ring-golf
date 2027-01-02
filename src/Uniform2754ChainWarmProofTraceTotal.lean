@@ -60,5 +60,3 @@ theorem capped (now : Current) {E : LossDeck} (due : Due guide E)
     (∑ i : Fin 26,retainedAt i) ≤ z + dutyPrice E + 123/1000 :=
   (invoice now due K).trans (add_le_add (add_le_add check le_rfl) le_rfl)
 
-#print axioms invoice
-#print axioms capped

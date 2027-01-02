@@ -81,6 +81,5 @@ theorem screened_loss (i : Fin n) (surv : Tape n → ℚ) (nn : ∀ t, 0 ≤ sur
     (active_loss i w a masked nn' stable _ (fun t => predict w a u draw s pg (gate w) t i))
     (Nat.cast_nonneg _)
 
-#print axioms screened_loss
 end
 end Uniform2754.Compiler.Tape

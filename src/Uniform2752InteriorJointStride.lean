@@ -45,6 +45,4 @@ theorem seedFits (K : Consts) (M : MaskIn) (v : Profile)
   rw [← Nat.pow_two]
   exact Nat.pow_le_pow_right hb (by omega)
 
-#print axioms volumeFits
-#print axioms seedFits
 end Uniform2752InteriorBandCore.Exact

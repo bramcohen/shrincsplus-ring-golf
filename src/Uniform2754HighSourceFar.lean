@@ -34,6 +34,5 @@ theorem earlyFar {i j : ℕ} {z : Cover.Tile} (lo : j ≤ i) (early : i+1+z.1-j 
     cases d : (Event.path k x).dir i <;>
     simp [d,size] at hit r c w
   all_goals omega
-#print axioms earlyFar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

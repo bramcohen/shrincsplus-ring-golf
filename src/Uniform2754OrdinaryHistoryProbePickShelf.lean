@@ -46,7 +46,6 @@ theorem shelf (p : X → Path) (w : Path) (L : H → Finset X)
   exact Fintype.mem_piFinset.mpr (fun j => mem_filter.mpr
     ⟨Fintype.mem_piFinset.mp (sub h) j,a j,b j⟩)
 
-#print axioms shelf
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

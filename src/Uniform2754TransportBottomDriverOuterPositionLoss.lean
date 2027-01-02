@@ -58,7 +58,6 @@ theorem loss_covered (r : P → Table) :
     change 1 ≤ if failure (fixed z blank p r) (r p) then (1:ℚ) else 0
     rw [if_pos fail]
   exact sum_nonneg (fun p _ => nn p)
-#print axioms loss_covered
 end Joint
 end Outer
 end

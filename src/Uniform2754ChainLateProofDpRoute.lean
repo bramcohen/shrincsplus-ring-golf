@@ -55,8 +55,6 @@ theorem idle_reason (plan : admissibleStops k x y a r) (d : Fin j)
     rw [idle.1] at mem
     exact notMem_empty _ mem
 
-#print axioms takes_some
-#print axioms idle_reason
 end Ranked
 end StopCover
 end

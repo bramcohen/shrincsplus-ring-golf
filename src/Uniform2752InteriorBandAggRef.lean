@@ -48,6 +48,5 @@ theorem aggregate (m b g c : ℕ) (A : Finset Key)
   rw [a,z]
   exact (if_pos (show eta (tags v).1 (tags v).2.1 = b ∧ 7*(tags v).2.2 + (tags v).2.1 = c from ⟨h,k⟩)).symm
 
-#print axioms aggregate
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

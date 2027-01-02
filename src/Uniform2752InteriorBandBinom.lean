@@ -35,7 +35,4 @@ theorem first_counts (xs : List ℕ) :
       List.length_cons,List.replicate_succ]
     exact ⟨_,rfl⟩
 
-#print axioms exact_binom
-#print axioms take_counts
-#print axioms first_counts
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Parts

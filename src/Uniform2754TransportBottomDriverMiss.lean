@@ -80,6 +80,5 @@ theorem miss_bound :
   apply Nat.cast_le.mpr
   exact filtered _ _ _ (miss_incident m pos key policy fuel again fs pg sk oracle tp adv Q setup)
 
-#print axioms miss_bound
 end
 end Uniform2754.Compiler

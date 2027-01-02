@@ -62,7 +62,5 @@ theorem exit_price (d : Fin 6) (exit : Bool)
   intro xs hx tag m hm a ha
   exact near_bound P p k j t S δ r M d exit y fallback b xs m a T early (en xs hx) tag hm ha adm
 
-#print axioms normal_price
-#print axioms exit_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -51,6 +51,5 @@ def Rule.every {α : Type} (s : List α) (f : α → Bucket n → Prop)
 def Rule.some {α : Type} [Fintype α] (f : α → Bucket n → Prop)
     (w : ∀ a, Rule (f a)) : Rule (fun b => ∃ a, f a b) :=
   (Rule.every univ.toList (fun a b => ¬f a b) (fun a => (w a).flip)).flip.applyIff (by simp)
-#print axioms Rule.some
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

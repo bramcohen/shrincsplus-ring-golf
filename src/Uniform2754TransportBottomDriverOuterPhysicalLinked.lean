@@ -48,13 +48,10 @@ def linked (b : FibTab) := ((connect z b).machine (Q-2) U).driver U Q d
 set_option maxRecDepth 1100
 set_option backward.isDefEq.respectTransparency true
 
-
 theorem proj_eq (c : Channel sz D) (u : D → _root_.Uniform2754.Menu.Label) (pg : Raw sz Bool) :
     c.proj u frame pg = c.project u pg := by
   unfold Channel.proj Channel.project
   rfl
-
-#print axioms proj_eq
 
 end Fresh
 end

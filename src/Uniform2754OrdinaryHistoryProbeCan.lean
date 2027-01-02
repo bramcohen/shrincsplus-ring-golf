@@ -59,7 +59,6 @@ theorem canFind (q : Atom) (e : allowedAtom q) :
     exact ⟨.ask i ⟨q,e⟩ y z,fun x => by rw [outcome]⟩
   exact (canAll _ (fun i => (h i).neg)).neg.translate (fun x => by simp [found])
 
-#print axioms canFind
 end Observe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

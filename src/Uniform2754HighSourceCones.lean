@@ -43,6 +43,5 @@ theorem fullPrices (hi : i<44) :
   funext y
   exact congrArg₂ (· + ·) (wholeRule k n y i h hi).pass.total
     (partialRule k n y i h hi).pass.total
-#print axioms fullPrices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

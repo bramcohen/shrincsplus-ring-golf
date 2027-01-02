@@ -73,7 +73,5 @@ theorem history_selected (reads : w.Reads (w.menus b T d g) (w.summary b T d g a
     rw [half_val _ _ _ _ _ hi,Site.rename,if_pos rfl] at r
     exact r
 
-#print axioms history_selected
-#print axioms history_excluded
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

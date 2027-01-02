@@ -67,8 +67,6 @@ theorem inBand_iff_blocks {k : Fin 3} {exits : Fin 9 → ℕ} :
   rw [InBand, adjusted_le, lt_iff_not_ge, adjusted_le, not_forall]
   simp only [not_le]
 
-#print axioms inBand_iff_blocks
-
 abbrev Case := Bool × ℕ × ℕ
 
 structure PathKey where
@@ -124,8 +122,5 @@ theorem schedule_sum (plan : Plan) (hq : 0 < q) {paths : Finset ι}
   intro b hb ne
   exact if_neg fun matchB => ne (unique b ⟨hb,matchB⟩)
 
-#print axioms PathKey.unique
-#print axioms schedule_nonneg
-#print axioms schedule_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

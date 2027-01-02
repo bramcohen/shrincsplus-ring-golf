@@ -65,7 +65,6 @@ theorem PricesAt.combine (a : PricesAt A X S K) (b : PricesAt B Y S P)
   intro y hy
   exact h _ (respectsPair (respectsExpand hx subset_union_left) (respectsExpand hy subset_union_right))
 
-#print axioms PricesAt.combine
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -14,7 +14,6 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 theorem cohort (hu : Width u) (h : regularSend g) (un : Paired.History2754Arrival.unique g)
     (S : Finset H) (w : ℕ) (release : ∀ j ∈ S,∃ t r m,g j = .released w t r m)
     (i : H → ℕ) (d : ℕ) :
@@ -40,7 +39,6 @@ theorem cohort (hu : Width u) (h : regularSend g) (un : Paired.History2754Arriva
   have hj := (mem_filter.mp tj).1
   exact (newRate (b:=b) hu h S hj (off j hj) (i j)).trans (by split <;> norm_num)
 
-#print axioms cohort
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

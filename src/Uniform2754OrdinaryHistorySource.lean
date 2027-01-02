@@ -74,7 +74,5 @@ theorem headFamily (h : valid a c) (l : legal d bit y) (lo : age ≤ d) (limit :
   exact sparseMono p (exactHead h l i old sub start stop limit) (Subset.refl _)
     (mul_le_mul_of_nonneg_left (e i).2 (sparseNonneg p old))
 
-#print axioms namesStart
-#print axioms headFamily
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

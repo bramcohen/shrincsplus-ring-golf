@@ -37,6 +37,5 @@ theorem moveCost (σ : Equiv.Perm (Fin n)) (H : Box n) :
   intro b _
   change Masks.ind (history (H ∘ σ) (b ∘ σ) ∧ suffix k n x i (b ∘ σ)) = _
   rw [u,w]
-#print axioms moveCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

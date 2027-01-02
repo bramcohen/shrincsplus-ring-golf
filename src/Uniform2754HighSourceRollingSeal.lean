@@ -44,6 +44,5 @@ theorem charged {n : ℕ} {x y : Ledger} (s : certified n x y=true) (k i : ℕ) 
     unfold perRole
     field_simp,←curveEq _ h]
   exact div_le_div_of_nonneg_right (by exact_mod_cast paid p i) (by positivity)
-#print axioms charged
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

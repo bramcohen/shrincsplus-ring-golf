@@ -120,8 +120,4 @@ theorem enumerate (pool : Finset Arc) (valid : pool ⊆ arcs) (zero : SingleZero
   rw [ordered_set]
   exact ⟨sub,eq⟩
 
-#print axioms enumerate
-#print axioms minimal_exists
-#print axioms Minimal.sorted
-#print axioms Minimal.skip
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

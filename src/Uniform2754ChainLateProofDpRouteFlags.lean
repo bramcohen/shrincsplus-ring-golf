@@ -64,8 +64,6 @@ theorem takes_active :
       (.inr rfl)
   | duo q => exact iff_of_true (.inr ⟨q,h.2⟩) (.inr rfl)
 
-#print axioms takes_extra
-#print axioms takes_active
 end Ranked
 end StopCover
 end

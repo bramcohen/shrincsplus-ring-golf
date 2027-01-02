@@ -67,7 +67,6 @@ theorem public_wrapped (hc : Public c) :
 theorem public_player (hc : Public c) (pg : Raw sz Bool) :
     PublicPlayer (fun i => players w a u draw pg (gate w) (c i) d) :=
   ⟨sz,K × Coord,_,public_wrapped w a u draw d c hc,original (w.build a u),pg,rfl⟩
-#print axioms public_player
 
 end Fresh
 end

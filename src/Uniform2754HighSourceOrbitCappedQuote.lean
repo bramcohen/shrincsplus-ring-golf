@@ -64,8 +64,6 @@ theorem fromSingle (live : singleWitness k i m y hn hi W) : cappedSupply k i m y
   obtain ⟨rfl,rfl,rfl,rfl⟩ := eq
   refine ⟨o,rfl,c,?_⟩
   simpa only [costs,Masks.ind,if_true,and_self] using p
-#print axioms fromSingle
-#print axioms cappedAssemble
 end
 noncomputable section
 set_option maxHeartbeats 3200000
@@ -100,6 +98,5 @@ theorem cappedQuote {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
   unfold score
   rw [mul_sum]
   exact sum_congr rfl fun f _ => mul_assoc _ _ _
-#print axioms cappedQuote
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

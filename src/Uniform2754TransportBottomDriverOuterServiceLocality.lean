@@ -74,7 +74,6 @@ theorem local_equiv (p : Place) :
     rw [me]
     exact same_original _ _ _ _
   exact iff_of_false (fun ⟨y,f,_⟩ => a ⟨y,(e y).mp f⟩) (fun ⟨y,g,_⟩ => a ⟨y,g⟩)
-#print axioms local_equiv
 end Services
 end Joint
 end Outer

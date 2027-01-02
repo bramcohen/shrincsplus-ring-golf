@@ -51,7 +51,6 @@ theorem route_facts {z : Trace n j} (plan : admissibleStops k x y a r)
   change act.newLanes ∪ pairSet b.pair = _
   rw [takes_restart plan route,pair_set_eq desc.2.2.1]
 
-#print axioms route_facts
 end Ranked
 end StopCover
 end

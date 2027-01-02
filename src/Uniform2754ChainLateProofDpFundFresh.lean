@@ -38,6 +38,4 @@ theorem fund_pair (a c : ℕ) (T : Fin n → Fin n → D → Prop)
   intro l m
   exact Funds.sum ((P c).erase l) (T l) _ (part l m)
 
-#print axioms fund_direct
-#print axioms fund_pair
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -85,6 +85,5 @@ theorem persists {i : ℕ} (h : deepAt i k n a x) :
   obtain ⟨p,r⟩ := m c
   exact ⟨p.succ,by simp only [Event.tapes,moreAt];exact r⟩
 
-#print axioms persists
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

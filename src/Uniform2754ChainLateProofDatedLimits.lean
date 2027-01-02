@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 theorem datedLimits (t r : ℕ) (d : ℤ) :
     (11 ≤ t-r → dated t r d ≤ 1) ∧ (10 ≤ t-r → dated t r d ≤ 2) ∧
     (9 ≤ t-r → dated t r d ≤ 4) ∧ (d.natAbs=1 → dated t r d ≤ 2) := by
@@ -55,7 +54,5 @@ theorem Population.recent (v : Population k n j x) (a : Fin n) (e : 1 < v.base a
     next hu =>
       have b : 1 < dated (j+1) (v.r a) (v.d a) := by exact_mod_cast e
       exact .inr ⟨by tauto,lt_of_not_ge fun h => ((datedLimits _ _ _).1 h).not_gt b⟩
-#print axioms Population.expensive
-#print axioms Population.recent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -50,8 +50,6 @@ theorem edge_small (w : Path) (j : ℕ) (loc : X → Interval)
   rw [point_small]
   rfl
 
-#print axioms edge_large
-#print axioms edge_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

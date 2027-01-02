@@ -76,6 +76,5 @@ theorem choose_path (h : Ready w j b A) :
   rw [e,path,if_neg (by omega : n ≠ 9)]
   exact congrArg (linear (A n) n) atN
 
-#print axioms choose_path
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

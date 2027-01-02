@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def movePrice (u k n : ℕ) (b : Fin 11) (a : ℕ) (s : Counts) (next : ℕ → Counts → ℚ) :=
   counted u b ∅ k s.lit s.two s.three (n-s.size)
     (fun j m t => next (max a m) (s.advance j m t))
@@ -68,7 +67,6 @@ theorem initialClaim (hu : Width u) {d : Fin 4} {C : RowCost H} {j : Band}
   rw [eq]
   exact le_max_right ..
 
-
 abbrev Deck := Fin 3 → ℕ → Fin 4 → ℕ → Counts → ℚ
 
 def deckRate (E : Deck) : Rates := fun k i =>
@@ -86,7 +84,6 @@ theorem terminalBound (C : Costs) {j : Band} (direct : j.val < 3) (E : Deck)
   rw [Fintype.card_fin] at p
   exact p
 
-#print axioms terminalBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

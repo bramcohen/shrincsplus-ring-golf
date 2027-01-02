@@ -58,6 +58,5 @@ theorem maskedPoint (k : Fin 3) {n : ℕ} (d : Fin 4) (hq : n ≤ q) (v : Wave.v
     fun s => h (eventTest k d hq v s)
   simp [Masks.ind,no,avg]
 
-#print axioms maskedPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

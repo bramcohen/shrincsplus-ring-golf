@@ -12,7 +12,6 @@ namespace Seam.Pool
 open Uniform2754.HighSource
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Signed
 theorem homogeneous (f : ℕ → ℚ) (r : ℚ) (k i : ℕ) :
     mix (List.replicate k (1,r)) f i =
@@ -43,7 +42,6 @@ theorem invoice (T : Rolling.Table) (c k n : ℕ) (r s : ℚ) :
   rw [Rolling.ordered,←nest,homogeneous]
   simp only [Nat.zero_add,homogeneous]
 
-#print axioms invoice
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

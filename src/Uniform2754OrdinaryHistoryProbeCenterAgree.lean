@@ -64,7 +64,6 @@ theorem sameServes (e : a.site 36=b.site 36) (k : tailBits a 0=tailBits b 0)
       rw [←sameSite e k l,←sameDir k l]
       exact p
     exact Or.inr ((sameBranch e k ys (by omega) _).mp p)
-#print axioms sameServes
 end Center
 end Seam
 end

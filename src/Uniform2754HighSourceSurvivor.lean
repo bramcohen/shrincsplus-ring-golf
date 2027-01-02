@@ -32,6 +32,5 @@ theorem survivalCap (hi : i<44) (j : ℕ) (prior : j < i)
     exact e ▸ occ l
   · rw [sum_const,nsmul_eq_mul,unusedCard]
     exact le_of_eq (mul_left_comm _ _ _)
-#print axioms survivalCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

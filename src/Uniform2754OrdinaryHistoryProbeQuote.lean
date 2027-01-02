@@ -52,6 +52,5 @@ theorem momentUpper (S : ∀ b,MomentRule k j r b) (hj : j<44) (n : ℕ) :
   rw [screenStart k j r s n hj] at h
   exact h.trans (sum_le_sum (fun b _ => (S b).pay n))
 
-#print axioms momentUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

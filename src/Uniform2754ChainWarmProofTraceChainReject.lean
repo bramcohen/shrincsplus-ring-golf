@@ -91,4 +91,3 @@ theorem lostBound (q p : ℕ) (R : Bank) (W : ℕ → Occupancy) (hp : p<6) (k :
   rw [if_pos ⟨hc,hd⟩]
   exact le_rfl
 
-#print axioms lostBound

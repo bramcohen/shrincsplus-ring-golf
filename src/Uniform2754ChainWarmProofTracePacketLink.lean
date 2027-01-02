@@ -88,8 +88,6 @@ theorem readWord (l : ℕ) (D a b : WarmCore.Sheet) (x len : ℕ) (h : Cache l D
   rw [(h _ (mem_range.mp hk)).2,flatEq]
   rfl
 
-#print axioms readWord
-
 theorem basic {l : ℕ} (a : ℕ) :
     a * WarmCore.Packet.units (l+l+1) = vec large (size l) (fun _ => a) := by
   simp only [WarmCore.Packet.units,Fallback.accEq,Fallback.addEq,vec,size,mul_sum]
@@ -128,8 +126,6 @@ theorem replay (l : ℕ) (D a b : WarmCore.Sheet) (x len out : ℕ)
   simp only [WarmCore.Packet.passCached,Bool.and_eq_true,decide_eq_true_eq,beq_iff_eq,lo,hi] at pass
   rw [←pass.2,divScale _ _ _ hd (by positivity)]
   exact roundedFee l _ pass.1 j hj
-
-#print axioms replay
 
 end Lane
 namespace Inverse
@@ -226,9 +222,6 @@ theorem ageUpper {q : ℕ} (I : Finset Marked) (w : Marked → ℕ)
   obtain ⟨hi,rfl⟩ := mem_filter.mp h
   exact Nat.mul_le_mul_right _ (hw s hi)
 
-#print axioms directUpper
-#print axioms ageUpper
-
 /-- All age histories for a given young profile. The older pair of counters is the only
     information lost by the projection. -/
 def family (q : ℕ) (y : Marked) :=
@@ -304,4 +297,3 @@ theorem tableUpper {q u p R : ℕ} (S : Machine.State) (W : Marked → ℕ)
     exact compareDigit S W hq hd valid hw x.y h.2.1 fit x.extra
   exact Nat.zero_le _
 
-#print axioms tableUpper

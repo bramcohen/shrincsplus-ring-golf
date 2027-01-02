@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Polynomial
 open RimArithmetic (rankPoly Word)
 theorem linearDegree (a b k : ℕ) :
@@ -46,7 +45,6 @@ theorem evalNormalized (p : RimArithmetic.Pattern) (t : Word) (c f : ℕ) (u : �
       affine p t u ^ c * (primary p t u/256)^f := by
   rw [rankEval,affine,primary,pow_add,div_pow,div_pow,div_pow]
   ring
-#print axioms evalNormalized
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

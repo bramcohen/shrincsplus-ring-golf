@@ -70,8 +70,6 @@ theorem reserved_cost (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (p : Profile)
   simp_rw [fee_parts]
   exact le_rfl
 
-#print axioms return_fee
-#print axioms reserved_cost
 end Ranked
 end StopCover
 end

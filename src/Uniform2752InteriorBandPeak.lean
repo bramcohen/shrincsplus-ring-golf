@@ -27,5 +27,4 @@ theorem peak_top (K : Counts) : top (peak K) K := by
   by_contra ne
   exact h ⟨i,mem_filter.mpr ⟨mem_univ _,Nat.pos_of_ne_zero ne⟩⟩
 
-#print axioms peak_top
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

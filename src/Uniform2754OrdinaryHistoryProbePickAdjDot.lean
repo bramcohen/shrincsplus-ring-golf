@@ -45,7 +45,6 @@ theorem mixDot (L : List (ℚ × ℚ)) (f : ℕ → ℚ) (j : ℕ) :
     rw [if_neg (Nat.succ_ne_zero _),Nat.add_sub_cancel,mul_assoc]
     rw [show j+1+i=j+(i+1) by omega]
 
-#print axioms mixDot
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

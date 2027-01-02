@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 def extendBits (w : Path) (t : ℕ) (f : ℕ → Bool) : Center.Word :=
   fun i => if 36+i.val ≤ t then w.dir (36+i.val) else f (36+i.val)
 
@@ -47,7 +46,6 @@ theorem extendsOff (w : Path) (t : ℕ) (lo : 36 ≤ t) (l : t < s) (hi : s < 44
     if_neg (by omega)]
   simp only [g,true_and,ne_of_lt hi,false_or]
 
-#print axioms extendsIff
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

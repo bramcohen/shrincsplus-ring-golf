@@ -63,6 +63,5 @@ theorem obtainRoster (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
   have hx : x=0 := by have := m.1;omega
   subst x
   exact h ⟨b,m⟩
-#print axioms obtainRoster
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

@@ -48,6 +48,5 @@ theorem signFree (k : Fin 3) (x : Ticket) {i d j : ℕ} {z : ℤ}
       rw [u]
     rfl
   rw [eq]
-#print axioms signFree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

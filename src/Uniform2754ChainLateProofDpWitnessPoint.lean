@@ -34,7 +34,6 @@ theorem witness_point {d : Sample n j} {u : Ranks (Fin n)} {a : Schedule n j}
   exact inactive_point w.2.1 w.2.2.1 ht (by omega) m s dist
     (by rw [swapSite _ _ _ _ (by omega)]; exact far) v safe
 
-#print axioms witness_point
 end Ranked
 end StopCover
 end

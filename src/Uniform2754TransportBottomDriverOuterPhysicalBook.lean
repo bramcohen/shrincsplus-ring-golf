@@ -63,8 +63,6 @@ theorem expected_charge :
 theorem expected_fee :
     (book p f v a).audit.fee (outerLaw ξ p f) =
       billed ξ (encoded (f:=f) p) (originalScenes (f:=f) p) (fun i => feeMean Q (budgetFees p f v a i)) := rfl
-#print axioms expected_fee
-#print axioms expected_charge
 
 end Fresh
 end

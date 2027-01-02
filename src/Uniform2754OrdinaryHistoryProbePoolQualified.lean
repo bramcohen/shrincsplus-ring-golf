@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Reentry.Partial Reentry.Partial.Flex Paired
 variable {X H I : Type} {p : X → Path} {U : Finset X} {w : Path} {s : Status}
     {A : Bool → ℚ}
@@ -47,9 +46,6 @@ def fromAway (h : Qualified p w U s A) (away : s.live=false) (M : ℚ) (pad : A 
   law := by simpa only [Qualified,away,Bool.false_eq_true,if_false] using h
   mass := pad
 
-#print axioms futureBox
-#print axioms fromLive
-#print axioms fromAway
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -51,7 +51,6 @@ theorem price (need : ∀ q ∈ S,required q) (low : ∀ y,0 ≤ v y)
   split at hy
   · assumption
   norm_num at hy
-#print axioms price
 end Center
 end Seam
 end

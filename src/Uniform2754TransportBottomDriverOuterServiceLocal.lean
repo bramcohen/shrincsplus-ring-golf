@@ -62,8 +62,6 @@ theorem local_reply (hj : es.length < n) :
   · simp only [install,taped,gate,dif_pos hj,if_pos h,decide_eq_true h,ite_true]
   simp only [install,taped,gate,dif_pos hj,if_neg h,decide_eq_false h,Bool.false_eq_true,ite_false]
   exact outside _ _ _ _ _ _ _ h
-#print axioms local_reply
-#print axioms separate
 end Services
 end Joint
 end Outer

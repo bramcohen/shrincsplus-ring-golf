@@ -28,5 +28,4 @@ theorem fits_width {X : Type} {k : X → Key} {S : Finset X}
   rw [available,if_pos (Or.inl rfl),eq] at h
   exact h
 
-#print axioms fits_width
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

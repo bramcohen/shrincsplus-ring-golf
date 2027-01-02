@@ -56,7 +56,5 @@ theorem fixed_name (a₀ : Fin 6) (en : Enumerated xs) (tag : nearTag xs = a₀.
   rw [nearTest,dif_pos ⟨en,tag⟩] at h
   exact h rfl
 
-#print axioms sites_of_record
-#print axioms fixed_name
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

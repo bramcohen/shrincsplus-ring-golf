@@ -60,5 +60,4 @@ theorem walk {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs)
   advance m valid unique _ _ (fun _ h => mem_ordered.mp h) m.sorted
     (fun x hx => ⟨valid (mem_ordered.mp hx),by simp [start]⟩) (by simp [start])
 
-#print axioms walk
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

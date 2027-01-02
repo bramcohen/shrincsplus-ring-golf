@@ -50,6 +50,5 @@ theorem high35 (k : ℕ) (c : 6≤k) (A : Rates) :
     ordered seed35 k A = ordered (cappedSeed 6) k A := by
   simp only [ordered,seed35,cappedSeed,atSeed,if_neg (not_lt.mpr c)]
 
-#print axioms charge35
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

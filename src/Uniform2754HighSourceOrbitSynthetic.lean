@@ -82,7 +82,5 @@ theorem mixedBudget (early : i<8) (x : Bucket 3) (c : ℕ)
   unfold W
   simp_rw [mul_left_comm (Masks.ind _) (dated u a d * (C a d s e).w j),avgMultiple]
   exact le_of_eq (by ring)
-#print axioms mixedBudget
-#print axioms mixedInvoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

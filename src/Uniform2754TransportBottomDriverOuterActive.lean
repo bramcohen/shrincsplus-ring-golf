@@ -47,7 +47,6 @@ theorem empty_public (B : MiddleBlock n L w) (d : _root_.Uniform2754.Compiler.Ta
   have hc : Public (fun _ => c) := ⟨fun _ _ => rfl,fun _ _ => rfl,fun _ _ => rfl,
     fun _ _ _ _ _ _ _ _ _ _ => rfl⟩
   exact public_player w a u dr d (fun _ => c) hc pg
-#print axioms make_public
 
 end Fresh
 end

@@ -161,9 +161,5 @@ theorem target_weight (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timelin
   rw [target_owner,h.counts_eq,h.rate_eq,target_selected P k j b p r c hj]
 
 end Refresh
-#print axioms Refresh.target_average
-#print axioms Refresh.target_end
-#print axioms Refresh.SameTarget.footprint_eq
-#print axioms Refresh.target_weight
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

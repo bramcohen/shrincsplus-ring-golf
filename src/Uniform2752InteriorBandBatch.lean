@@ -90,7 +90,6 @@ theorem fits (r : ℚ) :
   rw [← he]
   simp only [layout,(hv i).2.1,(hv i).2.2,Target.first]
 
-#print axioms fits
 end Batch
 
 end Family

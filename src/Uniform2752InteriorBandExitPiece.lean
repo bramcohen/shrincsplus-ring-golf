@@ -34,5 +34,4 @@ theorem cost_support {x t s z : ℕ} {g : Bool}
   rcases (show s-(t+1) = 9 ∨ s-(t+1) = 10 by omega) with h|h <;>
     rw [h] at bound <;> norm_num at bound ⊢ <;> linarith
 
-#print axioms cost_support
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

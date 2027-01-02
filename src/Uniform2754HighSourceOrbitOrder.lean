@@ -42,7 +42,5 @@ theorem Visit.follows (v w : Visit P) (x : Ticket) (h : w.met x) (order : v.age 
 
 theorem firstVisit (V : Finset (Visit P)) (h : V.Nonempty) :
     ∃ v ∈ V,∀ w ∈ V,v.age ≤ w.age := exists_min_image V Visit.age h
-#print axioms Visit.ready
-#print axioms Visit.follows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -29,4 +29,3 @@ theorem front11 : Front 0 (masked 11) := by
   rw [h]
   unfold Front
   decide +kernel
-#print axioms front11

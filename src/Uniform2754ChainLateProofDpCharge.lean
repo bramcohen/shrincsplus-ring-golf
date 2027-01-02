@@ -52,8 +52,6 @@ theorem duo_charge (l q : Fin n) :
   cases c <;> simp [Action.charge,Action.actionRate,Action.output,Action.extraLive,Action.nextPair,
     Action.newCount,Action.hasExtra,Action.active,Action.code,orderedPair,add_comm]
 
-#print axioms idle_charge
-#print axioms duo_charge
 end Ranked
 end StopCover
 end

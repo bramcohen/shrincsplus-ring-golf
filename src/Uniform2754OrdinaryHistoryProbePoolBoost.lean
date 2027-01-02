@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 namespace BidRow
 variable {X I : Type} {p : X → Path} {w : Path} {q : Vector11}
 
@@ -56,8 +55,6 @@ theorem prepared (L : List (BidRow I p w q)) : restReady (prepare L) := by
     rw [prepare,restReady,count,bumpB,bumpMass]
     exact ⟨le_max_right _ _,ih⟩
 
-#print axioms bumpMass
-#print axioms prepared
 end BidRow
 end Seam.Pool
 end

@@ -51,7 +51,6 @@ theorem moveCenter (lo : 36 ≤ t) (hi : t<44)
     rw [unchangedSite _ _ (by decide : 36 ≤ 44),e]
   exact ⟨zs,g,mem_filter.mpr ⟨keep zs (selected hy g),a,e,u,lo,hi,
     (memWords _ _).mp (selected hy g),Or.inl (centerDirect ranks p f)⟩⟩
-#print axioms moveCenter
 end Tree
 end Seam
 end

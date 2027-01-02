@@ -137,7 +137,5 @@ theorem stackValue (L : Finset I) (A : I → Bundle H) (W : I → ℚ) (l : ∀ 
   simpa only [value,mul_ite,mul_one,mul_zero] using
     stackEval L A W l (fun p => if subplan p o then 1 else 0)
 
-#print axioms stackValue
-#print axioms joinValue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Draws

@@ -32,6 +32,5 @@ theorem group_mem {i q : ℕ} {R S : Finset Arc} (r : Remains i S R)
   exact ⟨mem_filter.mpr ⟨mem_product.mpr ⟨mem_Icc.mpr ⟨le,size⟩,
     mem_product.mpr ⟨mem_range.mpr two,mem_range.mpr (col_bound v.1 v.2.1)⟩⟩,key⟩,gap⟩
 
-#print axioms group_mem
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

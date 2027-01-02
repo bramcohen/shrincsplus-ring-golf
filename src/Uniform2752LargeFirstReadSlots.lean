@@ -66,8 +66,5 @@ theorem extra_time (i : Extras t c) :
   have := ((x i.1).2.2.1 i.2).1.val.isLt
   omega
 
-#print axioms entry_prefix
-#print axioms extra_inj
-#print axioms extra_time
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -19,8 +19,6 @@ set_option maxRecDepth 10000
 variable {H X : Type} [Fintype H] [DecidableEq H] {p : X → Path} {S : H → Finset X}
     {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
 
-
-
 variable {u b : ℕ} {key : X → Fin u} {M : H → ℚ}
 theorem fundedRuns [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (hb : b<11)
     (hp : ∀ j,∀ x ∈ S j,((p x).site 0).val < u)
@@ -66,7 +64,6 @@ theorem fundedRuns [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (hb 
   change (∑ a ∈ Fintype.piFinset (family r),_) ≤ _
   rw [e,sum_empty]
   exact mul_nonneg (prod_nonneg fun j _ => mul_nonneg (nz j) (Paired.costPos ..)) (nF _ i.property)
-#print axioms fundedRuns
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide
 

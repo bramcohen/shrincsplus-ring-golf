@@ -102,6 +102,5 @@ theorem freshBudget (early : i<8) (x : Bucket 3) (c : ℕ)
     (fun r _ => avg (fun b => avg (fun z => F z a d s e g j (reroll r b))))
     (dated u a d * (C a d s e).w j) (fun r hr => by rw [avgConst];exact duty a d h s e m g j live r hr)
   simpa only [avgConst] using bnd
-#print axioms freshBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

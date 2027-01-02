@@ -58,7 +58,6 @@ theorem reduced
     funext fun e => (p k e).rare_game _ ns h
   rw [eq] at quote
   exact quote.trans (add_le_add le_rfl (rare k ns h))
-#print axioms reduced
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

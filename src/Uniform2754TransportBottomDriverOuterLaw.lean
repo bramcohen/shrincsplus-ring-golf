@@ -74,8 +74,6 @@ def counting (I : Type) [Fintype I] [Nonempty I] : Law I :=
 theorem counting_ev [Nonempty I] (f : I → ℚ) :
     (counting I).ev f = (∑ i, f i) / Fintype.card I := by
   simp only [Law.ev,counting,div_eq_mul_inv,mul_comm,←sum_mul]
-#print axioms project_avg
-#print axioms together_avg
 
 end Outer
 end

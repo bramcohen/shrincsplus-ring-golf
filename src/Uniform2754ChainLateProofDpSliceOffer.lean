@@ -38,7 +38,6 @@ theorem slice_offer (hj : j < 44) {s : TurnSlice n} {rebate : Bool}
   exact offer_action _ _ _ _ w.2.1 route res (by rw [shape.live,desc.2.1]) surv
     ⟨u,a,w,desc,route⟩
 
-#print axioms slice_offer
 end Ranked
 end StopCover
 end

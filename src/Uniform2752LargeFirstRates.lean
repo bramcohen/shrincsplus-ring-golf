@@ -68,7 +68,5 @@ theorem retained (r : Rates) (v : Front) (j : ℕ) (z : Fin 11) (i h : FirstStat
 
 end Rates
 
-#print axioms Slots.decompose
-#print axioms Rates.retained
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

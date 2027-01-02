@@ -95,6 +95,5 @@ theorem firstByCount (k : Fin 3) (y : Ticket) (i : ℕ) (hi : i<44) (n c : ℕ) 
   rw [mul_sub,←byCount,←byCount]
   unfold avg
   rw [sum_sub_distrib,sub_div]
-#print axioms firstByCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

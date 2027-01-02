@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 def branches (i : ℕ) :=
@@ -59,8 +58,6 @@ theorem allProbes (j : ℕ) (b : Bool) (q : Probe) : q ∈ probes j b ↔ select
 
 def completeScreen (j : ℕ) : Screen j := ⟨probes j, fun b q h => (allProbes j b q).mp h⟩
 
-#print axioms allProbes
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket)
 theorem fullProjection (hj : j<44) (n : ℕ) (x : Claims) :
     billFrom k j r x n = probeProjected k j r (probes j) n x := by
@@ -89,6 +86,5 @@ theorem fullProjection (hj : j<44) (n : ℕ) (x : Claims) :
     rw [avgSeries]
     exact sum_congr rfl fun b _ => (advance _ _ _ _ _ _ _).symm
 
-#print axioms fullProjection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

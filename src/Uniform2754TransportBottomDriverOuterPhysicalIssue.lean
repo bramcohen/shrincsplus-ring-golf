@@ -46,7 +46,6 @@ theorem same_issue : ((z.substitute g).feed q U).issue = (z.feed q U).issue := b
   funext es m y
   exact issue_independent z q U g ((z.substitute g).master q baseH (fun _ => y)).fallback.read
     (z.master q baseH (fun _ => y)).fallback.read es m y
-#print axioms same_issue
 end Services.Network
 end Joint
 end Outer

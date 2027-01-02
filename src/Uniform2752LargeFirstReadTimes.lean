@@ -46,7 +46,5 @@ theorem run_before (i j : Runs t c) (lt : runBlock t c i < runBlock t c j) :
   have start := (p.run_times k t r c x j).1
   omega
 
-#print axioms run_times
-#print axioms run_before
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

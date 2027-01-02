@@ -65,8 +65,5 @@ theorem degreeBound (s : Joint.Stream) (ok : ∀ h d, Joint.fits (s h d) h)
     | zero => simpa [Joint.packed] using (gridStep (ok h y) a 0).1
     | succ b => exact Joint.compress (ok h y) a b
 
-#print axioms byStops
-#print axioms priceMono
-#print axioms degreeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

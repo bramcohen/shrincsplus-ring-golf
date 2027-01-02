@@ -95,7 +95,5 @@ theorem afterSelection {a : H → Path} {D : Fin 4 → Prop} {d : Fin 4}
   exact ⟨o,f,fun j u h => ⟨originalDark _ _ _ _ (by decide : 28+4 ≤ 36) (g j u h).1,
     (u.original _ _ _ _ (by decide : 28+4 ≤ 36)).mp (g j u h).2⟩⟩
 
-#print axioms afterSelection
-#print axioms maskedPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

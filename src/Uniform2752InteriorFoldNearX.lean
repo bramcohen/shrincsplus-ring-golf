@@ -272,12 +272,5 @@ theorem near_X_not_D (g h : ℕ) (hi : g + 2 + h ≤ 8) (y : Site)
   rw [p.2] at q
   simp at q
 
-#print axioms desc_at
-#print axioms X_at
-#print axioms bnd_iff
-#print axioms near_X
-#print axioms near_X_unique
-#print axioms near_X_not_A
-#print axioms near_X_not_D
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Near

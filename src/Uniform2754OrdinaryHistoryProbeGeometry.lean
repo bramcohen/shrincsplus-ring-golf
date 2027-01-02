@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {n : ℕ} (k : Fin 3) (j : ℕ) (a : Roster n)
 def inherited (t : ℕ) :=
   Visited (Event.tapes k a.1) (t+1) (Sibling (Event.path k a.2) t) ∨
@@ -68,6 +67,5 @@ theorem neededRanks (hj : j<44) :
   intro t h
   exact (preReq k j a h.le).mp (by simpa only [if_neg h.ne] using old t h)
 
-#print axioms neededRanks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -81,7 +81,6 @@ theorem window_choices {H : Type} [Fintype H] {p : Tapes H} {f : FrameOf} {S : F
     (fun _ hz => mem_Ico.mp (mem_filter.mp hz).1) K (known _ (by omega) limit)
   exact extended_price _ h r _ _ _ _ (min_le_left _ _) raw (fit h hh)
 
-#print axioms window_choices
 end Small
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

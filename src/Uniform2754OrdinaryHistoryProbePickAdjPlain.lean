@@ -14,7 +14,6 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 theorem plainRoots (K : Finset H) : regularSend (Paired.rootGroup K) := by
   intro j a i r e
   unfold Paired.rootGroup at e
@@ -39,7 +38,6 @@ theorem keepPlain (h : regularSend g) (b : ℕ) (r : H → Run) (mark : H → Bo
   simp only [Choice.radius]
   split <;> simp
 
-#print axioms keepPlain
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

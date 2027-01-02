@@ -122,6 +122,5 @@ theorem descKey_valid_of {k : Fin 3} {q : ℕ} (x : Desc k q)
     (descKey x).Valid k q :=
   ⟨date, Bands.adjusted_bound exits⟩
 
-#print axioms descKey_valid_of
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint

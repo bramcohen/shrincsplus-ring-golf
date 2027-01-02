@@ -113,8 +113,5 @@ theorem cover_of_fill (M : Desc k q → ℚ) (M0 : ∀ x, 0 ≤ M x)
         (sum_image fun a _ b _ h => fill_injective base wit h).symm
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun x _ _ => M0 x)
 
-#print axioms order_sum
-#print axioms one_le_pi_sum
-#print axioms cover_of_fill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint

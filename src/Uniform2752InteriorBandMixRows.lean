@@ -100,5 +100,4 @@ theorem first_lookup (ok : firstTerms rows F cap k before = some table) (hc : c 
     have hy := List.getElem?_eq_getElem (show c < v.length by omega)
     exact ⟨_,_,(low lt).symm.trans hy,by rw [Nat.min_eq_left (Nat.le_of_lt lt)]; exact hy,fun _ => Nat.le_refl _⟩
 
-#print axioms first_lookup
 end Uniform2752InteriorBandFirstTerms

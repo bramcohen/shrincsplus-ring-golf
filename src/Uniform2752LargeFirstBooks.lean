@@ -79,6 +79,5 @@ theorem verified (q : ℕ) (lo : 29 ≤ q) (hi : q ≤ 45) (p : Tapes (Fin q)) :
   · exact ⟨Q44.known p, checked_windows Q44.fits⟩
   · exact ⟨Q45.known p, checked_windows Q45.fits⟩
 
-#print axioms verified
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstBooks

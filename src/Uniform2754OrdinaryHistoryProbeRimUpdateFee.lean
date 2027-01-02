@@ -56,7 +56,6 @@ theorem update (tot : ∑ j,v j=1) (lo : 36 ≤ t) (hi : t<44)
   apply congrArg (fun z : ℚ => z + _)
   rw [union_assoc]
   exact sum_congr rfl fun _ hu => (billEq v ranks tot h old _ (mem_filter.mp hu).1).symm
-#print axioms update
 end Rim
 end Seam
 end

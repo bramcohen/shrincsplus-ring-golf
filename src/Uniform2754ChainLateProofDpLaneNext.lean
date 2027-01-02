@@ -52,8 +52,6 @@ theorem lane_next (early : t < j) (g : Transition n) (eq : encode k x y a = z)
     have no : i ∉ b.live ∪ g.restart ∪ pending a (t+1) := fun h => (mem_union.mp h).elim r np
     rw [if_neg no,if_neg r,desc.2.2.2.2 i,if_neg old]
 
-#print axioms prefix_swap
-#print axioms lane_next
 end Ranked
 end StopCover
 end

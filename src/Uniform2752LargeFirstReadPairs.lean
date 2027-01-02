@@ -45,7 +45,6 @@ theorem apart [Subsingleton N] (i : I) (hi : i ∈ D) (a d : Visits t c P N)
   · exact b.run_decline D h i hi d n eq.symm
   exact (ne (by rw [Subsingleton.elim n m])).elim
 
-#print axioms apart
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

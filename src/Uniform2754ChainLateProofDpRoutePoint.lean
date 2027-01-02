@@ -72,8 +72,6 @@ theorem duo_point (hj : j < 44) (mem : d ∈ sliceMembers k p coarse e b s)
   rw [←w.2.2.1]
   exact next_previous w.2.1 hit
 
-#print axioms single_point
-#print axioms duo_point
 end Ranked
 end StopCover
 end

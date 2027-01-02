@@ -63,6 +63,5 @@ theorem feeAvg (he : e ∈ Joint.terms) : avg (fee r b)=collect r (fun s => (b s
     simp only [payoutAvg _ he]
   simp only [collect,if_neg m,add_zero]
   exact payoutAvg (b .full) he
-#print axioms feeAvg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

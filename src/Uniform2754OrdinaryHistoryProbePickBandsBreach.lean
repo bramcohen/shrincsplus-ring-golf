@@ -61,8 +61,6 @@ theorem firstExit (u k : ℕ) (d : Fin 4) (C : RowCost H) (j : Band)
   simp only [run,exit,dutyMask _ _ _ _ _ _ _ _ _ _ hj,Bool.false_eq_true,
     false_and,false_or,true_and]
 
-#print axioms stepBreach
-#print axioms firstExit
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

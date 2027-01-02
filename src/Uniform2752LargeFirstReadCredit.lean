@@ -59,8 +59,6 @@ theorem cover_pair (edge : Visits t c P N → Visits t c P N → ℚ)
   exact le_add_of_le_of_nonneg ((b.immediate_pay a g dest n lt).trans
     (le_add_of_nonneg_left (exitCost_nn _ _ _ _ _))) (mul_nonneg (nn _) (Retained.Prefix.scale_pos _).le)
 
-#print axioms credit_le
-#print axioms cover_pair
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

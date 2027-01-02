@@ -74,8 +74,6 @@ theorem terminalCharge (j0 : J) (v : J → ℚ)
     Signed.eval (recorded w r S) ((special::L).map (Account.price j0 v)) U :=
   guardedPrice j0 v tot low (recordsFit w S) (recordsIn w r S) L bound special U
 
-#print axioms records
-#print axioms terminalCharge
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

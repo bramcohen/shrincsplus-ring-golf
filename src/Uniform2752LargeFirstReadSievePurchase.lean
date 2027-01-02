@@ -52,7 +52,6 @@ theorem purchase_zero {q : ℕ} {xs : List Arc} {r z : ℕ} (past : (firstPlan q
     purchase q xs r z = 0 := by
   simp [purchase,Nat.descFactorial_eq_zero_iff_lt.mpr past]
 
-#print axioms purchase_eq
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

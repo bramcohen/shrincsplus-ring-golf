@@ -78,8 +78,5 @@ theorem grid_request {p : Tapes (Fin q)} {w : Path} {j s z u d : ℕ}
 
 end Refresh
 
-#print axioms Refresh.request_valid
-#print axioms Refresh.marker_value
-#print axioms Refresh.grid_request
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

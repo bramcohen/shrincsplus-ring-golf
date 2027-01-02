@@ -58,7 +58,6 @@ def payment (d : Tape q) (r : Starts) (H : DigTab) :=
 theorem charged_le :
     z.tableBill ≤ avg (fair q) (Stopped.Reader.posted z.game z.player q L row) :=
   middle_averaged z.layout z.menu z.initial z.extra z.task z.channel z.game L row z.safe z.quiet z.dist z.law
-#print axioms charged_le
 end MiddleBlock
 end
 end Uniform2754.Compiler.Tape

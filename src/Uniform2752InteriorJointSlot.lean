@@ -171,8 +171,5 @@ theorem slot_cover (S : SlotData) (t : ℕ) (ht : t < 44)
       (And.intro hA occ))))))
   exact e ▸ single_le p w u v (.lateTree m)
 
-#print axioms early_sum
-#print axioms slot_cover
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint

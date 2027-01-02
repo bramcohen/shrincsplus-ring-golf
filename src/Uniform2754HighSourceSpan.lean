@@ -66,6 +66,5 @@ theorem minSpan (e : (profile f p t h).Trail 0 (size h) l r xs) (hr : r=0)
       unfold size at res
       rw [List.length_cons]
       exact_mod_cast res
-#print axioms minSpan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

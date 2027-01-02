@@ -115,6 +115,5 @@ theorem external (sk : Answer) : External (base sk) := by
   exact hk (.inl ⟨Wire.quarter i.1 i.2.1 i.2.2 (encode (b i.1 i.2.1 false))
     (encode (b i.1 i.2.1 true)),congrArg Fin.val e⟩)
 
-#print axioms external
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom

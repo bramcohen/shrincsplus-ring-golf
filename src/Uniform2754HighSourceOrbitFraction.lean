@@ -62,6 +62,5 @@ theorem byOrders
     exact b
   rw [landingTotal,Fintype.sum_prod_type]
   exact sum_congr rfl fun u _ => trailSum seed35 L (landing H c a d e u)
-#print axioms byOrders
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

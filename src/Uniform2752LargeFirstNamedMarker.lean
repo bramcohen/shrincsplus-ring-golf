@@ -110,11 +110,5 @@ theorem named_marker (f : FrameOf) (p : Tapes (Fin q)) (t : ℕ) (xs : List Arc)
   rw [show byMarker f p t xs i l = fun _ => 0 from funext vanish]
   exact zero _ _ _ _
 
-#print axioms choices_total
-#print axioms tag_index
-#print axioms marker_total
-#print axioms route_total
-#print axioms named_nonneg
-#print axioms named_marker
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

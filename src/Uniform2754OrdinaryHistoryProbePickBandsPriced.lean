@@ -43,8 +43,6 @@ theorem pricedMask (g : H → Status) (u k : ℕ) (m : Mask) (f : Fin 4 → Bool
     mask g u k f ∅ m C false a j = priced g u k 7 m (last u k C false ∅ a j m g) :=
   jointCut g u k 7 m f _
 
-#print axioms pricedStep
-#print axioms pricedMask
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

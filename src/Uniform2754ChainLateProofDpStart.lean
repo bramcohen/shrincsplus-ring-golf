@@ -28,7 +28,6 @@ theorem initial_state (plan : admissibleStops k x y a r) (coarse : Bool) :
     union_empty,small,decide_false,flagsAt,record,initialHistory]
   rw [eq]
 
-#print axioms initial_state
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

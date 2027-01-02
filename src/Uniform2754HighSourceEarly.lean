@@ -44,6 +44,5 @@ theorem firstMarker (x : Ticket) (z : Cover.Mark (Fin n)) (l : 0≤z.x) (u : z.x
     exact probMono (Q:=fun w => (Event.path k w).site (1+z.i)=(Event.path k y).site (1+z.i))
       (fun _ hit => samePoint hit m)
   simp [probability,Masks.ind,not_exists.mp h,avg]
-#print axioms firstMarker
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

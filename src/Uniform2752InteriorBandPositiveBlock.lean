@@ -59,6 +59,5 @@ theorem blocks (den front : ℕ) (bs : List BlockIn) (T0 T4 : Vec) :
   · exact start _
   exact start _
 
-#print axioms blocks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Positive

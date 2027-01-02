@@ -43,6 +43,5 @@ theorem run_later (p : Script) (n L : ℕ) {y} (h : y ∈ support (run d p n L s
         rw [run,mem_support_bind_iff] at h
         obtain ⟨z,hz,h⟩ := h
         exact (sign_step d a hz).1.trans (ih _ _ h)
-#print axioms run_later
 end
 end Uniform2754.Compiler.Channel.Live

@@ -58,9 +58,6 @@ theorem joint_of_kernel {f : Kernel} {sched : Schedule}
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
   joint_of_schedules sched pos dom (hf.hX cert)
 
-#print axioms sound_of_paths
-#print axioms Sound.hX
-#print axioms joint_of_kernel
 end InteriorFold.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

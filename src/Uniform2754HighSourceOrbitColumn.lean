@@ -57,6 +57,5 @@ theorem selectedColumns {h : ℕ} (hh : h≤11) (lo : 2≤h)
       avg (fun y => score (R y).u (R y).p (R y).grid) := by
   apply le_trans (physicalThree k i hn hi hh lo)
   exact mul_le_mul_of_nonneg_left (avgMono fun y => columnScore k i hn hi y (R y)) (Load.capPos k)
-#print axioms selectedColumns
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

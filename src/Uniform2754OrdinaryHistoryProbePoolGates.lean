@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Cut GuardRank passed)
 variable {J : Type} {w : Path} {ranks : Ranks J}
 
@@ -57,7 +56,6 @@ theorem samplesEq (hc : ∀ c : PhysicalRanks.Column,ranks.column c=PhysicalRank
   rw [Rim.five]
   simp only [sample,sum_add_distrib,eq]
   exact congrArg₂ (·+·) (sum_comm) (sum_comm)
-#print axioms samplesEq
 theorem frontGate (w : Path) (U : Rim.Span) (j : Fin 2)
     (c : PhysicalRanks.Column) (g : GuardWord) (m : ℕ) :
     openGate U (firstSpot w j) c g m =
@@ -82,7 +80,6 @@ theorem backGate (w : Path) (U : Rim.Span) (j : Fin 3)
       Rim.flaggedAt U _ (by decide) (Nat.le_of_lt_succ j.isLt)]
     fin_cases j <;> simp [Bool.exists_bool,Rim.offset,backOpen] <;> omega
   simp only [openGate,e,ite_not]
-#print axioms backGate
 def tick (x : Cut → Bool) (p : Cut) : ℕ := if x p then 1 else 0
 
 theorem optLen (x : Cut → Bool) (p : Cut) (h : Prop) [Decidable h] :
@@ -112,7 +109,6 @@ theorem firstCoordLaw (U : Rim.Span) (x : Cut → Bool) (u : ℕ) :
     ((if U false<2 then tick x (backPair 0 u) else 0) +
       tick x (backPair 1 u) + (if U true<2 then tick x (backPair 2 u) else 0))
   omega
-#print axioms firstCoordLaw
 theorem sampleStop {g : GuardRank} {b : GuardWord} (hg : HasRank (endAt w b) g)
     (U : Rim.Span) (c : PhysicalRanks.Column) (m : ℕ) :
     sample w U c b m =
@@ -139,7 +135,6 @@ theorem fiveEq {g : GuardRank} (hg : HasRank (endAt w ranks.last) g)
         (RimArithmetic.positions (cutOf U)) m := by
   rw [samplesEq hc,columnSum _ _ (fun c => sampleStop hg U c m)]
   simp only [RimArithmetic.avoid,stop,RimArithmetic.passed,smul_eq_mul,endAt]
-#print axioms fiveEq
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -37,7 +37,6 @@ theorem touches (x : Leaves) (e : Boundary) :
     | inside b e =>
       rw [downTouched]
       cases b <;> simp [banned,merged,ix,iy]
-#print axioms touches
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

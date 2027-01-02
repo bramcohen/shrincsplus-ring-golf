@@ -52,7 +52,6 @@ def patchedEngine : FibTab → Driver :=
 theorem protectedEngine : PublicPlayer (patchedEngine z Q U d) := by
   let a := z.machine (Q-2) U
   exact ⟨z.sz,Empty × Coord,patch (a.channels U Q d),patched _,(a.meter U).x,a.c.tree,rfl⟩
-#print axioms protectedEngine
 
 end Fresh
 end

@@ -50,6 +50,5 @@ theorem placed_geometry (live : D.Nonempty) :
   exact static_sites pathR j δ ages coords sites.early sites.young (bundle45 k i.1.1) i.2.2
     (sites.markers i hi) A (fun v hv => ⟨(sites.dates v hv).1,sites.static v hv⟩)
 
-#print axioms placed_geometry
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

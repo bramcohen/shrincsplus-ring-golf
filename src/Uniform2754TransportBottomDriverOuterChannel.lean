@@ -60,7 +60,6 @@ theorem channel_congr (decode : Query → Option (Salt × Message)) (q : ℕ) (p
       · simp [h]
       rw [same_open δ r H H' l (fun s => same s l h)]
       exact or_congr_right (ih _ _ _)
-#print axioms channel_congr
 
 end Fresh
 end

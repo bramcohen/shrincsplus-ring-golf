@@ -75,5 +75,4 @@ theorem action_choices (w : ℚ) :
   simp only [mul_add v,mul_sum,pass,mul_zero,←mul_assoc,div_eq_mul_inv,
     out,joined,picks,ageAt,costAt]
 
-#print axioms action_choices
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

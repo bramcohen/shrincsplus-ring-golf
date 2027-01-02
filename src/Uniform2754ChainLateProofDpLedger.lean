@@ -47,5 +47,4 @@ theorem labeled_step (sub : S ⊆ C) (agree : M ∩ S = M ∩ V) (mask test pad 
     p.1.Perm r.1 ∧ p.2.Perm r.2 :=
   step_perm _ _ _ (labeled_split m sub agree).1 (labeled_split m sub agree).2
 
-#print axioms labeled_step
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

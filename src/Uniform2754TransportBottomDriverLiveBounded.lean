@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -65,7 +64,6 @@ theorem stopped_pay (endrun : ∀ t, run (config game) ((V t).proj (original (w.
     rw [← Rat.cast_one, Rat.cast_le]
     exact le_add_of_nonneg_left h
   exact bot_le
-#print axioms stopped_pay
 theorem bounded (quiet : game.oth = pure false) (n : ℕ) : Bounded w a u game C n (sz:=sz) := by
   induction n with
   | zero =>
@@ -88,6 +86,5 @@ theorem bounded (quiet : game.oth = pure false) (n : ℕ) : Bounded w a u game C
       cases L with
       | zero => exact stopped_pay w a u _ game C 0 es rel init past U (fun _ => rfl) (fun _ => rfl)
       | succ L => exact issue_bound w a u game C L es rel init past U ih ok m k
-#print axioms bounded
 end
 end Uniform2754.Compiler.Tape

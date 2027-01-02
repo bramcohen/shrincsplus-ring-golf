@@ -71,8 +71,6 @@ theorem select_mean (P : A → Prop) (f : ℕ → ℚ) (n : ℕ) :
   rw [sum_powersetCard i _ (fun m => probability P ^ m *
     probability (fun a => ¬P a) ^ (n-m) * f m),nsmul_eq_mul,card_univ,Fintype.card_fin]
 
-#print axioms select_prob
-#print axioms select_mean
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

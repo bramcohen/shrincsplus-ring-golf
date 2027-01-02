@@ -47,7 +47,5 @@ theorem landingLoad (u : Posting H c a d e) : (landing H c a d e u).load ≤ H :
   have q := (mem_filter.mp u.1.property).2
   simp only [landing,Census.load]
   omega
-#print axioms landingTotal
-#print axioms landingLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

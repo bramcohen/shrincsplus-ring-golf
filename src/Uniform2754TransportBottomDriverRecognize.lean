@@ -91,7 +91,5 @@ theorem recognize_or_hit (hx : x ∈ box (w.build a u).excluded) (d : K × Coord
     right
     exact Action.clash_hit w d act a u x hx ⟨o,ho,eq,by rw [hm]; rfl⟩
 
-#print axioms recognized_unique
-#print axioms recognize_or_hit
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

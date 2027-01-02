@@ -14,7 +14,6 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 open Reentry.Partial Reentry.Partial.Flex
 open Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
 
@@ -50,7 +49,6 @@ theorem startGroup (hu : Width u) (h : regularSend g)
   intro x hx
   exact (price x (mem_filter.mp hx).1).trans_eq (if_pos hx)
 
-#print axioms startGroup
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

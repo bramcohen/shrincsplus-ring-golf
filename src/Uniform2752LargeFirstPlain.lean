@@ -57,6 +57,5 @@ theorem front_capped (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline
   exact le_rfl
 
 end Refresh
-#print axioms Refresh.front_capped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

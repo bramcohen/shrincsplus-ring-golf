@@ -64,6 +64,5 @@ theorem widthBound (k : Fin 3) {n i h : â„•} (hn : 0<n) (hi : i<44) (short : hâ‰
   unfold collapsed
   apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
   exact (avgMono (countWide k n i h hi short last)).trans_eq (avgConst _)
-#print axioms widthBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

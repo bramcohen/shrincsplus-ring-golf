@@ -52,8 +52,6 @@ theorem actual (f : ι → Λ) (i : Fin S.card) :
   simp only [order,dif_pos i.isLt]
   exact r.localRate _ (r.sites i).property _ _ (prefix_agrees r.rank r.unique fallback f i)
 
-#print axioms actual
-#print axioms valid
 end Rule
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels

@@ -57,6 +57,5 @@ theorem coveragePaid (rule : ℕ → ℕ → Move) (f : H → ℕ)
         (ih _ V r).2 pay fun i hi => Nat.le_sub_one_of_lt (v i hi)
     simp
 
-#print axioms coveragePaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

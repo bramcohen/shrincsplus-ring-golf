@@ -60,7 +60,6 @@ def feed : Feed x.sz :=
 def engine : Engine := ⟨x.sz,x.baseline q,x.specs,x.feed q U⟩
 theorem safe (L : ℕ) (perm : permitted q L) : (x.engine q U).c.tree.Safe L :=
   under_safe _ _ _ _ _ _ perm
-#print axioms safe
 end Network
 end Services
 end Joint

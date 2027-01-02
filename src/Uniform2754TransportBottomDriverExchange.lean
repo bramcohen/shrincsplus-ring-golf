@@ -104,7 +104,6 @@ theorem installed (j : ℕ) (k : C) (lt : i.val < j) (h : p.key z.2 i = some k) 
       rw [p.before _ z.2 i (fun m hm => earlier p l z m (lt_trans hm hi)),h]
     exact ih _ (by omega) h
 
-#print axioms installed
 end
 end Uniform2754.Compiler.Exchange
 

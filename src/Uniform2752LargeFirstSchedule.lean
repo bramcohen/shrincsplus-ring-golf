@@ -103,8 +103,5 @@ theorem scheduled_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
   rw [pathBill,factor_initial]
   exact Start.initial P k e j b t ht _ (contact t ht)
 
-#print axioms history_product
-#print axioms factor_initial
-#print axioms scheduled_contact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

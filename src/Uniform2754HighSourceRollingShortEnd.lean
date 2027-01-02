@@ -58,7 +58,6 @@ theorem rollSparse (short : ∀ t,(S t).card≤37) (need : ∀ t,∀ q ∈ S t,r
   exact e.trans (Uniform2754.HighSource.Rolling.mixed A radius (by norm_num [radius])
     lim f (prices sparseTuned) (Fintype.card N)
     (fun h b => (cap h b).trans (sparsePriceTest _ _ (by omega))))
-#print axioms rollSparse
 end Center
 end Seam
 end

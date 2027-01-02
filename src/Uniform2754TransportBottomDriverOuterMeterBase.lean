@@ -30,7 +30,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -89,7 +88,6 @@ theorem final_front (z : Answer) (t : Raw sz Bool) (y : State) (l : States sz K)
   apply aux
   simp only [Fin.exists_fin_succ,put,Fin.cons_zero,Fin.cons_succ,Fin.val_zero,Fin.val_succ,
     List.getElem?_cons_zero,List.getElem?_cons_succ,or_assoc]
-#print axioms final_front
 def pathAvg :=
   avg (fair n) (fun t => path (config game) (V t) J.x frame pg es rel n L init
     (finalPay J t game C past))
@@ -122,6 +120,5 @@ theorem expose {Y : Type} (dist : ProbComp Y) (next : Answer → Y → RunState 
   exact avg_ev (fair n) dist (fun t y => path (config game) (U (put z t)) J.x frame
     (next z y).1.1 (next z y).1.2 (next z y).2 n l (future y)
     (finalPay J t game C (winNext J pg es rel past z)))
-#print axioms expose
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.Meter

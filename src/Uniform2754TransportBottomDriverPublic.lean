@@ -88,7 +88,6 @@ theorem public_bound (p : Program m S) (n : ℕ) :
   (incident_bound m pos sk policy fuel again fs (actions m p n)).trans
     (mul_le_mul_of_nonneg_right (Probe.input n) (Nat.cast_nonneg _))
 
-#print axioms public_bound
 end Bottom.Active
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

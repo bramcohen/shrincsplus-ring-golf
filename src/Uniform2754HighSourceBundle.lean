@@ -51,6 +51,5 @@ theorem fullFees (k : Fin 3) {n i : ℕ} {a : Bucket n} {r : Ticket} (e : fullAt
       3≤xs.length ∧ feeProduct (Event.path k r) (Event.tapes k a) i xs := by
   obtain ⟨xs,h,t,_⟩ := Cover.selectFull k e
   exact ⟨xs,h,t,once h (min_le_left ..)⟩
-#print axioms fullFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

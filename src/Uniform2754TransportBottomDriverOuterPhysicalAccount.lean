@@ -64,7 +64,6 @@ theorem account {amount raw : ℝ≥0∞} {b : ℚ} {h : usable f} (env : Enviro
     (book p f v a).actual (outerLaw ξ p f) ≤ retryShare Q b := by
   exact ⟨env.rawLaw.trans (add_le_add (raw_fit ξ p f v a h env.g env.nf env.cover) le_rfl),
     side_fit ξ p f v a h env.other b env.pos env.rest env.due⟩
-#print axioms account
 
 end Fresh
 end

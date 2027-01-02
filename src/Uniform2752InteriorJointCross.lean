@@ -85,10 +85,5 @@ theorem entryPaid (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (N : Needs)
   · obtain ⟨z,hz,rfl⟩ := List.mem_map.mp hp
     exact each z (List.mem_cons_of_mem _ hz)
 
-#print axioms belowPeak
-#print axioms fitsBelow
-#print axioms cross_iff
-#print axioms common_iff
-#print axioms entryPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

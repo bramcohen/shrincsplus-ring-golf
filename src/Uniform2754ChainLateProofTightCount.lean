@@ -68,6 +68,5 @@ theorem tightMultiset (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
   apply countPrice n h m _ (nn x h) _ _ _ (up x)
   intro v
   exact div_nonneg (sum_nonneg (fun y _ => Nat.cast_nonneg _)) (Nat.cast_nonneg _)
-#print axioms tightMultiset
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

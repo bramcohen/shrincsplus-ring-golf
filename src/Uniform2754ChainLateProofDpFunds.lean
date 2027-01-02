@@ -38,8 +38,4 @@ theorem Funds.finish {A : D → Prop} {a : ℚ} (ha : Funds R cost U w A a)
     (all : ∀ d ∈ U, A d) : Pays R cost U (w * a) :=
   Pays.mono ha (fun d m => mem_filter.mpr ⟨m,all d m⟩) le_rfl
 
-#print axioms Funds.add
-#print axioms Funds.sum
-#print axioms Funds.gate
-#print axioms Funds.finish
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

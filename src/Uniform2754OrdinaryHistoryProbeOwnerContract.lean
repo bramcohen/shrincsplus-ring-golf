@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 open Signed
 
 def bill (d e l m r : ℕ) (cs : List Block) (f : ℕ → ℕ → ℚ) (i : ℕ) :=
@@ -40,7 +39,6 @@ theorem contract (g : D → ℚ × ℚ) (L : List D) (h : L.Nodup) (all : L.toFi
   rw [joint U E F W r part (f (U.card-r)),sdiff_empty,zero_add]
   rfl
 
-#print axioms contract
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

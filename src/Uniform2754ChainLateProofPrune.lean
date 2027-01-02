@@ -62,7 +62,5 @@ theorem keepLength (e : Complete f p t 11 xs) : xs.length - 2 ≤ (core xs).leng
   have v : (core xs).length + removed.length = xs.length :=
     lengthPartition P xs
   omega
-#print axioms keyList
-#print axioms keepLength
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

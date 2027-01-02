@@ -63,7 +63,4 @@ theorem endpoints (h : Minimal S) (sub : S ⊆ donors) {a b : ℚ}
     (single a0 (far_one h sub) (fun x hx => f x (mem_filter.mp hx).1 (mem_filter.mp hx).2))
     (single b0 (near_one h sub) (fun x hx => g x (mem_filter.mp hx).1 (mem_filter.mp hx).2))) le_rfl
 
-#print axioms ten_sum
-#print axioms eleven_sum
-#print axioms endpoints
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

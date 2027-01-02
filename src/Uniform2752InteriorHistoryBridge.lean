@@ -71,10 +71,6 @@ theorem fiber_payment (g : Program State)
   exact (mul_le_mul_of_nonneg_left (block_product u g w pos localBound) outerCost).trans_eq
     (by unfold Program.product; ring)
 
-#print axioms sum_parts
-#print axioms sum_portions
-#print axioms block_product
-#print axioms fiber_payment
 end
 
 /-! Carrying survivors requires only fibrewise injectivity of the
@@ -112,7 +108,6 @@ theorem carry (S : Finset X) (first : X → Y) (rest : X → Z)
   obtain ⟨inS,e⟩ := mem_filter.mp hx
   simpa only [e] using step x inS
 
-#print axioms carry
 end
 
 /-! The scaled schedule comparison for a single selected case. -/
@@ -156,9 +151,6 @@ theorem mode_bound {α : Type} (S : Finset α) (w cost upper : α → ℚ)
   rw [mul_left_comm handoff]
   exact mul_le_mul_of_nonneg_left (cap a ha) (nn a ha)
 
-#print axioms share_bound
-#print axioms mode_bound
-
 theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → ℕ → ℚ}
     (i : Fin 11) (n : ℕ) (h : Ends n q p G) (hq : q ≤ 28) (pos : ∀ a b, 0 ≤ G a b)
     (fit : EntryFit p.den p.blocks phys) (mix : MixFit p.front p.blocks H)
@@ -182,7 +174,6 @@ theorem schedule_bound {p : Inputs} {phys : PhysicalRow} {H : ℕ → ℕ → �
       exact first s
     · exact scaled_other e (other b hb e s)
 
-#print axioms schedule_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 end

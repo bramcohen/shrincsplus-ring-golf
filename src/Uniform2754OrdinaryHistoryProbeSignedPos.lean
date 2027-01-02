@@ -84,7 +84,6 @@ theorem positive (dark : hit d=∅) (n : ℕ) : Pos hit d n := by
     rw [←e] at h
     linarith
 
-#print axioms positive
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

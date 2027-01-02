@@ -58,8 +58,6 @@ theorem targetMark (w : Path) (lo : 36 ≤ t) (b : j ≤ 2^n) :
   have q := tapeReach w.site w.dir w.follows 36 (t-36)
   rw [Nat.add_sub_of_le lo] at q
   exact markFront q lo b
-#print axioms makeIndex
-#print axioms targetMark
 end Rim
 end Seam
 end

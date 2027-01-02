@@ -42,7 +42,6 @@ theorem box_replace_two (i q : Fin n) (ne : i ≠ q) (H G : Ticket → Prop)
   rw [mul_div_right_comm,←mul_assoc]
   exact mul_le_mul_of_nonneg_right a ns
 
-#print axioms box_replace_two
 end Ranked
 end StopCover
 end

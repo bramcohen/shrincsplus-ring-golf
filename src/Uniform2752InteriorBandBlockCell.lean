@@ -34,5 +34,4 @@ theorem block_cell {l u h i : ℕ} (bit : (block l u h).testBit i = true) :
   rw [Nat.div_add_mod]
   exact e
 
-#print axioms block_cell
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

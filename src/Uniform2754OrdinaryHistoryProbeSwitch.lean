@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Panel
 variable {A : Type} [Fintype A] (bad x : Mask)
 def signAt (S : Finset (Fin 4)) :=
@@ -61,7 +60,6 @@ theorem maskSeries (n : ℕ) (f : Fin n → A → Mask) :
   rw [prod_div_distrib,Fintype.prod_sum (fun h z => silentAt (f h z) S)]
   simp only [Fintype.card_fun,Nat.cast_pow,prod_const,card_univ]
 
-#print axioms maskSeries
 end Panel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -49,7 +49,6 @@ theorem pooledFlat (v : Vector11 → ℚ)
   rw [Assignment.peel,←factor]
   exact PhysicalSum.cap ok order zero 0
 
-#print axioms pooledFlat
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
@@ -91,7 +90,6 @@ theorem fullFlat (v : Vector11 → ℚ)
     size g L h all r part (R B r) (proof B r hr)
   simpa only [Fintype.card_coe,card_compl] using h0
 
-#print axioms fullFlat
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

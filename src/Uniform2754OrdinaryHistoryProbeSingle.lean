@@ -74,7 +74,6 @@ theorem hitAmount (j : ℕ) (hq : allowedAtom q) :
   have l : ∀ i,passesBlock k r {q} a i := fun i => uniqueBlock k r a q i (g i)
   simp only [if_neg h,if_neg (g _),prod_const_one,one_mul,and_iff_right l]
 
-#print axioms hitAmount
 end Observe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

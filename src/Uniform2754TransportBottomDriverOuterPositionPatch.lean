@@ -45,7 +45,6 @@ theorem fresh_z (x : E → Scene) (e : E) (i : FibTab) : (freshScenes x (e,i)).z
 theorem good_projection (x : E → Scene) (Q : ℕ) (a : ∀ t, PhysicalData (freshScenes x) Q t) :
     ∀ t, (tablesOf (freshScenes x) Q a t).cfg.good = (x t.1.1).z.good :=
   lift_row x (freshScenes x) (fresh_z x) Q a
-#print axioms good_projection
 end Joint
 end Outer
 end

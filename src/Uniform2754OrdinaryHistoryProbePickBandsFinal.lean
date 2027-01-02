@@ -52,7 +52,6 @@ theorem separated (choose : Guide) (price : Band → ℚ)
   rw [sum_div]
   exact sum_le_sum fun j _ => receipt j
 
-#print axioms separated
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

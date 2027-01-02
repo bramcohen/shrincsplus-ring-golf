@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
     {b : H → Run} {r : H → Choice} {A B : Chart} (d : Fin 4) (Z : H → Finset X)
@@ -47,7 +46,6 @@ theorem packetMean (A B : Chart) (x : Named D A.D B.D r b) :
   intro t _
   exact pointMean (A:=A) (B:=B) d Z e C q outside fixedC root score x i t
 
-#print axioms packetMean
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

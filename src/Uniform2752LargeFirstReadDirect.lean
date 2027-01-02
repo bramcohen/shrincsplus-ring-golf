@@ -42,7 +42,6 @@ theorem direct_count {n : ℕ} (hw : Event.width k ≤ 2049) (width : 2 ≤ Even
     (direct_bound o S b.loc b.pick base edge pos nn e A E legal)
     (by unfold Retained.Prefix.share;positivity)
 
-#print axioms direct_count
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

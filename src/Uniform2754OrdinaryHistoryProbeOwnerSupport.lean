@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 def support (x : Owners D E F N W) : Finset N :=
   univ.image x.1 ∪ univ.image x.2.1
 
@@ -70,7 +69,6 @@ theorem restrictRows (V : Finset N) :
   obtain ⟨e,_,rfl⟩ := mem_image.mp h
   exact (y.2.1 e).property
 
-#print axioms restrictRows
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -59,7 +59,5 @@ theorem releaseFresh {j : ℕ} {k : Fin 3} {r : Ticket} {xs : Demand n}
   refine (vis a).both ?_
   intro v hv n x z h b hb e
   exact False.elim (m ((nameMembership xs a).mpr (e ▸ owns hb)))
-#print axioms releaseMark
-#print axioms releaseFresh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

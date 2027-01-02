@@ -71,5 +71,4 @@ theorem ageFees {t r j h : ℕ} {d : ℤ} (lo : -4≤d) (hi : d≤4)
     rw [show 11-(t-r+j)=0 from by omega,pow_zero]
     exact bb
   exact ⟨Or.inl (l.trans (Nat.le_mul_of_pos_right _ pp)),fun _ => l.trans w.1,fun _ => l.trans w.2⟩
-#print axioms ageFees
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

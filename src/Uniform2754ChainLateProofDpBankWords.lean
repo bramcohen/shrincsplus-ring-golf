@@ -75,6 +75,4 @@ theorem wordBank_rows (b : ℕ) :
   · simp only [if_pos middle]; exact middle_rank_words
   · simp only [if_neg middle]; exact last_rank_words
 
-#print axioms wordBank_rows
-#print axioms wordBank_counts
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

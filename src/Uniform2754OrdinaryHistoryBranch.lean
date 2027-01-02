@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {H : Type} (p : Tapes H) (w : Path) (u : H → ℕ → ℕ) (v : ℕ → ℕ)
 
 def branchHit (h : H) : List Bool → ℕ → Site → Prop
@@ -73,7 +72,5 @@ theorem prefixPass {i : ℕ} (hi : i<44)
   obtain ⟨h,e⟩ := a b
   exact joinedPair p _ e
 
-#print axioms branchAll
-#print axioms prefixPass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -47,7 +47,5 @@ theorem Incoming.witness (r : Incoming p w s i d) (fixed : Bool) :
   next e => subst t; exact r.start.2
   next ne => exact r.run.run_dir t (by omega) hi
 
-#print axioms Reading.witness
-#print axioms Incoming.witness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

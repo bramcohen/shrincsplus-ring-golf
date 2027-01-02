@@ -54,7 +54,5 @@ theorem scalarLastBound (hu : Width u) (h : domain 7 g) (hq : Fintype.card H ≤
   le_min (totalCap hu (next h i) hq (fun _ _ => min_le_right ..))
     (plainBound hu (next h i) hz (scalarPos _) (fun _ _ => min_le_right ..))
 
-#print axioms capRows
-#print axioms scalarLastBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

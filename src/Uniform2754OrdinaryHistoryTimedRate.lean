@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 14000
 
-
 variable {X : Type} {p : X → Path} {w : Path} {Z L : Finset X}
   {u n : ℕ} {key : X → Fin u} {v : Status} {N : ℚ} {d : Fin 4} {far : Bool}
 
@@ -69,8 +68,5 @@ theorem timedRootInput (hu : Width u) (hw : (w.site 0).val < u)
   exact chainMono (timedStart (b:=7) (i:=28+d.val) (j:=0) hu old (by omega) (by omega)
     (by decide)) _ _ _ _ _
 
-#print axioms allRatesTimed
-#print axioms timedScoreInput
-#print axioms timedRootInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

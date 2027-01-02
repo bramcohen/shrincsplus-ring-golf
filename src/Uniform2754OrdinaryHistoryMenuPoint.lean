@@ -61,6 +61,5 @@ theorem menuPoint {a c d bit y age : ℕ} (h : valid a c) (lo : age ≤ d) (l : 
   rw [show clip d = 13 by unfold clip;omega]
   exact extend (mature h (by omega) _ _) p.2.2.1
 
-#print axioms menuPoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

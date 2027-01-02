@@ -35,5 +35,4 @@ theorem priced (p : ℚ) (pos : 0 < p) (small : p ≤ 1) (i : ℕ) (x : ℤ) (h 
         (div_le_div_of_nonneg_right (mul_le_mul left right (zero G) ((zero F).trans left)) pos.le))) ?_
     exact le_of_eq (by ring)
 
-#print axioms priced
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

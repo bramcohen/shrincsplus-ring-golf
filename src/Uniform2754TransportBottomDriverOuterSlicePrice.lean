@@ -56,9 +56,6 @@ theorem slice_effective (supplied : ∀ y, PhysicalData (freshScenes (originalSc
       (supplied ((e,fib),r,H)).fee T d ≤ retryBill (originalScenes (f:=f) p) Q h (fun e => (p e).t) e r T d fib H + other e r T d fib H) :
     Joint.residualMean (fibLaw ξ (encoded (f:=f) p)) (freshScenes (originalScenes (f:=f) p)) Q supplied ≤ ((Q-2:ℕ):ℚ)*(1/2^272) + b := by
   exact slice_rows ξ (encoded (f:=f) p) (originalScenes (f:=f) p) Q supplied h (fun e => (p e).t) good (supply_eq p h) nn other b pos rest due
-#print axioms slice_effective
-#print axioms slice_rows
-#print axioms supply_eq
 
 end Fresh
 end

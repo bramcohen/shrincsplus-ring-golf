@@ -50,7 +50,5 @@ theorem fractions (credit : I → ℕ) (target : ℕ) (pos : 0 < target)
     · exact fun _ _ => by positivity
     exact_mod_cast enough
   exact pay
-#print axioms fractions
-#print axioms single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

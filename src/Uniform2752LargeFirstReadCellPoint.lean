@@ -37,9 +37,6 @@ theorem shape_size (J : Finset Key) : (∑ i, Later.shape id J i) = J.card := by
     (fun x _ => mem_univ (kind x)) (fun _ => (1 : ℕ))
   simpa [Later.shape,Later.counts,Later.part] using h
 
-#print axioms cellPoint_injective
-#print axioms cellPoint_sep
-#print axioms shape_size
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

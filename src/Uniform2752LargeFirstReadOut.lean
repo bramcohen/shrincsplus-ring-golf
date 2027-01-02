@@ -54,7 +54,6 @@ theorem out_limit (i : I) (hi : i ∈ D) (adm : FirstCover.admissible k q e t)
   refine (card_le_card sub).trans (card_image_le.trans ?_)
   split_ifs at * <;> omega
 
-#print axioms out_limit
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -43,7 +43,5 @@ theorem marker_excludes (w : Path) (s i x : ℕ) (age : i ≤ 7) (bound : x ≤ 
       zero_mul,one_mul] at eq <;>
     have := Rank.cancel_origin eq (by omega) (by omega) <;> omega
 
-#print axioms outer_excludes
-#print axioms marker_excludes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

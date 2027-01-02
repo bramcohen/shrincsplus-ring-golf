@@ -54,6 +54,5 @@ theorem collectOrbits (s : Boxes n) :
 theorem groupedRoles (hi : i<44) (g : List Cover.Tile) (f : Fin g.length ↪ Fin n) :
     priceBoxes (roleRule k x i g hi f).yes = orbitPrice k x i (frontRule k x i g hi f).yes :=
   (splitRoles k x i g hi f).trans (collectOrbits k x i _)
-#print axioms groupedRoles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

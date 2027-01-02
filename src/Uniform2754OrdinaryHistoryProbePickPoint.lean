@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
     {b : H → Run} {r : H → Choice} {A B : Chart} (d : Fin 4) (Z : H → Finset X)
@@ -49,7 +48,6 @@ theorem pointMean (x : Named D A.D B.D r b) (i : A.D → Wide.Ticket) (t : B.D �
   exact (Pool.centerBox (p:=p) (w:=w) (Z:=Z) (d:=d) x (e (.inl j)) (outside j)
     (root (Assignment.front r b x).1) (score (Assignment.front r b x).1) i t).trans (fixedC j)
 
-#print axioms pointMean
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -47,6 +47,4 @@ theorem leaf_mem (K : Consts) (q : ℕ) (T : Terms) (Ks : List ℕ) (left : ℕ)
   exact emitted (fun t => (t.1 ++ Ks,min K.weight (cdiv (t.2*K.weight)
     (left ^ choose K q left (Ks.foldl max 0) (4 - Ks.length))))) _ T mem
 
-#print axioms degree
-#print axioms leaf_mem
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

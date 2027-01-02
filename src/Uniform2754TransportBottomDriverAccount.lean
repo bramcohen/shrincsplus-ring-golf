@@ -95,7 +95,6 @@ theorem account (reward : Table → ℚ) (rest : Table → Tape (Q-2) → ℚ)
     rw [sum_add_distrib,sum_add_distrib]
     exact add_le_add (z.adapt b) le_rfl
 
-#print axioms account
 end Config
 end
 end Uniform2754.Compiler.Tape

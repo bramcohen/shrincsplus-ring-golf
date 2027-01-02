@@ -59,7 +59,6 @@ theorem stored_eq (consistent : Consistent h T) (ht : w.FromTable a u T)
     ← eq,fill_eq]
   exact (consistent q k matchAt.2.2).symm
 
-
 def available (v : View (K × Coord)) (j : K × Coord) := (v j).isSome
 
 theorem available_eq (x : K × Coord → Label) (r : K × Coord → Bool) :
@@ -90,6 +89,5 @@ theorem resolver_eq (consistent : Consistent h T) (ht : w.FromTable a u T)
   · rename_i none
     exact unseen (fun o ho => none ⟨o,clear o ho⟩)
 
-#print axioms resolver_eq
 end
 end Uniform2754.Compiler

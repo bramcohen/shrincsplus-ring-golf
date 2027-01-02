@@ -91,7 +91,6 @@ theorem restricted (k : P → Prop) (cost bill : P → (P → B) → ℚ)
   rw [eq,eq] at h
   exact div_le_div_of_nonneg_right
     ((div_le_div_iff_of_pos_right (Nat.cast_pos.mpr Fintype.card_pos)).mp h) (Nat.cast_nonneg _)
-#print axioms restricted
 end Services
 namespace Adaptive
 variable {P : Type} [Fintype P] [DecidableEq P] {n : ℕ} (ok : P → Finset Table)
@@ -148,7 +147,6 @@ theorem exterior (R : Table) (k : P → Prop) (aligned : ∀ p r, (z p r).good =
   intro r hk
   obtain ⟨trace,ht⟩ := agree r hk
   exact togetherAt ok z blank d r trace ht (distinct r)
-#print axioms exterior
 end Adaptive
 end Joint
 end Outer

@@ -58,7 +58,6 @@ theorem physicalMean (ne : S.Nonempty) (f : (X → V) → ℚ) :
   have eq := maskRaw sel S hs mask ok coupled k (fun _ => 1)
   simp only [sum_const,nsmul_eq_mul,mul_one] at eq
   rw [←mul_div_mul_left _ _ hp.ne',maskRaw sel S hs mask ok coupled k,eq,mul_div_mul_left _ _ hu.ne']
-#print axioms physicalMean
 end Services
 namespace Services
 variable {sz : Sizes} (R : Table) (c : Common sz) (ss : Place → Spec sz) (k : Place → Prop)
@@ -87,7 +86,6 @@ theorem physical (f : Table → ℚ) :
   refine ⟨R,?_⟩
   simp only [surroundings_mem]
   intros; trivial
-#print axioms physical
 end Services
 namespace Services
 open Search
@@ -102,7 +100,6 @@ private theorem winners_equal (l r : Winner)
     congr 1
   exact ext _ _ (congrArg State.top eq) (congrArg State.low eq) sel
     (congrArg Chains.q same) (congrArg Chains.h same)
-
 
 variable {U T : Table} {p : Place} {m : Width} {sk : Menu.Answer}
     {policy : Bottom.EnvironmentData → Calls.Request} {fuel : ℕ} {y : Cursor (Owner m) (Book m)}
@@ -119,7 +116,6 @@ theorem menus_same (eq : agreesAt p U T) (ext : ∀ k, ¬LocalKey k → U k = T 
       exact chain_eq eq m _ k
     exact hc
   · exact congrArg (fun e => Bottom.Active.pick m p e y.state k) (known_evidence policy U T ext)
-#print axioms menus_same
 end Services
 namespace Services
 variable {sz : Sizes} {D K A : Type} {n : ℕ}
@@ -151,7 +147,6 @@ theorem resolver_equal {B : Type} (m : Width) (a : Owner m → Accepted) (u : Se
     unfold stored physicalDraw
     rw [eq _ (key_local m a u h.choose),key]
   rfl
-#print axioms resolver_equal
 end Services
 
 end Joint

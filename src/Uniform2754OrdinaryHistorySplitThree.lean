@@ -72,7 +72,5 @@ theorem priced26 (choose : Guide) {x y z : ℚ}
   rw [add_div]
   exact wholePrice.trans (add_le_add hp r)
 
-#print axioms wholePrice
-#print axioms priced26
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -39,7 +39,6 @@ theorem cfg_sync (z : Config) {y : z.Outcome} (u : z.actual U z.fuel y) (v : z.a
     (fun i => (QueueSite.marks a i).excluded)
   exact (congrArg (toCode U) me).trans
     (congrArg (fun x => z.setup x y (fun i => (QueueSite.marks (z.menus T y v) i).excluded)) (known_evidence z.policy U T ext))
-#print axioms cfg_sync
 end Services
 end Joint
 end Outer

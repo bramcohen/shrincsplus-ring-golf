@@ -33,6 +33,5 @@ theorem excess_eq [Fintype ι] {A : Finset ι} (sub : A ⊆ s.heads) :
   simp only [s.at_head sub,prod_ite_mem,univ_inter]
   rfl
 
-#print axioms excess_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Plan.Sources

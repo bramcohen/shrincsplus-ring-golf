@@ -36,7 +36,6 @@ theorem hT_0_7 : ∀ c ∈ cases selected 0 7,
 theorem sum_0_7 : ∑ c ∈ cases selected 0 7, tOf bands_0_7 c = 0x36987c := by
   decide +kernel
 
-
 @[irreducible] def bands_1_7 : List TickRow := eval% decTickRows ",$3&FE),]@mxq~u*}K(,)3(/ZmZES)80v_inQ*,/3,QQOn7`oUFZDf<m0,54.1fQvOq%gl.e._Vw0N,:4XA8VktRWt@(3QhM=e:,?4lEm(l5&g1CdQ%I}*|^,E5$=}HPe%4{UbUB|0Q}$XH,I4IvVd.qEY0B@pCq}NRU,N4M`kTBYJ+JTK<g2qMW2,S4Wi0$bEH45%eR7P:|dU,Y4t98'??'Z,*2HZq>:$*=,^4;eEBn~m&1@+cXi#KA/,c4<vb=:JI8`1ba9t5hBY,h4Bv'hV:a/$~7by*B{Iz,m4RzG['qX(c(ao~:_E^_,r44bfPU;^ze<X|O(nT8P,w45st&sUwO*sN92^r_9{,|4:;MrF%JK%OBpj(:G?B.%4ECGv;RJz>Q,j`LMRLz.*40*lB1{UL8fAKjyt22q.040X92OexI=&t1gsb*3M.5439C#tV7;{ZB_Ru;&6e.:4:2%%6K1Sn%cvrbFJ?7.?4*wd>%]2~$H5mXJ&I,f.D4+LWYktoQl}o1<[=Y.F.I4,fjZFvNUEG8Cge]5/{.N40m`f%nC3{%)~Rs)P3gW54&]g`f<8|i^}R;7'{'NW:42$|$enDu`_Ao;$sD58W?48mV|@5Sl14Ta^M9x=UWD4CjmA+cM%c^o_qN*$K$WI4/kx~M>>C1HlI,&^v2OWO5$Ek[[gaIz,{waYsbg$b}WT5$lLrK>b+qXW.k3RrR%68WY5%[KA0]~9E14Zd:LA|&7(W_4priPy(0GoJs1p}$d$&1Wd4tXn3l'hNq`j^uk>9$*eWi5$2bUC($+t>IS7PDbB$JSWn5$c6>d$t6'IUht=BV2%)sWr4`z|7&tC$&vgZKZa:n[Ww4YilcNofcp&VfP;ugg$W|4k9_hI:$53/*LCYv@{:X&5$/&[CAN+N_fN9M8^8$F(X*4P4H~.{eRlOXNu4#[Z:X04Oh/[BnhVa+`/4N7&YeX54]%<YhJn'iQ?+fb4UilX;4veGQ8*2XclY&}A/~$.AX?4H+N53_|)b0HTL|NMPAXD4Gkv~@hSD#uL6a|uqOzXI4QZrKsW(,1cR&T)LB]#XN4f?+jJFh,gABL^svHu4"
 
 theorem weight_1_7 : W 1 7 = (0x6128b85d2583ca64c359061b03de17bf526d0f13430140260d905befcd0fd3be22affcd805 : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
@@ -56,7 +55,6 @@ theorem hT_1_7 : ∀ c ∈ cases selected 1 7,
 theorem sum_1_7 : ∑ c ∈ cases selected 1 7, tOf bands_1_7 c = 0x43166 := by
   decide +kernel
 
-
 @[irreducible] def bands_2_7 : List TickRow := eval% decTickRows ",$4%:r/Rt>FXgpiM9.4$,)4'$R,rEEnu[#hghR&$,/507oCU,>p:6w'ST#^7@,456eFMCbx[jq{S)w.,@O,95;`(n`Gf_>y;vj'sV2Z,>5C^Fmv/Ux@)*EnZnm$n,D5WP|2re8hAj{4d_3V:$@,H54*X$nbX>=T5_4z1=2I,M55U)kvmT,B;4{oU00FL,R59fu*7tx|}sJKB55a4V,W5E6AG@ju$i#b|d@Quqq,]5,ZsG1Dt4MWp*ryE,h:,b5.#a|j{u~*Bzf+x]Dj;,g50Itu{ZprU+n8=X'Q%A,l56qHnLf=&Q)'3?v}{PO,q5)`f7P|d]YnBR^h.:(4,v5*/[z3sR)dS*kStK@y5,{5+sejA@(6#Vb{YiiVt9.$51>BpB#>)vod9hC9_)C.)5'nH9fL`>P?wir2rCN/./5(#}Sa,W#|L@QcJWw}0.45))3b>$LLm6>np}xI22.95+o.iCN[#fs&&7?1Y19.>5&1uQDev84hxrJA{qc+.C5&Dz0Y9Y$HMH,gBA$*+.H5&so85aQ7/jsf<)Cy},.M5(,,IB;W(^d&V=u/Wb0W/5&i8`weUO0Q}1){<O6,W45(BUXYtC;xVH(4[}mP1W95)JKSWCj$CSsT+=(t73W>5,B^?WjUBN>QhS#(R[:WC52>n'KRLos`Hs(.P9AEWH5($[S$4<HeAks?.~J00WN5X8Oml+@t@#0C'`Sy1$AWS5huqCl7C>9;uc~m3h=$fWX6$+ij,&zu*L^,FK((Ep%QW]5E}5_yQuGJr@zon{*[sWb5D}%F4LhEj<S=&OK%3qWh5OG;?Q|27{|CX#(]%C$,Wm5au%%A8$fT@w}[u_n($UWq592NZ%Az@8z2Q'draxUWv59dFIGngu|$fJHHpDuVW{5@5I[JuvFbZqXhwV'6fX%5LUNp&)$2n8MwGxAFS$&X)55eeCXHGuXy3{S39NsMX/55QK86h8LuEB?+<VXwLX45:G_]zb)1;hFx@V^@pXX95D`gHN:71h6C>O/?U+pX>52J#jI`:M_^Q)(LH&sEXC52<o0>pqn{Q8iHnwq`EXH564Cw}rVR:#U:,e%i]NXM5>%mWRCDe4^aVIb*>4a"
 
 theorem weight_2_7 : W 2 7 = (0xb643c120702e15ba0582522996f0ad358593c50cbe0880446afcf0199147dea50c33141f9 : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
@@ -75,7 +73,6 @@ theorem hT_2_7 : ∀ c ∈ cases selected 2 7,
 
 theorem sum_2_7 : ∑ c ∈ cases selected 2 7, tOf bands_2_7 c = 0x98e := by
   decide +kernel
-
 
 end InteriorFold.Bands
 end

@@ -29,7 +29,6 @@ open Signed
 variable {D : Type} [Fintype D] [DecidableEq D] (root : (D ↪ H) → Option H)
     (score : (D ↪ H) → H → ℕ) (early late : Chart)
 
-
 variable (u : ℕ) (g : H → Status) (r : H → Choice) (b : H → Run)
 
 theorem minOrder (y : Named D early.D late.D r b) :
@@ -53,7 +52,6 @@ theorem bestIff (value : ℚ) :
   intro h
   exact ⟨fun y => Classical.choose (minOrder d root score early late u g r b y),h⟩
 
-#print axioms bestIff
 end BatchData
 end Seam.Pool
 end

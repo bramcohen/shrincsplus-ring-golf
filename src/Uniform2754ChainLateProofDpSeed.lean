@@ -59,7 +59,6 @@ theorem seed_sum (j : ℕ) (B : Finset (Seed n)) (f : ℕ → ℚ) (nn : ∀ i, 
     simp_rw [initial_average k _ f n,avgConst]
     exact le_rfl
 
-#print axioms seed_sum
 end Ranked
 end StopCover
 end

@@ -51,6 +51,5 @@ theorem observed_history (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : 
   exact ⟨fun z => (block z).choose,fun z => (block z).choose_spec⟩
 
 end Tariff
-#print axioms Tariff.observed_history
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

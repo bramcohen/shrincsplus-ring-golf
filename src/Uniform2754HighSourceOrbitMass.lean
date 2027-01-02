@@ -36,6 +36,5 @@ theorem unscaled (he : e ∈ Joint.terms)
   simp_rw [actualOrder,idleMass P U he win]
   rw [←mul_sum,←mul_div_assoc,←mul_assoc,z]
   field_simp
-#print axioms unscaled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

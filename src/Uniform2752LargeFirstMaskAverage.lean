@@ -133,10 +133,5 @@ theorem scheduled_labels (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Time
   exact avg_order fun _ => expanded_le_labeled P k j b t a r _ K T
 
 end Refresh
-#print axioms Start.fiber_average
-#print axioms Refresh.mask_before
-#print axioms Refresh.mask_average
-#print axioms Refresh.rate_before
-#print axioms Refresh.scheduled_labels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

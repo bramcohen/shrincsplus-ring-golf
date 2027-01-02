@@ -60,7 +60,6 @@ theorem rated (L : ℕ) (perm : permitted (Q-2) L) : a.audit.rated a.game L := b
     exact (a.x e U).capped Q U L perm
   intro e U r H
   exact (a.x e U).payable Q (a.game e) r H (a.trial e r H).tag U L perm (a.trigger e U r H L perm)
-#print axioms rated
 end Family
 end Services
 end Joint

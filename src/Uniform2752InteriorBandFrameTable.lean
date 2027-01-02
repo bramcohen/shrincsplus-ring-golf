@@ -43,8 +43,6 @@ theorem Represents.triple (h : f.Represents L x S) (dest : f.Allowed (L.atSite y
     exact ((h.showsSite i hi).edge nz).2.2
   exact fun _ inc m hit hn range => triple_sum m (inc.trans sub) hit hn range
 
-#print axioms Represents.discounted
-#print axioms Represents.triple
 end Frame
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

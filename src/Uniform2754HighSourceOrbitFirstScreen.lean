@@ -52,7 +52,6 @@ theorem discounted (t h m : ℕ) (M : ℕ → ℕ)
   rw [start,Nat.add_zero] at c
   have g := fuelBound (known p t) (known p (t+h)) h (M h) (cap _ le_rfl)
   omega
-#print axioms discounted
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
@@ -102,7 +101,6 @@ theorem pay (t h m e : ℕ) (M : ℕ → ℕ)
   unfold terminal
   rw [←add_assoc]
   exact credit _ _ _ _ _ _ _ ((Nat.le_add_right _ _).trans b) d (earns p _ _ _ _ compat) bound
-#print axioms pay
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
@@ -160,8 +158,6 @@ theorem stepLimits (t : ℕ) (ht : 1 ≤ t) (hu : t ≤ 45) :
   rw [Nat.sub_add_cancel ht] at s c
   have d := predecessor p (t-1) (by omega)
   exact ⟨b.1.trans c,(Nat.add_le_add_left s _).trans b.2,d.trans c⟩
-#print axioms stepQuote
-#print axioms stepLimits
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
@@ -205,7 +201,6 @@ theorem screened {t z d stop : ℕ} (t0 : 1 ≤ t)
       apply le_min <;> omega
     have k := stepQuote p t n _ (x%16) _ t0 ht hh (old _ (by omega) ht) start r
     exact c.not_ge ((Nat.mul_le_mul_right _ base).trans k)
-#print axioms screened
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
@@ -264,7 +259,6 @@ theorem covered {u d z : ℕ} (v : valid q z) (book : Book q z u d) (n : ℕ) (l
     have extra := screened p t0 old (show reach d t + 1 ≤ _ from bad) _ b cur ch.2
     dsimp only at limits
     omega
-#print axioms covered
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
@@ -300,6 +294,5 @@ theorem witnessed {q z u d : ℕ} {xs : List (List ℕ × List ℕ)}
     by_cases eq : s=t
     · subst t;exact ⟨x,y,k.1⟩
     exact ih (s+1) k.2 t (by omega) g
-#print axioms witnessed
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

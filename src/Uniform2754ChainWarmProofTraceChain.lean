@@ -107,4 +107,3 @@ theorem chain {q u k p d cut : ℕ} (hd : 0 < d)
     exact t)
   exact ⟨fun s hs => (h.1 s hs).trans (clock R p cut K hk s),h.2⟩
 
-#print axioms chain

@@ -62,7 +62,6 @@ theorem chargeOne (h : ∀ i,Law p w (U i) (A i))
     positivity
   rw [freqTotal]
   exact v.mass
-#print axioms chargeOne
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

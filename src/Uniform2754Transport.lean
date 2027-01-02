@@ -105,8 +105,5 @@ theorem single_stable (a : Site A Label) {d : ℕ} (hd : d ≤ 7)
   | inl => rfl
   | inr j => exact hidden a d x y j.val
 
-#print axioms single_stable
-#print axioms Experiment.at_site
-#print axioms address_eq
 end
 end Uniform2754.Menu.Transport

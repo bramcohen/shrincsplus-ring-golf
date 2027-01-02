@@ -123,8 +123,5 @@ theorem outer_bound {x y : Site} {t : Slot} (ho : x.role = .outer t) :
   · rw [n]; norm_num [outerRate]
   · rw [n]; norm_num [outerRate]
 
-#print axioms donor_order
-#print axioms direct_bound
-#print axioms outer_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.BandSites

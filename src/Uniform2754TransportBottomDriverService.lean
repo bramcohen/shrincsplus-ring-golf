@@ -98,6 +98,5 @@ theorem cache_true (p : Service sz D) (t : Raw sz Bool) (n : ℕ) :
       · rename_i hj; subst j; exact (Option.some.inj he).symm
       exact ih q v he
 
-#print axioms cache_true
 end
 end Uniform2754.Compiler

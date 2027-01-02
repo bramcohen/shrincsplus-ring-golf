@@ -57,7 +57,6 @@ theorem le : z.value ≤ ((Q-2 : ℕ) : ℚ) * Menu.f := by
     z.setup z.sk z.oracle z.f z.one z.lost).trans
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr z.covers) pos)
 
-#print axioms le
 end Charge
 end
 end Uniform2754.Compiler

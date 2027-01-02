@@ -82,8 +82,4 @@ theorem roll (h : ℕ) (hs : 10+h ≤ s) :
   unfold same at e
   cases w.dir (s-(10+h)) <;> norm_num <;> omega
 
-#print axioms roll
-
-#print axioms suffix
-#print axioms guard_pair
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Target

@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 variable {B V S I : Type} [Fintype B] [DecidableEq B] [DecidableEq V]
 
 def ratesBy (w : B → ℚ) (key : B → V) (v : V) :=
@@ -70,7 +69,6 @@ theorem smallTable [Fintype I] (w : B → ℚ) (limit : I → ℕ) (flags : B �
   have e : clipped limit flags 0 = 0 := by funext i;simp [clipped,signalTally]
   rw [e]
 
-#print axioms smallTable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -141,6 +139,5 @@ theorem verdictEq (j : ℕ) (b : Fin 11) (u : Bool) (d : Mask)
       fun i m => ⟨(pairs i m).1,fun o => (pair i m o).mpr ((pairs i m).2 o)⟩,
       fun i => (stop i).mpr (ends i)⟩
 
-#print axioms verdictEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

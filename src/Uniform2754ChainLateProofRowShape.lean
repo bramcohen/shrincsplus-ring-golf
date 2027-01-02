@@ -79,7 +79,6 @@ theorem shapeAt (k : Fin 3) (x y : Ticket) (s r j : ℕ)
   · refine ⟨w,hw,fun i hi le => ?_⟩
     rw [cutEvent,if_pos (show s+i<r by omega)]
     exact eq i hi
-#print axioms shapeAt
 theorem fixedRuns (k : Fin 3) (x : Ticket) (y : Bucket n) (r : Fin n → ℕ)
     (b : Fin 11) (j : ℕ) (hb : 4*b.val ≤ j)
     (off : ∀ i, r i < j+1 → ¬together k x (y i) (r i)) :
@@ -108,6 +107,5 @@ theorem rankBound (k : Fin 3) (b : Fin 11) (hb : 4*b.val ≤ j)
   rw [← e i hi l]
   simp only [cutEvent,px,py]
 
-#print axioms rankBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

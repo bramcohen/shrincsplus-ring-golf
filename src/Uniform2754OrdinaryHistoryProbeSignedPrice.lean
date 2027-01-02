@@ -68,7 +68,6 @@ theorem guardedPrice (L : List (Account p w)) (bound : reserved L)
     subset_empty.mp ((sub none j0).trans (scope ok).dark.le)
   exact Signed.special fire (none,j0) dark (lifts j0 v tot low L)
     (enough j0 v tot low ok sub L bound) (special.lift j0 v tot low) S
-#print axioms guardedPrice
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

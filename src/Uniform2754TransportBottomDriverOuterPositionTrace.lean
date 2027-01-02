@@ -73,8 +73,6 @@ theorem unique (r : P → Table) (trace : Fin n → ℕ) (same : SameTrace ok z 
   have h := (belongs _ _ _ _ _ ha).symm.trans ((congrArg locus eq).trans (belongs _ _ _ _ _ hb))
   have he := congrArg Fin.val h
   exact distinct (Fin.ext he)
-#print axioms unique
-#print axioms atPrice
 end Adaptive
 end Joint
 end Outer

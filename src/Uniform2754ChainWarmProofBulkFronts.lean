@@ -69,5 +69,3 @@ theorem frontMenu (d : Fin 4) (m : Mask) (h : m ∈ Bands.first d) : Front d m :
   obtain ⟨e, rfl⟩ := ordering (maskSlot m) d h
   exact fronts _ e
 
-#print axioms frontMenu
-

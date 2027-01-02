@@ -102,7 +102,5 @@ theorem after_nine (k : Fin 3) (a : Bucket q) (r : Ticket) (j b : ℕ) (hb : 9 �
   rintro ⟨i,_,h,_⟩
   omega
 
-#print axioms prior_contact
-#print axioms recent_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

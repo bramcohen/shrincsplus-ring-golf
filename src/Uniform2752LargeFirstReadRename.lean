@@ -58,7 +58,5 @@ theorem rename_family (f : X → Option X) (mem : f ∈ family E A univ) :
   obtain ⟨hx,_,hez⟩ := good _ _ hz
   exact ⟨tail x hx,mem_image_of_mem _ (mem_univ _),edge x hx z hez⟩
 
-#print axioms rename_family
-#print axioms rename_injective
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

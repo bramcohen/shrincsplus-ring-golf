@@ -81,7 +81,5 @@ theorem massPending (hu : Width u) (b : ℕ) (m : Run → Bool) :
     mass .pending u b m ≤ 1/128 :=
   (massBound (g:=.pending) (u:=u) (b:=b) (fun _ => startSmall hu b) m).trans (by norm_num)
 
-#print axioms massSmall
-#print axioms massPending
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

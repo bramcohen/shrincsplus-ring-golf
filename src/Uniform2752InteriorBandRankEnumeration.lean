@@ -38,6 +38,5 @@ theorem earlier (S : Finset ι) (rank : ι → ℕ) (unique : Set.InjOn rank S)
     rank (enumerate S rank unique i).val < rank (enumerate S rank unique j).val ↔ i < j :=
   (increasing S rank unique).choose_spec.lt_iff_lt
 
-#print axioms earlier
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels

@@ -47,6 +47,5 @@ theorem fixed (w : X → ℚ) (edge : Fin l → X → ℚ) (e : Fin l ↪ Fin k)
     exact prod_congr rfl fun j hj => sum_congr rfl fun x _ => free w edge e j hj x
   simp_rw [named]
 
-#print axioms fixed
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

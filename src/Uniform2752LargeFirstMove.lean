@@ -28,7 +28,5 @@ theorem move_cost (p : Tariff) (k : Fin 3) (q j : ℕ) (t : Timeline) (n : ℕ) 
     (p.padHistory k t c u.2.2 (p.reorder k t c u.2.1 (p.fill k t w c u.1 x))) = _
   rw [pad_cost,reorder_cost,fill_cost]
 
-#print axioms move_mask
-#print axioms move_cost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

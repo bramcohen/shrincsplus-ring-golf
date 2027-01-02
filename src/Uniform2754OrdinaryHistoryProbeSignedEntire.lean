@@ -55,8 +55,6 @@ theorem reportSeen (start : (completePath a c).site 36 ≠ w.site 36)
   rw [report,dif_pos sel]
   refine ⟨_,rfl,?_⟩
   simpa only [f.same e] using h
-#print axioms entireBound
-#print axioms reportSeen
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

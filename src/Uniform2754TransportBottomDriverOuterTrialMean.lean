@@ -56,7 +56,6 @@ theorem trial_mean (index : ℕ → Salt) (n : ℕ) (s : Wide.Scan2754.Cache) (k
       · simp only [post,e,if_true,umean_const,add_zero]
       · simp only [post,e,Bool.false_eq_true,if_false,zero_add]
         exact ih shift _ _ same
-#print axioms trial_mean
 
 end Fresh
 end

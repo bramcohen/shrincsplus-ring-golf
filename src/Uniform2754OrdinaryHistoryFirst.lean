@@ -125,6 +125,5 @@ theorem firstCover (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
       mem_image.mpr ⟨t j,listed _ _ _ i u c,rfl⟩⟩
   exact ⟨fun _ => none,by simp,by simp [subplan]⟩
 
-#print axioms firstCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

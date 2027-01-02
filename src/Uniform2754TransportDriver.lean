@@ -30,6 +30,5 @@ theorem driver_law {x : K × Coord → Label}
   exact w.interleave base T d p h s fallback hx hu.2 (fun _ => State.initial)
     (fun k => (w.projected base T d g k).symm) g.run
 
-#print axioms driver_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

@@ -68,7 +68,5 @@ theorem bitAfter (h : Exposed k t H) (v : t<46) (s : Site)
   refine ⟨e.1,?_⟩
   rw [Path.follows,fixed x e.1]
   exact congrArg (step s) e.2
-#print axioms pointAfter
-#print axioms bitAfter
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

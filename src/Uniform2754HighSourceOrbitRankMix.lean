@@ -32,7 +32,5 @@ theorem mixRate (g : I → ℚ) (p : ∀ i,0 ≤ g i) (P : I → RankLaw X)
   intro i _
   rw [rate,mul_sum]
   exact sum_congr rfl (fun x _ => mul_assoc _ _ _)
-#print axioms mixRate
-#print axioms mergeRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

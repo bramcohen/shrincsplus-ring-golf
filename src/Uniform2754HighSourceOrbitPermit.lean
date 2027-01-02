@@ -57,6 +57,5 @@ theorem stageBound (early : i<8) (x : Fin n → Key i) (c : ℕ) (v : Stages k y
   simp only [sum_add_distrib,←mul_sum]
   rw [sum_comm (s:=group k i y x)]
   exact p.trans (le_of_eq (by ring))
-#print axioms stageBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

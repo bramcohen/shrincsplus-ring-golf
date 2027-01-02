@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Seam.Tree
 open Finset.Nat
 abbrev Wire := Bool × ℕ × ℕ
@@ -35,7 +34,6 @@ theorem oneJoin (x y : Wire) (m n : ℕ) (u v : ℚ) :
   apply sum_congr rfl
   intro ab _
   ring
-#print axioms oneJoin
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

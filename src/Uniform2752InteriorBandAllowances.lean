@@ -33,5 +33,4 @@ theorem allowance_quote (f : Frame) (triple : Bool) (b : Site)
     allowance triple (f.offset b) = f.quote triple b + exitUnit triple (f.offset b) :=
   allowance_eq triple _ lo hi
 
-#print axioms allowance_quote
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame

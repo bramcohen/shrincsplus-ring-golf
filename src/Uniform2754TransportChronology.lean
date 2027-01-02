@@ -82,6 +82,5 @@ def timeline (g : w.Complete base T d z n out choose) :
     simp only [script,List.append_nil,List.flatMap_nil,sorted,eq]
     exact .refl _
 
-#print axioms timeline
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

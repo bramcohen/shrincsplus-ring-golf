@@ -50,6 +50,5 @@ theorem occupancy (lo : 29 ≤ n) (hi : n ≤ 77) (l : 12 ≤ t)
     exact filter_subset _ _
   have u := area (f:=f) (p:=p) (g:=g) (t:=t) (h:=h)
   omega
-#print axioms occupancy
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

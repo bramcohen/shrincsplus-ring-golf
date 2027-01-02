@@ -48,7 +48,5 @@ theorem column_item {q : ℕ} {xs : List Arc} {r i z : ℕ}
   · exact fun sm gap k _ col entry => short_charge lo hiq valid nodup live hz hi sm gap k col entry
   exact long_charge lo hiq valid nodup live hz skip
 
-#print axioms valid_card_le_33
-#print axioms column_item
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

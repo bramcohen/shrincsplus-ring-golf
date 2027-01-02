@@ -35,7 +35,6 @@ theorem evalDraw (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
   rw [evalJoin _ _ {i} (S.erase i) (by simp) (safePick (Subset.refl _)) (safeRun _ _ _ _ _ _ _),
     evalPick]
 
-#print axioms evalDraw
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -75,7 +75,6 @@ theorem pushScoresTip (B : Tip H) (S V : Finset H) (s : H → ℕ)
     _ = ∑ t ∈ (available (D ⊕ a.D) S).image separate,F t := by rw [sum_image separateInj.injOn]
     _ = _ := by rw [slices,sum_sigma];rfl
 
-#print axioms pushScoresTip
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

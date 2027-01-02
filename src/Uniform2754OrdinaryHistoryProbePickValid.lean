@@ -17,7 +17,6 @@ open Paired Wide.History2754.Witness
 variable (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (U : Finset H)
   (k : Fin 4) (x : Row H 8) (rule : Rules) (n : ℕ)
 
-
 structure Supported (K : Scheme) (T : Finset Wide.Ticket) : Prop where
   linear : ∀ {Y : Type} (s : Finset Y) (g : Y → Chart → ℚ),
     K (fun d => ∑ i ∈ s,g i d) = ∑ i ∈ s,K (g i)
@@ -52,7 +51,6 @@ theorem fineOK : Supported (quoteFine q z b x rule n) (offered ceilingDepth (fin
       exact ⟨linearStages _ _ _ _ _ _,monoStages _ _ _ _ _ _⟩
     exact a
 
-#print axioms fineOK
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

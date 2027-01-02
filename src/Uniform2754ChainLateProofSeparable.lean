@@ -63,6 +63,5 @@ theorem tensorCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
   rw [← rateExact x b hj,countRate]
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-#print axioms tensorCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

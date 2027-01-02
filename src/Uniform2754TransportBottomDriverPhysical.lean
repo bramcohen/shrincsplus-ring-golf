@@ -23,7 +23,6 @@ variable {Msg K C : Type} [Fintype Msg] [DecidableEq Msg] [Fintype C]
     (v : K → C → Input) (adv : K → C → Adv Salt Msg Answer) (n : K → C → ℕ)
     (Q : ℕ) (amount gap : K → ℝ≥0∞) (actual : ℝ≥0∞)
 
-
 open _root_.Uniform2754.Compiler.Tape (Model)
 
 variable {I : Type} [Fintype I] (μ : K → Law I) (b : K → I → _root_.Uniform2754.Compiler.Tape.Model Q)
@@ -51,6 +50,5 @@ theorem comparison_of_physical
   exact ⟨fun L hl w k h => pass k _ (main L hl w k h),
     fun w k ns h => pass k _ (rare w k ns h),other⟩
 
-#print axioms comparison_of_physical
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

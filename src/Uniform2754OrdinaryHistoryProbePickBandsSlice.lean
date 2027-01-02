@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def allowed (g : H → Status) (b : ℕ) (r : H → Run) :=
   ∀ j ∈ entered g r, j ∉ layer b 1 g ∧ (j ∈ layer b 2 g → 2 ≤ (r j).first)
 
@@ -79,7 +78,6 @@ theorem splitRoll (b : Fin 11) (h : Well b.val g) (m : Mask) (u k : ℕ)
   have a : activations g r=S.card := congrArg Finset.card (show entered g r=S from (mem_filter.mp hr).2)
   rw [a,if_neg small,mul_zero]
 
-#print axioms splitRoll
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -90,7 +88,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def scan (n : ℕ) (p : ℕ → ℚ) (f : ℕ → ℚ) :=
   ∑ i ∈ range (n+1), p i * f i
@@ -165,8 +162,6 @@ theorem oldMajor (h : Well b g) {rate : ℚ} (on : 1 ≤ rate)
       exact m
     _ = _ := by rw [sum_const,nsmul_eq_mul,card_powersetCard,unit]
 
-#print axioms scanBound
-#print axioms oldMajor
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -177,7 +172,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def eligible (b : ℕ) (g : H → Status) := layer b 2 g ∪ (layer b 3 g ∪ old g b)
 
@@ -227,7 +221,6 @@ theorem bySet (b : Fin 11) (h : Well b.val g) (m : Mask) (u k : ℕ)
   intro S _ out
   rw [skip _ _ _ _ _ (fun z => out (mem_powerset.mpr z)),ite_self,mul_zero]
 
-#print axioms bySet
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

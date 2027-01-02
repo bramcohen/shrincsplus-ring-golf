@@ -64,6 +64,5 @@ theorem triple_zero (k : Fin 3) (j : ℕ) (early : j + 2 < 7-k.val)
     exact no_early_marker k j early a r (e i) hit
   · rfl
 
-#print axioms triple_zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

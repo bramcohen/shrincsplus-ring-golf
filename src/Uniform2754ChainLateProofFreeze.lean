@@ -68,6 +68,5 @@ theorem Exit.hasLog (z : Exit k x b a owner i) {r : ℕ} (log : Logged a i r)
   | unused _ clear => exact (clear r log).elim
   | follow _ => exact reduce _ log.valid.2 ok
   | gone t _ _ latest => exact reduce t (latest r log) ok
-#print axioms Exit.hasLog
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

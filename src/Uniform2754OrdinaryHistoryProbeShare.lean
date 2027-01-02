@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (G : Ticket → ℚ) (T : Finset Probe) (q : Probe)
 
 def reciprocalHits (d : ℕ) : ℚ := 1 / (d+1:ℚ)
@@ -47,7 +46,5 @@ theorem powerAdjusted (n : ℕ) (z : ℚ) :
   unfold probeInvoice reduced countHits hits
   rw [prod_mul_distrib,←prod_filter,prod_const,mul_right_comm]
 
-#print axioms pivotExact
-#print axioms powerAdjusted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

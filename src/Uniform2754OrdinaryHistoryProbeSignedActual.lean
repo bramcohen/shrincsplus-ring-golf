@@ -51,7 +51,6 @@ theorem sourceEval (tot : ∑ j,v j=1) (f : Leaf w J → ℚ) (dark : ∀ j,f (n
     ∑ z ∈ a.pool ×ˢ (univ : Finset PhysicalRanks.Column),
       (∑ j,v j * f (report (entire w) (p z.1) z.2,j))/1020 :=
   (tagApply j0 v tot f dark a).trans (frequencyApply _ _)
-#print axioms sourceEval
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -62,4 +62,3 @@ theorem dispatch {α : Type} (K : PolicyRow) (p q d : ℕ)
   have hq := bound i hi
   simp [h,chooseRow,mem_range,show (key i).base.lit < q+1 by omega]
 
-#print axioms dispatch

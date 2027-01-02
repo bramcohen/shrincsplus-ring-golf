@@ -74,8 +74,5 @@ theorem menuRoom (lo : 4 ≤ q) (hi : q ≤ 28) (e : interiorD k q a r) :
     have := bound (q-A.card+1) (.inr (by omega))
     omega
 
-#print axioms markerCapacity
-#print axioms legalCapacity
-#print axioms menuRoom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

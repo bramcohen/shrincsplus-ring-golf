@@ -33,7 +33,6 @@ theorem pooledSets (sets : T → Finset Probe) (tot : ∑ j,v j=1) (low : ∀ j,
   intro t
   rw [←commonRates t]
   exact invoice j0 v (ranks t) (sets t) tot low (L t) (bound t) (special t) (U t)
-#print axioms pooledSets
 end Blend
 
 namespace Center
@@ -72,7 +71,6 @@ theorem physicalSets (need : ∀ t,∀ q ∈ S t,required q) (tot : ∑ j,v j=1)
   apply le_trans (mul_le_mul_of_nonneg_left
     (price v (ranks t) (S t) (c t) (j t) (need t) low (C t) (special t :: L t)) (pos t))
   simp only [mul_sum,mul_assoc,le_refl]
-#print axioms physicalSets
 end Center
 
 end Seam

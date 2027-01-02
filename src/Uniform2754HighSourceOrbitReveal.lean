@@ -40,6 +40,5 @@ theorem eligible (early : i<8) (stop : ¬survivor k y x) (busy : ¬quiet k i y x
     exact h (pairReady _ _ v (by omega) stop)
   simp [signature,m,PriorMask.signature,silent,ns,nc]
 
-#print axioms eligible
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

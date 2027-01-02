@@ -55,7 +55,6 @@ theorem indexed_le (p : IndexGroups ν g A Q L w μ b side) :
   apply Rat.cast_le.mpr
   rw [mean_parts μ b p.tag]
   exact sub_le_iff_le_add.mpr (add_le_add le_rfl p.residual)
-#print axioms indexed_le
 end Split
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

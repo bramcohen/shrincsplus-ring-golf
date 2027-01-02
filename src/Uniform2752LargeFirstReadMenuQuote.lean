@@ -61,12 +61,6 @@ theorem cell_quote (w : Path) (e j : ℕ) (b : Bool) (s : ℕ) (x : Key)
   unfold Recorded.spot Recorded.cellQuote
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (cell_ask e j b s x hx)) (by norm_num)
 
-#print axioms ten_nn
-#print axioms spot_nn
-#print axioms fee_nn
-#print axioms quote_nn
-#print axioms cell_ask
-#print axioms cell_quote
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

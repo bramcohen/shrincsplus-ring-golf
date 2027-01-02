@@ -46,7 +46,5 @@ def joinedRule : ∀ (h t : ℕ) (s : Site), Rule (fun b : Bucket n =>
 def validRule (t : ℕ) : Rule (fun b : Bucket n => Event.valid k b x t) :=
   (joinedRule k n (45-t) (t+1) (Sibling (Event.path k x) t)).either (sendRule k n x t)
 
-#print axioms shallowRule
-#print axioms validRule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

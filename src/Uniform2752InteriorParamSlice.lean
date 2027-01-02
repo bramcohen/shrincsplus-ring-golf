@@ -54,7 +54,5 @@ def TokenRows.toSlices {F : Family k q} {c : Case} {g : Program State}
   ⟨r.code,r.w,r.pos,r.localBound,r.active,r.draw,r.cost,r.cover,
     fun z x hx => (r.records z x hx).bound,r.outerCost⟩
 
-#print axioms TokenSlice.bound
-#print axioms TokenRows.toSlices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

@@ -70,8 +70,6 @@ theorem assignSlots (hg : 0 < g) (small : g*size h ≤ 1024) :
   rw [same] at u
   obtain ⟨r,s⟩ := Many.one u (mark y) hg small (lt z) (lt y)
   exact Subtype.ext (Prod.ext r s)
-#print axioms slotArea
-#print axioms assignSlots
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

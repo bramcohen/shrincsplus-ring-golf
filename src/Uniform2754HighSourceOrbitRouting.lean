@@ -68,6 +68,5 @@ theorem routeBound (x : Bucket 3) (b : Bucket n)
     exact Or.inl (le_of_not_gt p)
   exact (le_of_not_gt h).trans (sum_nonneg fun a _ => sum_nonneg fun d _ =>
     sum_nonneg fun e _ => requestNN _ _ x b (pos a d e))
-#print axioms routeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

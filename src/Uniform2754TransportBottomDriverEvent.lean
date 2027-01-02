@@ -26,7 +26,6 @@ variable (m : Width) (pos : Place) (key : Menu.Answer)
     {sz : Sizes} (pg : Programs sz)
     (tp : Coins) (adv : Adversary sz) (Q : ℕ)
 
-
 variable (setup : SetupAt m sz)
 private theorem tally_nonneg {D : Type} (qs : List (Probe.Query D)) (x : D → Label) :
     0 ≤ Probe.tally qs 0 x := by
@@ -114,6 +113,5 @@ theorem event_price (f : Table → ℚ) (one : ∀ T, f T ≤ 1)
     · simp only [tests,List.length_ofFn,add_zero]
       exact Probe.input Q
 
-#print axioms event_price
 end
 end Uniform2754.Compiler

@@ -48,6 +48,5 @@ theorem tape_rank_sum (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.widt
   exact rank_average k a r (fun w => F (fun z => w z none) (projected k a r w))
 
 end Refresh
-#print axioms Refresh.tape_rank_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

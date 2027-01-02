@@ -43,7 +43,5 @@ theorem smaller (validAt : ∀ x ∈ S, valid (k x)) (inj : Set.InjOn k S)
   rw [← tags x hx]
   exact anti x hx
 
-#print axioms smaller
-#print axioms full
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

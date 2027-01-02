@@ -44,7 +44,6 @@ theorem sync (z : Config) (d : Tape n) {y : z.Outcome} (u : z.actual U z.fuel y)
     subst b f
     exact portion_same _ _ _ eq _ _
   exact transfer (z.menus U y u) (z.menus T y v) (z.cfg U y u).1 (z.cfg T y v).1 (z.study U y u) (z.study T y v) me (congrArg Prod.fst ce)
-#print axioms sync
 end Services
 namespace Services
 variable {sz : Sizes} {D K A : Type} {n : ℕ}
@@ -61,7 +60,6 @@ theorem entry_same (eq : agreesAt p U T)
     exact congrArg some (sync (core c s p) d hy ht eq ext)
   have h' := mt (exists_congr same).mpr h
   rw [entry,entry,dif_neg h,dif_neg h']
-#print axioms entry_same
 end Services
 
 end Joint

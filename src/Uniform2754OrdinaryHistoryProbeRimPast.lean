@@ -53,7 +53,6 @@ theorem earlier (h : past S R t) (time : t ≤ 36+u.val.1.val)
     exact ⟨d,b,e,by omega,(k d b e).mp g⟩
   rintro ⟨d,b,e,_,g⟩
   exact ⟨_,e,(k d b e).mpr g⟩
-#print axioms earlier
 end Rim
 end Seam
 end

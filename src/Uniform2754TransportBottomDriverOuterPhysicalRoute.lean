@@ -46,7 +46,6 @@ set_option maxRecDepth 950
 variable (g : _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 set_option maxHeartbeats 500000
 
-
 def altChannel := varied ((z.machine (Q-2) U).channels U Q d)
     (((z.substitute g).machine (Q-2) U).channels U Q d).fiber
 
@@ -58,7 +57,6 @@ theorem route (u : Empty × Coord → _root_.Uniform2754.Menu.Label) (pg : Raw z
   vary ((z.machine (Q-2) U).channels U Q d) (((z.substitute g).machine (Q-2) U).channels U Q d) u pg
     ((no_grant ((z.substitute g).machine (Q-2) U) U Q d).trans (no_grant (z.machine (Q-2) U) U Q d).symm)
     (payload_eq z Q U d g) (other_eq z Q U d g)
-#print axioms route
 
 end Fresh
 end

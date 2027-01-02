@@ -64,8 +64,6 @@ theorem actual_budget (x : ℚ) (hx : Menu.c ≤ x) (lo : Short2755.Windows.floo
   intro d
   rw [add_assoc,add_sub_cancel]
 
-#print axioms covered
-#print axioms actual_budget
 end Config
 end
 end Uniform2754.Compiler.Tape

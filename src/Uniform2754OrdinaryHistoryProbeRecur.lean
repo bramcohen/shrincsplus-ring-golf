@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (G : Ticket → ℚ) (T : Finset Probe) (q : Probe)
 def pivotCharge (n : ℕ) :=
   (n+1:ℚ) * avg (fun a : Ticket => if probe k j r a q then
@@ -47,7 +46,5 @@ theorem paidEmpty (b : Bool) (n : ℕ) :
     rw [emptyFee,ih]
     split <;> simp
 
-#print axioms pivotEnclosure
-#print axioms paidEmpty
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

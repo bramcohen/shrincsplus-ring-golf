@@ -32,5 +32,4 @@ theorem joint :
       ∀ h < 4, 10+h ≤ s → w.relative s y (10+h) = pathAt (w.start s y) code h :=
   ⟨⟨w.bits s 4,w.bits_lt s 4⟩,w.guard_pair s y,w.path s y⟩
 
-#print axioms joint
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Target

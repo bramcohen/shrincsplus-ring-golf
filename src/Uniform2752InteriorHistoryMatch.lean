@@ -76,9 +76,6 @@ theorem nonhead_at {y : ι} {f : ι → Λ} (free : ∀ t ∈ I, (c t).2 y = non
     rw [need,if_neg ((D.free_at z y).mp free)]
     exact hit z agree
 
-#print axioms free_at
-#print axioms forced_at
-#print axioms nonhead_at
 end
 
 theorem linked_of_last {c : ρ → Conf ι} {rank : ι → ℕ} (z : D.Ext c)
@@ -122,9 +119,6 @@ theorem bound (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
   obtain ⟨a,ha⟩ := D.replay fallback h b0 p.rank p.inj live
   exact ha.trans (a.compare (Fintype.card_pos_iff.mpr ⟨fallback⟩) h)
 
-#print axioms linked_of_last
-#print axioms bound
-
 def mass (p : Ω → ι → ℚ) :=
   ∑ x ∈ D.W, (∏ t ∈ I, M.κ t ((D.plan x).terms t)) *
     ∏ y ∈ (D.plan x).present, p x y
@@ -139,7 +133,6 @@ theorem compare (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
     (prod_le_prod (fun y hy => (hit x hx y hy).1) (fun y hy => (hit x hx y hy).2))
     (prod_nonneg fun t _ => h.κ0 t _)
 
-#print axioms compare
 end Histories
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
@@ -186,7 +179,6 @@ theorem matching (eq : f.t = L.first) (pay : f.Payment L R triple fee r)
     · simp only [Model.prune_delta,if_neg ly,sum_const_zero,(dead y ly).1,add_zero]
       exact le_max_right _ _
 
-#print axioms matching
 end
 
 /-! Apply selection discounts and derive the first-marker falling cap
@@ -235,7 +227,6 @@ theorem discounted (eq : f.t = L.first)
   exact (paid.trans (sub_le_sub_left (Nat.cast_le.mpr deduction) _)).trans
     ((le_max_left _ _).trans (first_price bound))
 
-#print axioms discounted
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame
 end

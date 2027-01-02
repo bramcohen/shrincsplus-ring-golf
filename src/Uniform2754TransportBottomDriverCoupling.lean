@@ -61,7 +61,6 @@ theorem coupling (reward : Table → ℚ) (cost : Table → Tape n → ℚ)
   simp only [z.route_eq T out n h] at installed
   exact cover T out h d U (fun k ne => fixed k (z.unused n T out h k ne d)) installed
 
-#print axioms coupling
 end Config
 end
 end Uniform2754.Compiler.Tape

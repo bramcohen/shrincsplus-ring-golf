@@ -46,5 +46,4 @@ theorem sort_perm (n : ℕ) (xs : List X) : (msort cmp n xs).Perm xs := by
       exact (merge_perm _ _ _ _).trans (((ih _).append (ih _)).trans (halve_perm _))
       all_goals simp
 
-#print axioms sort_perm
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

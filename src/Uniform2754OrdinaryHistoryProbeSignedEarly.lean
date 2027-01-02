@@ -49,7 +49,6 @@ theorem directBefore (front : frontier w n (a.site (36+n))) (k : n ≤ 9)
     rw [a.follows] at f
     exact aliasNeeded h f
   exact aliasNeeded h f
-#print axioms directBefore
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

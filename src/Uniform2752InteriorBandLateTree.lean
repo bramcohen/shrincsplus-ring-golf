@@ -58,5 +58,4 @@ theorem overlap (u : Box n i l c A) (v : Box n i c r B) : (A ∩ B).card ≤ 1 :
   exact card_le_one.mpr fun a ha b hb =>
     u.right a (mem_inter.mp ha).1 b (mem_inter.mp hb).1 (eq a ha) (eq b hb)
 
-#print axioms overlap
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

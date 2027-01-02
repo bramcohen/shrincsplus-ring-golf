@@ -75,6 +75,5 @@ theorem correct (safe : AgreesOff w T U a u) (ht : w.FromTable a u T)
     have eq := ok fresh use
     simp [taped,gate,use,eq]
 
-#print axioms correct
 end
 end Uniform2754.Compiler.Tape

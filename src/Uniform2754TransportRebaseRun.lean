@@ -61,7 +61,5 @@ theorem rebase_components (g : w.Complete b T d z n out choose) (k : K) :
   · exact w.rebase_chains b c T k
   · exact Eq.refl (choose out.state k)
 
-#print axioms rebase_drive
-#print axioms rebase_components
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

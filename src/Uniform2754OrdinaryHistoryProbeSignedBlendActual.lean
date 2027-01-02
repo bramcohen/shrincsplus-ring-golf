@@ -44,7 +44,6 @@ theorem actualEval (tot : ∑ j,v j=1) (L : List (Blend I p w)) (U : Finset Prob
     have miss : (p z.1).site 36 ≠ w.site 36 :=
       fun e => Bool.noConfusion (((a.row i).law.base.start _ (mem_product.mp hz).1).mp e)
     simp only [g,firedEq r S _ miss,ih]
-#print axioms actualEval
 end Blend
 end Seam
 end

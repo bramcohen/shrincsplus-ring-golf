@@ -71,6 +71,5 @@ theorem populationSum (rule : ℕ → ℕ → Move) (A : X → H → ℕ → Pro
         · simp only [if_pos b,sum_filter,ite_mul,zero_mul]
         simp only [if_neg b,←ih,sum_filter,ite_mul,zero_mul]
       simp only [if_neg cap]
-#print axioms populationSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

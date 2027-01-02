@@ -55,7 +55,6 @@ theorem integrate
         (fun i => (x k i.1.1).game) := funext fun i => (rareEq k i.1.1 ns h).symm
     rw [eq]
     exact Joint.groupsOf _ _ _ _ (.inl rfl) w _ (rare k ns h)
-#print axioms integrate
 end Conditioned
 
 end Physical

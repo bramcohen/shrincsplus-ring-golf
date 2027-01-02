@@ -50,9 +50,6 @@ theorem paid_range (w : Path) (j : ℕ) (M : Fin 11 → Miss) (c : Change) (T : 
   have live : s.val < 44 := mem_range.mp (mem_filter.mp (mem_filter.mp s.property).1).1
   exact (pick_date live hm hy).1
 
-#print axioms small_triple
-#print axioms marker_range
-#print axioms paid_range
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

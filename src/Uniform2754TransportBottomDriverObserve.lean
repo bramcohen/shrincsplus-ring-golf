@@ -73,7 +73,6 @@ theorem observed (t : Raw sz Bool) (es : History sz) (rel : D → Bool)
           let a := p.sign es m (PublicRun.visible x y)
           rw [Function.iterate_succ_apply]
           exact ih (k a) (.issue m a :: es) y L (safe a) i (by omega)
-#print axioms observed
 end Channel
 end
 end Uniform2754.Compiler

@@ -12,7 +12,6 @@ variable {n j : ℕ} {k : Fin 3} {x : Ticket} {y : Bucket n} {a : Schedule n j}
     {r : Fin n → ℕ}
 open CensusDp
 
-
 def nextHistory (j t : ℕ) (coarse : Bool) (h : Hist) (A : ℕ → Finset (Fin n))
     (M V : Finset (Fin n)) (o : Output) : Hist :=
   let B := fun u => if u = t then M else A u
@@ -36,7 +35,6 @@ theorem history_of_output {t : ℕ} {coarse : Bool} {h : Hist}
   rw [l,d,live,prev,outcome,←state_bucket]
   rfl
 
-#print axioms history_of_output
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

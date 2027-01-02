@@ -74,5 +74,4 @@ theorem actions_mono (hr : ∀ t d v, 0 ≤ rate t d v) {w : ℚ} (nw : 0 ≤ w)
   conv => rhs; rw [eq,actions_add]
   exact le_add_of_nonneg_right (actions_nn _ _ _ _ _ _ hr nw (fun o => sub_nonneg.mpr (le o)))
 
-#print axioms actions_mono
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -54,7 +54,6 @@ theorem identity [DecidableEq H] (n : ℕ) :
   intro z _
   simp only [prod_mul_distrib,mul_assoc]
 
-#print axioms identity
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

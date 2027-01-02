@@ -43,8 +43,5 @@ theorem fuelBound (K E : Finset Site) (h m : ℕ) (price : ∀ y,(hits K h y).ca
   rw [sum_add_distrib,sum_const,smul_eq_mul] at b
   unfold fuel
   omega
-#print axioms firstLower
-#print axioms widthMono
-#print axioms fuelBound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

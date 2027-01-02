@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 theorem upTo (a w : Path) (y z : List Bool) (s : ℕ) (hs : s ≤ 32) (r : Run)
     (h : Models a w s r) : Models a (futurePath w y z false false) s r := by
   refine ⟨h.1,?_⟩
@@ -47,7 +45,6 @@ theorem matchFuture (a w : Path) (y z : List Bool) (r : Choice)
     exact ⟨m,u,by rw [through36 _ _ _ _ _ _ lo.le,dir (28+i-1) (by omega)];exact g,
       by rw [dir _ lo];exact p⟩
 
-#print axioms matchFuture
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

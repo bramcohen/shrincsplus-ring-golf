@@ -39,5 +39,4 @@ theorem pick_class {X : Type} (S : Finset X) (v : X → ℕ)
     sum_filter_add_sum_filter_not S (fun x => v x = w) v
   omega
 
-#print axioms pick_class
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

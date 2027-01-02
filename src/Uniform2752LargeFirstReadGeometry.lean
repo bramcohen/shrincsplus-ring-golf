@@ -54,7 +54,5 @@ theorem observation_stop (z : Observations G (↥A) h) :
   · exact (geom.ordinary v.val v.property).1
   exact show 44 ≤ 45 by decide
 
-#print axioms observation_target
-#print axioms observation_stop
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -55,8 +55,6 @@ theorem other_eq (q : Query) (h : frame q = none) (es : _root_.Uniform2754.Compi
     (((z.substitute g).machine (Q-2) U).channels U Q d).other es q v =
       ((z.machine (Q-2) U).channels U Q d).other es q v :=
   z.same_other (Q-2) U d g frame es q h
-#print axioms payload_eq
-#print axioms other_eq
 
 end Fresh
 end

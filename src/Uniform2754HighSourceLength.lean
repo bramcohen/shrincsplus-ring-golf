@@ -41,7 +41,5 @@ theorem atMostLoad (e : Cover.Complete f p t h xs) (hh : h≤11) :
   have h₂ := card_le_univ (owners xs)
   rw [Fintype.card_fin] at h₂
   omega
-#print axioms returnCount
-#print axioms atMostLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

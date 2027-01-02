@@ -147,7 +147,5 @@ theorem columns (x : Site) (c h : ℕ) :
 
 end UnionLaw
 
-#print axioms UnionLaw.columns
-#print axioms UnionLaw.guardPrice_mono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

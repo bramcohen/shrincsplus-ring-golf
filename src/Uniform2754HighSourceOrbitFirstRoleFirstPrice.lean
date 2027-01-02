@@ -42,7 +42,6 @@ theorem firstRankBill {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (
   intro a U
   rw [Chart.rateSum _ _ _ _ (d.firstAdmitted a U),baseMass,mul_assoc _ (C U.card)]
   exact refreshed (freeTarget k r j h) (freeHeld _ (freeMarked xs k r j g)) _ (rate a U)
-#print axioms firstRankBill
 def firstSelected (B : ℕ) (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Population n) :=
   (Chart.same (d.ledger s B) a U).filter fun c => c.compatible d.frame d.w.width z
 
@@ -84,7 +83,6 @@ theorem firstShaped (B : ℕ) (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Pop
   refine sum_congr rfl fun c m => ?_
   have hs : c.S=U := (mem_filter.mp m).2.2
   simp only [Chart.rate,Chart.weight,hs,Masks.ind,ite_mul,zero_mul,one_mul,cost,Chart.shape]
-#print axioms firstShaped
 theorem firstOccurs (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Population n) (v : DrawRanks n)
     {e : Shape n} (m : e∈d.firstEmitting B a U (rerankAll (B/4) z v)) :
     earliest k B U v e := by
@@ -132,7 +130,6 @@ theorem physicalPrice (lo : 29 ≤ n) (hi : n ≤ 73) (sub : s⊆slotsHere d.w.w
   intro c m
   obtain ⟨x,b,_,⟨_,l,sub,S,v,a,t,rfl⟩,_⟩ := d.listed _ m
   exact ⟨a,rfl⟩
-#print axioms physicalPrice
 end Plan
 end AnyCut
 end Suffix
@@ -208,7 +205,6 @@ theorem lagBound {v : Role} (h : firstContact k B r x v) : v.lag ≤ 10 := by
     exact (h.2.1 w a).trans b.le
   have a := h.1.1.1
   omega
-#print axioms lagBound
 end AnyCut
 end Suffix
 end

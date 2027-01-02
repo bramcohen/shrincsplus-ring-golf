@@ -47,7 +47,6 @@ theorem states_from_terminal (t : Raw sz Bool) (n L : ℕ) (safe : t.Safe L)
   have h := c.replay_cap d r T x n L t [] (fun _ => false) b ok
   dsimp only at h
   rw [states_eq x _ t n L safe,states_eq x _ t n L safe,h]
-#print axioms states_from_terminal
 end Channel
 end
 end Uniform2754.Compiler

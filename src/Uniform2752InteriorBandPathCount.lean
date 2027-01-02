@@ -46,7 +46,5 @@ theorem count_le (A : Finset (Finset Arc)) (valid : ∀ S ∈ A, Valid S) (v : K
   intro S _ T _ eq
   simpa only [ordered_set] using congrArg List.toFinset eq
 
-#print axioms recurrence
-#print axioms count_le
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

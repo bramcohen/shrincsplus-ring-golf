@@ -43,7 +43,5 @@ theorem near_tie (d : Fin 6) (tag : nearTag xs = d.val+1) (l : Fin q)
   rw [ageEq,label]
   exact live run
 
-#print axioms zero_apart
-#print axioms near_tie
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

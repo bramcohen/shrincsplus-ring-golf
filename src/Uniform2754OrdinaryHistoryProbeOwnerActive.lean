@@ -47,8 +47,6 @@ theorem termMask (g : D → ℚ × ℚ) (V U : Finset D) (h : V ⊆ S) :
   obtain ⟨i,hi,hm⟩ := not_subset.mp k
   exact prod_eq_zero (h hi) (by simp [hm,hi])
 
-#print axioms expandMix
-#print axioms termMask
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

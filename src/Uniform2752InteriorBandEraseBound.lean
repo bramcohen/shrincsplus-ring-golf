@@ -87,7 +87,5 @@ theorem erase_bound (F : Finset (Pick n)) (ok : ∀ p ∈ F, Deletes R p)
   subst n
   simp
 
-#print axioms completion_bound
-#print axioms erase_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

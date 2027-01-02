@@ -60,9 +60,5 @@ theorem twentyFour (hs : s.card ≤ 28) (hu : Width u)
     excess s 24 (fun j => mass (g j) u b (m j)) ≤ 8 / (10:ℚ)^32 :=
   (excess28 (k:=24) (z:=192) (by norm_num) hs hu old off m).trans (by norm_num)
 
-#print axioms geometric
-#print axioms excess28
-#print axioms sixteen
-#print axioms twentyFour
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

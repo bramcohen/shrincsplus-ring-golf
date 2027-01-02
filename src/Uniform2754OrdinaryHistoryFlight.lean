@@ -65,6 +65,5 @@ theorem flightSparse (old : Sparse p blank S t M) (sub : T ⊆ S)
     simpa only [unturn,Nat.add_sub_of_le h] using congrArg f.turnBit w
   exact (e i (v hi) j (v hj)).2 l (by omega) h'
 
-#print axioms flightSparse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

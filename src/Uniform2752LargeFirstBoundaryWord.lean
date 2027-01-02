@@ -168,11 +168,5 @@ theorem free_case {w : Path} {j d : ℕ} (exit : Bool) (t : ℕ)
   simp [withExit,Nat.ne_of_lt ha]
 
 end BoundaryFrame
-#print axioms BoundaryFrame.free_D
-#print axioms BoundaryFrame.free_O
-#print axioms BoundaryFrame.free_X
-#print axioms BoundaryFrame.arrival
-#print axioms BoundaryFrame.exit_case
-#print axioms BoundaryFrame.free_case
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

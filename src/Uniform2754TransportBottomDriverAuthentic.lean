@@ -68,6 +68,5 @@ theorem authentic (ht : w.FromTable a u T)
   rw [he]
   exact hrec
 
-#print axioms authentic
 end
 end Uniform2754.Compiler.Tape

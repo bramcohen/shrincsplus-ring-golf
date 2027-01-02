@@ -31,6 +31,5 @@ theorem direct_image (e : X → X → ℚ) (nn : ∀ x y, 0 ≤ e x y)
   rwa [prod_image inj.injOn,show (∏ i, fee (src i)) = ∏ i, a i from
     prod_congr rfl fun i _ => eq i] at h
 
-#print axioms direct_image
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

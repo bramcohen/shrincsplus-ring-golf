@@ -79,6 +79,5 @@ theorem selectedIndependent {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
       avg (fun y => score (R y).u (R y).p (R y).grid) := by
   apply le_trans (physicalThree k i hn hi hh lo)
   exact mul_le_mul_of_nonneg_left (avgMono fun y => independentPay k i hn hi y early (R y)) (Load.capPos k)
-#print axioms selectedIndependent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

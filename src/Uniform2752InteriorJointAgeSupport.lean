@@ -66,6 +66,4 @@ theorem ageMix {X : Type} (ds : List Change) (q n : ℕ) (menu : Menu)
   exact liveMix ds q n menu _ v y pos (ageRate q n menu v0 xs row H0 H h0 h)
     (ageOffer ds xs H0 H (by split at len <;> omega) ok)
 
-#print axioms ageOffer
-#print axioms ageMix
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

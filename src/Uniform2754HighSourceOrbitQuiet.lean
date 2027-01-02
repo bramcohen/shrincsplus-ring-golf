@@ -60,7 +60,6 @@ theorem silentSite (t : ℕ) (lo : 8 ≤ t) (hi : t≤44) (u : Site) (key : Key 
   apply earlyPoint k t _ hi u
   exact lt_of_lt_of_le (by fin_cases k <;> decide : 1024 < Event.width k*2^8)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) lo))
-#print axioms silentSite
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 
 /-- Each suffix index has the same number of copies after lifting to natural labels. -/
@@ -86,6 +85,5 @@ theorem activeSite {X : Type} (S : Finset X) (a : ℤ) (L B D s m : ℕ)
   apply le_trans (Nat.mul_le_mul_right _ q)
   rw [count,mul_right_comm R.card,mul_right_comm (L*D)]
   exact Nat.mul_le_mul_right _ (scaled a L B D s pow pos sep left right p)
-#print axioms activeSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

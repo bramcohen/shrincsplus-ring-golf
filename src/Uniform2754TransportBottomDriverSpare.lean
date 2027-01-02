@@ -77,7 +77,6 @@ theorem le : z.value ≤ ((Q-2 : ℕ) : ℚ) * Menu.f := by
   exact z.price.trans
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr z.covers) pos)
 
-#print axioms le
 end Joint
 end
 end Uniform2754.Compiler

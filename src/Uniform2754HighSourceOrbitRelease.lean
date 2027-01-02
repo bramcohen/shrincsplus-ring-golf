@@ -96,7 +96,5 @@ theorem pairReady {j t : ℕ} {c : Bool} (h : Pair (a.site (j+1)) (step (Sibling
   unfold Geometry.same at *
   simp only [step]
   omega
-#print axioms pairReady
-#print axioms sameSibling
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

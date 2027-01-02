@@ -66,7 +66,5 @@ theorem requestAvg (D : Claim c n) (x : Bucket 3) (q : ℚ)
   apply mul_le_mul_of_nonneg_right (h g a)
   unfold Masks.ind
   split <;> norm_num
-#print axioms requestBound
-#print axioms requestAvg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

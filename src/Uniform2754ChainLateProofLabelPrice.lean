@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 set_option maxRecDepth 12000
 open Reentry.Paired Reentry.Paired.Forest Paths
 
@@ -96,6 +95,5 @@ theorem groupedCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
   · exact fun _ _ _ m => labelPrice m
   · exact fun _ _ => le_rfl
 
-#print axioms groupedCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

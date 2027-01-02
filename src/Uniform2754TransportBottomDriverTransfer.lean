@@ -39,6 +39,5 @@ theorem transfer (kg : evalWithAnswerFn h (pg .keygen sk) = some pk)
   · right
     exact w.departed a u x _ _ _ (align w a u x pg sk h p t (Q-2) good) eq
 
-#print axioms transfer
 end
 end Uniform2754.Compiler

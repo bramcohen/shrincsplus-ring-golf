@@ -44,6 +44,5 @@ def menuRoot (D : Finset Y) (site : Y → Finset X) (fee : Y → ℚ)
   ha := ha
   hh := hh
 
-#print axioms acquire_menu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

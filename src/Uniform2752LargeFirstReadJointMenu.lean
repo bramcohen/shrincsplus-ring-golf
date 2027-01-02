@@ -26,6 +26,5 @@ theorem simultaneous_of_named (v : Root X)
   rw [funext coeff]
   exact (assignments_le D site fee p v.edge hn hp v.hd R T).trans (estimate (R \ T))
 
-#print axioms simultaneous_of_named
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

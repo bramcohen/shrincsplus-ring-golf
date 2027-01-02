@@ -64,8 +64,6 @@ theorem separatePay {A B : Chart} {X Y : Finset Wide.Ticket} (a : respects A X)
   rw [attach,remote v x i (disjoint_left.mp d hu)]
   exact ht
 
-#print axioms jointEval
-#print axioms separatePay
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

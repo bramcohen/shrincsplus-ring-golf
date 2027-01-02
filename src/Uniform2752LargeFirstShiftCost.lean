@@ -76,8 +76,5 @@ theorem covers_histories {q : ℕ} (p : Tariff) (P : Plan q) (k : Fin 3) (e j : 
   simpa only [eq] using h
 
 end Tariff
-#print axioms Tariff.shift_cost_sum
-#print axioms Tariff.shiftCost_nonneg
-#print axioms Tariff.covers_histories
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

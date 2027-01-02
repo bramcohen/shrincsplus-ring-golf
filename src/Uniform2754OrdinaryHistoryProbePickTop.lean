@@ -46,7 +46,6 @@ theorem throughPrice (w : Path) (d : Fin 4) (n : ℕ) (i : Bool) (a : H → Path
         (Wide.History2754.Witness.maskedFee d (futurePath w y z false false)) n (pending m))]
     simp only [ih]
 
-#print axioms throughPrice
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

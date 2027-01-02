@@ -43,7 +43,6 @@ theorem covers (F : ∀ k q, Family k q) (pays : ∀ k q, (F k q).Pays)
   obtain ⟨o1, o2, o3, o4⟩ := pays k (i.val+1) a r e
   exact (F k (i.val+1)).cover e o1 o2 o3 o4
 
-#print axioms covers
 end InteriorFold.Joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

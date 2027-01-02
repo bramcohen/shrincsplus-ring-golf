@@ -40,6 +40,5 @@ theorem mixture_bound (den front c : ℕ) (V : QFlags) (Z : QChanges) (fi : Flag
   exact first_bound _ _ _ _ _ _ _ hc H (fun d => ∑ x, w d x * v x) H0
     (fun d hd => sum_nonneg fun x _ => mul_nonneg (w0 d hd x) (hv x)) cap bound
 
-#print axioms mixture_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

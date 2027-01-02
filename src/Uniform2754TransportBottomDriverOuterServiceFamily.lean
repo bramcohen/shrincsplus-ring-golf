@@ -56,7 +56,6 @@ theorem supplied (r : Place → Table) (b : Table) (p : Place) :
     ∀ y h, Run.Meets (Adaptive.machineView d cfg (r p) y h) (commonRun c ss d r) n := by
   rw [freeze]
   exact serves c (ss p) p (r p) d _ rfl
-#print axioms supplied
 theorem global_rate (b : Table) (k : Place → Prop) :
     let g := family c ss d
     let ok := bits c ss
@@ -68,7 +67,6 @@ theorem global_rate (b : Table) (k : Place → Prop) :
     exact ⟨commonRun c ss d r,fun p _ => supplied c ss d r b p⟩
   intro r p q h
   exact h
-#print axioms global_rate
 end Services
 end Joint
 end Outer

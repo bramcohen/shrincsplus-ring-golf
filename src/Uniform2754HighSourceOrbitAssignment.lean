@@ -67,7 +67,5 @@ theorem forceBudget (early : i<8) (x : Bucket 3) (G : Ticket → Demands u C n)
   refine le_trans (mul_le_mul_of_nonneg_left (mul_le_mul_of_nonneg_left bound
     (by positivity : 0≤((1:ℚ)/2048)^3)) (by positivity : 0≤(n.descFactorial 3:ℚ))) ?_
   linarith only [z]
-#print axioms assignedBudget
-#print axioms forceBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

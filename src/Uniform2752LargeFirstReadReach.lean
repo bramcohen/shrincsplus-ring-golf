@@ -41,7 +41,5 @@ theorem reach_time (k : Fin 3) (r : Ticket) (v : Fin q → Donor.Tape45 (Event.w
   have bound : 2^(k.val+s) ≤ (2:ℕ)^6 := Nat.pow_le_pow_right (by decide) (by omega)
   omega
 
-#print axioms reach_width
-#print axioms reach_time
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

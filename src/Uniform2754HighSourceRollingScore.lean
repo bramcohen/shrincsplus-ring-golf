@@ -29,6 +29,5 @@ theorem scoreCeiling (u : Joint.Query) (hu : u.grant.ok) (p : ℕ → ℚ) (pp :
   split
   · exact le _ _ (by unfold Census.load at m;omega)
   exact le_rfl
-#print axioms scoreCeiling
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

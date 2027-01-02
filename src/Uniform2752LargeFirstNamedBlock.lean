@@ -95,7 +95,5 @@ theorem block_named (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
   exact Rank.same_card _ _ _ _ fun _ => Iff.rfl
 
 end Tariff
-#print axioms Rank.align_labels
-#print axioms Tariff.block_named
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

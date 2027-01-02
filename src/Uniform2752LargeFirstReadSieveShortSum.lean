@@ -53,7 +53,6 @@ theorem short_zero (q r col h i : ℕ) (hi : 5 < i) :
     ∑ k ∈ keys i, (coefficient k : ℚ) * (columnPrices q r col h i).short k = 0 := by
   simp [columnPrices,not_le.mpr hi]
 
-#print axioms short_sum
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

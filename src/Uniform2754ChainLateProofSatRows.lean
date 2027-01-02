@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 
-
 variable {ι : Type} {u b n k : ℕ} {A : Deck} {s : Finset ι}
 
 theorem sumPacked (ok : Agrees A 28 u b) {a l : ℕ} (ha : k+a+l ≤ 28)
@@ -114,8 +113,6 @@ theorem lowBound (hu : Width u) (hb : b < 11) (hn : n ≤ 28) (ok : Agrees A 28 
     exact nextBound h hw hv _ _ _ _ hx (by omega)
   simp [hcut]
 
-#print axioms poolBound
-#print axioms lowBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -202,8 +199,6 @@ theorem sumUp {d v b : ℕ} (hd : 0 < d) (f : Fin 44 → ℕ)
 theorem rounded (n v : ℕ) : v ≤ roundUp n v :=
   Packed.covered _ _ (by unfold unitSize; positivity)
 
-#print axioms datesSum
-#print axioms sumUp
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -212,7 +207,6 @@ open Contacts Paths Finset Batch
 noncomputable section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
-
 
 def cuts (n : ℕ) : Switches := fun b _ w => cut b n w.k
 
@@ -260,7 +254,5 @@ theorem poolStep (hu : Width u) (ok : Agrees (D b) n u b) (i : Bool) (k r : ℕ)
   rw [nextBook u n D S p hp, usePoolEq (Packed.denPos hu b) ok 0]
   rfl
 
-#print axioms keptStep
-#print axioms poolStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

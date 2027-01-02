@@ -12,7 +12,6 @@ namespace Seam.Pool
 open Uniform2754.HighSource
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Signed
 
 theorem invoiceAt (T : Rolling.Table) (c k n h : ℕ) (r s : ℚ) :
@@ -33,7 +32,6 @@ theorem orderedPrefix (T : Rolling.Table) (c k n : ℕ) (r s : ℚ) (L : List (�
   rw [Rolling.ordered,←nest]
   exact congrArg (fun f => mix L f 0) (funext fun h => invoiceAt T c k n h r s)
 
-#print axioms orderedPrefix
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

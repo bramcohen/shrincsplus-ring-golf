@@ -52,6 +52,5 @@ theorem zeroNotExposed (m : markAt a w (s+d.val) 0 1)
   rcases returnAlias v l r with t|t
   · exact (ne_of_lt g) t.2
   omega
-#print axioms zeroNotExposed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

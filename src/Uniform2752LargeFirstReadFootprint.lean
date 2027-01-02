@@ -57,6 +57,5 @@ theorem footprint_apart {w : Path} {S : Finset ℕ} {j : ℕ} {T : ℕ → Terms
   obtain ⟨s,_,h⟩ := mem_biUnion.mp hv
   exact pick_apart (Fintype.mem_piFinset.mp mem s) h
 
-#print axioms footprint_apart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

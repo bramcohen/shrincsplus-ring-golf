@@ -83,7 +83,6 @@ theorem linearStages {Y : Type} (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ �
           (ih _ _ (fun i d => g i (prepend (role (Fin m) (supportedAt J C h)) d)))
       simp only [if_neg room]
 
-#print axioms linearStages
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

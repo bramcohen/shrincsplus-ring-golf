@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
     {b : H → Run} {r : H → Choice} {A B : Chart} (d : Fin 4) (Z : H → Finset X)
@@ -28,8 +27,6 @@ variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
 open Wide.History2754.Witness.Discount (Selection)
 variable (Q z : ℕ)
     (m : Paired.Mask) (x : Row H 8) (s : Selection)
-
-
 
 def nearMenu (a : Scored H) :=
   menuTotal Q z d r b m x s (restored (D:=a.D) d Z e C q (fun _ => none)
@@ -60,7 +57,6 @@ theorem restoredAverage :
   exact menuMean (D:=Unit ⊕ a.D) (r:=r) d Z e C q outside fixedC
     (fun v => some ((separate v).1 ())) (fun v => a.apply (separate v).2 (fun _ => 0)) Q z m x s
 
-#print axioms restoredAverage
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

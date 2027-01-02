@@ -48,7 +48,6 @@ theorem sound_of_programs {A : Fin 3 → ℕ → Type}
   obtain ⟨X,J,fx,fj,⟨h⟩⟩ := proofs k q lo hi c hc
   exact h.bound
 
-#print axioms sound_of_programs
 end
 end InteriorFold.Bands
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -73,8 +73,6 @@ theorem represent {x : ι → Arc} {m : Finset ι} (indexed : ∀ i ∈ m, g.ind
     (g.frame w).Represents (g.layout w) x m :=
   ⟨fun i hi => g.show_arc w (indexed i hi),inj,minimal⟩
 
-#print axioms destinations
-#print axioms represent
 end Family
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

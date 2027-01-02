@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -63,6 +62,5 @@ theorem final_front (z : Answer) (t : Raw sz Bool) (y : State) (l : States sz K)
   apply aux
   simp only [Fin.exists_fin_succ,put,Fin.cons_zero,Fin.cons_succ,Fin.val_zero,Fin.val_succ,
     List.getElem?_cons_zero,List.getElem?_cons_succ,or_assoc]
-#print axioms final_front
 end
 end Uniform2754.Compiler.Tape

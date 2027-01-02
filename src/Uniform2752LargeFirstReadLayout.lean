@@ -64,8 +64,6 @@ theorem extra_frame (a : Extras t c) :
   · cases (Event.path k r).dir s <;> decide
   simp [Rank.arrivalSite]
 
-#print axioms reserve_ok
-#print axioms extra_frame
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

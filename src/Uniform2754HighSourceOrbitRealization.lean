@@ -63,7 +63,5 @@ theorem realizedScore {h : ℕ} (hh : h≤11) (lo : 2≤h)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact (realizedAverage k i hn hi y (R y)).trans
     (calculation _ _ _ _ (R y).nn (continuations y))
-#print axioms unused
-#print axioms realizedScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

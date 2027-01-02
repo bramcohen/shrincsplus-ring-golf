@@ -54,6 +54,5 @@ theorem root_total (B : Finset Y) (first : Y → Finset X) (fee : Y → ℚ)
   rw [order]
   exact mixed_limit left right v b inc P hb hi price ord joint R
 
-#print axioms root_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

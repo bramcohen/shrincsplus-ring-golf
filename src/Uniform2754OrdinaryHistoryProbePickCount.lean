@@ -57,7 +57,6 @@ theorem splitSets (S : Finset H) (c : ℕ) (f : Finset H → ℚ) :
   have : n≤c := Nat.le_of_lt_succ (mem_range.mp hn)
   grind
 
-#print axioms splitSets
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

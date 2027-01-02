@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Paired Reentry.Paired.Forest Paths
 
 structure Signal where
@@ -64,7 +63,6 @@ theorem readTrafficEq (k : Fin 3) (x : Ticket) (y : Bucket n) (r : Fin n → ℕ
 
 open Single
 open _root_.Alias29.CDF
-#print axioms readTrafficEq
 theorem typeProduct (g : Fin n → B) (f : B → ℚ) :
     (∏ i, f (g i)) = ∏ v, f v ^ freq g v := by
   rw [← prod_fiberwise_of_maps_to (fun i _ => mem_univ (g i)) (fun i => f (g i))]
@@ -119,6 +117,5 @@ theorem readSlot {y : Bucket n} {r : Fin n → ℕ} {q : Fin 11 → Fin n → Ch
       (typeProduct g (fun v => stripAt b (j-4*b.val) (Q b v) a z))
   · rfl
 
-#print axioms readSlot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

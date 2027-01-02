@@ -69,6 +69,5 @@ theorem continueBound (rule : ℕ → ℕ → Move) (f : H → ℕ) (F : Finset 
         exact ih _ _ _ _ good
       exact paid V ok
 
-#print axioms continueBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

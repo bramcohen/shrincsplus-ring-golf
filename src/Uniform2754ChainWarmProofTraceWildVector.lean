@@ -76,4 +76,3 @@ theorem direct (q k : ℕ) (V : Quote) (w : ℕ → ℕ) (R : ℕ)
   simp only [one_pow,mul_one] at good
   exact lt_of_le_of_lt (single_le_sum (fun _ _ => Nat.zero_le _) (mem_range.mpr hi)) good
 
-#print axioms direct

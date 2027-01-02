@@ -128,9 +128,5 @@ theorem shiftCost_bound (s : L → Site) (x : Site) (g : Fin h → L)
   simpa only [avg,div_mul_eq_mul_div,sum_mul,ite_mul,one_mul,zero_mul] using mul
 
 end UnionLaw
-#print axioms UnionLaw.guard_draw
-#print axioms UnionLaw.position_bound
-#print axioms UnionLaw.has_position
-#print axioms UnionLaw.shiftCost_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

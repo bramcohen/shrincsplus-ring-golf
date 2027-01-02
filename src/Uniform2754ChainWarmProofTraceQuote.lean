@@ -82,5 +82,4 @@ theorem rowsLayer (f : Shape) (q : Nat) (rows : List (List Nat))
   rw [← hlen]
   exact rowsLayer_aux f q rows hok
 
-#print axioms rowsLayer
 end WarmCore

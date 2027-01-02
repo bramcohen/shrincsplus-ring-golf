@@ -55,8 +55,5 @@ theorem reservedCost {i : I} (small : d.val ≤ 2) (old : reserved (p i) w s d)
       omega
     exact (reservedSilent m quiet old).elim
   omega
-#print axioms reservedCost
-#print axioms reservedClash
-#print axioms reservedSilent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

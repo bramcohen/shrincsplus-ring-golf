@@ -68,7 +68,5 @@ theorem named_pool {q : ℕ} {I : Type} (p : Tariff) (k : Fin 3) (j : ℕ) (t : 
     (fun z => ⟨(fits i hi z).1,(fits i hi z).2.1⟩) x)
 
 end Tariff
-#print axioms Tariff.named_bound
-#print axioms Tariff.named_pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

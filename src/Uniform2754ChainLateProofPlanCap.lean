@@ -52,6 +52,5 @@ theorem coverPlan (p : Profile) (y : Bucket n) (T : Finset (Schedule n j))
   obtain ⟨hh,hit⟩ := mem m
   refine discount k hn hj x hh hit _ (upper _ (mem_image_of_mem _ m) _ ?_)
   exact assignedPlan k hn hj x hh hit
-#print axioms coverPlan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -58,7 +58,5 @@ theorem Menu.by_age {n : ℕ} (d : Menu) (w : Target) (t : Slot) (early : t.val 
   simpa only [edge,Target.intensity,mul_one_div] using! w.large_column t early
     (b i) a (c := 1/2048) (by norm_num) (real i)
 
-#print axioms Menu.by_age
-#print axioms mass_gap
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

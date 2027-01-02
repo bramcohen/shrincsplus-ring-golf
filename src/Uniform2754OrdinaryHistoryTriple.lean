@@ -67,6 +67,5 @@ theorem triplePhysical {j : ℕ} {k : Fin 3} {n : ℕ} {a : Bucket n} {r : Ticke
   · exact fun e => (by decide : (0 : Fin 3) ≠ 2) (key e)
   exact fun e => (by decide : (1 : Fin 3) ≠ 2) (key e)
 
-#print axioms triplePhysical
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

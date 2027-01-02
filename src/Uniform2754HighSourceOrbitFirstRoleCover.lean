@@ -64,7 +64,6 @@ theorem roles {b : Bucket n} (h : Event.regular k b r) :
     exact ⟨⟨0,0,[]⟩,fun z => (a z).elim⟩
   choose v hv using w
   exact ⟨S,v,m,e,hv⟩
-#print axioms roles
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

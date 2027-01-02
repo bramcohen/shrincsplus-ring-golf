@@ -153,5 +153,4 @@ theorem tickCount : allTicks = 1604494668 := by decide +kernel
 theorem price : (allTicks:ℚ) / 2^20 + correction ≤ 1531 := by
   rw [tickCount]
   norm_num [correction]
-#print axioms price
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

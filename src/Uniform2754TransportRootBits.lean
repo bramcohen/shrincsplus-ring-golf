@@ -70,6 +70,5 @@ theorem refined_law (base : ∀ x y, u.base x = u.base y)
       ∏ j, mass (x j) / norm ((w.build a u).excluded j) :=
   w.variants a u (w.refineAt a u) (w.allCover a u covers) (w.differs a u) base hx hp
 
-#print axioms refined_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

@@ -75,5 +75,3 @@ theorem gather {α β : Type} [DecidableEq β] (I : Finset α) (J : Finset β)
       exact mul_le_mul_of_nonneg_right
         (div_le_div_of_nonneg_right (Nat.cast_le.mpr (check j hj)) (by positivity)) (nn j)
 
-#print axioms startMixed
-#print axioms gather

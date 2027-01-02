@@ -74,9 +74,6 @@ theorem cost_eq (r : ℚ) {m : Finset ι} (inj : Set.InjOn x (↑(m ∩ J) : Set
   exact inj.mono fun i hi => mem_inter.mpr
     ⟨(mem_inter.mp hi).1,(mem_filter.mp (mem_inter.mp hi).2).1⟩
 
-#print axioms direct_part
-#print axioms cost_eq
-
 end Family
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

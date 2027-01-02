@@ -36,6 +36,5 @@ theorem leaf (b : Bucket n) (h : Exposed k r H) (u : r≤46)
   refine a.trans_eq ?_
   simp [C]
   ring
-#print axioms leaf
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

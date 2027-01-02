@@ -63,7 +63,6 @@ theorem charge_raw (law : ∀ e, (x e).dist = decodeLaw (dec e))
   apply expectedValue_mono_of_support
   intro H hH
   exact ENNReal.ofReal_le_ofReal (Rat.cast_le.mpr (cover e r T fib hf H hH))
-#print axioms charge_raw
 
 variable (Q : ℕ)
 local notation "Tick" => _root_.Uniform2754.Compiler.Tape (Q-2)
@@ -87,7 +86,6 @@ theorem cap_billed (law : ∀ e, (x e).dist = decodeLaw (dec e))
   rw [Joint.Services.commute (fair (Q-2)) _ _ (fun d fib H =>
     ENNReal.ofReal (a ((e,fib),r,H) T d:ℝ))]
   exact le_trans (avg_mono _ (b:=fun _ => ENNReal.ofReal (cap:ℝ)) (pc e r T)) (avg_const _ _).le
-#print axioms cap_billed
 
 end Fresh
 end

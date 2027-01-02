@@ -49,8 +49,6 @@ theorem scaled_small (w : Path) (j : ℕ) (v : Interval) (b : Bool)
   · exact first_scale w j v _ _
   split <;> simp
 
-#print axioms scaled_large
-#print axioms scaled_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

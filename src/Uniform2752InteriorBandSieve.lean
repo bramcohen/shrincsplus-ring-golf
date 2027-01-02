@@ -101,8 +101,5 @@ theorem demand_bound (j : ℕ) (hj : j ≤ 27)
   exact cells_bound f p (j+1) joined unseen h (by omega) (gaps S)
     (fun _ hz => mem_Ico.mp (mem_filter.mp hz).1) K (known _ (by omega) (by omega))
 
-#print axioms route
-#print axioms late_marker
-#print axioms demand_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

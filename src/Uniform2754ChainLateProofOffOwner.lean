@@ -85,7 +85,6 @@ theorem offRate (ht : t ≤ 46) (a : Fin (Event.width k)) (s : Site) :
   have ne : (Event.width k : ℚ) - 1 ≠ 0 := (sub_pos.mpr pos).ne'
   field_simp
 
-#print axioms offRate
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

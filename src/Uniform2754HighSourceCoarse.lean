@@ -67,7 +67,5 @@ theorem deepStage (hn : 0<n) (hi : i<44) (hh : h≤11) (last : i+h≤44) :
     occurrenceCost (deepAt i) k n ≤ stage k hn hi hh + occurrenceCost (partialAt i h) k n := by
   rw [partition k n i h]
   exact add_le_add (completeStage k hn hi hh last) le_rfl
-#print axioms completeStage
-#print axioms deepStage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

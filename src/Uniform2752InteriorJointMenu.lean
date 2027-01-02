@@ -113,11 +113,5 @@ theorem varyingJoint {f : Kernel}
       exact menuPair k i lo (checks k _ lo i.isLt)) (exactTotal price)
   linarith only [bound]
 
-#print axioms baseFixed
-#print axioms caseBound
-#print axioms casePositive
-#print axioms caseCover
-#print axioms menuPair
-#print axioms varyingJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

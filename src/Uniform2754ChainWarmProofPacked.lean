@@ -98,8 +98,6 @@ theorem oldEq (a b t c n : ℕ) (ha : 0<a) (hab : a+b ≤ 4096)
   intro j _
   ring
 
-#print axioms oldEq
-
 def denom (u : ℕ) (w : Fin 11) := Reentry.den u w.val / 4096
 def numer (u : ℕ) (w : Fin 11) := max (denom u w) (Reentry.num u w.val)
 
@@ -123,4 +121,3 @@ theorem arrivalWordEq {u q : ℕ} (hu : Width u) (hq : q≤28) (k p : ℕ) {s : 
   simp only [arrivalWord,oldEq _ _ _ _ _ pos limited (by omega : s.three ≤ s.base.three)
     (by omega) (by omega : q-s.base.size ≤ 28),eq,planned,Nat.add_assoc]
 
-#print axioms arrivalWordEq

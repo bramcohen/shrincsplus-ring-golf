@@ -66,6 +66,5 @@ theorem rollMono (S : Step) {T U : Table} (z : Census)
   by_cases a : p.load≤z.load
   · exact mul_le_mul_of_nonneg_right (le p m a) (entryNN S m z)
   simp only [entryZero S m z (by omega),mul_zero,le_refl]
-#print axioms rollMono
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

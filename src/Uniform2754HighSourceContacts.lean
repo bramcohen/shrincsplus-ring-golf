@@ -66,6 +66,5 @@ theorem ticketTail (s : Finset (Fin n)) (P : Fin n → Ticket → Prop) (r : Fin
     split <;> norm_num
   intro i hi
   exact hit i (h hi)
-#print axioms ticketTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

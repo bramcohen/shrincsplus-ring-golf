@@ -51,7 +51,6 @@ theorem compact (r : ℚ) (w : Path) (n k : ℕ) (S : Finset Probe) :
   rw [←pairs,←pairs]
   exact sum_congr rfl fun D _ => congrArg (fun u : ℚ => (-1:ℚ)^D.card * u)
     (ticketValue v ranks r w n k D)
-#print axioms compact
 end Rim
 end Seam
 end

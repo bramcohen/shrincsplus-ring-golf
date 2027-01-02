@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -45,7 +43,6 @@ theorem certified (size : Fintype.card H ≤ 78) {near far : Board H}
     (fun x hx j => a.mv j _ (a.sz j (Fintype.mem_piFinset.mp (sub hx) j)))
     (fun x hx j => a.mz j _ (Fintype.mem_piFinset.mp (sub hx) j))
 
-#print axioms certified
 end BatchData
 end Seam.Pool
 end

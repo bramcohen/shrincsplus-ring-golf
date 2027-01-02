@@ -66,7 +66,6 @@ theorem two (w : Path) (lo : 36 ≤ t) (hi : t ≤ 44) (U : Span) (Q : Finset Pr
   change (∑ i : Fin 2,localBill v ranks w t U Q (spot (n:=0) w lo (by omega) i)) = _
   rw [Fin.sum_univ_two,Fintype.sum_bool,add_comm]
   exact congrArg₂ (·+·) (sideBill v ranks w lo hi true U Q) (sideBill v ranks w lo hi false U Q)
-#print axioms two
 end Rim
 end Seam
 end

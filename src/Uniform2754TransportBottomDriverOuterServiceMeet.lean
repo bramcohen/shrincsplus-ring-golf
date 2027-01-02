@@ -63,7 +63,6 @@ theorem matched (included : parts p = some (portion m p a u T s d)) (t : Raw sz 
       (gate w) d) t x i
   rw [eq]
   exact stepAt m p a u T s d choice fallback parts included (l.state i) hlen _
-#print axioms matched
 end Services
 end Joint
 end Outer

@@ -64,5 +64,4 @@ theorem fund_choices (idle : D → Prop) (one : ℕ → Fin n → D → Prop)
       intro c mc
       exact Funds.gate _ _ _ (pair a ma ha c mc)
 
-#print axioms fund_choices
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

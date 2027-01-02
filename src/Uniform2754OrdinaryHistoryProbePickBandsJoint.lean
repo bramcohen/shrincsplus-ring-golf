@@ -34,7 +34,6 @@ theorem emptyJoint (g : H → Status) (u b : ℕ) (f : Fin 4 → Bool)
   rw [one,sum_singleton]
   exact plainSum g u b f (Paired.role a) absent F
 
-#print axioms emptyJoint
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

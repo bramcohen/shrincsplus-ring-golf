@@ -54,7 +54,5 @@ theorem physicalShapes (k : Fin 3) (n i h : ℕ) (x : Ticket) (a : Bucket n)
   refine ⟨ys,e,length,?_⟩
   intro z m
   exact (Cover.Band.Trail.after _ e _ m).1.2.2.2
-#print axioms shapePrice
-#print axioms physicalShapes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

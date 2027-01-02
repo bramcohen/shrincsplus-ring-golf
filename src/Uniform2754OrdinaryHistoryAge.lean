@@ -75,9 +75,5 @@ theorem raiseInput {X : Type} {p : X → Path} {w : Path} {S : Finset X}
   guard := fun y hy => (e.guard y hy).trans (h _)
   marks := fun z hz => (e.marks z hz).trans (mul_le_mul_of_nonneg_right (h _) (by positivity))
 
-#print axioms startAge
-#print axioms ageZero
-#print axioms ageMature
-#print axioms raiseInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

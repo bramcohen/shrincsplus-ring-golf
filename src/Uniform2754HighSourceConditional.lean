@@ -86,6 +86,5 @@ theorem historyTail (s : Finset (Fin n)) (H P : Fin n → Ticket → Prop) (r : 
     simpa only [Masks.ind,if_pos h,if_pos (And.intro h.1 ht)] using (single_le_sum nn hm)
   rw [show Masks.ind (history H a ∧ d≤(liveSet s P a).card)=0 from if_neg h]
   exact sum_nonneg nn
-#print axioms historyTail
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

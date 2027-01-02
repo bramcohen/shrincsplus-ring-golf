@@ -108,6 +108,5 @@ theorem lookup (v : b.mst m ≠ .untouched) {p} (h : p ∈ support (hqLookup d r
   · exact ⟨.refl _,hr,e⟩
   all_goals
     exact ⟨.refl _,.inr ⟨_,by simp [e,MState.hon,hr],by simp [e,MState.dig],rfl⟩⟩
-#print axioms lookup
 end
 end Uniform2754.Compiler.Channel.Live

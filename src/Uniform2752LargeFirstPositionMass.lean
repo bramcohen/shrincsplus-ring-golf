@@ -89,8 +89,5 @@ theorem capped_price (s : V → L → Site) (x : Site) (c r : ℕ) (Y : V → �
   ring
 
 end UnionLaw
-#print axioms UnionLaw.guarded_mass
-#print axioms UnionLaw.offset_charge
-#print axioms UnionLaw.capped_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

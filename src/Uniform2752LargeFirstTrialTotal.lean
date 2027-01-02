@@ -67,7 +67,5 @@ theorem near_total (orders : Draws k q → Fin q → Finset Y)
   unfold BoundaryFrame.exitShare exitTest shareRate
   split_ifs <;> first | rfl | (exfalso; tauto)
 
-#print axioms zero_total
-#print axioms near_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

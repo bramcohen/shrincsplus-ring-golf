@@ -47,7 +47,5 @@ theorem bins_step (f : ℕ → ℚ) (n s : ℕ) :
   rw [bins,Fin.sum_univ_three]
   norm_num [units,span]
 
-#print axioms bins_eq
-#print axioms bins_step
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

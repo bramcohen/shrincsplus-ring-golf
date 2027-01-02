@@ -51,8 +51,6 @@ theorem switchCenter {N : Type} (c : N → PhysicalRanks.Column) (j : N → J) (
   exact and_congr_right fun _ => switchProbe R _ X Y
     ⟨moveCenter ranks lo hi hy eq keep b (c i) (j i),
      moveCenter ranks lo hi hx eq.symm keep b (c i) (j i)⟩
-#print axioms switchOuter
-#print axioms switchCenter
 end Tree
 end Seam
 end

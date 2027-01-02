@@ -56,7 +56,6 @@ theorem advancePrice (a : Pending) (c : ℚ) :
     stepFun _ _ _ _ (by omega : 4*i.val+1<46),stepFun _ _ _ _ (by omega : 4*i.val<46),mul_assoc]
   rfl
 
-#print axioms advancePrice
 end Debt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 theorem runStart_prev {y : Ticket} {t : ℕ} (pos : runStart k x y t ≠ 0) :
     ¬together k x y (runStart k x y t - 1) := by
   let T := (range t).filter (fun u => ¬together k x y u)
@@ -68,6 +67,5 @@ theorem keyMem {a : Schedule n j} {y : Bucket n} (supp : supports k x y a) (i : 
       (mem_filter.mpr ⟨mem_range.mpr lt,bad⟩) :
       (runStart k x (y i) (anchor a i))+1 ≤ runStart k x (y i) (anchor a i))
 
-#print axioms keyMem
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

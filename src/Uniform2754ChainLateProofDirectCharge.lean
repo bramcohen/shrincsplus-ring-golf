@@ -33,6 +33,5 @@ theorem direct_le_charge (k : Fin 3) (i : Fin 28) :
       exact ite_nonneg (mul_nonneg sc (occurrenceNN ..)) le_rfl
   exact le_rfl
 
-#print axioms direct_le_charge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

@@ -77,5 +77,3 @@ theorem backMenu (w : Mask) (n : ℕ) (hn : n ≤ 1) : Rear (lateClass w n) w :=
     exact rear8At1
   · simp [lateClass,h] at e
 
-#print axioms backMenu
-

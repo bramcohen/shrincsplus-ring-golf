@@ -62,8 +62,5 @@ theorem fiber_bound (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timelin
 
 end Refresh
 
-#print axioms Refresh.avg_select
-#print axioms Refresh.integrate
-#print axioms Refresh.fiber_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -49,7 +49,6 @@ theorem bill (a : Offers t D S v) (someRole : S.Nonempty)
   · exact paidSet (c:=fun i => 36+(v i).lag) (t:=t) (j:=stamp D)
       a.L a.V a.lp a.vp a.age a.gain m mx
   exact prod_nonneg fun i _ => by unfold fee base;positivity
-#print axioms bill
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

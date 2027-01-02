@@ -82,11 +82,4 @@ theorem leafKeys (K : Consts) (q : ℕ) (T : Terms) (ks : List ℕ) (left : ℕ)
     · exact (bounds x mem).2
     · exact (ok.2 x mem).trans (Nat.lt_add_of_pos_right (by decide))
 
-#print axioms smallKeys
-#print axioms Below.mono
-#print axioms Below.insert
-#print axioms foldNumber
-#print axioms addNumber
-#print axioms foldKeys
-#print axioms leafKeys
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.TariffKeys

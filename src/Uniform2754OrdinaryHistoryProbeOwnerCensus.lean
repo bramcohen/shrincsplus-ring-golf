@@ -59,7 +59,6 @@ theorem tally {w : N → ℚ} {z : N → ℕ} {cs : List Block} (h : Partition w
     rw [payoutJoin d,oneCategory a b,aggregate]
     simp_rw [ih]
 
-#print axioms tally
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

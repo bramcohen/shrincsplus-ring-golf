@@ -25,7 +25,5 @@ theorem fees111 : row 1 1 1 = [1,3,6,6,8,16,16,64,64,256,8,16,16,64,64,256,64,64
 theorem fees112 : row 1 1 2 = [1,3,6,6,8,16,16,32,32,128,8,16,16,64,64,256,64,64,256,256] := by decide +kernel
 theorem fees113 : row 1 1 3 = [1,3,6,6,6,12,12,16,16,32,8,16,16,32,32,64,64,64,128,256] := by decide +kernel
 
-#print axioms fees113
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

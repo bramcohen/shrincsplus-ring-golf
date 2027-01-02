@@ -45,7 +45,6 @@ theorem box_cover (early : t < j) (nn : ∀ t h, 0 ≤ V t h)
     · exact mul_nonneg nw nv
     · exact le_rfl
 
-#print axioms box_cover
 end Ranked
 end StopCover
 end

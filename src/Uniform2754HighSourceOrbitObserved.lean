@@ -45,6 +45,5 @@ theorem actualWitness
   intro z hz
   rw [actualOnly k i y o x t z hz]
   exact w
-#print axioms actualWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

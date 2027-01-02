@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
     {b : H → Run} {r : H → Choice} {A B : Chart} (d : Fin 4) (Z : H → Finset X)
@@ -28,8 +27,6 @@ variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D] [DecidableEq X]
 open Wide.History2754.Witness.Discount (Selection)
 variable (Q z : ℕ)
     (m : Paired.Mask) (x : Row H 8) (s : Selection)
-
-
 
 theorem contestAvg {Y : Type} [Fintype Y] (l h : Y → Scored H → ℚ) :
     (Reentry.avg fun y => contest Q z d r s (l y) (h y)) =
@@ -54,7 +51,6 @@ theorem meanSwitch {Y : Type} [Fintype Y] (f : Quad → Quad → Y → ℚ) :
   simp_rw [h]
   rw [Paired.swapAvg]
 
-#print axioms contest2
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

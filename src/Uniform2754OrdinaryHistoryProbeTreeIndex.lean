@@ -53,7 +53,6 @@ theorem addressNum (e : Boundary) (b : Bool) :
   | inside c e ih =>
     rw [address,index,ordinal,addressLen,pow_succ,add_assoc,ih]
     ring
-#print axioms addressNum
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

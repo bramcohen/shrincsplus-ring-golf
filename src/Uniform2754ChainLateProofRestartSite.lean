@@ -84,8 +84,6 @@ theorem directFixed {w y : Path} {t : ℕ} {u : Bool} (h : directObservation w y
   · exact .inl e
   exact .inr (parentUnique ((altBit e send).trans (alternateStep _ _).symm))
 
-#print axioms pairFar
-#print axioms directFixed
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

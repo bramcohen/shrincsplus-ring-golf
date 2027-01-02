@@ -127,7 +127,5 @@ theorem actual_diff (C B : ℕ → Prop) (r : ℕ) (hr : r ≤ 4) (start : C r)
 
 end Rank
 
-#print axioms Rank.fixed_target
-#print axioms Rank.actual_diff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

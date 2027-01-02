@@ -39,7 +39,6 @@ theorem rollPhysical (need : ∀ q ∈ S,required q) (tot : ∑ j,v j=1) (low : 
     (fun k => k.factorial*T0 (Uniform2754.HighSource.Rolling.terminal (Fintype.card N) k)) cap
   exact e.trans (Uniform2754.HighSource.Rolling.transfer T0 nonnegative (Fintype.card N) A rates _
     (fun _ _ => le_rfl))
-#print axioms rollPhysical
 end Center
 end Seam
 end

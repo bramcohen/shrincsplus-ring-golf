@@ -25,8 +25,6 @@ variable {K E : Type} [Fintype E] (ξ : K → Law E) (fail : K → Failures)
     (p : K → E → Physical.Basis) (Q : ℕ) (x : K → E → Dispatch Q)
     (a : ∀ k e r H, (Fresh.plan (x k) e).Inputs ((p k e.1).scene (fail k)).game r H)
 
-
-
 variable (amount gap raw : K → ℝ≥0∞) (b : K → ℚ)
 
 def roomLeft : ℚ := 17*(1/2^128)^2 + 3/2^272
@@ -46,8 +44,6 @@ theorem total_ok (keys : ProbComp K)
   rw [←Rat.cast_mul,t,mul_add,Rat.cast_add,ENNReal.ofReal_add]
   · positivity
   · unfold roomLeft; positivity
-#print axioms debit_ok
-#print axioms total_ok
 
 end JointServices
 end

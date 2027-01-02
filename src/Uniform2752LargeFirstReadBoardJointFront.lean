@@ -54,7 +54,6 @@ theorem joint_front (lo : 29 ≤ q) (hiq : q ≤ 45) (b : Bool) (hz : z < 7)
   exact fun xs hx a => scaled_triple w j (loc a) (guard a) (dest a) _ (valid xs hx).minimal
     (sub xs hx) (Direct.triple_sub _ (tri (live_data k w j L z xs hx).1))
 
-#print axioms joint_front
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

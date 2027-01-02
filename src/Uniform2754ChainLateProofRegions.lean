@@ -9,7 +9,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def generated (v : Population k n j x) (b : Bucket n) :=
   ∃ (h : prior k j x b) (a : Schedule n j) (f : Fin n)
     (s : ∀ i, Exit k x b a (selectedInner a (Event.path k x) f) i),
@@ -65,6 +64,5 @@ theorem regionCover (x : Ticket) (b : Bucket n) (h : prior k j x b) :
   unfold H physicalPop
   rw [dif_pos h]
   exact (realize hn h).choose_spec.1
-#print axioms regionCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

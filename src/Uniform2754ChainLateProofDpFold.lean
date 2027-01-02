@@ -46,5 +46,4 @@ theorem step_fold :
   rw [step_actions]
   exact sum_congr rfl fun i _ => split_actions _ _ _ _ _ _ _ _ i _
 
-#print axioms step_fold
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -136,14 +136,5 @@ theorem ends (k : Fin 3) (q : ℕ) (c : Case) (a : Data)
     rw [t4]
     exact terminalOk _
 
-#print axioms readTerminal
-#print axioms terminalOk
-#print axioms firstNat
-#print axioms leastDigit
-#print axioms rowWidth
-#print axioms atBlock
-#print axioms firstShape
-#print axioms mixPaid
-#print axioms ends
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

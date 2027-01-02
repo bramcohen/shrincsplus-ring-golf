@@ -73,7 +73,6 @@ theorem startMean (ht : t ≤ 46) (a : Fin (Event.width k)) (f : Site → ℚ) :
     simp only [div_eq_mul_inv,mul_inv_rev]
     ring
 
-#print axioms startMean
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

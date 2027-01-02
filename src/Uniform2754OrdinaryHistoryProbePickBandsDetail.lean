@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def marks (b a : ℕ) (g : H → Status) :=
   if a ≤ b then marked (b-a) g else ∅
 
@@ -75,7 +74,6 @@ theorem nextMarks (h : Well b g) (mem : r ∈ Wide.available u b g)
     rw [marks,marks,if_neg (by omega),if_neg a,empty_sdiff]
   simp only [detail,Marked.step,hits,first,second,third,card_sdiff,updated h mem ix e m ok]
 
-#print axioms nextMarks
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

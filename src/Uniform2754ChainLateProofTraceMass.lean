@@ -164,7 +164,6 @@ def book : TraceBook k n j hn hj (Index n j) where
 theorem census_le_mass (p : Profile) : census k hn hj p ≤ mass (book k hn hj) p :=
   censusLeBook _ _
 
-#print axioms census_le_mass
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

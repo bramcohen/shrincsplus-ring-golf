@@ -47,7 +47,6 @@ theorem probe_eq (i : Fin n) (a : ℕ) :
     Adaptive.probe d c U i a ↔ Adaptive.probe d c T i a :=
   ⟨moves d c eq ext same i a,
     moves d c (fun k h => (eq k h).symm) (fun k h => (ext k h).symm) (fun y => (same y).symm) i a⟩
-#print axioms probe_eq
 theorem active_eq :
     (U ∈ c.good ∧ 1 ≤ c.guesses d U) ↔ (T ∈ c.good ∧ 1 ≤ c.guesses d T) := by
   have a : U ∈ c.good ↔ T ∈ c.good := by
@@ -65,8 +64,6 @@ theorem request_eq (i : Fin n) :
   · simp only [Config.good,successes,mem_filter,mem_univ,true_and]
     exact exists_congr same
   exact exists_congr (probe_eq d c eq ext same i)
-#print axioms active_eq
-#print axioms request_eq
 end Services
 namespace Services
 variable {sz : Sizes} {n : ℕ} (R : Table) (c : Common sz) (ss : Place → Spec sz)
@@ -94,7 +91,6 @@ theorem transport (P : Config → Table → Prop)
   rw [family_eq R c ss d b r hr p]
   exact law (Adaptive.frozen (family c ss d) b p r) (readAll r) (r p) (read_local r p) (fun l hl => (hr (owner l) l hl).trans (hr p l hl).symm)
       (fun y => actual_iff R r hr _ p _ _ _ y)
-#print axioms transport
 end Services
 end Joint
 end Outer

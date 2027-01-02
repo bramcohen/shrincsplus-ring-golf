@@ -30,4 +30,3 @@ theorem rear3At0 : Rear 0 (masked 3) := by
   unfold Rear
   simp [backRow,finalRows,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots]
   decide +kernel
-#print axioms rear3At0

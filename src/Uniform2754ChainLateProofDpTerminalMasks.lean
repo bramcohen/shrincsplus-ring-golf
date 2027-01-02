@@ -33,5 +33,4 @@ theorem terminal_masks (h : Hist) (C : Finset I) (live : h.live = C.card)
   rw [live,l,d]
   exact (a.append b).trans (all_perm A (j/4) (j+1) C)
 
-#print axioms terminal_masks
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

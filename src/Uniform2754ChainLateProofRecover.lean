@@ -67,7 +67,6 @@ theorem recoverLabel {x y : Ticket} {v : Label k j} (a : traced x y v) (hj : j <
   apply pickSame
   simp only [traceRows a hj z hz]
 
-
 theorem rateExact (x : Ticket) (v : Label k j) (hj : j < 44) :
     labelRate k j x v = routeRate x v := by
   apply le_antisymm (routeUpper x v hj)
@@ -106,6 +105,5 @@ theorem rateExact (x : Ticket) (v : Label k j) (hj : j < 44) :
     intro w
     split <;> norm_num
 
-#print axioms rateExact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -58,8 +58,6 @@ theorem distant_first (w : Path) (j i : ℕ) (y : Site) (x : ℤ) (age : i ≤ 8
   rw [show j+1+i = j+(i+1) by omega]
   exact placed_distant _ _ _ _ (placed_first w j i y x hx le mark) (by omega)
 
-#print axioms placed_first
-#print axioms distant_first
 end BoundaryFrame
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

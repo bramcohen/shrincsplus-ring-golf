@@ -40,6 +40,5 @@ theorem mixed (L : Rates) (r : ℚ) (hr : 0<r) (c : ceiling r L)
     (h : ∀ j,j≤L.length → atRate r f j ≤ charge r (fun i => i.factorial*T (terminal k i)) j) :
     mix L (Seam.diff f) 0 ≤ ordered T k (L.map unspent) := by
   exact vertices r hr L c _ _ (fun j b => by rw [vertexRate];exact h j b)
-#print axioms mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

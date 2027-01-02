@@ -93,8 +93,6 @@ theorem clash_hit (hx : x ∈ box (w.build a u).excluded) (hc : Clash w act a u 
   rw [eq,first_eq w a u _ x hx,hj]
   rfl
 
-#print axioms clash_hit
-#print axioms blind
 end Action
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

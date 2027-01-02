@@ -70,7 +70,6 @@ theorem fromProbe {q : Probe} (need : Seam.required q) (p : probe k 36 r x q) :
         exact Or.inl (b ▸ pairStep _ _)
       exact Or.inr b
   rcases Seam.triggered center hit with ⟨z,_,e⟩|⟨z,_,e⟩ <;> exact reportRole e
-#print axioms fromProbe
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

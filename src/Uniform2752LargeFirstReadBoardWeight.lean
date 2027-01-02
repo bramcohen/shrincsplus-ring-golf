@@ -58,7 +58,6 @@ theorem term_le (pos : 0 ≤ β) (y : Bundle P) (m : ↥U → Refresh.Pick) (v V
       prod_nonneg fun _ _ => pricePick_nonneg _ _ _)))
   ac_rfl
 
-#print axioms term_le
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

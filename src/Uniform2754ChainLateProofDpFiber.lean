@@ -57,8 +57,6 @@ theorem fiber_le (hn : 0 < n) (hj : j < 44) (C : (ℕ → Finset (Fin n)) → �
     exact peak_le hn h.1.choose_spec.1 (cover _ _ _ h)
   next off => exact mul_nonpos_of_nonpos_of_nonneg (le_of_not_gt off) nn
 
-#print axioms mask_witness
-#print axioms fiber_le
 end Ranked
 end StopCover
 end

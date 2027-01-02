@@ -124,6 +124,5 @@ theorem scheduleBound (c m : ℕ) (v : Schedule n m)
     by_cases hp : survivor k y (b j) <;> simp [hp]
   simp [scheduled,threeSides,t,P]
   split <;> rfl
-#print axioms scheduleBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

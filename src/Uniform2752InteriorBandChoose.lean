@@ -43,6 +43,5 @@ theorem residual_bill (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x) (D : Finset ι)
   simp only [nsmul_eq_mul,g]
   exact cap
 
-#print axioms residual_bill
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

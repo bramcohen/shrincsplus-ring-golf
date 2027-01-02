@@ -50,9 +50,6 @@ theorem crowd_rebate (hj : j < 44) (d : Sample n j) (hd : d ∈ crowd k p coarse
     rfl
   rw [flags]
 
-#print axioms crowd_masks
-#print axioms crowd_center
-#print axioms crowd_rebate
 end Ranked
 end StopCover
 end

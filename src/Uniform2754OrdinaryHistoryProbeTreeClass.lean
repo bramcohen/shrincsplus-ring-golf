@@ -42,7 +42,6 @@ theorem interior (lo : 36 ≤ t) {u : ↥(entire w)}
   refine mem_image.mpr ⟨⟨e,h⟩,mem_univ _,Subtype.ext (Prod.ext (Fin.ext ?_) ?_)⟩
   · simp only [position];omega
   exact site.symm
-#print axioms classify
 end Tree
 end Seam
 end

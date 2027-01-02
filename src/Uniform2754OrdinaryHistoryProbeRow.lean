@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (D : Finset Atom)
 
 def skipPairs (t : ℕ) (s : Site) := ∀ x,.pair t x ∈ D → ¬Pair s x
@@ -60,6 +59,5 @@ theorem rowIff (a : Ticket) (valid : ∀ z ∈ D,allowedAtom z) :
     rw [endMid] at m
     exact m x hz
 
-#print axioms rowIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

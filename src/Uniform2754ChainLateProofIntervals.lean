@@ -67,8 +67,6 @@ theorem sparseSegment (a n : ℕ) (f : Site → ℚ) (S : Finset Site)
       rw [(mem_filter.mp h).2]
     _ = _ := by rw [sum_const,nsmul_eq_mul];rfl
 
-#print axioms segmentAdvance
-#print axioms sparseSegment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -78,7 +76,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 def gapTo (a : ℕ) (s : Site) := (s.val+2049-a%2049)%2049
 
@@ -128,6 +125,5 @@ theorem jump (A : Passage) (m t a n : ℕ) (S : Finset Site)
   have g : A t s true := by by_contra l;exact hs (cover s (Or.inr l))
   simp [blockEdge,f,g]
 
-#print axioms jump
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

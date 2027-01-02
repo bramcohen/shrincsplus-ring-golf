@@ -8,4 +8,3 @@ def vs : List Nat := eval% Proposal.estimateFlat 16 1 25
 def sheet : Sheet := flatSheet vs
 theorem bounds : layerOK (init book16_1_0 book16_1_2) 25 sheet :=
   flatLayer a16 b16 25 vs rfl (by decide +kernel)
-#print axioms bounds

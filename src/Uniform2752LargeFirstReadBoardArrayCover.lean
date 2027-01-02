@@ -43,8 +43,6 @@ theorem array_small (w : Path) (j : ℕ) (loc : X → Interval)
   intro a x
   rw [smallArray,if_pos (ok x),edge_small w j loc marks]
 
-#print axioms array_large
-#print axioms array_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

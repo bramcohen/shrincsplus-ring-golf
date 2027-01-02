@@ -79,7 +79,5 @@ theorem totalMarked (i : ℕ) (hi : i<44) : singleMarked k x i ≤ perMarker k i
   unfold probability
   have t := b.trans (add_le_add le_rfl u)
   simpa only [mul_comm] using t
-#print axioms totalMass
-#print axioms totalMarked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

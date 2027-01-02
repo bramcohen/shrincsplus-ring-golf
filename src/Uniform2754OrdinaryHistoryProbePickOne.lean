@@ -41,7 +41,6 @@ theorem oneAt (j : H) (C : Finset Wide.Ticket) (f : Wide.History2754.Plan H → 
   simp [e] at a
   simp [onePlan,e,a]
 
-#print axioms oneAt
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

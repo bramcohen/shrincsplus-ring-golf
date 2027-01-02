@@ -28,6 +28,5 @@ theorem bottom_law (he : Known e) {x : K × Coord → Label}
       w.transcript (Bottom.base sk U) U (out:=out) again fs = w.transcript (Bottom.base sk T) T (out:=out) again fs :=
   w.environment_law (Bottom.base sk) e d z fuel choose T g again fs (Bottom.base_eq sk) he hx
 
-#print axioms bottom_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

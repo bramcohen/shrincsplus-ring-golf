@@ -126,8 +126,6 @@ theorem waive_charge (long : 12 ≤ j) {p : Profile} {s : Finset (Fin n)}
     split_ifs <;> norm_num
   · exact fun _ _ _ yes no => if_pos ⟨yes,no⟩
 
-#print axioms waive_valid
-#print axioms waive_charge
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

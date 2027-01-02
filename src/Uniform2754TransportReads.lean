@@ -87,8 +87,5 @@ theorem memo_probability [Fintype K] (a : K → Answer) (n : ℕ) (s : S) :
   rw [first_reads,show keysOf key [] = ∅ by simp [keysOf],empty_union]
   exact Reduced.probability (fetch c key mask) a n (s,[])
 
-#print axioms once
-#print axioms memo_probability
-#print axioms first_reads
 end
 end Uniform2754.Menu.Transport

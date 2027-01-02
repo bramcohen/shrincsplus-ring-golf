@@ -57,7 +57,5 @@ theorem sum_atom {n : ℕ} (ys : Fin n → Digits) (b : Fin 4 → Bool)
 
 end Rank
 
-#print axioms Rank.atom_nonneg
-#print axioms Rank.sum_atom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

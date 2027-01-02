@@ -143,8 +143,4 @@ theorem block_order {tape : Tape Λ} {j a : ℕ} {xs : List (Record Λ)}
         exact (frame x (by simp) y (by simp [hy]) mx my lt).distinct lt (by omega)
     · exact fun y hy z hz => frame y (by simp [hy]) z (by simp [hz])
 
-#print axioms block_order
-#print axioms no_edge
-#print axioms no_exit
-#print axioms prescriptions
 end Short2755.Primary.RootGame.Alias29.Contacts.BandOrder

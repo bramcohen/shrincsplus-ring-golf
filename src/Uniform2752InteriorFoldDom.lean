@@ -79,10 +79,6 @@ theorem plain_mem (k : Fin 3) {n : ℕ} (a : Bucket n) (r : Ticket) (h : interio
     (false, n, deepDate k a r) ∈ cases k n :=
   mem_other (last_mem n) (deepDate_spec k a r h).1 (deepDate_spec k a r h).2.1
 
-#print axioms dom_of_choice
-#print axioms deepDate_eq
-#print axioms plain_mem
-
 end InteriorFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

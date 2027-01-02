@@ -52,7 +52,6 @@ theorem Mixture.bound (F : Mixture K H) (s : S) (w : List A) (b : B) :
     rw [←sum_mul,←sum_mul]
     exact mul_le_mul_of_nonneg_right (F.step _ _ _ _) (H.pos _ _ _)
 
-#print axioms Mixture.bound
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

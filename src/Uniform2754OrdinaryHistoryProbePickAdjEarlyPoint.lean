@@ -14,10 +14,8 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 open Reentry.Partial Reentry.Partial.Flex
 open Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
-
 
 def recentAt (w : ℕ) (g : H → Status) (x : H) :=
   ∃ a i r m,g x = .released a i r m ∧ w ≤ a
@@ -81,8 +79,6 @@ theorem earlyPoint (hu : Width u) (h : regularSend g)
   have cap := e.trans (normalBound d.2.2.1 (by omega))
   split_ifs <;> linarith
 
-#print axioms tagCount
-#print axioms earlyPoint
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

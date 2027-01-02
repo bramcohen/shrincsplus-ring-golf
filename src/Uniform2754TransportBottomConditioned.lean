@@ -43,7 +43,5 @@ theorem preassigned_law {x : K × Coord → Label}
       w.transcript (Bottom.base sk U) U (out:=out) again fs = w.transcript (Bottom.base sk T) T (out:=out) again fs :=
   w.bottom_law sk (f ∘ preassigned) d z fuel choose T g again fs (known_use f) hx
 
-#print axioms fixed_input
-#print axioms preassigned_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom

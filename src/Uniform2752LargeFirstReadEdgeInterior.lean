@@ -48,7 +48,6 @@ theorem regular_column {m : ℕ} (w : Path) (j : ℕ) (v : Interval) (reg : regu
   exact mul_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num)))
     (mul_nonneg (rho_nonneg _) (by norm_num))
 
-#print axioms regular_column
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

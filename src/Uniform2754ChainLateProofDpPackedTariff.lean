@@ -72,6 +72,5 @@ theorem packedEnvelope {j : Fin 44} {k : Fin 3} {i : Fin 28} {u h z top bot cap 
     (by simpa only [mul_assoc] using factor_bound bp (packedTest_spec test hp valid))
     (packedScale_nn j k i)
 
-#print axioms packedEnvelope
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

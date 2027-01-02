@@ -76,6 +76,5 @@ theorem score_part {x : Owner m × Coord → Label}
   rw [sel,← exc hm]
   rfl
 
-#print axioms score_part
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

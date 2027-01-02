@@ -59,6 +59,4 @@ theorem normal {j : Slot} {b : Site} (h : w.Realizes j b)
       rfl (by decide) (at_root _ h)
   · contradiction
 
-#print axioms normal
-#print axioms guard_start
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Target

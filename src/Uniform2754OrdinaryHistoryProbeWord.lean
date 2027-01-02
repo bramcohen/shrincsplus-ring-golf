@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (r : Ticket) (D : Finset Atom)
 def noRankHit (p : Path) (b : Fin 11) (z : Fin (radix b.val)) :=
   ∀ i : Fin 4, let t := 4*b.val+i.val
@@ -44,6 +43,5 @@ theorem clearProduct (p : Path) :
   rw [prod_div_distrib,Fintype.prod_sum (fun b z => Masks.ind (noRankHit k r D p b z))]
   simp only [Vector11,Fintype.card_pi,Nat.cast_prod]
 
-#print axioms clearProduct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

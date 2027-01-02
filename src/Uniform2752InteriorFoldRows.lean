@@ -128,11 +128,6 @@ theorem joint_fold (A : (k : Fin 3) → (n : ℕ) → Bucket n → Ticket → Pr
   have h := joint_of_rows A B₁ B₂ B₃ B₄ h₁ h₂ h₃ h₄ cover sp cs hsp hcs total
   linarith only [h]
 
-#print axioms prob_split
-#print axioms pair_row
-#print axioms joint_of_rows
-#print axioms joint_fold
-
 end InteriorFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

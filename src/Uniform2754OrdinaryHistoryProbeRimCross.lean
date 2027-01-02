@@ -42,8 +42,6 @@ theorem crossing (n : ℕ) (q : n+1 ≤ 9) (x : Site) (b : Bool) (i j : ℕ)
     cases b <;> simp [offset] at u ⊢ <;> omega
   rintro ⟨rfl,rfl⟩
   rw [add_comm (offset n b)]
-#print axioms flank
-#print axioms crossing
 end Rim
 end Seam
 end

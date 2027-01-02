@@ -66,7 +66,5 @@ theorem rank_fibre (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : Ticket
   rw [sum_image inj.injOn,sum_filter]
 
 end Tariff
-#print axioms Tariff.applied_scale
-#print axioms Tariff.rank_fibre
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

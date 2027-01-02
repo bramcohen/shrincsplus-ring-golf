@@ -48,6 +48,5 @@ theorem middle_eq (L : ℕ) (safe : pg.Safe L) (b : CoreState) (ok : TInv δ r T
       split at eq <;> split at eq <;> simp_all only [iff_self,not_false_eq_true,one_ne_zero,zero_ne_one]
     simpa only [not_forall,not_not] using he.not.symm
   · exact congrArg (fun y : ℚ => ENNReal.ofReal y) h.1.symm
-#print axioms middle_eq
 end
 end Uniform2754.Compiler.Tape

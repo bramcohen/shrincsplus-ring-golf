@@ -55,7 +55,6 @@ theorem fits (label : Ω → ι → Λ) (x : Ω) (c : ρ → Conf ι) (hc : M.ok
   simp only [dif_pos hc,assign,list]
   exact hi
 
-#print axioms fits
 end Rules
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

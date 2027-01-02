@@ -36,8 +36,6 @@ theorem daily_pair_one (d : Fin (j+1)) (center : ∀ i ∈ (z d).1, together k x
   simp only [diff,prod_singleton,fees,paidPair,innerGap,outerGap,Nat.cast_mul]
   split <;> simp
 
-#print axioms weight_add
-#print axioms daily_pair_one
 end Ranked
 end StopCover
 end

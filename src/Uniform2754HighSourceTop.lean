@@ -57,6 +57,4 @@ theorem scaleCovers (k : Fin 3) {t s : ℕ} (lo : t≤s) (hi : s≤46) :
   induction s,lo using Nat.le_induction with
   | base => exact le_rfl
   | succ s h ih => exact (scaleStep k ⟨s,by omega⟩).trans (ih (by omega))
-#print axioms initialTop
-#print axioms scaleCovers
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

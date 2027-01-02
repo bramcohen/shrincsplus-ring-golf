@@ -32,8 +32,6 @@ theorem point_small (w : Path) (j : ℕ) (i : Fin (P.len y.1)) :
   simp only [atMarker,markerDate,markerSource,Contacts.Sieve.Small.age,coordX,
     small_get,markerPoint]
 
-#print axioms point_large
-#print axioms point_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

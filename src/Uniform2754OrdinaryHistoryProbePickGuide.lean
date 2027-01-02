@@ -48,7 +48,6 @@ theorem numerical26 (choose : Guide) {x : ℚ}
     tableCost actualFour ≤ (x+123/1000)/10^6 :=
   net26 _ (netComputedLedger choose) receipt
 
-#print axioms numerical26
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

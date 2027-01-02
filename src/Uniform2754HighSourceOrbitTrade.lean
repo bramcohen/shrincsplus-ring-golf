@@ -129,7 +129,5 @@ theorem priced (wide small old : Bool) (ceiling : ℚ)
   simp only [Nat.cast_add]
   simp only [Nat.cast_add] at g
   linarith only [e.cover,g,e.gapOK,e.skipOK,l]
-#print axioms priced
-#print axioms bothDirections
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.OrbitTrade

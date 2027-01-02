@@ -67,6 +67,5 @@ theorem selectRoles (xs : List (Pool p)) (h : xs.Nodup) (D : Finset (Fin w.depar
   dsimp only [useOrder]
   rw [eq]
   exact e
-#print axioms selectRoles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

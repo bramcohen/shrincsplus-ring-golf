@@ -82,6 +82,5 @@ theorem law {x : Owner m × Coord → Label}
   rw [known_upper U T he,known_data U T he]
   exact h.2
 
-#print axioms law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

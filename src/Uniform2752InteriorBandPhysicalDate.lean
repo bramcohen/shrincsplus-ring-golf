@@ -59,6 +59,5 @@ theorem PhysicalDate.check {g : Program X} {s : X}
     exact first_check h mix hb atB nd hf fst hc a _ _ _ _ r0
       (fun d hd => (raw d hd).1) cap (fun d hd => (raw d hd).2) up
 
-#print axioms PhysicalDate.check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

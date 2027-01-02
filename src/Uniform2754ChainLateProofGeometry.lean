@@ -71,8 +71,6 @@ theorem pathPlanOf {a : Schedule n j} {r : Fin n → ℕ} {y : Bucket n}
     left
     simpa only [rerankBucket,Sibling,swapSite _ _ _ _ ht.le,
       swapSite _ _ _ _ (Nat.succ_le_of_lt ht),swapDir _ _ _ _ ht] using e
-#print axioms pathPlanOf
-#print axioms swapFactor
 def possibleEnds (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (p : Profile)
     (r : Fin n → ℕ) :=
   (∃ a : Schedule n j, pathPlan k x y r a) ∧
@@ -139,6 +137,5 @@ theorem physicalTally (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
     simp_rw [same]
     exact (chargedEnd good).2
 
-#print axioms physicalTally
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

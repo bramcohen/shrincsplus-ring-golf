@@ -30,6 +30,5 @@ theorem dot_linear (a : List ℕ) (D n : ℕ) (z : ℤ) :
   refine sum_congr rfl fun p _ => ?_
   simp only [integer_entry,vector,integer_kind,Nat.cast_mul,g,drop_index,div_mul_eq_mul_div]
 
-#print axioms dot_linear
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

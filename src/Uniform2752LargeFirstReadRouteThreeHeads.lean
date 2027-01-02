@@ -41,7 +41,6 @@ theorem triple_heads (k : Fin 3) (D : Finset (List Arc)) (j z : ℕ)
   rw [sum_mul]
   exact sum_le_sum fun y hy => mul_le_mul_of_nonneg_left (cap y hy S) (cost y hy).1
 
-#print axioms triple_heads
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -65,6 +65,5 @@ theorem Hyp.discount (h : M.Hyp H P) (q0 : ∀ s, 0 ≤ Q s) (le : ∀ s, Q s �
     rw [mul_right_comm]
     exact mul_le_mul_of_nonneg_right price a0
 
-#print axioms Hyp.discount
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

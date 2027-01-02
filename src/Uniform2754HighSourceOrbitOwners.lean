@@ -59,6 +59,5 @@ theorem Owners.payment (c : Choices s f k t lag (layout o.labels)) (x : Bucket 3
   rw [p,b]
   have q := o.book h x hit
   exact ⟨q.1,z _ q.2⟩
-#print axioms Owners.payment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

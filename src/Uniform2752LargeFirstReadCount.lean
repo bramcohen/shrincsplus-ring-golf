@@ -43,7 +43,6 @@ theorem count_bound {n : ℕ} (hw : Event.width k ≤ 2049) (width : 2 ≤ Event
   intro z i hi
   exact b.witness D h i hi (e z)
 
-#print axioms count_bound
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

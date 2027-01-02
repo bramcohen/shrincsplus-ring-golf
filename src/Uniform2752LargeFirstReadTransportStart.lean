@@ -38,7 +38,6 @@ theorem wire_start (w : Path) (v : Interval) (g : Bool)
     simp only [if_true]
     omega
 
-#print axioms wire_start
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

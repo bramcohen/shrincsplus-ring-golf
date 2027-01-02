@@ -45,6 +45,4 @@ theorem position_ten (o : Origin rev s p) {u z : ℤ} (hu : 0 ≤ u ∧ u < 512)
     1536 ≤ orient rev s y 9 % 2049 :=
   band_ten o ⟨z,(pos.range hu.1 hu.2).1,(pos.range hu.1 hu.2).2,site⟩
 
-#print axioms sibling_origin
-#print axioms position_ten
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

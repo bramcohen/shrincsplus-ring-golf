@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Word rankRate rationalRow)
 
 theorem rowCombination {α : Type} (S : Finset α) (m : α → ℚ) (T : α → RimArithmetic.Rates)
@@ -58,7 +57,6 @@ theorem rowMixture {α : Type} (S : Finset α) (m x y : α → ℚ) (T : RimArit
   rw [mem_range] at hf hi hj
   rw [price i j (by omega)]
 
-#print axioms rowMixture
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

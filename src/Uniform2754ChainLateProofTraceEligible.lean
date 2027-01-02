@@ -46,7 +46,6 @@ theorem eligibility_checks (plan : admissibleStops k x y a r) :
     · exact (not_le_of_gt (finalCenter plan hi).2) h
     · exact notMem_empty _ hi
 
-#print axioms eligibility_checks
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

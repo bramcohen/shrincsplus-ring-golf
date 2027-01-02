@@ -61,9 +61,6 @@ theorem trimMass (xs : List Atom) (a B d i : Nat) (hb : weight xs < B) :
   exact Nat.lt_of_le_of_lt (trimBound xs a B d i h)
     (Nat.mul_lt_mul_of_pos_right hb (Nat.pow_pos h))
 
-#print axioms trimMass
-#print axioms trimWeight
-
 private theorem trimAppend (xs ys : List Atom) (a B d i : Nat) :
     mass (emit B (trim a (xs ++ ys))) d i =
       mass (emit B (trim a xs)) d i + mass (emit B (trim a ys)) d i := by
@@ -96,5 +93,4 @@ theorem groupTrim {α : Type} (l : List α) (obs : α → List Atom) (xs : List 
     rw [hw] at hb
     rw [List.map_cons, List.sum_cons, trimMass _ _ _ _ _ (by omega),
       trimAppend, ih (by omega)]
-#print axioms groupTrim
 end Uniform2752InteriorBandCore.Exact

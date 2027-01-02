@@ -64,6 +64,5 @@ theorem deep_route {q j : ℕ} (lo : 29 ≤ q) (hi : q ≤ 45) (hj : j < 36)
   obtain ⟨e,he⟩ := pick_labels hxs sub nd hit
   exact assignments_ge _ e he
 
-#print axioms deep_route
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

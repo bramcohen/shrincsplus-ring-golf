@@ -58,7 +58,5 @@ theorem next_centers (B : Finset (Fin q)) (size : B.card = (t.state z.castSucc).
   rw [centers_eq]
   exact (p.named_lineup k t r v c labels x z B size start hf slot y hy).2.finish
 
-#print axioms named_lineup
-#print axioms next_centers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

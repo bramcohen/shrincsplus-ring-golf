@@ -54,8 +54,6 @@ theorem slice_resolution (ht : t < 44) (u : Ranks (Fin n)) {rebate : Bool}
     simpa only [rerankBucket,swap_turn k _ _ (e.val+1) ht,
       swap_turn k _ _ e.val (by omega),accept.2.1,Option.isSome,Nat.add_sub_cancel] using h
 
-#print axioms slice_resolution
-#print axioms slice_survive
 end Ranked
 end StopCover
 end

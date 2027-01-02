@@ -44,5 +44,4 @@ theorem liveMix {X : Type} (ds : List Change) (q n : ℕ) (menu : Menu)
   refine (sum_le_sum_of_subset_of_nonneg sub (fun i _ _ => hf i)).trans ?_
   simpa only [mixture,List.map_map,Function.comp_def,f] using setCost (ds.map Prod.fst) f hf
 
-#print axioms liveMix
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

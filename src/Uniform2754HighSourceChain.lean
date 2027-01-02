@@ -70,6 +70,5 @@ theorem repeated {k : Fin 3} {r : ℕ} {H : Ticket → Prop} (ss : List Stop)
     obtain ⟨e,cost⟩ := Stop.applyStop h (s:=s) ok.1
     rw [chain,chainPrice,←mul_assoc]
     exact (ih e ok.2).trans (mul_le_mul_of_nonneg_right cost (chainNN _ _))
-#print axioms repeated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

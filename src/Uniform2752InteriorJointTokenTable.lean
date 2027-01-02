@@ -51,9 +51,6 @@ theorem profileFactor (K : Consts) (M : MaskIn) (T : Nat → List Atom) (w i r :
   unfold factor
   rw [atStart _ _ _ _ hr, singleEval _ _ _ h]
   simp only [Nat.shiftLeft_eq]
-#print axioms singleEval
-#print axioms profileSize
-#print axioms profileFactor
 
 structure Tokens {α : Type} (M : MaskIn) (l : List α) (w : α → Nat)
     (T : α → Nat → List Atom) : Prop where
@@ -109,5 +106,4 @@ theorem tokenTable {α : Type} (K : Consts) (M : MaskIn) (l : List α) (w : α �
     exact blockEval K M (T t) (profile (T t) (w t) i) i (w t) c m hi rfl
       (fun r hr => profileFactor K M (T t) (w t) i r (by omega) (ok.binary t ht r (by omega)))
 
-#print axioms tokenTable
 end Uniform2752InteriorBandCore.Exact

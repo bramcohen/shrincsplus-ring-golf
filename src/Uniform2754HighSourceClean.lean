@@ -37,6 +37,5 @@ theorem rankClean {i d j : ℕ} {z : ℤ} (prior : d < i+1+j)
     rw [q] at hit eq f c <;>
     cases a : (Event.path k x).dir i <;>
     simp [a,size] at hit f c eq <;> omega
-#print axioms rankClean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

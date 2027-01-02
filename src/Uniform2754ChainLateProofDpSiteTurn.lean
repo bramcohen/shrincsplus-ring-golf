@@ -35,7 +35,6 @@ theorem site_turn_le (h : stableAt k t H) (ht : t < 46) (s : Site) (c : Bool)
   rw [mul_div_right_comm]
   exact (mul_le_mul_of_nonneg_right bound (by norm_num : (0:ℚ) ≤ 1/2)).trans_eq (by ring)
 
-#print axioms site_turn_le
 end Ranked
 end StopCover
 end

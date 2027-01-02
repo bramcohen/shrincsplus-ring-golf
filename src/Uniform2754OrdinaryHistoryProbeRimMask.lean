@@ -66,7 +66,6 @@ theorem allMasks (X : ℕ → Leaves) (t n : ℕ) (h : ∀ q ∈ R,∀ k,future 
   | succ n ih =>
     have add (Y Z : Finset Probe) : canon (Y ∪ Z) = canon Y ∪ canon Z := image_union ..
     rw [pickups,mask,add,canonTree,ih]
-#print axioms allMasks
 end Rim
 end Seam
 end

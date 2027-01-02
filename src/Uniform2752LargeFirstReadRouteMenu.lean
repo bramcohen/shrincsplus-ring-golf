@@ -68,7 +68,6 @@ theorem route_listed {q : ℕ} {D : Finset (List Arc)} {r col : ℕ}
   obtain ⟨xs,hx,rfl⟩ := mem_image.mp hs
   exact column _ hx
 
-#print axioms route_listed
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

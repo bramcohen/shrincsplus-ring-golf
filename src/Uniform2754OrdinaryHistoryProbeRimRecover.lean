@@ -59,7 +59,6 @@ theorem recovered (need : ∀ q ∈ S,required q) (h : R ⊆ S) :
   | early | cover => exact False.elim p
   | later => exact p.1
   | last => trivial
-#print axioms recovered
 end Rim
 end Seam
 end

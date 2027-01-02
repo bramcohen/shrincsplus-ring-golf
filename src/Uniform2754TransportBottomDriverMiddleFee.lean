@@ -63,7 +63,6 @@ theorem residual_covers
 theorem residual_exact (T : Table) (d : Tape (Q-2)) :
     z.residual Q tag fee T d - flag (tag T d ∨ z.outputs d T = 1) = fee T d :=
   add_sub_cancel_right _ _
-#print axioms residual_covers
 end Config
 end
 end Uniform2754.Compiler.Tape

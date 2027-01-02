@@ -73,6 +73,5 @@ def plan (n : ℕ) : Exchange.Schedule Cell Answer n where
     Fin.ext (le_antisymm (ordered w a u draw s pg g t ok j i k hj hi)
       (ordered w a u draw s pg g t ok i j k hi hj))
 
-#print axioms plan
 end
 end Uniform2754.Compiler.Tape

@@ -120,7 +120,5 @@ theorem pooledDotLE (A : Deck) (k d : ℕ) (i : Bool) (Q : Page)
   · simp [h]
   exact Nat.mul_le_mul_left _ (cover o s le h)
 
-#print axioms highLE
-#print axioms pooledDotLE
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

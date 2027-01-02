@@ -38,7 +38,6 @@ open _root_.Uniform2754.Compiler.Tape (fair meanOf)
 variable {E : Type} [Fintype E] (ξ : Law E) (dec : E → BitVec 256 → Option Answer)
     (x : E → Scene) (Q : ℕ) (a : ∀ y, PhysicalData (freshScenes x) Q y)
 
-
 open Physical
 def wired (p : Basis) (fib : FibTab) : Basis := {p with source := fun d y S => patch (p.source d y S) fib}
 variable (p : E → Basis) {f : Failures} (h : usable f)
@@ -51,7 +50,6 @@ theorem supply_eq (e : E) :
   by_cases hs : strong f
   · simp only [originalScenes,Basis.scene,dif_pos hs,encoded]
   simp only [originalScenes,Basis.scene,dif_neg hs,dif_pos h,encoded]
-#print axioms supply_eq
 
 end Fresh
 end

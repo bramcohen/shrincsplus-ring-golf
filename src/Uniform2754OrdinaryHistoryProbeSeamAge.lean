@@ -46,7 +46,6 @@ theorem freshAge (old : Paired.History p key w U 9 M v) (nv : v.live=false) (ha 
     have := ok.1
     exact freshDelay (by omega) (h _ ha) (by omega) f
 
-#print axioms freshAge
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

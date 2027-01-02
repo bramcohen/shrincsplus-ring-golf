@@ -45,6 +45,5 @@ theorem projectedClass (k : Fin 3) (n j h : ℕ) (hh : h ≤ 11) (c : Fin 9)
       necessary b x e,xs,a,rfl⟩
   intro x m hm
   exact projection k x (Q x) (nonneg x) (A x) (rate x) hh (each x m hm) (pos x)
-#print axioms projectedClass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

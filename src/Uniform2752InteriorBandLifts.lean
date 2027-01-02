@@ -67,5 +67,4 @@ theorem count {N : ℕ} (S : Finset (Fin N)) (eq : n = i+d+2)
     mem_range.mpr (quotient (bounds j).1 (bounds j).2)
   simpa using card_le_card_of_injOn q (fun j _ => m j) (inj.injOn (s := ↑(univ : Finset S)))
 
-#print axioms count
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

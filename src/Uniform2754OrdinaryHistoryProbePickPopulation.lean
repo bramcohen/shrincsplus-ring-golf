@@ -16,14 +16,11 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
-
 open PhysicalRanks
 variable {X : Type} [DecidableEq X]
     (q z : ℕ) (d : Fin 4) (r : H → Choice) (b : H → Run)
     (m : Paired.Mask) (s : Selection)
     (p : X → Path) (w : Path) (Z : H → Finset X)
-
 
 theorem finePopulation (R : Finset (H → X)) (sub : R ⊆ Fintype.piFinset Z)
     (prior : ∀ i,before (r i) d) (hq : Fintype.card H ≤ q) (valid : Wave.valid q z)
@@ -59,7 +56,6 @@ theorem finePopulation (R : Finset (H → X)) (sub : R ⊆ Fintype.piFinset Z)
   exact priceTreeBound _ (fun P V => F P (insert y V)) _ 1 (large y) _ _ _
     ⟨by simp,by simp [U,common],Subset.refl _,by simp,by simp⟩
 
-#print axioms finePopulation
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -53,7 +53,5 @@ theorem part_disjoint (base : ∀ x y, u.base x = u.base y) (x y : K × Coord �
     have eq := w.earlier a u base x y l (fun k hk => ih k (by omega))
     exact (hx.2.1 l).symm.trans ((congrArg (fun i => label (U i)) eq).trans (hy.2.1 l))
 
-#print axioms weighted_class
-#print axioms part_disjoint
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def marked (w : ℕ) (g : H → Status) := univ.filter (tagged g w 2)
 
 theorem present (h : Well b g) (a : ℕ) : (marked a g).card ≤ 1 :=
@@ -76,8 +75,6 @@ theorem markCount (h : Well b g) (r : H → Run) :
   apply card_eq_zero.mpr
   exact eq_empty_of_forall_notMem fun j hj => e ⟨j,isTwo _ j ((markNew h r j).mp hj)⟩
 
-#print axioms markStays
-#print axioms markCount
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

@@ -39,6 +39,5 @@ theorem sum_mass : (∑ x ∈ S, w x)^d = ∑ J ∈ supports d S, mass w d J := 
   rw [expand,← sum_fiberwise_of_maps_to fit]
   exact sum_congr rfl fun J hJ => by rw [fiber d S (mem_powerset.mp (mem_filter.mp hJ).1),mass]
 
-#print axioms sum_mass
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

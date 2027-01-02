@@ -416,12 +416,6 @@ theorem h₄ (k : Fin 3) (n : ℕ) (r : Ticket) (b : Fin 11) (l : Fin n) :
   clear a0 a1 a2 a3 c hb
   revert k b; decide +kernel
 
-#print axioms cover
-#print axioms h₁
-#print axioms h₂
-#print axioms h₃
-#print axioms h₄
-
 end InteriorFold.Helpers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -56,6 +56,5 @@ theorem install_same :
   unfold install
   rw [eq]
 
-#print axioms install_same
 end
 end Uniform2754.Compiler

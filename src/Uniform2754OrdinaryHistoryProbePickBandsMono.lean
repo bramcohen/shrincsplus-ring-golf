@@ -50,8 +50,6 @@ theorem noClip {C : RowCost H} (nn : ∀ m g r b,0 ≤ C m g r b)
   simp only [limitedRow]
   split_ifs <;> first | exact le_rfl | exact le_min (nn ..) (by norm_num)
 
-#print axioms pricedMono
-#print axioms noClip
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

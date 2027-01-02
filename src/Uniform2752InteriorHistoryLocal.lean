@@ -49,8 +49,6 @@ theorem extra_sum {Λ : Type} [Fintype Λ] {a e : Λ → ℚ} {A unit : ℚ}
   rw [sum_eq_single_of_mem l₀ (mem_univ _) (fun l _ ne => only l ne)]
   exact bound
 
-#print axioms single_exit
-#print axioms extra_sum
 end
 
 /-! At an unmatched site use a common cap for fresh and capped
@@ -86,8 +84,6 @@ theorem Priced.bound {u owner s z : ℕ} {p : ℚ} {a e : Exit}
   have cut : exitCost x t s z - 1 ≤ surcharge s z (some (x,t)) := le_max_left _ _
   rcases h with rfl|rfl <;> linarith only [one,cut,la,le]
 
-#print axioms surcharge_nonneg
-#print axioms Priced.bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh
 
@@ -139,7 +135,6 @@ theorem local_budget {y : ι} {f : ι → Λ} (free : ∀ t ∈ I, (c t).2 y = n
     rw [if_neg out,Replay.latest_agrees pre]
     exact h.bound
 
-#print axioms local_budget
 end Histories
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model
@@ -181,6 +176,5 @@ theorem allowance (I : Inputs) (k : Fin 3) (width : I.u = 16 ↔ k = 0)
       obtain ⟨i,age,short,rfl,fit⟩ := near x t eq
       exact single_exit hj age short guard fit
 
-#print axioms allowance
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

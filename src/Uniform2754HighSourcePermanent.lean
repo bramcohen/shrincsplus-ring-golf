@@ -75,5 +75,4 @@ theorem bound {s : Shape} {lag i j k : ℕ} {x y z : Weights} (a : adm s lag i j
   refine Nat.mul_le_mul_left _ ?_
   exact (perm_le eu ev ew).trans ((top_least (perm u v) _ _ hw).trans
     ((top_least (fun b => top (perm u b) (slot s lag i j k 2)) _ _ hv).trans (top_least (fun a => top (fun b => top (perm a b) (slot s lag i j k 2)) (slot s lag i j k 1)) _ _ hu)))
-#print axioms bound
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

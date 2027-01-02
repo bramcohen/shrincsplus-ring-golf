@@ -64,7 +64,6 @@ theorem actual_price :
       ENNReal.ofReal (debit δ r q h t (playerOf c x pg) fib H:ℝ)) ≤
          ENNReal.ofReal (((q:ℚ)*(1/2^272):ℚ):ℝ) :=
   lift_price _ _ _ _ _ _ _ (actual_fixed c p x pg dec δ r q) (actual_same c p x pg δ r q)
-#print axioms actual_price
 
 end Fresh
 end

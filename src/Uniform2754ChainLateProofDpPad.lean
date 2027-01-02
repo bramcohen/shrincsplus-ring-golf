@@ -53,6 +53,4 @@ theorem mask_fresh {i : I} (out : i ∉ S) :
   simp only [toList_singleton,List.map_singleton] at p
   exact (p.symm.append (.refl _)).trans h
 
-#print axioms mask_padded
-#print axioms mask_fresh
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

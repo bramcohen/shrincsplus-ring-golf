@@ -71,7 +71,6 @@ theorem byPaths (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
   rw [physicalMass,dif_pos m]
   exact (sameCost g (chooseRuns m).choose_spec _).le
 
-#print axioms byPaths
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
@@ -97,7 +96,5 @@ theorem pathPrice (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   fromProfiles j k i hj mass fun h p m =>
     (byPaths k (Nat.succ_pos i.val) j.isLt p).trans (upper h p m)
 
-#print axioms pathCell
-#print axioms pathPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

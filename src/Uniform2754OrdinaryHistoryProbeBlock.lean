@@ -48,6 +48,5 @@ theorem blockRule (hj : j<44) :
   rw [show slotTime i d=t by dsimp [i,d,slotTime];omega] at q
   exact q
 
-#print axioms blockRule
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

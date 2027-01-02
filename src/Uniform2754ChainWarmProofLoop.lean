@@ -74,4 +74,3 @@ theorem rankLoop {R m M N : ℕ} (P : Shelf) (unit u p k q : ℕ) (K : PolicyRow
     (sum_le_sum (s:=range m) (f:=fun i => W i * S i) (g:=fun _ => M*N)
       (fun i hi => Nat.mul_le_mul (boundW i (mem_range.mp hi)) (boundV z i (mem_range.mp hi))))
 
-#print axioms rankLoop

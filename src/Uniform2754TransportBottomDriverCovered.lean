@@ -43,6 +43,5 @@ theorem covered_bound (cover : Covered m pos sk policy fuel again fs f cap) :
   global_bound m pos sk policy fuel again fs f cap
     (rates_of_cover m pos sk policy fuel again fs f cap cover)
 
-#print axioms covered_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

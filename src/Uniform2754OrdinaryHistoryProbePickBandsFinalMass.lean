@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def finalMass (g : H → Status) (u : ℕ) (b : Fin 11) (m : Mask) (r : H → Run) :=
   (∏ j,Wide.fee u b.val (g j) (r j)) * History2754.coeff b (Choice.plain ∘ r) m
 
@@ -65,7 +64,6 @@ theorem finalUpper (b : Fin 11) (h : Well b.val g) (m : Mask) (u : ℕ) (r : H �
   rw [mul_zero]
   exact le_of_eq (Classical.byContradiction fun z => no (validRow b h m (onRow b h m z)))
 
-#print axioms finalUpper
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

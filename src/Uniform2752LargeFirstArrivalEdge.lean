@@ -161,8 +161,5 @@ theorem terminal_change {w : Path} {j i : ℕ} {y : Site}
   simp [bit,eq]
 
 end BoundaryFrame
-#print axioms BoundaryFrame.route_arrival
-#print axioms BoundaryFrame.near_arrival
-#print axioms BoundaryFrame.terminal_change
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

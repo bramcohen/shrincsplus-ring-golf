@@ -41,6 +41,5 @@ theorem covered_cells {q z u d : ℕ} (p : Tapes (Fin q)) (w : Path) (uu : Fin q
   rw [Wave.coverage_at _ _ _ _ _ ht,Wave.required]
   omega
 
-#print axioms covered_cells
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover

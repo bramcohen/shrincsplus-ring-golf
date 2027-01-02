@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance poolNormProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type}
 
@@ -46,7 +45,6 @@ theorem guardAverage (target : PhysicalRanks.Column → Path)
   intro B _
   simp only [guardMoment,div_pow]
   field_simp
-#print axioms guardAverage
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

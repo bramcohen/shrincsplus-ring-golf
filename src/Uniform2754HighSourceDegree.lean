@@ -38,7 +38,5 @@ theorem noExtra (P : Grid) (x : Grant) (b : x.B=0) (c : x.C=0)
   have u := (by decide : ∀ a ∈ terms, a.1+a.2.1 ≤ 3) z (List.mem_toFinset.mp m)
   simp only [term,b,c,zero_mul,add_zero]
   simp only [degreeThree,if_pos u]
-#print axioms degreeSafe
-#print axioms noExtra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

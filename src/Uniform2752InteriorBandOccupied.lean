@@ -17,6 +17,5 @@ theorem occupied_coverage {q z u d : ℕ} (p : Tapes (Fin q)) (w : Path) (uu : F
       ((Sieve.Later.Grid.occupied f p t).biUnion Sieve.Later.Grid.segment).card :=
   covered_cells p w uu v t ht ok un nD nO f hf vz book _ (Sieve.Later.Grid.loss f p t)
 
-#print axioms occupied_coverage
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover

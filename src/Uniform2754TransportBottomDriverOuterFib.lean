@@ -63,7 +63,6 @@ theorem draw_avg (law : ∀ e, (x e).dist = decodeLaw (dec e))
   funext e
   simp only [freshScenes,attach,Scene.supply,law]
   exact swap_draw _ _ (fun fib r => expectedValue (ST (dec e)) fun H => f ((e,fib),r,H))
-#print axioms draw_avg
 
 end Fresh
 end

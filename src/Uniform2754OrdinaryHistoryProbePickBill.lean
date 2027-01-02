@@ -55,7 +55,6 @@ theorem averagedCostReplay (k : Fin 3) (n : ℕ) (d : Fin 4) (C : RowCost (Fin n
     exact averagedUnused k n d V c m g r T A ne nx prior
   unfold Wide.History2754.Witness.maskedRaw
   rw [ignoreUnused]
-#print axioms averagedCostReplay
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

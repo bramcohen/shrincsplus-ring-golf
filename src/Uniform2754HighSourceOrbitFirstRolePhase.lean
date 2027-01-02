@@ -51,7 +51,6 @@ theorem pricedPhase {B : ℕ} {A : Family n} {D : Fin n → Option Spot}
   exact mul_le_mul_of_nonneg_left (jointPrice false v ha (stamp D)
     (fun i _ => freeze D vis time i) hj cut endTime) nn
 
-#print axioms pricedPhase
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

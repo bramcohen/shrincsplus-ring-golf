@@ -40,7 +40,6 @@ theorem oneSlot (e : Boundary) (time : n=t+1+layer e) (atSite : a.site n = paren
   obtain ⟨y,k,g⟩ := childTrace (s:=s+1) (n:=n) (x:=Sibling w s) ys (by omega) (by omega)
   rw [←p] at k
   exact oneSide lo low high (bornPair e time atSite le_rfl k) ⟨by omega,by simpa using g⟩
-#print axioms oneSlot
 end Tree
 end Seam
 end

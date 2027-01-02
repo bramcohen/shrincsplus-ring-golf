@@ -70,6 +70,5 @@ theorem changed_read {T U : Table} (ht : w.FromTable a u T)
     simp only [output,if_neg hs] at e
     cases o <;> exact Option.some.inj e
 
-#print axioms changed_read
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

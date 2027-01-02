@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def unitFee (v : Status) (r : Run) : ℚ :=
   if r=.dark then 1 else
   (if v.live then 1 else (1:ℚ)/4096) * (r.atom 1).copies / 16
@@ -54,7 +53,6 @@ theorem splitTransition (g : H → Status) (u : ℕ) (b : Fin 11) (m : Mask) (r 
   rw [transition,unitTransition,splitPayment,splitPayment]
   ring
 
-#print axioms splitTransition
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -65,7 +63,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def high (b : ℕ) : Status → ℕ
   | .released w _ _ _ => if b-w=2 then 2 else 0
@@ -105,8 +102,6 @@ theorem unitNonneg (g : H → Status) (b : Fin 11) (m : Mask) (r : H → Run) :
   exact mul_nonneg (div_nonneg (add_nonneg (pos 0 le_rfl) (pos 2 (by norm_num))) (by norm_num))
     (div_nonneg (sum_nonneg fun _ _ => nonnegAvg _) (by positivity))
 
-#print axioms topTicket
-#print axioms unitNonneg
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

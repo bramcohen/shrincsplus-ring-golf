@@ -51,4 +51,3 @@ theorem guard_eq (s : Setup) (n : Nat) (W : Occupancy) :
       (List.range (s.q-l+1)).all (fun i => guard s n W l i) := by
   simp only [limits,guards,guard,Flow.enough,dot_eq,sample_eq,fold_eq]
 
-#print axioms guard_eq

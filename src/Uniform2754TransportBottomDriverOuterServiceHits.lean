@@ -56,7 +56,6 @@ theorem output_le (z : Config) (y : z.Outcome) (h : z.actual U z.fuel y)
   · rename_i safe
     rw [if_pos (fun i h => mt (e i) (safe i h))]
   split <;> decide
-#print axioms output_le
 
 def row (p : Place) := family c ss d p (fun _ => U)
 theorem outputs_paid (p : Place) (y : (row c ss U d p).Outcome)
@@ -66,7 +65,6 @@ theorem outputs_paid (p : Place) (y : (row c ss U d p).Outcome)
   · exact serves c (ss p) p U d (panel c ss U d) rfl y h
   intro q hr
   exact found c ss U q p (located (ss p).m p q hr) y h
-#print axioms outputs_paid
 end Services
 end Joint
 end Outer

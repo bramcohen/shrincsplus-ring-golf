@@ -36,6 +36,4 @@ theorem mask_member (h : ℕ) (ivs : List (ℕ × ℕ)) (start i : ℕ)
       exact e.imp_right fun b => ⟨a,by simp,b⟩
     exact Or.inr ⟨iv,List.mem_cons_of_mem _ mem,bit⟩
 
-#print axioms popc_eq
-#print axioms mask_member
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

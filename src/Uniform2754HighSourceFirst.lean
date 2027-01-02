@@ -89,5 +89,4 @@ theorem replayEq (u q j : ℕ) :
   norm_num
   ring
 
-#print axioms replayEq
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

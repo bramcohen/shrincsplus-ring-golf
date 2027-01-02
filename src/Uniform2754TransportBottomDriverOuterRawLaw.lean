@@ -24,7 +24,6 @@ namespace Fresh
 open _root_.Alias29.Contest ShrincsGolf
 attribute [local irreducible] frame msg
 
-
 def joined (dec : BitVec 256 → Option Answer) : ProbComp Rows :=
   SF dec >>= fun fib => ST dec >>= fun H => pure (combined fib H)
 theorem real_ev {X : Type} {p q : ProbComp X} (e : 𝒮[p] = 𝒮[q]) (f : X → ℝ≥0∞) :
@@ -53,7 +52,6 @@ theorem raw_ev (dec : BitVec 256 → Option Answer) (f : Rows → ℚ) (nn : ∀
     expectedValue (joined dec) (fun g => ENNReal.ofReal (f g:ℝ)) =
       ENNReal.ofReal (umean Rows f:ℝ) :=
   raw_ev_at frames address (fun m r => frame_msg r m) dec f nn
-#print axioms raw_ev
 
 end Fresh
 end

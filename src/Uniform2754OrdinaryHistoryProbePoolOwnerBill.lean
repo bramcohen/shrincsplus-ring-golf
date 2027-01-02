@@ -22,7 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
 omit [Fintype H] [DecidableEq X] in
 theorem markedOwners (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val < u)
     (old : ∀ j,Paired.History p key w (S j) 7 (M j) (g j))
@@ -44,7 +43,6 @@ theorem markedOwners (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val < u)
     (fun j hj o _ _ hs hit => selectedGroup hu hw (old j) ((sl j).trans ((sz j).trans (sv j)))
       (selected j hj) o hs hit v0) i e di de j
 
-#print axioms markedOwners
 omit [Fintype H] [DecidableEq X] in
 def BidRow.owner {I : Type} (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val < u)
     (old : ∀ j,Paired.History p key w (S j) 7 (M j) (g j))
@@ -73,7 +71,6 @@ def BidRow.owner {I : Type} (v0 : Vector11) (hu : Width u) (hw : (w.site 0).val 
     (fun t x => markedOwners v0 hu hw old sv _nv sz nz sl mv mz mid next U B selected
       (o x).1 (o x).2 (di x) (de x) j t) mass major
 
-#print axioms BidRow.owner
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

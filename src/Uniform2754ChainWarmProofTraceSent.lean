@@ -56,4 +56,3 @@ theorem read (q : ℕ) (d : Fin 4) (s : Marked) :
       (lanes shelf (2^500) 16) (finalLane HistU16B8N1.catalogue (2^500)) s := by
   simp only [RoundedRates.terminal,eval,fine,pooling]
 
-#print axioms read

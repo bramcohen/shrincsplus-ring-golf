@@ -40,9 +40,6 @@ theorem cell_of_dp {B : Budget} {mode : DpMode} {T : Fin 44 → Fin 3 → Fin 28
   rw [splitCell]
   exact rowOfParts B T alloc directFits (projFits_of_dp bill) incFits j k i r
 
-#print axioms projected_le_dpBill
-#print axioms projFits_of_dp
-#print axioms cell_of_dp
 end Rows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

@@ -28,8 +28,6 @@ theorem centeredGone (a : ℕ) (A : WordMask) :
 theorem centeredKept (a : ℕ) (A : WordMask) :
     (D.centered a).rate A true = D.kept a A := by
   simp [centered,mergeRate,mixRate,window,kept,div_eq_mul_inv,mul_comm]
-#print axioms centeredGone
-#print axioms centeredKept
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

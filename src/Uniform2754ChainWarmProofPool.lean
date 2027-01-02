@@ -67,5 +67,3 @@ theorem positivePool {I G : Type} [DecidableEq G] [Fintype G]
     exact mul_le_mul_of_nonneg_left (mul_le_mul (x i hi hin) (y i hi hin) (h i hi)
       ((f i hi).trans (x i hi hin))) (k i hi)
 
-#print axioms noCarry
-#print axioms positivePool

@@ -159,9 +159,5 @@ theorem quoted {k : Fin 3} {q : ℕ} {J : Finset ℕ} (R : Rate) (cap : ℕ → 
 
 end Tariff
 
-#print axioms Tariff.price_le
-#print axioms Tariff.support_iff
-#print axioms Tariff.tape_feasible
-#print axioms Tariff.quoted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -57,6 +57,5 @@ theorem perStart (rate : Pattern → Fin n → ℚ) (mass : Pattern → ℚ)
   intro xs hx
   obtain ⟨d,pay⟩ := book xs hx
   exact (assigned n j i k r y w xs d).trans pay
-#print axioms perStart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

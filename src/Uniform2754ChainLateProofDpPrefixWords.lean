@@ -28,6 +28,5 @@ theorem prefix_evaluate {n : ℕ} {X Y : ℕ → Finset (Fin n)} (eq : ∀ u < t
   funext o
   simp only [evaluateSet,resultMasks,deadList,w,m]
 
-#print axioms prefix_evaluate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

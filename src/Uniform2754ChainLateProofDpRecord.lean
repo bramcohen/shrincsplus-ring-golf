@@ -55,7 +55,5 @@ theorem current_bit (sub : ∀ t, extra t → active t) :
   · rintro ⟨t,lo,hi,e⟩
     exact ⟨t,hi,by omega,.inr ⟨lo,e⟩,by omega⟩
 
-#print axioms older_bit
-#print axioms current_bit
 end CensusDp
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

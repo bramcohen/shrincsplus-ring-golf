@@ -53,6 +53,5 @@ theorem isolate_first (is : List (Unit ⊕ I)) (nd : is.Nodup) (all : is.toFinse
       sum_image (Function.Injective.injOn Sum.inr_injective)]
     rfl
 
-#print axioms isolate_first
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

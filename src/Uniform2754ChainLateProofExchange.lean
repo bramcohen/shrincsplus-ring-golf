@@ -47,7 +47,6 @@ theorem rankCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
         tally k hn hj p (rerank k x z.2) (rerankBucket k y z)))) := by
   rw [reprice,averageRanks k (tally k hn hj p)]
 
-#print axioms rankCensus
 theorem rankedTally (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
     (x : Ticket) (y : Bucket n) (T : Finset (Fin n → ℕ))
     (M : (Fin n → ℕ) → Fin 11 → Finset Mask) (price mass : (Fin n → ℕ) → ℚ)
@@ -95,6 +94,5 @@ theorem rankedTally (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
     rw [avgTimes]
     exact mul_le_mul_of_nonneg_left ((up (M r)).trans (paid r hr q v e)) (nn r hr)
 
-#print axioms rankedTally
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

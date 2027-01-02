@@ -42,6 +42,5 @@ theorem physical_transport (I : Finset Slot) (y : ι) (upper : ι → ℚ)
     unfold relative Target.relative
     omega)
 
-#print axioms physical_transport
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

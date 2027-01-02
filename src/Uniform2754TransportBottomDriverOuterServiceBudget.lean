@@ -69,7 +69,6 @@ theorem both (n : ℕ) (x : ℚ) (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi : x
   simp only [process,stage]
   rw [← Fin.sum_univ_eq_sum_range]
   simp only [paid,dif_pos (Fin.isLt _),le_refl]
-#print axioms both
 end Services
 end Joint
 end Outer

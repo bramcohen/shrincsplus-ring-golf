@@ -41,6 +41,5 @@ theorem projectedCoreBound (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
   rw [←coreMean k F]
   exact mul_le_mul_of_nonneg_left (avgMono fun x => avgMono fun y => bound x y) (Load.capPos _)
 
-#print axioms projectedCoreBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

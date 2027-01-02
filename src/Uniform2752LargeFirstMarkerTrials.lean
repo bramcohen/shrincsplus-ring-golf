@@ -61,7 +61,5 @@ theorem named_trials (n c : ℕ) (i : Fin xs.length) (l : Fin q) :
   rintro ⟨marks,tag⟩ j
   exact ⟨marks j,fun h => (congrArg e h).trans (tag i rfl)⟩
 
-#print axioms route_trials
-#print axioms named_trials
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

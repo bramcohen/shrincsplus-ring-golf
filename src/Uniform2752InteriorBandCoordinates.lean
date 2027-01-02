@@ -40,6 +40,5 @@ theorem address_check (h : Ends u q p guard) (hq : q ≤ 28)
   simp only [continuation,Inputs.responseAt,entry s live,Inputs.first_vector p h.blocks,component]
   exact le_rfl
 
-#print axioms address_check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

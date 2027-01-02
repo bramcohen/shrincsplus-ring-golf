@@ -56,7 +56,6 @@ theorem carry (lo : 36 ≤ t) (h : reached R w t U)
   exact keepStep U X _ _ (by omega) q (fun ys hy => by
     rw [(memWords _ _).mp (Seam.Tree.selected hx hy)]
     omega)
-#print axioms carry
 end Rim
 end Seam
 end

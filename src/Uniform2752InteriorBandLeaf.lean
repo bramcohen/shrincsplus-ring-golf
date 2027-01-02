@@ -31,6 +31,5 @@ theorem leaf {X : Type} (w : X → ℕ) (d : ℕ) (S B : Finset X)
   refine clipped w d S left pos enough _ fun J hJ => le_trans ?_ (covers J hJ).2
   simpa only [Nat.cast_pow] using rounded (mass w d J) u (left^d) hu (pow_pos pos _)
 
-#print axioms leaf
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

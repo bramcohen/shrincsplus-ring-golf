@@ -67,7 +67,5 @@ theorem joint {p : (D → Label) → Ω → Prop} (h : Invariant E p) (wt : Ω �
   have hn : rest p wt x ≠ 0 := right_ne_zero_of_mul hp.ne'
   rw [mul_div_mul_right _ _ hn,prod_div_distrib]
   rfl
-#print axioms all_moves
-#print axioms joint
 end
 end Uniform2754.Menu.Transport

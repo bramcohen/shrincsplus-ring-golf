@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -81,6 +80,5 @@ theorem local_add (small : Menu.c ≤ x) (n : ℕ) :
   unfold Stopped.cost
   rw [pow_succ,Nat.cast_add,Nat.cast_one]
   linear_combination (1-(1-(x-floorQ))^n) * h1 + (1-(x-floorQ))^n * h2
-#print axioms local_add
 end
 end Uniform2754.Compiler.Tape

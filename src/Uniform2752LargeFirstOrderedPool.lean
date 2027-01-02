@@ -133,8 +133,5 @@ theorem ordered_pool {q : ℕ} {I : Type} (p : Tariff) (k : Fin 3) (j : ℕ) (t 
   exact p.direction_charge k j t r (v i) n c (labels i) (counts i hi) (fits i hi)
 
 end Tariff
-#print axioms Rank.eval_permute
-#print axioms Tariff.reorder_sum
-#print axioms Tariff.ordered_pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

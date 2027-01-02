@@ -41,7 +41,5 @@ theorem trailPositive (T : Table) (ok : good T) (L : List Rolling.Step) (z : Cen
     rw [trailCost]
     exact mul_nonneg (edgePositive _ _ _) (ih _ _)
 
-#print axioms trailSum
-#print axioms trailPositive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

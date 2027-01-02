@@ -61,6 +61,5 @@ theorem targetSupport (early : i<8) (lo : 8≤v.t) (hi : v.t≤44) (good : targe
   · have g : ¬survivor k y x := w.2.1
     simp [charge,no,Masks.ind,w,g]
   by_cases z : survivor k y x <;> by_cases e : signature k i y x=key <;> simp [charge,silentFee,no,Masks.ind,w,z,e]
-#print axioms targetSupport
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

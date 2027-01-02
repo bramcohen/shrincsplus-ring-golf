@@ -80,8 +80,6 @@ theorem unknownLe {u b : ℕ} (hu : Width u) (hb : b < 11)
   exact (h F pos x y).trans (fillMono (freshNN u b) (freshLe hu hb)
     (by simp [warmLe,warmLe.trans fullLe]) lo hi F pos x y)
 
-#print axioms unknownLe
-
 theorem ageTwoLe {u b : ℕ} (hu : Width u) (hb : b < 11)
     (c v L r : ℕ) (lo : c ≤ r) (hi : r ≤ L) :
     Below (Fine.group 3 v c ++ List.replicate (L-c) (fresh u b))
@@ -103,6 +101,5 @@ theorem ageTwoLe {u b : ℕ} (hu : Width u) (hb : b < 11)
   exact (h F pos x y).trans (fillMono (freshNN u b) (freshLe hu hb)
     (by simp [warmLe]) lo hi F pos x y)
 
-#print axioms ageTwoLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

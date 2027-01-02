@@ -59,8 +59,6 @@ theorem traceLast (xs : List Bool) (b : Bool) (ys : List Bool) (t : ℕ) (x : Si
     rw [show x.val*(2^xs.length*2)+(c.toNat*2^xs.length+ordinal xs) =
       (2*x.val+c.toNat)*2^xs.length+ordinal xs by ring]
     simp only [Nat.add_mod,Nat.mul_mod,Nat.mod_mod]
-#print axioms sameOrdinal
-#print axioms traceLast
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

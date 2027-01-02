@@ -80,7 +80,6 @@ theorem service {q : Probe} (g : report (entire w) a c=some r)
     · exact side h
     · exact side h
     exact guardInside f k lo hi h
-#print axioms service
 end Rim
 end Seam
 end

@@ -71,7 +71,6 @@ theorem factor (x : D → Label) (a : Cell → Answer)
   unfold prior
   rw [← List.prod_toFinset (fun i => mass (x i)) (Finset.nodup_toList univ),Finset.toList_toFinset]
 
-#print axioms factor
 end Prefix
 end
 end Uniform2754.Menu.Transport

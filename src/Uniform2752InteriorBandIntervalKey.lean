@@ -39,5 +39,4 @@ theorem unique {p q : Key} (hp : valid p) (hq : valid q) (e : kind p = kind q)
 theorem size {p : Key} (hp : valid p) : start (kind p) (index p) + width (kind p) ≤ 256 :=
   (coordinates p.1 p.2 hp).2.2.2.le.trans (min_le_left _ _)
 
-#print axioms unique
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

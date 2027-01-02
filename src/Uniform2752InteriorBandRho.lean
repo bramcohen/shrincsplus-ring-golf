@@ -41,6 +41,4 @@ theorem ten (eq : 10 = i+d+2) (lo : 0 < x) (hi : x < size i)
   unfold same at e
   omega
 
-#print axioms ratio
-#print axioms ten
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

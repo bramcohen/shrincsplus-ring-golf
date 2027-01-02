@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Reentry.Partial Reentry.Partial.Flex Paired
 variable {X H I : Type} {p : X → Path} {w : Path} {q : Vector11}
 
@@ -74,9 +73,6 @@ theorem common (L : List (BidRow I p w q)) (t : SampleIndex) :
   rw [List.map_map]
   rfl
 
-#print axioms ofBox
-#print axioms ready
-#print axioms common
 end BidRow
 end Seam.Pool
 end

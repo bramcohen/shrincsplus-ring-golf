@@ -62,7 +62,6 @@ theorem from_calls (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p)
   intro r hr
   obtain ⟨ref,all⟩ := traces r hr
   exact ⟨ref.history n,fun p hp y h => Run.same (all p hp y h)⟩
-#print axioms from_calls
 end Adaptive
 end Joint
 end Outer

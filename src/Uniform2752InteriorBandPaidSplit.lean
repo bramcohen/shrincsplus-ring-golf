@@ -89,5 +89,4 @@ theorem paid_split (hu : 0 < K.weight) (c0 : ∀ m ⊆ U, 0 ≤ c m)
     exact paid m hm sz J v hj fun T => Loop.follow K q _ T Ks left r D.card
       (not_or.mp stop).1 (not_or.mp stop).2 large (le_min limit room) early emit
 
-#print axioms paid_split
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

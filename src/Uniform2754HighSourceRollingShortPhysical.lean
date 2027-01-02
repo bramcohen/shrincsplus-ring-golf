@@ -48,7 +48,6 @@ theorem physicalSmall (short : ∀ t,(S t).card≤37) (need : ∀ t,∀ q ∈ S 
   apply le_trans (mul_le_mul_of_nonneg_left
     (price v (ranks t) (S t) (c t) (j t) (need t) low (C t) (special t :: L t)) (pos t))
   simp only [mul_sum,mul_assoc,le_refl]
-#print axioms physicalSmall
 end Center
 end Seam
 end

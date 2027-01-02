@@ -124,8 +124,6 @@ theorem coarseEnd (hu : Width u) (h : Accounts u q A D) (hx : Sound x q) (W : Li
   · exact sum_nonneg fun _ _ => mul_nonneg (peakNN ..) (le_max_left ..)
   exact le_rfl
 
-#print axioms coarseEnd
-
 /-- Maximize over the split, retaining the exact two tag lanes. -/
 def majorant (A : PairCharges) (p l n j : ℕ) :=
   peak n fun t => A (index p) ∅ l n t j false + A (index p) ∅ l n t j true
@@ -174,4 +172,3 @@ theorem canonicalReady (hu : Width u) (h : Accounts u q A D) :
     simp only [canonical,fine,RowPlan.step,RowPlan.read]
     exact le_rfl
 
-#print axioms canonicalReady

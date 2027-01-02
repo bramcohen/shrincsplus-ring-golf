@@ -61,7 +61,6 @@ theorem freqCap (h : Law p w U A)
   rw [card_product,card_singleton,mul_one] at b
   exact (Nat.cast_le.mpr b).trans (columnCap h front r.2.2 r.2.1
     (filter_subset _ _) (fun x hx => (mem_filter.mp hx).2))
-#print axioms freqCap
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

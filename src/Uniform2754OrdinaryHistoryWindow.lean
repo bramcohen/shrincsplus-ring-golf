@@ -63,7 +63,5 @@ theorem demandWindow (h : f.atSite 0 (w.site t) 1)
   rw [q,show l=t+d by omega,←Nat.add_assoc]
   exact pairWindow h o d
 
-#print axioms anchor
-#print axioms demandWindow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

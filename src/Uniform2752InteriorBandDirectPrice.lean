@@ -46,6 +46,4 @@ theorem endpoint_cap : ∀ n ∈ Icc 12 16, ∀ x ∈ donors,
     (near x → raw n x * base x * 63 ≤ ((2^(17-n)-1) * 7) * divisor x) := by
   decide +kernel
 
-#print axioms price_le
-#print axioms endpoint_cap
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

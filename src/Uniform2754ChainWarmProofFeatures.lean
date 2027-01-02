@@ -45,8 +45,6 @@ theorem terminalCell (B : Raw) (q : ℕ) (d : Fin 4) (count lim : ℕ)
         (B.F q d count m b.high) (B.G q (lateClass w lim) w b.high s) i :=
   fusedEq .. 
 
-#print axioms terminalCell
-
 theorem smallCell (B : Raw) {q : ℕ} (hq : q ≤ 12) (d : Fin 4) (count lim : ℕ)
     (m w : Mask) (b : Region) (s r i : ℕ) (hb : b ≠ .short) :
     ((B.expand.P q d count m b r) * (B.expand.T q d lim w b s r)).coeff i = 0 := by
@@ -70,8 +68,6 @@ theorem smallCell (B : Raw) {q : ℕ} (hq : q ≤ 12) (d : Fin 4) (count lim : �
       simp [rightWeight,Region.right,show ¬12<u by omega]
     simp [e v (by omega)]
 
-#print axioms smallCell
-
 /-- For a small load there is only one nonzero region, and no cap on late activations. -/
 theorem smallRough (B : Raw) {q : ℕ} (hq : q ≤ 12) (d : Fin 4)
     (count v n j : ℕ) (h : v+n ≤ 5) (m w : Mask) :
@@ -90,4 +86,3 @@ theorem smallRough (B : Raw) {q : ℕ} (hq : q ≤ 12) (d : Fin 4)
   intro b _ hb
   simp only [smallCell B hq d count (v+n) m w b _ _ _ hb, abs_zero,zero_mul,sum_const_zero]
 
-#print axioms smallRough

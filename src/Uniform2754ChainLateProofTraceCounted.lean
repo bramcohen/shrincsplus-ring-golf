@@ -55,8 +55,6 @@ theorem counted_last (plan : admissibleStops k x y a r) {l : ℕ} (lo : l ≤ j)
     omega
   exact ((afterDirect plan (Fin.last j) lo).trans (by simp [empty])).symm
 
-#print axioms counted_step
-#print axioms counted_last
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

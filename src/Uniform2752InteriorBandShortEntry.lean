@@ -43,7 +43,5 @@ theorem short_entry {S : Finset Arc} (h : Large.Profile.Valid S)
   simp [len,gap_eq h]
   exact or_iff_not_imp_left.mpr fun e empty => keep (not_not.mp e) (card_eq_zero.mpr empty)
 
-#print axioms short_entry
-#print axioms menu_entry
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

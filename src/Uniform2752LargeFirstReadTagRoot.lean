@@ -68,6 +68,5 @@ theorem tag_root (U : Finset ℕ) (apart : j ∉ U)
     (fun y n => (fee y * ∏ i, w i (n i)) *
       cappedDirect E b v.edge R (first y ∪ univ.biUnion (fun i => site i (n i)))) term
 
-#print axioms tag_root
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -167,9 +167,5 @@ theorem cells_two (f : FrameOf) (p : Tapes H) (t : ℕ) (hj : Joined p (46 - t) 
   norm_num at c
   linarith
 
-#print axioms desc_frame
-#print axioms cells_bound
-#print axioms resid_two
-#print axioms cells_two
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

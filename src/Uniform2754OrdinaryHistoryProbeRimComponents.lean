@@ -53,7 +53,6 @@ theorem splitSum (lo : 36 ≤ t) (g : StampKey w → ℚ) :
       omega
     exact (childSide lo b).1.ne q.symm
   rw [components _ lo,sum_union e,sum_union (disjointNext lo),sum_union (disjointOut lo)]
-#print axioms splitSum
 end Rim
 end Seam
 end

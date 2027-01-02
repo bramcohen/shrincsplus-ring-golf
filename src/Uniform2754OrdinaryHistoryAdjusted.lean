@@ -44,6 +44,5 @@ theorem adjustedRoster (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
   dsimp only
   omega
 
-#print axioms adjustedRoster
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

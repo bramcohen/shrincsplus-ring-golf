@@ -62,8 +62,6 @@ theorem restrict_ticket {d : Fin j} {act : Action n} (hj : j < 44) (u : Ranks (F
   intro i
   exact restrict_stable k Y _ _ _ act all fresh i _ _ (h i) (fun l hl => (pref i l hl).symm)
 
-#print axioms restrict_hit
-#print axioms restrict_ticket
 end Ranked
 end StopCover
 end

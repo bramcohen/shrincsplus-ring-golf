@@ -59,7 +59,6 @@ theorem all_paid (b R : Table) (k : Mask)
   apply RootGame.mono
   intro t
   exact recover A (loss c ss t b) (fun T => ∑ i, price c ss t b T i) (charge R c ss t b k)
-#print axioms all_paid
 end Services
 end Joint
 end Outer

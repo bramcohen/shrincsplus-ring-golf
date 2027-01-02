@@ -46,6 +46,4 @@ theorem exactTail (K : Consts) (T : TailIn)
   have e := Nat.mod_eq_zero_of_dvd h
   unfold tailDiv at e
   simp only [e,BEq.rfl,Bool.or_true]
-#print axioms exactTail
-#print axioms tailDivides
 end Uniform2752InteriorBandCore.Exact

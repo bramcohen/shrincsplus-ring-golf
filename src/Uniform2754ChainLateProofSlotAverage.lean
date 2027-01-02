@@ -79,8 +79,6 @@ theorem ordered_sum (S E : Finset (Fin n)) {cap : ℕ} (bound : (S ∩ E).card �
   · exact hb.trans ab
   · exact hb
 
-#print axioms uncounted_sum
-#print axioms ordered_sum
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

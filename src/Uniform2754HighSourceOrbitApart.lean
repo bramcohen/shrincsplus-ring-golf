@@ -80,7 +80,5 @@ theorem shortDistance (h : leave (a.site j) (w.site j)) (d : ℕ) (small : d≤7
     rw [Path.follows,Path.follows]
     exact rise h _ _
   exact distance z d (by interval_cases d <;> decide)
-#print axioms shortDistance
-#print axioms noPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

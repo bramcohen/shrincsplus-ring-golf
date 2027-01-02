@@ -41,7 +41,5 @@ theorem calendar {e : Weights} {i : Fin 3} {b : Fin 4} {x : Stop}
     refine ⟨?_,?_,role⟩
     · split_ifs at m <;> omega
     split_ifs at m ⊢ <;> omega
-#print axioms arrange
-#print axioms calendar
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

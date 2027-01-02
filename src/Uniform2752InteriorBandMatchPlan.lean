@@ -84,8 +84,6 @@ theorem inject : Set.InjOn s.config s.heads.powerset := by
   ext y
   rw [← s.used (mem_powerset.mp ha),← s.used (mem_powerset.mp hb),eq]
 
-#print axioms inject
-#print axioms valid
 end Sources
 end Plan
 end

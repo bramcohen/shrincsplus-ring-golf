@@ -58,7 +58,6 @@ theorem active_loss (s : Tape n → ℚ) (nn : ∀ t, 0 ≤ s t)
     rw [if_pos (h z e)]
   split <;> decide
 
-#print axioms active_loss
 end Tape
 end
 end Uniform2754.Compiler

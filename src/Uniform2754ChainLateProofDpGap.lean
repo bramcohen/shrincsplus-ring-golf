@@ -60,8 +60,6 @@ theorem tracked_survivors (plan : admissibleStops k x y a r) (t : ℕ)
   have seen := next_iff.mp (mem_filter.mp h.2).2.1
   exact (mem_union.mp seen).resolve_right (disjoint_left.mp (tracked_away plan t valid) h.1)
 
-#print axioms restart_gap
-#print axioms tracked_survivors
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance avgProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {r : Routing J} {d : Targets J}
 
@@ -47,7 +46,6 @@ theorem pooledTarget (a : Aligned d v r) (tot : ∑ j,v j=1) (n h : ℕ) (size :
   rw [fullWeight,←u.1,←u.2,Rim.numerator,scale,div_pow]
   ring
 
-#print axioms pooledTarget
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -108,6 +108,5 @@ theorem jointTally (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
     unfold f
     rw [avgTimes,jointCharge,dif_pos hr]
     exact mul_le_mul_of_nonneg_left (jointRank hj hr) (chargedEnd hr).1
-#print axioms jointTally
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

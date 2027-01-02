@@ -53,5 +53,3 @@ theorem fastWitness (i : Fin 28) (h : 3 ≤ i.val+1) (K : Fin 3 → Forward.Poli
   rw [viaEq] at le
   exact ⟨_,le.trans ((extent i (delivered i K) g carry (endpointCost i) hf hw (2^192)).trans bounded)⟩
 
-#print axioms validated
-#print axioms fastWitness

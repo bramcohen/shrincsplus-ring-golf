@@ -17,7 +17,6 @@ open Paired Wide.History2754.Witness
 variable (q z : ℕ) (r : H → Choice) (b : H → Run) (m : Paired.Mask) (U : Finset H)
   (k : Fin 4) (x : Row H 8) (rule : Rules) (n : ℕ)
 
-
 variable {D : Type} [Fintype D] (lateRule : Rules) (fuel : ℕ)
   (ds : List (Fin 4)) (nodup : ds.Nodup) (f : Job D H)
 
@@ -44,7 +43,6 @@ theorem actualMenus :
   simp_rw [(fineOK q z b x lateRule fuel).linear]
   all_goals rfl
 
-#print axioms actualMenus
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

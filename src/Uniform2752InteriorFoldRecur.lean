@@ -241,13 +241,5 @@ theorem quot_check {x d z : ℕ} (hd : 0 < d) (h : x ≤ d * z) : (x : ℚ) / d 
   have : (x : ℚ) ≤ d * z := by exact_mod_cast h
   linarith
 
-#print axioms V_eq_path
-#print axioms E_eq_mark
-#print axioms upper
-#print axioms entry_bound
-#print axioms admit_unique
-#print axioms grouped_check
-#print axioms quot_check
-
 end
 end InteriorFoldRecur

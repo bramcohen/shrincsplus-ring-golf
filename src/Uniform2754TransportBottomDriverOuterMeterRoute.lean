@@ -64,7 +64,6 @@ theorem runs (i : ℕ) :
     unfold snapshot at ih ⊢
     rw [Run.next,Run.next,ih]
     exact Run.next_eq _ _ _ _ _ (aligned_at c ss U d f δ r H z tt route _ _ _)
-#print axioms runs
 end Services
 end Joint
 end Outer

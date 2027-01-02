@@ -64,8 +64,6 @@ theorem tagCenter (w : Path) (b : Center.Word) (c : PhysicalRanks.Column) (j : J
   | later t ys =>
     exact ⟨fun m => ⟨h.1,h.2.1,List.length_replicate ..,Or.inl (centerDirect ranks k m)⟩,
       fun m => ⟨h.1,h.2.1,h.2.2,Or.inl (centerDirect ranks k m)⟩⟩
-#print axioms tagPrimary
-#print axioms tagCenter
 end Rim
 end Seam
 end

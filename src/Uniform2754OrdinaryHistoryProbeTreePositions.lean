@@ -47,7 +47,6 @@ theorem positions (w : Path) (lo : 36≤t) :
     (sitesOf w lo).card + (45-t+1) = 2^(45-t) := by
   rw [sitesOf,card_image_of_injective _ (positionInj _ _),card_univ,Fintype.card_coe,layerCount]
 
-#print axioms positions
 end Tree
 end Seam
 end

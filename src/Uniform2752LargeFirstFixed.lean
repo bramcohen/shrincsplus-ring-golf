@@ -62,6 +62,5 @@ theorem split_value (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) :
   rw [recorded_peak k a r j h.2.1]
   exact h.2.2
 
-#print axioms split_value
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

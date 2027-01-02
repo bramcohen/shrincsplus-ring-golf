@@ -40,8 +40,6 @@ theorem small_onto (y : Bundle P) : Function.Surjective (smallIndex y) := by
   intro i
   exact ⟨Fin.cast List.length_ofFn i,Fin.ext rfl⟩
 
-#print axioms largeIndex_get
-#print axioms small_get
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

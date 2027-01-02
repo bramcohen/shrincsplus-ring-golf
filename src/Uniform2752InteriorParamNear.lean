@@ -66,9 +66,5 @@ theorem endpointUnique (e : interiorD k q a r) {x y : Arc}
   have valid := firstProfile (deepDate_spec k a r e).2.2
   exact Profile.alone valid.1 valid.2.1 (.inr rfl) hx hy a1 a2
 
-#print axioms turnCases
-#print axioms sharedSlot
-#print axioms endpointCoord
-#print axioms endpointUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

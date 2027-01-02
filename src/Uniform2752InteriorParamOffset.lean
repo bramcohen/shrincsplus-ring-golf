@@ -93,9 +93,5 @@ theorem supportedOffset (nz : S.family.mass x a r ≠ 0)
   · exact (paid rfl).elim
 
 end Source
-#print axioms activeMask
-#print axioms located
-#print axioms Source.paidOrder
-#print axioms Source.supportedOffset
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

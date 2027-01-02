@@ -42,6 +42,5 @@ theorem source_wrapped (decode : Query → Option (Salt × Message)) :
   funext es q v
   unfold aux
   cases decode q <;> rfl
-#print axioms source_wrapped
 end
 end Uniform2754.Compiler.Tape

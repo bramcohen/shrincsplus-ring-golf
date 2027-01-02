@@ -26,8 +26,6 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
-
 variable [DecidableEq J] (j0 : J)
 variable {X T : Type} [DecidableEq N] [Fintype T] {p : X → Path}
 
@@ -62,7 +60,6 @@ theorem rateEq (tot : ∑ i,v i=1) (r : ℚ)
     mul_left_comm]
   rfl
 
-#print axioms rateEq
 end Rim
 end Seam
 end

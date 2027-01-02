@@ -55,6 +55,5 @@ theorem physical_bill (h : Cert K P I v) (pos : Positive K I) (shape : P.shape.l
   rw [active_lag lo hi lt mt flag]
   exact bound j hj
 
-#print axioms physical_bill
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

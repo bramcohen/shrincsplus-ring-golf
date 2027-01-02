@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment
 variable {D E G : Type} [Fintype D] [Fintype E] [Fintype G]
 theorem untouched (y : Named D E G r b) (j : H) (outside : j ∉ eligibleLate b) :
@@ -50,7 +48,6 @@ theorem centerBox (y : Named D E G r b) (j : H) (outside : j ∉ eligibleLate b)
   rw [Wide.pairBox,mem_filter,base]
   simp [Assignment.both,remote _ _ _ u,remote _ _ _ v]
 
-#print axioms centerBox
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

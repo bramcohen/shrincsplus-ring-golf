@@ -107,8 +107,5 @@ theorem cost_total (x : Site) (c h : ℕ) :
   ring
 
 end UnionLaw
-#print axioms Refresh.two_groups
-#print axioms UnionLaw.offsetCost_nonneg
-#print axioms UnionLaw.cost_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

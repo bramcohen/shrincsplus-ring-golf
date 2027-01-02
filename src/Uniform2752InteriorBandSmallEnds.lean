@@ -51,6 +51,5 @@ theorem lower {G B : Finset ℤ} (h : Aligned G) (O : Finset Marker) (sub : B �
   rw [← Nat.cast_sum]
   exact Nat.cast_le.mpr (by omega)
 
-#print axioms lower
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

@@ -36,6 +36,5 @@ theorem mixed_limit (left right : List (Root X)) (v : Root X)
     (prod_le_prod (fun x _ => (hc x).trans (finalBase_ge right c x)) (fun x _ => price x))
     (mul_nonneg (mul_nonneg (mass_nonneg left) v.hh) (mass_nonneg right))
 
-#print axioms mixed_limit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

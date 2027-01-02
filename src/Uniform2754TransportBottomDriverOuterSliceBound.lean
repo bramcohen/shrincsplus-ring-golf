@@ -68,7 +68,6 @@ theorem slice_bound (law : ∀ e, (x e).dist = decodeLaw (dec e))
   split
   · exact le_rfl
   exact bot_le
-#print axioms slice_bound
 
 end Fresh
 end

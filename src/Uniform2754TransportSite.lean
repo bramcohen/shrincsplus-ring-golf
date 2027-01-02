@@ -65,6 +65,4 @@ theorem pair_prefix (q : Queue Quarter Quarter) (h : q.Reach)
   exact Prod.ext ((l.renamed (by decide) hx (hl _ a.1) (hl _ b.1)).mp (congrArg Prod.fst he))
     ((r.renamed (by decide) hy (hr _ a.2) (hr _ b.2)).mp (congrArg Prod.snd he))
 
-#print axioms pair_prefix
-#print axioms Chain.site
 end Uniform2754.Menu.Transport

@@ -48,6 +48,5 @@ theorem joint_placed (T : ℕ → Terms) (early : j < 36) (en : Enumerated xs)
   intro i hi
   exact (facts i.1 i.2.1 i.2.2 hi).1.2.1.2.2
 
-#print axioms joint_placed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -36,7 +36,6 @@ theorem firstBlock :
 theorem secondBlock :
     (∑ t ∈ Ico 40 44,(2^(45-t) - (45-t+1) + (45-t):ℕ)) = 56 := by decide +kernel
 
-#print axioms priceInterior
 end Tree
 end Seam
 end

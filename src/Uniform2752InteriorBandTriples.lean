@@ -50,5 +50,4 @@ theorem triple_iff {xs : List Arc} (h : Enumerated xs) :
   obtain ⟨x,y,z,rfl⟩ := List.length_eq_three.mp len
   exact full_three h fun n hn => full n (mem_range.mpr hn)
 
-#print axioms triple_iff
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

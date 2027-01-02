@@ -52,6 +52,4 @@ theorem value_nn (hr : ∀ t d v, 0 ≤ rate t d v) (hp : ∀ l r t b, 0 ≤ pri
   | zero => exact final_nn _ _ _ _ _ hp h
   | succ u ih => exact step_nn _ _ _ _ _ hr hp ih
 
-#print axioms value_nn
-#print axioms value_next
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

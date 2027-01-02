@@ -58,8 +58,6 @@ theorem applyBound (a : Row p w) (f : Word → ℚ) (low : ∀ i,0 ≤ f i) :
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (wordBound a b) (low b))
   rw [←nsmul_eq_mul,←sum_const]
   exact le_of_eq (sum_congr rfl fun x hx => congrArg f (mem_filter.mp hx).2)
-#print axioms brightEq
-#print axioms applyBound
 end Center
 end Seam
 end

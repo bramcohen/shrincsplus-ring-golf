@@ -58,7 +58,5 @@ theorem advance {old new : Pair} {prior fresh : Allowance} {x y : ℚ}
     old.eval x y + new.eval l r ≤ prior.eval x y + fresh.eval l r :=
   ⟨add_le_add (h.eval hl hr) (k.eval hl hr),add_le_add (h.eval hx hy) (k.eval hl hr)⟩
 
-#print axioms fits_iff
-#print axioms advance
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

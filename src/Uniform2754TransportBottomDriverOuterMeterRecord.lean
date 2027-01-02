@@ -59,7 +59,6 @@ def trial (b : x.Record g r h) : Trial Q x.applyAt g r h where
     rcases b.active R k with idle|paid
     · exact Or.inl idle
     exact Or.inr ⟨x.select R k, x.uniform R k,x.exact_mask g r h R k,paid⟩
-#print axioms trial
 end Dispatch
 end Services
 end Joint

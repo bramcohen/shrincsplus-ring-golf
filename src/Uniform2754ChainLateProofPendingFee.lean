@@ -42,8 +42,6 @@ theorem pendingJoins
   exact (faceCenter (k:=k) (x:=x) (y:=y) (j:=t) (r:=t+2) lo hi site).trans
     (test _ _ _ _)
 
-#print axioms pendingFee
-#print axioms pendingJoins
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

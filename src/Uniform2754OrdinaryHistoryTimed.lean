@@ -41,7 +41,5 @@ theorem timedStart {b i j z : ℕ} (hu : Width u) (old : Paired.History p key w 
     obtain ⟨_,_,hi,hr,_⟩ := old.2
     exact timedBound _ _ _ _ _ _ hi hr.1 (by omega)
 
-#print axioms timedBound
-#print axioms timedStart
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

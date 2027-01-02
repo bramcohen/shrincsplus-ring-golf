@@ -47,7 +47,6 @@ theorem sampleMass (v : Vector11 → ℚ) (tot : ∑ j,v j=1) :
   rw [Fintype.sum_prod_type]
   simp only [←mul_sum, independentMass v tot,mul_one,samplesSum]
 
-#print axioms sampleMass
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

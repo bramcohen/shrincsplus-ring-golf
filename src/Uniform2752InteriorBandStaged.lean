@@ -64,7 +64,5 @@ theorem ranked_bound {Λ : Type} [Fintype Λ] {H H' : Slot → ℚ}
     (fun cv hc => number _ (mem_filter.mp hc).2.1.1)
     (fun cv hc => cap _ (mem_filter.mp hc).2.1.1) (pay c ok)
 
-#print axioms split_budget
-#print axioms ranked_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.BandSites.Layout.Bill

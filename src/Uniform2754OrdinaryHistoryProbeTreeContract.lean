@@ -49,7 +49,6 @@ theorem contraction (tot : ∑ i,v i=1) (w : Path) (r : ℕ)
     apply sum_congr rfl
     exact fun u hu => isolate v ranks w lo hi _ _ (by intro ys;simp [other]) u hu
   rw [←sum_sdiff (subset_univ (sitesOf w lo)),h,sub_add_eq_sub_sub]
-#print axioms contraction
 end Tree
 end Seam
 end

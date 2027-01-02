@@ -72,8 +72,5 @@ theorem terminal_bit (block : t/4 = b.val) (hi : t ≤ j) (endAt : t%4 = 3 ∨ t
   simp only [lastDateMask,localDates,mem_filter,mem_univ,true_and]
   omega
 
-#print axioms unroll_block
-#print axioms required_bit
-#print axioms terminal_bit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

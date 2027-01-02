@@ -122,8 +122,5 @@ theorem rank_average (k : Fin 3) (a : Bucket q) (r : Ticket)
 
 end Refresh
 
-#print axioms Refresh.exchange
-#print axioms Refresh.grouped
-#print axioms Refresh.rank_average
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

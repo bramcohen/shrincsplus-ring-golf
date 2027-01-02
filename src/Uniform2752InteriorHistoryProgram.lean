@@ -72,9 +72,6 @@ theorem program_checked {u q : ℕ} {G : ℕ → ℕ → ℚ} {w : ℕ → State
     subst s
     simp [addr,program,start]
 
-#print axioms initial_mass
-#print axioms terminal_bound
-#print axioms program_checked
 end
 
 /-! One handoff multiplier for a whole trace, independent of how many
@@ -139,10 +136,6 @@ theorem scaled_bound (a : Program State) (hr : 0 < r)
   rw [mul_comm r]
   exact (div_le_iff₀ hr).mp h
 
-#print axioms path_scaled
-#print axioms charge_scaled
-#print axioms mixture_scaled
-#print axioms scaled_bound
 end
 
 /-! Scale only the first block. The constituent physical steps retain
@@ -189,9 +182,6 @@ theorem scaled_first {B : BlockIn} {fi : FlagIn} {c : ℕ}
     rw [mixture_scaled, ← mul_div_assoc]
     simpa only [scaled,if_pos rfl] using div_le_div_of_nonneg_right (up x) pos.le
 
-#print axioms scaled_inactive
-#print axioms scaled_other
-#print axioms scaled_first
 end
 
 /-! Pool uncompressed incoming counts after multiplying each
@@ -259,10 +249,6 @@ theorem scale_up (b c : ℕ) (x : ℚ) : x ≤ scale b c * (x / scale b c) := by
   have pos : 0 < scale b c := by unfold scale; positivity
   rw [mul_div_cancel₀ _ pos.ne']
 
-#print axioms pool_contains
-#print axioms pool_fits
-#print axioms side_ratio
-#print axioms scale_up
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 end

@@ -44,6 +44,5 @@ theorem list_bound {k l : ℕ} (G : Finset ℤ) (edge : Fin l → Marker → ℚ
   small_bound _ _ (weight_nonneg G) e0 F _ _ (weight_sum G)
     (fun i => column G _ (e0 i) _ (u0 i) (cap i))
 
-#print axioms list_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

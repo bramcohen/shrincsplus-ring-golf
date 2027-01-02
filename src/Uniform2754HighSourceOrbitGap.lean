@@ -54,5 +54,4 @@ theorem gapControl {j : ℕ} {k : Fin 3} {a : Bucket n} {r : Ticket}
   rw [show 46-(j+1)-11 = 46-(j+1+11) by omega] at roots
   exact ⟨y,g,xs,ys,s,by simpa using s.length,rootLimit lo hi (by omega) (by omega) (by omega) roots,
     w,rev,atY,forest lo hi (by omega) (by omega) roots s.pos⟩
-#print axioms gapControl
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

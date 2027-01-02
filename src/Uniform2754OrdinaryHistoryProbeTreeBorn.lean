@@ -47,7 +47,6 @@ theorem bornPair (e : Boundary) (time : n=t+1+layer e)
   rcases p with p|p
   · exact p.symm ▸ born e time atSite h false
   exact p.symm ▸ born e time atSite h true
-#print axioms bornPair
 end Tree
 end Seam
 end

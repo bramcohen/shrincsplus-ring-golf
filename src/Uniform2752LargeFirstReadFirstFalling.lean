@@ -21,6 +21,5 @@ theorem first_falling {G X : Type} [DecidableEq X] [Fintype G] [DecidableEq G]
   rw [before_prod _ _ (fun j => ((r-j : ℕ) : ℚ)) (local_injective order).injOn,
     card_univ,Contacts.Sieve.Small.fallNat,Nat.cast_prod]
 
-#print axioms first_falling
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

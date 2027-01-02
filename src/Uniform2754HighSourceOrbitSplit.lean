@@ -41,7 +41,5 @@ theorem pairBudget (early : i<8)
   have right := mul_nonneg pos r
   rw [mul_left_comm] at h w
   exact branchFees s k i y early (mul_add N _ _).le left right h w
-#print axioms invoiceAdd
-#print axioms pairBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

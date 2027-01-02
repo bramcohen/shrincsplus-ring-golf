@@ -45,8 +45,6 @@ theorem paired_final (i q : Fin n) (ne : i ≠ q) (oi : i ∉ C) (oq : q ∉ C)
   apply congrArg (boxMass X Y * ·)
   cases r <;> norm_num <;> ring
 
-#print axioms single_final
-#print axioms paired_final
 end Ranked
 end StopCover
 end

@@ -42,6 +42,5 @@ theorem joint_dot (ok : fullRows rs) (h : initial g z) (c : Fin 16) (p : Bool) :
     unfold pricesAt
     rw [dot_linear]
 
-#print axioms joint_dot
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

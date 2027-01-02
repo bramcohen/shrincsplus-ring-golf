@@ -78,7 +78,5 @@ theorem availableCredit (e : ∀ i,Choice.Matches (a i) w 28 (r i))
   rw [sum_add_distrib,←sum_filter,filter_mem_eq_inter,univ_inter] at h
   omega
 
-#print axioms rootOpen
-#print axioms availableCredit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

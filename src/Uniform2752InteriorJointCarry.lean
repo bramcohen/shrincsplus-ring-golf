@@ -106,8 +106,5 @@ theorem sourceRead (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (b : ℕ) (hb : b
     obtain ⟨l,hl,slot⟩ := (localKeys c a b fi hf).2 d (List.mem_map_of_mem h)
     rw [nextCode,decode slot,if_neg (by omega),Inputs.flagsAt,if_pos rfl]
 
-#print axioms ordinaryCode
-#print axioms firstCode
-#print axioms sourceRead
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

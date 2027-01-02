@@ -50,6 +50,5 @@ theorem replay (k : Fin 3) (n : ℕ) (b : Fin 11) (d : Fin 4)
   intro z bit i g _
   simp only [offerBill,partialCost,exitAt,corrected,le_refl]
 
-#print axioms replay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

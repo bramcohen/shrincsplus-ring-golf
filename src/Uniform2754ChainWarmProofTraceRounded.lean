@@ -186,4 +186,3 @@ theorem step {unit u q d scale : ℕ} (P : Shelf) (V : Quote) (k p : ℕ) (above
   exact le_trans (Nat.add_le_add (e false) (e true))
     (Finset.le_sup (f:=fun r => together V l n r j) (mem_range.mpr (by omega : t < n+1)))
 
-#print axioms step

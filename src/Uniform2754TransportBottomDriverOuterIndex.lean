@@ -55,7 +55,6 @@ theorem reindex (mass : ∀ i, (b i).mass = Fintype.card Table)
   funext T
   rw [commute (fair (Q-2)) _ _ (fun t r H => weighted f (select b (emit e r H) T) t)]
   simp only [billMap,pick,salt,answer]
-#print axioms reindex
 
 end Outer
 end

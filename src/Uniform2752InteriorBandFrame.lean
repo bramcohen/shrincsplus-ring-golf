@@ -69,7 +69,6 @@ theorem Allowed.range (h : f.Allowed b) (eq : f.offset b = 10) :
   unfold residue coord
   omega
 
-#print axioms Shows.edge
 end Frame
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

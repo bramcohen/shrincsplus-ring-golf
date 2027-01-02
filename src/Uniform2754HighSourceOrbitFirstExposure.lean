@@ -61,7 +61,5 @@ theorem countAll (E : Finset Site) (h : ℕ) (x : Site) :
     have a := ih (step x false)
     have b := ih (step x true)
     omega
-#print axioms countHits
-#print axioms countAll
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

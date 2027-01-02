@@ -40,7 +40,6 @@ theorem lanes_half (Y : Fin n → Ticket → Prop) (y : Bucket n) (ht : t < 46)
   simp_rw [each]
   rw [prod_mul_distrib,←prod_filter,filter_mem_eq_inter,univ_inter,prod_const]
 
-#print axioms lanes_half
 end Ranked
 end StopCover
 end

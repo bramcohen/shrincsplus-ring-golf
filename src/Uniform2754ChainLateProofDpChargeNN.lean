@@ -29,7 +29,6 @@ theorem Action.charge_nn (nn : ∀ u d v, 0 ≤ rate u d v) (pos : ∀ o, 0 ≤ 
     (act : Action n) : 0 ≤ act.charge j t rate h i m f C used c :=
   mul_nonneg (act.rate_nn _ _ _ _ _ _ _ nn) (pos _)
 
-#print axioms Action.charge_nn
 end Ranked
 end StopCover
 end

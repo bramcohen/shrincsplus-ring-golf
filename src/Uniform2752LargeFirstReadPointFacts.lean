@@ -46,7 +46,5 @@ theorem all_far (marks : ∀ k, distant w (date k) (p.pos (e k) (date k)).val)
   point_distant w p date e f g δ marks
     (fun v => (footprint_apart mem v.property).1) shift hit u
 
-#print axioms dated_inj
-#print axioms all_far
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

@@ -50,5 +50,4 @@ theorem small_mem {J : List ℕ} {d : ℕ}
   · exact enumerate _ _ _ (by decide) sorted pool (by omega)
   exact fun p hp => decide_eq_true (fits p hp)
 
-#print axioms small_mem
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

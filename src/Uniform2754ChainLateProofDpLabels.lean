@@ -41,6 +41,4 @@ theorem mask_partition [DecidableEq I] (T : Finset I) :
   rw [←a,←b]
   exact ⟨mask_filter m S _,mask_filter m S _⟩
 
-#print axioms lanes_map
-#print axioms mask_partition
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -45,7 +45,5 @@ theorem key_range {m b g : ℕ} (mem : g ∈ gapList m b) :
     simp at mem
   rfl
 
-#print axioms paid_agg
-#print axioms key_range
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

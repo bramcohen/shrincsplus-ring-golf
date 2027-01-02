@@ -52,5 +52,4 @@ theorem off_center {u w z : ℕ} (hw : w < u) (hz : z < 2049) (n : ℕ) :
   unfold hits
   omega
 
-#print axioms off_center
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

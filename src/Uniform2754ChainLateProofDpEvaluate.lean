@@ -34,6 +34,5 @@ theorem evaluate_next (ht : t < j) (hp : Prices j A price)
     rw [one,one_mul,show (t+1)/4 = t/4 by omega,
       next_history rfl sub agree up]
 
-#print axioms evaluate_next
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

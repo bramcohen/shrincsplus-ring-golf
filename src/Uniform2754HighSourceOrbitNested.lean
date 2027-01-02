@@ -37,6 +37,5 @@ theorem nestedReturn (x : Ticket) (a : Seat) (h : prep (base s k y i) a x)
       ∃ w : Visit (base s k y i),w.age=r+1+j ∧ w.met x) := by
   obtain ⟨z,l,b,q⟩ := Partial.nestedCone later outer
   exact outerReturn s k y i x a h _ endAt ⟨z,l,b,q.symm⟩
-#print axioms nestedReturn
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

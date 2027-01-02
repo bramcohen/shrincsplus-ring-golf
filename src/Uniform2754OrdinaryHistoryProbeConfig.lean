@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 structure Config (j : ℕ) (b : Bool) where
@@ -67,6 +66,5 @@ theorem compareConfig (k : Fin 3) (j : ℕ) (hj : j<44) (n : ℕ)
   exact mul_le_mul_of_nonneg_left (avgMono fun r =>
     hybridUpper (fun b => (S r b).toHybrid k r hj) hj n) (Load.capPos k)
 
-#print axioms compareConfig
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance poolRankProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 open RimArithmetic (Word)
 variable {J : Type} {rho : Ranks J} (w : Path) (d : Rim.Draw J)
@@ -55,7 +54,6 @@ theorem quietBlock (guard : ∀ q ∈ B,∀ s,Rim.future s q)
     · simp [Rim.orient,s,add_mul,add_assoc,labelLength]
     · simp [Rim.orient,s,v,not_lt.mpr v]
     · simp [Rim.orient,s,v,lt_of_not_ge v]
-#print axioms quietBlock
 
 def four (f : ℕ → ℕ) (t : ℕ) : RimArithmetic.Word :=
   List.ofFn (fun i : Fin 4 => f (t+i.val))
@@ -82,7 +80,6 @@ theorem quietLast (rho : Ranks J) (B : Finset Probe) (guard : ∀ q ∈ B,∀ s,
     | later s ys => exact (Nat.not_le_of_lt k.1.2.1) (guard _ h 44)
   simp only [quietTotal,Icc_self,sum_singleton,h]
   <;> rfl
-#print axioms quietLast
 def liveAt (p : RimArithmetic.Pattern) (x y : RimArithmetic.Word) (u : ℚ) : ℚ :=
   ((RimArithmetic.depart 0 p x y:ℚ) +
     if RimArithmetic.clears 0 p x y then u else 0)/16
@@ -110,12 +107,10 @@ theorem quietTwo (guard : ∀ q ∈ B,∀ s,Rim.future s q)
   simp only [wordValue,liveAt,Nat.sub_self,pow_zero,mul_one,Nat.cast_add,Nat.cast_mul,
     Nat.cast_ofNat]
   split_ifs <;> push_cast <;> ring
-#print axioms quietTwo
 end Seam.Pool
 namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
-
 
 variable {J : Type} [Fintype J] (v : J → ℚ) (rho : Ranks J)
 
@@ -172,12 +167,10 @@ theorem avgComposition (p : RimArithmetic.Pattern) (x : RimArithmetic.Word) (u :
     simpa only [one_mul,liveAt] using e (fun k => liveAt q y k u) (RimArithmetic.depart 0 p x z) 1
   simp only [liveAt,if_neg m]
   simpa only [zero_mul] using e (fun k => liveAt q y k u) (RimArithmetic.depart 0 p x z) 0
-#print axioms avgComposition
 end Seam.Pool
 namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
-
 
 local instance poolWordProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
@@ -230,7 +223,6 @@ theorem centerWord (h : helperLaw v rho) (guard : ∀ q ∈ B,∀ s,Rim.future s
   change v j / 1020 * (quietTotal rho w (c,j) B 36 (L++T):ℚ) / 256 = _
   rw [mul_div_assoc,q]
   ring
-#print axioms centerWord
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

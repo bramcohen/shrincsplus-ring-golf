@@ -75,7 +75,5 @@ theorem entry_causal (i : Entries t)
   have time := (p.extra_time k t r c x ⟨z,j⟩).2
   exact extra ⟨z,j⟩ (by rw [start]; change _ < 4*(z.val+1) at time; omega)
 
-#print axioms fixed_eq
-#print axioms entry_causal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

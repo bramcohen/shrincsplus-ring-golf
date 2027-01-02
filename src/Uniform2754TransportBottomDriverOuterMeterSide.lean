@@ -62,8 +62,6 @@ theorem no_larger (T : Table) (nn : ∀ d, 0 ≤ t.fee T d) :
   intro d
   exact (cheaper _ _ Q T d (fun U e => max 0 (t.fee U e)) t.tag Network.baseTable (le_max_left _ _)).trans
     (max_eq_right (nn d)).le
-#print axioms combined_nn
-#print axioms no_larger
 end Trial
 end Services
 end Joint

@@ -37,7 +37,5 @@ theorem startRole {d : ℕ} {r : Site} (lo : 2≤d) (hi : t+d≤44)
   exact ⟨lo,hi,a,fix f k t (j:=s.a) (by omega) hi 1024,
     fix f k t (j:=1) (by omega) hi 1025,
     fix f k t (j:=s.b+1) (by omega) hi (2*(1024+size s.b))⟩
-#print axioms spent
-#print axioms startRole
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

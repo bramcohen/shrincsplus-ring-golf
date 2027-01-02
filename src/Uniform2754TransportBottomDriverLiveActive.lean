@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -81,6 +80,5 @@ theorem active_eq (b e : List _root_.Alias29.Digest.Answer) (safe : pg.Safe L)
   · change (∑ i, ENNReal.ofReal (feeAt w a u (reads i):ℝ)) =
       ENNReal.ofReal ((∑ i, feeAt w a u (reads i):ℚ):ℝ)
     rw [Rat.cast_sum, ENNReal.ofReal_sum_of_nonneg (fun i _ => Rat.cast_nonneg.mpr (nnfee w a u (reads i)))]
-#print axioms active_eq
 end
 end Uniform2754.Compiler.Tape

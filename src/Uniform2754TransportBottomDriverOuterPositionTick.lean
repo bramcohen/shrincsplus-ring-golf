@@ -59,7 +59,6 @@ theorem tally (T : Table) :
     intro i _
     congr 1
   simp
-#print axioms tally
 end Joint
 end Outer
 end

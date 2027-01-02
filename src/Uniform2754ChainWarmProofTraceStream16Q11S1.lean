@@ -16,4 +16,3 @@ def d2 := cache bill1 s.q wild2
 theorem fineAt1 : (List.range (s.q+1)).map (gross (eligible w1) s.q) = kept1 := by decide +kernel
 theorem h2 : Saved s 2 w2 d2 :=
   stepSaved cached1 low1 wild2 h1 fineAt1 (by decide) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-#print axioms h2

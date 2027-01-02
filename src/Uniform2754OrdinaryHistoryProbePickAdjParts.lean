@@ -43,7 +43,6 @@ theorem fourParts (c : ℕ) (a : Full D G N W → Vectors) (P : Finset G → ℕ
     eq_empty_of_forall_notMem fun x hx => valid (feasibleSide B r x hx)
   simp only [empty,sum_empty,valid,false_and,if_false,sum_const_zero,le_refl]
 
-#print axioms fourParts
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

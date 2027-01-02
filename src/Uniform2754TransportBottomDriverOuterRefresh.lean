@@ -44,7 +44,6 @@ theorem replace (i : I) (f : A → (I → A) → ℚ)
   apply umean_congr
   intro g
   rw [Function.update_self,stable]
-#print axioms replace
 
 end Fresh
 end

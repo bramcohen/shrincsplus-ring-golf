@@ -46,7 +46,6 @@ set_option maxRecDepth 950
 variable (g : _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 set_option maxHeartbeats 500000
 
-
 def getPlayer (a : Channel.Branch sz D) := (a [] (fun _ => false)).player
 theorem rawDriver (a : Engine) (U : Table) (Q : ℕ) (d : _root_.Uniform2754.Compiler.Tape (Q-2)) :
     a.driver U Q d = getPlayer ((a.channels U Q d).project (a.meter U).x a.c.tree) := rfl
@@ -60,7 +59,6 @@ theorem pure_route :
   rw [rawDriver,same_x,same_tree]
   simp only [Network.substitute]
   exact congrArg getPlayer (route z Q U d g zeroLabel (compile z.c.pg (underCap z.c.adv (Q-2)) z.c.tp z.c.pk))
-#print axioms pure_route
 
 end Fresh
 end

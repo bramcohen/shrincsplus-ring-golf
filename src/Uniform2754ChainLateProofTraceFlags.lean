@@ -61,8 +61,6 @@ theorem flag_lower (plan : admissibleStops k x y a r) (peak : peakSet k x y j r 
     exact card_pos.mpr ⟨q,mem_inter.mpr ⟨mem,mem_filter.mpr ⟨mem_univ _,by omega⟩⟩⟩
   next => exact Nat.zero_le _
 
-#print axioms flag_upper
-#print axioms flag_lower
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

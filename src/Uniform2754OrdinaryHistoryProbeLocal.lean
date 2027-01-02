@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (r : Ticket) (D : Finset Atom)
 def slotSafe (i : Fin 11) (x : Site) (v : Bits 4) (z : Fin (radix i.val)) :=
   ∀ d : Fin 4, let t := 4*i.val+d.val
@@ -64,7 +63,5 @@ theorem Factors.timesEq (F G : Factors) (a : Ticket) :
   rw [prod_mul_distrib]
   ring
 
-#print axioms smoothIff
-#print axioms silence
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

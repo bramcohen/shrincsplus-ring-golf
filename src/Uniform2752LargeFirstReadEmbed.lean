@@ -49,6 +49,5 @@ theorem direct_embed :
         exact rename_family i E F A B tail edge f hf
       exact fun _ _ _ => charge_nonneg hp he _ _
 
-#print axioms direct_embed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

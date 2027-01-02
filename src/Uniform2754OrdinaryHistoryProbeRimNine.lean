@@ -37,7 +37,6 @@ theorem firstCount (w : Path) (lo : 36 ≤ t) (hi : t ≤ 44) :
     decide
   simp_rw [h]
   interval_cases t <;> decide
-#print axioms firstCount
 
 def respondAt (w : Path) (d : Draw J) (u : ℕ) : Probe → Prop
   | .later t _ => t ≤ u ∧ (u=t ∨ ranks.goal t≤ranks.helper d.2 t)
@@ -67,7 +66,6 @@ theorem quietIff (w : Path) (b : Center.Word) (e : Key) (d : Draw J) :
   apply forall_congr'
   intro q
   exact forall_congr' fun _ => not_congr (and_congr_right (byFirst ranks w b d))
-#print axioms quietIff
 
 omit [Fintype J] in
 theorem quietCount (w : Path) (e : Key) (d : Draw J) :
@@ -91,7 +89,6 @@ theorem quietCount (w : Path) (e : Key) (d : Draw J) :
       rw [sum_const,nsmul_eq_mul,show (univ.filter (fun b => f b=t)).card = 2^(43-t)
         from firstCount w p.1 p.2]
       split <;> simp
-#print axioms quietCount
 end Rim
 end Seam
 end

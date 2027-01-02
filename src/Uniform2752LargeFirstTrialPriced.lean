@@ -21,7 +21,6 @@ variable (P : Plan q) (k : Fin 3) (j : ℕ) (t : Timeline)
 
 variable (d : ℕ) (β : ℚ) (cost : PriceList P k j r M)
 
-
 def priced (share cap : ℚ) : Prop :=
   ∃ cost : PriceList P k j r M,
     (∀ xs ∈ D, nearTag xs = d →
@@ -38,6 +37,5 @@ theorem priced_le (share cap : ℚ) (pos : 0 ≤ β) (nn : 0 ≤ share)
   exact (trial_tag_price P k j t S K T δ D r M names live keep d β fee share pos count).trans
     (mul_le_mul_of_nonneg_left le nn)
 
-#print axioms priced_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

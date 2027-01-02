@@ -42,6 +42,5 @@ theorem replay_fees (L : ℕ) (safe : pg.Safe L) (b : CoreState) (ok : TInv δ r
       exact mt (output_eq w a u draw s pg g d i).mpr (h i i.isLt)
     · intro h i _
       exact mt (output_eq w a u draw s pg g d i).mp (h i)
-#print axioms replay_fees
 end
 end Uniform2754.Compiler.Tape

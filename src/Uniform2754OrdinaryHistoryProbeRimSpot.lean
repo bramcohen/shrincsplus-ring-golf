@@ -72,7 +72,6 @@ theorem sumGuard (w : Path) (g : StampKey w → ℚ) :
   exact e.symm.trans (congrArg₂ (·+·)
     (sumLayer (t:=44) (n:=0) w (by decide) (by decide) g)
     (sumLayer (t:=44) (n:=1) w (by decide) (by decide) g))
-#print axioms sumGuard
 end Rim
 end Seam
 end

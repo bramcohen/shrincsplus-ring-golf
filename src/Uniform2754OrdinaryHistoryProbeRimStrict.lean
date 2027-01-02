@@ -58,7 +58,6 @@ theorem childSide (lo : 36 ≤ t) (g : u ∈ Seam.Tree.sitesOf w lo ∪ exitAt w
     exact ⟨q,i,k.le,by cases w.dir t <;> simp [offset] <;> omega,p⟩
   obtain ⟨q,p⟩ := leavesMark.mp h
   exact ⟨q,_,smallOffset _ (!(w.dir t)),by cases w.dir t <;> simp [offset];exact Ne.symm (by positivity),p⟩
-#print axioms childSide
 end Rim
 end Seam
 end

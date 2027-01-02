@@ -40,6 +40,5 @@ theorem demandedRate (early : i<8) (tr : g ∈ Cover.triples) :
   have bound : ∀ r ∈ Cover.triples, ∀ z ∈ r, z.1 ≤ 1 ∧ 0 ≤ z.2 ∧ z.2 ≤ Geometry.size z.1 := by decide
   obtain ⟨l,v,w⟩ := bound g tr _ (List.get_mem g j)
   exact le_trans (probMono (fun y h => h j rfl)) (tileRate k x i early (g.get j) l v w)
-#print axioms demandedRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

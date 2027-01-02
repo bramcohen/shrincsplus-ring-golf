@@ -64,7 +64,6 @@ theorem linearQuote {Y : Type} (rule : ℕ → ℕ → Move)
           (ih _ _ (fun i d => g i (pushScores (Fin m) h d)))
       simp only [if_neg room]
 
-#print axioms linearQuote
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

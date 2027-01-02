@@ -45,5 +45,4 @@ theorem actions_list {α : Type} (L : List α) (F : α → Output → ℚ) :
     simp only [List.map_cons,List.sum_cons]
     rw [actions_add,ih]
 
-#print axioms actions_list
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

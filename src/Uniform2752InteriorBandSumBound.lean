@@ -41,6 +41,5 @@ theorem sum_bound {X : Type} {k : X → Key} {S : Finset X}
   rw [← eq]
   exact cap m (mem_filter.mp hf).1
 
-#print axioms sum_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

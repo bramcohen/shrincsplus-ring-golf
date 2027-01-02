@@ -41,7 +41,6 @@ theorem terminal_box (U : Finset (Sample n j)) (inj : Set.InjOn (tickets (n:=n) 
       simp only [←Finset.sum_div,←mul_sum,←sum_mul]
       ring
 
-#print axioms terminal_box
 end Ranked
 end StopCover
 end

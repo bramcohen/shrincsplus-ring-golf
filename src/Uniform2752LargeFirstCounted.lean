@@ -44,6 +44,5 @@ theorem counted_histories {I H J : Type} [Fintype H] [Fintype J] [Nonempty J]
       mul_le_mul_of_nonneg_left (sum_le_sum fun x _ => budget x) scale0
     _ = _ := by rw [← mul_sum,mul_left_comm]
 
-#print axioms counted_histories
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

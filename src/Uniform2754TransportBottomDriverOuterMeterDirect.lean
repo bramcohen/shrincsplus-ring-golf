@@ -62,7 +62,6 @@ theorem direct (p : Place) (k : Query) :
   · rw [sb,sb]
     rfl
   rfl
-#print axioms direct
 end Services.Network
 end Joint
 end Outer

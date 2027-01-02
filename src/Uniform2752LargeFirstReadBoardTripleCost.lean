@@ -31,7 +31,6 @@ theorem triple_cost (k : Fin 3) (w : Path) (j r : ℕ)
   have bound := marker_falling w j r p nn cap y hy
   rwa [len,nil,Nat.add_zero] at bound
 
-#print axioms triple_cost
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

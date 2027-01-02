@@ -50,6 +50,5 @@ theorem adv_sum (den : ℕ) (mark : Bool) (L R : QVec) (es : List Entry)
       ih (fun x hx => rows x (by simp [hx])),adv_cons]
     cases mark <;> simp [component,addPair,add_div]
 
-#print axioms adv_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

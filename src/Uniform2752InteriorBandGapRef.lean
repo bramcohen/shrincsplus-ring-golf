@@ -55,7 +55,5 @@ theorem gap_mem (h : Valid S) (skip : ¬(S.card = 3 ∧ (missing S).card = 0)) :
   rw [Bool.and_eq_true]
   exact ⟨by simp [profile],bne_iff_ne.mpr (supported h)⟩
 
-#print axioms gap_mem
-#print axioms premium
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

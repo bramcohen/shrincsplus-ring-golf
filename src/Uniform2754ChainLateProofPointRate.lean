@@ -54,8 +54,6 @@ theorem pointReleased (x : Path) (s : Site) (hr : 0 < r) (rt : r ≤ t)
     · exact mul_nonneg (mul_nonneg (probNN _) (Nat.cast_nonneg _)) (by positivity)
     · simp
 
-#print axioms pointReleased
-#print axioms pointVirgin
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

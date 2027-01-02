@@ -57,7 +57,6 @@ theorem noSingle (nn : ∀ i,0≤x i) (h : a∈S) (mx : ∀ i∈S,x i≤x a)
   by_contra! bad
   have positive : (insert a T).card ≠ 0 := by simp
   exact (not_lt_of_ge (z.trans v)) (pow_lt_pow_left₀ bad (bnn _ m) positive)
-#print axioms noSingle
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

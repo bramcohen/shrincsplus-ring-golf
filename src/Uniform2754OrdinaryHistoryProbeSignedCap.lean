@@ -48,7 +48,6 @@ theorem goodCap {u : X → ℚ} {M b : ℚ} {n : ℕ} (dark : hit d=∅)
   simp only [signed,if_neg hx,add_zero]
   split <;> simp
 
-#print axioms goodCap
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

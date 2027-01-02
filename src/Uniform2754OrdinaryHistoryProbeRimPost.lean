@@ -60,7 +60,6 @@ theorem postSite (f : frontier w n (a.site (36+n))) (lo : 36+n+1 ≤ t) (hi : t 
       exact u i j (by omega)
     rintro ⟨g,e⟩
     rw [e t ht (by omega),(ih (by omega)).mpr ⟨g,fun i u k => e i u (by omega)⟩]
-#print axioms postSite
 end Rim
 end Seam
 end

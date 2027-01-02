@@ -115,8 +115,5 @@ theorem strip_home {p : Prop} [Decidable p] {a b : Prop} [Decidable a]
 
 end Refresh
 
-#print axioms Refresh.assignment_transfer
-#print axioms Refresh.split_term
-#print axioms Refresh.grouped_avg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

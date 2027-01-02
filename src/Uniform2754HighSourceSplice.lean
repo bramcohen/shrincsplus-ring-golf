@@ -64,6 +64,5 @@ theorem swappedThree {n : ℕ} (hi : i<44) {h : ℕ} (hh : h≤11) (lo : 2≤h) 
   apply congrArg (fun f => Load.unitCap k * avg f)
   funext y
   exact sum_congr rfl (fun r m => fixedSwap k y i r hi n (List.mem_toFinset.mp m))
-#print axioms swappedThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

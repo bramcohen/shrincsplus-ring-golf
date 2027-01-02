@@ -40,7 +40,6 @@ theorem sameAnchor {H G : Region n} {y : Bucket n}
   · exact e
   · exact (z' (gt.trans_le r) (u _ (he.le.trans l') gt)).elim
 
-#print axioms sameAnchor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 
@@ -146,7 +145,6 @@ theorem actualMask {a : Schedule n j} {b y : Bucket n} {owner : Fin n}
       · exact .inl recd.1
     · rintro ⟨p,hp⟩; cases hp
 
-#print axioms actualMask
 variable (k : Fin 3) (hn : 0<n) (hj : j<44) (x : Ticket)
 
 def supports (y : Bucket n) (a : Schedule n j) :=
@@ -183,7 +181,6 @@ theorem uniquePlan {H G : Region n} {y : Bucket n}
   have h₂ := (assignedPlan k hn hj x g b).2.2 i
   rw [eq] at h₁
   exact stopUnique h₁ h₂
-#print axioms uniquePlan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -193,7 +190,6 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 def face (k : Fin 3) (x y : Ticket) (j t : ℕ) (d : ℤ) :=
   (releaseFrame (Event.path k x) j t).atSite 0 ((Event.path k y).site t) d
@@ -288,7 +284,5 @@ theorem feeUpper (hn : 0<n) {v : Population k n j x} {b y : Bucket n} (g : gener
   exact div_le_div_of_nonneg_left (prod_nonneg fun i _ => zero_le_one.trans (feeAt_one v i))
     (prod_pos fun i _ => zero_lt_one.trans_le (feeAt_one v i)) (feeLower hn v s extra distinct)
 
-#print axioms feeUpper
-#print axioms actualFactor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

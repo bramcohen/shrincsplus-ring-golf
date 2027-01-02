@@ -50,7 +50,6 @@ theorem last_contract (ok : ℕ → Node n j → Sample n j → Prop)
         exact ⟨d,m,mem_singleton_self _,by simp [f,exact_capacity]⟩)
     simpa only [sum_singleton] using pay
 
-#print axioms last_contract
 end Ranked
 end StopCover
 end

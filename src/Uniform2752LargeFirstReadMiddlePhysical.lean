@@ -51,9 +51,6 @@ theorem before_physical (w : Path) (e j : ℕ) (b : Bool) (s : ℕ)
   exact before_menu w j s lo TK (menuTerms s) _ _ _ (density_nn w j menuTerms _ (ten_nn e j b) s)
     (fee_nn e j b s) h.total (by rw [d]; exact h.direct) (by rw [o]; exact h.other)
 
-#print axioms direct_density
-#print axioms middle_physical
-#print axioms before_physical
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

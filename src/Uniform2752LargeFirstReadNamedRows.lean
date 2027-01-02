@@ -38,8 +38,5 @@ theorem normal_no_fixed (d : Fixed .normal) : False := by
   obtain ⟨_,bad,_⟩ := forced_date d
   cases bad
 
-#print axioms active_of_names
-#print axioms normal_active
-#print axioms normal_no_fixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

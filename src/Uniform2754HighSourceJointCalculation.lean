@@ -37,6 +37,5 @@ theorem finalCalculation (u : Joint.Query) (C : Programs f k t u) (hu : u.grant.
     {v : ℚ} (nv : 0≤v) (bound : score u q G ≤ Joint.transfer*v) :
     incoming u p C ≤ (1025:ℚ)/1024 * v :=
   (calculation u p C P pp h).trans (roundedScore u hu pp va pq pg nv bound)
-#print axioms finalCalculation
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

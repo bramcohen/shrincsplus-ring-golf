@@ -90,6 +90,5 @@ theorem shown_cost (e : Ledger) (hx : Menu.c ≤ x) (safe : pg.Safe L)
   rw [avg_nonneg _ _ nn]
   exact ENNReal.ofReal_le_ofReal (Rat.cast_le.mpr
     (condition_cost w a u draw pg g c δ L init x A1 F1 e hx safe lo hi))
-#print axioms shown_cost
 end
 end Uniform2754.Compiler.Tape

@@ -43,6 +43,5 @@ theorem remains {i : ℕ} {R : Finset Arc} {p : Pick i} (h : Deletes R p)
   rw [← h.rest]
   exact Family.premium_preserved _ _ inside
 
-#print axioms remains
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

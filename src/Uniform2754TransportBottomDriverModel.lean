@@ -57,7 +57,6 @@ theorem combined {I : Type} [Fintype I] (μ : Law I)
   rw [amount,norm]
   exact b.cfg.joint_budget Q b.sk b.oracle b.reward b.rest μ tables ys ok b.remaining
     law x hx lo hi e finish
-#print axioms combined
 end Model
 end
 end Uniform2754.Compiler.Tape

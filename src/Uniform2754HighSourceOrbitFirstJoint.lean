@@ -60,7 +60,6 @@ theorem physicalVisits {k : Fin 3} {B : ℕ} (r : Bool) {A : Family n}
   exact (cutWord k B bs w e early late _ (fun _ => probNN _)).trans
     (mul_le_mul_of_nonneg_left (jointPrice r v ha (stamp D)
       (fun i _ => freeze D vis time i) hj cut endTime) (div_nonneg (probNN _) (by positivity)))
-#print axioms physicalVisits
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

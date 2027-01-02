@@ -64,7 +64,6 @@ theorem quote_bill (hide : ∀ y : Bundle P, Positions y → Prop)
     exact joint_term P p k j t S δ r M c labels x fallback date near b K T ys U β
       pos xs a hy (hide ⟨xs,a⟩) e m hm
 
-#print axioms quote_bill
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

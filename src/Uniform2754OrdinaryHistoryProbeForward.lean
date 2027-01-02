@@ -56,8 +56,6 @@ theorem totalCharge (hj : j < 44) :
   simp only [charge,prod_mul_distrib,←Masks.allProduct (fun b => owed j k x b),allOwed j k x hj]
   rfl
 
-#print axioms totalCharge
-#print axioms transferRate
 end Debt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

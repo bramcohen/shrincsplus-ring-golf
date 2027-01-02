@@ -47,7 +47,6 @@ theorem rateSum (W : Finset (Chart n k a t B)) (f : FrameOf) (g : ℤ)
   by_cases h : c.compatible f g z
   · simp only [Masks.ind,if_pos (base c m z h),one_mul]
   simp only [rate,Masks.ind,if_neg h,zero_mul,mul_zero]
-#print axioms rateSum
 end Chart
 end AnyCut
 end Suffix
@@ -98,8 +97,6 @@ theorem digitEq {x y : Ticket} (q : agree d x.2 y.2) {i : ℕ} (h : i/4 < d) :
   split
   next a => rw [q ⟨i/4,a⟩ h]
   rfl
-#print axioms freeMarked
-#print axioms digitEq
 end AnyCut
 end Suffix
 namespace Suffix
@@ -137,7 +134,6 @@ theorem rankBill {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (B/4) 
   intro a U
   rw [Chart.rateSum _ _ _ _ (d.admitted a U),baseMass,mul_assoc _ (C U.card)]
   exact refreshed (freeTarget k r j h) (freeHeld _ (freeMarked xs k r j g)) _ (rate a U)
-#print axioms rankBill
 end AnyCut.Plan
 end Suffix
 namespace Suffix
@@ -203,7 +199,6 @@ theorem shaped (B : ℕ) (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Populati
   refine sum_congr rfl fun c m => ?_
   have hs : c.S=U := (mem_filter.mp m).2.2
   simp only [Chart.rate,Chart.weight,hs,Masks.ind,ite_mul,zero_mul,one_mul,cost,Chart.shape]
-#print axioms shaped
 end Plan
 end AnyCut
 end Suffix
@@ -267,7 +262,6 @@ theorem censusPrice {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (B/
   intro a U w _
   simp_rw [shaped]
   exact rate U _ (fun v _ => d.occurs a U w v)
-#print axioms censusPrice
 end Plan
 end AnyCut
 end Suffix

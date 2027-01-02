@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 omit [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fintype W] [DecidableEq W] [DecidableEq N]
     [DecidableEq D] [DecidableEq F] [DecidableEq E] in
 theorem extendInj (V : Finset N) : Function.Injective (extend (D:=D) (E:=E) (F:=F) (W:=W) V) := by
@@ -53,7 +52,6 @@ theorem weighted (U : Finset D) (E F W : Type) [Fintype E] [Fintype F] [Fintype 
       count,Fintype.card_coe,c]
   simp only [m,Nat.descFactorial_self]
 
-#print axioms weighted
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

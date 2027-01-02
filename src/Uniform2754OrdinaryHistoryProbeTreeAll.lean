@@ -63,7 +63,6 @@ theorem existsTree {X : SetOfPaths} {n : ℕ} (h : X ⊆ words n) :
     refine ⟨.node x y,?_,by rw [paths,e,f,subBack X n h]⟩
     rw [all]
     exact mem_image.mpr ⟨(x,y),mem_product.mpr ⟨hx,hy⟩,rfl⟩
-#print axioms existsTree
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

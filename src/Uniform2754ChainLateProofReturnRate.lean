@@ -56,7 +56,6 @@ theorem returnRate {k : Fin 3} {r t a D : ℕ} {H : Ticket → Prop} (x : Path)
     simpa only [probability,Masks.ind,if_neg (h _),avgConst] using
       (show (0:ℚ) ≤ probability H * ((releaseFee a : ℚ) / returnDen D) from nonneg)
 
-#print axioms returnRate
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

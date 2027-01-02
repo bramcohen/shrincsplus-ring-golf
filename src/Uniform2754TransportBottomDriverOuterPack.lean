@@ -80,8 +80,6 @@ theorem covered (h : T ∈ (x.useAt q r H).good) :
   unfold pack
   rw [dif_pos k]
   exact x.represents q r H T _ k.choose_spec L w perm
-#print axioms covered
-#print axioms hit_iff
 end Scene
 
 end Outer

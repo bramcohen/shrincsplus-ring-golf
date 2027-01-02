@@ -45,8 +45,6 @@ theorem basisValue (a : ℚ) (r k : ℕ) :
   rw [zsmul_eq_mul,nsmul_eq_mul,show a-(i:ℚ) = -1 * (-a+i*1) by ring,mul_pow]
   push_cast
   ring
-#print axioms truncated
-#print axioms basisValue
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -36,6 +36,4 @@ theorem endpoint {P : Mark → Prop} (full : Full P 1 0 0 1) (b : ℕ) (bit : b 
     P (0,b) := by
   simpa using (half rfl full b bit).resolve_right empty_leaf
 
-#print axioms witness
-#print axioms endpoint
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

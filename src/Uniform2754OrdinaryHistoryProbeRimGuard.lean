@@ -50,7 +50,6 @@ theorem guardAt {j : J} {c : PhysicalRanks.Column} {i : Fin 4}
   · exact side h
   · exact side h
   exact cross h
-#print axioms guardAt
 end Rim
 end Seam
 end

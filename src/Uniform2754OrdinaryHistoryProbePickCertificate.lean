@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -72,7 +70,6 @@ theorem amountBound (size : Fintype.card H ≤ 78) {near far : Board H}
   exact menusBound Q z r b m d x s.early s.fuel7 s.late s.fuel8 [0,1,2,3] (by decide)
     _ (far x t) (fun A B hA hB => a.earned d q0 _ _ A B size (cert.shifted x t A B ⟨hA,hB⟩))
 
-#print axioms amountBound
 end BatchData
 end Seam.Pool
 end

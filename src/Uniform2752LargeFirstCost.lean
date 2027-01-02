@@ -90,6 +90,5 @@ theorem retained_le (P : Plan q) (lo : 29 ≤ q) (hi : q ≤ 45)
   · simpa only [h,and_true,if_true] using covers_draw P lo hi k j hj a r
   · simp only [h,and_false,Masks.ind,if_false,le_refl]
 
-#print axioms retained_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

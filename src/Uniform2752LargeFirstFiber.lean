@@ -130,8 +130,5 @@ theorem fiber_ranks {q : ℕ} (k : Fin 3) (S : Finset (Fin q))
 
 end Refresh
 
-#print axioms Refresh.shuffle
-#print axioms Refresh.fiber_refresh
-#print axioms Refresh.fiber_ranks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

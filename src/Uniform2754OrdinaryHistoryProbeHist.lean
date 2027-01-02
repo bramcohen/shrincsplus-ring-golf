@@ -57,7 +57,6 @@ theorem byCount (p : Symmetric f) (q : Symmetric g) :
   have e : counts z=counts h.choose := (mem_filter.mp hz).2.trans h.choose_spec.symm
   rw [sameCount U p e,sameCount V q e]
 
-#print axioms byCount
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

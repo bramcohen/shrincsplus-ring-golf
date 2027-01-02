@@ -68,7 +68,5 @@ theorem SourceCheck.bound {S : Source k q} (d : SourceCheck S c f) :
     exact ⟨B,fin,Finset (Fin q) × Offsets,sourceSlices live x⟩
   exact cert.bound S.size
 
-#print axioms sourceSlices
-#print axioms SourceCheck.bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

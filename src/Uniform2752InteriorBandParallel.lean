@@ -55,7 +55,6 @@ theorem response (V E : J → Bool → ℚ) (V0 : ∀ j b, 0 ≤ V j b) (E0 : �
   simpa only [Fintype.sum_bool,pair,Pair.eval,Bool.false_eq_true,if_false,if_true,
     add_comm,add_left_comm,add_assoc] using (le j).2
 
-#print axioms response
 end Step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

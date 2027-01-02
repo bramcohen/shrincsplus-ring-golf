@@ -73,9 +73,6 @@ theorem hyp {H : Slot → ℚ} {P : ι → ℚ}
   refine ⟨by change (0 : ℚ) < 2048; norm_num,L.coeff0,fun x y => excess_nonneg _ _,
     L.donor0,fun _ h => (mem_filter.mp h).2,fun _ _ h _ hx => L.owner h hx,sel⟩
 
-#print axioms owner
-#print axioms allowed
-#print axioms hyp
 end Layout
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.BandSites

@@ -60,7 +60,5 @@ theorem sumPair (h : ℕ) (M : WordMask) (b : Population X Y k n) :
     simp [byPair,Masks.ind,Ne.symm hj]
   intro j _ hj
   simp [byPair,Masks.ind,Ne.symm hj]
-#print axioms pairLaw
-#print axioms sumPair
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

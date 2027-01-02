@@ -10,7 +10,6 @@ variable (rules : Draws.Rules) (fuel : ℕ)
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 /-- Fix the first selection before averaging the next row. -/
 theorem beforeAverage (prior : ∀ i,before (r i) d) (e : Test d w a (fun j => j ∈ m)) (hq : Fintype.card H ≤ q)
     (v : Wave.valid q z) (hx : ∀ j,Choice.Matches (a j) w 28 (r j))
@@ -59,6 +58,5 @@ theorem beforeAverage (prior : ∀ i,before (r i) d) (e : Test d w a (fun j => j
   rcases weightedLater rules fuel prior e hq v hx hy rule depth with ⟨s,p,h⟩|⟨y,free,root,s,p,h⟩
   · exact Or.inl ⟨s,link _ p,h⟩
   exact Or.inr ⟨y,free,root,s,link _ p,h⟩
-#print axioms beforeAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

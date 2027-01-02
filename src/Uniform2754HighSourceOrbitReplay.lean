@@ -22,6 +22,5 @@ theorem replay
     obtain ⟨r,rfl⟩ := encodeList m
     exact ⟨(p,r),b⟩
   exact fun w => cap w.1 w.2
-#print axioms replay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

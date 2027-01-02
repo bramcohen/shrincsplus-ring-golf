@@ -72,6 +72,5 @@ theorem silentSite (t : ℕ) (lo : 8 ≤ t) (hi : t≤44) (u : Site) (key : Key 
   apply earlyPoint k t _ hi u
   exact lt_of_lt_of_le (by fin_cases k <;> decide : 1024 < Event.width k*2^8)
     (Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) lo))
-#print axioms silentSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

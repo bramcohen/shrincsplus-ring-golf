@@ -77,6 +77,5 @@ theorem raw_other (b c : Base) (T : Table) (r : Wire.Ring)
     · exact degree (congrArg Wire.Ring.degree same.symm))
   exact congrArg (fun k => label (T k)) eq
 
-#print axioms changeBase
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

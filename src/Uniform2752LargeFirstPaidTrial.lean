@@ -72,8 +72,5 @@ theorem covers_of_paid_positions (p : Tariff) (P : Plan q) (k : Fin 3) (e j : â„
     (scale_available p k q e j t)
 
 end Tariff
-#print axioms Tariff.paid_le_trial
-#print axioms Tariff.paid_trial_price
-#print axioms Tariff.covers_of_paid_positions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

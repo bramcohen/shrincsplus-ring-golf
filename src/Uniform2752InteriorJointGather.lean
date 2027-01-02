@@ -111,14 +111,5 @@ theorem matrixFees (den h : ℕ) (m : Bool) (K : Consts) (M : MatIn) (c : ℕ) :
     rw [List.getD, List.getElem?_eq_none off]
     simp [hc, fees]
 
-#print axioms plusZero
-#print axioms plusAssoc
-#print axioms addRates
-#print axioms keep
-#print axioms foldRates
-#print axioms pickSpec
-#print axioms keys
-#print axioms feesGather
-#print axioms matrixFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Gather

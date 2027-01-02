@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 def heights : ℕ → ℕ → List ℕ
   | _,0 => []
   | t,n+1 => (45-t) :: heights (t+1) n
@@ -61,7 +60,6 @@ theorem pooled (t n : ℕ) (u : RimArithmetic.Cut) (g : Result) :
       simp only [branchApply,strand,ih]
       exact slotSum _ _ _ _ (fun ys s v i => strand (t+1) ys v (fun p z j => g (s::p) z (i+j)))
     exact congrArg₂ (·+·) (h false) (h true)
-#print axioms pooled
 
 theorem pooledPhysical (t n : ℕ) (lo : 36 ≤ t) (hi : t+n ≤ 44) (U : Rim.Span)
     (w : List Bool → Path) (cover : ∀ ys ∈ Seam.Tree.words n,bits (w ys) t n=ys)
@@ -75,7 +73,6 @@ theorem pooledPhysical (t n : ℕ) (lo : 36 ≤ t) (hi : t+n ≤ 44) (U : Rim.Sp
   have p := strandEq (w ys) t n (cut U) g
   rw [cover ys hy] at p
   exact p.trans (fixedEq (w ys) t n lo hi U g)
-#print axioms pooledPhysical
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

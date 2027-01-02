@@ -56,8 +56,6 @@ theorem evalPick (S : Finset H) (C : Finset Wide.Ticket) (f : Wide.History2754.P
   intro x _ y _ h
   exact congrArg Prod.fst h
 
-#print axioms evalJoin
-#print axioms evalPick
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

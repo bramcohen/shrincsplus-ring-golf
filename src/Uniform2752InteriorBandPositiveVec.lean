@@ -54,7 +54,5 @@ theorem scale {v : QVec} (ok : vec v) (den : ℕ) : vec (qscale den v) := by
   rw [scale_at]
   exact div_nonneg (ok c).2 (Nat.cast_nonneg _)
 
-#print axioms advance
-#print axioms scale
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Positive

@@ -51,7 +51,6 @@ theorem turn_cover {B : Type} (U : Finset (Sample n j))
     rw [prefix_half _ _ ht eq,lanes_half _ _ ht _ lanes,pow_succ (1/2:ℚ) C.card]
     ring
 
-#print axioms turn_cover
 end Ranked
 end StopCover
 end

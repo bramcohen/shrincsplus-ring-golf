@@ -80,7 +80,5 @@ theorem rawSize (n : ℕ) :
   exact congrArg (fun m : ℕ => m^n) (by decide +kernel :
     (Paired.menu Status.pending 16 8).toFinset.card = 19)
 
-#print axioms rawSize
-#print axioms ranked
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

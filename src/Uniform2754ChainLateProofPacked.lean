@@ -57,6 +57,5 @@ theorem packedFromDates {v : Population k n j x} {a b c : ℕ}
     intro i hi
     obtain ⟨a₁,a₂,a₃,_⟩ := v.expensive i 2 le_rfl (mem_filter.mp hi).2
     exact mem_filter.mpr ⟨a₁,a₂,a₃⟩
-#print axioms packedFromDates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

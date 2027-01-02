@@ -47,7 +47,6 @@ theorem transition_cover (early : t < j) (nn : ∀ t h, 0 ≤ V t h)
     unfold fee sampleFee paymentAt
     ring
 
-#print axioms transition_cover
 end Ranked
 end StopCover
 end

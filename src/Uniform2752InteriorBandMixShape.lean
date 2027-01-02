@@ -85,5 +85,4 @@ theorem first_bound {rows : List (Nat × List Nat)} {F : Front}
     rw [← (change i hi).1,← (change i hi).2]
     exact ⟨le _,le _⟩
 
-#print axioms first_bound
 end Uniform2752InteriorBandFirstTerms

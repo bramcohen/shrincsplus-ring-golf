@@ -51,6 +51,5 @@ theorem residual_bound (h : M.Hyp H P) (a1 : ∀ i, 1 ≤ a i)
     (residual_le h a1 u (m p) v (fun i j => edge i (p j)) (fun i j => e0 i _) hv)
     (prod_nonneg fun j _ => weight_nonneg G _)
 
-#print axioms residual_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

@@ -65,4 +65,3 @@ theorem noRootArrivals (unit u k n t j : ℕ) (m : Mask) (tag : Bool)
     | succ i => exact Nat.div_eq_of_lt (by omega)
   simp [lanes,splitPrice,shelf,zero _ flats.1,zero _ flats.2,lane,zz]
 
-#print axioms noRootArrivals

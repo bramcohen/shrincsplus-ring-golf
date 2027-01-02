@@ -49,6 +49,5 @@ theorem combined_fibre (B : Finset Y) (first : Y → Finset X) (fee : Y → ℚ)
   refine sum_congr rfl fun y _ => ?_
   rw [mul_sum]
 
-#print axioms combined_fibre
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

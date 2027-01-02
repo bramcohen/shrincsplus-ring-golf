@@ -63,7 +63,5 @@ theorem fullPerm (j : ℕ) (k : Fin 3) (a : Bucket n) (r : Ticket) (e : Equiv.Pe
   have g (i) : ∃ l,(a ∘ e) l=a i := ⟨e.symm i,by simp⟩
   exact ⟨transportFull f g,transportFull g f⟩
 
-#print axioms align
-#print axioms fullPerm
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

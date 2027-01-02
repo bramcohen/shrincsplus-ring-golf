@@ -51,8 +51,5 @@ theorem cutoff (h : floor k i ≠ 0) : Event.width k*2^(i+1)≤1024 := by
 
 theorem nextCutoff (h : 1 < floor k i) : Event.width k*2^(i+2)≤1024 :=
   cutoff k (i+1) (by unfold floor at *;omega)
-#print axioms emptyZero
-#print axioms emptyOne
-#print axioms cutoff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

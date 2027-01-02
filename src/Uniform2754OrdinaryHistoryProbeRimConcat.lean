@@ -21,7 +21,6 @@ variable {S R : Finset Probe} {U : Span} {X : Leaves}
 
 variable {u : StampKey w}
 
-
 def join (a b : Message) : Message :=
   ⟨a.program ++ b.program,b.last,a.count+b.count⟩
 
@@ -54,8 +53,6 @@ theorem same (w : Path) (t n : ℕ) (U : Span)
         ⟨seen R t,filter_subset _ _⟩ from Subtype.ext hp)
     simp only [compile,he,
       ih (t+1) _ (fun i a b => h i (by omega) (by omega))]
-#print axioms concat
-#print axioms same
 end Rim
 end Seam
 end

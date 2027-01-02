@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance feeProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] (v : J → ℚ) (rho : Ranks J) (w : Path)
 variable {B : Finset Probe} {t : ℕ} {L : List Rim.Label}
@@ -57,7 +56,6 @@ theorem sideAverage (guard : ∀ q ∈ B,∀ i,Rim.future i q)
   rw [e,sideValue,show n=44-t by omega,show 44-t=43-t+1 by omega,pow_succ]
   split <;> field_simp <;> ring
 
-#print axioms sideAverage
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

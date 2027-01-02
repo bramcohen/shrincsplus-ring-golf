@@ -56,6 +56,5 @@ theorem environment_law (hb : Known b) (he : Known e) {x : K × Coord → Label}
   rw [part,mem_filter] at hU ⊢
   exact hU.1
 
-#print axioms environment_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

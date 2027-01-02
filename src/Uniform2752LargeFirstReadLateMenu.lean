@@ -52,8 +52,6 @@ theorem unrestricted (w : Path) (j s : ℕ) (K : Consts) (T : Terms) (P : ℕ �
   rw [sum_eq_zero (fun m hm => if_neg fun h => hit ⟨m,hm,h⟩)]
   exact mul_nonneg hv (prod_nonneg fun _ _ => ha _)
 
-#print axioms late_total
-#print axioms unrestricted
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

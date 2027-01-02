@@ -95,6 +95,5 @@ theorem turnExact {k : Fin 3} {t : ℕ} {Hi : Ticket → Prop} (h : Exposed k t 
   generalize (((turnSet t Hi c).card : ℕ) : ℚ) = a
   ring
 
-#print axioms turnExact
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

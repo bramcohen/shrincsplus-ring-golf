@@ -22,15 +22,12 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
   {D : Type} [Fintype D] [DecidableEq D] (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
   (early late : Chart)
   (y : Named D early.D late.D r b) (order : Equiv.Perm (Fin (Fintype.card a.Away)))
-
 
 open Signed
 
@@ -63,7 +60,6 @@ theorem netAccepted (funded : a.Funded)
   rw [←mul_sum]
   exact mul_le_mul_of_nonneg_left bound (prod_nonneg fun j _ => (a.endPositive j).le)
 
-#print axioms netAccepted
 end BatchData
 end Seam.Pool
 end

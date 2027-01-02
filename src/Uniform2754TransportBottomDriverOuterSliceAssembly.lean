@@ -39,7 +39,6 @@ theorem disintegrate (ξ : Law K) (m : K → Table → M) (f : K → Table → �
     simp only [mix,Law.ev,mul_sum,mul_assoc]
   rw [h]
   exact congrArg ξ.ev (funext fun i => table_mean (m i) (f i))
-#print axioms disintegrate
 variable {E : Type} [Fintype E] (μ : Law E) (x : E → Scene) (Q : ℕ) (a : ∀ y, PhysicalData x Q y)
 def Covers (m : Table → M) (k : M) (f : Table → ℚ) : Prop :=
   (∀ T ∈ fiber m k, f T ≤ 0) ∨
@@ -64,7 +63,6 @@ theorem priced (m : Table → M) (k : M) (f : Table → ℚ)
     exact (keepSet x Q a y).trans (filter_eq (z:=(x y.1).z) (flag y.1))
   · intro y
     simp only [tablesOf]
-#print axioms priced
 end Joint
 end Outer
 end

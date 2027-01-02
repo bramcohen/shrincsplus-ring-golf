@@ -11,7 +11,6 @@ variable (rules : Draws.Rules) (fuel : ℕ)
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 variable {X : Type}
 
 def totalBill (q z : ℕ) (d : Fin 4) (m : Paired.Mask) (r : H → Choice) (b : H → Run)
@@ -50,6 +49,5 @@ theorem combinedPrice (p : X → H → Path) (P : Finset X)
     (P.filter fun x => markAt (p x y) w (28+d.val) 0 0)
   rw [sum_filter] at e
   exact e.le
-#print axioms combinedPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

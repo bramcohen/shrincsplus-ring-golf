@@ -25,7 +25,6 @@ theorem priced (n r : ℕ) (a g : Wire → ℚ) (f : SetOfPaths → ℚ)
   apply sum_congr rfl
   intro k _
   ring
-#print axioms priced
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

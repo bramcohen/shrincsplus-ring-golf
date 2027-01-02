@@ -86,6 +86,5 @@ def joinData : HistoryData μ z x n where
             (by unfold Scenario.mark flag; split <;> decide))
       linear_combination nn + (e.survive i.val d) * step }
 
-#print axioms joinData
 end
 end Uniform2754.Compiler.Tape

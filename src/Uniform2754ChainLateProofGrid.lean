@@ -48,6 +48,5 @@ theorem inGrid : (exactSnapshot v).profile ∈ grid n := by
   simp only [mem_product,mem_range,Snapshot.profile,packed]
   split_ifs <;> omega
 
-#print axioms inGrid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

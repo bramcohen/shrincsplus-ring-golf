@@ -55,7 +55,6 @@ theorem in_time : Timed (fun t : Tape n => channel c ss U t f) 0 := by
   intro i es at_i v w same
   exact ⟨rfl,rfl,rfl,funext fun q => funext fun _ => immediate c ss U v es q i (by simpa using at_i) w same⟩
 def zeroLabel : Empty × Coord → Label := fun _ => (0,0)
-#print axioms in_time
 end Services
 end Joint
 end Outer

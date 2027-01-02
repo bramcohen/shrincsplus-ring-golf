@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (G : Ticket → ℚ) (T : Finset Probe) (q : Probe)
 def corrected (n : ℕ) :=
   ∑ i,shareWeight i * weightedSweep k j r (reduced k j r G q (discountPoint i)) n T
@@ -43,6 +42,5 @@ theorem shareCompare (h : ∀ a,0 ≤ G a) (n : ℕ) (hn : n < 28) :
   rw [mul_left_comm _ (probeInvoice ..)]
   exact mul_le_mul_of_nonneg_left (nodeBound ⟨_,u a⟩).2 (low a)
 
-#print axioms shareCompare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

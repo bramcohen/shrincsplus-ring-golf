@@ -66,7 +66,5 @@ theorem scaledBudget (x : Bucket 3) (D : Claim c n) (q : ℚ) (low : 0≤q)
     exact bound g a h
   simp only [if_neg h,avgConst]
   exact mul_nonneg low ((normalize c).nn a)
-#print axioms normalizeBound
-#print axioms scaledBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

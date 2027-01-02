@@ -86,8 +86,5 @@ theorem monotone {e : Fin 4} {i : H} (u : d.val < e.val)
   · exact Or.inl (Or.inl n)
   · exact Or.inl (Or.inr ⟨c,lt_trans m u,t⟩)
   exact Or.inr ⟨c,lt_trans m u,t⟩
-#print axioms reservePart
-#print axioms reservedLater
-#print axioms monotone
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

@@ -44,6 +44,5 @@ theorem price (masks : List ℕ) (fail : ℕ) (small : ∀ m ∈ masks, m < 16) 
   intro m hm
   exact h.agree z hz _ (lt_of_le_of_lt Nat.and_le_right (small m hm))
 
-#print axioms price
 end Bank.Counts
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -75,6 +75,5 @@ theorem price_channels (outside : MeasurableOn (fun k => ¬LocalKey k) s)
     outside (fun _ _ => rfl) hn _ (price T ht out ha g)
   exact fun x hx => w.conditional_count b T d g again fs s ⟨T,ht⟩ outside (x:=x) hx
 
-#print axioms price_channels
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

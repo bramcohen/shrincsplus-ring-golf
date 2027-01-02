@@ -93,9 +93,5 @@ theorem noLong (k : Fin 3) (n : ℕ) (hn : n < 10) : inner long k n = 0 := by
       fun e => (not_le.mpr hn) (longWitness h e).1
     simp [occurrenceCost,Masks.ind,no,avgConst]
   rfl
-#print axioms split
-#print axioms tiny
-#print axioms noLong
-#print axioms gapShape
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

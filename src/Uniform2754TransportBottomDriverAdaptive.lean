@@ -63,6 +63,5 @@ theorem budget (n : ℕ) (x : ℚ) (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi :
   intro t
   simp only [adaptive,phase,Action.bill,debit]
   rw [← Fin.sum_univ_eq_sum_range]
-#print axioms budget
 end
 end Uniform2754.Compiler.Tape

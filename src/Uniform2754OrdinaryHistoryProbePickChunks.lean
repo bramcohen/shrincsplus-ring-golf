@@ -55,8 +55,6 @@ theorem splitEnd (m : ℕ) :
 
 theorem nothing : actual S f vacant = f (fun _ => none) := noRoles _ _ _
 
-#print axioms drawTerms
-#print axioms splitTerms
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

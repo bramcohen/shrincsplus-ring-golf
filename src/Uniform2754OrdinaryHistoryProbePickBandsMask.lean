@@ -51,7 +51,6 @@ theorem collectMask (g : H → Status) (u k : ℕ) (f : Fin 4 → Bool) (l m : M
   unfold afterCost
   exact shares _ _ _ (nonnegAvg _) (collectLast u k C s l a m g r).le
 
-#print axioms collectMask
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

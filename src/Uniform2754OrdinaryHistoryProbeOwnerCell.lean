@@ -51,7 +51,6 @@ theorem countStep (U V : Finset D) (h : d ∉ U) :
   have e : (insert d U) \ V = insert d (U \ V) := by ext x;simp;grind
   rw [e,card_insert_of_notMem (fun l => h (mem_sdiff.mp l).1),if_neg k]
 
-#print axioms countStep
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

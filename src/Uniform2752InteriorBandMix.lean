@@ -61,8 +61,5 @@ theorem scale_at (v : QVec) (den c : ℕ) (b : Bool) :
   simp only [qat,qscale,List.getD,List.getElem?_map]
   cases v[c]? <;> cases b <;> simp [component]
 
-#print axioms mix_bound
-#print axioms advance_at
-#print axioms scale_at
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

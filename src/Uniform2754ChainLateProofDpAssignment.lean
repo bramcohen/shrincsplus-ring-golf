@@ -41,7 +41,6 @@ theorem assignment_cover (early : t < j) (nn : ∀ t h, 0 ≤ V t h)
     obtain ⟨d,m,rfl⟩ := mem_image.mp hc
     exact cost d m
 
-#print axioms assignment_cover
 end Ranked
 end StopCover
 end

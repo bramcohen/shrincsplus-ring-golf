@@ -51,7 +51,6 @@ theorem drawsCap (v : Vector11 → ℚ) (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v
     norm_num
     <;> linarith
 
-#print axioms drawsCap
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

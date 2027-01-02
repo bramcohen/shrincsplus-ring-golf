@@ -129,9 +129,5 @@ theorem average_masks {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket)
 
 end Refresh
 
-#print axioms Refresh.end_rerank
-#print axioms Refresh.participants_rerank
-#print axioms Refresh.projected_eq
-#print axioms Refresh.average_masks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

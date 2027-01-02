@@ -78,6 +78,5 @@ theorem bound {w : Target} {t : Slot} {a : Site} {p : Key} (s : Shows w t a p)
   rw [excess,if_neg h]
   exact entry_nonneg _ _ _
 
-#print axioms bound
 end Fanout
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

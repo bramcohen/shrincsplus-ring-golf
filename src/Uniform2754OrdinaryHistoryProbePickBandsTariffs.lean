@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 open PhysicalRanks Assignment Pool.BatchData
 
 def atRow (n : ℕ) (d : Fin 4) (m : Mask) (r : H → Choice) (z : H → Run)
@@ -62,7 +61,6 @@ theorem tariffRow {u n : ℕ} {d : Fin 4} {m : Mask} {g : H → Status} {r : H �
   intro b hb
   exact (sup x t a b ⟨ha,hb⟩).2
 
-#print axioms tariffRow
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

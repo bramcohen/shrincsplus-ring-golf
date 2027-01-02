@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (G : Ticket → ℚ)
 
 def funded {n : ℕ} (T : Finset Probe) (a : Bucket n) := ∀ q ∈ T,collect k j r a q
@@ -85,8 +84,5 @@ theorem sameInvoice (T : Finset Probe) (a : Bucket n) (e : Equiv.Perm (Fin n)) :
   rw [probeInvoice,probeInvoice,h]
   exact congrArg (fun z => z * _) (Equiv.prod_comp e (fun i => G (a i)))
 
-#print axioms allSweeps
-#print axioms countSame
-#print axioms sameInvoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

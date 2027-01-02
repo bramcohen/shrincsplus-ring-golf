@@ -48,5 +48,4 @@ theorem Cert.pre_zero {K : Consts} {P : Uniform2752InteriorBandPrice.Consts} {I 
   simp only [Function.comp_apply,entry,if_neg pre.ne,if_pos pre,firstTwo]
   split_ifs <;> fin_cases i <;> exact ⟨rfl,rfl⟩
 
-#print axioms Cert.pre_zero
 end Uniform2752InteriorBandRates

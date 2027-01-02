@@ -47,6 +47,5 @@ theorem quotaCover {I : Type} (S : Finset I) (width : I → ℚ) (target : ℚ)
     (fun i m => le_min zero_le_one (div_nonneg (positive i m) need.le))
     (Reentry.Partial.Flex.Wide.Selection.fractional S width target need positive mass)
     hits r reorder same copies pay cost
-#print axioms quotaCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

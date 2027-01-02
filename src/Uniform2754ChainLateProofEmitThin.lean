@@ -46,5 +46,4 @@ theorem emit_average (C : Finset (Fin n)) (L : List (Fin n)) (m : Fin n → ℕ)
       (live i) pending count flags bucket (test i) (pad i) ((C.card.choose i:ℚ)/2^C.card) i :=
   thinSplits C L m distinct sub (afterThin price cont t j dead live pending count flags bucket test pad)
 
-#print axioms emit_average
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

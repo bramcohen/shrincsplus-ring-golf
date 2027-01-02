@@ -33,6 +33,5 @@ theorem Program.trace_pay (g : Program X) (S : Finset I) (keys : I → PathKey) 
     exact (marks i mem).markedPath (matchesBand i mem) (key i mem)
   simp [empty,charge,h]
 
-#print axioms Program.trace_pay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -45,7 +45,6 @@ theorem live_triple (en : ∀ xs ∈ L, Enumerated xs) (tri : L ⊆ triples)
   exact triple_cap w j loc marks mem (en _ hl).distinct (Ref.Column.triple_len q _ (tri hl))
     d (bound _ (mem_sigma.mp hy).1) S
 
-#print axioms live_triple
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

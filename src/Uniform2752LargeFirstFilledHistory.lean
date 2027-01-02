@@ -51,9 +51,5 @@ theorem fill_cost (p : Tariff) (k : Fin 3) (q j : ℕ) (t : Timeline) (n : ℕ)
     (s.toll j z (t.state z.castSucc) (t.state z.succ) (erased c z)) (a z) (x z)
 
 end Tariff
-#print axioms Rank.atom_complete
-#print axioms Tariff.fill_twice
-#print axioms Tariff.mask_fill
-#print axioms Tariff.fill_cost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

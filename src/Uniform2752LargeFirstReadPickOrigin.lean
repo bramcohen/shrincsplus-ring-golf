@@ -61,6 +61,5 @@ theorem pick_disjoint {w : Path} {s t j : ℕ} {T U : Terms} {m n : Pick} (lt : 
   exact (pick_rooted hm hv).2 (t-(s+1)+a) (by omega)
     (placed_shift w t a v.2 pl (s+1) lt)
 
-#print axioms pick_disjoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

@@ -71,6 +71,5 @@ theorem jointPrice (B : Finset (Fin 11)) (m : Fin 11 → Fin n → Finset (Fin 4
   rw [sum_comm,div_div,div_div,mul_comm (Fintype.card _ : ℚ)]
   rfl
 
-#print axioms jointPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

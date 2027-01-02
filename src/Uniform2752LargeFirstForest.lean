@@ -91,8 +91,5 @@ theorem complete_price {X : Type} [DecidableEq X] (w : Path) (s : ℕ)
 
 end Refresh
 
-#print axioms Refresh.lift_complete
-#print axioms Refresh.complete_bill
-#print axioms Refresh.complete_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

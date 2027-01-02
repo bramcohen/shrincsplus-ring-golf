@@ -113,10 +113,5 @@ theorem mass_count (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : Timeline)
   simp only [massAll,massPlan,assigned,no,ite_self,sum_const_zero,mul_zero]
 
 end Refresh
-#print axioms UnionLaw.joint_bill
-#print axioms Refresh.joint_plan
-#print axioms Refresh.joint_all
-#print axioms Refresh.mass_nonneg
-#print axioms Refresh.mass_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

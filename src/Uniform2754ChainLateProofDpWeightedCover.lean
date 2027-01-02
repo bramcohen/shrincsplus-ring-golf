@@ -15,7 +15,6 @@ set_option maxRecDepth 6000
 variable (ok : ℕ → Node n j → Sample n j → Prop)
     (V : ℕ → Hist → ℚ) (t : ℕ) (b : Node n j)
 
-
 /-- Samples sharing a child may use different debit factors. Keep the largest
 edge weight within each child so the rectangle is charged just once. -/
 theorem weighted_cover (early : t < j) (nn : ∀ t h, 0 ≤ V t h)
@@ -58,7 +57,6 @@ theorem weighted_cover (early : t < j) (nn : ∀ t h, 0 ≤ V t h)
       exact le
   exact Pays.mono h Subset.rfl (cost e me)
 
-#print axioms weighted_cover
 end Ranked
 end StopCover
 end

@@ -56,7 +56,5 @@ theorem interiorCount (hj : j ≤ 27) : 262144 ≤ (probes j b).card :=
   (show 262144 = 2^18 by decide).le.trans
     ((Nat.pow_le_pow_right (by decide) (by omega : 18 ≤ 45-j)).trans (branchCount j b (by omega)))
 
-#print axioms interiorCount
-#print axioms probeCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -14,7 +14,6 @@ variable {q : ℕ} (p : Tariff) (k : Fin 3) (t : Timeline) (r : Ticket)
     (x : p.History k t c) (y : (z : Fin 11) → Naming q t c z)
     (fallback : Fin q) (v : Fin q → Donor.Tape45 (Event.width k))
 
-
 theorem center_finish (w : Path) (s d : ℕ)
     (eq : (Rank.releaseSite w s d).val = (w.site (s+min 4 (d+1))).val) :
     s + min 4 (d+1) = s+4 := by
@@ -55,6 +54,5 @@ theorem next_entry (a : Runs t c) (stay : ¬ p.departs k t r c x a) (early : (vi
   obtain ⟨i,_,eq⟩ := mem_image.mp mem
   exact ⟨⟨z,i⟩,eq,stop.symm⟩
 
-#print axioms next_entry
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

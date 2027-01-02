@@ -51,7 +51,5 @@ theorem col_bound {S : Finset Arc} (m : Minimal S) (valid : S ⊆ arcs) : col S 
   have := tag_bound m valid
   omega
 
-#print axioms col_erase
-#print axioms col_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

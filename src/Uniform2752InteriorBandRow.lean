@@ -78,7 +78,6 @@ theorem marked_bound (w : ℕ → X → X → ℚ) (m : ℕ → X → X → Prop
   obtain ⟨a,h⟩ := rows L hL s
   exact (a.local_bound (fun x => hw L s x hL) h).2
 
-#print axioms marked_bound
 end Row
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

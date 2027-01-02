@@ -41,6 +41,5 @@ theorem low_price (f : ℕ) (cell : Cell r m k N c i z a b) (fuel : 7-i ≤ z+f)
       show k+1-(z+1) = k-z by omega]
     exact ih cell.step (by omega) (by omega) (by omega)
 
-#print axioms low_price
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

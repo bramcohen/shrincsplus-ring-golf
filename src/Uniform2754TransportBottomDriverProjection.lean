@@ -60,7 +60,6 @@ theorem projects (n L : ℕ) (t : Raw sz Bool) (es : History sz) (rel : D → Bo
         simp only [ordinary_branch,erun,tickAsk]
         rw [ih _ _ _ _ _ ok]
 
-#print axioms projects
 end Channel
 end
 end Uniform2754.Compiler

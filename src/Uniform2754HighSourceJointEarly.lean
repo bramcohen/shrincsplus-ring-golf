@@ -40,6 +40,4 @@ theorem outward {p : ℤ} {d j w : ℕ} (q : aimed p d) (l : j<d) (h : d≤9)
   rcases q with c|c
   · exact coneExclusion m (by omega) (by omega) c
   exact altExclusion m (by omega) (by omega) c
-#print axioms distant
-#print axioms outward
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

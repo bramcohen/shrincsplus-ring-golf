@@ -36,7 +36,6 @@ theorem hT_0_10 : ∀ c ∈ cases selected 0 10,
 theorem sum_0_10 : ∑ c ∈ cases selected 0 10, tOf bands_0_10 c = 0x74ce7e := by
   decide +kernel
 
-
 @[irreducible] def bands_1_10 : List TickRow := eval% decTickRows "1R6$f8gnGE/*9LV><aDj`}1X6<$63/X@U^}n5~INT.i1O1^6NF$2~HhKQk'hfynktY;k1d7@sy/b)?QteCA'yC,WdH45X'i7%~NK1+|Q[$Dv$hW#W&r$b01g5v{wI_1W@68g/b5ej,R'n76%.v=}#U;}A$q{h0h95.,i1l6$fz]4rdWP.f4fk(x=H}'s7@e6dtdr6d,k3V1b8nZ`4,A1r6&%d/fL<M'{pWpM$r@[$d'x7%USmSI:nQo&^:TrUzhF$Jg1v5bRO8nUUqL[qR_CF{EG'}7%g9PkvYr%LpHKaBd8al$T,1{5ZX]W[Q'jo,d&?P,r3C(&7'A<8{4F;nT:XoM#Jg%n%JA2$5yi^euNq*^$6800}UzT(+7)_Y+x[AI92kB#>3A$;v&fe2)6$QWyD:UU;HtB6k6<4'r217c:e3viKVY5)o,Z$Uu_0Fw7(67$o0nBLlnQ'U`5UPtjd7$%)245=f,O3Cv1b$4Yx(+D53(;7%uWD88>*.[clQ#lEdVn$]1295Km;havbzl0*v)Gr#s;(@7'K:#,.M~|xh6Gf1Sy4@%Ow2>5d,MALo`S?ZJdTs#,BH2E7N($%|VP>(w*XO`1[E:d;Xk2J7LVw<Y|dmPTW/ObZ4Pkn:hW(O7%/^;k`fsYFD.U:g$@:U$5O2M5:6I=z6:&WaWn@=1OA1(T7&51uXL@Ut.NAyyj(L0`$l(2R5FM):AIaQ^9@*PZF0}82Y7B5HvQu.=Y){GU]6UbT}4y&2_7@+ZFW;vGvHrmh*l,'_z3i02d7T[QPz>*ju[ELN5]P;p4?;z(i7%,4jpa.A41<{Jt9(r&O$4.2g5/8K0$;.WO@Me}uzY~*2n77S%G,.eN8U/qy_8[3o2.zI2s76V$acBjo5$v>#)<lE[].H[2x7BW7j^1Y|b1l>f2_S8VQ50~2}7Kt6[h]?yQ8(gza+rqHR:D|[d72ciIJi_L7XH+}MdGk2_+9rRi7'S{s7Jbi6@}kWxOdbRY%Tn[g587tl;[%23~IY}l0'$0Rn7)VZutXT^?#S@*A=0E?i&b:[l5?we_5&wrQ.t^KZN9=4Rs7,u$'&JMJ0sOvaOo<y2f(U2[q5N=ng6uYdMbI?sS8R5<[x7Qf|mH&`|1)Wt63D'uy^=_HR}70Q>BVbbij,r+4]0UZdK*$.[{6$?P?[cpOwL6$.5j86zgS&74KAd6IaZ]g|@@tNC/6g,7a]$6$L.AHMfyW)<^8/Zv#ZnS+7<#K+LJ^o.[<up+S2M]W1M`]*6${lf[ZvF}#ko|Hu?SH$.S17+RU0p~7Fz,WXsf8@)b['jw]/5a02e`^ZBNzb;F%(`_FS67,:l?qw~^y$mc#^U}J]P(5)]45b8zKn%mswmF7RIc|vGS;704GX1+HOD+E,oOf2y+')ov]95h_,<4IDPv0@464G5:JS@75gf&c^ikZd#hwUWyBwC,zR]>6$#YRsl}9{{:)[VPZw7WSE7*&jy+6=H>0sXNHS&sc_&zM]C5NF>Rb@=EbBlMNIw@c<SJ7)>1a_75//@4g,kopHbC&SS]H5JpL~/pTLTp0T1:6|?:SO7+4/SZEy7uKj?_YRt:f`'Xr]M5N#@v7_o*>'K#7T6~#<ST7/tKe0RsB<e/bq^;X&9:)`l]R5[/Sc]Pkl]k@@JJQR=CSY7(5*1TAg~6f=:$;WI3[|%v{]W5AZx_s&4[n#<]Wa~p+5S_7(/N}ze>ho54D#jjJtx0%so]]5@L|5,f&8^K|+T'Yn#4Sd7)S8nZxJA7nO,MKTH,do&`C]b5Awwd#WJ/3ybx&7CZV5Si7,K`7Rk?5;EHN1Kr6%9:(>S]g5J<)kGMB$cMP<h]Bz?:Sn7'5u~]w:tXs|:a6y];cP%Cz]l59[{hHj^Ux?rs@(_5X1Ss7'/&.+}JNJEaIZ}`'66#%@,]q59'Y&]1@C'^Nvy$HN90Sx7(;2]5X#S;Vd>r[Ggvm3%zF]v5:naK)gE%c@J1o,uxe1S}7*T#~pdUHjL/w?9=Iy^f'8;]{5A7&W.)KmGNpFP:Kw55"
 
 theorem weight_1_10 : W 1 10 = (0xb38d9da35f532f6031f29888be7b978a7005e1f2abafc1d4b9e322f81a472d1fa31dfb2119 : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
@@ -56,7 +55,6 @@ theorem hT_1_10 : ∀ c ∈ cases selected 1 10,
 theorem sum_1_10 : ∑ c ∈ cases selected 1 10, tOf bands_1_10 c = 0x32fe17 := by
   decide +kernel
 
-
 @[irreducible] def bands_2_10 : List TickRow := eval% decTickRows "1R7,Ds?bB@Bn0OqZdI[2[D%1W8$Qt0(j'g|d?X4$ip^T6%71^9%ROb8NaTDNvo`h1`p;$t>BA1c9'4qfe:@VDJdV]h=+6>aBlVM1h9*Cl..([1Ebv4zJ~I3b6|R}Z1n9,_[Hm%llWy~FUvh$Oc?8k$>>1s93Jkq|Kqr*dYF0%c#qd98e%(y1w9&l8d}O`|[nOiR*mZd0I*zQc1|9&rzNnk)0^H,gsz+}UPnMqRY2%9)>1^5,:.2yW@axCUQxO&vpm2+9,@M4Aa%xV|ZEd._cO*W.8$:;209%9J0zt^V{{ZoL0d:;w_=<>|259%/9k1&A4(&d4C/r'2[k|U=[2:9&SZf/y+%0`5sEzsWMfSFtNS2?9(8b1pf:/ZYR+]yM7G}dTvd%2D9$N&Q'$|2gj)eJqno:9MqH5b2I9$HyE^<f4*R9V~)^)@)&`>5#2N9%QCVY#<lN*&#>`TE5k,c3B42S9&^l#o;GA(=?O/L)7Sq]q|Ou2X9$'S]ZD{wGV6fA0;)D$QM10`2^8|wFuNdhOb+P0G+P`xwF'/k2c9$c.VV,eVd;]GW(4=W_>N;8E2h9%Enb/l?w07M)_7D:~S<t=@^2m8b.$p*>j~(akG:M%s7aEC+52r8_)^;RO<]*WgTG(7n'W6C*k2w9$(aA}s&^BH>A@HEtK*p$&0n2|9$Fms%c^sD8LS[z%wdstK[4e[^9$1a_mR2/;#wGI]C]q.]2H1u[c9$pmk~,h/<X~)h>'ccuZ(T:6[h9%.K#iRaIN+/'ao_p'[WVx=Q[m9%|/_nPDMX06MQ+&Gw=3dXGj[r9'Qo^F/.&(A1fka0ye6:fpZB[w9$a)&hWWCt#dI+4_/UM%ah8,[}93'8HESE0IMyHao8o^(xw]%$@]&96ZFS=Vyt`FaygY0F=QkNO%P3]+9>NdUivt>E=9`]$w9JsUL}&U#]19,}.ml_Ic)y7GoA7q|;}0R$B:]69,.]A,}2/*(2xw;bX,f},i$7s];9/FA{&3fS,4s|4TH/@B8bf$S1]@93d<O~*D]kB?Q{Ju,~AVN5%,7]D9)@Wv/PAw]S.;Sa2S?kFw&q/]I9),CXXon<m#5nI81mda1pmnV]O9*VO9OXZBW}nEgh/7|MG1m$$.]T9.gvT@Z<a(~o2@b,awXO(>$KM]X9(&qOFKG@Xk__+M{o,Jv99aj]^9'gm>@Km~Sh^++W'4_S6Tj^1]c9(nWkF[Mt%]8)VW9iLF*UJk,]i9+:Z8#QTj8%UFkIM`F(CZ*$,J]m9&yeP(QF@#7rp|P?%:ib^fSP]r9&ftQ*c(d}9~/whS3pqXOHP}]w9'RNn31(#n1`DB4F6~$DfdZJ]|9)F&%K_Qz;x{=W0Tc|>V.gqr"
 
 theorem weight_2_10 : W 2 10 = (0x15ac940a47974be28ef6873b0e20eb8adde3e76ed9930799ad2fcc68118fd96aab98db7ee9 : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
@@ -75,7 +73,6 @@ theorem hT_2_10 : ∀ c ∈ cases selected 2 10,
 
 theorem sum_2_10 : ∑ c ∈ cases selected 2 10, tOf bands_2_10 c = 0x4c4aa := by
   decide +kernel
-
 
 end InteriorFold.Bands
 end

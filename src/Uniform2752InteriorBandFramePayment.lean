@@ -68,8 +68,6 @@ theorem mixed_payment (h : L.model.Hyp H P) (dst : f.Destinations L D)
   obtain ⟨p,t,b⟩ := rep m hm
   exact p.discounted (dst c ok y (sub hy)) t b
 
-#print axioms triple_payment
-#print axioms mixed_payment
 end Frame
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

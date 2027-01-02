@@ -46,7 +46,6 @@ theorem rollRim (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   have eq := Rim.rateEq v j0 tot radius m target ranks c j
     (fun t => Tree.twoMenu (target t)) need C h
   exact eq.le.trans (cap h b)
-#print axioms rollRim
 end Center
 end Seam
 end

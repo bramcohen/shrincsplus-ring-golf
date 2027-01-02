@@ -85,7 +85,6 @@ theorem rinj : Function.Injective w.read := by
   · obtain ⟨rfl,rfl⟩ := w.hinj e.1 e.2.1
     rw [Prod.ext e.2.2.1 e.2.2.2]
 
-
 variable (a : K → Accepted)
 def src : Port K → Source (marks a) Half
   | .q k b c d => quarter a k b c ⟨d.val+1,by omega⟩
@@ -133,7 +132,6 @@ theorem marked_iff (fixed) (r) (j) :
     rw [w.marked,Sum.inr.injEq,(w.inj a).eq_iff]
   · rw [w.unmarked a fixed (not_exists.mp h)]
     simp [Ne.symm (not_exists.mp h j)]
-
 
 def hidden (r : Read Half) := decide (∃ j, w.addr a j = r)
 
@@ -224,9 +222,6 @@ theorem cost (x : K × Coord → Label) (table : Cell → Answer)
   apply w.layout a u.fixed _ _ covers
   exact List.Nodup.of_map _ (once _ _ _ _ _ _ (by simp))
 
-#print axioms cost
-
-
 omit [Fintype K] [DecidableEq K] in
 def examined : Output K → Prop
   | .nonce k b c i | .q k b c _ i => i ∈ side ((a k).low b) c
@@ -266,8 +261,6 @@ theorem root_input (x : K × Coord → Label) (k : K) (b : Bool) (p : Half) :
   rw [fields_eq]
   rfl
 
-#print axioms examined_cost
-#print axioms pair_input
 end Layout
 end
 end Uniform2754.Menu.Transport.QueueSite

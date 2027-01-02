@@ -67,8 +67,5 @@ theorem agedRootInput (hu : Width u) (hw : (w.site 0).val < u)
   exact chainMono (startAge (b:=7) (i:=28+d.val) (j:=0) hu (by omega) (by omega)
     (by decide) v) _ _ _ _ _
 
-#print axioms allRatesAge
-#print axioms agedScoreInput
-#print axioms agedRootInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

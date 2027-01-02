@@ -29,6 +29,5 @@ theorem capacity {i r : Fin 8} (lt : i < r)
   rw [card_sdiff_of_subset sub,card_range,cut,Nat.card_Ico] at le
   exact le.trans (by omega)
 
-#print axioms capacity
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

@@ -73,7 +73,5 @@ theorem oldRate {v : FrameOf} {x y : ℤ} {j : ℕ} (rev : f.reverse=v.reverse)
   have zero : probability (fun x => H a x ∧ matched v k (t+11) g z x) = 0 := by
     simp [probability,avg,Masks.ind,none]
   exact zero.le
-#print axioms freshRate
-#print axioms oldRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

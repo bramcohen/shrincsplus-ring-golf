@@ -65,6 +65,5 @@ theorem frontFree (i : ℕ) (hi : i<44) (g : List Cover.Tile) (f : Fin g.length 
     (H : Box n) (e : H ∈ (frontRule k x i g hi f).yes) (a : Fin n) :
     Exposed k (t a) (H a) :=
   fun u d m y b => ((readFront k x t i hi g f low markers last).1 H e a u d m y b).mp
-#print axioms frontFree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -73,10 +73,5 @@ theorem splitExits (t n : ℕ) (small : n ≤ 11) :
   disjoint_left.mpr fun _ old last =>
     disjoint_left.mp (balance k a r t n small).2.1 old (mem_sdiff.mp last).1
 
-#print axioms enter
-#print axioms fresh
-#print axioms balance
-#print axioms counts
-#print axioms splitExits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History.Sites

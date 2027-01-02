@@ -61,7 +61,6 @@ theorem front2 : Front 1 (masked 2) := by
   · exact front2C2 a h hh
   · exact front2C3 a h hh
   · exact front2C4 a h hh
-#print axioms front2
 theorem front4C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 2 0 (masked 4) false a.val h.val ≤ upF (masked 4).card a.val h.val := by
   have z : masked 4 = ({2} : Mask) := by decide +kernel
@@ -100,7 +99,6 @@ theorem front4 : Front 2 (masked 4) := by
   · exact front4C2 a h hh
   · exact front4C3 a h hh
   · exact front4C4 a h hh
-#print axioms front4
 theorem front6C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 1 0 (masked 6) false a.val h.val ≤ upF (masked 6).card a.val h.val := by
   have z : masked 6 = ({1,2} : Mask) := by decide +kernel
@@ -139,7 +137,6 @@ theorem front6 : Front 1 (masked 6) := by
   · exact front6C2 a h hh
   · exact front6C3 a h hh
   · exact front6C4 a h hh
-#print axioms front6
 theorem front8C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 3 0 (masked 8) false a.val h.val ≤ upF (masked 8).card a.val h.val := by
   have z : masked 8 = ({3} : Mask) := by decide +kernel
@@ -178,7 +175,6 @@ theorem front8 : Front 3 (masked 8) := by
   · exact front8C2 a h hh
   · exact front8C3 a h hh
   · exact front8C4 a h hh
-#print axioms front8
 theorem front10C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 1 0 (masked 10) false a.val h.val ≤ upF (masked 10).card a.val h.val := by
   have z : masked 10 = ({1,3} : Mask) := by decide +kernel
@@ -217,7 +213,6 @@ theorem front10 : Front 1 (masked 10) := by
   · exact front10C2 a h hh
   · exact front10C3 a h hh
   · exact front10C4 a h hh
-#print axioms front10
 theorem front12C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 2 0 (masked 12) false a.val h.val ≤ upF (masked 12).card a.val h.val := by
   have z : masked 12 = ({2,3} : Mask) := by decide +kernel
@@ -256,7 +251,6 @@ theorem front12 : Front 2 (masked 12) := by
   · exact front12C2 a h hh
   · exact front12C3 a h hh
   · exact front12C4 a h hh
-#print axioms front12
 theorem front14C0 : ∀ a h : Fin 5,h.val ≤ a.val →
     frontRow 4 1 0 (masked 14) false a.val h.val ≤ upF (masked 14).card a.val h.val := by
   have z : masked 14 = ({1,2,3} : Mask) := by decide +kernel
@@ -295,4 +289,3 @@ theorem front14 : Front 1 (masked 14) := by
   · exact front14C2 a h hh
   · exact front14C3 a h hh
   · exact front14C4 a h hh
-#print axioms front14

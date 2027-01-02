@@ -29,6 +29,4 @@ theorem Cert.charge (h : Cert K P I sel) (ht : t < 44) (hf : f < 8) :
   simp only [finish,lookup_range _ _ ht,per_map,List.map_map,lookup_range _ _ hf,
     Function.comp_apply]
 
-#print axioms Cert.covers
-#print axioms Cert.charge
 end Uniform2752InteriorBandRates

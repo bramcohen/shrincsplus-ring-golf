@@ -54,6 +54,5 @@ theorem vertices (r : ℚ) (hr : 0<r) (L : Rates) (cap : ceiling r L)
     field_simp at a0
     apply (mul_le_mul_iff_right₀ hr).mp
     linarith only [a0]
-#print axioms vertices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

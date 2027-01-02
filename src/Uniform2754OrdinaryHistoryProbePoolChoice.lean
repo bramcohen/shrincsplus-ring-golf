@@ -66,7 +66,6 @@ theorem treeEqRat (b : Bool) (r n : ℕ) (g : RimArithmetic.Branch → ℚ) :
     apply sum_congr rfl
     intro y _
     rw [graftFork,packFork,forkCount,pow_add,mul_assoc]
-#print axioms treeEqRat
 theorem cueRat (b : Bool) (U : Rim.Span) (x : Leaves)
     (g : RimArithmetic.Sym → RimArithmetic.Cut → ℕ → ℚ) :
     (let v := if b then (cut U).swap else cut U
@@ -92,7 +91,6 @@ theorem directedRat (b : Bool) (H : ℕ) (U : Rim.Span)
   apply sum_congr rfl
   intro x _
   exact congrArg (fun a => (-1:ℚ)^Seam.Tree.count x * a) (cueRat b U _ g)
-#print axioms directedRat
 
 theorem choose (w : Path) {t : ℕ} (ht : t ∈ slots) (f : Finset Probe → ℚ) :
     (∑ D ∈ ((twoWords w t).image (Probe.later t)).powerset,(-1:ℚ)^D.card * f D) =
@@ -107,7 +105,6 @@ theorem choose (w : Path) {t : ℕ} (ht : t ∈ slots) (f : Finset Probe → ℚ
   rw [←h,sum_image (fun _ hx _ hy e => Seam.Tree.unique hx hy e)]
   simp only [card_image_of_injective _ (paintInj w t),pathCount,Seam.Tree.family,graftPaths,image_image]
   rfl
-#print axioms choose
 theorem decodeFamily (t : ℕ) {x : Leaves} (hx : x ∈ Seam.Tree.all (45-t)) :
     Rim.decode (Seam.Tree.family t (Seam.Tree.paths x)) t = x := by
   obtain ⟨g,h⟩ := Rim.decoded (Seam.Tree.family t (Seam.Tree.paths x)) t
@@ -135,7 +132,6 @@ theorem directedSlot (w : Path) {t : ℕ} (ht : t ∈ slots) (U : Rim.Span)
   have q := (inSlots _).mp ht
   rw [show 45-t-2+2=45-t by omega] at h
   rw [decodeFamily t h]
-#print axioms directedSlot
 def tests (w : Path) (t : ℕ) := (twoWords w t).image (Probe.later t)
 def stack (w : Path) : ℕ → ℕ → Finset Probe
   | _,0 => ∅
@@ -182,7 +178,6 @@ theorem allTests (w : Path) : twoMenu w = guardSet ∪ stack w 36 8 := by
     rintro ⟨a,b,c⟩
     exact ⟨s,List.mem_toFinset.mpr ((inSlots _).mpr ⟨a,b⟩),mem_image_of_mem _ c⟩
   | _ => simp [stack,tests]
-#print axioms allTests
 def labeled (w : Path) : ℕ → List Rim.Label → List Rim.Glyph
   | _,[] => []
   | t,s::p => Rim.orient (w.dir t) s :: labeled w (t+1) p
@@ -220,7 +215,6 @@ theorem compiledStep {w : Path} {t n : ℕ} {C D : Finset Probe}
     have m := ((testIff _ _ _ _).mp (p h)).1
     omega
   simp [z]
-#print axioms compiledStep
 theorem fixedEq (w : Path) (t n : ℕ) (lo : 36 ≤ t) (hi : t+n ≤ 44) (U : Rim.Span) (g : Result) :
     fixed w t n (cut U) g =
       ∑ D ∈ (stack w t n).powerset,(-1:ℚ)^D.card *
@@ -241,7 +235,6 @@ theorem fixedEq (w : Path) (t n : ℕ) (lo : 36 ≤ t) (hi : t+n ≤ 44) (U : Ri
     have q : D ⊆ stack w (t+1) n := mem_powerset.mp hD
     simp only [Rim.compile,decodedStep p q,compiledStep p q,read,labeled]
     simp only [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
-#print axioms fixedEq
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

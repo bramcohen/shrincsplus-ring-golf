@@ -131,8 +131,4 @@ theorem exactSum_fastJointKernel_price :
     257 * exactSum (Dated.kernel (supplyOf jointLedgers)) ≤ 572283269120 :=
   exactSum_le_of_pairBound pairBound_all_75
 
-#print axioms pairBound_all_75
-#print axioms fast_pairBound_all_75
-#print axioms exactSum_fastJointKernel_price
-
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

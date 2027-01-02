@@ -83,6 +83,5 @@ theorem posted (early : i<8) (x : Bucket 3) (c : ℕ)
   rw [mul_assoc (prefixAmount _ _ _ _ _ _ _ _)]
   exact paidByCount k i hi y P Q early n c (a+u.extra)
     (fun r z => F z a d s e g j r) _ (duty a d h s e m g j live)
-#print axioms posted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

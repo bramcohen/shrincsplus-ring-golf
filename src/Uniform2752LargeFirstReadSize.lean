@@ -58,7 +58,5 @@ theorem end_count (z : Fin 11) :
   rw [(ok.counts z).2.1,actualSet,Nat.mul_succ]
   rfl
 
-#print axioms runs_size
-#print axioms end_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

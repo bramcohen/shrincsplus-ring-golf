@@ -33,7 +33,6 @@ theorem projectInj (early : ∀ i,∃ k,labels k=u i) (late : ∀ i,∃ k,labels
   have eq := congrArg Prod.snd (congrFun h k)
   simpa only [projected,e,own,Option.some.injEq] using eq
 
-#print axioms projectInj
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

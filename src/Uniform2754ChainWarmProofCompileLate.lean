@@ -12,12 +12,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -87,8 +82,6 @@ theorem splitBridge {h k d n rank : ℕ} {a : ℕ → ℕ} (hd : rank+1+n ≤ d)
   rw [mem_range] at hm hn
   rw [jumpClosed _ _ ht,if_neg (by omega),mul_zero]
 
-#print axioms splitBridge
-
 theorem realizeRow {z h rank : ℕ} {a base : ℕ → ℕ} {M : ℕ → WarmMini.Draw} {lower : WarmMini.Row}
     (hh : 0 < h)
     (hw : ∀ m,w m R = base m)
@@ -130,4 +123,3 @@ theorem realizeRow {z h rank : ℕ} {a base : ℕ → ℕ} {M : ℕ → WarmMini
       exact splitBridge (by omega) ht before
     simp only [if_neg h2,hw]
 
-#print axioms realizeRow

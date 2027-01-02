@@ -72,9 +72,5 @@ theorem folded_value (L : Marked Y) (n : ℚ) (hn : 0 ≤ n)
       n * value b g ((L :: tail).map Marked.plain) i + once b g (L :: tail) i := by
   rw [flagged_value, if_neg (by decide : ¬ false = true), once_normal]
 
-#print axioms folded_value
-#print axioms rescale_value
-#print axioms refined_lower
-#print axioms refined_upper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

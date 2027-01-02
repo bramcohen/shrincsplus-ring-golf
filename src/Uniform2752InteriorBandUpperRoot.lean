@@ -54,6 +54,4 @@ theorem max_mem (xs : List ℕ) {x : ℕ} (mem : x ∈ xs) : x ≤ maxList xs :=
       exact rest _ m
   exact (h xs 0).2 _ mem
 
-#print axioms upper_root
-#print axioms max_mem
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Fees

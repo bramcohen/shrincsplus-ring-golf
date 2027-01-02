@@ -98,6 +98,5 @@ theorem extensions {F : Finset (Finset X)} {N K : Counts} (r : Kind)
   rw [sum_const,smul_eq_mul]
   exact Nat.mul_le_mul_right _ first
 
-#print axioms extensions
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

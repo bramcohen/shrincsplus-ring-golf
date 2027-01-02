@@ -59,7 +59,6 @@ theorem rollNN {p : ℚ} {r : Y → X → ℚ} (hp : 0 ≤ p) (hr : ∀ y x, 0 �
   | cons y ys ih =>
     rw [roll]
     exact add_nonneg (ih _) (sum_nonneg fun _ _ => mul_nonneg (hr _ _) (ih _))
-#print axioms step
 end Extra
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

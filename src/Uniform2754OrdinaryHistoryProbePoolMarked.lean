@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Reentry.Partial Reentry.Partial.Flex Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
 open PhysicalRanks Paired
 open Reentry.Partial.Flex.Wide.History2754
@@ -53,7 +52,6 @@ theorem selectedGroup (hu : Width u) (hw : (w.site 0).val < u)
   intro a ha
   simpa only [scoreHit,Full2754.Positive.stripHit,markAt,f] using g a (hs ha)
 
-#print axioms selectedGroup
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

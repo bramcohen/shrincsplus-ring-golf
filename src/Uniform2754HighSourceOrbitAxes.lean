@@ -50,7 +50,5 @@ theorem wordMean (i j : Fin 11) (ne : i≠j)
     fun a => ⟨⟨0,(Paths.limits a.val).1⟩⟩
   exact twoMean (fun a : Fin 11 => Fin (radix a.val)) i j ne f
 
-#print axioms wordMean
-#print axioms twoIndependent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

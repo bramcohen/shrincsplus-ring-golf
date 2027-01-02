@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Word clears depart exits lose)
 theorem hitsMean (i : ℕ) (p : RimArithmetic.Pattern) (x : Word) :
     avg (fun y => if clears i p x y then 1 else 0) = (lose i p x:ℚ)/2025 := by
@@ -54,7 +53,6 @@ theorem averageOn (i : ℕ) (p : RimArithmetic.Pattern) (x : Word) (u : ℚ) :
   rw [avgLinear,weightedMean,onRate]
   ring
 
-#print axioms averageOn
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

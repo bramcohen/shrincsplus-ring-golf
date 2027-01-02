@@ -27,6 +27,4 @@ theorem value_zero (R m k N c i : ℕ) :
     levelValue R m k N c i 0 = (rawNum R m k N : ℚ) / rawDen m k c := by
   simp [levelValue]
 
-#print axioms advance_num
-#print axioms advance_den
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

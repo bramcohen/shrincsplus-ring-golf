@@ -78,5 +78,4 @@ theorem twelve (h : Minimal S) (sub : S ⊆ donors) (hit : ∀ x ∈ S, Hit 12 r
   rw [not_nonempty_iff_eq_empty.mp e,sum_empty] at a
   exact a.trans (by norm_num)
 
-#print axioms twelve
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

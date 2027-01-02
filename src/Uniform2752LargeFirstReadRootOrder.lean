@@ -42,6 +42,5 @@ theorem matching_mixed (left right : List (Root X)) (v : Root X)
   exact (v.step_le (matchingSum left (plain b)) _ _ (matching_bound left b hb before) T).trans
     (mul_le_mul_of_nonneg_left (v.joint_step _ inc nn joint T) (mass_nonneg left))
 
-#print axioms matching_mixed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

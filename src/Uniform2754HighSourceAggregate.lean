@@ -60,7 +60,5 @@ theorem priceAssigned (i : ℕ) (R U C : Finset (Fin n)) (d₁ : Disjoint U R)
     exact div_le_div_of_nonneg_right (le_mul_of_one_le_right (by positivity) (one_le_pow₀ one)) (by positivity)
   · rw [←mul_pow]
     exact pow_le_pow_left₀ (by norm_num) (by linarith) _
-#print axioms orderedUnion
-#print axioms priceAssigned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

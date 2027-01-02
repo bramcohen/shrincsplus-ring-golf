@@ -21,6 +21,5 @@ theorem guard_region (w : Path) (z : Site) (d : Shift)
   norm_num
   omega
 
-#print axioms guard_region
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.UnionLaw

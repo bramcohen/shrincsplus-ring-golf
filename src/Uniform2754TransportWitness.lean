@@ -31,7 +31,6 @@ theorem realizes (x : D → Label) (tag : Read I → Label ⊕ D)
   exact (congrArg label (inj.extend_apply (fun i => preimage (evalTag x (tag i.val)))
     (fun _ => 0) ⟨r,h⟩)).trans (label_preimage _)
 
-#print axioms realizes
 end Prefix
 end
 end Uniform2754.Menu.Transport

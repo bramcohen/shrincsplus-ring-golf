@@ -42,7 +42,6 @@ theorem live_swap (safe : pg.Safe L) (F : Segment i sz K → Answer → ℝ≥0�
   funext z
   simp only [Function.update_self]
   exact before_same w a u draw pg g t c δ L init safe i z (fun p => F p z)
-#print axioms live_swap
 
 def target (p : Segment i sz K) :=
   (p (Fin.last i.val)).bind (observation w a u g)
@@ -72,6 +71,5 @@ theorem live_rate (safe : pg.Safe L) (W : Segment i sz K → ℝ≥0∞) :
   apply expectedValue_mono
   intro y
   exact one_rate _ _ _ _ _ _ _
-#print axioms live_rate
 end
 end Uniform2754.Compiler.Tape

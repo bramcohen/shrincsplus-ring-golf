@@ -110,6 +110,5 @@ theorem poolLe {n u b k r : ℕ} (hu : Width u) (hb : b < 11) (hr : r ≤ n-k) :
   exact fillMono (freshNN ..) (freshLe hu hb)
     (by simp [warmLe.trans fullLe]) hr le_rfl
 
-#print axioms poolLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

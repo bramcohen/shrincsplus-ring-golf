@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (G : Ticket → ℚ) (T : Finset Probe) (q : Probe)
 
 theorem addCount {n : ℕ} (x : Bucket n) (a : Ticket) (h : probe k j r a q) :
@@ -54,6 +53,5 @@ theorem pickPivot (n : ℕ) (v : ℕ → ℚ) :
     simp only [prepend,Fin.cons_zero,Fin.cons_succ,mul_assoc]
   simp [h,vote,prepend,avgConst]
 
-#print axioms pickPivot
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

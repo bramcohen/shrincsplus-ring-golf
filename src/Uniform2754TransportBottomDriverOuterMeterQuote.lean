@@ -52,7 +52,6 @@ theorem reader_bound (safe : a.c.tree.Safe L) (quiet : g.oth = pure false)
   intro r
   rw [avg_ev]
   exact expectedValue_mono _ (cap r)
-#print axioms reader_bound
 end Services.Engine
 end Joint
 end Outer

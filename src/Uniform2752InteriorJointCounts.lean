@@ -87,8 +87,5 @@ theorem edgeCounts (S : Source k q) (c : Case) (b : ℕ) (s x : State)
     exact measuredFlow S.size event.2 (S.get a r).raw c i key
   · exact (nz rfl).elim
 
-#print axioms centersLimit
-#print axioms measuredFlow
-#print axioms edgeCounts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

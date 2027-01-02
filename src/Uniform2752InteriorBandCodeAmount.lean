@@ -32,6 +32,5 @@ theorem amount_by_code (a : M.Assignment I b Λ) {H : ρ → ℚ} {P : ι → �
   rw [(s x).sites] at res
   exact res
 
-#print axioms amount_by_code
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Rules

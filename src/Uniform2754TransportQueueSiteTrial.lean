@@ -70,7 +70,5 @@ theorem search_law {x : K × Coord → Label}
   intro z
   exact s.law base fallback (w.answers T base p h s fallback) hx
 
-#print axioms included
-#print axioms search_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

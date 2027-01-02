@@ -58,7 +58,6 @@ theorem incoming_bound (a : ℕ × ℕ → ℚ) (ha : ∀ i, 0 ≤ a i) (D : Fin
     _ ≤ _ := sum_le_sum_of_subset_of_nonneg inter_subset_right
       (fun _ _ _ => mul_nonneg (ha _) (Donor.Leg.nonneg _))
 
-#print axioms incoming_bound
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

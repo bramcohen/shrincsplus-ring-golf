@@ -60,7 +60,6 @@ theorem four26 (C : Costs) (p : Ledger C) {x : ℚ}
   rw [add_div]
   exact (fourLedger C p 26 (by norm_num : (1:ℚ) ≤ 1664)).trans (add_le_add receipt error26)
 
-#print axioms four26
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

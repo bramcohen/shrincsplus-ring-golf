@@ -45,7 +45,6 @@ theorem firstRole (A : Finset Wide.Ticket) (B : D → Finset Wide.Ticket)
   rw [rangePin,sdiff_singleton_eq_erase]
   exact h.symm
 
-#print axioms firstRole
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

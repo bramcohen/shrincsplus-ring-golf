@@ -62,7 +62,6 @@ theorem noRoles (A : Empty → Finset Wide.Ticket) (S : Finset H) (f : Gain H) :
   simp only [sum_singleton,bare,sum_const,card_univ,Fintype.card_embedding_eq,Fintype.card_empty,
     Nat.descFactorial_zero,one_smul]
 
-#print axioms joinRoles
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

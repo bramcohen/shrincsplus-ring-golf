@@ -68,7 +68,6 @@ theorem ageRequired {x y : Path} {r t a D : ℕ} (rt : r ≤ t)
     have := far.2.2
     omega
 
-#print axioms ageRequired
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

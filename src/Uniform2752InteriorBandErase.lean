@@ -7,7 +7,6 @@ open Finset
 open scoped Classical
 set_option autoImplicit false
 
-
 def interior (x : Arc) : Prop :=
   3 ≤ x.1.val ∧ 0 < x.2.val ∧ x.2.val < 2^x.1.val
 
@@ -58,7 +57,4 @@ theorem depth_nine (S : Finset Arc) :
     exact ⟨4*i+j,mem_filter.mpr ⟨mem_Ico.mpr (by omega),by rw [e]; exact miss⟩,
       Prod.ext e (by dsimp; omega)⟩
 
-#print axioms remnant
-#print axioms recover
-#print axioms depth_nine
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

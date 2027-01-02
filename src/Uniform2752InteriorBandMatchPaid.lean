@@ -40,6 +40,5 @@ theorem paid {H : ρ → ℚ} {P : ι → ℚ} (h : M.Hyp H P)
   rw [(s x).sites] at result
   exact result
 
-#print axioms paid
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Assignment

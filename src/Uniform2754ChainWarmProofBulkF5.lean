@@ -29,4 +29,3 @@ theorem front5 : Front 0 (masked 5) := by
   rw [h]
   unfold Front
   decide +kernel
-#print axioms front5

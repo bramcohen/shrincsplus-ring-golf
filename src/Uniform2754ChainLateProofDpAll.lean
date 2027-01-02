@@ -43,6 +43,4 @@ theorem all_nonzero (A : ℕ → Finset I) (b t : ℕ) :
   obtain ⟨i,hi,e⟩ := List.mem_map.mp ((mask_perm _ _).mem_iff.mp h)
   exact (nonzero_word _ _ _ _).mpr (mem_toList.mp hi) e
 
-#print axioms result_all
-#print axioms all_nonzero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -67,7 +67,6 @@ theorem route_slice (q : ℕ) (D : Finset (List Arc)) (xs : List Arc) (r : ℕ)
     (fun j => sm (headOrder V j).val) u w0 (fun _ => sn _) free (fun _ => named _) init)
     (sum_nonneg fun g _ => prod_nonneg fun _ _ => en _ _ _)
 
-#print axioms route_slice
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

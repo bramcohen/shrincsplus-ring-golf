@@ -108,9 +108,5 @@ theorem aggregate (p : Tariff) (k : Fin 3) (q e j : ℕ) (t : Timeline)
 
 end Tariff
 
-#print axioms Cases.product
-#print axioms Tariff.cost_sum
-#print axioms Tariff.cost0
-#print axioms Tariff.aggregate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -55,8 +55,5 @@ theorem crowded (d : ℕ) (β share front : ℚ) (c : Change) (x : p.History k t
     refine mul_nonneg (mul_nonneg (mul_nonneg nn (by positivity))
       (prod_nonneg fun _ _ => net_nonneg ..)) (prod_nonneg fun _ _ => by positivity)
 
-#print axioms crowded
-#print axioms room_of_counts
-#print axioms net_nonneg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

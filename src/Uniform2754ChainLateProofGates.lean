@@ -55,6 +55,5 @@ theorem peelPresent (w : B → ℚ) (f : B → Bool) (P : (B → ℕ) → ℚ) (
   · simp [e]
   · simp [e,Nat.pos_of_ne_zero e]
 
-#print axioms peelPresent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

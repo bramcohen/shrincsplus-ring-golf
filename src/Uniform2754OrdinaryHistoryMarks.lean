@@ -58,6 +58,5 @@ theorem retainUnique (d : domain b g) (h : unique g) (i : Choices g u b f (role 
     exact uniqueTwo _ _ _ hj hk
   exact h _ _ hr _ _ (oldMark eq x) (oldMark eq y)
 
-#print axioms retainUnique
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

@@ -45,5 +45,4 @@ theorem total (p : ℚ) (pos : 0 < p) (small : p ≤ 1) (F G : Family)
   rw [sum_insert nb,union_comm A {b},apart p b A (newA A ha).2,mul_sum,sum_div]
   exact add_le_add le_rfl (sum_le_sum fun B hb => together p pos small A B (cap A ha B hb))
 
-#print axioms total
 end Short2755.Primary.RootGame.Alias29.Contacts.EndTree

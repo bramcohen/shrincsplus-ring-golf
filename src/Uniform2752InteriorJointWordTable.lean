@@ -53,5 +53,4 @@ theorem wordTable {α : Type} (K : Consts) (M : MaskIn)
     intro t ht
     simp only [Function.comp_apply, coeff, width, Nat.pow_mul, ok.prod c hc m hm i hi' t ht]
 
-#print axioms wordTable
 end Uniform2752InteriorBandCore.Exact

@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 theorem disj (b : ℕ) (g : H → Status) :
     Disjoint (layer b 2 g) (layer b 3 g ∪ old g b) ∧
       Disjoint (layer b 3 g) (old g b) := by
@@ -77,7 +76,6 @@ theorem topScan {S : Finset H} {p f : ℕ → ℚ} (h : major g u b S p)
   refine sum_le_sum fun x hx => mul_le_mul_of_nonneg_left (up x hx) ?_
   exact prod_nonneg fun _ _ => mul_nonneg (by norm_num) (Status.ratePos ..)
 
-#print axioms expand
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -88,7 +86,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def estimate (a c n : ℕ) (rate : ℚ) (f : ℕ → ℕ → ℚ) :=
   scan a (Assignment.agePrice a) fun i =>
@@ -129,7 +126,6 @@ theorem compressed (hu : Width u) (b : Fin 11) (h : Well b.val g) (m : Mask) (k 
   · exact nn n t
   exact le_rfl
 
-#print axioms compressed
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

@@ -75,6 +75,4 @@ theorem endpointOffer (k : Fin 3) (q : ℕ) (c : Case) (a : Data) (b : ℕ)
     exact dayOffer k q c a b (c.2.2+j+1) (j+1) (by omega) (by omega) active (by omega)
       (by omega) (Or.inl (by omega)) fi hf
 
-#print axioms dayOffer
-#print axioms endpointOffer
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def window (v : Population k n j x) (start stop : ℕ) :=
   v.R.filter fun i => start < v.r i ∧ v.r i ≤ stop
 
@@ -68,6 +67,5 @@ theorem fromWindows (v : Population k n j x) (b c : ℕ) (date : j = b+c) (hc : 
       (z:=0) (by simp)
   · refine threePlus (tagWindow v b c date 10 (.inr rfl)) now px py ?_
     by_cases e : c=0 <;> simp [e,pz]
-#print axioms fromWindows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -86,6 +86,5 @@ theorem maskedResidual (q z : ℕ) (d : Fin 4) (w : Path) :
     rfl
   bound i a := maskedBound q z d w i a
 
-#print axioms maskedResidual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

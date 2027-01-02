@@ -40,7 +40,6 @@ theorem pooledNet (c : ℕ) (a : Owners D E F A W → Prices)
   rw [Assignment.peel,←factor]
   exact PhysicalSum.cap ok order zero 0
 
-#print axioms pooledNet
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
@@ -77,7 +76,6 @@ theorem fullNet (c : ℕ) (a : Full D G A W → Prices)
     g L h all r part (R B r) (proof B r hr)
   simpa only [Fintype.card_coe,card_compl] using h0
 
-#print axioms fullNet
 end Seam.PhysicalSum
 
 end

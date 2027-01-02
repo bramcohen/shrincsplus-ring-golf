@@ -43,6 +43,5 @@ theorem terminalBound (rules : Draws.Rules) (fuel : ℕ) (sub : P ⊆ Fintype.pi
   refine le_trans ?_ (finalCost (ok x i hi e he) T cap)
   exact sum_le_sum_of_subset_of_nonneg inter_subset_right (fun _ _ _ => finalNN ..)
 
-#print axioms terminalBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

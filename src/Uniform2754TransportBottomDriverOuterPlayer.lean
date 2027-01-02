@@ -44,7 +44,6 @@ theorem player_price (A : FibTab → Driver) (q : ℕ)
   obtain ⟨sz,D,c,p,v,pg,e⟩ := publicView
   rw [e]
   exact actual_price c p v pg dec δ r q h t
-#print axioms player_price
 
 end Fresh
 end

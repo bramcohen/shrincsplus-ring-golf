@@ -89,7 +89,5 @@ theorem localStep (k : ℕ) (hz : 1 ≤ z)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   cases i <;> norm_num
 
-#print axioms localStep
-#print axioms localCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

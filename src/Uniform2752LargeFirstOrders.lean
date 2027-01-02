@@ -94,7 +94,6 @@ theorem unique_turn (C : ℕ → Finset L)
   · exact Fin.ext l
   · exact (n (run _ _ l (turn C x).isLt x h e)).elim
 
-
 theorem schedule {q : ℕ} (C : ℕ → Finset (Fin q))
     (run : ∀ i j, i ≤ j → j < 4 → ∀ x ∈ C i, x ∈ C (j+1) → x ∈ C j)
     (f : Option (Fin q)) (hf : ∀ l, f = some l → l ∈ freshSet C)
@@ -120,7 +119,6 @@ theorem schedule {q : ℕ} (C : ℕ → Finset (Fin q))
   obtain ⟨entry,prior⟩ := at_turn hs
   exact ⟨(unique_turn _ run (turn C (g i)) entry prior).2,entry,prior⟩
 
-
 open Contacts Paths Batch MiddleBand SweepMatrix
 open _root_.Alias29.Digest (Ticket)
 
@@ -142,8 +140,5 @@ theorem actual_arrivals {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (z : F
 
 end Ordering
 
-#print axioms Ordering.cancel
-#print axioms Ordering.schedule
-#print axioms Ordering.actual_arrivals
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

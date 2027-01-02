@@ -54,7 +54,6 @@ theorem collectJoint (g : H → Status) (u b k : ℕ) (f : Fin 4 → Bool) (m : 
     exact h _ _
   simp only [if_neg e,sum_const_zero,le_refl]
 
-#print axioms collectJoint
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

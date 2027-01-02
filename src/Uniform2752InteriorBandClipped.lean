@@ -45,7 +45,5 @@ theorem rounded (n u b : ℕ) (hu : 0 < u) (hb : 0 < b) :
   rw [div_mul_eq_mul_div,div_le_iff₀ (by positivity)]
   exact_mod_cast h
 
-#print axioms rounded
-#print axioms clipped
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

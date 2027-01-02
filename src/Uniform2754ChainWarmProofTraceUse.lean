@@ -56,6 +56,3 @@ theorem lastLayer {d : Cube} (h : cubeOK (WarmCore.last book16_8_1) d)
   simp only [WarmCore.last,Nat.add_sub_cancel,List.all_eq_true] at e
   exact e i (by simp)
 
-#print axioms earlier
-#print axioms middle
-#print axioms lastLayer

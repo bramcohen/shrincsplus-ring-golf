@@ -67,8 +67,5 @@ theorem fixedPair (u : ℕ) (g : H → Status) (o : Bids H) (f : H → Run → �
     (fun j r => pairWeight ((g j).after 8 (.plain r) true) u (o.1 j) (o.2 j))
     (fun j r => pairStatus ((g j).after 8 (.plain r) true) (o.1 j) (o.2 j)) T
 
-#print axioms fixedPair
-#print axioms allRanked
-#print axioms physicalAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

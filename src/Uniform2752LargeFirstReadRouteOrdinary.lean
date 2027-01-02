@@ -65,7 +65,6 @@ theorem ordinary_heads (k : Fin 3) (lo : 29 ≤ q) (hiq : q ≤ 45)
       unfold Family.premium
       exact prod_nonneg fun x _ => zero_le_one.trans (Direct.surcharge_ge x)),price y hy⟩
 
-#print axioms ordinary_heads
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

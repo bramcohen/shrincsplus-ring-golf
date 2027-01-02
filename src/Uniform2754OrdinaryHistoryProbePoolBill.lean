@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 namespace BidRow
 variable {X I N : Type} {p : X → Path} {w : Path} {q : Vector11}
 
@@ -59,7 +58,6 @@ theorem charge [Fintype N] [DecidableEq N] (v : Vector11 → ℚ)
   intro z _
   simp only [drawsEq v (a::L) z.1,List.map_cons]
 
-#print axioms charge
 end BidRow
 end Seam.Pool
 end

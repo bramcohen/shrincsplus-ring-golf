@@ -58,6 +58,5 @@ theorem narrowDirect (b : Bucket n) (j : ℕ) (hj : j<44)
     ((Sibling (Event.path k x) j).val+(1024:ℤ)+0) at r
   unfold Geometry.same at r
   omega
-#print axioms narrowDirect
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

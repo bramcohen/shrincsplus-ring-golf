@@ -49,6 +49,5 @@ theorem paid_row (i M b l c : ℕ) (le : i ≤ M) (key : keyIn M b = true) (lo :
   unfold B at empty
   rw [empty,sum_empty,if_neg lt,Nat.cast_zero,zero_div]
 
-#print axioms paid_row
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

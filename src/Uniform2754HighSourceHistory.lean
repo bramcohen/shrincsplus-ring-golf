@@ -93,6 +93,5 @@ theorem Incoming.describe (v : Incoming k n i x H) (hh : h≤11) (last : i+h≤4
     fun a ha => v.center a (mem_inter.mp ha).2,
     fun a ha => v.stay a (mem_inter.mp ha).2 _ (by omega) (bounds a (mem_inter.mp ha).1),
     covered,paid⟩,fun _ _ => rfl⟩
-#print axioms Incoming.describe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

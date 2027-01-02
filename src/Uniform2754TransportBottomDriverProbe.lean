@@ -56,7 +56,6 @@ theorem transfer (x : D → Label) (i : D) (u : Label) :
   rw [show y i = u from Function.update_self ..]
   ac_rfl
 
-
 abbrev Query (D : Type) := (D → Label) → D × Label
 variable (q : Query D)
 def hit (x : D → Label) := x (q x).1 = (q x).2
@@ -133,6 +132,5 @@ theorem average (blind : Blind E q) : (∑ x ∈ box E, weight E x * debit q x) 
       rw [transfer]
       exact mul_le_mul_of_nonneg_left (limits E small _ _).2 (positive E small _)
 
-#print axioms average
 end
 end Uniform2754.Menu.Transport.Probe

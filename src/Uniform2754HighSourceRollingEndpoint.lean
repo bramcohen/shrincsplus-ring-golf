@@ -45,7 +45,6 @@ theorem rollVertex (need : ∀ q ∈ S,required q) (tot : ∑ j,v j=1) (low : �
   have e := physical j0 v S need tot low m pos target ranks c j C L bound special A commonRates rates
     (diff f) (fun _ _ => le_rfl)
   exact e.trans (Uniform2754.HighSource.Rolling.mixed A r hr limit f T0 (Fintype.card N) cap)
-#print axioms rollVertex
 end Center
 end Seam
 end

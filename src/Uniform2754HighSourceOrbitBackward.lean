@@ -87,8 +87,6 @@ theorem beforeImmediate (m : Partial.markAt a w i j x) (small : j≤1) (early : 
   have l := size_mono (by omega : i+1+j-(t+1+1)≤7)
   change size (i+1+j-(t+1+1)) ≤ 128 at l
   omega
-#print axioms beforeDirect
-#print axioms beforeImmediate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -104,8 +102,6 @@ def orbitLeftover {n : ℕ} (b : Bucket n) : Bucket (n-3) := fun j => b ⟨j.val
 
 variable {n : ℕ} (k : Fin 3) (i : ℕ) (hn : 3≤n) (hi : i<44) (y : Ticket)
     (s : Shape) (x : Bucket 3) (b : Bucket n)
-
-
 
 theorem embedRest (j : Fin (n-3)) :
     ∃ u,refill b x u=orbitLeftover b j :=
@@ -176,7 +172,6 @@ theorem firstLeft (early : i<8) (h : raw s k y i hn b x) :
   rw [e] at p
   have w : generation s (realSeat l)≤1 := by cases s <;> fin_cases l <;> decide
   exact False.elim (beforeImmediate (a l) w early ht c p)
-#print axioms firstLeft
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -254,6 +249,5 @@ theorem prefixAverage (early : i<8) (cut : ℕ) (v : Bool) (F : Bucket (n-3) →
   apply mul_nonneg _ (nn _ _)
   unfold Masks.ind
   split <;> norm_num
-#print axioms prefixAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

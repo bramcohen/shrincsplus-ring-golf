@@ -42,7 +42,5 @@ theorem included_guard {j s : ℕ} {M : Fin 11 → Miss} {t : Timeline} {c : Cha
   norm_num at bit
   omega
 
-#print axioms included_arrival
-#print axioms included_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

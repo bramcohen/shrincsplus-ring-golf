@@ -72,7 +72,5 @@ theorem lateArtificial {p : Ticket → Path} {w : Path} {t : ℕ} (h : Seeded p 
     exact Twin.start h (by omega) le_rfl (by omega)
   intro a l z
   exact suffixRead h (by omega) (by omega)
-#print axioms lateOrdinary
-#print axioms lateArtificial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

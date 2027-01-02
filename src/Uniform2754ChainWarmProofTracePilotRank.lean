@@ -26,4 +26,3 @@ theorem pilotRank (p : ℕ) (hp : p≤6) (i : Fin 16) (j : ℕ) (hj : j≤8+p) :
   rw [link16_8_1]
   exact Pilot.price p hp i
 
-#print axioms pilotRank

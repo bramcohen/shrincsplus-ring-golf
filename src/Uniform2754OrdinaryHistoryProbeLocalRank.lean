@@ -51,7 +51,5 @@ theorem rankLocal (q : Probe) (e : u (owning q) = v (owning q)) :
   | last i => simp only [probe,Event.terminal,Event.last,reread,t]
   | cover z => rw [probe,probe,s]
 
-#print axioms rankRefresh
-#print axioms rankLocal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

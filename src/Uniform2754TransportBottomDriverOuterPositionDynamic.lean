@@ -60,7 +60,6 @@ theorem simultaneous (k : P → Prop) (aligned : Aligned ok z)
   · apply sum_congr rfl
     intro T ht
     simp only [localBill,fixed,Function.update_self,Function.update_idem,if_pos ht]
-#print axioms simultaneous
 end Joint
 end Outer
 end

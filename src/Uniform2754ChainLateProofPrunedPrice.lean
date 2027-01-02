@@ -65,6 +65,5 @@ theorem bySizePruned (Q : ℚ) (nonneg : 0≤Q) (A : Bucket n → Prop)
     (fun b xs a e r => by rw [len]; exact each b xs a e (by rw [←len,←r,List.length_map])) pos
   rw [len] at cost
   exact cost
-#print axioms bySizePruned
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

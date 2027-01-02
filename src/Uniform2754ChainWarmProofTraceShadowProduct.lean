@@ -132,8 +132,6 @@ theorem fallQ_mul (x : ℚ) (a b : ℕ) :
     rw [hL, Finset.sum_add_distrib, hS1, hS2, hR, hsplit]
     ring
 
-#print axioms fallQ_mul
-
 theorem fall_mul (q a b : ℕ) :
     q.descFactorial a * q.descFactorial b
       = ∑ l ∈ Finset.range (a + 1),
@@ -141,7 +139,5 @@ theorem fall_mul (q a b : ℕ) :
   have h := fallQ_mul (q : ℚ) a b
   simp only [fallQ_cast, pw] at h
   exact_mod_cast h
-
-#print axioms fall_mul
 
 end WarmCore.Intake.Shadow

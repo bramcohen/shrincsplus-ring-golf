@@ -85,9 +85,6 @@ theorem joint_of_paths {I : Fin 3 → ℕ → Type}
     (fun k i hq c hc => (p k (i.val+1)).compare selected c (price k (i.val+1) c)
       (cost k i hq c hc) (bill k i hq c hc))
 
-#print axioms joint_of_paths
-#print axioms PathsAt.dom
-#print axioms PathsAt.compare
 end InteriorFold.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

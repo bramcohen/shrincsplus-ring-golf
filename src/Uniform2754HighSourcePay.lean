@@ -78,7 +78,5 @@ theorem payLate (e : ℕ) (rate : ℕ → ℚ)
   split
   · exact le_rfl
   exact cost _ (by omega) j.isLt
-#print axioms payEarly
-#print axioms payLate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

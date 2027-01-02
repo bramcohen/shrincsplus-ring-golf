@@ -30,7 +30,6 @@ theorem direct_pair {Y : Type} [DecidableEq Y] (u v : Y) (ne : u ≠ v)
   rw [if_neg l,if_neg r,add_zero]
   exact mul_nonneg hn (prod_nonneg fun _ _ => ha _)
 
-#print axioms direct_pair
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

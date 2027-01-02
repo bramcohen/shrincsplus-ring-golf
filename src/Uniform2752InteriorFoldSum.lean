@@ -124,11 +124,6 @@ theorem ticks_eq :
   refine sum_congr rfl fun i _ => ?_
   split_ifs <;> ring
 
-#print axioms interior_ind
-#print axioms served_sum
-#print axioms totalCost_eq
-#print axioms ticks_eq
-
 end InteriorFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

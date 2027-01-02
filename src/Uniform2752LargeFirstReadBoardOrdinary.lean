@@ -49,7 +49,6 @@ theorem ordinary_union (w : Path) (U : Finset ℕ) (n : ↥U → Refresh.Pick)
     obtain ⟨v,hv,rfl⟩ := mem_image.mp mem
     exact mem_image.mpr ⟨⟨v.val,mem_biUnion.mpr ⟨s,hs,(mem_filter.mp hv).2⟩⟩,mem_univ _,rfl⟩
 
-#print axioms ordinary_union
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

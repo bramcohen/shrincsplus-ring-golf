@@ -66,9 +66,6 @@ theorem unused_first (no : i ∉ counted k x y a 0 t) :
   apply Nat.eq_zero_of_not_pos
   exact fun h => no (mem_union.mpr (.inl (mem_union.mpr (.inl (previous_after.mp h)))))
 
-#print axioms direct_age
-#print axioms pair_age
-#print axioms unused_first
 end Ranked
 end StopCover
 end

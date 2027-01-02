@@ -54,7 +54,6 @@ theorem onlyMembers (D : Finset Probe) (t n : ℕ) :
     intro q hq
     obtain ⟨_,g,rfl⟩ := mem_image.mp hq
     exact (mem_filter.mp g).2
-#print axioms admissible
 end Rim
 end Seam
 end

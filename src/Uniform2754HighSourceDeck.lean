@@ -54,6 +54,5 @@ theorem coupledData (t : Fin 46) (cut : ℕ) (out : Bool) (a b : Ticket) :
     (deal (couple t cut out (a,b)).1,deal (couple t cut out (a,b)).2) =
       rearrange t cut out (deal a,deal b) := by
   exact (Equiv.prodCongr deal deal).apply_symm_apply _
-#print axioms coupledData
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

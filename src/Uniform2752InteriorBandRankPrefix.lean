@@ -35,6 +35,5 @@ theorem prefix_agrees (rank : ι → ℕ) (unique : Set.InjOn rank S)
   have h : j < i := (earlier S rank unique).mp lt
   exact extend_at e fallback _ j h
 
-#print axioms prefix_agrees
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels

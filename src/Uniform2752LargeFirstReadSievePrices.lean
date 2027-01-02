@@ -37,6 +37,5 @@ def columnPrices (q r col h i : ℕ) : Prices (min q 33) i where
     intro k _ l past
     exact if_neg (fun hit => past.not_ge hit.2.2)
 
-#print axioms columnPrices
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -65,6 +65,3 @@ theorem afterThree (now : Current) {E : LossDeck} (due : Due guide E)
     positivity
   exact h i (by omega)
 
-#print axioms checkedQ3
-#print axioms afterThree
-

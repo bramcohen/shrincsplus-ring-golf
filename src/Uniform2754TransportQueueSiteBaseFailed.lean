@@ -64,7 +64,5 @@ theorem rebase_transcript {A : Type} (out : Cursor K A) (again : List K) (fs : L
       w.transcript b T (out:=out) again fs := by
   simp only [transcript,rebase_visit]
 
-#print axioms rebase_public
-#print axioms rebase_transcript
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

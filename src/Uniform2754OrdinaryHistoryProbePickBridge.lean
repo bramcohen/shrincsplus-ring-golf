@@ -44,7 +44,6 @@ theorem packetBound (start : H → Choice) (b : H → Run) (early late : Chart) 
   exact (sum_le_sum (fun y _ => realize y)).trans
     (fullFlat v tot low left right C a size g L h all part R proof)
 
-#print axioms packetBound
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

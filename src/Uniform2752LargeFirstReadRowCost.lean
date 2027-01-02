@@ -63,6 +63,5 @@ theorem row_count [Fintype L] (hq : 0 < q) (adm : FirstCover.admissible k q m t)
     (stable_sorted (fun v => priority ((row).loc v)) rowTie)
     tests same (recover_rows p k t r S c x fallback labels _ date near D unique)
 
-#print axioms row_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

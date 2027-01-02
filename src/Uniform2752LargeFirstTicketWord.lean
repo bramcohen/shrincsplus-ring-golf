@@ -120,9 +120,5 @@ theorem selected_mean (k : Fin 3) {j : ℕ} (early : j < 36)
   exact ticket_word k (by omega) p
 
 end BoundaryFrame
-#print axioms BoundaryFrame.word_marginal
-#print axioms BoundaryFrame.moves_word
-#print axioms BoundaryFrame.ticket_word
-#print axioms BoundaryFrame.selected_mean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

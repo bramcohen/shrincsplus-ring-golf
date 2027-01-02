@@ -72,7 +72,5 @@ theorem covers_grouped {q : â„•} (p : Tariff) (P : Plan q) (k : Fin 3) (e j : â„
     (fun xs hx => near_limit (mem_filter.mp (mem_filter.mp hx).1).2) zero mass
 
 end Tariff
-#print axioms Front.grouped
-#print axioms Tariff.covers_grouped
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

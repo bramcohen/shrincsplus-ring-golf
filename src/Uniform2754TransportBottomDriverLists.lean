@@ -76,6 +76,5 @@ theorem averaged (eq : 𝒮[accDist (config g)] = 𝒮[d])
   intro e he
   exact compare_lists μ g A q L w R fixed b e (sampleList_length_of_mem _ _ _ hb)
     (sampleList_length_of_mem _ _ _ he)
-#print axioms averaged
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped.Reader

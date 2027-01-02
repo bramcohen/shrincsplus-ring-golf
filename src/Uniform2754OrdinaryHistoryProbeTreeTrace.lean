@@ -52,7 +52,6 @@ theorem banIff {n : ℕ} {s : Leaves} (h : s ∈ all n) (e : Boundary)
   have m := (memWords _ _).mp (selected h hy)
   obtain ⟨c,z,rfl⟩ := (traceAddress _ _ _ _ hi (by omega)).mp e
   exact ⟨c,z,hy⟩
-#print axioms banIff
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

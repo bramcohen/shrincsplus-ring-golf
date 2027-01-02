@@ -58,7 +58,5 @@ def relabel {lag : ℕ} (o : Owners (base s k y i) lag) (B : Bands)
 theorem reuse {lag : ℕ} (o : Owners (base s k y i) lag) (B : Bands)
     (legal : ∀ j,slotFits lag (B j) (o.plans j).stop) :
     contacts (relabel s k y i o B legal) x ↔ contacts o x := Iff.rfl
-#print axioms classifyStops
-#print axioms reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

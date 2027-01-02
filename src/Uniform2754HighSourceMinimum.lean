@@ -43,6 +43,5 @@ theorem wholeZero (k : Fin 3) {n i h : ℕ} (hh : h≤10) (last : i+h≤44)
   have no (b : Bucket n) (x : Ticket) : ¬whole i h k n b x :=
     fun e => (not_lt_of_ge small) (wholeNeeds k hh last e)
   simp [occurrenceCost,Masks.ind,no,avgConst]
-#print axioms wholeZero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

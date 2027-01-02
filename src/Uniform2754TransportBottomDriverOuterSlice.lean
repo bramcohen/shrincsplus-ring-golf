@@ -60,7 +60,6 @@ theorem mix_avg (μ : Law E) (ν : E → Law A) (f : E × A → ℝ≥0∞) :
   rw [avg,Fintype.sum_prod_type]
   simp only [mix,avg,sum_mul,Rat.cast_mul,ENNReal.ofReal_mul (Rat.cast_nonneg.mpr (μ.pos _))]
   simp only [mul_comm,mul_left_comm]
-#print axioms slice_ev
 end Joint
 end Outer
 end

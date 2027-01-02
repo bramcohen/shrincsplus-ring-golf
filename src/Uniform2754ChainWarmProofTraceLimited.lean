@@ -24,7 +24,6 @@ set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 open Wide.History2754.Draws
 
-
 namespace Forward.Limit
 open Machine (State)
 open RoundedRates (Prices Trio via terminal terminalEq mergeAll)
@@ -94,7 +93,6 @@ theorem reduced {unit scale : ℕ} (V : Prices) (safe : RoundedRates.Safe V unit
     localCharge unit i (Machine.guarded i (fun a d => limit (K a d))) ≤ totalPrice i (endPrice V unit scale i K) :=
   (receipts V safe i K hp hi).bound hp h
 
-#print axioms reduced
 def terminalStates (V : Prices) (i : Fin 28) (scale : ℕ) (K : Fin 3 → PolicyRow) : Trio :=
   fun a => run V (2^500) (Event.width a) (i.val+1) 26 scale (K a) 7
 
@@ -110,10 +108,6 @@ theorem joined {V : Prices} (safe : RoundedRates.Safe V (2^500)) (i : Fin 28) (K
   unfold endPrice tableAt
   simp only [RoundedRates.terminalEq]
   rfl
-
-#print axioms joined
-
-
 
 end Forward.Limit
 namespace Bulk.Capped
@@ -161,7 +155,6 @@ theorem invoice (now : Current) {E : LossDeck} (due : Due guide E)
   rw [sum_sub_distrib,PackedInvoice.tailSum]
   ring
 
-#print axioms invoice
 theorem permitted {D : Books} {C : WarmCore.Cube} (ok : Correct D) (hc : Send.EndOK C)
     (K : WidthPolicy) : Accepted D K (GridInvoice.bill D C) := by
   intro i _
@@ -179,13 +172,9 @@ theorem charged (now : Current) {E : LossDeck} (due : Due guide E)
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (GridInvoice.bill D C) + dutyPrice E + 123/1000 :=
   invoice now due ok (permitted ok hc K)
 
-#print axioms charged
-
-
 theorem withFinal (now : Current) {E : LossDeck} (due : Due guide E)
     {D : Books} (ok : Correct D) (K : WidthPolicy) :
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (GridInvoice.bill D WarmCore.Cube16B8.data) +
       dutyPrice E + 123/1000 :=
   charged now due ok WarmCore.Cube16B8.valid K
 
-#print axioms withFinal

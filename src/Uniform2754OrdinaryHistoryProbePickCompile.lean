@@ -49,7 +49,6 @@ theorem compiled (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move
     evaluate (run J C rule n h S k) f = stages J C rule n h k (actual S f) :=
   (policy _ _ _ _ _ _ _ _).trans (indexPolicy _ _ _ _ _ _ _ _)
 
-#print axioms compiled
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

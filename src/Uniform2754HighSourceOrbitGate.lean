@@ -34,7 +34,5 @@ theorem fullOnly (h : floor k i≠0) : folded k i hn hi y x ≤ marginal .full k
   have a (s : Shape) (m : s≠.full) : marginal s k y i hn hi x ≤ 0 :=
     le_of_not_gt fun e => h ((allowedShape k i hn hi y x s e).2.resolve_left m)
   exact add_le_of_nonpos_right (add_nonpos (a .left (by decide)) (a .right (by decide)))
-#print axioms allowedShape
-#print axioms fullOnly
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -66,6 +66,5 @@ theorem involution (good : Valid d) :
     · rename_i e
       rw [save,if_neg e]
 
-#print axioms involution
 end
 end Uniform2754.Menu.Transport.Fiber

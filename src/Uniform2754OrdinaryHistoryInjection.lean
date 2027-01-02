@@ -98,9 +98,5 @@ theorem threeFee (hp : quoted a c i p) (hq : quoted a c j q) (hr : quoted a c k 
   apply le_trans _ (peakGe hy _)
   exact peakGe hz _
 
-#print axioms quotedPoint
-#print axioms oneFee
-#print axioms twoFee
-#print axioms threeFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -65,7 +65,6 @@ theorem oriented (tot : ∑ j,v j=1) (w : Path) (lo : 36 ≤ t) (hi : t ≤ 44)
   rw [h,h,balance,orient]
   generalize w.dir t = b
   cases b <;> simp only [Bool.not_true,Bool.not_false] <;> ring
-#print axioms oriented
 def gains (w : Path) (B : Finset Probe) (V : Span) : ℕ → List Label → ℚ
   | _,[] => (five ranks w V B:ℚ)/1020
   | t,p::L =>
@@ -106,7 +105,6 @@ theorem atRadius (tot : ∑ j,v j=1) (w : Path) (n k : ℕ) (S : Finset Probe) :
     numerator,score]
   push_cast
   ring
-#print axioms atRadius
 end Rim
 end Seam
 end

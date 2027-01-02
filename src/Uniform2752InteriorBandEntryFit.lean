@@ -69,7 +69,5 @@ theorem adv_cons (L R : QVec) (e : Entry) (es : List Entry) :
   have comm : step (0,0) e = addPair (contribution L R e) (0,0) := by simp [step,addPair]
   rw [comm,fold]
 
-#print axioms MixFit.target
-#print axioms adv_cons
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

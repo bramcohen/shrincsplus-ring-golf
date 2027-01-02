@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 open Reentry.Paired Reentry.Paired.Forest Paths Single
 open _root_.Alias29.CDF
 variable {B : Type} [Fintype B] [DecidableEq B]
@@ -45,6 +44,5 @@ theorem oneBlock (w : B → ℚ) (s : B → ℕ → Signal) (q : Fin 11 → B �
   rw [peelSlot w (maskDemand s j b u d) n j q b d hb]
   simp_rw [maskEval]
 
-#print axioms oneBlock
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

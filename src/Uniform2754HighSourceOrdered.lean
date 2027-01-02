@@ -41,6 +41,5 @@ theorem orderedEq (n j : ℕ) (g : ℚ) :
   simp only [fixedNum,mul_assoc,show (2:ℕ)*255=510 from rfl,Nat.cast_mul,Nat.cast_ofNat,
     show (2:ℚ)*Event.width k*255=Event.width k*510 by ring]
   ring
-#print axioms orderedEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

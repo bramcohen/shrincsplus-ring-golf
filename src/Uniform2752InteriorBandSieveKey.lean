@@ -75,6 +75,5 @@ theorem read_eq (xs : List Arc) (r k : ℕ) (valid : ∀ x ∈ xs, x ∈ arcs)
     simp only [push,gapWalk,List.length_cons,if_neg lt.ne,noLeft,zero_add,
       (edge x hx).1,(edge x hx).2.1,add_comm]
 
-#print axioms read_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

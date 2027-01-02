@@ -48,7 +48,6 @@ theorem short_regular (w : Path) (j : ℕ) (v : Interval) (g : Bool)
   · exact Or.inl dest
   exact Or.inr (Nat.lt_of_not_ge (fun h => other ⟨rfl,h⟩))
 
-#print axioms short_regular
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -40,6 +40,5 @@ theorem chosen_mem {S E : Finset Arc} (valid : S ⊆ arcs) (sub : E ⊆ S)
   exact eligible (valid (sub hx)) (inside x hx) _
     (List.mem_map.mpr ⟨x,mem_ordered.mpr (sub hx),rfl⟩)
 
-#print axioms chosen_mem
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

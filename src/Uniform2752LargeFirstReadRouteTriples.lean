@@ -56,7 +56,6 @@ theorem three_front (q : ℕ) (k : Fin 3) (r j z : ℕ) :
   rw [three_card]
   exact triple_entry (tripleBase r) (6-k.val-j) z
 
-#print axioms three_front
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

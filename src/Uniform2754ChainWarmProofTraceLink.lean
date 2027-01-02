@@ -18,7 +18,6 @@ namespace Carry
 
 open WarmCore
 
-
 theorem matchBook (a b : Book)
     (same : ∀ i, ((a i).rows,(a i).freq,(a i).size) = ((b i).rows,(b i).freq,(b i).size)) : a=b := by
   funext i
@@ -100,5 +99,3 @@ theorem good16_8_1 : ∀ i, admissible (HistU16B8N1.catalogue i) := by
   unfold admissible
   decide +kernel
 
-#print axioms link16_8_1
-#print axioms good16_8_1

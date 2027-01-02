@@ -56,7 +56,6 @@ theorem thinSum (C L : Finset (Fin n)) (sub : L ⊆ C) (f : Finset (Fin n) → �
       fun m => ⟨.inl m,ks m⟩⟩
   rw [eq,card_union_of_disjoint (dis.mono ks asub)]
 
-
 /-- The binomial draw of the survivor count followed by the conditional
 choice of marked survivors gives the same weight as independent thinning. -/
 theorem thinAverage (C L : Finset (Fin n)) (sub : L ⊆ C) (f : Finset (Fin n) → ℕ → ℚ) :
@@ -74,7 +73,5 @@ theorem thinAverage (C L : Finset (Fin n)) (sub : L ⊆ C) (f : Finset (Fin n) �
   intro K _
   rw [←div_eq_mul_inv,div_mul_div_comm,mul_comm ((2:ℚ)^C.card),mul_div_mul_left _ _ ne,div_mul_eq_mul_div]
 
-#print axioms thinSum
-#print axioms thinAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

@@ -32,7 +32,5 @@ theorem rowHit (k : Fin 3) (b : Fin 11) (q : Fin n → Choice)
   apply exists_congr
   intro l
   rw [bidAt k x (y l) (r l) _ _ h,slot,hx,hy]
-#print axioms bidAt
-#print axioms rowHit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

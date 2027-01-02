@@ -21,6 +21,5 @@ theorem triple_age {D : Finset (List Arc)} (en : ∀ xs ∈ D, Enumerated xs)
   have short : ∀ ys ∈ triples, ∀ x ∈ ys, x.1.val ≤ 1 := by decide +kernel
   exact age ▸ short xs (three xs mem) _ (List.get_mem xs i)
 
-#print axioms triple_age
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

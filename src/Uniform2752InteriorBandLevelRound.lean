@@ -41,5 +41,4 @@ theorem Cell.tail (h : Cell R m k N c i z a b) (s : ℕ) (ps : 0 < s)
     levelValue R m k N c i t ≤ (cdiv (a*s) b : ℚ) / s :=
   (peak_bound R m k N c i (7-i) z before stop t (by omega)).trans (h.round s ps)
 
-#print axioms Cell.tail
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

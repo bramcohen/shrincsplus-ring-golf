@@ -76,6 +76,5 @@ theorem convolutionCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
     change convolution (labelRate k j x) _ _ _ ≤ _
     rw [eq]
 
-#print axioms convolutionCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

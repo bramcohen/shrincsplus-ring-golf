@@ -48,8 +48,6 @@ theorem mixed (i : I) (hi : i ∈ D) (z : P) (a : Runs t c) (eq : b.obs z i = b.
   · exact (h.fresh i hi z a meet eq).elim
   rfl
 
-#print axioms mixed
-#print axioms witness
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

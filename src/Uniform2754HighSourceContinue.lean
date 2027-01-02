@@ -69,6 +69,5 @@ theorem descriptionContinued (v : Description k n i m x H rates T A)
   refine le_trans ?_ ((continued k G T times ss openAfter ok).trans
     (mul_le_mul_of_nonneg_right (descriptionCost u) (prod_nonneg fun _ _ => chainNN _ _)))
   exact probMono (fun b h => ⟨sub b h.1,h.2⟩)
-#print axioms descriptionContinued
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

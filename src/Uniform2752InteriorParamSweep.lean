@@ -62,7 +62,5 @@ def sweep {n : ℕ} (j : Slot) (role : ι → Role) (tag : ι → Fin n)
     exact latest_eq (rank_inj j role tag inj.injOn) mem lt lab clear
   site := sites
 
-#print axioms seededSite
-#print axioms sweep
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Histories

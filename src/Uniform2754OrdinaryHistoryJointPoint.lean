@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 1500000
 set_option maxRecDepth 12000
 
-
 def choices (a c d : ℕ) : List Column :=
   match a,c,d with
   | 0,1,9 => [(1,0,4),(4,0,0),(1,1,2),(2,4,0),(0,0,8)]
@@ -85,8 +84,6 @@ theorem jointEarly {a c d bit y : ℕ} (shape : valid a c) (t : d=10 ∨ d=11)
   · exact fee1011 _ _ hb hy
   · exact fee1110 _ _ hb hy
   · exact fee1111 _ _ hb hy
-
-#print axioms jointEarly
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

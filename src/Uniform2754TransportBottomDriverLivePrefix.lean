@@ -62,6 +62,5 @@ theorem pay_same (v : Channel sz D) (i : ℕ) (ok : Agrees c v i) (enough : j < 
           apply congrEV
           intro p _
           exact ih _ _ _ _ _ _ _ (by omega) (by simp;omega) (safe _)
-#print axioms pay_same
 end
 end Uniform2754.Compiler.Channel.Live

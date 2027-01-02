@@ -52,8 +52,6 @@ theorem single_fee {i : Fin n} {c h : Bool} (f : DayFacts k e b s (.single i c h
     rw [f.paid q pair,Fin.coe_castSucc,raw,directMultiplier,f.pend,pair]
     simp [paidAt]
 
-#print axioms no_extra_fee
-#print axioms single_fee
 end Ranked
 end StopCover
 end

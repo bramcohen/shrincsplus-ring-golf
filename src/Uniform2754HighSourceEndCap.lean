@@ -47,6 +47,5 @@ theorem earlyThree (early : i<26) {h : ℕ} (hh : h≤11) (lo : 2≤h) :
     rw [mul_assoc]
     exact mul_le_mul_of_nonneg_left (frontCap k y i hi _ _ (by omega) last) (by positivity)
   next => simp
-#print axioms earlyThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

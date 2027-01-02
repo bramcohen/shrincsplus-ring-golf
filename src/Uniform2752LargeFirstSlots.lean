@@ -93,7 +93,5 @@ def inputsOf (j : ℕ) (slots : Fin 11 → Slots) (normal : ℚ) (hn : 0 ≤ nor
   nonneg := hn
   guard := guard
 
-#print axioms physical_mask
-#print axioms Slots.force_free
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

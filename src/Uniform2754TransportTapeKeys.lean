@@ -41,6 +41,5 @@ theorem history_keys (hx : x ∈ box (w.build (w.menus b T d g) (w.summary b T d
       w.ext_key _ _ U b f.loc f.separate (fun _ => rfl) rfl y e he]
     exact congrArg Fin.val phys.1.symm
 
-#print axioms history_keys
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

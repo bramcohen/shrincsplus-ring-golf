@@ -36,7 +36,6 @@ theorem array_direct (w : Path) (j : ℕ) (loc : X → Interval)
   rw [← sum_attach] at eq
   exact eq
 
-#print axioms array_direct
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -40,7 +40,6 @@ theorem readVisit (k : Fin 3) (H : Ticket → Prop) (B : ℕ) (v : Role)
     word k H (B+v.lag) (landing r v.lag v.offset y) v.bits x ↔
       H x ∧ visit k B ⟨y,r⟩ v x := by
   rw [readWord,visit,lands]
-#print axioms readVisit
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

@@ -97,6 +97,5 @@ theorem trackExists {n : ℕ} (a : Bucket n) (deep : deepAt i k n a x)
     obtain ⟨u,b,d⟩ := g
     exact departure k x (a l) i same u b d
   exact ⟨none,same⟩
-#print axioms trackExists
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

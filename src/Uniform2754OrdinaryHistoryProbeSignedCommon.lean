@@ -73,7 +73,6 @@ theorem commonBound (w : Path) : (common w).card ≤ 32 := by
   have h : (∑ d : Fin 10,count d) = 32 := by decide +kernel
   rw [←h]
   refine card_biUnion_le.trans (sum_le_sum (fun d _ => card_image_le.trans (actorsCard w d)))
-#print axioms commonBound
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -63,6 +63,4 @@ theorem near_one (h : Minimal S) (sub : S ⊆ donors) :
   · exact e.not_lt (h.strict hx hy ne l).2
   exact e.symm.not_lt (h.strict hy hx (Ne.symm ne) l).2
 
-#print axioms donors_iff
-#print axioms hit_of_reaches
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

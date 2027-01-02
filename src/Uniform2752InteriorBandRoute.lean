@@ -96,10 +96,6 @@ theorem grid_bound
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 241335/100 := by
   linarith only [h]
 
-#print axioms dom_of_count
-#print axioms hcs_of_bands
-#print axioms joint_of_route
-#print axioms grid_bound
 end InteriorFold.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

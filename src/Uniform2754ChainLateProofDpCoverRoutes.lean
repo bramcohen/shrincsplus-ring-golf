@@ -53,7 +53,6 @@ theorem cover_routes (price : List ℕ → List ℕ → ℕ → Bool → ℚ)
   · intro z mz
     exact slice_offer k p coarse e b hj yes z (mem_filter.mp mz).1 (mem_filter.mp mz).2
 
-#print axioms cover_routes
 end Ranked
 end StopCover
 end

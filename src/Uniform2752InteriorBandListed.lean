@@ -67,5 +67,4 @@ theorem same_class {r : ℕ} (h : ∀ x ∈ S, w x = r) :
   rw [empty,card_empty]
   simp [List.count_replicate,e]
 
-#print axioms listed
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

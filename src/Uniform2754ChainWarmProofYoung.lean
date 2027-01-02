@@ -72,8 +72,6 @@ theorem ageSum {R a b q : ℕ} {I : Finset Marked} {w : Marked → ℕ}
   simp only [div_eq_mul_inv,mul_inv_rev]
   field_simp
 
-#print axioms ageSum
-
 theorem dualSwitch (I : Finset Marked) (w : Marked → ℚ) (n p : ℕ)
     (g : Marked → ℕ → ℕ → ℚ) :
     dualScan n p (fun i h => ∑ s ∈ I,w s*g s i h) =
@@ -121,4 +119,3 @@ theorem arriveGrouped {R u q : ℕ} {I : Finset Marked} {w : Marked → ℕ}
   rw [←eq s h]
   exact congrArg (fun z : ℚ => (w s:ℚ)/d*z) (arrivalWordEq hu hq k p (hs s h) (fun x => g (.inl x))).symm
 
-#print axioms arriveGrouped

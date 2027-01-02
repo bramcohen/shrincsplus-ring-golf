@@ -68,6 +68,5 @@ theorem small_eq {q r m g : ℕ} {c : ℤ} (size : m ≤ q) (fit : c.toNat ≤ 8
     takeCount,if_neg (not_lt_of_ge fit)]
   simpa [tailAt] using congrArg some (loop_tail q r m g c (q-m) q 0 (by omega) (by omega))
 
-#print axioms small_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

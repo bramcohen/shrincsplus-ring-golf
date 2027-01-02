@@ -62,8 +62,6 @@ theorem routed_inside (p : Profile) (hj : j < 44) {rebate : Bool}
   rw [(yes.2 d cell accept).1,accept.2.1] at h
   exact ⟨target,restrict_stable k _ _ _ _ act all fresh,hit.1,h⟩
 
-#print axioms routed_fixed
-#print axioms routed_inside
 end Ranked
 end StopCover
 end

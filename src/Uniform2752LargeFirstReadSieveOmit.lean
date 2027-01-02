@@ -49,7 +49,6 @@ theorem Listed.capped (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col xs)
     rw [sum_eq_zero (fun S hs => mul_eq_zero_of_left (a.empty S hs (not_lt.mp out) edge) _),
       mul_zero,zero_mul]
 
-#print axioms Listed.capped
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

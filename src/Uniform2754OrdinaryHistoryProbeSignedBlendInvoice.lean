@@ -45,7 +45,6 @@ theorem pooledInvoice (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   intro t
   rw [←commonRates t]
   exact invoice j0 v (ranks t) S tot low (L t) (bound t) (special t) (U t)
-#print axioms pooledInvoice
 end Blend
 end Seam
 end

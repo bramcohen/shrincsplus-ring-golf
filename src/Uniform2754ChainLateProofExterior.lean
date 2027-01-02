@@ -58,6 +58,5 @@ theorem afterLeaf (hj : j < 46) (hh : h ≤ 11) (c : Fin 9)
   apply avgMono
   intro x
   exact bucketUnion _ s (fun m => bySize k x j h m (A x)) (F x) (fun b e => e) (pay x)
-#print axioms afterLeaf
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

@@ -56,7 +56,6 @@ theorem middle (tot : ∑ j,v j=1) (w : Path) (lo : 36 ≤ t) (hi : t<44)
     exact g.ne (Probe.later.inj e).1.symm
   have b : Probe.later t ys ∉ Q := fun h => Nat.not_succ_le_self t (later _ h)
   simp only [mem_union,a,b,false_or,or_false]
-#print axioms middle
 end Rim
 end Seam
 end

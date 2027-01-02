@@ -58,7 +58,5 @@ theorem stampPos (u : Voucher n m) : 0 ≤ stamp k y p c v b z u := by
   all_goals first | exact le_rfl | apply mul_nonneg (indPos _);apply mul_nonneg
   all_goals first | exact indPos _ | exact mul_nonneg (indPos _) (indPos _) |
     exact prod_nonneg fun _ _ => indPos _
-#print axioms stampSum
-#print axioms stampPos
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

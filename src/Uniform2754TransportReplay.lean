@@ -38,6 +38,5 @@ theorem replay_joint [Fintype Ω] {p : (D → Label) → Ω → Prop} (h : Local
     prior x * rest p wt x / (∑ y ∈ box E, prior y * rest p wt y) =
       ∏ i, mass (x i) / norm (E i) :=
   joint E (replay_invariant E h) wt hx hp
-#print axioms replay_joint
 end
 end Uniform2754.Menu.Transport

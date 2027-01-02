@@ -77,7 +77,6 @@ theorem capped (d : X) (u : X → ℚ) (z M : I → ℚ) (p : I → X → ℚ)
   split
   · exact z0 i
   exact sub_nonneg.mpr (z1 i)
-#print axioms capped
 end Sparse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

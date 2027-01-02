@@ -12,7 +12,6 @@ namespace Seam.Pool
 open Uniform2754.HighSource
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Signed
 
 theorem coeffLe (e : ℚ) (L : Rolling.Rates) (low : Rolling.ok L) (small : e ≤ 12)
@@ -53,8 +52,6 @@ theorem massBound (L : Rolling.Rates) (low : Rolling.ok L) (f F : ℕ → ℚ)
   rw [←h]
   exact positiveBound 0 L low (by norm_num) f F eq
 
-#print axioms positiveBound
-#print axioms massBound
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

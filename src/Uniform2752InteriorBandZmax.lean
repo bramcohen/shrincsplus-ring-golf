@@ -46,5 +46,4 @@ theorem zmax_spec (vs : List (List ℕ)) (ok : ∀ v ∈ vs, v.length = 10) :
   | nil => simp [zmax,zero10]
   | cons u vs => exact scan u vs (ok u (by simp)) (fun v hv => ok v (by simp [hv]))
 
-#print axioms zmax_spec
 end Uniform2752InteriorBandRates

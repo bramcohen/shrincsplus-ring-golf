@@ -38,7 +38,6 @@ theorem oneLanding (r : Bool) (i : ℕ) (z : ℤ) : Function.Injective (landing 
   apply Fin.ext
   omega
 
-#print axioms oneLanding
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

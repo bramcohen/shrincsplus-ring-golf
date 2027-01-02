@@ -51,5 +51,4 @@ theorem visit (grow : ∀ n T, p ∈ T → p ∈ f n T)
     rw [← Nat.add_assoc,List.range_succ,List.foldl_append]
     exact keep grow _ ih _
 
-#print axioms visit
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

@@ -87,4 +87,3 @@ theorem initialLoss (W : ℕ → Occupancy) (q u k : ℕ) :
   rw [if_pos ⟨r.2.1,d⟩,Fallback.combEq,Fallback.chooseEq]
   exact le_rfl
 
-#print axioms initialLoss

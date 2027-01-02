@@ -60,8 +60,5 @@ theorem cut16 (hu : Width u) (old : ∀ j,History p key w (Z j) b (M j) (g j))
   apply (bound28 hq (by norm_num) hB).trans
   exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left (by norm_num) hB) (by positivity)
 
-#print axioms truncation
-#print axioms bound28
-#print axioms cut16
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

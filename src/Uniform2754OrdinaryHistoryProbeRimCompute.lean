@@ -73,7 +73,6 @@ theorem compiledLength (w : Path) (X : ℕ → Leaves) (t n : ℕ) (U : Span) :
   induction n generalizing t U with
   | zero => rfl
   | succ n ih => simp only [compile,List.length_cons,ih]
-#print axioms computeEq
 end Rim
 end Seam
 end

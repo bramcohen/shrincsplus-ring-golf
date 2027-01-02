@@ -110,11 +110,5 @@ theorem pairBound_of_nat (k : Fin 3) (q : ℕ) (a b : ℕ) (hb : 0 < b)
   rw [div_mul_div_comm, div_le_iff₀ (mul_pos hb' hd)]
   exact_mod_cast hnat
 
-#print axioms cs75_sum
-#print axioms exactSum_le_tickSum
-#print axioms exactSum_le_of_pairBound
-#print axioms fastJointData_eq
-#print axioms fastJointKernel_eq
-#print axioms pairBound_of_nat
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

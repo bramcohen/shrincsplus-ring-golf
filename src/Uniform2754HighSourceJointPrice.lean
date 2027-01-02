@@ -32,7 +32,5 @@ theorem sumPrices {α : Type} (F : Finset α) (w : α → ℚ)
   rw [mul_left_comm _ (w x)]
   exact mul_le_mul_of_nonneg_left (priceRoles P (L x) (A x) h
     (p x hx 0) (p x hx 1) (p x hx 2)) (m x hx)
-#print axioms priceRoles
-#print axioms sumPrices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -43,7 +43,5 @@ theorem uncovered {x : Ticket} {y : Bucket n} {p : Profile}
     tally k hn hj p x y = 0 := by
   obtain ⟨t,ht,bad⟩ := h
   exact sum_eq_zero fun H m => (bad (allEarlier k hn hj m t ht)).elim
-#print axioms sumBound
-#print axioms uncovered
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

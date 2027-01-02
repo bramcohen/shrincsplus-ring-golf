@@ -36,7 +36,6 @@ theorem triple_sites (hy : y ∈ D) (nd : y.1.Nodup) (nil : P.len y.1 = 0) :
   rw [firstSites,dif_pos hy]
   exact mem_image.mpr ⟨.inl (largeIndex y.1 x),mem_univ _,rfl⟩
 
-#print axioms triple_sites
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -98,11 +98,6 @@ theorem pooled_pair (S E : Finset (Fin n)) (bound : (S ∩ E).card ≤ staleCoun
       (((S.card-1:ℕ):ℚ) * pooled n rate bucket t 1023 (S.card-1) c) :=
   ordered_sum S E bound ab cd hb hd
 
-#print axioms trace_stale
-#print axioms trace_slots
-#print axioms pool_card
-#print axioms pool_erase
-#print axioms pooled_pair
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

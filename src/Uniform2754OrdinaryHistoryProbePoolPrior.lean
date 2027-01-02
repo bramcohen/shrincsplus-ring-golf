@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open Reentry.Partial Reentry.Partial.Flex Paired
 open Reentry.Partial.Flex.Wide.History2754
 variable {X : Type} {p : X → Path} {w a : Path} {s : Status}
@@ -64,8 +63,6 @@ theorem priorChoice {r : Choice} (h : Choice.Matches a w 28 r) :
     rw [targetDir q t w (28+i) (by omega)]
     exact hy
 
-#print axioms priorHistory
-#print axioms priorChoice
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

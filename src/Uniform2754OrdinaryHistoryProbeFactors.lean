@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 structure Factors where
   block : (i : Fin 11) → Site → Bits 4 → Fin (radix i.val) → ℚ
   last : Site → PhysicalRanks.Column → ℚ
@@ -56,7 +55,6 @@ theorem older (i : Fin 11) (c : Core k) (v : Bits 4) {a : Fin 11} (ha : a.val < 
 def via (i : Fin 11) (G : Site → ℚ) (x : Site) :=
   avg fun v : Bits 4 => F.meanBlock i x v * G (through x v 4)
 
-#print axioms factorMean
 end Factors
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

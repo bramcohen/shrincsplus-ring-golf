@@ -40,7 +40,6 @@ theorem live_front (lo : 29 ≤ q) (hiq : q ≤ 45) (b : Bool) (hz : z < 7)
   · exact cap a (by assumption)
   positivity
 
-#print axioms live_front
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

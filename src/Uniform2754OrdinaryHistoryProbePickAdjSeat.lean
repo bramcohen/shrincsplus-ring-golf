@@ -45,7 +45,6 @@ theorem indexedCover {n : ℕ} (fee : Fin n → Bool → ℚ) (K : Fin n → ℚ
     rw [List.ofFn_succ,List.ofFn_succ]
     exact .cons (covers 0) (ih _ _ fun i => covers i.succ)
 
-#print axioms indexedCover
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

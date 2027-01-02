@@ -50,5 +50,4 @@ theorem peak_bound (R m k N c i a b : ℕ)
   | base => exact le_rfl
   | succ z hz ih => exact ((compare_step R m k N c i z).1 (down z hz)).trans ih
 
-#print axioms peak_bound
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

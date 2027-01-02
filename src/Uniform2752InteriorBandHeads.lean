@@ -76,6 +76,5 @@ theorem head_step (h : M.Hyp H P) (hlt : ∀ t ∈ I, v < t) (hv : v ∉ I)
   refine (mul_le_mul_of_nonneg_right (head_inner (charge c ok) h.B0 b0) r0).trans ?_
   exact le_of_eq (by ring)
 
-#print axioms head_step
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

@@ -49,7 +49,6 @@ theorem row_price (fixed : ∀ g i a, i ∈ seen (Function.update g i a) ↔ i �
   refine (sum_le_sum (fun i _ => per i)).trans ?_
   rw [sum_const,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (size g)) nn
-#print axioms row_price
 
 end Fresh
 end

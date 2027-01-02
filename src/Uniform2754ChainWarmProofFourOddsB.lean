@@ -35,7 +35,6 @@ theorem front9 : Front 0 (masked 9) := by
       show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
   rw [stable c.val]
   exact tab a h hh
-#print axioms front9
 theorem front11 : Front 0 (masked 11) := by
   have z : masked 11 = ({0,1,3} : Mask) := by decide +kernel
   rw [z]
@@ -48,7 +47,6 @@ theorem front11 : Front 0 (masked 11) := by
       show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
   rw [stable c.val]
   exact tab a h hh
-#print axioms front11
 theorem front13 : Front 0 (masked 13) := by
   have z : masked 13 = ({0,2,3} : Mask) := by decide +kernel
   rw [z]
@@ -61,7 +59,6 @@ theorem front13 : Front 0 (masked 13) := by
       show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
   rw [stable c.val]
   exact tab a h hh
-#print axioms front13
 theorem front15 : Front 0 (masked 15) := by
   have z : masked 15 = ({0,1,2,3} : Mask) := by decide +kernel
   rw [z]
@@ -74,4 +71,3 @@ theorem front15 : Front 0 (masked 15) := by
       show (2:ℕ)^((0:Fin 4).val+1)-2=0 by decide,Nat.mul_zero]
   rw [stable c.val]
   exact tab a h hh
-#print axioms front15

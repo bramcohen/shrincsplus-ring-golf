@@ -27,5 +27,3 @@ theorem oneRead {v off d p n h : Nat} (pass : one v off d p n h = true)
       simpa only [covers,decide_eq_true_eq,Nat.shiftLeft_eq] using pass.1
     exact ih pass.2 (by omega)
 
-#print axioms bothRead
-#print axioms oneRead

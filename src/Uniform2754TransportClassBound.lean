@@ -45,6 +45,5 @@ theorem class_bound (f : Table → ℚ) (cap : ℚ)
   · rintro _ ⟨T,ht,out,ha,g,rfl⟩
     exact localBound T ht out ha g
 
-#print axioms class_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

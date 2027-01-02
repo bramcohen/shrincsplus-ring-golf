@@ -46,7 +46,6 @@ theorem packedTest_spec {j : Fin 44} {n u h z top bot : ℕ}
   rw [if_neg (not_lt_of_ge valid)] at test
   exact of_decide_eq_true test
 
-#print axioms packedTest_spec
 end
 
 def d90 (s : String) : ℕ :=

@@ -67,7 +67,5 @@ theorem sharedPruning {a b omitted paid actual : ℚ}
 theorem numericalPadding :
     (10001/10000:ℚ)*(1+1/2^14)*(1+1/2^20) ≤ 1025/1024 ∧
     (10001/10000:ℚ)*(1+1/2^14)*(1+1/2^26)*(1+1/2^24) ≤ 1025/1024 := by norm_num
-#print axioms activationTail
-#print axioms dormantBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

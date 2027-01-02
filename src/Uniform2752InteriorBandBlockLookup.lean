@@ -42,6 +42,4 @@ theorem read_change (nd : (B.flags.map FlagIn.f).Nodup) {fi : FlagIn} (mem : fi 
   rw [List.map_map]
   exact unique.2
 
-#print axioms read_plain
-#print axioms read_change
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

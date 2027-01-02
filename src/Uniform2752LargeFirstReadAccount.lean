@@ -33,7 +33,6 @@ local notation "rates" => Board.base k q b date loc (earlier w j)
 local notation "marks" => (firstSites ys : Bundle P → Finset X)
 local notation "sites" => (fun (i : Keys U) m => ordinary A (pickSites w (Subtype.val i) m) : Keys U → Refresh.Pick → Finset X)
 
-
 structure Account (front : ℚ) where
   v : Root X
   u : ↥U → Root X
@@ -73,7 +72,6 @@ theorem account_bill (hide : ∀ y : Bundle P, Positions y → Prop)
   exact sink_budget r x j M a.price hc ok unit a.nn a.guard a.runs a.decline
     a.v.H front a.v.hh a.firstH
 
-#print axioms account_bill
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

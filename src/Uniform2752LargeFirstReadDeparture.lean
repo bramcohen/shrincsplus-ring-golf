@@ -41,7 +41,5 @@ theorem decline_site (w : Path) (s : ℕ) :
   cases w.dir s <;> simp only [Bool.toNat_false,Bool.toNat_true,
     Bool.false_eq_true,if_true,if_false] <;> omega
 
-#print axioms decline_witness
-#print axioms decline_site
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

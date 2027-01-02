@@ -24,6 +24,5 @@ theorem byFibers {I O : Type} [Fintype I] [DecidableEq I] [Fintype O] [Nonempty 
   refine le_trans (sum_le_sum sz) ?_
   rw [sum_const,nsmul_eq_mul,←mul_div_assoc,mul_one]
   exact div_le_div_of_nonneg_right (by exact_mod_cast copies i) (by positivity)
-#print axioms byFibers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

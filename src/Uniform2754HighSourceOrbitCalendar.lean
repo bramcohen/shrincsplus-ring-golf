@@ -51,6 +51,5 @@ theorem assignVisits (h : t ≤ 43) (l : lag ≤ 3)
   | some p =>
     obtain ⟨d,r⟩ := p
     exact ⟨a j,(q j).2.1 d r w⟩
-#print axioms assignVisits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

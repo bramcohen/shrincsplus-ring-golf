@@ -72,7 +72,5 @@ theorem exit_budget (k : Fin 3) (j : ℕ) (r : Ticket) (d : Fin 6) (b : Bool) (a
   simp [run]
   ring
 
-#print axioms exit_budget
-#print axioms near_timed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

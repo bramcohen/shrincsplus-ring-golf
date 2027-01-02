@@ -341,13 +341,5 @@ theorem first_O (i : ℕ) (hi : i + 1 ≤ 8) (x : ℤ) (x0 : 0 ≤ x) (x1 : x �
     have := same_eq (by linarith) (by linarith) (by linarith) (by linarith) s
     linarith
 
-#print axioms near_A
-#print axioms near_D
-#print axioms near_O
-#print axioms near_exclusive
-#print axioms first_A
-#print axioms first_D
-#print axioms first_O
-
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Near

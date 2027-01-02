@@ -46,6 +46,5 @@ theorem splitRoles (hi : i<44) (f : Fin g.length ↪ Fin n) :
   apply propext
   simp only [fixedRole,sides,mem_toList,mem_univ,forall_true_left]
   tauto
-#print axioms splitRoles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -43,6 +43,5 @@ theorem follows {W : QFlags} (ok : Positive.flags W) (f : ℕ) (a : ℕ → X �
   simp only [Inputs.vector,ch,fl]
   exact side_bound ok _ _ _ _
 
-#print axioms follows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

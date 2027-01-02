@@ -94,6 +94,5 @@ theorem impossible_zero {q : ℕ} (r : ℕ) (p : Tapes (Fin q)) (f : FrameOf) (t
   unfold markerPrice assignments
   exact if_neg (not_le.mpr big)
 
-#print axioms impossible_zero
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -68,4 +68,3 @@ theorem extend {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
     rw [Setup.old,Setup.state]
     rfl
 
-#print axioms extend

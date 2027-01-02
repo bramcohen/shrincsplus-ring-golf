@@ -58,5 +58,4 @@ theorem Cert.incoming_size (h : Cert K P I sel) (shape : P.shape.length = 8)
     rw [incoming_at _ _ _ _ _ _ (by omega)]
     exact sz _
 
-#print axioms Cert.incoming_size
 end Uniform2752InteriorBandRates

@@ -167,10 +167,5 @@ theorem observed_atom (k : Fin 3) (r : Ticket) (v : Fin q → Tape45 (Event.widt
   exact ⟨e u,he u⟩
 
 end Refresh
-#print axioms Refresh.encode_atom_mask
-#print axioms Refresh.encode_atom
-#print axioms Ordering.supported
-#print axioms Ordering.listing
-#print axioms Refresh.observed_atom
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

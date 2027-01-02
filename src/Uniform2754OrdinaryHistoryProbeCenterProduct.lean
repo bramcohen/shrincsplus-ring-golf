@@ -49,7 +49,6 @@ theorem productBound (f : (N → Word) → ℚ) (low : ∀ i,0 ≤ f i) :
   refine le_trans ?_ (mul_le_mul_of_nonneg_right (fiber L b) (low b))
   rw [←nsmul_eq_mul,←sum_const]
   exact le_of_eq (sum_congr rfl fun x hx => congrArg f (mem_filter.mp hx).2)
-#print axioms productBound
 end Center
 end Seam
 end

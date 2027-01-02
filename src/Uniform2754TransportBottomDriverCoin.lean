@@ -40,6 +40,5 @@ theorem coin_global (price : CoinRates m pos sk policy fuel again fs f cap) :
   exterior_bound (fun T => ∃ out, Success m pos sk policy T fuel out) f cap
     (coin_positive m pos sk policy fuel again fs f cap price)
 
-#print axioms coin_global
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

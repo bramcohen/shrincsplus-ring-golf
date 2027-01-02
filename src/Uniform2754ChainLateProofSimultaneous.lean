@@ -44,6 +44,5 @@ theorem simultaneous (k : Fin 3) (x : Ticket) (y : Bucket n) (r : Fin n → ℕ)
   rw [rerankEvent _ _ _ _ _ _ _ (by omega)]
   exact eq b l i.val i.isLt (by omega)
 
-#print axioms simultaneous
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -98,4 +98,3 @@ theorem finalUpper {B C : WarmCore.Cube} (b : MidOK B) (c : EndOK C)
     exact lastUpper c hq (hs.advance e a (by decide : 0≤1) (fun _ => rfl)) _ _
   exact le_rfl
 
-#print axioms finalUpper

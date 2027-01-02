@@ -45,7 +45,5 @@ theorem innerAt (a : Schedule n j) (w : Path) (fallback : Fin n)
   unfold selectedInner
   rw [dif_pos (by omega),show (⟨j-1,by omega⟩ : Fin j) = t by ext; simp; omega,hp]
   simp only [show j-1=t.val by omega]
-#print axioms selectSchedule
-#print axioms innerAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

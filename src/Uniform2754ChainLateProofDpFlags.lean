@@ -50,8 +50,6 @@ theorem flags_step (extra direct : Bool)
   apply propext
   tauto
 
-#print axioms flags_step
-#print axioms extra_iff
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

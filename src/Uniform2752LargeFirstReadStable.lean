@@ -74,7 +74,6 @@ theorem local_order (a b : Y) :
   · intro lt
     exact lt_of_not_ge fun h => (weak b a h).not_gt ((key a b).mpr lt)
 
-#print axioms local_order
 include same index in
 theorem local_before [DecidableEq X] [DecidableEq Y] (inj : Function.Injective i)
     (R : Finset Y) (y : Y) :
@@ -93,6 +92,5 @@ theorem local_before [DecidableEq X] [DecidableEq Y] (inj : Function.Injective i
     obtain ⟨a,b⟩ := mem_filter.mp hz
     exact mem_filter.mpr ⟨mem_image_of_mem _ a,(local_order f tie i g same index z y).mpr b⟩
 
-#print axioms local_before
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Retained.Prefix

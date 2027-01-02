@@ -44,6 +44,5 @@ theorem priceMenu (hh : h≤11) (K : Occurrence)
   intro x b e
   obtain ⟨xs,m,g⟩ := inMenu k n i h hh x b e.1
   exact ⟨xs,m,e.2,g⟩
-#print axioms priceMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

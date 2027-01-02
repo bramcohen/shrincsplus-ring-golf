@@ -20,6 +20,5 @@ theorem historyMask_shuffle (p : Tariff) (k : Fin 3) (t : Timeline) (w : Path)
     (targetDirs w z) ((p.rates k).law z).support (compulsory c z) (x z).2 (y.1 z))
 
 end Tariff
-#print axioms Tariff.historyMask_shuffle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

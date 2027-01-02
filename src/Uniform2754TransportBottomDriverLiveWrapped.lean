@@ -64,6 +64,5 @@ theorem before_same (L : ℕ) (s : State) (safe : pg.Safe L) (i : Fin n) (v : An
   rw [payment _ _ _ _ _ _ _ _ _ _ _ safe,payment _ _ _ _ _ _ _ _ _ _ _ safe]
   exact pay_same _ _ _ _ _ _ _ _ _ _ _ _ _ _ (wraps_agree w a u draw g d c i v) i.isLt
     (by simp) safe
-#print axioms before_same
 end
 end Uniform2754.Compiler.Tape

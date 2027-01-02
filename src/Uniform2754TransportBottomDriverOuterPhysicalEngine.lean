@@ -45,9 +45,6 @@ set_option maxRecDepth 950
 variable (g : _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 set_option maxHeartbeats 500000
 
-
-
-
 def varied (c : Channel sz D) (f : _root_.Uniform2754.Compiler.History sz → Query →
     _root_.Uniform2754.Compiler.View D → Option _root_.Alias29.Digest.Answer → BitVec 256) := { c with fiber := f }
 theorem vary (c a : Channel sz D) (u : D → _root_.Uniform2754.Menu.Label) (pg : Raw sz Bool)
@@ -56,7 +53,6 @@ theorem vary (c a : Channel sz D) (u : D → _root_.Uniform2754.Menu.Label) (pg 
     a.project u pg = (varied c a.fiber).proj u frame pg := by
   refine Eq.trans ?_ (proj_eq (varied c a.fiber) u pg).symm
   exact shadow a (varied c a.fiber) u pg gr pl ot (fun _ _ _ _ _ _ _ => rfl)
-#print axioms vary
 
 end Fresh
 end

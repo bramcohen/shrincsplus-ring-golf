@@ -69,8 +69,6 @@ theorem side_fit
   rw [expected_fee]
   exact ready_rows ξ _ _ Q (fun e => (v e).applyAt) (budgetFees p f v a) h (fun e => (p e).t)
     (supply_eq p h) (fun i => (a i.1 i.2.1 i.2.2).nn) other b pos rest due
-#print axioms raw_fit
-#print axioms side_fit
 
 end Fresh
 end

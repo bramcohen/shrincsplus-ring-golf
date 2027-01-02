@@ -60,5 +60,4 @@ theorem dot_coeff (a : List ℕ) (n : ℕ) (z : ℤ) :
   have lt : kind i x < v.length := by unfold kind; split <;> omega
   exact ⟨(add_shape ..).trans hv,dot_add _ _ _ _ lt⟩
 
-#print axioms dot_coeff
 end Uniform2752InteriorBandTransport

@@ -47,7 +47,6 @@ theorem all_splits (K : Finset X) (q r first z : ℕ) (lo : 29 ≤ q) (hiq : q �
   exact sum_le_sum fun f hf => (listed f hf).capped lo hiq K W sub
     (fun j => edge (headOrder W j).val) u (fun _ => nn _) un (fun _ => cap _)
 
-#print axioms all_splits
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

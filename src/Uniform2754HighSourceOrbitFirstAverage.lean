@@ -45,9 +45,6 @@ theorem recovered (h : d≤c) (j : ℕ) (hj : j≤11) :
   rw [mul_div_cancel₀ _ (by norm_num : (2048:ℚ)≠0)]
   exact pow_le_pow_right₀ (by norm_num) (by omega)
 
-#print axioms averaged
-#print axioms splitFactor
-#print axioms recovered
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

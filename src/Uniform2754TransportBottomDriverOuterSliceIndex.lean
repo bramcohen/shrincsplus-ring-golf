@@ -33,7 +33,6 @@ variable {I J E : Type} [Fintype I] [Fintype J] [Fintype E]
 variable {Q L : ℕ} {w : Row} (ξ : Law E) (u : E → Supply) (emit : E → Starts → DigTab → I)
     (b : I → Model Q) (block : E × Table → MiddleBlock (Q-2) L w)
 
-
 variable (S : E → Finset Table)
 theorem reindex (mass : ∀ i, (b i).mass = (b i).cfg.good.card)
     (fib : ∀ e r H, (b (emit e r H)).cfg.good = S e)
@@ -52,7 +51,6 @@ theorem reindex (mass : ∀ i, (b i).mass = (b i).cfg.good.card)
   funext T
   rw [commute (fair (Q-2)) _ _ (fun t r H => weighted f (select b (emit e r H) T) t)]
   simp only [billMap,pick,salt,answer]
-#print axioms reindex
 
 open Strong2754.Split
 def coins (ξ : Law E) (S : E → Finset Table) (Q : ℕ) : Law (Coin E Q) := together (mix ξ (fun e => slice (S e))) (fair (Q-2))
@@ -83,8 +81,6 @@ def groups (game : Coin E Q → Game _root_.Alias29.Digest.Answer)
   matched := matched_pick emit b block tag matchData
   reindex f nn := (reindex ξ u emit b block S mass fib salt answer f nn).le
   residual := residual
-#print axioms groups
-
 
 end Joint
 end Outer

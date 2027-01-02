@@ -77,6 +77,5 @@ theorem joint_bound (T : ℕ → Terms) (early : j < 36) (en : Enumerated xs)
   exact p.active_of_names k t r S c labels x i.1.1 i.1.2.1 i.1.2.2.2
     ok.1.1 ok.2.2.1 ok.2.2.2.1 (fits i hi)
 
-#print axioms joint_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

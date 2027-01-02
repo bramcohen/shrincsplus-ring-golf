@@ -45,7 +45,6 @@ theorem touchedReport {t : ℕ} (lo : 36≤t) (hi : t<44)
   refine and_congr_right fun hy => ?_
   rw [←f]
   exact exactRecord k (keep ys hy)
-#print axioms touchedReport
 end Tree
 end Seam
 end

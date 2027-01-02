@@ -44,6 +44,5 @@ theorem tag_sum (U : Finset ℕ)
   refine sum_le_sum fun a ha => ?_
   exact sum_le_sum fun m hm => term xs mem tag rfl m hm a ha
 
-#print axioms tag_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

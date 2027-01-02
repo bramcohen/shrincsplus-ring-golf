@@ -31,6 +31,5 @@ theorem mask_cell {h z t : ℕ} {ivs : List (ℕ × ℕ)} (ht : t < 2^h)
   obtain ⟨iv,mem,lo,hi⟩ := cell
   exact mask_of_member _ _ _ _ (Or.inr ⟨iv,mem,bit_of_cell lo hi ht⟩)
 
-#print axioms mask_cell
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

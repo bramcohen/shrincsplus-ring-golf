@@ -59,9 +59,6 @@ theorem fixed_volume (i : Fixed c) :
     Nat.add_sub_add_left,Nat.sub_sub,Fin.val_succ]
   rfl
 
-#print axioms entry_volume
-#print axioms extra_volume
-#print axioms fixed_volume
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

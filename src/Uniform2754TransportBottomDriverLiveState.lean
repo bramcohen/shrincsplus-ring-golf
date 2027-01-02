@@ -57,6 +57,5 @@ theorem Later.stored (t : Later b f) {a} (h : Stored b r m a) :
     generalize f.mst m = w at z ⊢
     cases z <;> simp_all only [MState.hon,MState.dig,reduceCtorEq,and_self]
   rw [if_pos eq.1,eq.2]
-#print axioms Later.stored
 end
 end Uniform2754.Compiler.Channel.Live

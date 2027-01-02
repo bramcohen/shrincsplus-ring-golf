@@ -43,8 +43,6 @@ theorem action_flags {d : Fin j} {act : Action n} {pend : Bool}
         flagsAt k x y (encode k x y a) (d.val+1) :=
   flags_schedule plan d _ _ (takes_extra plan h pe) (takes_active plan h pe)
 
-#print axioms action_pending
-#print axioms action_flags
 end Ranked
 end StopCover
 end

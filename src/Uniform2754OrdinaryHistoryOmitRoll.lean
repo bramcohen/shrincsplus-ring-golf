@@ -49,6 +49,5 @@ theorem omitRoll (hu : Width u) (hq : Fintype.card H ≤ 28)
     rw [pow_succ,Nat.cast_succ]
     exact le_of_eq (by ring)
 
-#print axioms omitRoll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

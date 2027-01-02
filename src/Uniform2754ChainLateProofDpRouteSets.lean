@@ -49,8 +49,6 @@ theorem takes_count (plan : admissibleStops k x y a r) (h : takes k x y a d act)
     counted k x y a l (d.val+1) = counted k x y a l d.val ∪ act.started := by
   rw [counted_step plan d lo,takes_fresh h,Action.started,pair_set_eq (takes_pair h),union_assoc]
 
-#print axioms takes_count
-#print axioms takes_restart
 end Ranked
 end StopCover
 end

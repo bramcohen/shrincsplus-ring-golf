@@ -66,6 +66,5 @@ def classify : Read Menu.Label → Option ((K × Coord) × Menu.Label)
 
 def firstOperand (n : ℕ) := w.classify E released (RequestView.parse n)
 
-#print axioms RequestView.parse_eq
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

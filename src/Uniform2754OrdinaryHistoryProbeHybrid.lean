@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 variable (k : Fin 3) (j : ℕ) (r : Ticket)
@@ -64,6 +63,5 @@ theorem hybridUpper (S : ∀ b,Hybrid k j r b) (hj : j<44) (n : ℕ) :
   rw [screenStart k j r s n hj] at h
   exact h.trans (sum_le_sum (fun b _ => (S b).row n))
 
-#print axioms hybridUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -64,6 +64,5 @@ theorem plainGate (s : xs∈choices n j i k r y) (l : j < 26) (w : WindowPlan j 
   have b := (slotsMem _).mp hz
   have c := w.time
   exact freshRate (releaseFresh vis m) (by omega)
-#print axioms plainGate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

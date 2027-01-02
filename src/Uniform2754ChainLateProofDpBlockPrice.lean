@@ -28,7 +28,5 @@ theorem census_blocks (n : ℕ) : BlockIdentity n censusPrice := by
 theorem census_prices (hj : j < 44) (A : ℕ → Finset (Fin n)) (off : ∀ u > j, A u = ∅) :
     Prices j A censusPrice := prices_of_blocks hj off (census_blocks n)
 
-#print axioms censusPrice_nn
-#print axioms census_prices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

@@ -43,6 +43,4 @@ theorem factors (N k z : ℕ) (hz : z ≤ k) (live : N = 0 → k = 0) :
   simp only [mul_pow]
   ring
 
-#print axioms factors
-#print axioms fall_le
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

@@ -111,8 +111,5 @@ theorem outside_footprint {xs : List Arc} {ys : List Marker} {j q : ℕ}
   exact paid _ s.property (route_free e pos r mark ne (Fintype.mem_piFinset.mp ok s) hit exit)
 
 end BoundaryFrame
-#print axioms BoundaryFrame.shared_pick
-#print axioms BoundaryFrame.route_free
-#print axioms BoundaryFrame.outside_footprint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

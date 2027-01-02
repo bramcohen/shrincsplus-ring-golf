@@ -41,7 +41,5 @@ theorem guard_residue (w : Path) (z : Site) (d : Shift)
   simp only [BoundaryFrame.residue,Witness.offsets,mem_insert,mem_singleton]
   omega
 
-#print axioms guard_distant
-#print axioms guard_residue
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.UnionLaw

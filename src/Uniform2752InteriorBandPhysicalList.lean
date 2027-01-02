@@ -44,6 +44,5 @@ theorem physical_bound (h : L.model.Hyp H P) (a1 : ∀ i, 1 ≤ a i)
   rw [if_pos inside,eq,mul_one_div]
   exact div_le_self (div_nonneg (excess_nonneg _ _) (by norm_num)) (a1 j)
 
-#print axioms physical_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

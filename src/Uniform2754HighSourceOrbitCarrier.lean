@@ -67,6 +67,5 @@ theorem carrierCount (lo : 8≤v.t) (hi : v.t≤44) (good : PriorMask.Last.targe
     omega
   change S.card*1024 ≤ _
   simp [z]
-#print axioms carrierCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.Twin

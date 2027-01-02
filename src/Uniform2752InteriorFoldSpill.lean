@@ -39,10 +39,6 @@ theorem spill_ceil_sum : ∑ k : Fin 3, ∑ i : Fin 28,
     (if 4 ≤ i.val + 1 then spillTicks k (i.val+1) else 0) = 3752528 := by
   decide +kernel
 
-#print axioms spill_ceil_all
-#print axioms spill_ceil
-#print axioms spill_ceil_sum
-
 end InteriorFold
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

@@ -7,7 +7,6 @@ set_option maxHeartbeats 1500000
 set_option maxRecDepth 13500
 variable {H : Type} [Fintype H] [DecidableEq H]
 
-
 def levels : Finset ℕ := {0,2,6,14,30,62,126,254}
 def lower (h : ℕ) := (levels.filter (· < h)).sup id
 theorem below {x h : ℕ} (m : x ∈ levels) (v : x < h) : x ≤ lower h :=
@@ -59,6 +58,5 @@ theorem guardedPaid (rule : ℕ → ℕ → Move) (f : H → ℕ)
         (ih _ V r).2 pay fun i hi => below (support i) (v i hi)
     simp
 
-#print axioms guardedPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

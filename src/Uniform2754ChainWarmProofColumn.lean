@@ -69,7 +69,6 @@ theorem bucketColumn (p : Bucket) {q j k m t : ℕ} (ok : admissible p)
   rw [column (fun i : Fin p.size => shortRow (asLines p.rows i)) (fun i => extractBin p.freq i)
     small ok.2 hq h hj]
   simp [term,shortRow]
-#print axioms bucketColumn
 
 def smallNumerator (P : Catalogue) (q k m t j : ℕ) (a : Fin 16) :=
   ((List.finRange 16).map fun x => mixSign a x *
@@ -81,4 +80,3 @@ theorem numeratorEq (P : Catalogue) {q j k m t : ℕ} (ok : ∀ x,admissible (P 
     numerator P short q m t j a = smallNumerator P q k m t j a := by
   simp only [numerator,smallNumerator,signedAt,bucketColumn _ (ok _) hq h hj short hs]
 
-#print axioms numeratorEq

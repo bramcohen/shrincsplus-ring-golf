@@ -72,6 +72,4 @@ theorem pair_eq (a : Site A Label) (b : Site B Label) {x y z w : Label}
   simp only [pair,Prod.mk.injEq,unary_eq a (by decide : 0 ≤ 7) hx hz i.1 j.1,
     unary_eq b (by decide : 0 ≤ 7) hy hw i.2 j.2]
 
-#print axioms run_eq
-#print axioms pair_eq
 end Uniform2754.Menu.Transport

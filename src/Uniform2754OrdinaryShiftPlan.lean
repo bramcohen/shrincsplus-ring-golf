@@ -56,6 +56,5 @@ theorem paidPlan (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
   intro b hb
   obtain ⟨j,l,u,x,t,xl,xu,eq⟩ := (h b hb).2
   exact ⟨j,l,u,x,xl,xu,t,eq.symm⟩
-#print axioms paidPlan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

@@ -46,8 +46,6 @@ theorem addition_space (ne : i ≠ q) (oi : i ∉ O) (oq : q ∉ O) :
     exact one_lt_card.mpr ⟨i,mi,q,mq,ne⟩
   next => exact card_pos.mpr ⟨q,mq⟩
 
-#print axioms addition_pair
-#print axioms addition_space
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

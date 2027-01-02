@@ -105,6 +105,5 @@ theorem priceTreeBound (rule : ℕ → ℕ → Move) (F : Finset X → Finset H 
         exact ih _ _ a
       simp only [if_neg cap]
       exact endPrice _ _ _ _ v
-#print axioms priceTreeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

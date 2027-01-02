@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 local instance : DecidableEq Probe := Classical.typeDecidableEq Probe
 
 variable (k : Fin 3) (j : ℕ) (r : Ticket) (b : Bool)
@@ -54,7 +53,5 @@ theorem Factors.familyEq (U : Finset Probe) (F : Probe → Factors) (a : Ticket)
   dsimp only
   rw [prod_mul_distrib,prod_comm]
 
-#print axioms testBoost
-#print axioms Factors.familyEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

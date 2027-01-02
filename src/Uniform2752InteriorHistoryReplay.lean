@@ -75,8 +75,6 @@ theorem forced {y : ι} {f : ι → Λ} (l : Λ) (one : cost y = 1)
   · intro a ha; exact if_neg ha
   · intro x hx; simpa [same x hx] using unit x hx
 
-#print axioms build
-#print axioms forced
 end Replay
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels
@@ -148,11 +146,6 @@ theorem latest_eq {l : Λ} {x : ι} (inj : Set.InjOn rank S)
     · exact congrArg some (inj ha mem h)
     · exact (last a ha h low eq).elim
 
-#print axioms latest_agrees
-#print axioms latest_spec
-#print axioms latest_none
-#print axioms latest_unique
-#print axioms latest_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Replay
 
@@ -188,7 +181,6 @@ theorem Records.replay (r : p.Records Λ)
   exact latest_eq r.unique (mem_union_right _ (mem_biUnion.mpr ⟨t,ht,mem⟩))
     (r.earlier y hy) (r.same y hy) (r.last y hy)
 
-#print axioms Records.replay
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Plan
 
@@ -249,7 +241,6 @@ theorem replay (fallback : Λ) (h : M.Hyp H P) (b0 : ∀ y, 0 ≤ b y)
   intro x hx A sub c eq hc y hy
   exact fit c hc ⟨(x,A),hx,sub,eq⟩ y hy
 
-#print axioms replay
 end Histories
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

@@ -64,7 +64,6 @@ theorem cutAverage {k : Fin 3} {j : ℕ} {r : Ticket} (encode : Ticket → X × 
   exact mul_le_mul_of_nonneg_left
     (prod_le_prod (fun i _ => freqPos encode (z i)) (fun i _ => dom (z i))) (pos z)
 
-#print axioms cutAverage
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

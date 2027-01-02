@@ -61,6 +61,5 @@ theorem flag_window {j s : ℕ} {M : Fin 11 → Miss} {t : Timeline} {c : Change
   rw [show n-s/4-1=2 by omega,show (2:ℕ)^2=4 by decide,e]
   exact last.2 (next.1 bit)
 
-#print axioms flag_window
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

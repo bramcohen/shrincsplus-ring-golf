@@ -45,8 +45,6 @@ theorem StepBound.sum {f : Λ → ℚ} {c : ℚ} (h : StepBound f c)
   · exact (nonhead_bound f E q0 hL hE f0 fL fE).trans le
   · exact scaled.sum q0
 
-#print axioms Scaled.sum
-
 structure Order (Λ : Type) where
   length : ℕ
   w : (k : ℕ) → (Fin k → Λ) → Λ → ℚ
@@ -91,7 +89,6 @@ theorem bound {s : Order Λ} (valid : s.Valid) (q0 : 0 < Fintype.card Λ) :
     _ ≤ ∏ k ∈ range s.length, c k := chain_bound w c w0 c0 step _
     _ = s.price := prod_congr rfl fun _ hk => if_pos (mem_range.mp hk)
 
-#print axioms bound
 end Order
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels

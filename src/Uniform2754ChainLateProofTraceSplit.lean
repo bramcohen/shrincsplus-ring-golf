@@ -70,9 +70,6 @@ theorem restart_count (plan : admissibleStops k x y a r) (t : ℕ) :
   rw [fresh,card_sdiff_of_subset (pending_subset plan t),
     Nat.add_sub_of_le (card_le_card (pending_subset plan t))]
 
-#print axioms pending_count
-#print axioms fresh_count
-#print axioms restart_count
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -103,10 +103,5 @@ theorem covers_of_positions (p : Tariff) (P : Plan q) (k : Fin 3) (e j : ℕ) (b
     (scale_available p k q e j t)
 
 end Tariff
-#print axioms UnionLaw.zero_position
-#print axioms UnionLaw.price_from_positions
-#print axioms Tariff.trial_price
-#print axioms Tariff.scale_available
-#print axioms Tariff.covers_of_positions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

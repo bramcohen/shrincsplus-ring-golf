@@ -58,6 +58,5 @@ theorem roundedContract (u : Query) (hu : u.grant.ok) {p q : ℕ → ℚ} {P G :
   have a := contractMono u hu (P:=P) (G:=scale (factor13^2) G) pp va pq pg
   rw [scaledContract,←pow_succ'] at a
   exact a
-#print axioms roundedContract
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

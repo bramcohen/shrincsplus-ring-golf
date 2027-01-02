@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance coordProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
     {B : Finset Probe}
@@ -41,7 +40,6 @@ theorem coordinates (guard : ∀ q ∈ B,∀ i,Rim.future i q)
     frameCenter,frameGain]
   ring
 
-#print axioms coordinates
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

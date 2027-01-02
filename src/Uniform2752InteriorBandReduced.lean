@@ -50,6 +50,5 @@ theorem Fixed.pay (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x) (hg : Fixed m K g) :
   simp only [reduced,ex,Option.elim_some]
   rw [mul_div_cancel₀ _ (ne_of_gt (lt_of_lt_of_le zero_lt_one (a1 x)))]
 
-#print axioms Fixed.pay
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

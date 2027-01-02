@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {n : ℕ} (k : Fin 3) (j : ℕ) (r : Ticket)
 abbrev Report := ↥(Set.range (probe k j r))
 instance reports : Fintype (Report k j r) := Fintype.ofFinite _
@@ -56,7 +55,5 @@ theorem nonnegMass (v : Names n) (h : Fin n) (m : Report k j r) :
   simp only [Masks.ind]
   split_ifs <;> norm_num
 
-#print axioms positiveExpansion
-#print axioms nonnegMass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

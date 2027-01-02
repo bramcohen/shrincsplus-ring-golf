@@ -69,7 +69,6 @@ theorem opened (R : Table) (k : Mask) (n : ℕ) :
   simp only [accepted,sliceGood,mem_filter,surroundings_mem] at h ⊢
   exact ⟨fun l hl => (unchanged c ss T V keep l hl).trans (h.1 l hl),
     (patch_mask c ss T V keep).trans h.2⟩
-#print axioms opened
 end Services
 end Joint
 end Outer

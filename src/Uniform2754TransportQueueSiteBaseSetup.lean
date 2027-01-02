@@ -48,7 +48,5 @@ theorem runSetup_eq :
     w.runSetup T b p h s = w.filled b T (accepted (w.winners T b p h)) s.reads := by
   rfl
 
-#print axioms rebase_filled
-#print axioms runSetup_eq
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

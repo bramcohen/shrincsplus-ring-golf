@@ -167,8 +167,5 @@ theorem complete_inside {w : Path} {s : ℕ} {A : Tips} (ha : A ∈ complete w s
 
 end Refresh
 
-#print axioms Refresh.tree_cover
-#print axioms Refresh.complete_cover
-#print axioms Refresh.complete_inside
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

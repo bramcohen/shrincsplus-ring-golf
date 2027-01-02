@@ -51,7 +51,6 @@ theorem counted_test (long : 12 ≤ j) {p : Profile} {s : Finset (Fin n)}
   rw [counted_last plan (by unfold resetDate; omega)]
   exact final_test long h
 
-#print axioms counted_test
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

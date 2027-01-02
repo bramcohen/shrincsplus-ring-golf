@@ -66,6 +66,5 @@ theorem history_law {x : K × Coord → Label}
   apply congrArg List.flatten
   exact List.map_congr_left fun f hf => (stable f hf).1
 
-#print axioms history_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

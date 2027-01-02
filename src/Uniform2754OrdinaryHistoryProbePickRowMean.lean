@@ -16,7 +16,6 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
 theorem unitQuote (rule : ℕ → ℕ → Move) (n h k : ℕ) (g : Scored H → ℚ) (c : ℚ) :
     scoreQuote rule n h k (fun a => g a / c) = scoreQuote rule n h k g / c := by
   induction n generalizing h k g with
@@ -60,7 +59,6 @@ theorem meanTip {Y : Type} [Fintype Y] (B : Y → Terminal H) (S : Finset H) (a 
   unfold plainTip rootTip avg
   constructor <;> rw [←sum_div,sum_comm]
 
-#print axioms meanQuote
 end Seam.Assignment
 
 namespace Seam.Assignment
@@ -70,7 +68,6 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
-
 
 theorem meanNumerical {Y : Type} [Fintype Y] (B : Y → Terminal H)
     (q z : ℕ) (d : Fin 4) (r : H → Choice) (b : H → Run) (s : Selection) :
@@ -88,7 +85,6 @@ theorem meanNumerical {Y : Type} [Fintype Y] (B : Y → Terminal H)
   unfold avg
   rw [sum_add_distrib,add_div]
 
-#print axioms meanNumerical
 end Seam.Assignment
 
 namespace Seam.Assignment
@@ -99,14 +95,11 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
-
 open PhysicalRanks
 variable {X : Type} [DecidableEq X]
     (q z : ℕ) (d : Fin 4) (r : H → Choice) (b : H → Run)
     (m : Paired.Mask) (s : Selection)
     (p : X → Path) (w : Path) (Z : H → Finset X)
-
 
 theorem pricedPopulation (R : Finset (H → X)) (sub : R ⊆ Fintype.piFinset Z)
     (prior : ∀ i,before (r i) d) (hq : Fintype.card H ≤ q) (valid : Wave.valid q z)
@@ -122,7 +115,6 @@ theorem pricedPopulation (R : Finset (H → X)) (sub : R ⊆ Fintype.piFinset Z)
   simp_rw [auctionPrice]
   all_goals exact le_rfl
 
-#print axioms pricedPopulation
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

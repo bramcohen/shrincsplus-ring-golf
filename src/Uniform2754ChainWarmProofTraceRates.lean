@@ -69,7 +69,6 @@ theorem pairBound {P Q : Catalogue} {k m t q w v : ℕ} {i : Fin 16}
   have regroup (a b c d : ℕ) : ((a:ℤ)-b)-((c:ℤ)-d) = (↑(a+d:ℕ):ℤ) - ↑(b+c:ℕ) := by omega
   rw [←sub_mul,regroup,mul_comm _ (2:ℕ),←mul_assoc (2:ℕ)]
   exact roundBelow e1 hc (by positivity)
-#print axioms pairBound
 
 theorem singleBound {P : Catalogue} {k m t q w v : ℕ} {i : Fin 16}
     (h : k+m+t=q) (hq : q≤28) (ok : ∀ j, admissible (P j))
@@ -88,4 +87,3 @@ theorem singleBound {P : Catalogue} {k m t q w v : ℕ} {i : Fin 16}
   rw [groupOne _ _ _ _ _ _ ht ok,groupOne _ _ _ _ _ _ ht ok] at e
   exact roundBelow e hc hd
 
-#print axioms singleBound

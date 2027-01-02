@@ -37,6 +37,5 @@ theorem named_active (D L : Finset Y) (sub : L ⊆ D)
     (mul_le_mul_of_nonneg_left (direct y hy (S \ W)) (assign_nonneg e nn W (A y)))
     (cost y hy)).trans (le_of_eq (by ring))
 
-#print axioms named_active
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

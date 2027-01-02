@@ -57,8 +57,6 @@ theorem readMass (xs : List Atom) (s d i h : Nat)
   rw [Nat.shiftRight_eq_div_pow, Nat.pow_mul]
   exact digit xs _ d i h bound
 
-#print axioms readMass
-
 theorem readCut (x s h a : Nat) (ha : h ≤ a) :
     ((x % 2^(s*(a+1))) >>> (s*h)) % 2^s = (x >>> (s*h)) % 2^s := by
   rw [Nat.shiftRight_eq_div_pow, Nat.shiftRight_eq_div_pow]
@@ -66,5 +64,4 @@ theorem readCut (x s h a : Nat) (ha : h ≤ a) :
     rw [← Nat.left_distrib, ← Nat.add_assoc, Nat.add_sub_of_le ha]
   rw [t, Nat.pow_add, Nat.mod_mul_right_div_self, Nat.mul_succ, Nat.pow_add, Nat.mul_comm _ (2^s),
     Nat.mod_mul_right_mod]
-#print axioms readCut
 end Uniform2752InteriorBandCore.Exact

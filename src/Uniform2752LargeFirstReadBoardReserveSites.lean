@@ -61,9 +61,6 @@ theorem reserve_paid (i : Keys A) (u : ℚ) (cap : limitAt (paid i) u) :
     simp [Retained.Prefix.scale,pointOf,atPoint]
   simpa only [eq,Nat.cast_zero,sub_zero] using bound
 
-#print axioms reserve_mark
-#print axioms reserve_guard
-#print axioms reserve_paid
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -44,7 +44,5 @@ theorem branchFees (early : i<8) {r a b q : ℚ}
       (mul_le_mul_of_nonneg_right h (add_nonneg lo hi))
   change p*r ≤ q
   linarith only [v,first,second]
-#print axioms initialMass
-#print axioms branchFees
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

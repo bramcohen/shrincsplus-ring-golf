@@ -27,6 +27,5 @@ theorem projection (Q : ℚ) (nonneg : 0≤Q) (A : Bucket n → Prop)
   simp only [degree,retain,z,if_false] at each ⊢
   exact bySizeBound k x Q nonneg A rate hh (by unfold trim at z;omega) each pos
 
-#print axioms projection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

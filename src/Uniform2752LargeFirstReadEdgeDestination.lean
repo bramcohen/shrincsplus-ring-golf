@@ -36,8 +36,6 @@ theorem first_placed (w : Path) (j i x : ℕ) (hx : x ≤ 2^i) :
   exact placed_first w j i y x (by positivity) (by unfold Geometry.size; exact_mod_cast hx)
     ((absolute_eq _ _ _ _).mpr rfl)
 
-#print axioms normal_ten
-#print axioms first_placed
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

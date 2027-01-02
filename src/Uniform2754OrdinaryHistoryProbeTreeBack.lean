@@ -46,7 +46,6 @@ theorem oneSide (ls : 36 ≤ s) (lt : 36 ≤ t) (hi : m ≤ 45) (e : sideCone w 
   · exact False.elim (notBoth ls hi e (laterCone g p))
   · exact p
   exact False.elim (notBoth lt hi g (laterCone e p))
-#print axioms oneSide
 end Tree
 end Seam
 end

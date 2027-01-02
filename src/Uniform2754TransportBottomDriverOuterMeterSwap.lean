@@ -53,7 +53,6 @@ theorem mean_swap (v : I → Table → ℚ) (h : ∀ i U, 0 ≤ v i U) :
   funext e
   rw [←commute]
   simp only [avg_nonneg (counting Table) _ (h _)]
-#print axioms mean_swap
 end Services
 end Joint
 end Outer

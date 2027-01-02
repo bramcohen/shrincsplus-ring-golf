@@ -53,7 +53,6 @@ theorem bitMass (a b : Fin 5) (h : a ≤ b) :
   have q := sizes a b h
   rw [div_eq_div_iff (by norm_num) (by positivity),one_mul]
   exact_mod_cast q
-#print axioms bitMass
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

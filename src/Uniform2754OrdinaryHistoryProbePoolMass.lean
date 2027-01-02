@@ -12,14 +12,12 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 variable {J N X : Type} [Fintype N] [DecidableEq N] [Fintype J] [DecidableEq J]
     {p : X → Path} {v : J → ℚ} {r : Routing J} {d : Targets J}
     (j0 : J) (a : Aligned d v r) (tot : ∑ j,v j=1)
     (C : ∀ t,N → Center.Row p (target d t))
     (M : ℚ) (mass : ∀ t,(∏ i,(C t i).M)=M)
 include a tot mass
-
 
 include j0
 theorem pricedMass {I : Type} (low : ∀ j,0 ≤ v j)
@@ -64,7 +62,6 @@ theorem pricedMass {I : Type} (low : ∀ j,0 ≤ v j)
   intro z _
   conv_rhs => rw [←mul_assoc,←mul_assoc,show M * m z.1=scale 0 from mul_div_cancel₀ _ h]
 
-#print axioms pricedMass
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

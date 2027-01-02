@@ -64,7 +64,6 @@ theorem pay_slices {D : Type} (R : Sample n j → D → Prop) (cost : D → ℚ)
     simpa only [surviving,filter_filter,TurnSlice.accepts,TurnSlice.mass,TurnSlice.target,
       TurnSlice.lane,s,active,pairCost] using part s yes
 
-#print axioms pay_slices
 end Ranked
 end StopCover
 end

@@ -48,6 +48,5 @@ theorem zero_bound (T : ℕ → Terms) (early : j < 36) (en : Enumerated xs)
   exact (zero_apart P k j r xs a i.2.2 en (inside_list pos) i.1.1 z
     (fun (_ : Unit) _ _ _ => True) i.1.2.1 tag mark _ rfl tie).elim
 
-#print axioms zero_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

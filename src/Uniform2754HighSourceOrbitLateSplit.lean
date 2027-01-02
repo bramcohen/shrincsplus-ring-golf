@@ -67,6 +67,5 @@ theorem splitSection (D : Finset (Bucket n)) (F G : Bucket n → Ticket → ℚ)
   rw [mul_comm (dated u a d),mul_assoc]
   exact r.trans (mul_le_mul_of_nonneg_left
     ((splitBound u a d S).trans (mul_le_mul_of_nonneg_left q (datedNN u a d))) pos)
-#print axioms splitSection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

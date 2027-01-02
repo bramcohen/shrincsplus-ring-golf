@@ -71,7 +71,6 @@ theorem treePrice (t : Tree n) (F : Laws n) :
       silence _ _ _ j _ (by simpa using q.property)]
     by_cases e : fires k j r (x i) q.val <;> simp [Masks.ind,e]
 
-#print axioms treePrice
 end Observe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

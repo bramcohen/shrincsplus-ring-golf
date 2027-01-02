@@ -52,8 +52,5 @@ theorem completeRows (r : ℕ) (v : Weights → ℚ)
     exact add_le_add a (add_le_add ((c .left e).term (h _ e m (.inr z)))
       ((c .right e).term (h _ e m (.inr z))))
   simpa only [if_neg z,add_zero] using a
-#print axioms completeRows
-#print axioms checked
-#print axioms repriced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

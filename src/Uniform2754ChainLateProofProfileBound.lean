@@ -40,6 +40,5 @@ theorem Profile.bound {p : Profile} {v : Population k n j x} (hp : p.covers v) (
       mul_le_mul_of_nonneg_right (h a) (by positivity)
     _ = _ := by ring
 
-#print axioms Profile.bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

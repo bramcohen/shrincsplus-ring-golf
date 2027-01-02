@@ -56,7 +56,6 @@ theorem changeLabels {Y : Type} [Fintype Y] [DecidableEq Y]
   exact ⟨⟨y,fun i j eq => v.injective ((hy i).symm.trans ((congrArg u eq).trans (hy j)))⟩,
     mem_univ _,Function.Embedding.ext hy⟩
 
-#print axioms changeLabels
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

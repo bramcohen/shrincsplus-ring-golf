@@ -27,6 +27,5 @@ theorem reduced (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val) :
   by_cases h : needsProjection j i
   · by_cases r : j.val < 34 <;> simp [h,incomplete,r]
   by_cases r : j.val < 34 <;> simp [h,incomplete,r,projectedZero j k i hj h]
-#print axioms reduced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

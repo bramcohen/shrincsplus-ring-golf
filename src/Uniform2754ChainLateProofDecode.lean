@@ -41,6 +41,4 @@ theorem general (h m : ℕ) (hh : h ≤ 11) (hm : m ≤ 30) :
   refine (card_le_card ?_).trans (List.toFinset_card_le _)
   intro g hg
   exact List.mem_toFinset.mpr (includeRoutes (List.mem_toFinset.mp hg) (fun z _ => Nat.zero_le _))
-#print axioms general
-#print axioms join
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

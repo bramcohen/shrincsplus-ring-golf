@@ -104,4 +104,3 @@ theorem exactStage (u q k : ℕ) (K : PolicyRow) (hq : q ≤ 28) (hk : 0 < k) :
   simp only [quote,emit,if_neg keep]
   rw [peakZero _ _ _ (by omega) (by omega),add_mul]
 
-#print axioms exactStage

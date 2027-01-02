@@ -63,8 +63,6 @@ theorem restart_pair (center : ∀ i ∈ (z d).1, together k x (y i) d.val)
     rw [←prod_erase_mul _ f mq,←id]
     ac_rfl
 
-#print axioms restart_one
-#print axioms restart_pair
 end Ranked
 end StopCover
 end

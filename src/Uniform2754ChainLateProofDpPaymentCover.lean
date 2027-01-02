@@ -57,6 +57,4 @@ theorem Pays.add {U T W : Finset D} {u v : ℚ} (a : Pays R cost T u)
         · exact a)
   simpa [show (univ : Finset Bool) = {true,false} by decide,add_comm] using h
 
-#print axioms Pays.sum
-#print axioms Pays.add
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

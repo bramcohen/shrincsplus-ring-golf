@@ -904,7 +904,5 @@ theorem fastTerminalVec_eq (rate : ℕ → ℚ) (flag g : ℕ) (hg : rate flag =
   refine List.map_congr_left fun h _ => ?_
   rw [fastDigit_eq rate flag g h hg]
 
-#print axioms strictTotal_eq_strictTab
-#print axioms fastTerminalVec_eq
 end Proofs
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.StrictTerminal

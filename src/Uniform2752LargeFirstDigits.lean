@@ -89,8 +89,5 @@ theorem helpers_mass (words : List Letter) (r : ℕ) (hr : r ≤ 4) (t : Digits)
       List.map_cons,List.sum_cons,mul_add,mul_comm y.mult]
 
 end Rank
-#print axioms Rank.stop_test
-#print axioms Rank.stay_test
-#print axioms Rank.helpers_mass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

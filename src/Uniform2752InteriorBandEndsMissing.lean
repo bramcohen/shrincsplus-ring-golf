@@ -39,7 +39,5 @@ theorem kept (f : Arc → Prop) (side : f = far ∨ f = near) (S : Finset Arc) :
     exact hi.2.2.ne h.2
   rw [tag,eq,tag]
 
-#print axioms ends
-#print axioms kept
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Profile

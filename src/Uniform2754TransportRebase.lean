@@ -57,7 +57,5 @@ theorem rebase_delivered (k : K) (v : Half × Half) :
   simp only [w.rebase_h]
   exact congrArg (fun z => truncate (label (T z))) (switch_root b c _)
 
-#print axioms rebase_chains
-#print axioms rebase_delivered
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

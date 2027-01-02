@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable (k : Fin 3) (j : ℕ) (r : Ticket)
 def sparsePrice (s : Screen j) (n : ℕ) :=
   ∑ b,∑ T ∈ (s.U b).powerset,
@@ -40,6 +39,5 @@ theorem trueCharge (n : ℕ) (hj : j<44) :
   rw [expandOrdinary]
   simp_rw [priceExact k j _ n hj]
 
-#print axioms trueCharge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

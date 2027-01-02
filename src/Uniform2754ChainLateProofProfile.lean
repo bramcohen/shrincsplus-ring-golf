@@ -54,6 +54,5 @@ theorem Profile.permuted (p : Profile) (e : Equiv.Perm (Fin n)) (d : ℕ) :
     simp only [mem_image,mem_univ,true_and,mem_range]
     exact ⟨fun ⟨a,h⟩ => h ▸ (e a).isLt,fun h => ⟨e.symm ⟨i,h⟩,by simp [f]⟩⟩
   rw [← p.evaluate,←eq,orderedImage _ f (show Function.Injective f from Fin.val_injective.comp e.injective)]
-#print axioms Profile.permuted
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

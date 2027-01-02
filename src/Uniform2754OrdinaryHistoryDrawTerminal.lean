@@ -90,6 +90,5 @@ theorem terminalEq (rules : Draws.Rules) (fuel : ℕ) (sub : P ⊆ Fintype.piFin
   rw [if_neg h]
   exact if_neg h
 
-#print axioms terminalEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

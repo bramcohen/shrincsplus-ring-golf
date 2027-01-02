@@ -75,8 +75,5 @@ theorem modified_le (j : ℕ) (z : Fin 11) (i h : FirstState) (m : Fin 15) :
 
 end Slots
 
-#print axioms Rank.bill_le
-#print axioms Slots.ordinary_le
-#print axioms Slots.modified_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

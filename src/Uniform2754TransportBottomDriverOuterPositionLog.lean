@@ -71,7 +71,6 @@ theorem address_of (j n : ℕ) (hj : j < n)
     · rwa [h.1]
     rw [h,List.getElem?_append_left (by rw [len]; omega)]
     exact ih
-#print axioms address_of
 end Joint
 end Outer
 end

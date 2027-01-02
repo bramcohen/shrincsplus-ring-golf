@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Cut GuardRank passed)
 variable {J : Type} {w : Path} {ranks : Ranks J}
 local instance poolBaseProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
@@ -65,7 +64,6 @@ theorem signedInt (g : Finset Probe → ℤ) :
   rw [card_image_of_injective _ a,n ⟨m,mem_range.mp h⟩]
   rfl
 
-
 theorem guardTotal (target : PhysicalRanks.Column → Path)
     (rho : PhysicalRanks.Column → Ranks J)
     (a : ∀ c,(target c).dir 44=c.1)
@@ -91,7 +89,6 @@ theorem guardTotal (target : PhysicalRanks.Column → Path)
     simp only [endAt,a c,b c,mul_assoc]
   rw [columnSum _ _ e]
   simp only [RimArithmetic.sieve,guardTerm,nsmul_eq_mul]
-#print axioms guardTotal
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

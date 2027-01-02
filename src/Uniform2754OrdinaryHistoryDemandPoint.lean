@@ -55,7 +55,5 @@ theorem request {X : Type} (p : X → Path) (k : Fin 3) (r : Ticket)
   intro i S T M old sub start stop
   exact pay i S T M old sub start (fun l hl => by rw [stop l hl];exact dest)
 
-#print axioms sharedNear
-#print axioms request
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -76,6 +76,5 @@ theorem Reach.valid (h : Reach q) : q.Valid := by
   | left _ _ f ih => exact ih.pushL f
   | right _ _ f ih => exact ih.pushR f
   | next _ _ ih => exact ih.pop
-#print axioms Reach.valid
 end Queue
 end Uniform2754.Menu

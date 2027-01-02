@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 theorem taggedFollow (b : Fin 11) (h : Well b.val g) (u k a : ℕ)
     (next : ℕ → Marked → ℚ) :
     priced g u k b ∅ (fun y =>
@@ -89,7 +88,6 @@ theorem taggedBound (C : Costs) {j : Band} (direct : j.val < 3) (E : TaggedDeck)
   rw [Fintype.card_fin] at p
   exact p
 
-#print axioms taggedBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

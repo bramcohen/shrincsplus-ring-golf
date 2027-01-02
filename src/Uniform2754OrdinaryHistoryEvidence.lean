@@ -84,6 +84,5 @@ theorem maskedResidual (d : Fin 4) (w : Path) :
     simp only [maskedTail,e,(Partial.residual 7 d w).unchanged j h i a y r]
   bound i a := maskedBound d w i a
 
-#print axioms maskedResidual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

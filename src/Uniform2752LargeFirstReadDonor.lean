@@ -58,7 +58,6 @@ def closed (z : P) (i : I) :=
   ∃ y, (b.point z).finish = (b.loc y).start ∧ b.obs z i = b.pick y i ∧
     (b.loc y).continued = true ∧ (b.loc y).start < (b.loc y).finish
 
-#print axioms allowed_of_ne
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

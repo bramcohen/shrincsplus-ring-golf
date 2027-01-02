@@ -60,7 +60,6 @@ theorem select (lo : 29 ≤ n) (hi : n ≤ 73)
     (mul_nonneg (probNN _) (by unfold base;positivity))
   rw [←prod_const,←prod_div_distrib]
   exact prod_le_prod (fun i _ => each i) (fun i _ => feeBound _ _ _ _)
-#print axioms select
 end AnyCut
 end Suffix
 end

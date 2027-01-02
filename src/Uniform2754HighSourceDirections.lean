@@ -104,7 +104,6 @@ theorem pointCount (k : Fin 3) {a : ℕ} (hi : a+n≤46) (bound : n≤11)
       exact t
     simpa only [dif_neg p] using congrFun q.2.1 i
   rw [←extract k x.1 a x.2 hi,←extract k y.1 a y.2 hi,e]
-#print axioms pointCount
 end Wide
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

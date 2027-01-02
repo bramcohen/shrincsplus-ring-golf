@@ -58,7 +58,6 @@ theorem branchTrigger (ys : List Bool) (lo : 36≤t)
     rw [branchHit] at hit
     obtain ⟨i,l,u,f,e⟩ := ih (by omega) (branchStep lo r) k (hit.resolve_left p)
     exact ⟨i,by omega,by rw [List.length_cons];omega,f,by simpa [trace,show t≠i by omega] using e⟩
-#print axioms branchTrigger
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

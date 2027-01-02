@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w start b) (d : Fin 4) (q0 : Vector11)
@@ -74,7 +72,6 @@ theorem earned (size : Fintype.card H ≤ 78) {value : ℚ}
       (everyFlat uniformRank (rankTotal q0) (fun _ => div_nonneg zero_le_one (Nat.cast_nonneg _))
         (fun _ _ => rfl) (fun _ _ => rfl) a.centers _ cnt)
 
-#print axioms earned
 end BatchData
 end Seam.Pool
 end

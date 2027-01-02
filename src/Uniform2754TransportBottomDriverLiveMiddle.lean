@@ -28,7 +28,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -64,6 +63,5 @@ theorem middle_averaged (row : Row) (safe : pg.Safe L) (quiet : game.oth = pure 
     avg (fair n) (fun t => tables game dd (AA t) n L ((RR) t)) ≤
       avg (fair n) (Stopped.Reader.posted game AA n L row) :=
   averaged _ _ _ _ _ _ _ _ eq (middle_fixed w a u draw pg c game L row safe quiet)
-#print axioms middle_averaged
 end
 end Uniform2754.Compiler.Tape

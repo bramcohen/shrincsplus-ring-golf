@@ -107,9 +107,6 @@ theorem last_code :
       (if 0 < (retained k x y a j).card && (retained k x y a j).card ≤ 3 then 2 else 3) := by
   rw [eligibility,dif_neg (lt_irrefl _),if_pos rfl,group_code]
 
-#print axioms eligible_update
-#print axioms eligible_next
-#print axioms last_code
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -43,6 +43,5 @@ theorem computedPrices (choose : Guide) : priced (computed choose) := by
 theorem computeWhole (choose : Guide) :
     smallBill deepRate ≤ tableCost (fourLayers (computed choose)) + tableCost otherLayers :=
   wholeBill _ (computedPrices choose)
-#print axioms computeWhole
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

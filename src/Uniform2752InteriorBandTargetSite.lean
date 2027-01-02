@@ -7,8 +7,6 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open BandSites
 set_option autoImplicit false
 
-
-
 def point (z : ℤ) : Fin 2049 := ⟨(z%2049).toNat, by omega⟩
 
 theorem point_same (z : ℤ) : same (point z).val z := by
@@ -67,7 +65,5 @@ theorem first_point (t : Slot) (i : Fin 9) (x : ℕ) :
   unfold same at h ⊢
   omega
 
-#print axioms realizes_site
-#print axioms first_point
 end Target
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

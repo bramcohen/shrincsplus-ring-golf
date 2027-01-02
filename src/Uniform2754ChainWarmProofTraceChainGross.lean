@@ -136,4 +136,3 @@ theorem projectedTotal (q : ℕ) (W : Occupancy) (S : Machine.State) (hs : S.val
   rw [if_neg (Nat.not_lt.mpr e)]
   exact hw s h
 
-#print axioms projectedTotal

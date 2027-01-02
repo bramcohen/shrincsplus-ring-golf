@@ -40,8 +40,6 @@ theorem regular_small (w : Path) (j : ℕ) (v : Interval) (reg : regular w j v) 
   rename_i h
   exact (nz (if_neg h)).elim
 
-#print axioms regular_large
-#print axioms regular_small
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

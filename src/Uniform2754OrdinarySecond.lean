@@ -113,6 +113,5 @@ theorem two (j : Joined p (46-t) t f.site) (v : ¬Visited p t f.site)
   by_cases b : 0 < pts f p t 512 a
   · have := (small mark b).1; omega
   omega
-#print axioms two
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

@@ -99,8 +99,5 @@ theorem payment (L : Law) (f : Option (Fin 4)) (i h : FirstState) (m : Fin 15)
 
 end Masks
 
-#print axioms Masks.exact_count
-#print axioms Masks.rounded
-#print axioms Masks.payment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

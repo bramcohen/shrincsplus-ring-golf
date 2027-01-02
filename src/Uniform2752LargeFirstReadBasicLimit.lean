@@ -45,7 +45,6 @@ theorem basic_limit (hd : d ≤ q) {a b x y P : ℚ}
       initialCost k q m date v g + x + y - d by ring]
   exact sub_le_sub cap le_rfl
 
-#print axioms basic_limit
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

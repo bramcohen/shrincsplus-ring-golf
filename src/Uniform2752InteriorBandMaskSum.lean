@@ -44,5 +44,4 @@ theorem by_mask (n d : ℕ) (v : ℕ → ℕ) :
     ← List.toFinset_range (2^n),List.sum_toFinset _ List.nodup_range]
   simp only [neg_one_pow_eq_ite,Nat.even_iff]
 
-#print axioms by_mask
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

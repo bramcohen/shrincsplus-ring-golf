@@ -57,6 +57,5 @@ theorem histogramCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile)
   intro y
   exact le_trans (sum_le_sum (upper x y))
     (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) (fun _ _ _ => nn x _))
-#print axioms histogramCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

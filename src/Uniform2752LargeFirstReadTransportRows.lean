@@ -50,9 +50,6 @@ theorem wire_value (e j : ℕ) (b : Bool) (t l f n : ℕ) (lo : 9 ≤ n) (hi : n
   rw [List.getD,List.getElem?_map,List.getElem?_range i.isLt]
   by_cases ha : wireActive j t l f n <;> norm_num [ha]
 
-#print axioms wire_at
-#print axioms wire_full
-#print axioms wire_value
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -29,6 +29,5 @@ theorem prices_of_blocks (hj : j < 44) (off : ∀ u > j, A u = ∅)
     closeCost,dif_pos (by omega : t/4 < 11),if_pos endAt]
   rfl
 
-#print axioms prices_of_blocks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

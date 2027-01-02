@@ -40,7 +40,6 @@ theorem reachedPin (h : Full2754.InteriorClub p w U i j M)
   have u := delay e k m sm l
   have z := mt u.2 ne
   omega
-#print axioms reachedPin
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

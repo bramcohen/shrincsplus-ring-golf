@@ -51,4 +51,3 @@ theorem charged (now : Current) {E : LossDeck} (due : Due guide E)
     (∑ i : Fin 26,retainedAt i) ≤ charge D K (bill D C) + dutyPrice E + 123/1000 :=
   invoice now due ok (permitted ok hc K)
 
-#print axioms charged

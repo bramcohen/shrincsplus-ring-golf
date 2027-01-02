@@ -41,8 +41,6 @@ theorem double_price (x : Arc) : Direct.price 10 x ≤ 2 * Direct.price 11 x + 1
   exact add_le_add le_rfl (div_le_one_of_le₀ (surcharge_ge x)
     (zero_le_one.trans (surcharge_ge x)))
 
-#print axioms double_hit
-#print axioms double_price
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

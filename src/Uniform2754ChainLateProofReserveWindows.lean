@@ -58,6 +58,5 @@ theorem Reserve.windows (b c : ℕ) (date : j = b+c) (hc : c < 4)
       (z:=0) (by simp)
   · refine threePlus (r.whereExpensive b c date 2 (.inl rfl)) now px py ?_
     by_cases e : c=0 <;> simp [e,pz]
-#print axioms Reserve.windows
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -59,7 +59,6 @@ theorem joint_budget (R : Table) (k : Place → Prop) (n : ℕ) (x : ℚ)
   rw [commuteEv]
   refine le_trans (sum_le_sum (g := fun _ => cost x n) (fun U _ => both c ss U b n x hx lo hi)) ?_
   rw [sum_const,nsmul_eq_mul]
-#print axioms joint_budget
 end Services
 end Joint
 end Outer

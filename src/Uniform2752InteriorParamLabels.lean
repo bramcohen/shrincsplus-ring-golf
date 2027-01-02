@@ -92,9 +92,5 @@ theorem actualLabels {lo : 4 ≤ q} {hi : q ≤ 28} {pl : Bucket q → Ticket �
       (minimal_exists (firstPool k a r (deepDate k a r))).choose_spec.1 paid i
   · exact (nz rfl).elim
 
-#print axioms seqSeen
-#print axioms smallSeen
-#print axioms filledSeen
-#print axioms actualLabels
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

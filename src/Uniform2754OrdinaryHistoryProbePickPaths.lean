@@ -17,11 +17,9 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 open Assignment
 variable {H D : Type} [Fintype H] [DecidableEq H] [Fintype D]
   {start : H → Choice} {b : H → Run} {A B : Chart}
-
 
 def pathJob (v : Vector11 → ℚ) (C : N → Center.Row p w) (q : Vector11)
     (labels : Fin n → H) (L : (D ↪ H) → H → Finset X)
@@ -54,7 +52,6 @@ theorem packetPaths (v : Vector11 → ℚ) (low : ∀ j,0 ≤ v j)
   symm
   exact (fixedCost v C a i T same).trans (congrArg (· * sliceCost v C q T) (paid e he))
 
-#print axioms packetPaths
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

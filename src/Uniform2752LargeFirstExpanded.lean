@@ -128,8 +128,5 @@ theorem expanded_fiber (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Time
 
 end Refresh
 
-#print axioms Refresh.plan_cover
-#print axioms Refresh.expanded_bound
-#print axioms Refresh.expanded_fiber
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

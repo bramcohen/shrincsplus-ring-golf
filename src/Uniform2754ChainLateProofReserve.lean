@@ -54,6 +54,5 @@ theorem Reserve.price {p : Profile} (fits : r.fits p) (d : ℕ) :
   unfold Population.price
   refine (mul_le_mul_of_nonneg_left comp (mul_nonneg (probNN _) (by norm_num))).trans_eq ?_
   ring
-#print axioms Reserve.price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

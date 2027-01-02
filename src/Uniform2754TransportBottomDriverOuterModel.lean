@@ -56,8 +56,6 @@ def tablesOf (y : InputAt E) : Model Q where
 theorem exact_fee : otherPart (tablesOf x Q a) (detected x Q) = fun y => (a y).fee := by
   funext y T t
   exact (sampled x Q y).residual_exact Q (detected x Q y) (a y).fee T t
-#print axioms exact_fee
-#print axioms draws
 
 end Outer
 end

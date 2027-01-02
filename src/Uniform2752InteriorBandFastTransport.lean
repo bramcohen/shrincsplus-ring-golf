@@ -31,6 +31,5 @@ theorem fast_transport {rs : List (List ℕ)} (ok : fullRows rs) (D : ℕ)
   rw [transport_eq]
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (transport_le_fast cert rs)) (by positivity)
 
-#print axioms fast_transport
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

@@ -6,7 +6,6 @@ noncomputable section
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 14000
 
-
 def clusterRate (b t : ℕ) : Status → ℚ
   | .pending => 1/2048
   | .centered => siteRate (t-4*b)
@@ -36,10 +35,6 @@ theorem clusterEnd {a i rad : ℕ} {m : Bool} (hi : i < 4) :
     endUnits (.released a i rad m) ≤ if a ≤ 5 then 1 else 8 := by
   rw [endUnits]
   split_ifs <;> omega
-
-#print axioms clusterStart
-#print axioms clusterMature
-#print axioms clusterEnd
 
 def clusterPair (v : Status) : Option Wide.Ticket → Option Wide.Ticket → Bool → ℚ
   | none,none => basicWeight v 1
@@ -100,8 +95,5 @@ theorem clusterRootInput (hu : Width u) (hw : (w.site 0).val < u)
   exact chainMono (clusterStart (b:=7) (i:=28+d.val) (j:=0) hu old (by omega) (by omega)
     (by decide)) _ _ _ _ _
 
-#print axioms allRatesCluster
-#print axioms clusterScoreInput
-#print axioms clusterRootInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

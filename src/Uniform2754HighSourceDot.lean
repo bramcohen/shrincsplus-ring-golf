@@ -53,5 +53,4 @@ theorem tripleDot (lag r : ℕ) (u : Row) :
     exact congrArg₂ (·+·) (dot _ (by simp) _) (congrArg₂ (·+·) (dot _ (by simp) _) (dot _ (by simp) _))
   simp only [if_neg e,add_zero]
   exact dot _ (by simp) _
-#print axioms tripleDot
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Joint

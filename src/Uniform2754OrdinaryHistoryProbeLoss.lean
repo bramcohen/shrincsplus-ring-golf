@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 def needed (j : ℕ) : Probe → Prop
   | .early i _ => i<j
   | .later i ys => j ≤ i ∧ i<44 ∧ ys.length=45-i
@@ -60,8 +59,6 @@ theorem splitLoss (hj : j<44) :
     exact fun e => ⟨true,e⟩
   simp [Masks.ind,h,t]
 
-#print axioms whichLoss
-#print axioms splitLoss
 variable (k : Fin 3) (j : ℕ) (r : Ticket)
 def probeSweep (b : Bool) : ℕ → Finset Probe → ℚ
   | 0,U => Masks.ind (U=∅)
@@ -129,6 +126,5 @@ theorem solveProjection (hj : j<44) (need : ∀ b,∀ q ∈ U b,selected j b q)
     rw [avgSeries]
     exact sum_congr rfl fun b _ => (advance _ _ _ _ _ _ _).symm
 
-#print axioms solveProjection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

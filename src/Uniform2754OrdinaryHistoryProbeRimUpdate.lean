@@ -55,8 +55,6 @@ theorem lostBound (U : Span) (X : Leaves) (b : Bool)
   have t := len _ g
   rw [List.length_append,List.length_replicate] at t
   omega
-#print axioms keepStep
-#print axioms loseStep
 end Rim
 end Seam
 end

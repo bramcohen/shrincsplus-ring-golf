@@ -36,6 +36,5 @@ theorem assign_split (e : X → X → ℚ) (nn : ∀ x y, 0 ≤ e x y)
   rw [sum_image (parts_inj sub).injOn]
   exact le_of_eq (sum_congr rfl fun f _ => parts_prod sub f e)
 
-#print axioms assign_split
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

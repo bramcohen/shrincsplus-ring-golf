@@ -71,8 +71,5 @@ theorem raw_factor (P : Plan q) (k : Fin 3) (j : ℕ) (xs : List Arc) (t : Timel
     simp only [assigned,rawPrior,if_neg bad,ite_self,sum_const_zero,mul_zero,zero_mul]
 
 end Refresh
-#print axioms Refresh.footprintFee_nonneg
-#print axioms Refresh.footprintFee_counts
-#print axioms Refresh.raw_factor
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -25,7 +25,6 @@ open Windows RateAudit Counter92 Finset
 open OracleComp OracleComp.EvalDist
 open scoped ENNReal
 
-
 open Short2755.Primary.RootGame.Alias29.External
 open Short2755.Primary.RootGame.Alias29.External.Stopped
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -74,7 +73,6 @@ theorem fresh_move :
     simp only [avg,mul_sum,mul_assoc]
   rw [eq,←add_assoc]
   exact (add_le_add le_rfl (mul_le_mul' le_rfl (incidence J (some st)))).trans (local_add lo hi small n)
-#print axioms fresh_move
 def Bounded (n : ℕ) :=
   ∀ (pg : Raw sz Bool) (L : ℕ) (es : History sz) (rel : K × Coord → Bool) (init : State)
     (past : Prop) (V : Tape n → Channel sz (K × Coord)), Timed V es.length →
@@ -107,7 +105,6 @@ theorem by_digest (ih : IH) (ok : Timed U es.length) (out : Outside (request (pg
   obtain ⟨v,hv⟩ := more z y
   rw [hv]
   exact tail_timed es U ok z v
-#print axioms by_digest
 def pick (z : Answer) := U (put z (fun _ => 0))
 
 def digestNext (q : Query) (k : BitVec 256 → Raw sz Bool)
@@ -131,6 +128,5 @@ theorem hash_bound (ih : IH) (ok : Timed U es.length)
   have h := (ok.agree 0 es (by simp) (put z t) (put z (fun _ => 0))
     (by simp [put])).2.2.1
   simp only [h,digestNext,pick]
-#print axioms hash_bound
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.Meter

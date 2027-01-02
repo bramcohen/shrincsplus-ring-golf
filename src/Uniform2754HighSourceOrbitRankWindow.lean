@@ -43,8 +43,6 @@ theorem window (a b : ℕ) (V A : WordMask) (w v : Bool) :
 theorem emptyTest (a : ℕ) (A : WordMask) : D.test a a A = 1 := by
   have e (x : X) : D.quiet a a A x := fun _ _ h k => False.elim ((not_lt_of_ge h) k)
   simpa [test,Masks.ind,e] using D.norm
-#print axioms window
-#print axioms emptyTest
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

@@ -42,6 +42,5 @@ theorem images_exact {S : Finset Arc} (valid : Profile.Valid S) {k : ℕ} (hk : 
   apply card_image_of_injective
   exact Int.ofNat_injective
 
-#print axioms images_exact
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

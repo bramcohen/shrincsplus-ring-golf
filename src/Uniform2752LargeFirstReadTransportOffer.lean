@@ -34,7 +34,6 @@ theorem offer_bound (w : Path) (j : ℕ) (T : ℕ → Terms) (A : ℕ → Prices
   rw [mul_left_comm]
   exact mul_le_mul_of_nonneg_left (port_delta w v s g lo p (mem_filter.mp hp).2) (nn _)
 
-#print axioms offer_bound
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -48,8 +48,6 @@ theorem fallback_sign (es : History sz) (m : Message) (h : b.sign es m = c.fallb
   unfold response
   rw [fallback_panel]
   simp only [joined,h]
-#print axioms fallback_read_eq
-#print axioms fallback_sign
 end Services
 end Joint
 end Outer

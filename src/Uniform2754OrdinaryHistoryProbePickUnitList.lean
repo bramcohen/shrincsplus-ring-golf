@@ -42,7 +42,6 @@ theorem netCost {n : ℕ} (a : Fin n → BidRow I p w q) (v : Fin n → ℚ)
         receiptRest,List.length_ofFn,mix,step,netList,Fin.prod_univ_succ,ha,hb,
         pull] <;> ring
 
-#print axioms netCost
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

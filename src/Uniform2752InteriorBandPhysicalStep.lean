@@ -45,6 +45,5 @@ theorem all_advances (fit : EntryFit p.den p.blocks phys) (hb : b < 11)
   obtain ⟨step⟩ := steps d op W src
   exact ⟨step.nn,step.advance fit hb atB hf src⟩
 
-#print axioms all_advances
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

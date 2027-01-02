@@ -29,7 +29,5 @@ theorem ordinary_guard (g : Fin h → Fin q) (δ : Fin h → Shift)
   rw [← same]
   exact guard_region w _ _ (off i)
 
-#print axioms ordinary_center
-#print axioms ordinary_guard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Refresh

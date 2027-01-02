@@ -111,16 +111,6 @@ theorem roomNecessary {f : Kernel} {s : Schedule}
   have e : i.val+1 = q := by dsimp [i]; omega
   simpa only [e] using atIndex k i (by omega)
 
-#print axioms bookCertified
-#print axioms bookPos
-#print axioms sharePos
-#print axioms pooledPos
-#print axioms sumShares
-#print axioms pooledDom
-#print axioms scaleAvg
-#print axioms pooledSound
-#print axioms jointOfRoom
-#print axioms roomNecessary
 end InteriorFold.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

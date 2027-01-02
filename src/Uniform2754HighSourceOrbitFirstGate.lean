@@ -42,6 +42,5 @@ theorem priced {q o c : ℚ} (hq : 1 ≤ q) (ho : 0 ≤ o) (hc : 0 ≤ c)
   intro s hs
   refine le_trans ?_ (gatePrice k (book s hs))
   exact probMono fun _ e => ⟨e.1,fromAll e.2⟩
-#print axioms priced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

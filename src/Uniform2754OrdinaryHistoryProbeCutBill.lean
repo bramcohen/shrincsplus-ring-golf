@@ -55,7 +55,6 @@ theorem priceAll (q : Ticket → ℚ) (h : ∀ a,Valid j k n a (q a)) :
   obtain ⟨A,B,X,Y,H,fa,fb,fx,fy,fh,dh,U,V,w,v,f,g,enc,p,pos,bound,price⟩ := h a
   exact (upper U V w v f g enc p pos bound).trans price
 
-#print axioms priceAll
 end Middle
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -93,7 +93,5 @@ theorem baseline (extra : Fin 3 → ℕ → ℚ)
   have l := late k i (mem_range.mp hi)
   unfold LateBound at l
   linarith only [e,l]
-#print axioms billIdentity
-#print axioms baseline
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

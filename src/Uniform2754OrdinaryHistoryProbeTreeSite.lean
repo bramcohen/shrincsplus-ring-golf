@@ -39,7 +39,6 @@ theorem traceIff (e : Boundary) (xs : List Bool) (b : Bool) (ys : List Bool)
   have v : b.toNat ≤ 1 := by cases b <;> decide
   simp only [parentAt]
   omega
-#print axioms traceIff
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

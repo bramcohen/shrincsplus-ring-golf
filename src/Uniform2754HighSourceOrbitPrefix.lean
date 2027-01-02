@@ -78,8 +78,5 @@ theorem prefixScore {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
   intro f
   rw [←avgConst (A:=Ticket) 0]
   exact avgMono (fun y => (R y j).nn f)
-#print axioms prefixScore
-#print axioms residualBudget
-#print axioms activeBill
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

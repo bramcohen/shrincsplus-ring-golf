@@ -68,7 +68,6 @@ theorem Reach.cost (hd : 0<D) (cover : R.card ≤ D) (S : Finset B) :
     · exact mem_union_left _ h
     exact mem_union_right _ (mem_biUnion.mpr ⟨b,hb,h⟩)
   rw [if_pos q]
-#print axioms Reach.cost
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

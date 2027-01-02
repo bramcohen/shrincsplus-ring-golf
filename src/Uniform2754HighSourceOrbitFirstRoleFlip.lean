@@ -51,7 +51,6 @@ theorem alternatePin {H : Ticket → Prop} {a : ℕ} (v : Exposed k a H)
   refine probMono fun x u => ⟨v t lo 1 x _ u.1,?_⟩
   rw [endFlip ht]
   exact u.2
-#print axioms alternatePin
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

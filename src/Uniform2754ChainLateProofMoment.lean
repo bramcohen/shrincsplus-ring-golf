@@ -53,7 +53,5 @@ theorem mixture {I : Type} (s : Finset I) (x : Ticket) (m : ℕ) (hh : h ≤ 11)
     obtain ⟨a,ha,w⟩ := cover b hb
     exact ⟨a,ha,w,v⟩
   exact fun a ha => projection k x _ (nonneg a ha) _ _ hh (each a ha) (pos a ha)
-#print axioms moment
-#print axioms mixture
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

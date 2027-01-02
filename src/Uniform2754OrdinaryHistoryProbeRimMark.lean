@@ -51,7 +51,6 @@ theorem within {ys : List Bool} (h : n < ys.length) (t : ℕ) (x : Site) :
   rw [g] at k
   have q : b.toNat ≤ 1 := by cases b <;> decide
   exact ⟨ordinal xs + b.toNat,by omega,by rw [←g,traced]⟩
-#print axioms within
 end Rim
 end Seam
 end

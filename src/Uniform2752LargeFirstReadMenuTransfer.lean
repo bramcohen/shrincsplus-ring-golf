@@ -54,7 +54,6 @@ theorem menu_transfer {X Y : Type} [DecidableEq X] [DecidableEq Y]
   rw [sum_eq_zero (fun m hm => if_neg (miss m hm)),add_zero]
   exact direct_pair u v ne P a H hn ha both left right R
 
-#print axioms menu_transfer
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

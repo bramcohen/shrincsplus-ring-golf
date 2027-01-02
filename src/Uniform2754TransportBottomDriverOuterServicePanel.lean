@@ -85,7 +85,6 @@ def suppliedService : Service sz (Owner m × Coord) where
   answer es q _ := (joined fallback choice (omitRow parts p)).read es q
 def installed := install (physicalLayout m p) a u (physicalDraw (physicalLayout m p) a u T)
   (taped (suppliedService m p s choice fallback parts) (gate (physicalLayout m p)) d)
-#print axioms installed
 theorem sb {X Y : Type} (x : X) (f : X → Option Y) : (some x).bind f = f x := rfl
 theorem nb {X Y : Type} (f : X → Option Y) : (none : Option X).bind f = none := rfl
 variable (es : History sz)
@@ -110,8 +109,6 @@ theorem joined_sign (included : parts p = some (portion m p a u T s d)) (msg : M
     by_cases he : k = p
     · subst k; simp only [if_true,sb,included]; rfl
     simp only [Option.some.injEq,he,ite_false,sb,omitRow,Function.update_of_ne he]
-#print axioms joined_read
-#print axioms joined_sign
 end Services
 namespace Services
 variable {sz : Sizes} {D K A : Type} {n : ℕ}
@@ -143,7 +140,6 @@ theorem revealed (i : ℕ) :
     | true =>
       exact (enlarges (fun i => publicSet s.grant es i || s.grant es msg i) j
         (by simp [e])).symm
-#print axioms revealed
 end Services
 end Joint
 end Outer

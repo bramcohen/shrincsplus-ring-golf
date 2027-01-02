@@ -72,7 +72,6 @@ theorem lift_bill (a : G ↪ H) (f : F ↪ B)
   rw [Donor.cappedDirect,if_pos (Board.separate a f),← image_lift]
   exact b.lift_raw (lift a f) loc pay _ _ _ _ e m nn eq le (Board.tail a f hide)
 
-#print axioms lift_bill
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

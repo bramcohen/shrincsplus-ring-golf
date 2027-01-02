@@ -78,6 +78,5 @@ theorem path_cover (nodes : ℕ → K → Finset D) (cap : ℕ → K → ℚ)
       rw [←mul_sum]
       exact mul_le_mul_of_nonneg_left (ih b.1) (nn b hb)
 
-#print axioms path_cover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

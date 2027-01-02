@@ -29,6 +29,5 @@ theorem witnessScore (pp : ∀ i,0≤p i) (w : Bucket 3 → ℚ)
     (cover : ∀ x,witnessed u p C x (w x)) (P : Joint.Grid)
     (next : controlled u C P) : avg w ≤ score u p P :=
   (witnessPay u p C pp w cover).trans (calculation u p C P pp next)
-#print axioms witnessScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

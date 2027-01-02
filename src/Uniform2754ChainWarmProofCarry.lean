@@ -55,4 +55,3 @@ theorem Funded.advance {q : Fin 28} {price new : ℚ}
         exact ok i (by omega))
   rw [sum_add_distrib,sum,←add_assoc] at bound
   exact bound
-#print axioms Funded.advance

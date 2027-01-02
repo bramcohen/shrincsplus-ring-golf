@@ -76,6 +76,5 @@ theorem live_averaged (safe : pg.Safe L)
     avg (fair n) (fun t => tables game dd (AA t) n L (RR t)) ≤
       avg (fair n) (posted game AA n L row) :=
   averaged _ _ _ _ _ _ _ _ eq (fixed_lists w a u draw pg g c other fee game row L safe proof)
-#print axioms live_averaged
 end
 end Uniform2754.Compiler.Tape

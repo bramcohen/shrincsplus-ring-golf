@@ -58,8 +58,6 @@ theorem wire_bound (w : Path) (v : Interval) (g : Bool)
   exact bounds.long n hn _ (Int.emod_nonneg _ (by decide))
     (by unfold Contacts.Sieve.Columns.Target.relative; omega)
 
-#print axioms wire_path
-#print axioms wire_bound
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

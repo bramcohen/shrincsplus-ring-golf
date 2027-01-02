@@ -63,7 +63,6 @@ theorem paidStep (ht : t<46) (a : Pending) :
   · subst t;simp;tauto
   simp only [e.ne',not_le.mpr e,e.le,not_lt.mpr e.le,if_true,if_false];tauto
 
-#print axioms paidStep
 end Debt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

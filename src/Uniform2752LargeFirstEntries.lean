@@ -55,6 +55,5 @@ theorem built_filters (k : Fin 3) (p e : ℕ) (x y : Fin 11 → Entry) (b : Bool
     FiltersAt k (fun z => buildPiece k z p e (x z) (y z)) b (if b then e else p) :=
   fun z i j u => ⟨(x z).cut_test k z p e b i j u,(y z).cut_test k z p e b i j u⟩
 
-#print axioms built_filters
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

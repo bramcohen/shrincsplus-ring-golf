@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance blockProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {α : Type}
 
@@ -46,7 +45,6 @@ theorem unroll (A c h : ℕ) :
   unfold Family.power
   simp only [blockFamily,selections,Finset.sum_sigma,Finset.sum_product]
 
-#print axioms unroll
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

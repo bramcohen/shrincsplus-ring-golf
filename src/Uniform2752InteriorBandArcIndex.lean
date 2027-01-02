@@ -65,6 +65,5 @@ theorem accepted {l p : ℕ} {z : Bool} {x : Arc} (bound : l ≤ NA)
   have nz : x.1.val ≠ 0 := fun eq => zero rfl (Fin.ext eq)
   simp [nz]
 
-#print axioms accepted
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

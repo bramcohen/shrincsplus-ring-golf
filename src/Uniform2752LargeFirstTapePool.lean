@@ -31,6 +31,5 @@ theorem tape_pool {q : ℕ} {I : Type} (p : Tariff) (k : Fin 3) (j : ℕ) (t : T
     (fun i hi => p.direction_charge k j t r (v i) n c (labels i) (counts i hi) (fits i hi)) budget
 
 end Tariff
-#print axioms Tariff.tape_pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

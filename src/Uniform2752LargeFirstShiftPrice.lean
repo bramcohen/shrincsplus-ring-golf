@@ -93,8 +93,5 @@ theorem covers_by_age {q : ℕ} (p : Tariff) (P : Plan q) (k : Fin 3) (e j : ℕ
     nearTag f (fun xs hx => near_limit (mem_filter.mp (mem_filter.mp hx).1).2) zero mass
 
 end Tariff
-#print axioms Tariff.shift_mixture
-#print axioms Tariff.sum_le_shift
-#print axioms Tariff.covers_by_age
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

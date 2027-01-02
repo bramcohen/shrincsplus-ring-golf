@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Separable
 variable {F : Ticket → ℚ} (L : Separable F) (k : Fin 3) (j : ℕ) (r : Ticket)
     (q : Probe) (T : Finset Probe)
@@ -39,8 +38,6 @@ theorem needRemainder {n : ℕ} (x : Bucket n) (a : Ticket) :
   obtain ⟨p,hp,u,v⟩ := h
   exact prod_eq_zero hp (if_neg (not_or.mpr ⟨u,v⟩))
 
-#print axioms witness
-#print axioms needRemainder
 end Separable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

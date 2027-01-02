@@ -59,7 +59,6 @@ theorem funded_account (lo : 29 ≤ q) (hiq : q ≤ 45) (β front H : ℚ) (pos 
   exact live_front k w j D d lo hiq b hd en branch loc (fun _ => rfl) guarded
     (board_target r x j U T δ date en) price H hp first table
 
-#print axioms funded_account
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

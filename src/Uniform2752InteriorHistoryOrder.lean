@@ -82,13 +82,6 @@ theorem label_order {tape : Tape Λ} {recOf : ι → Record Λ} {x y : ι}
   obtain ⟨a,b,h⟩ := phase_cross lt inv
   exact (frame a b h).distinct (by omega) (by omega) same
 
-#print axioms phase_bounds
-#print axioms phase_before
-#print axioms phase_cross
-#print axioms arrival_before
-#print axioms rank_lt
-#print axioms rank_inj
-#print axioms label_order
 end
 
 /-! Exclusion sets common to all completions of the same prefix.
@@ -148,11 +141,6 @@ theorem impossible {E : Finset Λ} [Fintype Λ] {d : ℕ}
   rw [e]
   exact mem_univ _
 
-#print axioms earlier_slot
-#print axioms extra_exclusion
-#print axioms later_slot
-#print axioms named_prefix
-#print axioms impossible
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.BandOrder
 end

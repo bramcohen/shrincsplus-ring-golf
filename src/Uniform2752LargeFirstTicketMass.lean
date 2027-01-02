@@ -56,7 +56,5 @@ theorem age_mass (P : Plan q) (k : Fin 3) (j : ℕ) (t : Timeline)
     (fun (g : Fin h → Fin q) v M => if positioned (relSites k (r,v)) 0 g δ then
       ∑ xs ∈ D with nearTag xs = a, rawMass P k j xs t r M S K T v else 0)
 
-#print axioms gather_masks
-#print axioms age_mass
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

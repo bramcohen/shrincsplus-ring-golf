@@ -72,8 +72,6 @@ theorem daily_bound (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (p : Profile) :
     (fun _ _ _ d m l => card_le_one.mp (pay d).1 _ m _ l)
   exact h
 
-#print axioms daily_skip
-#print axioms daily_bound
 end Ranked
 end StopCover
 end

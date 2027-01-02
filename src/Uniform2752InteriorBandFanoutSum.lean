@@ -43,6 +43,5 @@ theorem path_bound (A : ℕ → Prices) (g : Bool) (z : ℕ → ℤ)
   rw [gross_sum]
   exact add_le_add (add_le_add le_rfl hj) (sum_le_sum hf)
 
-#print axioms path_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

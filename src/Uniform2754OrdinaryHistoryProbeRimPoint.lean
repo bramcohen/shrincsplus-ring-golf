@@ -75,7 +75,6 @@ theorem pointIff {b : Bool} (d : Draw J) (f : frontier w n (a.site (36+n)))
     rintro ⟨u,y⟩
     rw [serves,k (eq.mpr u)]
     exact y
-#print axioms pointIff
 end Rim
 end Seam
 end

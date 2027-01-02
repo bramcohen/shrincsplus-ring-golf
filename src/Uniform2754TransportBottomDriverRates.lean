@@ -42,6 +42,5 @@ theorem rates_of_walk (price : WalkRates m pos sk policy fuel again fs f cap) (T
   intro out won g
   exact price U out ((success_iff m pos sk policy fuel U out).mpr ⟨won,g⟩)
 
-#print axioms rates_of_walk
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

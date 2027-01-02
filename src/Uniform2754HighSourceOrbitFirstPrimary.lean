@@ -55,6 +55,5 @@ theorem cohort (rate : Pattern → Fin n → ℚ) (mass : Pattern → ℚ)
     have w := each xs m
     rw [e] at w
     exact w)
-#print axioms cohort
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

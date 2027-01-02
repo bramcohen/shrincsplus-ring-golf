@@ -68,7 +68,6 @@ theorem writeBoth (v : (D ⊕ E) ↪ H) (x : D → Wide.Ticket) (y : E → Wide.
   rw [remote _ _ _ h,attach,remote _ _ _ (non D (separate v).1 (fun j => ⟨.inl j,rfl⟩)),
     remote _ _ _ (non E (separate v).2 (fun j => ⟨.inr j,rfl⟩))]
 
-#print axioms writeBoth
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

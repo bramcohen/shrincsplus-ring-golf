@@ -18,7 +18,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def gate (v : Status) (chosen late : Prop) (r : Run) :=
   (v.live=false ∧ r≠.dark ↔ chosen) ∧ (chosen → late → 2 ≤ r.first)
 
@@ -73,8 +72,6 @@ theorem remain (b : ℕ) (g : H → Status) (r : H → Run) :
     exact (Bool.eq_false_iff.mpr l).symm
   exact iff_of_eq (congrArg (· = true) (same _ _ _))
 
-#print axioms gateEq
-#print axioms remain
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -85,7 +82,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 open PhysicalRanks
 
@@ -109,7 +105,6 @@ theorem evaluateProduct (g : H → Status) (u b : ℕ) (W : H → Run → ℚ) (
   simp only [prod_mul_distrib,←map_prod,prod_pow_eq_pow_sum,←sum_filter,sum_const,
     smul_eq_mul,mul_one,oneEvaluate,remain]
 
-#print axioms evaluateProduct
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

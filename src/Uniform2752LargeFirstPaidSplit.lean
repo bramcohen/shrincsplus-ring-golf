@@ -98,10 +98,5 @@ theorem covers_of_route_prices (p : Tariff) (P : Plan q) (k : Fin 3) (e j : ℕ)
   exact (paid_routes_le P k j b t S K _ δ hj price localBound).trans total
 
 end Tariff
-#print axioms UnionLaw.position_sum
-#print axioms UnionLaw.position_pair
-#print axioms Tariff.paid_split
-#print axioms Tariff.paid_routes_le
-#print axioms Tariff.covers_of_route_prices
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

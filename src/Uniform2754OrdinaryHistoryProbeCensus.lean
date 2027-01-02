@@ -44,7 +44,6 @@ theorem assessed {k : Fin 3} {r : Ticket} (n : ℕ)
   rw [←censusEq]
   exact F.charge u f _ (screenedPos _ _) (covers s view _ localMatch) law
 
-#print axioms assessed
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -54,7 +54,6 @@ theorem assignLive {a : Schedule n j} {y : Bucket n} {r : Fin n → ℕ}
     exact ⟨by omega,(hf w).2⟩
   exact ⟨⟨f,distinctRoles (a:=fun l => Event.path k (y l)) (f:=f) cert⟩,
     fun w => ⟨(hf w).1,cert w⟩⟩
-#print axioms assignLive
 theorem pendingIff (a : Schedule n j) (b c : Fin 11) (h : c.val=b.val+1) :
     incomingPair a c = Reentry.Paired.pending (doubles a b) := by
   apply Bool.eq_iff_iff.mpr
@@ -82,7 +81,5 @@ theorem pairCount {a : Schedule n j} {y : Bucket n} {r : Fin n → ℕ}
   rw [card_image_of_injective _ f.injective,card_univ,Fintype.card_prod,
     Fintype.card_coe,Fintype.card_bool] at ca
   exact ca
-#print axioms pairCount
-#print axioms pendingIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

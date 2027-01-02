@@ -58,9 +58,5 @@ theorem entry_extra_ne (z : Fin 11) (i : Fin (t.state z.castSucc).1.val)
   rw [e] at atStart
   exact (h.extras j).not_before (Nat.zero_le _) atStart
 
-#print axioms entry_witness
-#print axioms extra_witness
-#print axioms fixed_witness
-#print axioms entry_extra_ne
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

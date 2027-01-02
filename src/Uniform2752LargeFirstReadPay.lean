@@ -54,7 +54,6 @@ theorem paid : b.Paid D e m (b.rateAt e m M guard) (b.donor A) := by
   exact b.allowed_point D h e sorted A layout.closed a
     no i hi z last
 
-#print axioms paid
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

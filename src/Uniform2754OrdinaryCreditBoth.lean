@@ -31,6 +31,5 @@ theorem weightedBoth (e : Test d w a (fun j => j ∈ m)) (hq : Fintype.card H �
   rcases weightedLater e hq v hx hy rule depth with ⟨s,p,h⟩|⟨y,root,s,p,h⟩
   · exact Or.inl ⟨s,one_le_mul_of_one_le_of_one_le p l,h⟩
   exact Or.inr ⟨y,root,s,one_le_mul_of_one_le_of_one_le p l,h⟩
-#print axioms weightedBoth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness

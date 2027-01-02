@@ -132,13 +132,5 @@ theorem receipt (s : Supply) (k : Fin 3) (q : ℕ) (c : Case)
   change p.roundedValue = some x at hx
   rw [hx] <;> rfl
 
-#print axioms noLocals
-#print axioms cleanLow
-#print axioms walkStep
-#print axioms suffix
-#print axioms through
-#print axioms initial
-#print axioms recurs
-#print axioms receipt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

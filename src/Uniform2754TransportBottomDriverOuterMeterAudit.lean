@@ -52,7 +52,6 @@ theorem covered (h : a.rated g L) :
   unfold amount fee mean
   rw [←RootGame.add]
   exact RootGame.mono _ (fun i => priced _ _ _ _ _ (a.accepted i))
-#print axioms covered
 end Audit
 end Services
 end Joint

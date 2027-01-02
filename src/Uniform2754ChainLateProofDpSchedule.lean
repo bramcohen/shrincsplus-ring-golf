@@ -56,8 +56,6 @@ theorem state_live_bound (coarse : Bool) (t : ℕ) :
   simp only [stateAt,registers,liveList,mask_length]
   exact card_le_card inter_subset_right
 
-#print axioms schedule_step
-#print axioms state_bucket
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -55,7 +55,5 @@ theorem age_joint (P : Plan q) (k : Fin 3) (j : ℕ) (t : Timeline)
     (fun xs v u => jointWeight P k j t S K T r xs (v,u))
 
 end Tariff
-#print axioms UnionLaw.position_joint
-#print axioms Tariff.age_joint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

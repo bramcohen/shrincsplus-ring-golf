@@ -47,9 +47,6 @@ theorem decline_pay (dest : target (Event.path k r) (b.loc a) g)
     split <;> omega
   exact active_neighbor (Event.path k r) (b.loc (.inr (.inr n))) (b.loc a) g near dest (Nat.succ_pos _) lt nz
 
-#print axioms out_price
-#print axioms out_pay
-#print axioms decline_pay
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

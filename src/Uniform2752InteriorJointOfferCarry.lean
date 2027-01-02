@@ -46,7 +46,6 @@ private theorem outerKeys (r : FlagStepFn) (st : QFlags × QChanges)
     rcases List.mem_cons.mp hf with rfl | tail
     · exact Or.inl (Or.inr hd)
     · exact Or.inr ⟨fi,tail,hd⟩
-#print axioms addedKey
 
 theorem blockOffer (den front : ℕ) (st : QFlags × QChanges) (B : BlockIn)
     (fi : FlagIn) (d : ℕ) (hf : fi ∈ B.flags) (hb : B.first = false)
@@ -78,8 +77,5 @@ theorem offers (p : Inputs) (b : ℕ) (fi : FlagIn) (d : ℕ) :
       d = 0 ∨ d ∈ (p.stateAt (b+1)).2.map Prod.fst ∨ d ∈ fi.locals.map Prod.fst := by
   simp only [alternatives,changes,List.map_cons,List.map_append,List.map_map,
     Function.comp_def,List.mem_cons,List.mem_append]
-#print axioms blockOffer
-#print axioms offerBack
-#print axioms offers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

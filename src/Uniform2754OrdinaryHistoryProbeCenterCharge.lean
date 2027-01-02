@@ -49,7 +49,6 @@ theorem charge (low : ∀ y,0 ≤ v y) (C : N → Row p w) (L : List (Blend I p 
     (fun b => Blend.realPrice v r S L (rest r S c j w b)) fun _ => realLow v r S low L _)
   exact le_of_eq (sum_congr rfl fun x hx => congrArg (Blend.realPrice v r S L) (reduce r S c j C hx))
 
-#print axioms charge
 end Center
 end Seam
 end

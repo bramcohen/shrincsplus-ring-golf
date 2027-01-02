@@ -25,6 +25,5 @@ theorem last (j : Fin 44) (k : Fin 3) (i : Fin 28) (h : 40 ≤ j.val) :
   rw [splitCell]
   simp [incomplete,projected,ordered,h,show ¬j.val < 34 by omega]
 
-#print axioms splitCell
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late

@@ -14,7 +14,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 variable {X N I : Type} [Fintype N] [DecidableEq N] {p : X → Path}
     (w : Path) (q : Vector11) (v : Vector11 → ℚ)
 
@@ -50,7 +49,6 @@ theorem physical (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   exact pricedMass q (futureAligned w q v tot left right) tot (futureCenters w q C)
     (∏ i,(C i).M) (fun _ => rfl) low L bound special A commonRates rates 0 (by decide) size
 
-#print axioms physical
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

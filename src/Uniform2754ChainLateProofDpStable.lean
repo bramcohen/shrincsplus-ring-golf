@@ -54,8 +54,6 @@ theorem child_sub (t : ℕ) (b : Node n j) (g : Transition n) (d : Sample n j)
     rw [fixed i r]
     exact hi
 
-#print axioms stable_turn
-#print axioms child_sub
 end Ranked
 end StopCover
 end

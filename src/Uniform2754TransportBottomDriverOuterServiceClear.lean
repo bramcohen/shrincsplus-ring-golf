@@ -65,7 +65,6 @@ theorem clear_at (quiet : ¬1 ≤ z.guesses d U) (i : Fin n) (q : Query)
     have clash : Action.Clash w act a u x := ⟨o,ho.1,ha.trans ho.2.2,by rw [hv,ht];rfl⟩
     exact Action.single w (w.build a u).excluded (dummy z.m) (z.tests d U y h draw) _ i
       (Action.clash_hit w (dummy z.m) _ a u _ (admitted _) clash)
-#print axioms clear_at
 end Services
 namespace Services
 variable {sz : Sizes} {n : ℕ} (c : Common sz) (ss : Place → Spec sz) (U : Table) (d : Tape n)
@@ -76,7 +75,6 @@ theorem recreate (p : Place) (y : (row c ss U d p).Outcome)
   let z := core c (ss p) p
   exact reproduced (p:=p) (z.menus U y h) (z.study U y h) U (z.cfg U y h).1 d
     c.choice c.fallback (panel c ss U d) (recorded c (ss p) p U d y h) c.tree j hj
-#print axioms recreate
 end Services
 end Joint
 end Outer

@@ -23,8 +23,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 def poolAt (p : X → Path) (w : Path) (d : Fin 4) (Z : H → Finset X)
     (root : Option H) (V : Finset H) (score : H → ℕ) (j : H) :=
   if j ∈ V then (Z j).filter fun x =>
@@ -66,7 +64,6 @@ theorem poolSelected (hu : Width u) (hw : (w.site 0).val < u)
   · simpa only [if_neg h] using (mem_filter.mp ha).2
   rw [offerAt,if_neg h,mul_comm (N j),div_mul_cancel₀ _ pos.ne']
 
-#print axioms poolSelected
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

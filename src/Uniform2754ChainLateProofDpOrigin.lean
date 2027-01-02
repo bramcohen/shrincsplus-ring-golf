@@ -47,8 +47,6 @@ theorem previous_offset (plan : admissibleStops k x y a r)
   exact ⟨restart_gap plan hit pos (previous_spec z i t).1 mem,
     d.natAbs,Int.natAbs_pos.mpr ne,by omega,faceOffset lo up h,faceFee pos lo up h⟩
 
-#print axioms previous_release
-#print axioms previous_offset
 end Ranked
 end StopCover
 end

@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def pairedMixed (u : ℕ) (b : Fin 11) (m : Mask)
     (k total t : ℕ) (F : ℕ → ℕ → ℚ) :=
   evalPowers u b m 0 k total t (fun j => F j 0) +
@@ -66,7 +65,6 @@ theorem markSliceEq (u : ℕ) (b : Fin 11) (m : Mask)
     simp [Masks.ind,e,v]
   simp [Masks.ind,e]
 
-#print axioms markSliceEq
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

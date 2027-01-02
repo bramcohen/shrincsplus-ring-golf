@@ -61,7 +61,5 @@ theorem raw_average (P : Plan q) (k : Fin 3) (j : ℕ) (xs : List Arc) (t : Time
     (fun M => rawMass P k j xs t r M S K T v)
 
 end Refresh
-#print axioms Refresh.mass_factor
-#print axioms Refresh.raw_average
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

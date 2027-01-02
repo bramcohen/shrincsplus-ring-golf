@@ -64,7 +64,5 @@ theorem rebase_historyMass (x : K × Coord → Label) :
   rw [w.rebase_historyPart b c T d g,w.rebase_historyEvent b c T d g]
   simp only [Slice.prob,Finset.card_map,and_self]
 
-#print axioms rebase_historyEvent
-#print axioms rebase_historyMass
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

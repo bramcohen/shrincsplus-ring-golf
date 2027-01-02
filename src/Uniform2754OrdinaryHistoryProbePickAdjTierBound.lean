@@ -35,7 +35,6 @@ theorem gradedBound (sub : T ⊆ S) (marks : B ⊆ T) {k t : ℕ}
   rename_i u
   exact old j js (fun x => u (tu x))
 
-#print axioms gradedBound
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

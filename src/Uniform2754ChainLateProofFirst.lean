@@ -37,6 +37,5 @@ theorem price {I : Type} (hn : n ≤ 28) (hj : j < 46) (lo : 2 ≤ h) (hh : h �
     (nn : ∀ d ≤ n, 0 ≤ M d) :
     occurrenceCost (completeClass j h hh c) k n ≤ projectedBill n j h c M :=
   invoice hn hj lo hh last c (prior k j) observed (fun _ _ e => e.1.1.2) s v cover M upper nn
-#print axioms price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

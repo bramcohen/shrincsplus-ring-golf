@@ -59,7 +59,6 @@ theorem cost (t : ℕ) (A : Finset Site) (i : ℕ) (u : t+(i+1) ≤ 46)
   rw [sum_image advanceInj.injOn,sum_product] at z
   simp_rw [Fintype.sum_bool,nextSeek,add_comm (f (step _ true))] at z
   exact z
-#print axioms cost
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 
@@ -103,6 +102,5 @@ theorem transfer (t : ℕ) (A E : Finset Site) (i h m M : ℕ) (u : t+(i+1) ≤ 
   simp only [counts]
   rw [Nat.add_assoc t i 1] at b
   omega
-#print axioms transfer
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

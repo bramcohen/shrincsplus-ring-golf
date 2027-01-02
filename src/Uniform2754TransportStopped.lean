@@ -61,7 +61,6 @@ theorem count (a : K → Answer) (n : ℕ) (s : S) :
       simp [(mem_sdiff.mp hk).2,Answer]
     _ = _ := by rw [prod_const,card_sdiff_of_subset (subset_univ _),card_univ]
 
-#print axioms count
 end Machine
 end
 end Uniform2754.Menu.Transport

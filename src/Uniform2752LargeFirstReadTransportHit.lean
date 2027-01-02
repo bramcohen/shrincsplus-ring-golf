@@ -46,8 +46,6 @@ theorem cell_origin (w : Path) (s : ℕ) (k : Key) :
   unfold a at eq
   exact_mod_cast eq
 
-#print axioms fiber_reach
-#print axioms cell_origin
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

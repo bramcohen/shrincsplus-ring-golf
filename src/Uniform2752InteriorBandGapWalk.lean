@@ -46,5 +46,4 @@ theorem gap_exact {xs : List Arc} (h : Enumerated xs) :
     gapWalk 0 xs = (missing xs.toFinset).card := by
   rw [gap_count xs 0 h.valid h.increasing (by simp),missing,Nat.Ico_zero_eq_range]
 
-#print axioms gap_exact
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

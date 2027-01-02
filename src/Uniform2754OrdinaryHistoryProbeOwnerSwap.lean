@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 open Signed
 theorem singleTerm (g : D → ℚ × ℚ) (f : ℕ → ℚ) (x : Owners D E F N W)
     (hx : x ∈ rows univ E F N W r) (U : Finset D) :
@@ -39,7 +38,6 @@ theorem swapMasks (g : D → ℚ × ℚ) (L : List D) (h : L.Nodup) (all : L.toF
   conv_rhs => rw [←fullRows (U:=U),mul_sum,sum_filter]
   exact sum_congr rfl (fun x hx => singleTerm g (f x) x hx U)
 
-#print axioms swapMasks
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

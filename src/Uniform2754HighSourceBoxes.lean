@@ -55,7 +55,5 @@ theorem exactFamily.union (p : exactFamily s P) (q : exactFamily t Q)
   · exact (apart b ((p.1 b).mpr ⟨H,a,u⟩) ((q.1 b).mpr ⟨G,d,v⟩)).elim
   · exact (apart b ((p.1 b).mpr ⟨G,d,v⟩) ((q.1 b).mpr ⟨H,a,u⟩)).elim
   · exact q.2 b H G a d u v
-#print axioms exactFamily.union
-#print axioms exactFamily.cross
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

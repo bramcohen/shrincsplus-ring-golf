@@ -60,6 +60,5 @@ theorem best_zero {q r m e g : ℕ} {caps : List ℕ} {s : Tail}
     exact Option.some.inj ((profile_iff.mp hu).2.2.2.symm.trans (profile_iff.mp entry).2.2.2))
   rw [bestZero,eq]
 
-#print axioms best_zero
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

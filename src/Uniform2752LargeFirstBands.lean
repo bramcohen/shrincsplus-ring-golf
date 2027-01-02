@@ -83,6 +83,5 @@ theorem band_sum (P : ℕ → ℕ → Bool → Plan q) (lo : 29 ≤ q) (hi : q �
   rw [MiddleBand.date_partition k extra]
   exact sum_le_sum fun e _ => sum_le_sum fun j h => band_le (P e j) lo hi k extra e j (hj j h)
 
-#print axioms band_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

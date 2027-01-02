@@ -43,7 +43,6 @@ theorem split_payment {T : Finset ι} {x : ι → Arc} (directPart : g.DirectPar
   intro y
   exact div_nonneg (mul_nonneg (by norm_num) (rho_nonneg _)) (by norm_num)
 
-#print axioms split_payment
 end Family
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve

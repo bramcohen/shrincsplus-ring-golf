@@ -26,8 +26,6 @@ theorem exactPacked (k n h : ℕ) (M : WordMask) :
 theorem packedPos (k n h : ℕ) (M : WordMask) : 0 ≤ D.packed k n h M := by
   rw [packedEq]
   apply nonnegative
-#print axioms exactPacked
-#print axioms packedPos
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

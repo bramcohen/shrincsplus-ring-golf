@@ -77,6 +77,5 @@ theorem bySizeBound (Q : ℚ) (nonneg : 0≤Q) (A : Bucket n → Prop)
     (fun b xs a e r => each b xs a e (by rw [←len,←r,List.length_map])) pos
   rw [len] at cost
   exact cost
-#print axioms bySizeBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

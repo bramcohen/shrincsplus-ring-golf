@@ -129,7 +129,5 @@ theorem descriptionCost (v : Description k n i m x H rates T A) :
   dsimp only [g]
   exact le_of_eq (by ring)
 
-
-#print axioms descriptionCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

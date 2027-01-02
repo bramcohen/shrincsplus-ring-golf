@@ -46,8 +46,6 @@ theorem no_increase (nn : ∀ e r H U d, 0 ≤ (a.trial e r H).fee U d) :
   apply RootGame.mono
   intro U
   exact (a.trial i.1 i.2.1 i.2.2).no_larger U (nn _ _ _ _)
-#print axioms pays
-#print axioms no_increase
 end Services.Family
 end Joint
 end Outer

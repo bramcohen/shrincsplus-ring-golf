@@ -39,5 +39,4 @@ theorem mandatory_le {q : ℕ} (hq : q ≤ 28) (K : ℕ → ℕ) (img : List ℕ
   change (v.tail.foldl max (v.headD 0) - 4*(e : ℤ)).toNat ≤ _
   omega
 
-#print axioms mandatory_le
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

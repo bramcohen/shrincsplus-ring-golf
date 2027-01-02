@@ -36,8 +36,6 @@ theorem arc_price (w : Path) (j : ℕ) (v : Interval) (x : Arc)
   exact div_le_div_of_nonneg_right (arc_support w j v x lo nz).2
     (zero_le_one.trans (Direct.surcharge_ge _))
 
-#print axioms arc_support
-#print axioms arc_price
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

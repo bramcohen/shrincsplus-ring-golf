@@ -60,7 +60,6 @@ theorem mem_firstSites {y : Bundle P} (hy : y ∈ D)
   rw [firstSites,dif_pos hy,mem_image] at hv
   exact ⟨hv.choose,hv.choose_spec.2⟩
 
-#print axioms mem_firstSites
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

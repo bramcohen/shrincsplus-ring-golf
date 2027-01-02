@@ -57,7 +57,6 @@ theorem evaluated (w : Path) (need : ∀ q ∈ S,required q) (k : ℕ) :
   intro D h
   rw [silentEq ranks c j w need (mem_powerset.mp h),
     continued v ranks w need (mem_powerset.mp h),value,mul_left_comm]
-#print axioms evaluated
 end Rim
 end Seam
 end

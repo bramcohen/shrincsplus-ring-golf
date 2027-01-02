@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {n : ℕ} (k : Fin 3) (j : ℕ) (a : Roster n)
 
 def rankFactor (i : Fin 11) :=
@@ -40,7 +39,5 @@ theorem conditionRanks (hj : j<44) (n : ℕ) :
   simp_rw [allWords k j _ hj] at h
   exact h
 
-#print axioms allWords
-#print axioms conditionRanks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

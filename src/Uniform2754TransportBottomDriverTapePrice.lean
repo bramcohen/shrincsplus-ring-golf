@@ -78,6 +78,5 @@ theorem quote_ev (law : 𝒮[accDist (config g)] = 𝒮[d]) (p : Ready μ g A q 
   have b := rates g (t.1++t.2.1)
   exact add_nonneg (bounds b.1 b.2.1 q).1 (leaveNN _ _ _ _ _ _)
 
-#print axioms quote_ev
 end
 end Short2755.Primary.RootGame.Alias29.External.Stopped.Reader

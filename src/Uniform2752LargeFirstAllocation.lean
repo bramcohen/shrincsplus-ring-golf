@@ -83,8 +83,5 @@ theorem expanded_le_labeled (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t : T
 
 end Refresh
 
-#print axioms Refresh.realizes_consistent
-#print axioms Refresh.label_sum
-#print axioms Refresh.expanded_le_labeled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

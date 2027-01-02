@@ -14,10 +14,8 @@ open Signed
 open Paired Paired.History2754Arrival
 variable {H : Type} [DecidableEq H] {u b : ℕ} {g : H → Status}
 
-
 open Reentry.Partial Reentry.Partial.Flex
 open Reentry.Partial.Flex.Wide.History2754.Witness.Repeated
-
 
 theorem pricedPool (hu : Width u) (h : regularSend g)
     (dom : Paired.History2754Arrival.domain b g) (un : Paired.History2754Arrival.unique g)
@@ -53,7 +51,6 @@ theorem pricedPool (hu : Width u) (h : regularSend g)
   have old : ¬ recentAt w g x := fun p => nx (mem_filter.mpr ⟨hx,p⟩)
   exact (unit x hx).trans_eq (by rw [if_neg no,if_neg old])
 
-#print axioms pricedPool
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

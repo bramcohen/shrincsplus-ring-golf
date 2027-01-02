@@ -64,8 +64,6 @@ theorem debit_cost (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (p : Profile) :
   exact div_le_div_of_nonneg_left
     (mul_nonneg (prod_nonneg fun t _ => daily_nonneg k x y z t) nn) pos (debit_product k x y z)
 
-#print axioms debit_raw
-#print axioms debit_cost
 end Ranked
 end StopCover
 end

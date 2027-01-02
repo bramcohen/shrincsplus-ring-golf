@@ -59,5 +59,4 @@ theorem routeCard (k : Fin 3) (i h m : ℕ) :
   obtain ⟨e,t⟩ := mem_filter.mp hg
   exact List.mem_toFinset.mpr (includeRoutes (List.mem_toFinset.mp e)
     (fun z hz => ageFloor k i z.1 (t z hz)))
-#print axioms routeCard
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

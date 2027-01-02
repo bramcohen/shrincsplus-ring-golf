@@ -87,11 +87,5 @@ theorem covers {a : Bucket q} {r : Ticket} (event : interiorD k q a r)
   exact S.family.cover ⟨event,ok⟩ one two three four
 
 end Source
-#print axioms Recipe.slot_paid
-#print axioms Recipe.valid_key
-#print axioms Recipe.positive
-#print axioms Source.bounds
-#print axioms Source.pays
-#print axioms Source.covers
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

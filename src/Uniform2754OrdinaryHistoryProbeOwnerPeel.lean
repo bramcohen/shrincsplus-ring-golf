@@ -36,7 +36,6 @@ theorem peel (g : D → ℚ × ℚ) (V : Finset D) (L : List D) (R : Prices)
       List.cons_append,mix]
     ring
 
-#print axioms peel
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

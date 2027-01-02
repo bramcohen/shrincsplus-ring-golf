@@ -37,7 +37,6 @@ theorem jointRoles (r : H → Choice) (b : H → Run) (A B : Chart) (f : Job D H
   intro u _
   rw [sum_comm]
 
-#print axioms jointRoles
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

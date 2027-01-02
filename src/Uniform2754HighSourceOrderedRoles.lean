@@ -30,6 +30,5 @@ theorem canonicalSize (hi : i<44) {h : ℕ} (hh : h≤11) (last : i+h≤44)
   have g := Cover.enumerated a hh
   rw [len] at g
   exact List.mem_toFinset.mpr g
-#print axioms canonicalSize
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

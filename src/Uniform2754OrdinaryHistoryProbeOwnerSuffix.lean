@@ -46,7 +46,6 @@ theorem exactSuffix (r : Ranks Vector11) (c : N → PhysicalRanks.Column) (j : N
       lift _ (fun d => d.2.1),lift _ (fun d => d.2.2)] at h
   exact h.symm
 
-#print axioms exactSuffix
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

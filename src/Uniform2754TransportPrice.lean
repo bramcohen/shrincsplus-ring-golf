@@ -38,6 +38,5 @@ theorem price_bound (outside : MeasurableOn (fun k => ¬LocalKey k) s)
     (fun x => ∏ j, mass (x j) / norm (E j)) _ f fee cap upper cost
   exact fun x hx => w.conditional_count b T d g again fs s ⟨T,ht⟩ outside (x:=x) hx
 
-#print axioms price_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

@@ -51,7 +51,6 @@ theorem triple_lists (k : Fin 3) (D : Finset (List Arc)) (j z : ℕ)
   rw [sum_const,nsmul_eq_mul]
   exact mul_le_of_le_one_left (by positivity) (by exact_mod_cast card)
 
-#print axioms triple_lists
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

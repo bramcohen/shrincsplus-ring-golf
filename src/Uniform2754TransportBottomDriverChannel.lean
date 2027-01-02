@@ -50,6 +50,5 @@ theorem channel_stable (hx : x ∈ box (w.build a u).excluded) (s : Finset Table
     have h := outside T (Fiber.replace k T d) e
     exact h.mp hT.2
 
-#print axioms channel_stable
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

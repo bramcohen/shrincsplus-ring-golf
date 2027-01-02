@@ -49,8 +49,6 @@ theorem clipLate (d : PairBid) (j : H) (t : Wide.Ticket)
   · exact (mem_filter.mp h).2
   simp [clip,h] at e
 
-#print axioms unspentEarly
-#print axioms acceptsLate
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

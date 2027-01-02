@@ -49,6 +49,5 @@ theorem actualDelay (x : Ticket) (a : Seat) (h : prep (base s k y i) a x)
   · exact Or.inl shared
   obtain ⟨v,m,rfl⟩ := included s k y i x a h d prior hit shared
   exact Or.inr (earliest _ v.admissible a x ⟨h,realContacts s k y i x v m⟩)
-#print axioms actualDelay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

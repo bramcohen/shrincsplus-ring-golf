@@ -100,8 +100,5 @@ theorem outside (v : Front) (j t : ℕ) (ht : t ≤ j ∨ j+6 < t) :
 
 end Front
 
-#print axioms Front.mix_eq
-#print axioms Front.conserve
-#print axioms Front.outside
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

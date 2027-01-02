@@ -48,7 +48,6 @@ theorem invoice (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   apply le_trans (mul_le_mul_of_nonneg_left
     (charge v (ranks t) S (c t) (j t) low (C t) (special t :: L t)) (pos t))
   simp only [mul_sum,mul_assoc,le_refl]
-#print axioms invoice
 end Center
 end Seam
 end

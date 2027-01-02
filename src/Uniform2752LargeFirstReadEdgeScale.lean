@@ -43,8 +43,6 @@ theorem scale_sum {I : Type} (v : Interval) (S : Finset I) (p f : I → ℚ) (a 
     a * (b / 2048) / 2^(v.finish-v.start) by ring]
   exact div_le_div_of_nonneg_right cap (by positivity)
 
-#print axioms first_scale
-#print axioms scale_sum
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

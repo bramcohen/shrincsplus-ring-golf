@@ -92,7 +92,5 @@ theorem named_univ (n c : ℕ) (i : Fin xs.length) (l : Fin q) :
       bad (small_witness f p t xs ys e (fun j => (h j).1) x hx)
   rfl
 
-#print axioms route_univ
-#print axioms named_univ
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

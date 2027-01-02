@@ -57,6 +57,5 @@ theorem factorialBound (n : ℕ) (h : B → ℕ) (mem : h ∈ bins n B) :
   rw [Fintype.card_sigma,Fintype.card_equiv (arrange g h (e ⟨g,hg⟩)),Fintype.card_fin] at bound
   simp only [c,sum_const,card_univ,hcard,smul_eq_mul] at bound
   exact bound
-#print axioms factorialBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

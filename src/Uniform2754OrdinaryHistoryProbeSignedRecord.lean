@@ -43,8 +43,6 @@ theorem beforeOrAfter (e : report (entire w) a c = some r)
   rintro (⟨_,p⟩|⟨u,h⟩)
   · exact ⟨lo,hi,len,Or.inl p⟩
   exact ⟨lo,hi,len,Or.inr (childOf ys u (by omega) (k.2.trans h))⟩
-#print axioms exactRecord
-#print axioms beforeOrAfter
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

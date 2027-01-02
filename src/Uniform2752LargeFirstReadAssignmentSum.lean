@@ -48,6 +48,5 @@ theorem assignments_le (D : Finset Y) (site : Y → Finset X) (fee : Y → ℚ)
   exact mul_le_mul_of_nonneg_left (assign_le e he R T (site y))
     (mul_nonneg (hn y hy) (prod_nonneg fun x _ => hp x))
 
-#print axioms assignments_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

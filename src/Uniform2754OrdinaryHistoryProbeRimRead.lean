@@ -56,7 +56,6 @@ theorem compiled (w : Path) (need : ∀ q ∈ S,required q) (X : ℕ → Leaves)
     simp only [compile] at both h
     simp only [compile,tally,readOut,both,h,Nat.cast_add]
     ring
-#print axioms compiled
 end Rim
 end Seam
 end

@@ -36,7 +36,6 @@ theorem child_member (early : t < j) (hj : j < 44) (g : Transition n) (d : Sampl
     rw [prefix_swap k (d.2.1 i) (fun r => u.1 r i) hi]
     exact h
 
-#print axioms child_member
 end Ranked
 end StopCover
 end

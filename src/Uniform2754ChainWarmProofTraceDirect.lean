@@ -78,4 +78,3 @@ theorem paid {q : ℕ} (I : Finset Arrival) (w : Arrival → ℕ)
   · exact Nat.lt_succ_of_le (le_max_right ..)
   exact Nat.lt_succ_of_le (le_max_left ..)
 
-#print axioms paid

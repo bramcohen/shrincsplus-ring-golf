@@ -22,5 +22,4 @@ theorem need_bound {S : Finset Arc} (valid : Profile.Valid S)
   intro k hk
   exact images_bound valid hk
 
-#print axioms need_bound
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

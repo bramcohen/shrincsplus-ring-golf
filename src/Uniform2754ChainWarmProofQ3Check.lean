@@ -47,5 +47,3 @@ theorem panelChecks : PanelChecks := by
   · exact panel10 x
   · exact panel11 x
 
-#print axioms panelChecks
-

@@ -124,9 +124,5 @@ theorem paid_le_mean {q : ℕ} (P : Plan q) (k : Fin 3) (j : ℕ) (b : Bool) (t 
     (fun M => target_paid P k j b t r M S K T hj)
 
 end Tariff
-#print axioms Refresh.SameTarget.route_dates
-#print axioms Refresh.target_one
-#print axioms Refresh.target_paid
-#print axioms Tariff.paid_le_mean
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

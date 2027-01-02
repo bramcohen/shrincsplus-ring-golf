@@ -75,7 +75,5 @@ theorem ageRate (q n : ℕ) (menu : Menu) (v0 : ℕ) (xs : List ℕ)
   exact div_le_div_of_nonneg_right (ageLe v0 xs H0 H h0 h (by split at len <;> omega) d)
     (by positivity)
 
-#print axioms ageLe
-#print axioms ageRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated

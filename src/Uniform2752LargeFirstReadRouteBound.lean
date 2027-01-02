@@ -58,7 +58,6 @@ theorem route_bound (q : ℕ) (lo : 29 ≤ q) (hiq : q ≤ 45)
     (A xs) (B xs) e edge sm u nn (w0 xs) eg sn (init xs hxs) (free xs hxs)
     (named xs hxs) (price xs hxs) (large xs hxs) (small xs hxs)
 
-#print axioms route_bound
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -100,7 +100,4 @@ theorem fee_slot_of_enough (V : Samples) (D : Cube) (l i g F G : â„•) (hl : l â‰
       j (rawFee l (entries V l i g F G) (D l) j) := by
   exact fee_slot_of_bound l _ (D l) hl (of_decide_eq_true h) j hj
 
-#print axioms dot_join
-#print axioms dot_bound
-#print axioms fee_slot_of_enough
 end WarmCore.Intake.Shadow

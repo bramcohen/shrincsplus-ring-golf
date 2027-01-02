@@ -51,7 +51,6 @@ theorem point_menu (k : Fin 3) (s : ↥U)
     exact pricePick_nonneg ..
   exact le_rfl
 
-#print axioms point_menu
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

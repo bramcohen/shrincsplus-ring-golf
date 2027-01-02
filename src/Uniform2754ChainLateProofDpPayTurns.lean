@@ -39,7 +39,6 @@ theorem pay_turns (R : Sample n j → E → Prop) (cost : E → ℚ) (U : Finset
   rw [prefix_half _ _ ht eq,lanes_half _ _ ht _ lanes,pow_succ (1/2:ℚ) C.card]
   exact le_of_eq (by ring)
 
-#print axioms pay_turns
 end Ranked
 end StopCover
 end

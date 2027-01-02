@@ -16,7 +16,6 @@ variable {H : Type} [Fintype H] [DecidableEq H]
 open Paired Wide.History2754.Witness Wide.History2754.Witness.Repeated
 open Wide.History2754.Witness.Discount (Selection)
 
-
 abbrev Claim (H : Type) :=
   Option H → Finset H → (H → ℕ) → Wide.History2754.Plan H → Gain H
 
@@ -65,7 +64,6 @@ theorem auctionPrice :
   rw [e]
   rfl
 
-#print axioms auctionPrice
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

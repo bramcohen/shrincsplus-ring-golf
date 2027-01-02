@@ -103,8 +103,6 @@ theorem law [Fintype Ω] (family : Ω → Prefix D I S) (E : D → Finset Menu.L
     rw [←fixed w]
     exact ((family w).clean _).mp event.1
 
-#print axioms law
-#print axioms identical
 end Prefix
 end
 end Uniform2754.Menu.Transport

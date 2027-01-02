@@ -66,7 +66,5 @@ theorem pooled_projection {B : Budget} (fits : ProjFits B) :
     pooled projected ≤ ((∑ k, ∑ i, ∑ j, if 32 ≤ j.val then B.proj j k i else 0 : ℕ) : ℚ) :=
   pooled_rows projected B.proj fits
 
-#print axioms pooledFitTicks
-#print axioms pooled_projection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

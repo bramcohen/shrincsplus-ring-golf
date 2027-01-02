@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment
 theorem darkAway {v : H → Status}
     (mz : ∀ j,∀ y ∈ Z j,Models (p y) w 32 (b j)) (nz : ∀ j,(Z j).Nonempty)
@@ -45,8 +43,6 @@ theorem ownerAway (U : Finset H) (v : H → Status) (j : H) (h : (v j).live=fals
   cases e : o.1 j <;> cases f : o.2 j <;>
     simp [Wide.pairStatus,Wide.nameAfter,Flex.normalize,h] <;> rfl
 
-#print axioms darkAway
-#print axioms ownerAway
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

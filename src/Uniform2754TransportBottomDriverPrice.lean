@@ -56,6 +56,5 @@ theorem positive_bound (price : Rates m pos sk policy T fuel again fs f cap) :
     (empty m) fuel (pick m pos (evidence policy T)) again fs (surroundings T)
     (won m pos (evidence policy T)) (around T) f cap price
 
-#print axioms positive_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

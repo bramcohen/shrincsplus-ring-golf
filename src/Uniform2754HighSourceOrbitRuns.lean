@@ -51,6 +51,5 @@ theorem paid {K A : Finset Site} (sub : K ⊆ A) {q : ℕ} (price : A.card ≤ K
   refine le_min (hitBound K i y hi) ?_
   rw [Nat.le_div_iff_mul_le (by decide),mul_comm]
   exact (hitsLe sub i hi y).trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ price) _)
-#print axioms paid
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

@@ -85,4 +85,3 @@ theorem quoteReduced {scale : ℕ} (D : Books) (ok : Correct D)
       totalPrice i (endPrice (quoteTable D) (2^500) scale i K) :=
   reduced _ (usable D ok) i K (by positivity) hi h
 
-#print axioms quoteReduced

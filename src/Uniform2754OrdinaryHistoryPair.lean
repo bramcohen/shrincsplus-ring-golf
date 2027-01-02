@@ -127,6 +127,5 @@ theorem pairBound [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
       (fun t' ht _ hx => (mem_filter.mp hx).2.1 t' (hf.trans ht))
       (fun t' ht _ hx => (mem_filter.mp hx).2.2 t' ht)
 
-#print axioms pairBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

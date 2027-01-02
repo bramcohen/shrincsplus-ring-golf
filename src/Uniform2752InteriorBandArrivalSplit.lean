@@ -35,6 +35,5 @@ theorem split_sum (cap : ∀ d, p d ≤ P)
   apply mul_le_mul_of_nonneg_left _ (nn _)
   simpa only [Fin.cons_zero] using first p P c cap (Fin.cons d ys) (order (Fin.cons d ys))
 
-#print axioms split_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival

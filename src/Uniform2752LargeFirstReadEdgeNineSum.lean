@@ -41,8 +41,6 @@ theorem nine_direct (w : Path) (j : ℕ) (v : Interval) (dest : distant w v.star
   exact nine_single w j v dest nine _ (m.subset sub) (sub.trans ok) donors
     Direct.surcharge _ (by norm_num) (fun x hx => nine_price w j v nine x (donors hx))
 
-#print axioms nine_single
-#print axioms nine_direct
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -54,7 +54,6 @@ theorem schedule [Subsingleton N] (o : Fin (Event.width k))
   rw [owner]
   exact b.link D h i hi a ha
 
-#print axioms schedule
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

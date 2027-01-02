@@ -80,8 +80,6 @@ theorem first_paid (deep : deepAt d.raw.date.val k q a r)
     · rw [f.frame]
       exact fun visit => no (.inl visit)
 
-#print axioms first_pos
-#print axioms first_paid
 end Recipe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

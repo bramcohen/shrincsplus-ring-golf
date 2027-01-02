@@ -54,7 +54,5 @@ theorem pricedSlice {ι ρ Ω Λ : Type} [Fintype ι] [Fintype ρ] [LinearOrder 
   .ofRecords D fallback p g common (M.total I b) nn cover
     (fun x hx => (tapes x hx).bound) h b0 geom hit le_rfl le_rfl
 
-#print axioms TapePrice.bound
-#print axioms pricedSlice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

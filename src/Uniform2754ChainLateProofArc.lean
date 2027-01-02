@@ -69,7 +69,5 @@ theorem traceRows {x y : Ticket} {v : Label k j} (a : traced x y v)
     simp only [cutEvent,if_pos lt,Reentry.event,s,d]
   · simp [cutEvent,lt]
 
-#print axioms traceRows
-#print axioms passAt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

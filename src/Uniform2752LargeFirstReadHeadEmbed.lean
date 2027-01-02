@@ -37,6 +37,5 @@ theorem assign_embed {k n : ℕ} (e : X → X → ℚ) (nn : ∀ x y, 0 ≤ e x 
   rw [← Equiv.prod_comp v]
   simp [encode]
 
-#print axioms assign_embed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

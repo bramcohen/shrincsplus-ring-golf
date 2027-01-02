@@ -73,7 +73,6 @@ def chooseN (n : Nat) : Nat → Nat
 def share (n h y : Nat) :=
   chooseN (min n 2) h * 4^h * (chooseN (n-min n 2) y * 2^y)
 
-
 def up (x d u : Nat) := (x*u+(d-1))/d
 
 def top (D : Cube) (l n j : Nat) :=
@@ -97,7 +96,6 @@ def spill (q : Nat) (V : Cube) (w : Nat → Nat) (j : Nat) :=
 def transfer (q : Nat) (V : Cube) (w : Occupancy) (old : Nat → Nat) (k : Nat) :=
   up (projection q 26 V old k) (2^500) 1 +
   up (spill q V (gross (eligible w) q) k) (2^500) 1
-
 
 structure Setup where
   u : Nat

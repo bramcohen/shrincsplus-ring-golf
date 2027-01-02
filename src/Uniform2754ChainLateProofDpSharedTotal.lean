@@ -52,6 +52,5 @@ theorem sharedProjection (rows : SharedCharges) (complete : SharedComplete rows)
     rw [sharedTicks,he]
     exact r.paid
 
-#print axioms sharedProjection
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

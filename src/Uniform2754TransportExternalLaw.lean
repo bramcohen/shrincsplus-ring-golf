@@ -52,6 +52,5 @@ theorem fixed_input (u : Input Base) (b : Base) (p : Input B)
     (∑ T, weight (w.sample (fun _ => b) (fun t => Input.eval t p) d n cur T)) :=
   w.same_mass _ _ u.external (fun _ _ _ => rfl) _ p.external d n cur weight
 
-#print axioms fixed_input
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

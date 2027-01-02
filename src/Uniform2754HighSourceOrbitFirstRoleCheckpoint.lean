@@ -69,7 +69,6 @@ theorem stepBound (b : Bucket n) {H : Ticket → Prop} (v : Exposed k a H)
   refine (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (placesCap _ s a ht lo hi)) z).trans ?_
   change (quoteSites n a t:ℚ) * (probability P * _) ≤ probability P * _
   exact le_of_eq (by ring)
-#print axioms stepBound
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

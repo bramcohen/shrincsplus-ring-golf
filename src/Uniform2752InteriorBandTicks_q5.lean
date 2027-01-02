@@ -36,7 +36,6 @@ theorem hT_0_5 : ∀ c ∈ cases selected 0 5,
 theorem sum_0_5 : ∑ c ∈ cases selected 0 5, tOf bands_0_5 c = 0xd84d := by
   decide +kernel
 
-
 @[irreducible] def bands_1_5 : List TickRow := eval% decTickRows ")$0@PQ0l/rfpT|z$))0QF).;.^`QIZ,$)/1$*l5^qlX(AIA?$)42%5_].n/|F=<Vfi/)920@UuvwS3y]Z2x6a)>2501S*{o]~qR3gsy)D2?soR9Pe1}Wn_I;$R)H2+WC[|]'WT)7|]2N)M2,zrT,O0eBFVl;>U)R20i5A(*%Bv2;iSxc)X27s.,<^rg.|Q'|2$*)]2(BAa8&5~Gy>EUi>)b2(}cUu3<4}e.Y`;B)g2*`c8W6BMjCkY^~J)l2/x6g$RpPM&QQzU_)q2&mD?*5|FD3m8yu7)v2'?lL*]F:hoemwA9){2(Nu5;m)cXg]chI?*$2+CGEU$IqFd((tVM*)2%gp6JSMq4IDZpt2*/2&%)pQKjrVo:@5j3*42&gG?xu#]6}y<QF7*92(NxowI;<smHOpR?*>2$kCc;1r31^rctS,*C2$~{[eF#._u2~Wg.*H2%B#h5@=ZeAtW1r0*M2&+}K=*19wIWl{b4T41Yi?%BA(~](@ZK&T92%F0c:]i[dEbJ$t0T>2&Y&V./EVqC$cnP6TC2(Kp,76OB;v&HW>?TH2$|P)4IxBCDa(Xm.TN2<l*U,}i0wj,yeU$CTS2EQz(`'T._8lhTG$nTX2U3W~n6n@[}'U@O%`T]22^Y;<Io{Nczju8lTb24CdxZh[D0K:69UuTh2:?];tpsU9b5E,<$7Tm2Dc=k1ouB0)e<F7$jTq2/|?0TYFB(B@csh`Tv2.MVXXR{1FJ|@k>WT{220/7HzYKUwthJLjU%28`+%Chl)Pt%cB($/U)2+])Lmz|2FlVDyGNU/2+vvbytsqmw]j|oPU42/emgoMtRQ/A5zl^U924~{E9ljbF7Kpw}xU>2*9`Gf=7@id^xccHUC2*L9+BaLaG$1|w4IUH2,fOna/07DP<x8bTUM21ne*V$Go']boTUi"
 
 theorem weight_1_5 : W 1 5 = (0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
@@ -56,7 +55,6 @@ theorem hT_1_5 : ∀ c ∈ cases selected 1 5,
 theorem sum_1_5 : ∑ c ∈ cases selected 1 5, tOf bands_1_5 c = 0xa49 := by
   decide +kernel
 
-
 @[irreducible] def bands_2_5 : List TickRow := eval% decTickRows ")$1'R6wl>j1{%2V4$))1.wi|k<TF:[oqH$)/2lQ/EfZ6nkJ}vXb$)43$.Q+aER%jf7`lme$)93$Nb<6vA~{qd]EX8$)>3%$bZfcN{V|QLt'$$)C3&>bz<C5wy)J#_(:%)H2zc~oek@~gv}u)x$)M3$+WzzH~d~so`(Oi$)R3$H)/nY@q$IZtDuz$)W3%3N)1Da%qx1~6QM$)]2V;PxpFD5slJ+T|$)b2[i9.rw7P~;;{1s$)g2lN?nA4.<7gW;A$$)l3$9%yb^ziw4xgjy]$)q2G'j$ZwVrfL=3$v$)v2K]39<Equ$w>?:S$){2VBZm}F:kjKu_nE$*$2qf%EWypW7^'}.M$*)2=12(3ih,#rAGJo$*/2?d*qKY^QZMm,1A$*42F9|<m[RGlxoA.r$*92V3g'&Rj+kdNwgg$*>24@jU`8.KoX6oPX$*C26@1FQ(QZ#VymMi$*H29E9qI?AiS(H>2A$*M2@Fpat:88r.h4cp$T/24OfiECJ|rn|u1Q$T429%yLL44#VJve}6$T92>3(4{m)}>=HF=N$T>2Jf8zon4MuK@*2p$TC2_x7D9=k<NENj{|$TH27n*ZfJMYBF]`pC$TM3%g&wIEp|xr`GuRF%TR3&b_|l|.)*'a=x]A%TW3(Gi(~h>p.Gaz5?E&T]3$f3LdT|0wy4<+5G$Tb3$iGRy,sDZk6}^/R$Tg3%H7tBZhL6).aC5c$Tl3&ELmbRNO%2|ug^*%Tq3$#O*lp.)~iN65PN$Tv3$+)?l*bJRH>ruS$$T{3$MW_Cmj8nsJRJ`T$U$3%09s7@lwLj*g*[6$U)2u&u{BbGZeQ0%)6$U/2wCX/>]G:)brV[o$U43$6/RVrQZR3tSD*%$U93$gnzZ/2&=c,psaT$U>2gey<c8yXf^Q>fa$UC2iH{nhc2}?k2z)>$UH2~;9<bxqMh<;Wow$UM3$Hlee35,@PE56&.$"
 
 theorem weight_2_5 : W 2 5 = (0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
@@ -75,7 +73,6 @@ theorem hT_2_5 : ∀ c ∈ cases selected 2 5,
 
 theorem sum_2_5 : ∑ c ∈ cases selected 2 5, tOf bands_2_5 c = 0x3a := by
   decide +kernel
-
 
 end InteriorFold.Bands
 end

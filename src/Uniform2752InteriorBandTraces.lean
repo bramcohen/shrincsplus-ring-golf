@@ -45,7 +45,6 @@ theorem Checked.price_bound (h : p.Checked inputs J v e) {x : ℕ}
   rw [le_div_iff₀ pos,sum_mul]
   exact (p.fiber_bound S trace _ pay).trans (h.value_bound recur eval)
 
-#print axioms Checked.price_bound
 end Program
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -42,8 +42,6 @@ theorem cell_total (w : Path) (s : ℕ) (K : Consts) (T : Terms) (P : ℕ → �
     simp [Later.shape,Later.counts,Later.part]
   simpa [empty] using cell_bound w s K T P p p0 nn pay ∅
 
-#print axioms cell_bound
-#print axioms cell_total
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

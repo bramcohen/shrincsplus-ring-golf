@@ -79,6 +79,5 @@ theorem weighted (A : Finset (Finset Arc)) (valid : ∀ S ∈ A, Profile.Valid S
   rw [e,sum_const,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (by exact_mod_cast physical_count A valid v) (pos v hv)
 
-#print axioms weighted
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

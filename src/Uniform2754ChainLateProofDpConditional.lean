@@ -69,8 +69,6 @@ theorem inactive_point (plan : admissibleStops k x y a r)
   rw [inactive,if_neg zero,fee,e,div_le_iff₀ pay,mul_right_comm]
   exact h
 
-#print axioms inactive_self
-#print axioms inactive_point
 end Ranked
 end StopCover
 end

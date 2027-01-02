@@ -39,7 +39,5 @@ theorem menu_price {q r i m g j : ℕ} {c : ℤ} {s : Tail}
   apply ((foldl_max_le _ _ _).mp le_rfl).2
   exact List.mem_map.mpr ⟨(m,g,c),entry,by simp [terms,eq]⟩
 
-#print axioms menu_price
-#print axioms levels_width
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

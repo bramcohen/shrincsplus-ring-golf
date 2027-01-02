@@ -74,10 +74,6 @@ theorem terminal_draw (z : Core k × Vector11 × Column × Event.Other k) :
     Event.terminal k ((draw k).symm z) = realize ((routeOf k z.1).site 44) z.2.2.1 := by
   rw [← sameEnd k, Equiv.apply_symm_apply]
 
-#print axioms avg_bucket_draw
-#print axioms site_draw
-#print axioms terminal_draw
-
 end InteriorFold.Law
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

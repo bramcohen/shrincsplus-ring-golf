@@ -68,6 +68,5 @@ theorem returnInfo (e : Cover.Complete f p t h xs) (hh : h≤11) (a : H) (u : re
   have hi : m.i<h := (Cover.Band.Trail.after _ e _ hm).1.1
   have cost := Cover.levels e hh m hm
   exact ⟨by omega,by omega,by omega,side⟩
-#print axioms returnInfo
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

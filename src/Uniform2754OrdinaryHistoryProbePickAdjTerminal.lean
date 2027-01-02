@@ -29,9 +29,7 @@ open Signed
 variable {D : Type} [Fintype D] [DecidableEq D] (root : (D ↪ H) → Option H)
     (score : (D ↪ H) → H → ℕ) (early late : Chart)
 
-
 variable (u : ℕ) (g : H → Status) (r : H → Choice) (b : H → Run)
-
 
 abbrev namedRows (D : Type) (early late : Chart) (r : H → Choice) (b : H → Run) :=
   Named D early.D late.D r b
@@ -62,7 +60,6 @@ theorem adjTerminal (size : Fintype.card H ≤ 28)
   simp only [Fintype.card_coe] at t
   exact t
 
-#print axioms adjTerminal
 end BatchData
 end Seam.Pool
 end

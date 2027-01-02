@@ -48,6 +48,5 @@ theorem firstSurvival (i j : ℕ) (early : j < i) (small : Event.width k * 2^(j+
       simp [H,ne,probability,Masks.ind,avgConst]
     simp
   simp
-#print axioms firstSurvival
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

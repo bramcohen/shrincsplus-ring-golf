@@ -57,7 +57,6 @@ theorem guardUse (start : a.site 36 ≠ w.site 36)
   · exact side h
   · exact side h
   exact guardBranch start h
-#print axioms guardUse
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

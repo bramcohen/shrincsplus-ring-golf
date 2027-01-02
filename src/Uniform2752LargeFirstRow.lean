@@ -54,7 +54,6 @@ theorem cost_le (s : FirstRow j) (k : Fin 3) (q e : ℕ) :
       (decide (e = 1)) (firstMass_nonneg k q)
 end FirstRow
 
-#print axioms FirstRow.cost_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix
 
@@ -107,7 +106,5 @@ theorem middle_row {k : Fin 3} {q : ℕ} {R : Rate} {cap : ℕ → ℕ → Bool 
   have bound := quoted_le (J := Ico 26 36) lo hi (fun _ hj => (mem_Ico.mp hj).2) h
   exact (mul_le_mul_of_nonneg_left bound (W_nonneg k q)).trans budget
 
-#print axioms first_row
-#print axioms middle_row
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

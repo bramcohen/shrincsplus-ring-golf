@@ -33,7 +33,5 @@ theorem bitFee (y : Site) (d c : Bool) :
       if d=c then 0 else (1:ℚ)/2 := by
   rw [Fintype.sum_bool,innerChoice,innerChoice]
   cases d <;> cases c <;> norm_num [Masks.ind,innerEvent,Event.arrival]
-#print axioms forcedBit
-#print axioms bitFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

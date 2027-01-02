@@ -56,7 +56,5 @@ theorem event_local : MeasurableOn LocalKey (w.event a u) := by
   intro T U h
   simp only [event,mem_biUnion,w.part_local a u _ T U h]
 
-#print axioms partition_card
-#print axioms event_local
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

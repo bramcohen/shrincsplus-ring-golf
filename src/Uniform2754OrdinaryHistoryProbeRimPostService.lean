@@ -84,7 +84,6 @@ theorem postGuard {j : J} {c : PhysicalRanks.Column} {i : Fin 4}
   · exact side h
   · exact side h
   exact cross h
-#print axioms postGuard
 end Rim
 end Seam
 end

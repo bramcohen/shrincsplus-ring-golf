@@ -30,8 +30,6 @@ theorem arrival_expand (q s d j : ℕ) :
   rw [e, fall_add q s (d + j - l)]
   ring
 
-#print axioms arrival_expand
-
 /-- A whole weight `sum_{d<n} K_d (q)_(s+d)` (`K_d` rational, nonnegative in use) meets the arrival
 factor `C(q-s,j) * j!`; the result is again a sum of `(q)_u` terms with explicit natural-number
 coefficients.  This is the one-step recurrence of the formal-q run. -/
@@ -50,13 +48,9 @@ theorem arrival_sum (q s j n : ℕ) (K : ℕ → ℚ) :
   push_cast
   ring
 
-#print axioms arrival_sum
-
 /-- For `q <= N` the falling factorial vanishes beyond the cut-off. -/
 theorem fall_trunc {q N s d : ℕ} (hq : q ≤ N) (hd : N < d) : q.descFactorial (s + d) = 0 :=
   Nat.descFactorial_eq_zero_iff_lt.mpr (by omega)
-
-#print axioms fall_trunc
 
 /-- Cut-offs `N <= M` give the same weight sum when `q <= N`. -/
 theorem sum_trunc {q N M s : ℕ} (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ M) :
@@ -72,8 +66,6 @@ theorem sum_trunc {q N M s : ℕ} (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ 
   have h1 : N < d := by omega
   rw [fall_trunc (s := s) hq h1]
   simp
-
-#print axioms sum_trunc
 
 /-- The pushed double sum of `arrival_sum` has the same cut-off invariance. -/
 theorem arrival_sum_trunc {q N M : ℕ} (s j : ℕ) (K : ℕ → ℚ) (hq : q ≤ N) (hNM : N ≤ M) :
@@ -100,7 +92,5 @@ theorem arrival_sum_trunc {q N M : ℕ} (s j : ℕ) (K : ℕ → ℚ) (hq : q �
     simp
   · have hz : j.choose l = 0 := Nat.choose_eq_zero_of_lt (by omega)
     simp [hz]
-
-#print axioms arrival_sum_trunc
 
 end WarmCore.Intake.Shadow

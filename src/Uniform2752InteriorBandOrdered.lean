@@ -62,7 +62,5 @@ theorem supported_sum (G : Finset ℤ) (k : ℕ) (S : Finset Marker) :
   obtain ⟨j,hj⟩ := not_forall.mp (fun h => absent (mem_filter.mpr ⟨hp,h⟩))
   exact prod_eq_zero (mem_univ j) (by simp [weight,part,hj])
 
-#print axioms supported_sum
-#print axioms ordered_distinct
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

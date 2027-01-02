@@ -47,7 +47,6 @@ theorem menuRank (k : Fin 3) (b : Fin 11) (hb : 4*b.val ≤ j)
   · simp_rw [← Single.averageTest]
     unfold avg
     rw [sum_comm,sum_div]
-#print axioms menuRank
 def rankEquiv (n : ℕ) : Ranks (Fin n) ≃ (∀ i : Fin 11, Row (Fin n) i) where
   toFun r i := (r.1 i,r.2 i)
   invFun z := (fun i => (z i).1,fun i => (z i).2)
@@ -114,7 +113,6 @@ theorem allRows (j : ℕ) (q : Fin 11 → Fin n → Choice) (M : Fin 11 → Fins
       simp only [f,h,if_false]
       rw [avgConst]
 
-#print axioms allRows
 def rerank (k : Fin 3) (x : Ticket) (z : Vector11) :=
   (draw k).symm ((draw k x).1,z,(draw k x).2.2)
 
@@ -140,7 +138,5 @@ theorem rerankEvent (k : Fin 3) (x y : Ticket) (z u : Vector11)
     rw [←sameDir k _ _ ht,rerankCore,sameDir k _ _ ht]
   simp only [cutEvent,Reentry.event,e,d]
 
-#print axioms rerankDigit
-#print axioms rerankEvent
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

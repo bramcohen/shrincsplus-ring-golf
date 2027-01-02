@@ -39,7 +39,6 @@ theorem delay (e : frontier w n (a.site (36+n))) (hi : i<36)
   have t := coexist (a:=a) (i:=i+1) m.2.2 h
   have v := (laterMarker l m.1 m.2.1 lo up t).resolve_left (fun q => sm.ne q.2.1)
   exact ⟨by omega,fun r => v.2 (by omega)⟩
-#print axioms delay
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

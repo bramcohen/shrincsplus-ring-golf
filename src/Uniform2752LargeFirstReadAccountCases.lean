@@ -61,8 +61,6 @@ theorem near_account (hj : j < 36) (d : Fin 6) (e : Bool)
   intro xs _ tag
   simpa [selectedChange,tag,nearChange] using (paid_exit w j M xs e).symm
 
-#print axioms zero_account
-#print axioms near_account
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

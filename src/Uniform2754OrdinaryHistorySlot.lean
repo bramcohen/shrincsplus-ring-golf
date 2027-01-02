@@ -144,6 +144,5 @@ def fractional (q z : ℕ) (r : H → Run) (x : Row H 8) : Menu q z r x :=
   | none => grant q z r x
   | some d => if h : 0 < invoice q z 32 d (used r) then slot q z r x d e h else grant q z r x
 
-#print axioms fractional
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

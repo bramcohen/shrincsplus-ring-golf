@@ -57,6 +57,5 @@ theorem snapshots {I : Type} {h : ℕ} (hn : n ≤ 28) (hj : j < 46) (lo : 2 ≤
   intro p hp
   simpa only [fundedPart,leave_cost] using paid p hp
 
-#print axioms snapshots
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -68,6 +68,5 @@ theorem clear_inputs (j : K × Coord) (mid : middle (chosen a j))
       rw [fields_eq] at l v
       exact ⟨quarter_ready a r k b false 0 l,quarter_ready a r k b true 0 v⟩
 
-#print axioms clear_inputs
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

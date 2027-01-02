@@ -61,7 +61,5 @@ theorem attain {F G : ℕ → ℕ → ℚ} (L : List Step) (z : Census)
   intro k h m
   have a : (0:ℚ)<h.factorial := by positivity
   exact max_le (low k h m) ((div_le_iff₀ a).mpr (by rw [mul_comm];exact fits k h m))
-#print axioms capPrice
-#print axioms attain
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

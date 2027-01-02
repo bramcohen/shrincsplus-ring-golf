@@ -65,6 +65,5 @@ theorem preserve (early : i<8) (l : 1≤j) (hi : j≤8) (stop : j ≤ z)
   unfold internal
   rw [own]
   exact or_congr Iff.rfl (exists_congr fun t => and_congr_right (visit t))
-#print axioms preserve
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

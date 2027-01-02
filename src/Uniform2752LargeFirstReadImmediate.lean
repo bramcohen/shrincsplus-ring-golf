@@ -58,8 +58,6 @@ theorem immediate_pay [Fintype P] [Fintype N] (dest : target (Event.path k r) (b
     norm_num
   exact immediate_nn _ _ _
 
-#print axioms immediate_pay
-#print axioms declineCost_sum
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

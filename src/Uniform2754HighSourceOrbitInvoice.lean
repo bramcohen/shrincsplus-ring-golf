@@ -33,6 +33,5 @@ theorem scheduledBudget (early : i<8) (x : Bucket 3) (c : ℕ)
   unfold sectionCost at *
   rw [←mul_sum]
   exact mul_le_mul_of_nonneg_left p (mul_nonneg (datedNN u a d) ((C a d s e).nn j))
-#print axioms scheduledBudget
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

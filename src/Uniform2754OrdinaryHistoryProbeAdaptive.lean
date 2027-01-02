@@ -59,7 +59,6 @@ theorem canDeep (hj : j<44) :
   exact ⟨a,fun t => b t t.isLt,fun t => or_iff_not_imp_left.mpr (fun h =>
     c t (not_not.mp h) t.isLt),d⟩
 
-#print axioms canDeep
 end Observe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

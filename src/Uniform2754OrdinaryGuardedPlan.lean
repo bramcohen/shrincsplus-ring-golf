@@ -10,7 +10,6 @@ set_option maxHeartbeats 2000000
 variable {H : Type} [Fintype H] [DecidableEq H] {a : H → Path} {w : Path}
     {q z : ℕ} {d : Fin 4}
 
-
 theorem levelTable : ∀ j < 9, 1 ≤ j → ∀ x < (2^j : ℕ),
     Wave.amount 512 10 j x - 2 ∈ levels ∧ fee j x - 2 ∈ levels := by
   decide +kernel
@@ -68,6 +67,5 @@ theorem guardedPlan (hq : Fintype.card H ≤ q) (v : Wave.valid q z)
   intro b hb
   obtain ⟨j,l,u,x,t,xl,xu,eq⟩ := (h b hb).2
   exact ⟨j,l,u,x,xl,xu,t,eq.symm⟩
-#print axioms guardedPlan
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

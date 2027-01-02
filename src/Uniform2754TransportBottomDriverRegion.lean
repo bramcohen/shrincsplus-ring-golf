@@ -67,7 +67,6 @@ theorem silent : ¬(w.firstOperand E r (2^512)).isSome := by
     exact (lt_irrefl _ (eq.symm ▸ lt)).elim
   simp [classify]
 
-#print axioms region
 end
 end Uniform2754.Compiler.Tape
 

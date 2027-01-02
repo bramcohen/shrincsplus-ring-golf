@@ -70,7 +70,6 @@ theorem unique_tick
   apply distinct
   have he := congrArg Fin.val h
   exact Fin.ext he
-#print axioms unique_tick
 theorem position_bound (k : P → Prop) (aligned : Aligned ok z)
     (event : (P → Table) → ℚ) (price : (P → Table) → Fin (Q-2) → ℚ)
     (cover : ∀ r, vector ok r = k → event r ≤ ∑ p, localCost ok z blank p r)
@@ -84,7 +83,6 @@ theorem position_bound (k : P → Prop) (aligned : Aligned ok z)
   intro r h
   simp only [local_tally]
   exact one_per_tick Probe.ceiling _ (unique_tick ok z blank r (distinct r) (agree r h)) _ (free r) (paid r)
-#print axioms position_bound
 end Joint
 end Outer
 end

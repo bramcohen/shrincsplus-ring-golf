@@ -39,7 +39,6 @@ theorem seriesCost (w : E → ℚ) (g : E → Trace A B d → ℚ) (n : ℕ) :
   intro x _
   ring
 
-#print axioms seriesCost
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

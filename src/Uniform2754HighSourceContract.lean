@@ -46,6 +46,5 @@ theorem contractRoles (hi : i<44) (g : List Cover.Tile) (f : Fin g.length ↪ Fi
     priceBoxes (roleRule k x i g hi f).yes ≤
       ∑ z ∈ states, r.incoming z * r.power z :=
   (splitRoles k x i g hi f).trans_le (contraction r)
-#print axioms contractRoles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

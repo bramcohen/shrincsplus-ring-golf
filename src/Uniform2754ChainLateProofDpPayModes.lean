@@ -53,7 +53,6 @@ theorem pay_modes (R : Sample n j → E → Prop) (cost : E → ℚ)
     simp only [mem_insert,mem_union,mem_singleton] at hi ⊢
     tauto
 
-#print axioms pay_modes
 end Ranked
 end StopCover
 end

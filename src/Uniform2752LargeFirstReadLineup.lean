@@ -99,7 +99,5 @@ theorem Lineup.finish (h : Lineup (f := f) p w s x g l a) :
   rw [same] at hi
   exact (done inc.run).mpr hi
 
-#print axioms lineup
-#print axioms Lineup.finish
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

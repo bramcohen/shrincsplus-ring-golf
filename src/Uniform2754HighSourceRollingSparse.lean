@@ -43,7 +43,5 @@ theorem sparseReq : ∀ q ∈ sparseMenu,required q := by
   obtain ⟨⟨i,a,b⟩,_,rfl⟩ := mem_image.mp a
   simp only [required,sparseBits]
   split <;> simp only [List.length_append,List.length_cons,List.length_nil,List.length_replicate] <;> omega
-#print axioms smallMenu
-#print axioms sparseReq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam

@@ -64,8 +64,6 @@ theorem slice_rows (same_good : ∀ y, (Joint.tablesOf (freshScenes x) Q a y).cf
   have eq := Rat.cast_le (K:=ℝ) |>.mpr (due e r T d fib hf H hH)
   rw [Rat.cast_add] at eq
   exact (ENNReal.ofReal_le_ofReal eq).trans ENNReal.ofReal_add_le
-#print axioms slice_rows
-
 
 end Fresh
 end

@@ -55,7 +55,6 @@ theorem Covers.step (h : Covers n age w v) (b j a s : ℕ) (hs : s ≤ j) (hj : 
   refine ⟨?_,rfl,rfl,rfl,Or.inl ⟨rfl,rfl,?_⟩⟩ <;>
     simp only [shift,move,if_true] <;> omega
 
-#print axioms Covers.step
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -122,7 +121,6 @@ theorem gridLe (hu : Width u) (hb : b < 11) (h : Covers n age w v) :
     Packed.detailEq u b n w hd]
   exact fun _ _ _ _ => le_rfl
 
-#print axioms gridLe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -182,7 +180,6 @@ theorem sumBranch (hu : Width u) (hL : L.length ≤ n) (s : Finset ι)
     simp [h]
   simp
 
-#print axioms sumBranch
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat
 
@@ -220,6 +217,5 @@ theorem menuBound {n b : ℕ} {S : ℕ → Fin 4 → Sheet} {I : ℕ → Page}
   rw [←h.center] at hm hp
   exact (sum_le_sum fun _ _ => menuOther _ _ _ _ r (h.count.trans hr) hm).trans hp
 
-#print axioms menuBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

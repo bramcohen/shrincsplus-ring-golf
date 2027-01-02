@@ -61,7 +61,6 @@ theorem disjoint_boxes {K : Type} (B : Finset K) (X : K → Ticket → Prop)
     rw [sum_eq_zero fun b hb => if_neg (h b hb)]
     exact nn x y
 
-#print axioms disjoint_boxes
 end Ranked
 end StopCover
 end

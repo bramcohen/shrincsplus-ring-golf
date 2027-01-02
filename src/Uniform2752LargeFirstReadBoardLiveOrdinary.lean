@@ -62,7 +62,6 @@ theorem live_ordinary (lo : 29 ≤ q) (hiq : q ≤ 45) (hz : z < 7) (en : ∀ xs
       (Ref.Column.innerSites y.1.toFinset) (filter_subset _ _) (fun _ hx => (mem_filter.mp hx).2)
   exact fun y hy => array_small w j loc marks (info y hy).1 (info y hy).2.2.2
 
-#print axioms live_ordinary
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

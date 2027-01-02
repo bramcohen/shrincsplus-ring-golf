@@ -105,9 +105,5 @@ theorem outside_total (a : L → End) (b : End) (x : ℚ) (hx : 0 ≤ x) :
 
 end Witness
 
-#print axioms Witness.tested_region
-#print axioms Witness.transfer
-#print axioms Refresh.carry_witness
-#print axioms Witness.outside_total
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

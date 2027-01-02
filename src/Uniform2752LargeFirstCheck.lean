@@ -20,8 +20,6 @@ theorem checked_windows {K C : ℕ → ℕ} {q : ℕ} (ok : checkWindows K C q =
   have b : h ∈ [2,3,4,5,6] := by simp; omega
   exact of_decide_eq_true (List.all_eq_true.mp a h b)
 
-#print axioms checked_windows
-
 def decXs (s : String) : List (List ℕ × List ℕ) :=
   (s.splitOn ";").flatMap fun part =>
     match part.splitOn "." with

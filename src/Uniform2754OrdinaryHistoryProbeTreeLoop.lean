@@ -67,7 +67,6 @@ theorem reduceAll (tot : ∑ i,v i=1) (w : Path) (r : ℕ) (L : List ℕ)
     rw [familySum]
     simp only [A,K,union_assoc] at f ⊢
     rw [f]
-#print axioms reduceAll
 end Tree
 end Seam
 end

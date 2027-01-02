@@ -40,5 +40,4 @@ theorem Enumerated.minimal {xs : List Arc} (h : Enumerated xs) : Minimal xs.toFi
     omega
   omega
 
-#print axioms Enumerated.minimal
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large

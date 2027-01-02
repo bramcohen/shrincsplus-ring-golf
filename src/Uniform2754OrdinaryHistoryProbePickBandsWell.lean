@@ -49,7 +49,6 @@ theorem wellStep {g : H → Status} (old : Well b g)
   rw [← hp]
   exact retainUnique (a:=a) old.ready old.marks i
 
-#print axioms wellStep
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -91,7 +90,6 @@ theorem rootBound {d : Fin 4} {C : RowCost H} {j : Band} {Q : Bound H}
   rw [directEq direct]
   exact prefixBound cert 7 (by decide) 0 _ (wellRoots K)
 
-#print axioms rootBound
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -125,7 +123,6 @@ theorem emptyRoots (u k : ℕ) (d : Fin 4) (C : RowCost H) (j : Band) (a : ℕ) 
   rw [transition,off]
   simp only [Function.comp_def,darkRank,mul_zero,zero_mul]
 
-#print axioms emptyRoots
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -161,7 +158,6 @@ theorem rootCompare (u : ℕ) (Q : Finset H → ℚ) (q : ℕ → ℚ)
       rw [(mem_powersetCard.mp h).2]
     _ = _ := by rw [sum_const,nsmul_eq_mul,card_powersetCard,card_univ]
 
-#print axioms rootCompare
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -204,7 +200,6 @@ theorem directRateBound {C : Costs} {j : Band} (direct : j.val < 3)
   rw [Fintype.card_fin] at p
   exact p
 
-#print axioms directRateBound
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

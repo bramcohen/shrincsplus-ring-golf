@@ -65,6 +65,5 @@ theorem covered_nn (i : I) (T : Table) (t : Tape (Q-2)) : 0 ≤ coveredPart b ta
   apply add_nonneg ((b i).cfg.expense_nn t T)
   unfold flag
   split <;> decide
-#print axioms matched_le
 end
 end Uniform2754.Compiler.Tape

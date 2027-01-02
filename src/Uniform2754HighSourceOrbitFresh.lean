@@ -92,6 +92,5 @@ theorem laneCount (early : i<8) (lo : 8≤v.t) (hi : v.t≤44) (good : target k 
     omega
   change S.card*2048 ≤ _
   simp [z]
-#print axioms laneCount
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

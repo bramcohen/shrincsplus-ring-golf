@@ -81,6 +81,5 @@ theorem transport_bound (w : Target) (I : Finset Slot) (y : ι)
   rw [eq]
   exact gross_bound w t b L _ upper _ (pos _) p one sites prices
 
-#print axioms transport_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

@@ -38,7 +38,6 @@ theorem weight_empty (d : Fin (j+1)) (center : ∀ i ∈ (z d).1, together k x (
   refine (weight_daily d.val S).trans ?_
   simpa only [empty,prod_empty] using restart_full d center
 
-#print axioms weight_empty
 end Ranked
 end StopCover
 end

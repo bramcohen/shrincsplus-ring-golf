@@ -31,7 +31,6 @@ theorem powerDiff (dark : hit d=∅) (v : X → ℚ) (S : Finset B) (n : ℕ) :
   rw [List.map_replicate,Signed.iid] at h
   simp only [adjustAvoid hit d dark] at h
   exact h.symm
-#print axioms powerDiff
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

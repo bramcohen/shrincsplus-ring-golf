@@ -49,6 +49,5 @@ theorem determined (h : ∀ f, known 36 9 (a f) (b f)) (g : known 36 9 x y) :
   | zero => rfl
   | succ t ih =>
     rw [state,state,ih (by omega),sameAdvance k h g t ht]
-#print axioms determined
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Debt

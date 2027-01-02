@@ -89,6 +89,5 @@ theorem combined_law (fs : List (Visit w)) (hf : s.loss = w.failed T base fs)
   rw [part,Finset.mem_filter] at hU
   exact w.replay_all T base p h s fs hf hx hU.2
 
-#print axioms combined_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

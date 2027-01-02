@@ -22,8 +22,6 @@ theorem cheapSweep (un : unique g) (hu : Width u) (old : ∀ j,History p key w (
   apply le_trans (sum_le_sum (s:=univ) (fun d _ => h d))
   rw [sum_add_distrib,←mul_sum,needPower]
 
-#print axioms cheapSweep
-
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival
@@ -75,8 +73,6 @@ theorem cheapStep (un : unique g) (k : ℕ) (hz : 1 ≤ z)
   rw [←mul_assoc B]
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   cases i <;> norm_num
-
-#print axioms cheapStep
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

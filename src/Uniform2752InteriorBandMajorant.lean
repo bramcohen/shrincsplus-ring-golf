@@ -52,5 +52,4 @@ theorem majorant (u : ℕ) (T : Terms) (p : Kind → ℚ) (j : Counts)
   exact he.trans (single_le_sum (f := g) (fun x hx =>
     nonneg x (List.mem_toFinset.mp (mem_filter.mp hx).1)) ht)
 
-#print axioms majorant
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

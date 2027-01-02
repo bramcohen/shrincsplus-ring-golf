@@ -23,6 +23,4 @@ theorem ordered_cost {A B e w c : ℚ} (na : 0 ≤ A) (nc : 0 ≤ c)
     A * w ≤ B * c * e :=
   activation_cost na nc zero_lt_one pe (by simpa using point) (by simpa using fee)
 
-#print axioms direct_cost
-#print axioms ordered_cost
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

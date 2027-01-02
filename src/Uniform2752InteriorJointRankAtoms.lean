@@ -62,8 +62,6 @@ theorem rankTokens (b : Nat) (M : MaskIn) (hn : M.n = radix b) :
     obtain ⟨y,_,hy⟩ := List.mem_flatMap.mp hx
     obtain ⟨u,_,rfl⟩ := List.mem_map.mp hy
     exact Bool.toNat_le _
-#print axioms rankBit
-#print axioms rankTokens
 
 theorem rankOpen (b : Nat) (a y : Fin (radix b)) (r : Nat) (u : Fin 16)
     (j : Fin 4) (center diff : Prop) (helper target : Nat)
@@ -74,7 +72,6 @@ theorem rankOpen (b : Nat) (a y : Fin (radix b)) (r : Nat) (u : Fin 16)
   rw [rankBit,hc,hd,hy,ha]
   cases h : live r u j.val <;> cases e : u.val.testBit j.val <;>
     simp [unresolved,h,e,Nat.not_le]
-#print axioms rankOpen
 
 theorem rankTable (b : Nat) (K : Consts) (M : MaskIn) (hn : M.n = radix b)
     (hk : 0 < M.k) (hs : 0 < size K M) (ha : 0 < M.after) (hf : M.force ≤ 4) :
@@ -83,6 +80,5 @@ theorem rankTable (b : Nat) (K : Consts) (M : MaskIn) (hn : M.n = radix b)
     some (ideal K M (fun c m => trim M.after ((List.finRange (radix b)).flatMap
       (fun a => block M (rankToken b a) 1 c m)))) :=
   tokenTable K M _ _ _ (by rw [hn]; exact (limits b).1) hk hs ha hf (rankTokens b M hn)
-#print axioms rankTable
 end
 end Uniform2752InteriorBandCore.Exact

@@ -7,7 +7,6 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open BandSites
 set_option autoImplicit false
 
-
 structure Target where
   pos : ℕ → Fin 2049
   dir : ℕ → Bool
@@ -64,6 +63,5 @@ theorem offset_ten {j : Slot} (early : j.val ≤ 27) {b : Site} (h : w.Realizes 
     exact fromRoot t.val 0 (by omega) (by decide) (at_root _ h)
   · omega
 
-#print axioms offset_ten
 end Target
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

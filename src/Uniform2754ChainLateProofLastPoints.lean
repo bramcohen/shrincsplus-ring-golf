@@ -47,7 +47,6 @@ theorem offMarker (k : Fin 3) {n : ℕ} (i : ℕ) (x : Ticket) (z : Cover.Mark (
 
 section
 
-
 variable (k : Fin 3) {n i : ℕ} {w : Path} {p : Tapes (Fin n)}
     {height : ℕ} {xs : List (Cover.Mark (Fin n))}
 
@@ -128,7 +127,6 @@ theorem centeredMarker (x : Ticket) (z : Cover.Mark (Fin n))
   apply le_trans _ (mul_nonneg (probNN _) (by norm_num : (0:ℚ)≤2/2048))
   simp [probability,Masks.ind,not_exists.mp h,avg]
 
-
 theorem centerAssignments (x : Ticket) (s : Finset (Fin n))
     (z : Fin n → Cover.Mark (Fin n)) (H : Fin n → Ticket → Prop)
     (center : ∀ a ∈ s, ∀ y, H a y → (Event.path k y).site (i+1)=(Event.path k x).site (i+1))
@@ -148,6 +146,5 @@ theorem centerAssignments (x : Ticket) (s : Finset (Fin n))
   apply probMono
   exact fun b h => ⟨h.1, fun a ha => mem_filter.mpr ⟨ha,h.2 a ha⟩⟩
 
-#print axioms centerAssignments
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

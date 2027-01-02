@@ -57,6 +57,5 @@ theorem site_bill {K : Consts} {I : Inputs} (h : Positive K I) (v : List (List â
   simp only [if_neg m,add_zero]
   exact bill_round h.alpha h.scale _ _ d
 
-#print axioms site_bill
 end
 end Uniform2752InteriorBandRates

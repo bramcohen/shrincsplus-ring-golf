@@ -33,6 +33,5 @@ theorem directSite (w y : Path) (t j : ℕ) (u : Bool) (obs : directObservation 
   · rw [show y.site (t+1) = Sibling w t from obs,Sibling,w.follows]
     simp only [Alias29.step,Geometry.same,directGap,shift,if_true]
     split <;> omega
-#print axioms directSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

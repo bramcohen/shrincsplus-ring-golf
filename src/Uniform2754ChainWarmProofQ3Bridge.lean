@@ -98,4 +98,3 @@ theorem pooledInvoice (menus : MenuChecks) (panels : PanelChecks)
   · exact le_rfl
   exact rollBound menus panels i (init i) (roll i) d 7 le_rfl l (by change l < 4 at hl;omega)
 
-#print axioms pooledInvoice

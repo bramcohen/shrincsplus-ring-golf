@@ -8,8 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
-
 abbrev Routes (n : ℕ) := (Fin n → _root_.Alias29.Digest.Route) × _root_.Alias29.Digest.Route
 abbrev Ends (n : ℕ) := (Fin n → Fin 255) × Fin 255
 variable {n : ℕ}
@@ -69,6 +67,5 @@ theorem onlyRoutes (hj : j<44) (n : ℕ) :
   simp_rw [routeSplit]
   rw [avgTimes,routeFee]
 
-#print axioms onlyRoutes
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

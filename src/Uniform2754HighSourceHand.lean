@@ -66,6 +66,5 @@ theorem future :
     obtain ⟨u,v⟩ := inward t cut out a b e
     rw [u,v]
     exact ⟨⟨fun j h => by simp [complement,h.ne'],fun _ _ => rfl,rfl⟩,fun _ _ => rfl,fun _ _ => rfl,rfl⟩
-#print axioms future
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

@@ -54,7 +54,6 @@ theorem directIff (start : a.site 36=w.site 36) (lo : 36≤t) (hi : t<44)
   change a.site (t+1)=step (w.site t) (!(w.dir t))
   have l : a.dir t= !(w.dir t) := by cases p : a.dir t <;> cases q : w.dir t <;> simp_all
   rw [Path.follows,h,l]
-#print axioms directIff
 end Rim
 end Seam
 end

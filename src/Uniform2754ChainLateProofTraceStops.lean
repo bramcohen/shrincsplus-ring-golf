@@ -63,7 +63,6 @@ theorem lastDate_eq {r : ℕ} (hr : stopped k x a i v r) :
   · exact le_sup (f:=id) (mem_filter.mpr
       ⟨mem_range.mpr (Nat.lt_succ_of_le hr.2.1),hit⟩)
 
-#print axioms lastDate_eq
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

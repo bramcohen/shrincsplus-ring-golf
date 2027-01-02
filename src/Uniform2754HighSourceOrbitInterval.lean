@@ -65,6 +65,5 @@ theorem scaled (a : ℤ) (L B D : ℕ) (s : ℕ) (pow : L*D*B=2^s)
   push_cast
   simpa [add_mul,mul_right_comm (L:ℤ) (B:ℤ) (D:ℤ)] using
     mul_le_mul_of_nonneg_right right (by positivity : 0 ≤ (D:ℤ))
-#print axioms scaled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

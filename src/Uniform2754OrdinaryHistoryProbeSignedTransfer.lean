@@ -54,7 +54,6 @@ theorem serveTransfer (e : report (entire w) a c = some r)
     right
     exact childOf ys lo (by omega) ((agreesSite e g le_rfl).symm.trans eq)
 
-#print axioms serveTransfer
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

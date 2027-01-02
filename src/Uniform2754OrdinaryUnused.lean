@@ -9,7 +9,6 @@ set_option maxHeartbeats 2200000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
   {r : H → Choice} {b : H → Run} {a : H → Path} {m : Paired.Mask} {d : Fin 4}
 
-
 def completeRate (k : Fin 3) (n : ℕ) (d : Fin 4) (V : Strategy (Fin n)) : Strategy (Fin n) :=
   fun m g r => if ∀ i,before (r i) d then V m g r else
     ∑ c : Core k, ∑ a : Fin n → Core k, verifiedSuffix d (routeOf k c) m (routeOf k ∘ a)
@@ -57,7 +56,5 @@ theorem unusedBound (k : Fin 3) (n : ℕ) (d : Fin 4) (V : Strategy (Fin n))
     (sum_nonneg fun _ _ => sum_nonneg fun _ _ => verifiedNN ..) one)
   refine le_trans ?_ (single_le_sum (fun _ _ => sum_nonneg fun _ _ => verifiedNN ..) (mem_univ c))
   exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => verifiedNN ..)
-#print axioms ignoreUnused
-#print axioms unusedBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Discount

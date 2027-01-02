@@ -53,7 +53,6 @@ theorem public_prefix (n : ℕ) :
   | succ n ih =>
     rw [prefix_succ,step_public,ih]
     rfl
-#print axioms public_prefix
 end Channel
 end
 end Uniform2754.Compiler

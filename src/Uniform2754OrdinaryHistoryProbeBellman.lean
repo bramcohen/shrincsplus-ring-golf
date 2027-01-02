@@ -62,8 +62,6 @@ theorem dpPrice : F.factorCore k =
   change avg (fun y : Bits 44 => F.pastWords k 0 (x,y) * F.tableStep 11 (startVertex k x)) = _
   simp [pastWords,beforeWords,avgConst]
 
-#print axioms peel
-#print axioms dpPrice
 end Factors
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

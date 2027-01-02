@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance gainProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
     {B : Finset Probe} {i s t : ℕ} {u : ℚ} {L T : List Rim.Label}
@@ -44,7 +43,6 @@ theorem gainPrimary (guard : ∀ q ∈ B,∀ i,Rim.future i q)
       primary (labeled w s L) (four rho.goal s) u + Rim.gains v rho w B V (s+4) T := by
   exact gainBlock guard V (i:=0) (by omega) rfl lo hi law
 
-#print axioms gainPrimary
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -39,5 +39,4 @@ theorem Cert.no_early_marker {K : Consts} {P : Uniform2752InteriorBandPrice.Cons
   simp only [take,if_pos (show s-n > 35 by omega)]
   exact zero_marker i
 
-#print axioms Cert.no_early_marker
 end Uniform2752InteriorBandRates

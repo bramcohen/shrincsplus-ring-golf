@@ -70,7 +70,5 @@ theorem outerCost_sum (live : supported F c u) (n : ℕ) (guards : Finset Y)
   rw [← mul_sum]
   exact mul_le_mul_of_nonneg_left endCap (by positivity)
 
-#print axioms split_exact
-#print axioms outerCost_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

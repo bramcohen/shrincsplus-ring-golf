@@ -62,6 +62,5 @@ theorem arrival_named (a : Fin 6) (tag : nearTag xs = a.val+1)
   rw [he] at run
   exact ⟨endpoint_index en pos i a tag tip,he,run⟩
 
-#print axioms arrival_named
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.BoundaryFrame

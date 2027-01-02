@@ -81,7 +81,5 @@ theorem noDuplicate (yes : ∃ a, f.marker p t 0 0 a)
     interval_cases i <;> exact absurd paid (by decide)
   exact ⟨i,by by_contra! h; have : i=0 := by omega
               rw [this] at b; change x < 1 at b;omega,hi,x,m,pos,b,e⟩
-#print axioms noDuplicate
-#print axioms stripQuota
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Second

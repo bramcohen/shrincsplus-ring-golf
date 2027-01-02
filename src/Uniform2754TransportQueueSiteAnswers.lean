@@ -103,8 +103,6 @@ theorem saved_answer (ht : w.FromTable a u T) {o : Output K} (ho : examined a o)
     rw [c_input,c_input,initial_q w a u l,initial_q w a u r,saved,ht.h,ht.q,ht.q]
     rfl
 
-#print axioms saved_answer
-
 theorem actual_mark (ht : w.FromTable a u T) (j : K × Coord) :
     w.answer a u T (w.addr a j) = original (w.build a u) j :=
   (w.saved_answer a u T ht (chosen_examined a j)).trans (w.saved_chosen a u j)
@@ -157,7 +155,5 @@ theorem recorded_mem (ht : w.FromTable a u T)
   rw [w.original_iff a _ T (w.unchanged a u T ht) covers]
   exact fun r _ => w.unchangedAnswer a u T r
 
-#print axioms original_iff
-#print axioms recorded_mem
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

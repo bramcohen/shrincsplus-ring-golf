@@ -53,7 +53,6 @@ theorem range_sum (n : ℕ) (f : ℕ → ℕ) :
     ((List.range n).map f).sum = ∑ j ∈ range n, f j := by
   rw [← List.sum_toFinset f List.nodup_range,List.toFinset_range]
 
-#print axioms scaled_round
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

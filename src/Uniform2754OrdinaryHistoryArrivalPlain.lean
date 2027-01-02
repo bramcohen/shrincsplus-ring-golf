@@ -69,6 +69,5 @@ theorem plainBound (hu : Width u) (h : domain b g) (hz : 1 ≤ z)
     _ = B/z^k*((∏ j,fee u b (g j) (r j))*z^k) := by field_simp
     _ ≤ _ := mul_le_mul_of_nonneg_left p (by positivity)
 
-#print axioms plainBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

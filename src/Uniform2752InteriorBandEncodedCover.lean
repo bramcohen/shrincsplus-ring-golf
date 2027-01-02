@@ -37,6 +37,5 @@ theorem physical (j : ℕ) (hj : j ≤ 27)
     (fun t => small _ _ ((ordered_distinct ord).1 t) _ _ (interior t))
   rw [if_pos live,a.coeff_eq ha q,value,cells,den]
 
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstLists

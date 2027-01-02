@@ -73,6 +73,5 @@ theorem first_answer (n : ℕ)
         subst v
         exact (earlier (in_cache q z es e)).elim
 
-#print axioms first_answer
 end
 end Uniform2754.Compiler

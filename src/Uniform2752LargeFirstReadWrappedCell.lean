@@ -46,6 +46,5 @@ theorem bit_of_cell {l u h z t : ℕ} (low : l ≤ z/4) (high : z/4 < u)
   rw [Nat.add_sub_of_le bot] at hit
   exact hit
 
-#print axioms bit_of_cell
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

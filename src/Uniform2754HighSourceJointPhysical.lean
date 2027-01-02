@@ -50,6 +50,5 @@ theorem single {d : ℕ} {r : Site} (q : Role P d r) :
   have out := qualify s d (orient f.reverse f.site.val r.val d) (unitRate k t d r s.a P.A,unitRate k t d r 1 P.B,unitRate k t d r (s.b+1) P.C) l q.aim
   simp only at out
   exact out hA hB hC
-#print axioms single
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

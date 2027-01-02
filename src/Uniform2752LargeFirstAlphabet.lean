@@ -93,9 +93,5 @@ theorem ticket_mask {q : ℕ} (k : Fin 3) (a : Bucket q) (r : Ticket) (z : Fin 1
 
 end Rank
 
-#print axioms Rank.stops_eq
-#print axioms Rank.stays_eq
-#print axioms Rank.table_realized
-#print axioms Rank.ticket_mask
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

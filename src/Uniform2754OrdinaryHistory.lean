@@ -87,6 +87,5 @@ theorem funded [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u)
   exact mul_le_mul_of_nonneg_left (reservedCost hu hw old sub ne (m:=m)
     (r:=fun j => .plain (r j)) (fun j a ha => ⟨model j a ha,trivial⟩)
       next e.1 ((menus y).dark e he) T cap) ((menus y).low e he)
-#print axioms funded
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

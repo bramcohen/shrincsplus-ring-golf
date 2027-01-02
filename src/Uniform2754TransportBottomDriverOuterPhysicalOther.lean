@@ -42,7 +42,6 @@ theorem same_other (decode : Query → Option (Salt × Message)) (es : History z
     ((z.substitute g).runtime q baseH (fun _ => none) decode).fallback es k ?_
   exact ((z.substitute g).fixed q baseH (fun _ => none) es k decode h).trans
     (z.fixed q baseH (fun _ => none) es k decode h).symm
-#print axioms same_other
 end Services.Network
 end Joint
 end Outer

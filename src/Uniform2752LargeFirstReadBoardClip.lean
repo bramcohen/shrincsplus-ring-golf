@@ -45,7 +45,6 @@ theorem clip_heads (k : Fin 3) (w : Path) (j : ℕ) (p : X → ℚ) (e : X → X
     rw [same]
   rw [firstWeight,if_neg live,zero_mul,zero_mul,zero_mul,zero_mul]
 
-#print axioms clip_heads
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

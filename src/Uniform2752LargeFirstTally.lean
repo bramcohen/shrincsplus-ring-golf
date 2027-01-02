@@ -112,8 +112,5 @@ theorem read_family {q n : ℕ} (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucke
 
 end Rank
 
-#print axioms Rank.tally_labels
-#print axioms Rank.ticket_read
-#print axioms Rank.read_family
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

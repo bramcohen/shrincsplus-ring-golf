@@ -71,7 +71,6 @@ theorem disjointNext (lo : 36 ≤ t) :
   rw [w.follows] at e
   have z := stampLimit u
   exact b ((crossing _ (by omega) _ _ _ _ l k).mp (e.symm.trans p)).2
-#print axioms divide
 end Rim
 end Seam
 end

@@ -38,6 +38,5 @@ theorem orderedWitness (sym : symmetric c) (x : Bucket 3) (r : ℚ)
   · intro i
     simpa only [Function.comp_apply,slotEq] using ok.1 (convertOrder g h i)
   · simpa only [Function.comp_def,slotEq] using z _ ok.2
-#print axioms orderedWitness
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

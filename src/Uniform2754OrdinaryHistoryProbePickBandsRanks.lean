@@ -44,7 +44,6 @@ theorem jointRanks (g : H → Status) (u : ℕ) (b : Fin 11) (m : Mask) (f : Fin
   rw [← mul_sum,←sum_mul,transition,←sends,←rankOnce]
   ring
 
-#print axioms jointRanks
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

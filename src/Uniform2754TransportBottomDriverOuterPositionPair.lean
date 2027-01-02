@@ -64,8 +64,6 @@ theorem paid (k : P → Prop) (aligned : Aligned ok z)
     exact le_rfl
   intro r p i hi
   rw [scheduled,if_pos (show ∃ p, owes ok z blank r p i from ⟨p,hi⟩)]
-#print axioms paid
-#print axioms splitCaps
 end Joint
 end Outer
 end

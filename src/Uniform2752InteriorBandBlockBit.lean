@@ -35,5 +35,4 @@ theorem wrapped_bit (r a n i : ℕ) (hr : 0 < r)
   · exact left lt lo (by omega)
   exact right (by omega) (by omega)
 
-#print axioms wrapped_bit
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

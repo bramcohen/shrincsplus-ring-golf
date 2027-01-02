@@ -55,6 +55,5 @@ theorem supportByLabel (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (p : Pr
   have s := singleOfPlan g i
   exact mem_filter.mpr ⟨mem_range.mpr (Nat.lt_succ_of_le s.1),s⟩
 
-#print axioms supportByLabel
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

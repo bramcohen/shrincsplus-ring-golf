@@ -41,6 +41,5 @@ theorem selectedScore {h : ℕ} (hh : h≤11) (lo : 2≤h)
   apply mul_le_mul_of_nonneg_left _ (by positivity)
   exact (receiptAverage k i hn hi y (R y)).trans
     (calculation _ _ _ _ (R y).nn (continuations y))
-#print axioms selectedScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

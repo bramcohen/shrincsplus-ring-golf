@@ -74,4 +74,3 @@ theorem clipped (u unit q k : ℕ) (K : PolicyRow) (hq : q ≤ 28) (hk : 0 < k) 
     simp
   exact rfl
 
-#print axioms clipped

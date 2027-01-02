@@ -46,7 +46,5 @@ theorem compulsory (p : D → ℚ) (P c : ℚ) (cap : ∀ d, p d ≤ P) (pos : 0
   refine sum_le_sum fun xs _ => mul_le_mul_of_nonneg_left ?_ (nn xs)
   exact prod_le_prod (fun _ _ => le_max_right _ _) (fun i _ => net_le (cap _) c i.val)
 
-#print axioms compulsory
-#print axioms law_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival

@@ -105,11 +105,5 @@ theorem unroundedJoint (data : ∀ (k : Fin 3) (i : Fin 28), 4 ≤ i.val+1 →
       exact unroundedPair k i lo S cert) (exactTotal price)
   linarith only [bound]
 
-#print axioms unroundedPair
-#print axioms headroom
-#print axioms exactTotal
-#print axioms unroundedJoint
-#print axioms physicalPair
-#print axioms physicalJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

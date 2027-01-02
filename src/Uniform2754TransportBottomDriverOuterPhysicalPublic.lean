@@ -46,7 +46,6 @@ set_option maxRecDepth 950
 variable (g : _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 set_option maxHeartbeats 500000
 
-
 variable (G : FibTab → _root_.Uniform2754.Compiler.History z.sz → Query → Option _root_.Alias29.Digest.Answer → BitVec 256)
 def direct (i : FibTab) := ((z.substitute (G i)).machine (Q-2) U).driver U Q d
 theorem public_direct (hp : respects z G) : PublicPlayer (direct z Q U d G) := by
@@ -58,7 +57,6 @@ theorem respects_sampled : respects z (sampled z) := by
   exact take_eq _ i j s l h y (z.fallback.digest es k y) he
 theorem public_sample : PublicPlayer (direct z Q U d (sampled z)) :=
   public_direct z Q U d (sampled z) (respects_sampled z)
-#print axioms public_sample
 
 end Fresh
 end

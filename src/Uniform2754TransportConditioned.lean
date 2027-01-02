@@ -38,6 +38,5 @@ theorem conditional_count (B : Finset Table) (hb : B.Nonempty)
   exact
     (w.history_law base T d g again fs (x:=x) hx).1
 
-#print axioms conditional_count
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

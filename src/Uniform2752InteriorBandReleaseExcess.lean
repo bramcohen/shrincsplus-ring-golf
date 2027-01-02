@@ -42,5 +42,4 @@ theorem edge_cap {x y : Site} (before : x.role.date < y.role.date)
   rw [zero]
   exact add_nonneg zero_le_one (excess_nonneg _ _)
 
-#print axioms edge_cap
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

@@ -32,7 +32,5 @@ theorem integrated {f : Kernel}
   obtain ⟨place,menu,cert⟩ := data k (i.val+1) lo i.isLt
   exact ⟨physicalSource k _ lo i.isLt place menu,cert⟩
 
-#print axioms completeAtLoad
-#print axioms integrated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

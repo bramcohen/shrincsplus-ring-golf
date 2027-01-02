@@ -48,7 +48,6 @@ theorem sweepTotal (hj : j<44) (n : ℕ) :
   rw [sweepRate _ _ _ _ (by decide),e,totalCharge _ _ _ hj,routeFee,guardPrice,rest]
   simp [Masks.ind,paid]
 
-#print axioms sweepTotal
 end Debt
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

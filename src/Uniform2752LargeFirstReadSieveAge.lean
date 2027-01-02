@@ -45,7 +45,6 @@ theorem by_age (q : ℕ) (d : Menu) (r col h : ℕ) (valid : Supported d (min q 
   obtain ⟨mem,rfl⟩ := mem_filter.mp hp
   exact pay p mem
 
-#print axioms by_age
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

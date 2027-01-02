@@ -34,7 +34,6 @@ theorem ordinaryUpper (p : Ticket → ℚ) (w : ∀ r,Offered j k r n (p r)) :
   rw [occurrenceCost,avgTimes,Paired.swapAvg]
   exact mul_le_mul_of_nonneg_left (avgMono fun x => localUpper (w x)) (Load.capPos k)
 
-#print axioms ordinaryUpper
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

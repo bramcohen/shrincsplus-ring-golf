@@ -25,8 +25,6 @@ theorem runRank_le {q : ℕ} {t : Timeline} {c : Change} (fit : room q t)
   rw [card_univ,card_univ,Fintype.card_fin,Fintype.card_fin]
   exact (Nat.add_le_add_left (Nat.sub_le ..) _).trans (fit a.1)
 
-#print axioms runRank_le
-#print axioms firstRank_le
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

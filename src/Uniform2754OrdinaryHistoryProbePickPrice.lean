@@ -51,7 +51,6 @@ theorem orderedTree (n h k : ℕ) (S V : Finset H) (s : H → ℕ) :
         all_goals rfl
       simp only [if_neg enough,stopTip]
 
-#print axioms orderedTree
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

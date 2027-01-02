@@ -52,7 +52,6 @@ theorem signed (n : ℕ) (f : SetOfPaths → ℚ) :
     exact ⟨by rintro ⟨x,hx,rfl⟩;exact selected hx,existsTree⟩
   rw [←h,sum_image (fun _ hx _ hy e => unique hx hy e)]
   simp_rw [pathCount]
-#print axioms signed
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

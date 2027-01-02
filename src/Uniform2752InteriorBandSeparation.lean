@@ -47,6 +47,4 @@ theorem thirteen_pair : ∀ x ∈ donors, ∀ y ∈ donors, mid x → mid y →
 theorem thirteen_rest : ∀ x ∈ donors, 2 ≤ x.1.val → x ≠ (2,1) → x ≠ (2,3) →
     apart 13 (2,1) x ∨ apart 13 (2,3) x := by decide +kernel
 
-#print axioms conflict
-#print axioms thirteen_rest
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

@@ -31,7 +31,5 @@ theorem nonnegative : 0 ≤ P.rankCoeff Q k n h M := by
   intro b _
   exact mul_nonneg (mul_nonneg (mul_nonneg (prod_nonneg fun _ _ => P.ok _)
     (prod_nonneg fun _ _ => Q.ok _)) (indPos _)) (indPos _)
-#print axioms exactRank
-#print axioms nonnegative
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

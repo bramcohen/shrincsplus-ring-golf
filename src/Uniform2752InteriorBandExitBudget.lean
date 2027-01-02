@@ -63,5 +63,4 @@ theorem exit_allowance (I : Inputs) (k : Fin 3) (width : I.u = 16 ↔ k = 0)
   rw [sum_eq_zero (fun l _ => Classical.byContradiction fun h => lo (active l h).1)]
   positivity
 
-#print axioms exit_allowance
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

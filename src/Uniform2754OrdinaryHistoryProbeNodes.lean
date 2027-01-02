@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 def discountPoint (i : Fin 9) : ℚ :=
   (![17780,91324,214309,371933,545187,713176,855634,955367,1000000] i : ℚ)/1000000
 def shareWeight (i : Fin 9) : ℚ :=
@@ -23,7 +22,5 @@ theorem nodeBound : ∀ i : Fin 28,reciprocalHits i.val ≤ shareApprox i.val �
 theorem nodePos : ∀ i : Fin 9,0 ≤ shareWeight i ∧ 0 ≤ discountPoint i ∧ discountPoint i ≤ 1 := by
   decide +kernel
 
-#print axioms nodeBound
-#print axioms nodePos
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

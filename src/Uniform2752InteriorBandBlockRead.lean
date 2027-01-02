@@ -54,6 +54,4 @@ theorem change_block (e : ℕ) :
       B.flags.flatMap (fun fi => atChange e fi.f (flagResult den front st B fi).2) :=
   change_fold (flagResult den front st B) ([],[]) B.flags e
 
-#print axioms plain_block
-#print axioms change_block
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

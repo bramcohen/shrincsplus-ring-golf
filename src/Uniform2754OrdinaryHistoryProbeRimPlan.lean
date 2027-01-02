@@ -66,7 +66,6 @@ theorem tagEq (w : Path) (X : ℕ → Leaves) (B : Finset Probe)
   induction n generalizing t U with
   | zero => rfl
   | succ n ih => simp only [compile,tags,mask,ih,flags]
-#print axioms tagEq
 end Rim
 end Seam
 end

@@ -51,6 +51,5 @@ theorem flag {V : QFlags} {Z : QChanges} (a : flags V) (b : pending Z)
   · exact plain
   exact ex p h
 
-#print axioms flag
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Positive

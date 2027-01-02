@@ -21,8 +21,6 @@ variable {S R : Finset Probe} {U : Span} {X : Leaves}
 
 variable {u : StampKey w}
 
-
-
 def sumBy {A : Type} [DecidableEq A] (S : Finset Probe) (f : Finset Probe → A) (g : A → ℚ) :=
   ∑ a ∈ S.powerset.image f,
     (∑ d ∈ S.powerset with f d = a,(-1:ℚ)^d.card) * g a
@@ -59,7 +57,6 @@ theorem pairs (w : Path) (S : Finset Probe) (g : Key → ℚ) :
   rw [cut w (mem_powerset.mp hY) (mem_powerset.mp hZ)]
   rfl
 
-#print axioms pairs
 end Rim
 end Seam
 end

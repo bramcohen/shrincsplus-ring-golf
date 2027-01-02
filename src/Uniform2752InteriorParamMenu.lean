@@ -66,8 +66,5 @@ theorem ticketJoint {f : Kernel}
   obtain ⟨rate,ok⟩ := checks k q lo hi
   exact ⟨placement k,menuAt q rate,ok⟩
 
-#print axioms loopLegal
-#print axioms menuExact
-#print axioms ticketJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

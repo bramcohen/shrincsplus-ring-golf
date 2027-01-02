@@ -56,7 +56,6 @@ theorem ordinary_prod {A : Finset (ℕ × ℕ)} (sub : A ⊆ B)
   obtain ⟨i,hi,rfl⟩ := paid_of_mem hv
   exact bound i hi
 
-#print axioms ordinary_prod
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

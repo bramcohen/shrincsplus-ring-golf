@@ -68,9 +68,6 @@ theorem guardBound (e : firstContact k B r x v) (l : B≤44)
     exact z ▸ pairStep _ _
   change step ((Event.path k x).site 44) _=step ((Event.path k r).site 44) _ at z
   exact z ▸ pairStep _ _
-#print axioms pairBound
-#print axioms directBound
-#print axioms guardBound
 end AnyCut
 end Suffix
 namespace Suffix
@@ -150,8 +147,6 @@ theorem targetTracks (k : Fin 3) (x : Ticket) (l : B≤46) :
     tracks k ((Event.path k x).site B) B (origin (readBits x B (46-B))) x := by
   obtain ⟨a,b⟩ := readBitsOk x B (46-B)
   exact ⟨by dsimp only [origin];omega,FrameOf.zeroSite _,b⟩
-#print axioms tracks.pos
-#print axioms targetTracks
 end AnyCut
 end Suffix
 end

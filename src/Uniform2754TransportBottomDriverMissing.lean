@@ -80,6 +80,5 @@ theorem first_eq (r : Read Half) :
     cases w.missing a u released (.child p i false) l <;> rfl
   | _ => rfl
 
-#print axioms first_eq
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

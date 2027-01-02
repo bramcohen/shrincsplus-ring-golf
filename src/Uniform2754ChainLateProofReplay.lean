@@ -44,6 +44,5 @@ theorem replayAll (hj : j < 44) (s : ∀ i, Exit k x b a owner i)
     change Pair ((Event.path k (y (p z))).site (t.val+1)) _
     rw [fr.1 _ (by omega)]
     exact obs.2 z
-#print axioms replayAll
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -67,7 +67,5 @@ theorem output_step (ret : Retained w a u T draw) (hr : Forward r)
     exact (pin_alias a e.choose h.1 (Option.some.inj hit).symm).symm
   exact Or.inl hit
 
-#print axioms output_step
-#print axioms raw_bound
 end
 end Uniform2754.Compiler

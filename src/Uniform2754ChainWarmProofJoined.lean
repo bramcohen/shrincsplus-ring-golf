@@ -11,12 +11,7 @@ noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 14000
 
-
 open Polynomial
-
-
-
-
 
 namespace MenuDP
 namespace BatchMenu
@@ -68,5 +63,3 @@ theorem finalMenu (q h : ℕ) (m : Mask) (big : Bool) (n s j : ℕ)
   rw [←backCorrect] at fit ⊢
   exact Head.cap _ _ _ _ _ _ _ hj fit
 
-#print axioms initialMenu
-#print axioms finalMenu

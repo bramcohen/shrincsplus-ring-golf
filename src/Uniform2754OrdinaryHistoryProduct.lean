@@ -70,7 +70,5 @@ theorem groupSeries (a : H → A) (L : A → Series8) :
   intro j hj
   rw [(mem_filter.mp hj).2]
 
-#print axioms productFee
-#print axioms groupSeries
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

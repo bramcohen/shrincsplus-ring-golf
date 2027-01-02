@@ -42,15 +42,11 @@ theorem evalL_part (B : Nat) (hB : 0 < B) :
       rw [evalL, Nat.pow_succ', ← Nat.div_div_eq_div_mul, hdiv, ih m hcs]
       simp
 
-#print axioms evalL_part
-
 theorem part_evalL (cs : List Nat) (m : Nat) (h : ∀ c ∈ cs, c < 2 ^ 1024) :
     part 1024 (evalL (2 ^ 1024) cs) m = cs.getD m 0 := by
   unfold part
   rw [Nat.shiftRight_eq_div_pow, Nat.pow_mul]
   exact evalL_part (2 ^ 1024) (Nat.two_pow_pos 1024) cs m h
-
-#print axioms part_evalL
 
 theorem evalL_mono (B : Nat) :
     ∀ (cs ds : List Nat), (∀ i, cs.getD i 0 ≤ ds.getD i 0) → evalL B cs ≤ evalL B ds
@@ -69,7 +65,5 @@ theorem evalL_mono (B : Nat) :
     have ih := evalL_mono B cs ds ht
     simp only [evalL]
     exact Nat.add_le_add hcd (Nat.mul_le_mul (Nat.le_refl _) ih)
-
-#print axioms evalL_mono
 
 end WarmCore.Bits

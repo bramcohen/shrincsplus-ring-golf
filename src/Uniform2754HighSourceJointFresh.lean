@@ -67,6 +67,5 @@ theorem refresh (P Q : Bucket n → Prop)
   rintro ⟨x,y⟩ _
   change Masks.ind ((P (renew R x y) ∧ Q (renew R x y)) ∧ True) = Masks.ind (P x ∧ Q y)
   rw [and_true,past (renew R x y) x (fun i => before (R i) (x i) (y i)),future (renew R x y) y (fun i => beyond (R i) (x i) (y i))]
-#print axioms refresh
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

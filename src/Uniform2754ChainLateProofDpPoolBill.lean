@@ -43,6 +43,4 @@ theorem Fits.pair (fit : Fits j t coarse h a S E) (other : Fits j t coarse h c T
   rw [erased l hl] at second
   exact second
 
-#print axioms Fits.direct
-#print axioms Fits.pair
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

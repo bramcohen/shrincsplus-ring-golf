@@ -56,6 +56,5 @@ theorem lastPairOfGuard (b : Bucket n) (e : Guard (Event.terminal k ∘ b) (Even
   rcases p with w|⟨w,_⟩
   · simp only [End.leaf,End.sib,Function.comp_apply] at w <;> rw [←w] <;> exact pairStep _ _
   simp only [End.leaf,End.sib,Function.comp_apply] at w <;> rw [←w] <;> exact pairStep _ _
-#print axioms lastPairOfGuard
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

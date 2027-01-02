@@ -91,7 +91,6 @@ theorem q (b c : Bool) (i : Quarter) (n : ℕ)
     rw [qkey,qkey] at hd
     exact hd
 
-
 theorem hkey (b : Bool) (p : Half) (d : Fin 7) :
     key T base (everywhere.read (.h j b d p)) =
       (⟨(Wire.unary j.1 0 (everywhere.hu j b) d
@@ -162,7 +161,6 @@ theorem top (p : Half × Half) (n : ℕ) {s : State} (vs : s.Valid)
     (Wire.Root.mk j.1 j.2 (encode (fallback T base (.top j.1 j.2 false) p.1))
     (encode (fallback T base (.top j.1 j.2 true) p.2))).packet
   simp only [heq,hl,hr]
-
 
 def Closed (s : State) : Prop := ∀ n, Consistent T U base ((Full j s).take n) →
     Stable T U base ((Full j s).take n)
@@ -246,7 +244,6 @@ theorem physical (f : Visit w) (hf : f.stopped T base ∈ s.loss)
   have same : Stable T U base (f.prefixReads T base) := cl _ c
   intro r hr
   exact ⟨same r hr,by rw [same r hr];exact c r hr⟩
-#print axioms physical
 end Inputs
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

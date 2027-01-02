@@ -78,8 +78,5 @@ theorem casesCost (n : ℕ) (A : Occurrence) {α : Type} (s : Ticket → Finset 
   rw [targetCost]
   apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
   exact avgMono (fun x => bucketUnion _ (s x) (B x) (C x) (cover x) (each x))
-#print axioms chooseWhole
-#print axioms choosePartial
-#print axioms casesCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

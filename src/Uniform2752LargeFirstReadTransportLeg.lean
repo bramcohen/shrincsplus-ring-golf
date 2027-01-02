@@ -53,9 +53,6 @@ theorem outer_delta (d : Leg) (g : Bool) (n : ℕ) (lag : d.lag = n-1)
   cases g <;> simp only [Bool.false_eq_true,if_false,if_true] at lo <;>
     interval_cases n <;> norm_num [outerRate]
 
-#print axioms scaled_delta
-#print axioms direct_delta
-#print axioms outer_delta
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

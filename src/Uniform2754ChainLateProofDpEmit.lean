@@ -56,8 +56,5 @@ theorem branch_close {S V : Finset (Fin n)} (close : t%4 = 3 ∨ t = j)
   dsimp only
   rw [if_pos close,size,pays _ _ (result_all rfl sub agree up)]
 
-#print axioms emit_labeled
-#print axioms branch_inside
-#print axioms branch_close
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

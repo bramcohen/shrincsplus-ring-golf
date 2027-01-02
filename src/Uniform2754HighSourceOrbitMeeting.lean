@@ -53,7 +53,5 @@ theorem paired :
       (blend k i y u C (bookedSide x k i hi y u C A true)) := by
   funext a d s e g j b
   exact (both (clock s i hi) x (fun r => A r a d s e g j b)).symm
-#print axioms paired
-#print axioms pinMatch
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.Twin

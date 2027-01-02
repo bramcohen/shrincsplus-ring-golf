@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance poolSilentProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} (rho : Ranks J) (w : Path) (d : Rim.Draw J)
 variable {B : Finset Probe} {t u : ℕ} {L : List Rim.Label}
@@ -66,7 +65,6 @@ theorem quietStep (guard : ∀ q ∈ B,∀ i,Rim.future i q)
   have m : t < i := (mem_Icc.mp h).1
   cases k : p.1 <;> by_cases y : rho.goal t ≤ rho.helper d.2 t <;>
     simp [safeSplit rho w d lo hi,k,y,m.le,m.ne']
-#print axioms quietStep
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

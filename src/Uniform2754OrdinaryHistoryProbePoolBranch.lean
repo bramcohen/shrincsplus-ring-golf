@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 def pack (b : Bool) (x : Leaves) : RimArithmetic.Branch :=
   ⟨(wire x).1,reach x b,reach x (!b),blocked x⟩
 
@@ -65,7 +64,6 @@ theorem shootPack (b : Bool) (n : ℕ) :
     rw [shoot,packFork,h,padPack]
     rw [min_eq_left (by omega)]
     simp [RimArithmetic.join]
-#print axioms shootPack
 def suffixWord (b : Bool) : ℕ → List Bool
   | 0 => []
   | n+1 => b :: List.replicate n (!b)
@@ -109,7 +107,6 @@ theorem graftMember (b : Bool) (r : ℕ) {x : Leaves} {n : ℕ}
   | succ n ih =>
     obtain ⟨x,hx,y,hy,rfl⟩ := splitAll h
     exact forkMember false (ih hx) (ih hy)
-#print axioms graftMember
 theorem padPaths (n : ℕ) : Seam.Tree.paths (pad n)=∅ := by
   induction n with
   | zero => rfl
@@ -142,7 +139,6 @@ theorem graftPaths (b : Bool) (r : ℕ) (x : Leaves) :
   induction x with
   | leaf u => cases u <;> simp [graft,Seam.Tree.paths,padPaths,shootPaths]
   | node x y a c => simp only [graft,Seam.Tree.paths,Seam.Tree.extend,a,c,image_union,mapBranch]
-#print axioms graftPaths
 theorem graftFork (b : Bool) (r : ℕ) (x y : Leaves) :
     graft b r (fork b x y)=fork b (graft b r x) (graft b r y) := by
   cases b <;> rfl
@@ -179,7 +175,6 @@ theorem treeEq (b : Bool) (r n : ℕ) (g : RimArithmetic.Branch → ℤ) :
     apply sum_congr rfl
     intro y _
     rw [graftFork,packFork,forkCount,pow_add,mul_assoc]
-#print axioms treeEq
 def cut (U : Rim.Span) : RimArithmetic.Cut := (U false,U true)
 
 theorem cue (b : Bool) (U : Rim.Span) (x : Leaves)
@@ -207,7 +202,6 @@ theorem directed (b : Bool) (H : ℕ) (U : Rim.Span)
   apply sum_congr rfl
   intro x _
   exact congrArg (fun a => (-1:ℤ)^Seam.Tree.count x * a) (cue b U _ g)
-#print axioms directed
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -56,7 +56,5 @@ theorem exchange_run (T : Table) (d : Driver K A) (n : ℕ) (cur : Cursor K A) :
   rw [preserved hg]
   exact w.rebase_drive _ _ _ _ _ _
 
-#print axioms exchange_run
-#print axioms earlier_row
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

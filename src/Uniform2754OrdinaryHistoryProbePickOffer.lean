@@ -67,7 +67,6 @@ theorem averagedReplay (nn : ∀ m g r,0 ≤ V m g r)
   exact y.trans (mul_le_mul_of_nonneg_left (Cut.combineRoot
     (Wide.History2754.table u 7 (Wide.History2754.Witness.maskedExit u d V)) (by decide)) (Load.capPos _))
 
-#print axioms averagedReplay
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

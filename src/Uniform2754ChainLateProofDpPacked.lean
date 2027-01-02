@@ -65,5 +65,4 @@ theorem spec (p : Profile) (i : ℕ) (hi : i ≤ 28) (d : ℕ) :
       push_cast
       ring
 
-#print axioms spec
 end Uniform2754.ProfileFit.Packed

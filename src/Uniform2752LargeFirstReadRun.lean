@@ -69,8 +69,5 @@ theorem Reading.directions {p' : Path} (r : Reading p w s a d) (r' : Reading p' 
   have right := (cut_iff _ _ r.bits.1 r.bits.2.1).mp r'.bits j mem
   simpa only [window,j,Nat.add_sub_of_le (show s ≤ i by omega)] using left.trans right.symm
 
-#print axioms Reading.at_site
-#print axioms Reading.release
-#print axioms Reading.directions
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

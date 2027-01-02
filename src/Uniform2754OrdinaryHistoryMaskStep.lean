@@ -7,7 +7,6 @@ set_option maxHeartbeats 2350000
 set_option maxRecDepth 18000
 variable {H : Type} [Fintype H] [DecidableEq H] {q z : ℕ} {w : Path}
 
-
 variable {X : Type} {u : ℕ} {p : X → Path} {key : X → Fin u}
 theorem maskStep [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (b : Fin 11)
     (m t : Paired.Mask) (mark : Marks H) (ok : Paired.safe mark)
@@ -44,6 +43,5 @@ theorem maskStep [DecidableEq X] (hu : Width u) (hw : (w.site 0).val < u) (b : F
     exact le_rfl
   exact mul_nonneg (nonnegAvg _) (lo _)
 
-#print axioms maskStep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

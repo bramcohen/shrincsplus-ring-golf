@@ -23,7 +23,6 @@ set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 open Wide.History2754.Draws
 
-
 namespace Forward.Fast
 open Machine (State)
 open RootRates (possibilities numeratorAt prior node routed)
@@ -135,4 +134,3 @@ theorem joined {V : Prices} (safe : RoundedRates.Safe V (2^500)) (i : Fin 28) (K
   simp only [RoundedRates.terminalEq]
   rfl
 
-#print axioms joined

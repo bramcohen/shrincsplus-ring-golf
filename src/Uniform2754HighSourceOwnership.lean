@@ -49,7 +49,5 @@ theorem guardEnd (early : t.val<44)
   change Contacts.End.mk _ (Event.turn r 44) (Event.turn r 45) (Event.last r)=_
   rw [←p,futureBit e early (by decide),futureBit e (by omega : t.val<45) (by decide),l]
   rfl
-#print axioms laterRank
-#print axioms guardEnd
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

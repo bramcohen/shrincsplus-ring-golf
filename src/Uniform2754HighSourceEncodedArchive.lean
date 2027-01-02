@@ -100,8 +100,5 @@ theorem noLoss {x : Ledger} (choice : x=sparseTuned ∨ x=tuned)
   rcases choice with rfl|rfl
   · exact twoCovered
   exact threeCovered
-#print axioms twoCovered
-#print axioms threeCovered
-#print axioms noLoss
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

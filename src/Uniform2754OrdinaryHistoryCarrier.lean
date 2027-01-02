@@ -72,7 +72,5 @@ theorem chainFee (x : Chain A) {i : Fin 3} {q : ℚ} (h : Pays p s x.goal i q) :
     (fun l hl => loc l (x.sub i hl)) (x.land i)
   exact Partial.chain b (x.land i) x.tail x.good (x.follow i)
 
-#print axioms source
-#print axioms chainFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

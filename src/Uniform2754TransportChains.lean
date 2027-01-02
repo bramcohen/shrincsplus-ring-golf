@@ -78,6 +78,5 @@ theorem transformed_h (reads : w.Reads a u x U) (k : K) (b : Bool)
       simp [Nat.sub_add_cancel h]
     · rfl
 
-#print axioms transformed_h
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

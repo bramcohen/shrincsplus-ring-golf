@@ -117,6 +117,5 @@ theorem interleave {x : K × Coord → Label} {U : Table}
           · simpa only [move,Function.update_of_ne eq] using valid j
         · contradiction
 
-#print axioms interleave
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

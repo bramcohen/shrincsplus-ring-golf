@@ -7,7 +7,6 @@ open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open BandSites
 set_option autoImplicit false
 
-
 def Alternate (w y : ℤ) (d : ℕ) : Prop := alt 0 (size d) (y-size d*w)
 
 variable {w p y s x : ℤ} {rev : Bool} {d n : ℕ}
@@ -60,6 +59,4 @@ theorem marker (b : Bool) (lo : 0 ≤ x) (hi : x ≤ size n)
   unfold same at h ⊢
   omega
 
-#print axioms dest_bound
-#print axioms marker
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

@@ -79,7 +79,6 @@ theorem flat_bound (b : Table) (i : Fin n) :
   split
   · exact le_rfl
   exact Action.middlePair.ni
-#print axioms flat_bound
 end Services
 end Joint
 end Outer

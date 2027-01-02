@@ -28,7 +28,6 @@ theorem homogeneous {X : Type} (K : (X → ℚ) → ℚ)
   rw [←nat,←mul_assoc,rep]
   simp only [←mul_assoc,rep,nat]
 
-#print axioms homogeneous
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -35,7 +35,5 @@ theorem exit_live_of_test (b : Bool) (ok : exitTest k j r d b v l) :
   next hz => rw [if_pos (ok hz)]; exact one_ne_zero
   norm_num
 
-#print axioms near_site
-#print axioms exit_live_of_test
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

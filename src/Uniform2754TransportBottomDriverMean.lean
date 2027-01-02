@@ -53,6 +53,5 @@ theorem fiber_mean {D I C : Type} [DecidableEq (C → Answer)] [Fintype I] [Deci
   rw [← sum_div,div_le_iff₀ Fiber.pool_pos,sum_comm]
   refine le_trans (sum_le_sum price) ?_
   rw [sum_const,nsmul_eq_mul,mul_comm]
-#print axioms fiber_mean
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

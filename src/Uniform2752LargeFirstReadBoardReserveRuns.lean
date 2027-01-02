@@ -59,8 +59,6 @@ theorem reserve_run (fit : room q t)
       (Reads.runRank_le fit (p.runPoint k t r c x) u) rfl _ (cap u)
   exact (yes rfl).elim
 
-#print axioms reserve_decline
-#print axioms reserve_run
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

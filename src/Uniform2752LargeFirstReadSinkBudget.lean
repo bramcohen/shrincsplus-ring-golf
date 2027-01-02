@@ -40,7 +40,6 @@ theorem sink_budget (hc : timed c) (ok : passing j t M) (unit : (p.rates k).pric
     (toll_total p k j t M hc ok unit) _
     (sink_total r x (p.rates k).law _ P nn guard runs decline)
 
-#print axioms sink_budget
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

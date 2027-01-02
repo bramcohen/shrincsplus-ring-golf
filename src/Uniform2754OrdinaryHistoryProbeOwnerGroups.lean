@@ -57,7 +57,6 @@ theorem payoutJoin (h : Disjoint S T) (w : N → ℚ) (z : N → ℕ) (f : Eval)
   have e := h.mono (mem_powerset.mp hx) (mem_powerset.mp hy)
   rw [card_union_of_disjoint e,prod_union e,sum_union e,mul_assoc]
 
-#print axioms payoutJoin
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

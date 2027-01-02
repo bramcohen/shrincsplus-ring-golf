@@ -40,7 +40,6 @@ theorem pendingNoDirect {w y : Path} {t : ℕ} {b : Bool}
   rw [pairFixed ne pair,Path.follows,e,Sibling] at loc
   exact loc.elim (pendingAway _ _ _) (pendingOther _ _ _)
 
-#print axioms pendingNoDirect
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

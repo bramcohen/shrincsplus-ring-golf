@@ -37,8 +37,6 @@ theorem faceFee (hr : 1 ≤ r) (lo : -4 ≤ d) (hi : d ≤ 4) (h : face k x y j 
   rw [factorAt hr e lo hi h]
   interval_cases d <;> norm_num [priorFee,releaseFee] at *
 
-#print axioms faceOffset
-#print axioms faceFee
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

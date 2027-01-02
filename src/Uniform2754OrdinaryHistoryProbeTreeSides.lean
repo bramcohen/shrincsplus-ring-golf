@@ -59,7 +59,6 @@ theorem reaches (x : Leaves) (r : Bool) (d : ℕ) :
     cases r with
     | false => exact step x ix
     | true => exact step y iy
-#print axioms reaches
 end Seam.Tree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

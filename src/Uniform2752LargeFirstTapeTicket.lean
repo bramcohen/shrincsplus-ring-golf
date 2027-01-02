@@ -43,8 +43,5 @@ theorem tape_ticket_dir (k : Fin 3) (seed : Ticket) (t : Tape45 (Event.width k))
 
 end Refresh
 
-#print axioms Refresh.tape_ticket_eq
-#print axioms Refresh.tape_ticket_site
-#print axioms Refresh.tape_ticket_dir
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

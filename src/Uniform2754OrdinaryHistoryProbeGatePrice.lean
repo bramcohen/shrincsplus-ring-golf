@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 namespace Separable
 variable {F : Ticket → ℚ} (L : Separable F) (k : Fin 3) (j : ℕ) (r : Ticket)
     (q : Probe) (T : Finset Probe)
@@ -41,7 +40,6 @@ theorem chargePivot (n : ℕ) (hq : q ∈ T) :
       (n+1:ℚ)*L.charged k j r q T n reciprocalHits := by
   rw [pivotExact k j r F T q n hq,L.swapped]
 
-#print axioms chargePivot
 end Separable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -38,7 +38,6 @@ theorem satDirect (k : Fin 3) (i : Fin 28) (A : ℕ → Deck) (I : ℕ → Sat.P
   unfold Late.scale Load.commonPrice Load.common
   positivity
 
-#print axioms satDirect
 end Census
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered

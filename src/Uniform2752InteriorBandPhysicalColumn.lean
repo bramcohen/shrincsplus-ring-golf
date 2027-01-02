@@ -69,5 +69,4 @@ theorem Physical.column_bound (h : Physical t i b rev s w c) (date : b.role.date
   simp_rw [zero,sum_const_zero]
   exact mul_nonneg (sub_nonneg.mpr (one_le_pow₀ (by norm_num))) (mul_nonneg (rho_nonneg _) c0)
 
-#print axioms Physical.column_bound
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns

@@ -74,9 +74,6 @@ theorem rankGroups {unit d scale : ℕ} (P : Shelf) (u p k q : ℕ) (K : PolicyR
     (priceRound _ _ _ (by positivity) hi _ (fun j _ => nn _)).1
     (priceRound _ _ _ (by positivity) hi _ (fun j _ => nn _)).1
 
-#print axioms startGroups
-#print axioms rankGroups
-
 theorem Dominates.trans {α : Type} {x y z : SumAt α}
     (a : Dominates x y) (b : Dominates y z) : Dominates x z :=
   fun g nn => (a g nn).trans (b g nn)
@@ -112,4 +109,3 @@ theorem mixed {u q d scale unit : ℕ} (P : Shelf) (k p : ℕ) (K : PolicyRow)
   exact wildStep hp hi u k q p _ K M old
     (fun l hl n hn hk j hj => majorBound _ _ _ _ _ _ _ _ (rates l hl n hn hk j hj))
 
-#print axioms mixed

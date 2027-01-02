@@ -26,8 +26,6 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
-
 variable [DecidableEq N]
 abbrev Draw (J : Type) := PhysicalRanks.Column × J
 
@@ -54,7 +52,6 @@ theorem expected (r : ℚ) (w : Path) (k : ℕ) (e : Key) :
   intro d _
   rw [prod_mul_distrib,rateValue,←mul_assoc]
   rfl
-#print axioms expected
 end Rim
 end Seam
 end

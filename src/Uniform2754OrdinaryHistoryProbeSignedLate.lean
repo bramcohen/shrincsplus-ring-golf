@@ -52,7 +52,6 @@ theorem serveHit {a w : Path} {n t : ℕ} {u v : ℕ → ℕ} {ys : List Bool}
   right
   rw [show 36+n=i by omega]
   exact ⟨by omega,e⟩
-#print axioms serveHit
 end Seam
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

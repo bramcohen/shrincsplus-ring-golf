@@ -87,11 +87,5 @@ theorem zero_counts (live : tagWeight P k j t S K T δ D 0 r v M ≠ 0) :
     exact bad (raw_counts P k j xs t r M S K T v nz)
   exact live (by simp [tagWeight,zero])
 
-#print axioms namedTag_total
-#print axioms exit_total
-#print axioms exit_nonneg
-#print axioms exit_live
-#print axioms zero_nonneg
-#print axioms zero_counts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

@@ -50,6 +50,5 @@ theorem unionInput {p : X → Path} {w : Path} (L : I → Finset X) (W : I → B
   obtain ⟨i,hi,h⟩ := cover _ m
   exact ⟨i,hi,mem_filter.mpr ⟨mem_product.mpr ⟨h,v⟩,g⟩⟩
 
-#print axioms unionInput
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754.Witness.Repeated

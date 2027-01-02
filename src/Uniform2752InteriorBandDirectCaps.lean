@@ -89,5 +89,4 @@ theorem direct_sum (h : Minimal S) (sub : S ⊆ donors) (hit : ∀ x ∈ S, Hit 
   · exact twelve h sub hit
   exact thirteen h sub hit
 
-#print axioms direct_sum
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

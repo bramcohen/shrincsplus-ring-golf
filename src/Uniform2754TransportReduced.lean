@@ -60,7 +60,6 @@ theorem probability (a : K → Answer) (n : ℕ) (s : S) :
   intro k hk
   simp only [if_pos hk,mass,Answer,Fintype.card_fin,Nat.cast_pow,Nat.cast_ofNat]
 
-#print axioms probability
 end Reduced
 end
 end Uniform2754.Menu.Transport

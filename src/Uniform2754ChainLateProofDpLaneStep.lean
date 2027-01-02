@@ -52,6 +52,5 @@ theorem lane_step_le (p : Pools j t h P E coarse)
   · exact mul_nonneg (hp _ _ _ _) (nn _)
   · exact nn _
 
-#print axioms lane_step_le
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

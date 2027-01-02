@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open RimArithmetic (Cut GuardRank guardRanks turns)
 open PhysicalRanks (Column Rank)
 
@@ -62,7 +61,6 @@ theorem columnSum {A : Type} [AddCommMonoid A] (f : PhysicalRanks.Column → A)
   apply List.map_congr_left
   intro q _
   rw [add_comm]
-#print axioms columnSum
 open RimArithmetic (Cut GuardRank passed hits)
 local instance poolMaskProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 
@@ -102,8 +100,6 @@ theorem maskPass {a w : End} {p : Cut} {g q : GuardRank} (hg : HasRank w g)
     <;> grind
   rw [e]
   simp [Fin.forall_fin_succ,taken,Masks.supplies]
-#print axioms signedMask
-#print axioms maskPass
 theorem wordProfile (i : PhysicalRanks.Key) (x : Site) (a b : Bool) :
     HasRank ⟨x,a,b,PhysicalRanks.word i⟩ (profile i) := by
   refine ⟨rfl,rfl,?_⟩
@@ -149,7 +145,6 @@ theorem centerBaseEq {w : End} {g : GuardRank} (hg : HasRank w g) (m : ℕ) :
     split <;> rfl
   rw [centerBase,columnSum _ _ h]
   simp only [RimArithmetic.avoid,stop,RimArithmetic.passed,smul_eq_mul]
-#print axioms centerBaseEq
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

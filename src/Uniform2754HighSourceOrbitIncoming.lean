@@ -48,7 +48,5 @@ theorem rowPay (pp : ∀ i,0≤p i) (x : Bucket 3) (a d : ℕ) (m : a+d ≤ u.to
   exact (feeBound u.floorAge (fun shape => C a d shape e) x hs).trans
     (single_le_sum (fun z _ => feeNN u.floorAge (fun shape => C a d shape z) x)
       (List.mem_toFinset.mpr he))
-#print axioms balance
-#print axioms rowPay
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

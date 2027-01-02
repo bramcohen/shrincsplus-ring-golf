@@ -71,7 +71,6 @@ theorem countEq (n r : ℕ) (A : WordMask) :
   unfold laneMiss laneMass
   rw [←sum_mul,←mul_sum]
   rw [one]
-#print axioms countEq
 end RankLaw
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

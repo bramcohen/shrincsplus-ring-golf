@@ -45,7 +45,6 @@ theorem averagedUnused (k : Fin 3) (n : ℕ) (d : Fin 4) (V : Wide.History2754.W
   refine le_trans ?_ (single_le_sum (fun _ _ => sum_nonneg fun _ _ => Wide.History2754.Witness.verifiedNN ..) (mem_univ (redraw k 10 (redraw k 9 c (quadIso y)) (quadIso z))))
   exact sum_le_sum_of_subset_of_nonneg (subset_univ _) (fun _ _ _ => Wide.History2754.Witness.verifiedNN ..)
 
-#print axioms averagedUnused
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

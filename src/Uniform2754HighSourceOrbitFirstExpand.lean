@@ -66,6 +66,5 @@ theorem billExpand {q : ℚ} (hq : 1 ≤ q) (k : Fin 3) (P : Bucket n → Prop)
   by_cases e : P b
   · simpa [Masks.ind,e] using expand hq (guard b e)
   simp [Masks.ind,e]
-#print axioms billExpand
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

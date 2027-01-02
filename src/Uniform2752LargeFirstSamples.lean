@@ -116,7 +116,5 @@ theorem record_eval (k : Fin 3) (z : Fin 11) (r : Ticket) (a : Bucket q)
 
 end Rank
 
-#print axioms Rank.eval_eq
-#print axioms Rank.record_eval
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

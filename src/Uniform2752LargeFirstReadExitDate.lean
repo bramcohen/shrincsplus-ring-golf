@@ -36,7 +36,5 @@ theorem near_fixed (a : Fixed (nearChange w j d b)) :
   rw [eq] at hs
   contradiction
 
-#print axioms near_fixed
-#print axioms near_forced
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

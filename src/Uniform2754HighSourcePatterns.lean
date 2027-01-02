@@ -55,7 +55,5 @@ theorem bitsPrice (xs : List (Cover.Mark (Fin n))) :
     returnPrice xs=(1/2:ℚ)^extraBits xs := by
   rw [returnPrice,extraBits,←prod_pow_eq_pow_sum,repeatedSet,prod_filter]
   simp only [div_pow,one_pow]
-#print axioms recover
-#print axioms bitsPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

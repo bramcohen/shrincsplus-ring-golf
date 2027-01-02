@@ -67,7 +67,5 @@ theorem compareMoment (hW : ∀ q ∈ U,1 ≤ W q) (n : ℕ) (T V : Finset Probe
       (mul_nonneg (prod_nonneg fun q h => lo q (hV (mem_filter.mp h).1)) (probeSweepNN ..))
       (prod_nonneg fun q h => by split;exact lo q h;exact zero_le_one)
 
-#print axioms weightedEmpty
-#print axioms compareMoment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

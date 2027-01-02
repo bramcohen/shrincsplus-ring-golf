@@ -46,6 +46,5 @@ theorem list_bound {Y : Type} {m k : ℕ} (F : Finset Y) (cost : Y → ℚ)
   exact mul_le_mul_of_nonneg_left (mul_le_mul h l (assign_nonneg _ nn _ _)
     ((assign_nonneg _ nn _ _).trans h)) (c0 y hy)
 
-#print axioms list_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor

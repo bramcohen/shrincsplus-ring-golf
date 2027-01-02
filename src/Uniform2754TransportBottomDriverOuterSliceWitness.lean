@@ -42,7 +42,6 @@ theorem mass_le (m : Table → M) (f : Table → ℚ) (k : M)
   simp only [Law.ev,Model.amount,norm,same]
   rw [sum_comm]
   simp only [sum_div,mul_div_assoc,mul_sum]
-#print axioms mass_le
 theorem filter_eq {m : Table → M} {k : M} {z : Config}
     (bit : ∀ T, m T = k ↔ ∃ out, z.actual T z.fuel out) : z.good = fiber m k := by
   ext T
@@ -51,7 +50,6 @@ theorem filter_eq {m : Table → M} {k : M} {z : Config}
 
 theorem table_mean (m : Table → M) (f : Table → ℚ) :
     (counting Table).ev f = (weight m).ev (charge m f) := mask_mean m f
-#print axioms table_mean
 end Joint
 end Outer
 end

@@ -33,7 +33,5 @@ theorem first_value (hb : b < 11) (atB : p.blocks[10-b]? = some B)
         (index b c)) := by
   rw [responseAt,plain_vector hb atB nd hf,flagResult,first]
 
-#print axioms ordinary_value
-#print axioms first_value
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Inputs

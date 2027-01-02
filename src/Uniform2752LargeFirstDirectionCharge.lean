@@ -68,8 +68,5 @@ theorem direction_charge (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline) (r : 
   rw [mul_right_comm _ (p.shiftFactor k q t n),cancel_volume p k j t c]
 
 end Tariff
-#print axioms Rank.fixed_cancel
-#print axioms Tariff.cancel_volume
-#print axioms Tariff.direction_charge
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

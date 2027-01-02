@@ -72,7 +72,5 @@ theorem oneCap (hu : Width u) (h : domain 7 g) (hq : Fintype.card H ≤ 28)
   norm_num
   linarith
 
-#print axioms oneBound
-#print axioms oneCap
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

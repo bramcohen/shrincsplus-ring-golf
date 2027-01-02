@@ -38,6 +38,5 @@ theorem placeCost (t : Fin 46) (cut : ℕ) (out : Bool) (A : Bucket n → Prop)
     rw [←Equiv.sum_comp s]
   rw [bucketLift,eq]
   exact probMono (fun z h => law z.1 _ _ h (swapLaw t cut out (z.1 l) z.2))
-#print axioms placeCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

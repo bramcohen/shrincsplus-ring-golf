@@ -39,7 +39,5 @@ theorem limitedPooled (choose : Guide) (cut : ℕ) {z x y : ℚ} (hz : 1 ≤ z)
   rw [add_div]
   exact (limitedWhole _ (bucketComputedPrices choose) cut hz).trans (add_le_add new rest)
 
-#print axioms limitedWhole
-#print axioms limitedPooled
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

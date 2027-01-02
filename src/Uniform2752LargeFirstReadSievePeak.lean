@@ -43,6 +43,5 @@ theorem top_price (f : ℕ) (cell : Cell r m k N c i z a b) (fuel : k ≤ z+f)
       subst j
       exact le_of_not_ge go
 
-#print axioms top_price
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

@@ -141,7 +141,5 @@ theorem initial (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline)
 
 end Start
 
-#print axioms Start.subset_bound
-#print axioms Start.initial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

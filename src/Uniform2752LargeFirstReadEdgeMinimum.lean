@@ -27,8 +27,6 @@ theorem first_guard (w : Path) (j : ℕ) (v : Interval) (i x : ℕ) (hx : x ≤ 
   exact guard_placed_min w j (i+1) (leg b v) (first_placed w j i x hx)
     (show j+1+i = j+(i+1) by omega) dest (first_delta w j v i x nz).1
 
-#print axioms first_normal
-#print axioms first_guard
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

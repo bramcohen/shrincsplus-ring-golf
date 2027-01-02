@@ -40,7 +40,6 @@ theorem used (tot : ∑ j,v j=1) (w : Path) (lo : 36≤t) (hi : t<44)
   apply sum_congr rfl
   intro e _
   exact seamUse v ranks tot lo hi h e.val (by simp only [position];omega) rfl keep
-#print axioms used
 end Tree
 end Seam
 end

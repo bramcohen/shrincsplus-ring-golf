@@ -72,7 +72,5 @@ theorem built_contact {k : Fin 3} {q e j : ℕ} (P : Plan q) (b : Bool)
     (built_filters k p e A.x (A.changeAt j) true)
     (built_filters k p e A.x (A.changeAt j) false) contact
 
-#print axioms built_contact
-#print axioms Inputs.packed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

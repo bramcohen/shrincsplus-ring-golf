@@ -63,8 +63,5 @@ theorem apart_X (w : Path) (s i x : ℕ) (age : i ≤ 7) (bound : x ≤ 2^i) :
       if_false,if_true,zero_mul,one_mul] <;>
     intro hit <;> have := cancel_origin hit (by omega) (by omega) <;> omega
 
-#print axioms apart_D
-#print axioms apart_O
-#print axioms apart_X
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank

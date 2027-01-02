@@ -46,13 +46,11 @@ theorem finalIff (w : Path) (a : H → Path) (u : H → Vector11) (q : Vector11)
     exact Or.inr (Or.inr k)
   simp only [restoredEnd]
 
-#print axioms finalIff
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
-
 
 def unstrip (H : Type) : Strip H ≃ (H → Vector11) where
   toFun a j i := a i j
@@ -75,13 +73,11 @@ theorem finalDraw [Fintype H] [DecidableEq H] (w : Path) (a : H → Path) :
   change finalMean w a ((fun i j => u j i),q) = _
   simp only [finalMean,finalIff]
 
-#print axioms finalDraw
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
-
 
 open Pool
 theorem goalSame (p q : Vector11) (t : ℕ) (lo : 36 ≤ t) (hi : t < 44) :
@@ -120,13 +116,11 @@ theorem rankSumGoal (q : Vector11) (b : PhysicalRanks.Column)
   funext p
   exact congrArg Masks.ind (propext (chooseRank p q b a c u w))
 
-#print axioms rankSumGoal
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
-
 
 open Pool
 
@@ -167,7 +161,6 @@ theorem sameTarget (w : Path) (y z : List Bool) (b : PhysicalRanks.Column)
     rfl
   rw [e]
 
-#print axioms sameTarget
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

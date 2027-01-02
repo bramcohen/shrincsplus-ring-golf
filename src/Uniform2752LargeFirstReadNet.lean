@@ -65,8 +65,6 @@ theorem net_total :
       mul_div_mul_right _ _ pos.ne']
   ring
 
-#print axioms net_total
-#print axioms power_pos
 end Tariff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -110,4 +110,3 @@ theorem paid (D : Books) (u q e t : ℕ) (hu : Width u) (hq : q≤28)
   rw [show (binding D u q e t).u=u by rfl,age u n hu hn] at h
   exact h
 
-#print axioms paid

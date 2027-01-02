@@ -75,5 +75,4 @@ theorem update_masks (eq : t/4 = b) {test pad : ℕ}
         exact word_new eq m (fun h => out (mem_inter.mpr ⟨h,sub m⟩))
     · exact word_stable (disjoint_left.mpr fun _ u m => (mem_sdiff.mp u).2 (sub m))
 
-#print axioms update_masks
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

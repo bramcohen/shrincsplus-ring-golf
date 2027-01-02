@@ -14,7 +14,6 @@ variable {D E F N W : Type} [Fintype D] [Fintype E] [Fintype F] [Fintype N] [Fin
   [DecidableEq D] [DecidableEq E] [DecidableEq F] [DecidableEq N] [DecidableEq W]
   {U : Finset D} {B : Finset E} {r : ℕ}
 
-
 omit [DecidableEq D] [DecidableEq F] in
 theorem count (U : Finset D) (E F N W : Type) [Fintype E] [Fintype F] [Fintype W] [Fintype N]
     [DecidableEq E] [DecidableEq N] [DecidableEq W] (r : ℕ) :
@@ -38,7 +37,6 @@ theorem count (U : Finset D) (E F N W : Type) [Fintype E] [Fintype F] [Fintype W
   subst c
   rw [emitInj e]
 
-#print axioms count
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

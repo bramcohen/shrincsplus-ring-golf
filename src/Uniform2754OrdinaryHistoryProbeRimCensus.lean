@@ -26,7 +26,6 @@ variable {J : Type} [Fintype J] (v : J → ℚ) (ranks : Ranks J)
 
 variable {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N → J)
 
-
 def census (w : Path) (S : Finset Probe) := S.powerset.image (ticket w)
 
 def weight (w : Path) (S : Finset Probe) (e : Key) : ℚ :=
@@ -49,7 +48,6 @@ theorem reduce (tot : ∑ i,v i=1) (w : Path) (need : ∀ q ∈ S,required q) (k
   intro d hd
   rw [(mem_filter.mp hd).2]
 
-#print axioms reduce
 end Rim
 end Seam
 end

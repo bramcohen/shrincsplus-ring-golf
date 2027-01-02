@@ -39,7 +39,6 @@ theorem contractedPrice (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   rw [reduceDiff]
   refine le_trans (le_of_eq (sum_congr rfl fun t _ => ?_)) (cap k hk)
   rw [Tree.complete v (ranks t) (c t) (j t) j0 tot]
-#print axioms contractedPrice
 end Center
 end Seam
 end

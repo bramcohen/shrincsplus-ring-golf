@@ -68,8 +68,6 @@ theorem restrict_other (act : Action n) (i : Fin n) (off : i ∉ act.started) :
       (mem_filter.mpr ⟨mem_univ _,q,rfl,b,e.symm⟩)))
     rw [Action.restrict,Function.update_of_ne (ne _),Function.update_of_ne (ne _)]
 
-#print axioms restrict_stable
-#print axioms restrict_other
 end Ranked
 end StopCover
 end

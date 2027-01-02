@@ -34,6 +34,5 @@ theorem priceDeep (k : Fin 3) (n i : ℕ) (hi : i<44) :
   rw [targetCost]
   exact congrArg (fun f => Load.unitCap k * avg f)
     (funext fun x => (deepRule k n x i hi).pass.total)
-#print axioms priceDeep
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

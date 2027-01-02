@@ -62,8 +62,5 @@ theorem reserve (h : tableCost error ≤ 20998819/10^11) :
     smallBill deepRate ≤ 2823/10^6 := by
   linarith only [h,measured]
 
-#print axioms measured
-#print axioms scaled
-#print axioms reserve
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

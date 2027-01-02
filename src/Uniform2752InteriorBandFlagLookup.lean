@@ -48,5 +48,4 @@ theorem lookup_flags (fs : List FlagIn) (nd : (fs.map FlagIn.f).Nodup)
     rw [List.flatMap_cons,other_flag _ _ _ ne]
     exact change d v h
 
-#print axioms lookup_flags
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

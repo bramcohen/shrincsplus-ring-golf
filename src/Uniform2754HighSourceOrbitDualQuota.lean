@@ -72,6 +72,5 @@ theorem dual (hs : s+4 ≤ 36) (hq : Fintype.card I ≤ q) (v : Wave.valid q z)
     rcases mem_union.mp g with was|added
     · exact prev _ hb j was
     exact reservedLater (prior _ hb) (pos j (sub added))
-#print axioms dual
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.HighSourceQuota

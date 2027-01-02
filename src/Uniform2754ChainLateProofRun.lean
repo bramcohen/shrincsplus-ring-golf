@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def runStart (k : Fin 3) (x y : Ticket) (t : ℕ) :=
   ((range t).filter (fun u => ¬together k x y u)).sup Nat.succ
 
@@ -58,6 +57,5 @@ theorem sameRun {H G : Region n} {y : Bucket n}
   exact runStart_injective r r' z z'
     ((runStart_eq l u).symm.trans ((congrFun eq i).trans (runStart_eq l' u')))
 
-#print axioms sameRun
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

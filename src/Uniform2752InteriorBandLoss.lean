@@ -50,6 +50,5 @@ theorem loss :
   unfold ends
   split <;> simp
 
-#print axioms loss
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Grid

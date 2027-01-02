@@ -75,5 +75,4 @@ theorem pointMenus (s : Shape) (d : ℕ) (h : 10 ≤ d) (l : d ≤ 11) (p : ℤ)
       try have ur := conflict u r (by decide) (by decide)
       try have vr := conflict v r (by decide) (by decide)
       omega
-#print axioms pointMenus
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -48,6 +48,5 @@ theorem numericBound (k : Fin 3) {n i h : ℕ} (hn : 0<n) (hi : i<44) (short : h
   unfold collapsed
   apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
   exact (avgMono (countPatterns k n i h hi short)).trans_eq (avgConst _)
-#print axioms numericBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -44,6 +44,5 @@ theorem replay_law {x : K × Coord → Label}
   rw [part,Finset.mem_filter] at hu
   exact w.same_run T base p h s fallback hx hu.2
 
-#print axioms replay_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

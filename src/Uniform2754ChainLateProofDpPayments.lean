@@ -45,7 +45,6 @@ theorem mass_payments (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (hp : p ∈ g
   (budget k p hn hj hp).trans
     (mul_le_mul_of_nonneg_left (payments_le k p hn long hj) (Load.capPos _))
 
-#print axioms mass_payments
 end Ranked
 end StopCover
 end

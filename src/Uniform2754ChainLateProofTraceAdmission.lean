@@ -57,7 +57,6 @@ theorem terminal_flags (long : 12 ≤ j) (plan : admissibleStops k x y a r)
     · exact u12
     · exact le_rfl
 
-#print axioms terminal_flags
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

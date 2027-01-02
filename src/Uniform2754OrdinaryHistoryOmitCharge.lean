@@ -44,8 +44,5 @@ theorem error27 : tableCost (errorRate 27 3456) ≤ (1:ℚ)/19000/10^6 := by
   norm_num
   linarith [err27]
 
-#print axioms commonUpper
-#print axioms error26
-#print axioms error27
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

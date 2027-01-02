@@ -45,5 +45,4 @@ theorem owner_count {u w z : ℕ} (hw : w < u) (hz : z < 2049) (n : ℕ) :
   have := block_lt h hy
   omega
 
-#print axioms owner_count
 end Short2755.Primary.RootGame.Alias29.Contacts.Labels.Fresh

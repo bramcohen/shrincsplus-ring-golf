@@ -81,7 +81,5 @@ theorem factorBound (hu : Width u) (old : ∀ j,History p key w (Z j) b (M j) (g
     rw [if_pos (by simp)]
     exact (reserved hu (old j) l f).trans (by linarith)
 
-#print axioms factorBound
-#print axioms inflation
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

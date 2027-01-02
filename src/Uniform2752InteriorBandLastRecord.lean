@@ -35,5 +35,4 @@ def Records.sources (r : p.Records Λ)
       r.tail y ∈ p.terms t ∧ M.allowed t y) : p.Sources :=
   ⟨r.heads,r.tail,r.sub,r.inject,root⟩
 
-#print axioms Records.inject
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Plan

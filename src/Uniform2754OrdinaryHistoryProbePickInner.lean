@@ -52,7 +52,6 @@ theorem aheadWord (d : Paired.Mask) (g : Quad → Quad → (H → Path) → ℚ)
   letI : Nonempty Quad := ⟨quadIso.symm (fun _ => false)⟩
   simp only [realWord,aheadDuty _ _ hj,if_neg ok,mean2,avgConst]
 
-#print axioms aheadWord
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -56,8 +56,6 @@ theorem tick_mark (i : Fin n) :
     Meter.mark (gauge c ss U zeroLabel) (d i) (evaluated c ss U d f δ r H L i) ↔ mark z tt U d i := by
   obtain ⟨rel,e⟩ := eval_at c ss U d f δ r H z tt L route safe i
   rw [e,mark_observe,mark,nextAt,nextAt,route.targets]
-#print axioms tick_pay
-#print axioms tick_mark
 end Services
 end Joint
 end Outer

@@ -83,6 +83,5 @@ theorem gross_bound (w : Target) (t : Slot) (b : Site) (L : Layout ι) (S : Fins
     (mul_le_mul_of_nonneg_left (represented (site j hj) b) (price j hj).1).trans
       (mul_le_mul_of_nonneg_right (price j hj).2 (nonneg _ _ _ _))
 
-#print axioms gross_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

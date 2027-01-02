@@ -109,8 +109,5 @@ def toPrefix (g : D.Geometry b) : D.Prefix b where
     obtain ⟨l⟩ := g.site c ok y hy free f live
     exact D.localBudget g.den free l
 
-#print axioms recordBudget
-#print axioms localBudget
-#print axioms toPrefix
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Histories

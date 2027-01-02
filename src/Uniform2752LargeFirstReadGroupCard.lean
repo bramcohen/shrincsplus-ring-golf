@@ -58,7 +58,6 @@ theorem deduction_card (a : Fin ((t.arrivals z).val - must (compulsory c z))) :
   rw [earlier_union e _ _ _ dis early,before_image e extraAt (extra_inj z),
     card_image_of_injective _ (enter_inj z),card_univ,Fintype.card_fin]
 
-#print axioms deduction_card
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

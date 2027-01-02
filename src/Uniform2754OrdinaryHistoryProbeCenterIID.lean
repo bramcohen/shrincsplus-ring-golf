@@ -45,7 +45,6 @@ theorem iid (q : X → ℚ) (n : ℕ) (S : Finset B) :
     apply sum_congr rfl
     intro x _
     split <;> ring
-#print axioms iid
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

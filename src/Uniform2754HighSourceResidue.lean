@@ -41,6 +41,5 @@ theorem spareFollow (j : ℕ) (hj : j≤46) (a : Fin n) (h : a ∈ unused g f) :
   intro d hd
   rw [mem_singleton.mp hd]
   exact mem_filter.mpr ⟨mem_singleton_self _,hb.2⟩
-#print axioms spareFollow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

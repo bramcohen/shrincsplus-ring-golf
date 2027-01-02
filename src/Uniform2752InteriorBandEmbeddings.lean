@@ -76,7 +76,5 @@ theorem residual_eq (M : Model ι ρ) (a : ι → ℚ) (u : Fin l ≃ K) (v : Fi
   exact Fintype.prod_equiv u _ (fun y : K => M.reduced a y (f e y))
     (fun j => by rw [named])
 
-#print axioms residual_zero
-#print axioms residual_eq
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

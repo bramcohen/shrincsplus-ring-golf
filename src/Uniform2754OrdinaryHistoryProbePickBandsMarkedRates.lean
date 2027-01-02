@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 theorem majorCap {S : Finset H} {v : ℚ}
     (bound : ∀ j ∈ S,4096 * (g j).rate u b (high b (g j)) ≤ v) :
     major g u b S (unit S.card v) := by
@@ -62,7 +61,6 @@ theorem markedRates (hu : Width u) (h : Well b g) (a : ℕ) :
   refine majorCap fun j hj => ?_
   exact (edge j (mem_sdiff.mp hj).1).trans_eq (if_neg (mem_sdiff.mp hj).2)
 
-#print axioms markedRates
 end Cohorts
 end Seam.PhysicalSum.Bands
 namespace Seam.PhysicalSum.Bands
@@ -73,7 +71,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
-
 
 def dualScan (n p : ℕ) (f : ℕ → ℕ → ℚ) :=
   scan p (unit p 4) (fun t => scan (n-p) (unit (n-p) 2) (fun e => f (t+e) t))
@@ -129,7 +126,6 @@ theorem dualBound (hu : Width u) (h : Well b g) (a : ℕ)
       rw [inter,card_union_of_disjoint (sep.mono dx dy)] at p
       exact p
 
-#print axioms dualBound
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

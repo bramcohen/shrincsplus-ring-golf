@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 structure Separable (F : Ticket → ℚ) where
   row : Ticket → (i : Fin 11) → Fin (radix i.val) → ℚ
   split : ∀ a u,F (reticket a u) = ∏ i,row a i (u i)
@@ -63,8 +62,6 @@ def base (b : Bool) : Separable (emptyFee k j r b) :=
 def discount (q : Probe) (z : ℚ) : Separable (reduced k j r F q z) :=
   L.times (literal k j r q (fun p => if p then z else 1))
 
-#print axioms mean
-#print axioms discount
 end Separable
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

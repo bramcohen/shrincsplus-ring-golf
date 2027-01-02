@@ -44,5 +44,4 @@ theorem source_of_change {V : QFlags} {Z : QChanges} {fi : FlagIn} {d : ℕ} {v 
   obtain ⟨rfl,rfl⟩ := Prod.mk.inj e
   exact ⟨_,_,.localOp h,rfl⟩
 
-#print axioms source_of_change
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

@@ -40,8 +40,5 @@ theorem required_small {l : List ℕ} {u v : ℕ} (h : l.Perm (allMasks A u v)) 
   obtain ⟨⟨m,hm,e⟩,_⟩ := hi
   exact listed_bits h m hm i e
 
-#print axioms masks_small
-#print axioms failure_small
-#print axioms required_small
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

@@ -75,6 +75,4 @@ theorem recurrence (h : ℕ) (l r : ℤ) (n : ℕ) :
     refine sum_congr rfl fun j _ => ?_
     ring
   simp [e]
-#print axioms bounded
-#print axioms recurrence
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount

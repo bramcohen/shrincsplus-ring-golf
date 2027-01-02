@@ -35,4 +35,3 @@ theorem price {f : Shape} {v : Cube} (h : cubeOK f v)
   simp only [rowOK,List.all_eq_true,List.mem_range] at hk
   exact hk t (by omega)
 
-#print axioms price

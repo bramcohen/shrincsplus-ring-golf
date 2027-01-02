@@ -41,8 +41,6 @@ theorem freezePrimary {j : ℕ} {i : Fin 63} {k : Fin 3} {r : Ticket} {y : ℤ} 
     exact (releaseMark s l vis a).later (by omega)
   exact (releaseFresh vis m).later (by omega)
 
-#print axioms freeze
-#print axioms freezePrimary
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

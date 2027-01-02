@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
 def localValue (s : SampleIndex) (q : Vector11) (w : Path) (p : X → Path)
     (d : N → Rim.Draw Vector11) (x : N → X) (z : Fin n → Rest X) :=
@@ -48,8 +47,6 @@ theorem splitMass (e : N ⊕ Fin n ≃ H) (y : H → Rest X) :
   rw [←Equiv.prod_comp e (fun j => uniformRank (y j).2 / 1020),Fintype.prod_sum_type]
   rfl
 
-#print axioms localValueEq
-#print axioms splitMass
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

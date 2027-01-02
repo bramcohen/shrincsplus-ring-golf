@@ -46,6 +46,4 @@ theorem cut_keys (g : ℕ → ℕ → ℕ) (n : ℕ) (z : ℤ) (i : Fin 8) :
   have gt : ¬ x ≤ 2^i.val := by simp only [mem_range] at hx; omega
   simp [Uniform2752InteriorBandTransport.entry,gt]
 
-#print axioms integer_entry
-#print axioms cut_keys
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Columns.Fanout

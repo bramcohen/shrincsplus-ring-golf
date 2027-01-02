@@ -69,6 +69,5 @@ theorem replay_data (x : Owner m × Coord → Label)
   exact ⟨w.history_match b T U d h.run gu again fs (reads hu.1),
     w.history_selected b T U d h.run gu again fs (reads hu.1)⟩
 
-#print axioms replay_data
 end
 end Uniform2754.Compiler

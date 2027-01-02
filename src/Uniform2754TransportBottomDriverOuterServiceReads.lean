@@ -47,7 +47,6 @@ theorem portion_same {B : Type} (a : Owner m → Accepted) (u : Setup (Owner m) 
     · exact congrArg some (resolver_equal m a u v eq _ _ _)
     rfl
   rfl
-#print axioms portion_same
 end Services
 
 namespace Services
@@ -71,7 +70,6 @@ theorem tests_equal {B : Type} (a : Owner m → Accepted) (u : Setup (Owner m) A
   intro w
   unfold action
   rw [install_equal a u v eq]
-#print axioms tests_equal
 end Services
 end Joint
 end Outer

@@ -33,4 +33,3 @@ theorem rate0L3 : ∀ n j : Fin 5, 3+n.val ≤ 4 → j.val ≤ 3+n.val →
     majorant (A3 (Event.width 0)) 0 3 n.val j.val = tab 0 3 n.val j.val := by decide +kernel
 theorem rate0L4 : ∀ n j : Fin 5, 4+n.val ≤ 4 → j.val ≤ 4+n.val →
     majorant (A3 (Event.width 0)) 0 4 n.val j.val = tab 0 4 n.val j.val := by decide +kernel
-#print axioms rate0L4

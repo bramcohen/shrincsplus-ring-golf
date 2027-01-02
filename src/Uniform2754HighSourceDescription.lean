@@ -88,6 +88,5 @@ theorem sourceMoment (k : Fin 3) (i m j : ℕ) (x : Ticket) (H : Fin n → Ticke
   have pos : 0 ≤ sizeFactor m := by unfold sizeFactor;split <;> norm_num
   have nn : 0≤degreeScale k.val (i+1) := le_trans (by norm_num : (0:ℚ)≤1) (le_max_left ..)
   exact mul_nonneg (mul_nonneg (probNN _) pos) (prod_nonneg fun a _ => mul_nonneg (positive a) (by positivity))
-#print axioms sourceMoment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

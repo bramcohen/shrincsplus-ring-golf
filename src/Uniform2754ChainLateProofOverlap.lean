@@ -50,7 +50,5 @@ theorem stopsUpper (p : Profile) (y : Bucket n) (T : Finset (Fin n → ℕ))
   refine (sum_le_sum bound).trans ?_
   rw [←sum_image (matchInjection k hn hj x p y)]
   exact sum_le_sum_of_subset_of_nonneg (image_subset_iff.mpr eligible) (fun t ht _ => nn t ht)
-#print axioms stopsUpper
-#print axioms regroup
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

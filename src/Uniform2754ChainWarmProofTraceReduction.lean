@@ -87,4 +87,3 @@ theorem reduced {unit scale : ℕ} (i : Fin 28) (K : Local) (hp : 0 < unit) (hi 
     localCharge unit i (guarded i K) ≤ totalPrice i (endPrice unit scale i K) :=
   (receipts i K hp hi).bound hp h
 
-#print axioms reduced

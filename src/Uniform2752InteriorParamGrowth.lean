@@ -84,8 +84,5 @@ theorem guardGrowth {C : List H} (g : Contacts.Guard a b) (x : InjTuple 4 H)
   rw [len]
   exact (least _ mem).trans (List.toFinset_card_le _)
 
-#print axioms joinMask
-#print axioms leastScore
-#print axioms guardGrowth
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

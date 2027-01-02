@@ -73,8 +73,5 @@ theorem advanceCut (hu : Width u) (old : ∀ j,History p key w (Z j) b (M j) (g 
   apply le_trans (sum_le_sum (s:=univ) (fun d _ => h d))
   rw [sum_add_distrib,←mul_sum,needPower]
 
-#print axioms advanceCut
-#print axioms needPower
-#print axioms advance16
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

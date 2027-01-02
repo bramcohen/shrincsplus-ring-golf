@@ -41,6 +41,5 @@ theorem physicalFee {height : ℕ} {xs : List (Cover.Mark H)}
   have depth := Cover.levels e hh z mem
   rw [v,q,if_pos (show 11≤xs.length by omega),dd]
   decide
-#print axioms physicalFee
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

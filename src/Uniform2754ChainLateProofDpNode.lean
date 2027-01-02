@@ -72,7 +72,6 @@ theorem node_cover (hj : j < 44) (V : ℕ → Hist → ℚ) (nn : ∀ t h, 0 ≤
   · intro s
     simp [capacity,rootNode]
 
-#print axioms node_cover
 end Ranked
 end StopCover
 end

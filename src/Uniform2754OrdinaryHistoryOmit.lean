@@ -72,9 +72,5 @@ theorem errPos {k : ℕ} {z : ℚ} (hz : 1 ≤ z) : 0 ≤ err k z := by
 
 theorem err26 : err 26 1664 ≤ 15/10^51 := by norm_num [err]
 theorem err27 : err 27 3456 ≤ 61/10^55 := by norm_num [err]
-#print axioms unitRows
-#print axioms unitTotal
-#print axioms err26
-#print axioms err27
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

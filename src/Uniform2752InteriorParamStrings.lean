@@ -53,9 +53,5 @@ def alternatives {A : Type} [Fintype A] {X : A → Type} [∀ a, Fintype (X a)]
     rw [Fintype.sum_sigma]
     exact sum_le_sum fun a _ => (law a).bound
 
-#print axioms mandatoryLaw
-#print axioms ordinaryLaw
-#print axioms emptyLaw
-#print axioms alternatives
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival

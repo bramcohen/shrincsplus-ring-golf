@@ -220,8 +220,6 @@ theorem replay (stop other : State → Bool)
         · rename_i no
           simp only [if_neg no]
           exact e
-#print axioms replay
-#print axioms offer
 end Transfer
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

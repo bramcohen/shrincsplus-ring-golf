@@ -68,7 +68,6 @@ theorem inclusive (b : Table) (a : SignalEvents c ss Q sk oracle S f fee tag)
   unfold quiet at calm
   rw [not_not.mp calm,add_zero]
   exact hi.trans (le_add_of_nonneg_right nn)
-#print axioms inclusive
 end Services
 end Joint
 end Outer

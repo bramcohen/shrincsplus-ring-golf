@@ -35,6 +35,5 @@ theorem physicalThree {h : ℕ} (hh : h≤11) (lo : 2≤h) :
   refine (canonicalThree k i hi hh lo).trans_eq ?_
   apply congrArg (Load.unitCap k * ·)
   exact congrArg avg (funext fun target => fullCost k i hn hi target)
-#print axioms physicalThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

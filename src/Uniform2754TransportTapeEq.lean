@@ -39,6 +39,5 @@ theorem playback_same
       · simp
     exact fun a ha b hb => eq a (sub ha) b (sub hb)
 
-#print axioms playback_same
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

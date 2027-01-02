@@ -59,7 +59,6 @@ theorem isolate (w : Path) (lo : 36 ≤ t) (hi : t < 44)
       (∀ q ∈ V,q ∉ recorded w ranks S (some ⟨position w lo e,a⟩,j)) :=
     ⟨fun g q hq z => g q ((h q z).mpr hq) z,fun g q hq z => g q ((h q z).mp hq) z⟩
   simp only [k]
-#print axioms isolate
 end Tree
 end Seam
 end

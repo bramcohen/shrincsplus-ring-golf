@@ -46,7 +46,6 @@ theorem plainSum (g : H → Status) (u b : ℕ) (f : Fin 4 → Bool) (l : H → 
   intro i _
   exact congrArg F (funext fun x => (h x (i x)).symm)
 
-#print axioms plainSum
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

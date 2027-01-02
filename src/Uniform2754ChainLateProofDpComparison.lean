@@ -54,8 +54,6 @@ theorem mass_bound (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (gridmem : p ∈
   (mass_payments k p hn long hj gridmem).trans
     (mul_le_mul_of_nonneg_left (payments_bound k p coarse price hj hp cover) (Load.capPos _))
 
-#print axioms point_mono
-#print axioms mass_bound
 end Ranked
 end StopCover
 end

@@ -58,7 +58,6 @@ theorem compare
   apply pass
   rw [rareCost,RootGame.add,add_assoc,add_comm _ (side k)]
   exact ((a k).covered (ξ k) _ _ w p).trans (add_le_add le_rfl c)
-#print axioms compare
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

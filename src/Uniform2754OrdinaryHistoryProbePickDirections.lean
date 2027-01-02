@@ -12,7 +12,6 @@ namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
 
-
 open Pool
 
 variable [Fintype H] [DecidableEq H]
@@ -51,13 +50,11 @@ theorem stageRank (w : Path) (a : H → Path) (q : Vector11) (y z : List Bool)
   rw [swapAvg]
   exact congrArg Reentry.avg (funext (atLast w a q y z u c))
 
-#print axioms stageRank
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
-
 
 open Pool
 
@@ -92,13 +89,11 @@ theorem suffixRotate (w : Path) (q : Vector11) (a : H → Path)
   rw [avgProd]
   rfl
 
-#print axioms suffixRotate
 end Seam.PhysicalSum
 
 namespace Seam.PhysicalSum
 open Reentry.Partial PhysicalRanks Paired
 variable {H : Type}
-
 
 open Pool
 
@@ -133,7 +128,6 @@ theorem suffixAverage (w : Path) (q : Vector11) (a : H → Path) :
   rw [finalDraw]
   exact congrArg Reentry.avg (funext (stageRank w a q y z))
 
-#print axioms suffixAverage
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

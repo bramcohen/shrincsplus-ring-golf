@@ -12,6 +12,5 @@ theorem afterFour : Funded 4 (931712105248/10^9) := by
       931712105248/10^9 := by decide +kernel
   rw [eq] at h
   exact h
-#print axioms afterFour
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk

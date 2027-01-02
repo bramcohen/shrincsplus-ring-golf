@@ -49,7 +49,6 @@ theorem raw (v : Vector11 → ℚ) (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j)
   intro y _
   simp only [f,exactSuffix]
 
-#print axioms raw
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

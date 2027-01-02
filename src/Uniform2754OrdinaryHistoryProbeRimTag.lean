@@ -62,8 +62,6 @@ theorem surviveEq {N : Type} [Fintype N] (c : N → PhysicalRanks.Column) (j : N
   simp only [Center.silentWords,mem_filter]
   exact and_congr_right fun _ =>
     canonTest fun q hq => tagCenter ranks w b _ _ (need q (sub hq)) (sub hq)
-#print axioms primaryEq
-#print axioms surviveEq
 end Rim
 end Seam
 end

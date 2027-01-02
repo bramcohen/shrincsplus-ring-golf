@@ -30,7 +30,5 @@ theorem omitExit (hu : Width u) (h : domain 7 g) (un : unique g) (hq : Fintype.c
   rw [sum_add_distrib,sum_const,eightMasks,nsmul_eq_mul]
   exact add_le_add (le_max_right ..) (by push_cast;exact le_of_eq (by ring))
 
-#print axioms exitLimit
-#print axioms omitExit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

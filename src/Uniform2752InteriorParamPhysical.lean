@@ -79,14 +79,5 @@ theorem exit_limit {e : ℕ} (hq : q ≤ 28) (x : Desc k q)
     (cap : (descKey (measured hq a r x)).exits ≤ e) :
     Bands.adjusted k (fun b => (exits k a r (4*b.val) 4).card) ≤ e := cap
 
-#print axioms arrivals_hits
-#print axioms terminal_hits
-#print axioms block_limit
-#print axioms extra_limit
-#print axioms terminal_limit
-#print axioms measured_counts
-#print axioms final_flag
-#print axioms measured_bounds
-#print axioms exit_limit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History.Sites

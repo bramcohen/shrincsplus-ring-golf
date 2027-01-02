@@ -58,6 +58,5 @@ theorem actual_cover (validAt : ∀ x ∈ S, Grid.valid (k x)) (inj : Set.InjOn 
   rw [← e]
   exact coeff_ge mem _
 
-#print axioms actual_cover
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

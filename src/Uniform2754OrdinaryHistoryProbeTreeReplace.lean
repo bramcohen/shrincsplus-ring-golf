@@ -58,8 +58,6 @@ theorem rollSum {Z : Type} (A : Finset Z) (m : Z → ℚ) (t r : ℕ)
   apply sum_congr rfl
   intro z _
   ring
-#print axioms replaceOne
-#print axioms rollSum
 end Tree
 end Seam
 end

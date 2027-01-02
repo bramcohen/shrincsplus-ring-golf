@@ -85,8 +85,6 @@ theorem debit_le (f : ℕ → ℚ) (hf : ∀ t, 1 ≤ f t) :
   rw [←prod_filter]
   exact b
 
-#print axioms debit_le
-#print axioms previous_before_end
 end Ranked
 end StopCover
 end

@@ -60,7 +60,6 @@ theorem collectRun (u k : ℕ) (d : Fin 4) (C : RowCost H)
     simp only [keptRoll,run]
     exact collectAvg _ _ fun f => collectStep _ _ _ _ _ _ ih _ _ _ _
 
-#print axioms collectRun
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

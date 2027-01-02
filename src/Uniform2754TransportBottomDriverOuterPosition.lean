@@ -53,7 +53,6 @@ theorem refresh_row (p : P) (f : (P → A) → ℚ) :
   rw [together_ev,together_ev] at inv
   simp only [RootGame.const] at inv
   exact inv
-#print axioms refresh_row
 end Joint
 end Outer
 end

@@ -56,7 +56,6 @@ theorem evalSplit (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
     rfl
   rfl
 
-#print axioms evalSplit
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

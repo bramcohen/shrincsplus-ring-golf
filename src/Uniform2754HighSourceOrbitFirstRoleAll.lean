@@ -70,8 +70,6 @@ theorem read (h : B≤44) (e : visible B (Event.path k r) (Event.path k x)) :
   dsimp only
   rw [Nat.add_sub_of_le l]
   exact ⟨d,ok⟩
-#print axioms byProbe
-#print axioms read
 end AnyCut
 end Suffix
 end

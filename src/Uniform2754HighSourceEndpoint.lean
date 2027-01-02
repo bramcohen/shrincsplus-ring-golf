@@ -36,7 +36,5 @@ theorem highBaseline (extra : Fin 3 → ℕ → ℚ)
     (corr : (∑ k : Fin 3, ∑ i ∈ range 98, if Active k (i+1) then extra k i else 0) ≤ correction) :
     largeBill (during deepRate) ≤ 1531/10^6 :=
   reducedBaseline extra early (fun k e h => (groupLift k e).trans (late k e h)) corr
-#print axioms groupLift
-#print axioms highBaseline
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

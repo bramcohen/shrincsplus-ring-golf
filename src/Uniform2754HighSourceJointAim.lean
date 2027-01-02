@@ -46,7 +46,5 @@ theorem aimedRole (s : Shape) (k : Fin 3) (x : Ticket) (i d : ℕ) {r : Site} {c
   intro _
   obtain ⟨z,l,u,m⟩ := Deck.targetBand k x i d
   exact atParent ⟨z,l,u,m.symm⟩ e
-#print axioms aimedRole
-#print axioms fixedRoles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

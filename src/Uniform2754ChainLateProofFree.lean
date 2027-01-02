@@ -77,6 +77,5 @@ theorem localCensus (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
   exact le_trans (sum_le_sum fun _ h => freeStep h)
     (sum_le_sum_of_subset_of_nonneg (freeCover k x y j p) (fun _ h _ => freeNonneg h))
 
-#print axioms localCensus
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

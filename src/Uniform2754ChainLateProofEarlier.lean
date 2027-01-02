@@ -49,6 +49,5 @@ theorem invoice (hn : n ≤ 28) (hj : j < 46) (lo : 2 ≤ h) (hh : h ≤ 11)
     occurrenceCost (completeClass j h hh c) k n ≤ projectedBill n j h c M :=
   moment hn hj lo hh c seen needed (fun x d => ∑ a ∈ s x, (v x a).price d) M
     (fun x m _ => earlier (s x) (v x) m (P x) hh last (cover x)) upper nn
-#print axioms invoice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -38,7 +38,6 @@ theorem fromProfiles (j : Fin 44) (k : Fin 3) (i : Fin 28) (hj : 32 ≤ j.val)
   split
   next h => exact profileLimit j k i mass (upper h)
   next => exact le_rfl
-#print axioms fromProfiles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -49,7 +48,6 @@ noncomputable section
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
-
 
 theorem splitTurn (P : Ticket → Prop) (r : ℕ) (d : Bool) :
     probability (fun x => P x ∧ Event.turn x r=d) +
@@ -94,7 +92,6 @@ theorem frozenPrice (k : Fin 3) (r : ℕ) (ref : Ticket) (hr : r ≤ 46) :
   | succ r ih =>
     rw [frozenStep k r ref hr,ih (by omega),pow_succ (2:ℚ) r]
     ring
-#print axioms frozenPrice
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -153,7 +150,6 @@ theorem initialRate (k : Fin 3) (ref : Ticket) :
   rw [eq,←rootRate k ref]
   exact independentParts (fun r => Event.owner k (r,ref.2) = Event.owner k ref)
     (fun z => Event.digits (ref.1,z) = Event.digits ref)
-#print axioms initialRate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 
@@ -205,7 +201,6 @@ theorem regionFormula (hn : 0<n) (hj : j<44) {H : Region n} (m : H ∈ regions k
   · obtain ⟨h,_⟩ := g
     exact h
   · simp only [regionWeight,e,leave_cost]
-#print axioms regionFormula
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
@@ -266,6 +261,5 @@ theorem sameEnds {H G : Region n} {y : Bucket n}
   unfold ends at eq
   rw [eq]
 
-#print axioms sameEnds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

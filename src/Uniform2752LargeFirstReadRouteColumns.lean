@@ -69,7 +69,6 @@ theorem route_total (q : ℕ) (lo : 29 ≤ q) (hiq : q ≤ 45)
   obtain ⟨mem,eq⟩ := mem_filter.mp hx
   rw [tag xs mem,eq]
 
-#print axioms route_total
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

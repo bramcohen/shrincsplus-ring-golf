@@ -50,6 +50,5 @@ theorem fiber_bound (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x)
     (choices_bound h a1 (fun y hy => cap y (mem_sdiff.mp hy).1))
     (sum_nonneg fun _ _ => prod_nonneg fun y _ => reduced_nonneg h a1 y _)
 
-#print axioms fiber_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

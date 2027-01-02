@@ -55,8 +55,6 @@ theorem expenseSeries (p : Trace A B d → ℚ) (w : E → ℚ) (g : E → Trace
   intro x _
   rw [prod_mul_distrib,mul_assoc]
 
-#print axioms Mixture.charge
-#print axioms expenseSeries
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

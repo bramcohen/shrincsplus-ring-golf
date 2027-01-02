@@ -45,7 +45,6 @@ theorem single (x : K × Coord → Label) (i : Fin n) (h : Probe.hit (query w E 
   exact single_le_sum (f:=fun j => Probe.debit (query w E d (p j)) x)
     (fun _ _ => by unfold Probe.debit; split <;> decide) (mem_univ i)
 
-#print axioms combined
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Action
 

@@ -41,7 +41,6 @@ theorem on_time (i : I) (hi : i ∈ D)
   rw [eq]
   exact extra_frame (p := p) (k := k) (t := t) (r := r) (x := x) (c := c) a
 
-#print axioms on_time
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

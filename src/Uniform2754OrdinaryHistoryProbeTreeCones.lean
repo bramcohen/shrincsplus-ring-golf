@@ -52,7 +52,6 @@ theorem separate {b : Bool} (k : n≤9) (h : coneOf (step x b) n y)
   have s : 2^n ≤ (512:ℕ) := Nat.pow_le_pow_right (by decide) k
   cases b <;> simp only [Bool.not_true,Bool.not_false,Bool.toNat_true,
     Bool.toNat_false,one_mul,zero_mul] at e f <;> omega
-#print axioms separate
 end Tree
 end Seam
 end

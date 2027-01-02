@@ -32,8 +32,6 @@ theorem priceTotal (f : Ticket → Tree n) (h : ∀ a,Recognizes k j a (f a)) :
   simp only [blankFee,one_mul]
   exact congrArg avg (funext (fun x => (h a x).symm))
 
-#print axioms priceTotal
-#print axioms available
 end Observe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

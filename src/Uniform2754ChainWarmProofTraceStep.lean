@@ -92,4 +92,3 @@ theorem completed (P : Shelf) (unit u p k q : ℕ) (K : PolicyRow)
       (mul_le_mul_of_nonneg_left (le_max_right ..) (chargedNN ..))
   exact le_rfl
 
-#print axioms completed

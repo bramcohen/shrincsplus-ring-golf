@@ -77,4 +77,3 @@ theorem flightSum (u q k p d scale : â„•) (I Y : Finset Marked) (w R : Marked â†
   try erw [if_neg hk]
   simp
 
-#print axioms flightSum

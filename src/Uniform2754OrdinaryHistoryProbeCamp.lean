@@ -72,8 +72,6 @@ theorem signedFee (x : Data A B d n) (b : Bool) :
   · simp [z]
   simp [z,zero_pow (card_ne_zero.mpr (nonempty_iff_ne_empty.mpr z))]
 
-#print axioms covers
-#print axioms signedFee
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

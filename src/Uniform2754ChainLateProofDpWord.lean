@@ -76,6 +76,4 @@ theorem empty_block (t : ℕ) (start : t ≤ 4*b) : tracked A b t = ∅ := by
   obtain ⟨u,lt,e,_⟩ := (tracked_iff _ _ _ _).mp h
   omega
 
-#print axioms word_bit
-#print axioms word_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -54,7 +54,6 @@ theorem inputs_avg (f : I → ℝ≥0∞) :
   apply congrArg (avg ξ)
   funext e
   simp only [p,Supply.draw,expectedValue_bind,expectedValue_pure]
-#print axioms inputs_avg
 
 end Outer
 end

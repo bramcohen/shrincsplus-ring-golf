@@ -66,6 +66,5 @@ theorem group_bound (validAt : ∀ x ∈ S, Grid.valid (k x)) (inj : Set.InjOn k
         (Nat.cast_le.mpr (ways_bound validAt inj legal pool anti r high))
         (mul_nonneg c0 (prod_nonneg fun i _ => pow_nonneg (p0 i) _))
 
-#print axioms group_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

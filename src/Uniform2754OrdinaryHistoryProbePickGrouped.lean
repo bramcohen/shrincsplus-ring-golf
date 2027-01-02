@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w start b) (d : Fin 4) (q0 : Vector11)
@@ -65,7 +63,6 @@ theorem groupedCost (size : Fintype.card H ≤ 78)
   simp_rw [a.invoiceFactor] at hprice
   exact (sum_le_sum fun y _ => a.realized d q0 root score early late y (order y)).trans hprice
 
-#print axioms groupedCost
 end BatchData
 end Seam.Pool
 end

@@ -40,7 +40,5 @@ theorem noInitial (role : Role P d r) (z : Seat) (x : Ticket)
     (hit : pin k t d r (prep P z) x) (lag : ℕ) (h : lag ≤ 3) : lag+4 < d := by
   have a := (earliest P role z x hit).1
   omega
-#print axioms earliest
-#print axioms noInitial
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

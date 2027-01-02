@@ -37,7 +37,6 @@ theorem layer_sum (r : List Run) (D : Miss) (row : ℕ → ℕ) (h : ℕ) :
     cases b <;> cases h <;> by_cases g : D ⊆ E <;>
       simp [layer,times,coeff,admissible,g,add_mul] <;> ring
 
-
 structure Outcome where
   miss : Miss
   count : ℕ
@@ -99,7 +98,6 @@ theorem row_inclusive (D : Miss) (rs : List (List Run)) (h : ℕ) :
   rw [row_sum,indexed]
   refine sum_congr rfl fun i _ => ?_
   simp only [tally,massAt,ite_and]
-
 
 /-- Mix target words before rounding, keeping one fixed target for every run. -/
 structure Target where
@@ -163,7 +161,5 @@ theorem row_payment (ts : List Target) (L : Law) (f : Option (Fin 4))
 
 end Rank
 
-#print axioms Rank.row_sum
-#print axioms Rank.row_payment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

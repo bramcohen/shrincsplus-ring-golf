@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 variable {A I M : Type} [Fintype A] [Fintype I] [DecidableEq I] [Fintype M]
 
 def massAt (w : I → A → ℚ) (f : A → M) (i : I) (m : M) : ℚ :=
@@ -36,6 +35,5 @@ theorem disintegrate (w : I → A → ℚ) (f : A → M) (P : (I → M) → ℚ)
     rw [prod_eq_zero (mem_univ i) (by simp [hi]),zero_mul]
   · simp
 
-#print axioms disintegrate
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

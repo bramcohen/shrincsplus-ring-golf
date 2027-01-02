@@ -55,5 +55,4 @@ theorem gapControl {j : ℕ} {k : Fin 3} {a : Bucket n} {r : Ticket}
   unfold interior at hj
   exact ⟨y,g,xs,ys,s,len,rootLimit lo hi (by omega) (by omega) roots,
     w,rev,atY,forest lo hi (by omega) roots s.pos⟩
-#print axioms gapControl
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754

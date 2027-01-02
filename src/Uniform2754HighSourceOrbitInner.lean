@@ -50,6 +50,5 @@ theorem demand (j : Joined p (46-t) t f.site) (v : ¬Visited p t f.site) (time :
     show (share f p t a).card ≤ 4+credit f p t a by unfold credit;omega)
   rw [sum_add_distrib,sum_const,card_univ,smul_eq_mul] at d
   omega
-#print axioms demand
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.InnerQuota

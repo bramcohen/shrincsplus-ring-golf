@@ -55,6 +55,5 @@ theorem paidThree {h : ℕ} (hh : h≤11) (lo : 2≤h) (early : i<8)
     occurrenceCost (selectedThree i h hh) k n ≤ Load.unitCap k *
       avg (fun y => score (R y).u (R y).p (R y).grid) :=
   selectedColumns k i hn hi hh lo (fun z => ported k i hn hi z early (R z))
-#print axioms paidThree
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

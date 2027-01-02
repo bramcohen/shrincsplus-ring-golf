@@ -69,6 +69,5 @@ theorem pricedJoint (hu : Width u) (old : ∀ j,History p key w (Z j) b (M j) (g
     Fintype.card_bool,nsmul_eq_mul]
   exact le_of_eq (by ring)
 
-#print axioms pricedJoint
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.History2754Arrival

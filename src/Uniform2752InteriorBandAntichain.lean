@@ -41,6 +41,5 @@ theorem antichain_bound (validAt : ∀ x ∈ S, Grid.valid (k x)) (inj : Set.Inj
     (validAt x (sub r hx)) less (fun y hy => (allowed_spec hy).2.1)
     (fun y hy => (allowed_spec hy).2.2)
 
-#print axioms antichain_bound
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later

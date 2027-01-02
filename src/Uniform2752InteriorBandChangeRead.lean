@@ -42,5 +42,4 @@ theorem carried_add (Z : QChanges) (d e f : ℕ) (v : QVec) :
     simp [carried,List.find?_append,h]
   simp [carried,List.find?_append,eq,Ne.symm eq]
 
-#print axioms carried_add
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

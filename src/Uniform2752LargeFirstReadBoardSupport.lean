@@ -40,7 +40,6 @@ theorem support (xs : List Arc) (a : Fin (P.len xs) → Marker)
     exact ok.1.1 (.inr (.inl ⟨v,hit⟩))
   exact (live rfl).elim
 
-#print axioms support
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

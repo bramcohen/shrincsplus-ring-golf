@@ -66,7 +66,6 @@ theorem mask_mean (m : A → M) (f : A → ℚ) :
       _ = _ := by rw [sum_const,nsmul_eq_mul,mul_div_cancel₀ _ hp.ne']
   · rw [not_nonempty_iff_eq_empty.mp h]
     simp
-#print axioms mask_mean
 end Joint
 end Outer
 end

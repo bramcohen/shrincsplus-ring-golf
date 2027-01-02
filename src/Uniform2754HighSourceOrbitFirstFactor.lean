@@ -68,7 +68,6 @@ theorem tradeWords (k : Fin 3) (H : Fin n → Ticket → Prop) (S : Finset (Fin 
       exact eachWord (h i e) _ _ (ht i e)
     simp [chooseWord,m,e]
 
-#print axioms tradeWords
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

@@ -30,6 +30,5 @@ theorem uncompress {r : Row X J} {w v e : X → ℚ} {m : X → Prop} {a b : ℚ
   · exact v0 x
   exact e0 x
 
-#print axioms uncompress
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

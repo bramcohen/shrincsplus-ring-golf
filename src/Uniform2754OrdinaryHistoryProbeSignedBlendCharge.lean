@@ -65,8 +65,6 @@ theorem transform (hit : Leaf w J → Finset Probe) (dark : hit (none,j0)=∅) (
     exact eq
   rw [price,Signed.collect hit (none,j0) dark]
   simp_rw [h]
-#print axioms guardedPrice
-#print axioms transform
 end Blend
 end Seam
 end

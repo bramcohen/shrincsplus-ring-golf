@@ -55,8 +55,5 @@ theorem edgeLoad (r : EdgeTag S) (h : edgePrice S z r≠0) : r.1.val.load≤z.lo
     rw [←a.2,conservation v a.1]
     omega
   exact False.elim (h rfl)
-#print axioms edgeMap
-#print axioms edgePositive
-#print axioms edgeLoad
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

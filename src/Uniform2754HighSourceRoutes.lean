@@ -75,7 +75,5 @@ theorem patternBound (n : ℕ) (k : Fin 3) (i : ℕ) (hi : i<44) (x : Ticket) (u
   apply mul_le_mul_of_nonneg_right _ sf
   refine mul_le_mul ?_ (pow_le_pow_left₀ mm (totalMarked k x i hi) _) (pow_nonneg mm _) (by positivity)
   exact mul_le_of_le_one_right (by positivity) (pow_le_one₀ sm (totalMass k x i))
-#print axioms patternRegular
-#print axioms patternBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

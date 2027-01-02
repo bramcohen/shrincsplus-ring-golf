@@ -17,7 +17,6 @@ variable {N X I : Type} {p : X → Path} {w : Path} {q : Vector11} {n : ℕ}
 open Reentry.Uniform2754.HighSource.Rolling
 variable [Fintype N] [DecidableEq N]
 
-
 variable {H : Type} [Fintype H] [DecidableEq H]
     (e : N ⊕ Fin n ≃ H) (T : H → Finset X)
 
@@ -78,7 +77,6 @@ theorem byLabels (f : (N → Rim.Draw Vector11) → (N → X) → (Fin n → Res
   intro d _
   rw [sum_product]
 
-#print axioms byLabels
 end Seam.PhysicalSum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

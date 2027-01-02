@@ -33,8 +33,6 @@ theorem arrivalGoneEq (M A : WordMask) :
 theorem arrivalKeptEq (M A : WordMask) :
     (D.arrived M).rate A true = D.arrivalKept M A := by
   simp [arrived,mixRate,mergeRate,centeredKept,window,arrivalKept]
-#print axioms arrivalGoneEq
-#print axioms arrivalKeptEq
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

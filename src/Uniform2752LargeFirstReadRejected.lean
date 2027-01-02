@@ -13,7 +13,6 @@ set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 12000
 
-
 variable {q h : ℕ} {L Y : Type} [Fintype L] [Fintype Y]
     (P : Plan q) (p : Tariff) (k : Fin 3) (j : ℕ) (t : Timeline)
     (S : Finset (Fin q)) (K : Consts) (T : ℕ → Terms) (δ : Fin h → Shift)
@@ -44,6 +43,5 @@ theorem rejected (d : ℕ) (β share front : ℚ) (c : Change) (x : p.History k 
       prod_eq_zero (mem_univ z) zero
     simp [empty,taggedPrice]
 
-#print axioms rejected
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

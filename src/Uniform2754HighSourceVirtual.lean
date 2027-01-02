@@ -63,7 +63,5 @@ theorem sharedSite (j : ℕ) {u : Site}
     (hit : (firstFrame k x i).atSite j u (1024+size j)) :
     step u ((firstFrame k x i).turnBit true) = virtual k x i (j+1) :=
   meetEdge hit (virtualSite k x i j)
-#print axioms apartSite
-#print axioms sharedSite
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Deck

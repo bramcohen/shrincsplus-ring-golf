@@ -25,4 +25,3 @@ theorem price (p : Nat) (h : p≤6) (i : Fin 16) :
   simp only [last,List.all_eq_true] at e
   exact e i (by simp)
 
-#print axioms price

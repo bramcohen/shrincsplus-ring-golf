@@ -42,7 +42,5 @@ theorem costEq :
   unfold due
   simp_rw [foldAverage]
   rfl
-#print axioms startsHere
-#print axioms costEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

@@ -82,6 +82,5 @@ theorem verifiedDpRow {j : Fin 44} {k : Fin 3} {i : Fin 28} {weights : List ℕ}
     dpBill tableMode j k i ≤ (ticks : ℚ) :=
   (dpBill_le_table j k i weights upper).trans (of_decide_eq_true (Bool.and_eq_true_iff.mp ok).2)
 
-#print axioms verifiedDpRow
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

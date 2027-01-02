@@ -66,6 +66,5 @@ theorem menuCode (e : Cover.Complete f p t h xs) (hh : h≤11)
   refine ⟨Cover.enumerated e hh,mem_powersetCard.mpr ⟨subset_univ _,size⟩,?_⟩
   exact encodeKeys (xs.map Cover.Mark.key) (owners xs) (by simp)
     (fun a => by simp [owners]) (by simp [size])
-#print axioms menuCode
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

@@ -45,7 +45,6 @@ theorem Basis.main_game (p : Basis) (f : Failures) (h : strong f) :
     (p.scene f).game = (postedMasked p.value f h).game := by rw [Basis.scene,dif_pos h]
 theorem Basis.rare_game (p : Basis) (f : Failures) (h : ¬strong f) (z : usable f) :
     (p.scene f).game = Wide.Scan2754.game (Wide.data z) p.value := by rw [Basis.scene,dif_neg h,dif_pos z]
-#print axioms Basis.scene
 
 end Physical
 end

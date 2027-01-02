@@ -7,7 +7,6 @@ noncomputable section
 set_option maxHeartbeats 3000000
 variable {n j : ℕ} {k : Fin 3} {x : Ticket}
 
-
 def ticketPrice (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ)
     (p : Profile) (key : Fin n → ℕ) :=
   if h : key ∈ menu k x y j p then
@@ -55,6 +54,5 @@ theorem censusMenu (k : Fin 3) (hn : 0<n) (hj : j<44) (p : Profile) :
     rw [eq]
     exact div_nonneg (prod_nonneg fun i _ => (rawPos _ _ _ _ _).le)
       (prod_nonneg fun i _ => (rawPos _ _ _ _ _).le)
-#print axioms censusMenu
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

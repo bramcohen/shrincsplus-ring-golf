@@ -63,6 +63,5 @@ theorem lateBound (pool : Finset I) (d : ℕ) (v : LatePlan I d)
     Fintype.card_fin,size,dated,Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul,div_pow,
     one_pow]
   exact le_of_eq (by ring)
-#print axioms lateBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

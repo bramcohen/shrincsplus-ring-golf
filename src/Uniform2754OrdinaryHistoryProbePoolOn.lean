@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance onProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 open RimArithmetic (Word clears depart)
 variable {J : Type} [Fintype J] {v : J → ℚ} {rho : Ranks J} {w : Path}
@@ -47,7 +46,6 @@ theorem onValue (d : Rim.Draw J) (T : List Rim.Label)
   rw [factor]
   split <;> push_cast <;> field_simp <;> ring
 
-#print axioms onValue
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

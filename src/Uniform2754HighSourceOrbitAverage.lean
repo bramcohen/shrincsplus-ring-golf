@@ -35,6 +35,5 @@ theorem fullAverage (he : e ∈ Joint.terms) :
   rw [avgSeries (fun g x => offer c a g x),mul_left_comm,unscaled c.P (c.L a) (c.A a) he
     (c.windows a),mul_sum]
   exact sum_congr rfl fun g _ => avgMultiple _ _
-#print axioms fullAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

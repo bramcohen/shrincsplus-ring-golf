@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -52,8 +50,6 @@ theorem tailRatio (paid : a.Funded) (k : Fin (Fintype.card a.Away)) :
   simp only [BidRow.b,batchRow,BidRow.localRow,BidRow.owner,BidRow.ofBox,
     one_mul,a.ratio d paid,mul_sum,v]
 
-#print axioms massRatio
-#print axioms tailRatio
 end BatchData
 end Seam.Pool
 end

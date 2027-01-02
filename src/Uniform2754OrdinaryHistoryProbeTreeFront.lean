@@ -43,7 +43,6 @@ theorem parentFront (w : Path) (e : Boundary) (lo : 36≤t) (hi : layer e < 45-t
   rw [(traceAddress e (address e true) _ _ (by omega)
     (by rw [addressLen];omega)).mpr ⟨true,[],by simp⟩] at f
   exact f
-#print axioms parentFront
 end Tree
 end Seam
 end

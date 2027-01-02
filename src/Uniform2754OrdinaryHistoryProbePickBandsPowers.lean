@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def powers (u : ℕ) (b : Fin 11) (n : ℚ) (a : Fin (radix b.val)) (x : Masks.Mask)
     (k total t : ℕ) :=
   row .centered u False False n b a x ^ k *
@@ -73,7 +72,6 @@ theorem unitPowers (u : ℕ) (b : Fin 11) (n : ℚ) (a : Fin (radix b.val)) (x :
     if_neg (fun p : j ∈ S \ T => member (mem_sdiff.mp p).1),one_mul,
     show (j∈S)=False from eq_false member,idleLine _ inactive]
 
-#print axioms unitPowers
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

@@ -85,7 +85,6 @@ theorem payment_eq (source : (z.cfg T out h).1 = c.responding frame H (opening (
     (Rat.cast_nonneg.mpr (hn _)),add_comm,hf,ho]
   change _ = _ + ENNReal.ofReal (flag (signal game f ∨ flag (R.hit y) = 1) : ℝ)
   by_cases u : R.hit y <;> by_cases v : signal game f <;> simp [flag,u,v]
-#print axioms payment_eq
 end Config
 end
 end Uniform2754.Compiler.Tape

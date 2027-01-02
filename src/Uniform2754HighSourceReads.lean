@@ -66,6 +66,5 @@ theorem readsRequest (f : Ticket → Prop) (h : ∀ a, readsTo (t a) f) :
   apply reads.cast
   apply reads.flip
   exact readsEvery _ _ _ (fun a _ => (readsAt a f (h a)).flip)
-#print axioms readsRequest
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

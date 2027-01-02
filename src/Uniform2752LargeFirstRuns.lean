@@ -113,7 +113,5 @@ theorem actual_run (k : Fin 3) (z : Fin 11) (r x : Ticket) (u : ℕ) (hu : u ≤
 
 end Rank
 
-#print axioms Rank.pick_run
-#print axioms Rank.actual_run
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

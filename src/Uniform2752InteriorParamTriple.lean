@@ -60,8 +60,5 @@ theorem firstProfile (deep : deepAt j k q a r) : Profile.Valid (thinned k a r j)
   exact ⟨minimal,fun _ hx => (mem_filter.mp (sub hx)).1,
     fun x hx y hy => zero x (sub hx) y (sub hy)⟩
 
-#print axioms siblingImpossible
-#print axioms firstLimit
-#print axioms firstProfile
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

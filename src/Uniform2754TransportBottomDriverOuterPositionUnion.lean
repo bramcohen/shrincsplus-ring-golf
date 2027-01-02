@@ -42,7 +42,6 @@ theorem union_billed (fallback : (P → Table) → Fin (Q-2) → Action.Pair)
   refine billed ok (batch z) blank fallback k aligned event rest ?_ distinct agree
   intro r h
   exact (cover r h).trans (add_le_add (add_le_add (loss_covered ok z blank r) le_rfl) le_rfl)
-#print axioms union_billed
 end Joint
 end Outer
 end

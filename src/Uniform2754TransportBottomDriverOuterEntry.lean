@@ -24,8 +24,6 @@ namespace Fresh
 open _root_.Alias29.Contest ShrincsGolf
 attribute [local irreducible] frame msg frames
 
-
-
 def mapRows {D : Type} (a : Message × Salt ≃ D) : (D → BitVec 256) ≃ Rows :=
   (Equiv.arrowCongr a.symm BitVec.equivFin.toEquiv).trans (Equiv.curry Message Salt Answer)
 def readWith (D : Finset Query) (a : Message × Salt ≃ ↥D) (g : Hash) : Rows :=
@@ -35,7 +33,6 @@ theorem raw_read (D : Finset Query) (a : Message × Salt ≃ ↥D) (x : ↥D →
   funext m r
   have step : mapRows a x m r = (x (a (m,r))).toFin := rfl
   rw [step,readWith,value]
-#print axioms raw_read
 
 end Fresh
 end

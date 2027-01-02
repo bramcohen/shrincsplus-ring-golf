@@ -76,7 +76,6 @@ theorem joint_budget
   simp only [joinData,joinedFrame,ensemble,z.spent_eq _ _ (ok k) d,add_assoc]
   exact add_le_add le_rfl a
 
-#print axioms joint_budget
 end Config
 end
 end Uniform2754.Compiler.Tape

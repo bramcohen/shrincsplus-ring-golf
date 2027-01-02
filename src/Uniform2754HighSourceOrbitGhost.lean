@@ -53,6 +53,5 @@ theorem pairAvg :
   unfold pairCost
   simp_rw [foldedBoth]
   rw [avgPlus,avgPlus,transferEq,transferEq]
-#print axioms pairAvg
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

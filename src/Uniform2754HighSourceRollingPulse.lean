@@ -60,6 +60,5 @@ theorem curveBound (x : List ℕ) {f : ℕ → ℚ} {i n : ℕ} (a : i<n)
     field_simp
   rw [e,←curveEq x a]
   exact v
-#print axioms curveBound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

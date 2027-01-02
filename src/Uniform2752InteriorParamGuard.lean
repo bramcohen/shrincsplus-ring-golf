@@ -62,8 +62,5 @@ theorem guard_fit (g : ℕ → ℚ) (s : State) (ok : goodEnd s) :
     ∑ x : Offsets, guardCost (g s.2.1.val) s.2.2.1.val x ≤ terminal (guardRate g) s := by
   rw [guard_sum_exact,terminal,if_pos ok]
 
-#print axioms sumOrdered
-#print axioms guard_sum_exact
-#print axioms guard_fit
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

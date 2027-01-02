@@ -67,8 +67,6 @@ theorem cover {m : Finset ι} (hm : m ∈ a.markers) :
   obtain ⟨S,hS,h⟩ := mem_biUnion.mp hm
   exact ⟨S,hS,mem_image.mp h⟩
 
-#print axioms coeff_eq
-#print axioms cover
 end FirstLists
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

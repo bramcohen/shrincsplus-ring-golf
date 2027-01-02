@@ -41,7 +41,6 @@ theorem front (q r first z h : ℕ) (lo : 29 ≤ q) (hz : z < 7) (hh : h ≤ 7) 
   · exact bill q r _ h lo
   simp
 
-#print axioms front
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

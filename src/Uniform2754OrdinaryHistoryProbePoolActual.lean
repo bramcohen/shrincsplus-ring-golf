@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance drawProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type} [Fintype J] {v : J → ℚ} {r : Routing J} {d : Targets J}
     {y z : List Bool} {B : Finset Probe}
@@ -49,7 +48,6 @@ theorem actual (a : Aligned d v r) (hy : y ∈ Seam.Tree.words 4) (hz : z ∈ Se
   rw [←h] at u
   exact u
 
-#print axioms actual
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

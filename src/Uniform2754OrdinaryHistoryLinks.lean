@@ -79,8 +79,5 @@ theorem threeLinks (x y z : Destination k r j) (C : Fin 3 → Fin 3 → Fin 3 �
     (Nat.cast_le.mpr (fee3 ⟨a,ha,le_rfl,le_rfl,le_rfl⟩ ⟨b,hb,le_rfl,le_rfl,le_rfl⟩
       ⟨c,hc,le_rfl,le_rfl,le_rfl⟩)) (by norm_num)) h
 
-#print axioms oneLink
-#print axioms twoLinks
-#print axioms threeLinks
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

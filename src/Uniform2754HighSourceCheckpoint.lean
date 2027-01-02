@@ -63,6 +63,5 @@ theorem lastTen (s : i<36) : suffix k n x i b ↔
   rw [splitAt k b x i 36 (by decide)]
   exact and_congr_right fun _ => and_congr_left fun _ =>
     ⟨fun h d l u => h d (by omega) l u, fun h d _ l u => h d l u⟩
-#print axioms lastTen
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Debt

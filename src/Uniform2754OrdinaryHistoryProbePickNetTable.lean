@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -63,7 +61,6 @@ theorem numericAccepted (funded : a.Funded) {v : ℚ}
   obtain ⟨sort,limit⟩ := bd
   exact a.netAccepted d q0 root score early late funded sort limit
 
-#print axioms numericAccepted
 end BatchData
 end Seam.Pool
 end

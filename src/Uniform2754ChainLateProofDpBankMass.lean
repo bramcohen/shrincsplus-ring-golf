@@ -21,7 +21,6 @@ theorem bank_mass {banks : ℕ → Bank} (h : bankColumns banks)
   priced_mass k p coarse (bankCost banks) (bankCost_nn banks) (bank_prices h hj)
     hn long hj gridmem
 
-#print axioms bank_mass
 end Ranked
 end StopCover
 end

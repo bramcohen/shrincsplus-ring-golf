@@ -88,6 +88,5 @@ theorem fixedAverage (S : Finset (Fin n)) (x : Ticket) :
   push_cast
   simp +contextual [h,prod_const,card_sdiff_of_subset (subset_univ S)]
   ring
-#print axioms fixedAverage
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

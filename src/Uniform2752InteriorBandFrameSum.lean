@@ -64,7 +64,6 @@ theorem Represents.bound (h : f.Represents L x S) (dest : f.Allowed (L.atSite y)
     exact ((h.showsSite k (sub hk)).edge (mem_filter.mp hk).2).2.1
   simpa [not_nonempty_iff_eq_empty.mp ne] using cap0
 
-#print axioms Represents.bound
 end Frame
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

@@ -90,7 +90,6 @@ theorem sectionBound (hi : i<44) (F G : Bucket (n-3) → ℚ)
   · simpa [Masks.ind,m] using each a m
   simp [Masks.ind,m]
 
-
 variable (P : Test) (Q : Ticket → ℚ) (u : Joint.Query)
     (C : Programs (firstFrame k y i) k (i+1) u)
     (F : Ticket → Demands u C (n-3))
@@ -127,7 +126,5 @@ theorem groupedBudget (early : i<8) (x : Bucket 3) (c : ℕ)
   have endFee := paidByCount k i hi y P Q early n c (a+u.extra) (fun r _ => W r)
     (dated u a d * (C a d s e).w j) (fun r _ => by rw [avgConst])
   simpa only [avgConst] using endFee
-#print axioms groupedBudget
-#print axioms sectionProduct
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask

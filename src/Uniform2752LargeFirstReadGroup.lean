@@ -61,7 +61,6 @@ theorem block_deduction (a : Fin ((t.arrivals z).val - must (compulsory c z))) :
     (h.active i hi) u v (hu.trans hv.symm) eq
   rw [same]
 
-#print axioms block_deduction
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

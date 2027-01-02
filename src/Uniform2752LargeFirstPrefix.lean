@@ -62,6 +62,5 @@ theorem prefix_bound (v g : V → ℚ) (pre : List (Layer V)) (L : Marked V)
   · exact le_rfl
   · exact roundPrefix_lower _ _ _ _ _ _ _
 
-#print axioms prefix_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

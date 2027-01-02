@@ -32,5 +32,4 @@ theorem ratio_step (R m k N c i z : ℕ) :
           field_simp
     _ = _ := by rw [e]; ring
 
-#print axioms ratio_step
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

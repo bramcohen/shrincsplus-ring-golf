@@ -41,6 +41,5 @@ theorem donors (h : M.Hyp H P) (a1 : ∀ x, 1 ≤ a x)
   rw [← mul_sum,mul_assoc,mul_assoc]
   exact mul_le_mul_of_nonneg_left (fiber_bound h a1 sub (cap m hm)) (w0 m)
 
-#print axioms donors
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

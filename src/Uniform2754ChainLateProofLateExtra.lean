@@ -62,7 +62,6 @@ theorem extraStops (plan : admissibleStops k x y a r) (hit : reached k x (y i) a
   have ne : d ≠ 0 := fun e => off ((faceCenter l u h).mpr e)
   exact lastRelease plan hit hi late off (Int.natAbs_pos.mpr ne) (by omega) (faceOffset l u h)
 
-#print axioms extraStops
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

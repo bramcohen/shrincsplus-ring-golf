@@ -57,8 +57,6 @@ theorem priceRound (R n data : ℕ) {d u : ℕ} (hd : 0 < d) (hu : 0 < u)
   have g := mul_le_mul_of_nonneg_right (upTight (limb R data j) hd hu).2.le (nn j (mem_range.mp hj))
   simpa only [add_mul,div_mul_eq_mul_div,one_mul] using g
 
-#print axioms priceRound
-
 theorem ageRounded {R u q : ℕ} {I : Finset Marked} {w : Marked → ℕ}
     (p k d unit : ℕ) (y : Marked) (hd : 0 < d) (hi : 0 < unit)
     (fit : ageTotal 1 (denom u (index p)) (numer u (index p)) q I w < R)
@@ -84,4 +82,3 @@ theorem ageRounded {R u q : ℕ} {I : Finset Marked} {w : Marked → ℕ}
   · exact pos _
   exact le_rfl
 
-#print axioms ageRounded

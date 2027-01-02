@@ -43,7 +43,6 @@ theorem enclosure (R : Ratio M L) (U : Ratio L M) {s : S} {t : T}
   rw [mul_pow,mul_assoc]
   exact mul_le_mul_of_nonneg_left (U.total other f h) (pow_nonneg (R.pos _ _ _ live) n)
 
-#print axioms enclosure
 end Compare
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

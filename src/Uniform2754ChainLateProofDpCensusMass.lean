@@ -46,9 +46,6 @@ theorem census_mass (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44) (gridmem : p �
     mass (book k hn hj) p ≤ Load.unitCap k * initialCost k p coarse censusPrice n j :=
   priced_mass k p coarse censusPrice censusPrice_nn (census_prices hj) hn long hj gridmem
 
-#print axioms priced_mass
-#print axioms census_daily
-#print axioms census_mass
 end Ranked
 end StopCover
 end

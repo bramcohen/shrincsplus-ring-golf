@@ -39,6 +39,5 @@ theorem first_payment (h : M.Hyp H P) (c : ρ → Conf ι) (r : ℚ)
   exact (compatible_sum h c (baseCost_nonneg (v := v) h r)).trans
     (donors h a1 (baseCost_nonneg h r) (fun y => div_nonneg (d0 y) h.B0.le) cap pay)
 
-#print axioms first_payment
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

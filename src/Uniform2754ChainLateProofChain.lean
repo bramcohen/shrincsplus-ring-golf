@@ -73,6 +73,5 @@ theorem chainUpper (A : Fin 11 → Bool → Finset Mask) (w : Fin 11 → Mask �
     intro d hd
     exact (peel w i d).trans (by rw [(sub d hd).2])
 
-#print axioms chainUpper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

@@ -42,6 +42,5 @@ theorem observed_law
   rw [eq x hx]
   exact w.refined_law a u base covers hx hp
 
-#print axioms observed_law
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

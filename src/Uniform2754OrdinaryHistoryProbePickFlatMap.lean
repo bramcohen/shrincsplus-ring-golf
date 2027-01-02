@@ -77,8 +77,6 @@ theorem labeledOwners (r : H → Choice) (b : H → Run)
       intro x _
       exact changeLabels _ (sideRange (commonSub r b)) _
 
-#print axioms initialCount
-#print axioms labeledOwners
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

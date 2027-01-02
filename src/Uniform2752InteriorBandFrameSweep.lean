@@ -47,7 +47,6 @@ theorem sweep {Λ : Type} [Fintype Λ] (bill : L.Bill (A ∪ D))
   exact (max_le_max (sub_le_sub_left (deduct m hm s hs) _) le_rfl).trans
     (first_price (prices m hm s hs))
 
-#print axioms sweep
 end Frame
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct

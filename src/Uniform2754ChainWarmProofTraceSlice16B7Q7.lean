@@ -7,4 +7,3 @@ def rows : List (List Nat) := eval% Proposal.estimateRows 16 7 7
 def sheet : Sheet := rowSheet rows
 theorem bounds : layerOK (check book16_7_0 book16_7_2) 7 sheet :=
   rowsLayer (check book16_7_0 book16_7_2) 7 rows rfl (by decide +kernel)
-#print axioms bounds

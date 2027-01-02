@@ -62,7 +62,6 @@ theorem dated_le (hn : 0 < n) (long : 12 ≤ j) (hj : j < 44)
   exact waive_charge long h.1.choose_spec
     (fun i t g => waive_swap hj u (pay A u a h i t g)) (one A)
 
-#print axioms dated_le
 end Ranked
 end StopCover
 end

@@ -397,10 +397,6 @@ theorem joint_of_schedules
   joint_of_route selected sched pos dom numerator ticks hX
     (fun k i hq => checkTicks k (i.val+1) hq (by omega)) total
 
-#print axioms checkTicks
-#print axioms total
-#print axioms joint_of_schedules
-
 end InteriorFold.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry

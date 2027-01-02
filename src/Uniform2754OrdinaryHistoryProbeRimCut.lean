@@ -21,8 +21,6 @@ variable {S R : Finset Probe} {U : Span} {X : Leaves}
 
 variable {u : StampKey w}
 
-
-
 def before (S : Finset Probe) (m : ℕ) := S.filter fun q => ¬future m q
 def after (S : Finset Probe) (m : ℕ) := S.filter fun q => future m q
 
@@ -66,7 +64,6 @@ theorem cut (w : Path) {Y Z : Finset Probe} (p : Y ⊆ before S 40) (q : Z ⊆ a
     exact ⟨fun h => h.resolve_left fun g => (mem_filter.mp (p g)).2 u,Or.inr⟩
   rw [b]
   rfl
-#print axioms cut
 end Rim
 end Seam
 end

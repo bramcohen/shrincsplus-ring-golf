@@ -83,8 +83,6 @@ theorem wildStep {scale den : ℕ} (hd : 0 < den) (hs : 0 < scale)
   apply div_le_div_of_nonneg_right _ (by positivity)
   simpa only [Nat.cast_one,div_one] using (upTight (projected q k M w j) hd (show 0 < 1 by decide)).1
 
-#print axioms wildStep
-
 def both (P : Shelf) (den u p l n t j : ℕ) :=
   let x : Key := ⟨l,n,t,0,0,0,0⟩
   price P den u p x false j + price P den u p x true j
@@ -104,4 +102,3 @@ theorem majorBound (P : Shelf) (den u p l n j z : ℕ)
   change price P den u p x false j + price P den u p x true j ≤ z at a
   exact div_le_div_of_nonneg_right (by exact_mod_cast a) (by positivity)
 
-#print axioms majorBound

@@ -25,7 +25,6 @@ structure Part (n : ℕ) where
   nextStep : ∀ a d, a+d≤u.total → ∀ s e,e ∈ Joint.terms.toFinset → (s=.full ∨ u.floorAge=0) →
       futureSum (C a d s e) ≤ shifted grid u.grant a d e
 
-
 def subtotal (R : Part k i y n) (x : Bucket 3) (s : Shape) (b : Bucket n) :=
   invoices R.u R.C (R.D x false) x s b + invoices R.u R.C (R.D x true) x s b
 
@@ -112,7 +111,6 @@ theorem groupScore (early : i<8) (h : totalCover k i hn hi y cut R) :
   refine (mul_le_mul_of_nonneg_left (m.trans w) (by positivity : (0:ℚ)≤n.descFactorial 3)).trans ?_
   rw [mul_sum]
   exact sum_le_sum fun j _ => rowScore k i hn y early (R j)
-#print axioms groupScore
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -182,7 +180,6 @@ theorem detachedHistory (h : 0 < detached k i hn hi y s cut x b v z) (small : i�
   intro r hr
   rw [show r=⟨i+1+v.age,by omega⟩ from Fin.ext hr]
   exact p.trans (realContacts s k y i (x j) v m).symm
-#print axioms detachedHistory
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -233,7 +230,6 @@ theorem physicalRoute (early : i<8)
   have short : t.val<44 := by change i+1+s.b<44;omega
   exact ⟨ownerPath atSite hit e,fun _ lt sent => laterRank rfl (by omega) atSite hit e lt sent,
     guardEnd short atSite hit e⟩
-#print axioms physicalRoute
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -297,8 +293,6 @@ theorem blendEq :
   refine sum_congr rfl fun g _ => ?_
   rw [avgSeries]
   exact sum_congr rfl fun j _ => both _ _
-#print axioms blendEq
-#print axioms detachedCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 
@@ -357,7 +351,6 @@ theorem producerCover (P : Producer k i hn hi y R) :
   exact (le_of_not_gt h).trans (sum_nonneg fun j _ => sum_nonneg fun a _ =>
     sum_nonneg fun d _ => sum_nonneg fun e _ =>
       requestNN _ _ x b (fun g l => P.nn j x v z a d s e g l b))
-#print axioms producerCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return
 

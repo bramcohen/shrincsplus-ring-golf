@@ -79,8 +79,6 @@ theorem prevNamed (a : Schedule n j) (b : Fin 11) (i : Fin 4) :
       rw [if_pos (has _ (by simp only;omega) p e)]
       exact card_image_le.trans (by simp)
   · simp
-#print axioms endingSub
-#print axioms prevNamed
 theorem nowNamed (a : Schedule n j) (b : Fin 11) (i : Fin 4) :
     (directlyNamed a (4*b.val+i.val)).card ≤
       if 4*b.val+i.val < j ∧ i ∉ doubles a b then 1 else 0 := by
@@ -110,7 +108,6 @@ theorem endingBound {y : Bucket n} {r : Fin n → ℕ} {b : Fin 11} {u : Bool} {
   exact (card_le_card (endingSub g _)).trans ((card_union_le _ _).trans
     (Nat.add_le_add (nowNamed a b i) (prevNamed a b i)))
 
-#print axioms endingBound
 def tightEdges (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : Fin n → ℕ)
     (b : Fin 11) (u : Bool) :=
   (localEdges k x y j r b u).filter (fun d =>
@@ -152,7 +149,5 @@ theorem locallyTighter (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : Fi
       table (localEdges k x y j r) (oneSlotCost j q) 0 false :=
   tableMono (fun b u => filter_subset _ _) _ (slotNN j q) _ _
 
-#print axioms tightTransfer
-#print axioms locallyTighter
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

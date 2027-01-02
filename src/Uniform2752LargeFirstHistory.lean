@@ -104,7 +104,5 @@ theorem history_sum (b : Bool) (v g : S → ℚ) (normal : ℚ) {n : ℕ} (B : F
   simp only [historyCost,Fin.consEquiv_apply,Fin.cons_zero,Fin.cons_succ,← mul_sum,
     sum_add_distrib,plain_sum,changed_sum,exactMarked]
 
-#print axioms unpack
-#print axioms history_sum
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.SweepMatrix

@@ -82,6 +82,5 @@ theorem lastCost (free : ∀ a, Exposed k 34 (H a)) (x : Ticket) (i : ℕ) :
   rw [Fintype.sum_sum_type]
   simp [lastFactor]
   linarith
-#print axioms lastCost
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

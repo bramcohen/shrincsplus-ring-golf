@@ -63,8 +63,6 @@ theorem price_eq (i : Fin n) : price c ss d b (readAll r) i =
   intro p
   exact transport R c ss d b r hr (fun z T => ∃ a, Adaptive.probe d z T i a)
       (fun z _ _ eq ext same => request_eq d z eq ext same i) p
-#print axioms loss_eq
-#print axioms price_eq
 omit hr in
 theorem charge (k : Place → Prop) :
     let S := accepted R c ss k
@@ -82,7 +80,6 @@ theorem charge (k : Place → Prop) :
   intro u hu
   simp only [rows,band,mem_filter,surroundings_mem] at hu
   exact sum_le_sum (fun i _ => (price_eq R c ss d b u hu.2 i).ge)
-#print axioms charge
 end Services
 end Joint
 end Outer

@@ -63,8 +63,6 @@ theorem fineEval (f : Gain H) :
   rw [h]
   exact lateEval _ _ _ _ _ _ _ (by decide) _
 
-#print axioms fineEval
-#print axioms earlyEval
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

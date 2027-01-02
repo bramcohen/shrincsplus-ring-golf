@@ -59,6 +59,5 @@ theorem escape (p : leave (a.site j) (w.site j)) (low : 1≤j) (le : j≤t) (hi 
 
 theorem neverVisit (p : leave (a.site j) (w.site j)) (low : 1≤j) (le : j≤t) (hi : t<8) :
     ¬(a.site (t+1)=Sibling w t) := (escape p low le hi).1
-#print axioms escape
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

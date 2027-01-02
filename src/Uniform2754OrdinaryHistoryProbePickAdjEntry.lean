@@ -35,7 +35,6 @@ theorem adjEntry (A Y : Vectors) (X : ℕ → Vectors) (e s R r : ℕ) (cs : Lis
   intro h _
   simp only [Nat.zero_add,entry,bill,mixCat,mixDot Y]
 
-#print axioms adjEntry
 end Seam.Assignment
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

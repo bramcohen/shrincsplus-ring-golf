@@ -48,7 +48,5 @@ theorem alphabet_price {n : ℕ} (b : ℕ) (mask : Fin n → Finset (Fin 4)) (R 
   intro D _
   ring
 
-#print axioms fraction_empty
-#print axioms alphabet_price
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

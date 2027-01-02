@@ -78,8 +78,6 @@ theorem register_pools (plan : admissibleStops k x y a r) (hi : t ≤ j) :
     rw [←size]
     exact pool_erase _ _ hu hv mem
 
-#print axioms register_count
-#print axioms register_pools
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

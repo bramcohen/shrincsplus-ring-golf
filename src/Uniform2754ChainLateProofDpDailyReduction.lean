@@ -26,7 +26,6 @@ theorem daily_of_early (long : 12 ≤ j) (hj : j < 44) (hp : ∀ l d t b, 0 ≤ 
       (value_nn _ _ _ _ _ _ _ _ (point_nn _) hp _) (value_last _ _ _ _ _ _ _ _) b
   · exact step t early b
 
-#print axioms daily_of_early
 end Ranked
 end StopCover
 end

@@ -50,6 +50,5 @@ theorem dated (cap : ∀ i, p i ≤ P) (r : Fin (n+1)) :
       (exchange (cap r) c r.val)
   exact prod_le_prod (fun _ _ => le_max_right _ _) (fun i _ => net_le (cap i) c i.val)
 
-#print axioms dated
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Arrival

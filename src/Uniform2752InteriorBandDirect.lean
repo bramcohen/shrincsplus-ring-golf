@@ -57,6 +57,5 @@ theorem direct_payment (h : M.Hyp H P) (c : ρ → Conf ι) (r : ℚ)
   simpa using first_payment (I := I) (u := fun _ => 0) h c r a1 d0
     (D := univ) (K := K) (by simpa using cap) pm
 
-#print axioms direct_payment
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

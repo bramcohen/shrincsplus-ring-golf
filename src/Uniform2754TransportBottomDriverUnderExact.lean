@@ -36,6 +36,5 @@ theorem under_exact (Q : ℕ) (kg : evalWithAnswerFn h (pg .keygen sk) = some pk
   have e := restrict_eval pg h tp sk (adv pk) u 0 _ (le_min hq ok)
   unfold underCap
   rw [e]
-#print axioms under_exact
 end
 end Uniform2754.Compiler

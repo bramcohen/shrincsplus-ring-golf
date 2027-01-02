@@ -8,7 +8,6 @@ noncomputable section
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 14000
 
-
 def through (x : Site) (v : Bits 4) : ℕ → Site
   | 0 => x
   | n+1 => step (through x v n) (if h : n<4 then v ⟨n,h⟩ else false)
@@ -51,7 +50,5 @@ theorem older (v : Bits 4) {a : Fin 11} (ha : a.val < i.val) :
 def via (F : Site → ℚ) (x : Site) :=
   avg fun v : Bits 4 => transferRate k i r D x v * F (through x v 4)
 
-#print axioms rateAt
-#print axioms older
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

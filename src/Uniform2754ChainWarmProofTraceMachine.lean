@@ -146,4 +146,3 @@ theorem step {unit u q d scale : ℕ} (P : Shelf) (k p : ℕ) (K : PolicyRow) (S
   intro l hl n hn hk j hj t ht
   exact Finset.le_sup (f:=fun r => both P unit u p l n r j) (mem_range.mpr (by omega))
 
-#print axioms step

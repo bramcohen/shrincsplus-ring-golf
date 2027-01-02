@@ -51,6 +51,4 @@ theorem begin_masks (A : ℕ → Finset I) (b : ℕ) (V : Finset I) :
     liveList A b (4*b) V = [] ∧ deadList A b (4*b) V = [] := by
   simp [liveList,deadList,empty_block A b _ le_rfl,maskList,ordered]
 
-#print axioms next_history
-#print axioms begin_masks
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

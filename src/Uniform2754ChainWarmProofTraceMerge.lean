@@ -22,7 +22,6 @@ namespace Forward
 namespace RoundedRates
 open Machine (State)
 
-
 def terminal (q : ℕ) (d : Fin 4) :=
   eval 16 26 q d (lanes shelf (2^500) 16) (finalLane HistU16B8N1.catalogue (2^500))
     sharedRaw.expand (fun _ _ => false) 0
@@ -112,9 +111,6 @@ theorem joined {V : Prices} (safe : Safe V (2^500)) (i : Fin 28) (K : Fin 3 → 
   simp only [terminalEq]
   rfl
 
-#print axioms joined
-
-
 def account (S : Trio) (i : Fin 28) (scale : ℕ) (T : Row → ℚ) :=
   (∑ s ∈ unionFine S, massFine S i scale s * T (.inl s)) +
     ∑ l ∈ range (i.val+2),massWild S i scale l * T (.inr l)
@@ -152,4 +148,3 @@ theorem mergeCap {S : Trio} {i : Fin 28} {scale : ℕ} {T : Fin 4 → Row → �
   have := weightNN i a
   positivity
 
-#print axioms mergeCap

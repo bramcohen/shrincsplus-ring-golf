@@ -63,8 +63,5 @@ theorem coverage (t : ℕ) (ht : t ≤ 36) (ok : Valid p w u v t) (un : Unres p 
   unfold unblocked at c
   omega
 
-#print axioms open_count
-#print axioms coverage
-
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover

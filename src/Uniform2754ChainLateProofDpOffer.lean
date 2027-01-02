@@ -58,8 +58,6 @@ theorem offer_duo (j : ℕ) (d : D) (q : Bool → Fin n)
     exact ⟨ok _,addition_space C O _ _ ne (off _) (off _)⟩
   · simpa only [doubles,order_pair] using chosen
 
-#print axioms offer_single
-#print axioms offer_duo
 end Ranked
 end StopCover
 end

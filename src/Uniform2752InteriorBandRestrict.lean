@@ -46,6 +46,5 @@ theorem compatible_sum (h : M.Hyp H P) (c : ρ → Conf ι) (w0 : ∀ m, 0 ≤ w
   rw [sum_image inj]
   exact le_of_eq (sum_congr rfl fun cv hc => by rw [(mem_filter.mp hc).2])
 
-#print axioms compatible_sum
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model

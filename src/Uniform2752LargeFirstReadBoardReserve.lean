@@ -53,7 +53,6 @@ theorem reserve_nat (z : X) (fresh : (loc z).continued = false) (n : ℕ) (hn : 
   · rw [Nat.cast_sub small]
   exact (sub_nonpos.mpr (Nat.cast_le.mpr (le_of_not_ge small))).trans (Nat.cast_nonneg _)
 
-#print axioms reserve_nat
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

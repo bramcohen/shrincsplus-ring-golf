@@ -63,8 +63,5 @@ theorem force_den (w c m : ℕ) (x : Fin 4) :
 
 end Law
 
-#print axioms roundLaw_ge
-#print axioms Law.force_zero
-#print axioms Law.force_den
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

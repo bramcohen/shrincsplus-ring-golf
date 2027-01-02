@@ -64,8 +64,6 @@ theorem eachWord (h : Exposed k d P) (s : Site) (bs : List Bool) (time : c+bs.le
     apply le_of_eq;ring
   rw [show c-d=0 by omega,min_eq_right (by omega),pow_zero,div_one]
   exact mul_le_mul_of_nonneg_right (probMono fun _ m => m.1) (by positivity)
-#print axioms continueBits
-#print axioms eachWord
 end Suffix
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits

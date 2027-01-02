@@ -23,7 +23,6 @@ set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 open Wide.History2754.Draws
 
-
 namespace Forward.RoundedRates.Direct.Inverse
 open WarmCore.Intake (Occupancy)
 theorem emptyLast (V : Prices) (u q scale : ℕ) (W : ℕ → Occupancy)
@@ -41,5 +40,3 @@ theorem report (q : ℕ) (v : ℕ → ℕ) (l : List ℕ) (h : (List.range (q+1)
   have hx : k < q+1 := Nat.lt_succ_of_le hk
   simp [List.getD,List.getElem?_map,List.getElem?_range hx]
 
-#print axioms emptyLast
-#print axioms report

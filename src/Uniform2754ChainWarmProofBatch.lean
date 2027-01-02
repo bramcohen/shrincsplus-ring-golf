@@ -102,4 +102,3 @@ theorem rankBatch {R : ℕ} (P : Shelf) (unit u p k q : ℕ) (K : PolicyRow) (I 
   simp only [bucketNext,keyPrice,priceEq,←mul_add,←sum_add_distrib]
   rfl
 
-#print axioms rankBatch

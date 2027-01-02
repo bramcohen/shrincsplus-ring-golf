@@ -45,7 +45,5 @@ theorem first_bound (den front c : ℕ) (V : QFlags) (Z : QChanges) (fi : FlagIn
   rw [first_at _ _ _ _ _ _ _ hc]
   exact mix_bound _ _ _ _ _ _ _ _ H0 cost0 (fun d _ => cap d.1) bound
 
-#print axioms plain_at
-#print axioms first_bound
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

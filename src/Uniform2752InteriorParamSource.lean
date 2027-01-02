@@ -90,8 +90,5 @@ def tapeSource (k : Fin 3) (lo : 4 ≤ q) (hi : q ≤ 28) (ok : CompleteAt q)
   get a r := onTape k a r (place a r) menu
   facts a r e _ := tapeFacts lo hi ok e (place a r) menu
 
-#print axioms physicalBit
-#print axioms failureBit
-#print axioms tapeFacts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

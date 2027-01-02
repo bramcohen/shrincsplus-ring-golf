@@ -78,4 +78,3 @@ theorem sharedCell (q : ℕ) (d : Fin 4) (count lim : ℕ)
   simp only [sharedRaw,integerCellEq]
   exact abs_of_nonneg (div_nonneg (by positivity) (mul_nonneg (factorOk ..).le (factorOk ..).le))
 
-#print axioms sharedCell

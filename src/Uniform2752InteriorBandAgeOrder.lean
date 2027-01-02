@@ -35,6 +35,5 @@ theorem age_order {n : ℕ} {R : Finset Arc} {p : Pick n} (h : Deletes R p)
     at_index (valid (h.sub i)),record,code,age]
   omega
 
-#print axioms age_order
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

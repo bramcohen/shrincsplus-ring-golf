@@ -92,8 +92,5 @@ theorem fee_upper (P : Plan q) (k : Fin 3) (e j : ℕ) (b : Bool) (t : Timeline)
 
 end Refresh
 
-#print axioms Refresh.original_counts
-#print axioms Refresh.rerank_counts
-#print axioms Refresh.fee_upper
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

@@ -66,7 +66,6 @@ theorem calibrated
     funext fun e => (p k e.1).rare_game _ ns h
   rw [eq] at quote
   exact quote
-#print axioms calibrated
 end JointServices
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

@@ -69,6 +69,5 @@ theorem player_eval (f : A → SigningLog sz → Raw sz B)
       exact ih (evalWithAnswerFn h (pg .sign (sk,m))) (u+calls h (pg .sign (sk,m))) i
         (log ++ [⟨m,evalWithAnswerFn h (pg .sign (sk,m))⟩])
 
-#print axioms player_eval
 end
 end Uniform2754.Compiler

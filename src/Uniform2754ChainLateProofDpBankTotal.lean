@@ -39,6 +39,4 @@ theorem wordBank_zero (b : ℕ) (masks : List ℕ) (fail : ℕ) :
   have empty : unpack 0 = ∅ := by ext; simp
   rw [empty,fraction_empty]
 
-#print axioms wordBank_price
-#print axioms wordBank_zero
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.StopCover

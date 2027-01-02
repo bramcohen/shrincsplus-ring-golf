@@ -52,8 +52,6 @@ theorem nine_far (w : Path) (j : ℕ) (v : Interval)
     Int.emod_eq_of_lt (by omega : 0 ≤ destination w j v) (by omega)] at h
   omega
 
-#print axioms distant_nine
-#print axioms nine_far
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

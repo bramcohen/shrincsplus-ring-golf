@@ -13,7 +13,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754
 
 theorem pairLast (f : RimArithmetic.Word → RimArithmetic.Word → ℚ) :
@@ -53,8 +52,6 @@ theorem weightedLaw (v : Vector11 → ℚ) (rho : Ranks Vector11) (g : rho.helpe
   have nz : (Fintype.card Vector11:ℚ) ≠ 0 := by positivity
   exact (div_left_inj' nz).mp e
 
-#print axioms vectorLaw
-#print axioms weightedLaw
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

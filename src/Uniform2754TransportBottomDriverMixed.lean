@@ -26,7 +26,6 @@ variable (m : Width) (pos : Place) (key : Menu.Answer)
     {sz : Sizes} (pg : Programs sz)
     (tp : Coins) (adv : Adversary sz) (Q : ℕ)
 
-
 variable (setup : SetupAt m sz)
 def capacity (T : Table) (out : Cursor (Owner m) (Book m))
     (h : Success m pos key policy T fuel out) (draw : Output (Owner m) → Label → Extra) : ℚ :=
@@ -81,6 +80,5 @@ theorem mixed_price (f : Table → ℚ)
   · intro d _
     exact Action.combined w E (dummy m) (tests d) (Menu.Transport.QueueSite.card a)
 
-#print axioms mixed_price
 end
 end Uniform2754.Compiler

@@ -5,7 +5,6 @@ noncomputable section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 12000
 
-
 def PoolBound (n b : ℕ) (F : Fin 44 → Sheet) (Q : Page) :=
   ∀ i k r, k+r ≤ n → (∑ p ∈ dates b, (F p).other i k r) ≤ Q.pool i k
 
@@ -95,8 +94,6 @@ theorem oneStep (hu : Width u) (hb : b ≤ 10) (hn : n ≤ 28)
   rw [←Nat.add_assoc]
   exact rounded ..
 
-#print axioms oneStep
-
 theorem allSteps (hu : Width u) (hn : n ≤ 28) (A D : ℕ → Deck)
     (ok : ∀ b, b ≤ 10 → Agrees (A b) 28 u b)
     (d : ∀ b, b ≤ 10 → Agrees (D b) n u b) (inv : Invoices n S I)
@@ -138,6 +135,5 @@ theorem roots (hu : Width u) (hn : n ≤ 28) (A D : ℕ → Deck)
   have e := h false 3 _ _ rfl good
   exact e
 
-#print axioms roots
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Forest.Single.Prefix.Mixed.Kernel.Sat

@@ -76,7 +76,6 @@ theorem global_bound (x : ℚ) (hx : Menu.c ≤ x) (lo : floorQ ≤ x) (hi : x �
   dsimp only at h
   rw [he] at h
   exact (sum_le_sum cover).trans h
-#print axioms global_bound
 end Services
 end Joint
 end Outer

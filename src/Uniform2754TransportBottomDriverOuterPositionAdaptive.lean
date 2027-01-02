@@ -76,7 +76,6 @@ theorem atMost (k : P → Prop) (aligned : ∀ p r, (z p r).good = ok p) :
     rw [amount,if_pos hp]
     exact fail
   exact sum_nonneg (fun p _ => nn p)
-#print axioms atMost
 end Adaptive
 end Joint
 end Outer

@@ -49,7 +49,6 @@ theorem adjustPrice (a : Blend I p w) :
     Signed.adjust,delta,homogeneous,fees]
   ring
 
-
 theorem priceEq (a : Blend I p w) :
     price j0 v a = Signed.merge a.choices a.pay (fun i => (a.row i).price j0 v) := by
   simp_rw [Seam.adjustPrice j0 v,adjustPrice j0 v]
@@ -65,7 +64,6 @@ theorem lift (tot : ∑ j,v j=1) (low : ∀ j,0 ≤ v j) (a : Blend I p w) :
   rw [priceEq]
   exact Signed.mergeLift (none,j0) a.choices a.pay a.low
     (fun i _ => (a.row i).lift j0 v tot low)
-#print axioms lift
 end Blend
 end Seam
 end

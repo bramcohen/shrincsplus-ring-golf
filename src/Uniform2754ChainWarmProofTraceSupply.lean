@@ -85,8 +85,6 @@ theorem extent (i : Fin 28) (S : Trio) (g : Supply) (h : Covers S (i.val+1) g)
   exact div_le_div_of_nonneg_right
     (mul_le_mul_of_nonneg_left (Nat.cast_le.mpr (h.wild a l fit)) (weightNN i a)) (by positivity)
 
-#print axioms extent
-
 /-- Certify one charge against the actual seven-step chain. The table may include
     additional states, which lets us construct it without computing the exact support. -/
 theorem certify {D : Books} (ok : Correct D) (K : WidthPolicy) (Y : Values) (hy : Accepted D K Y)
@@ -99,4 +97,3 @@ theorem certify {D : Books} (ok : Correct D) (K : WidthPolicy) (Y : Values) (hy 
   rw [line,if_neg (by omega)] at h
   exact ⟨J,h.trans ((extent i (finalState D K i) g carry (Y i) hf hw (2^192)).trans bounded)⟩
 
-#print axioms certify

@@ -58,7 +58,6 @@ theorem shape_of_plan {coarse : Bool} {t : ℕ} {b : Node n j} {x : Ticket} {y :
     rw [desc.2.1,←m]
     exact (mem_filter.mp (on u).2).2.2
 
-#print axioms shape_of_plan
 end Ranked
 end StopCover
 end

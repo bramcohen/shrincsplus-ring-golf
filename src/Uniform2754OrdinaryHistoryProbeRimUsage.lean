@@ -52,8 +52,6 @@ theorem outsideFee (hi : t ≤ 44) (time : t ≤ 36+u.val.1.val)
   have b := (mem_filter.mp g).1
   rw [←f] at g
   exact out (service f time hi ((exactRecord k b).mp g) (later q hq))
-#print axioms priced
-#print axioms outsideFee
 end Rim
 end Seam
 end

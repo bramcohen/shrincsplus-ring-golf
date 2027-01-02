@@ -45,6 +45,5 @@ theorem first_check (h : Ends u q p guard) (fit : MixFit p.front p.blocks H)
   exact uncompress hrow nn (continuation_nn _ _ _ _) (continuation_nn _ _ _ _)
     (show 0 ≤ scale b c by unfold scale; positivity) f up
 
-#print axioms first_check
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands

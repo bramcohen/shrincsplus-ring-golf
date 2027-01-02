@@ -86,9 +86,5 @@ theorem bookSlotFacts (lo : 4 ≤ q) (hi : q ≤ 28) (ok : CompleteAt q)
     exact ⟨by decide,ok _ ht,occupied_coverage p w _ _ _ ht (deep.1.1 _ t.isLt)
       un nD nO _ rfl valid book⟩
 
-#print axioms clippedLegal
-#print axioms clippedExact
-#print axioms bookFirst
-#print axioms bookSlotFacts
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History

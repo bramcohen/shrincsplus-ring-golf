@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 open _root_.Alias29.Alphabet
 def digitsLast (i : ℕ) : RimArithmetic.Word :=
   [digit (word last i) 0,digit (word last i) 1,digit (word last i) 2,digit (word last i) 3]
@@ -39,7 +38,6 @@ theorem uniformLast (f : RimArithmetic.Word → ℚ) :
   | cons z L ih => simp only [List.flatMap_cons,List.map_append,List.sum_append,
       List.map_replicate,List.sum_replicate,nsmul_eq_mul,List.map_cons,List.sum_cons,ih]
 
-#print axioms uniformLast
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

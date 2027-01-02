@@ -38,6 +38,4 @@ theorem step_perm (mask test pad : ℕ) {l r a b : List ℕ} (p : l.Perm r) (q :
     exact ⟨(p.map _).append (.refl _),q⟩
   | _+3 => exact ⟨p,q⟩
 
-#print axioms normalized_eq
-#print axioms step_perm
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.CensusDp

@@ -98,6 +98,5 @@ theorem accessible (n : ℕ) :
         exact (enlarges (fun i => publicSet p.grant es i || p.grant es m i) j
           (by simp [e])).symm
 
-#print axioms accessible
 end
 end Uniform2754.Compiler

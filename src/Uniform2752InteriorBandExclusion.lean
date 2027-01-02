@@ -39,7 +39,6 @@ theorem Ordinary.excludes {a : ℕ} (site : Ordinary tape target s z)
 termination_by s-a
 decreasing_by omega
 
-
 def centered (tape : Tape Λ) (target : ℕ → Fin 2049) (a : ℕ) (C : Finset Λ) : Prop :=
   ∀ l ∈ C, tape.pos l a = target a
 
@@ -121,8 +120,4 @@ theorem first_price {P early late : ℚ} {c e n : ℕ}
   refine max_le_max ?_ le_rfl
   split_ifs at h ⊢ <;> rw [Nat.cast_add] <;> linarith
 
-#print axioms ending_exclusion
-#print axioms first_price
-#print axioms Ordinary.excludes
-#print axioms first_exclusion
 end Short2755.Primary.RootGame.Alias29.Contacts.BandOrder

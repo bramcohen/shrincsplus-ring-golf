@@ -52,6 +52,5 @@ theorem transfer (T : Table) (pos : good T) (k : ℕ) (L : Rates) (low : ok L)
     Signed.mix L F 0 ≤ ordered T k (L.map unspent) := by
   have a := Signed.mixLe L low 0 (fun h _ b => cap h (by simpa using b))
   exact a.trans (retire L low _ (fun i => mul_nonneg (by positivity) (pos _)) 0).1
-#print axioms transfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling

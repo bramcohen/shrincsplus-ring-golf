@@ -100,6 +100,5 @@ theorem expandPaid (lo : ∀ V,0 ≤ F V) {f : H → ℕ}
         · exact lo _
         exact expandedNN lo ..
       exact le_rfl
-#print axioms expandPaid
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Partial.Flex.Wide.History2754

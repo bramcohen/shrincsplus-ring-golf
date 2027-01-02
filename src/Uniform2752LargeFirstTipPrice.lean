@@ -60,8 +60,5 @@ theorem tip_rounded (w : Path) (s : ℕ) (late : 36 ≤ s)
 
 end Refresh
 
-#print axioms Refresh.tip_inj
-#print axioms Refresh.complete_guard
-#print axioms Refresh.tip_rounded
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

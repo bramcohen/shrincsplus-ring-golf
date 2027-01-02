@@ -12,7 +12,6 @@ namespace Seam.Pool
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.Tree
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling
 
-
 local instance modelProbe : DecidableEq Probe := Classical.typeDecidableEq Probe
 variable {J : Type}
 
@@ -46,7 +45,6 @@ theorem Targets.exact (d : Targets J) (c h : ℕ) (size : c+h≤78) :
   rw [RimArithmetic.transfer_normalized c h size]
   exact early (fun _ => 0) c h size
 
-#print axioms Targets.exact
 end Seam.Pool
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

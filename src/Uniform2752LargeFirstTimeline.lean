@@ -96,6 +96,5 @@ theorem recorded_peak (k : Fin 3) (a : Bucket q) (r : Ticket) (j : ℕ)
   unfold peak
   exact congrArg (fun f : Fin 9 → ℕ => univ.sup f) (funext (tape_adjust k a r j h))
 
-#print axioms recorded_peak
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

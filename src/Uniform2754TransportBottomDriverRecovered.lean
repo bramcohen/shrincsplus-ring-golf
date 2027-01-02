@@ -83,7 +83,6 @@ theorem cap_agree (n L : ℕ) (t : Raw sz Bool) (es : History sz)
         rw [he]
         let v := ans (s2 m)
         exact congrArg (List.cons ((Raw.sign m k,es),rel)) (ih L (k v) (.issue m v :: es) y ok.2)
-#print axioms cap_agree
 end Channel
 end
 end Uniform2754.Compiler

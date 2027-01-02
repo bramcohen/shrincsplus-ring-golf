@@ -17,7 +17,6 @@ variable {H : Type} [Fintype H] [DecidableEq H] {u b k : ℕ}
 namespace Cohorts
 variable {g : H → Status} {r : H → Run}
 
-
 def GuideCheck (choose : Guide) (i : Fin 3) (n : ℕ) (d : Fin 4)
     (j : Band) (Y : WordPrice) :=
   let u := Event.width i
@@ -47,7 +46,6 @@ theorem fourPrices (choose : Guide) (Y : Band → Tables) (p : Band → ℚ)
   · exact (directPrice choose h (Y j) (cert j h)).trans (direct j h)
   exact duty j (by omega)
 
-#print axioms fourPrices
 end Cohorts
 end Seam.PhysicalSum.Bands
 end

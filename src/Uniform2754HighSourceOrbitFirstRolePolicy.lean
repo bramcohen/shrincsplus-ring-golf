@@ -79,7 +79,6 @@ theorem total (lo : 29 ≤ n) (hi : n ≤ 73) (u : Finset Spot → Scheme n j)
     (fun _ _ h => h.2.2)).trans ?_
   exact sum_le_sum fun s h => mul_le_mul_of_nonneg_left
     (d.policy lo hi (mem_powerset.mp h) (u s)) (factorNN hq _ _ _)
-#print axioms total
 end AnyCut.Plan
 end Suffix
 end

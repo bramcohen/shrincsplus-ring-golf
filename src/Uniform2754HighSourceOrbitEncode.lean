@@ -37,7 +37,5 @@ theorem encodeList {L : List Rolling.Step} {as : List Action}
     obtain ⟨u,rfl⟩ := encodeOne _ _ h
     obtain ⟨t,rfl⟩ := ih
     exact ⟨(u,t),rfl⟩
-#print axioms encodeOne
-#print axioms encodeList
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last

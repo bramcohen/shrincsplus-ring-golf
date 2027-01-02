@@ -18,4 +18,3 @@ theorem rows2 : (List.range (s.q+1)).all (part s 2 w2 cached2) = true := by
   rw [show List.range (s.q+1) = ([0,1,2] ++ [3,4,5] ++ [6,7,8] ++ [9,10]) by decide +kernel]
   simp only [List.all_append,check2L0,check2L1,check2L2,check2L3,Bool.and_self]
 theorem h3 : Saved s 3 w3 d3 := advance h2 (by decide) rows2
-#print axioms h3

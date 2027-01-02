@@ -37,7 +37,6 @@ theorem sign_branch (m : Message) (next : Option (Signature sz) → Branch sz D)
       let a := c.payload es m (PublicRun.visible x avail) o
       (next a (.issue m a :: es) avail).player := rfl
 
-#print axioms frame_branch
 end Channel
 end
 end Uniform2754.Compiler

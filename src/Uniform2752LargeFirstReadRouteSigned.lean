@@ -65,7 +65,6 @@ theorem signed_bound (k : Fin 3) (lo : 29 ≤ q) (hiq : q ≤ 45)
     (fun xs hx p hp => large ⟨xs,p⟩ (mem_sigma.mpr ⟨hx,hp⟩))
     (fun xs hx p hp => small ⟨xs,p⟩ (mem_sigma.mpr ⟨hx,hp⟩)) K
 
-#print axioms signed_bound
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

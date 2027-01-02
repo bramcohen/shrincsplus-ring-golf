@@ -68,7 +68,6 @@ def idle : MiddleBlock q L w where
   law := x.law
   safe := trivial
   quiet := x.quiet
-#print axioms represents
 end Scene
 
 end Outer

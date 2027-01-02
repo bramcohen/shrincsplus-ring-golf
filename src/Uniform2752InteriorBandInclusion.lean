@@ -57,6 +57,5 @@ theorem inclusion :
   rw [← sum_filter,← sum_mul,cancel S ((mem d S).mp hf)]
   simp [ite_mul]
 
-#print axioms inclusion
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Words

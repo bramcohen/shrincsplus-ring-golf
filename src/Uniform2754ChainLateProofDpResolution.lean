@@ -83,7 +83,6 @@ theorem pair_resolution (plan : admissibleStops k x y a r) (d : Fin j)
   · unfold pendingJoin
     split <;> simp
 
-#print axioms pair_resolution
 end Ranked
 end StopCover
 end

@@ -29,6 +29,5 @@ theorem nonheads {c : ρ → Conf ι} (hc : M.ok I c) (l : Fin (a.order c).lengt
   unfold history chain
   exact prod_le_prod (fun i _ => by unfold g; split; exact zero_le_one; exact pos _) (fun i _ => step i)
 
-#print axioms nonheads
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.RootElim.Model.Assignment

@@ -37,8 +37,6 @@ theorem terminal_weight (j : ℕ) (h : Hist) :
   rw [←mode_total]
   simp only [finalWeight,modeSum,mul_one,mul_sum]
 
-#print axioms mode_mean
-#print axioms terminal_weight
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

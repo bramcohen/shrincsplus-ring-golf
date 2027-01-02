@@ -79,7 +79,6 @@ theorem replay_all (b V : Table) (cp : Coupled c ss U d V) (ok : MenuConsistent 
     · intro q t es h fresh
       exact reads c ss U d b calm V H cp ok ⟨j,le⟩ q t es h fresh (ext.read ⟨j,le⟩ e q t es h fresh)
     exact ext.sign ⟨j,le⟩ e
-#print axioms replay_all
 end Services
 end Joint
 end Outer

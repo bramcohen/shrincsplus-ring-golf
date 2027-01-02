@@ -61,7 +61,6 @@ theorem takes_live (plan : admissibleStops k x y a r) (h : takes k x y a d act) 
     · exact .inl (.inr ⟨pair,m⟩)
   · rintro ((h|h)|h) <;> exact h.2
 
-#print axioms takes_live
 end Ranked
 end StopCover
 end

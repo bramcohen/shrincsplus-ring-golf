@@ -35,9 +35,6 @@ theorem deltaPos (k n h : ℕ) (M : WordMask) : 0 ≤ D.delta k n h M := by
 theorem totalEq (k n h : ℕ) (M : WordMask) :
     D.delta k n h M + D.packed k n h M = D.compiled k n h ∅ M :=
   sub_add_cancel _ _
-#print axioms deltaEq
-#print axioms deltaPos
-#print axioms totalEq
 end Digits
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return.PriorMask.Last.RankLaw

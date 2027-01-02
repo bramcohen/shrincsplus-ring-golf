@@ -50,6 +50,5 @@ theorem fresh_output (i : Fin n) :
       (fun t => strike w a u draw s pg g t i) (fun t => predict w a u draw s pg g t i))
     (Nat.cast_nonneg _)
 
-#print axioms fresh_output
 end
 end Uniform2754.Compiler.Tape

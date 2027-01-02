@@ -42,9 +42,6 @@ theorem mergeEval (p : I → X → ℚ) (L : List (X → ℚ)) (S : Finset B) :
     eval hit (merge A v p :: L) S = ∑ i ∈ A,v i * eval hit (p i :: L) S := by
   simp only [eval,merge,sum_mul,mul_sum,mul_assoc]
   rw [sum_comm]
-#print axioms mergeLift
-#print axioms mergeAdjust
-#print axioms mergeEval
 end Signed
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

@@ -33,6 +33,5 @@ theorem short_pick {n : ℕ} {R : Finset Arc} {p : Pick n} (h : Deletes R p)
     hit,c.trans col.symm,fee,item⟩
   exact hit.2.1.length_eq.symm.trans List.length_ofFn
 
-#print axioms short_pick
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

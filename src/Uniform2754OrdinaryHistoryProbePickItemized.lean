@@ -22,8 +22,6 @@ variable {H X : Type} [Fintype H] [DecidableEq H] [DecidableEq X] {q z : ℕ}
 variable {u : ℕ} {key : X → Fin u} {S V L : H → Finset X}
     {g : H → Status} {M A N : H → ℚ}
 
-
-
 open Assignment PhysicalSum
 namespace BatchData
 variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
@@ -31,7 +29,6 @@ variable (a : BatchData p w r b) (d : Fin 4) (q0 : Vector11)
 open Wide.History2754.Witness.Discount (Selection)
 open Wide.History2754.Draws
 variable (Q z : ℕ) (m : Paired.Mask) (s : Selection)
-
 
 open Signed Reentry.Uniform2754.HighSource.Rolling
 def item {D : Type} [Fintype D] (root : (D ↪ H) → Option H) (score : (D ↪ H) → H → ℕ)
@@ -62,7 +59,6 @@ theorem unconditional (size : Fintype.card H ≤ 78)
         figure (r:=r) (b:=b) d Q z m s (a.nearItems d q0) (a.farItems d q0) :=
   a.certified d q0 Q z m s size (a.itemized d q0 m) prior hq valid R sub
 
-#print axioms unconditional
 end BatchData
 end Seam.Pool
 end

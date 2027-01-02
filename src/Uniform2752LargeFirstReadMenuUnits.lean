@@ -38,9 +38,6 @@ theorem before_prices (e j : ℕ) (b : Bool) (s : ℕ)
     ((Recorded.price e j b).price s) (by rw [add_zero,add_mul]; exact h.1)
   simpa only [Nat.cast_zero,zero_div,add_zero,Recorded.spot,Recorded.fee] using le
 
-#print axioms menu_units
-#print axioms direct_units
-#print axioms before_prices
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

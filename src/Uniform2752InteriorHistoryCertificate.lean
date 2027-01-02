@@ -87,9 +87,6 @@ theorem joint_bound (pays : ∀ k q, (F k q).Pays)
     spill_ceil (pair_bound F pays event hf wt) (tick_total total)
   linarith only [bound]
 
-#print axioms pair_bound
-#print axioms tick_total
-#print axioms joint_bound
 end
 
 /-! A slice fixes the external token data and sums over monomials
@@ -158,9 +155,6 @@ theorem slice_bound (D : M.Histories I Ω Λ) (p : Ω → ι → ℚ)
   rw [mul_sum] at bound
   exact (normalized_cover cover positive).trans bound
 
-#print axioms normalized_cover
-#print axioms inject_cover
-#print axioms slice_bound
 end
 
 /-! Interface between the pointwise slice cover and the full trace
@@ -206,7 +200,6 @@ theorem full_of_slices {n : ℕ} {G : ℕ → ℕ → ℚ} {w : ℕ → State �
   · intro z
     exact (normalized_cover (k := k) (s.cover z) (s.slices z)).trans (s.outerCost z)
 
-#print axioms full_of_slices
 end
 
 /-! Conditional interface for the selected grid. Only traces with a
@@ -285,9 +278,6 @@ theorem joint_of_certificates (families : ∀ k q, Family k q)
   obtain ⟨h⟩ := cert k q lo hi c hc
   exact h.bound hi
 
-#print axioms inactive
-#print axioms Certificate.bound
-#print axioms joint_of_certificates
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 end

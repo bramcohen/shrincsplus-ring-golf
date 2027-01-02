@@ -83,7 +83,5 @@ theorem batchIff (a : Ticket) : avoids k j r b a T ↔
     exact h _ (mem_biUnion.mpr ⟨q,hq,hz⟩) m
   exact ⟨l _ (mem_insert_self ..),fun q hq => l _ (mem_insert_of_mem hq)⟩
 
-#print axioms validBatch
-#print axioms batchIff
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

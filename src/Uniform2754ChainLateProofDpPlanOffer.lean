@@ -43,7 +43,6 @@ theorem offer_action {d : Fin j} {act : Action n} {S J : Finset (Fin n)} {m : �
     · rw [survive,inter_eq_left.mpr stay,live]
     · cases c; exact ne; exact ne.symm
 
-#print axioms offer_action
 end Ranked
 end StopCover
 end

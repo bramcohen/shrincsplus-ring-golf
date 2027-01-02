@@ -46,6 +46,5 @@ theorem projected {H F : Box n} (p : Projection k x i H F) :
     tailCost (suffix k n x i) H ≤ (∏ a, p.c a) * tailCost (suffix k n x i) F := by
   rw [←moveCost k x i p.σ H]
   exact transferCost (suffixRule k n x i) (H ∘ p.σ) F p.c p.nn p.fee
-#print axioms projected
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource

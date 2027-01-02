@@ -50,7 +50,5 @@ theorem slice_injective {H : Type} (S : Fin 11 → Finset (Fin q))
   rwa [read_insert _ (distinct S),read_insert _ (distinct S)] at e
 
 end Refresh
-#print axioms Refresh.tape_carrier
-#print axioms Refresh.slice_injective
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

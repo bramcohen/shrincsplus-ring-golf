@@ -57,6 +57,5 @@ theorem physical_cover (j : ℕ) (hj : j ≤ 27)
   have le : 8 * (k:ℚ) ≤ c + 8 := by exact_mod_cast (show 8 * k ≤ c+8 by omega)
   linarith
 
-#print axioms physical_cover
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small

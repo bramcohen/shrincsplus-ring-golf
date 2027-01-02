@@ -58,6 +58,5 @@ theorem prefix_count {n : ℕ} (r : Fin 5) (d : Draw n) (w : Fin 4 → Bool) :
   simpa only [padDraw,if_neg (Nat.not_lt.mpr hj)] using congrFun (mem_filter.mp hu).2 j
 
 end Rank
-#print axioms Rank.prefix_count
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover

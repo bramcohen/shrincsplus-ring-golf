@@ -46,10 +46,6 @@ theorem wire_positive (e j : ℕ) (b : Bool) (t l f n : ℕ) (i : Fin 10) :
   unfold pricesAt vector
   exact div_nonneg (Nat.cast_nonneg _) (Nat.cast_nonneg _)
 
-#print axioms paying_info
-#print axioms paying_prices
-#print axioms paying_injective
-#print axioms wire_positive
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

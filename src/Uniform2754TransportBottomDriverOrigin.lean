@@ -51,6 +51,5 @@ theorem origin (ret : Retained w a u T draw) (ht : w.FromTable a u T) (n : ℕ)
   · exact Or.inl ⟨fresh,h⟩
   exact Or.inr h
 
-#print axioms origin
 end
 end Uniform2754.Compiler

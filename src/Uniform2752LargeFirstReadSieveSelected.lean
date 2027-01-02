@@ -34,7 +34,6 @@ theorem Listed.selected (lo : 29 ≤ q) (hiq : q ≤ 45) (a : Listed q d r col x
   rw [mul_sum,sum_div]
   exact sum_congr rfl fun p _ => by ring
 
-#print axioms Listed.selected
 end Column
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Ref

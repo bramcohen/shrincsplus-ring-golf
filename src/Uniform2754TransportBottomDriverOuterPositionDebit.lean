@@ -73,7 +73,6 @@ theorem debit (k : P → Prop) (p : P) (cost bill : (P → A) → ℚ)
     split
     · apply idle; simpa using (mem_compl.mp ht)
     exact le_rfl
-#print axioms debit
 end Joint
 end Outer
 end

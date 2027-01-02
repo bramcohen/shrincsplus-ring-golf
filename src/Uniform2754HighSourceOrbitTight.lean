@@ -56,7 +56,5 @@ theorem tightRole {d : ℕ} {r : Site} (lo : 2≤d) (hi : t+d≤44)
   unfold right marker
   rw [m,z]
   exact h
-#print axioms tightPast
-#print axioms tightRole
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Return

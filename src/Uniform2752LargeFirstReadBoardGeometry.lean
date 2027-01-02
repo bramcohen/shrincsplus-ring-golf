@@ -86,9 +86,6 @@ theorem in_frame (loc : X → Interval)
       (pick_rooted (Fintype.mem_piFinset.mp mem i) (mem_filter.mp hv).2).1
     exact ⟨d,hd,eq.symm,eq.symm,rfl,hp⟩
 
-#print axioms separated
-#print axioms in_frame
-#print axioms edge_date
 end Board
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

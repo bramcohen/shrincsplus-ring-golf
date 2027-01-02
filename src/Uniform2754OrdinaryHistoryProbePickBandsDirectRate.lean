@@ -48,7 +48,6 @@ theorem directBill (C : Costs) (cut : ℕ) {j : Band} (direct : j.val < 3) :
   funext k i
   simp only [bill,directRate,root,Paired.normalized,Paired.numerator,directEq direct]
 
-#print axioms directBill
 end Seam.PhysicalSum.Bands
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple

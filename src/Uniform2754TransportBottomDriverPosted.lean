@@ -103,6 +103,5 @@ theorem incident_bound :
   rw [score,score_eq _ _ _ _ _ _ _ _ _ _ out h.run,finish]
   exact tally_nonneg _ _
 
-#print axioms incident_bound
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout.Bottom.Active

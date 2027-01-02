@@ -76,7 +76,6 @@ theorem rate_lift (a : G ↪ H) (f : F ↪ B) (m : ℕ)
   · rfl
   · rfl
 
-#print axioms rate_lift
 end Reads
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff

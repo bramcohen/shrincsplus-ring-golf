@@ -59,8 +59,6 @@ theorem lastRelease (plan : admissibleStops k x y a r)
   have minAge := (agePrice (.inr (.inr rfl) : rangeCase 1023) pos bound reach).1.1
   omega
 
-#print axioms loggedDistance
-#print axioms lastRelease
 end StopCover
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

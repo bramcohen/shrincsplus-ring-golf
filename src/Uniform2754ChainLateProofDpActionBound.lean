@@ -66,7 +66,6 @@ theorem route_bound (hj : j < 44) : routeBound k p coarse e b (pointRate (Event.
     unfold lanePrice
     ring
 
-#print axioms route_bound
 end Ranked
 end StopCover
 end

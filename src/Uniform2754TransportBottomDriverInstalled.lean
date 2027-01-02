@@ -71,6 +71,5 @@ theorem installed_transfer (consistent : Consistent h T) (ht : w.FromTable a u T
   transfer w a u _ pg sk h (install w a u draw p) tp adv pk kg floor low Q win
     (fun i same => installed w a u draw p pg sk h T _ consistent ht fibers i.val (good i same))
 
-#print axioms installed_transfer
 end
 end Uniform2754.Compiler

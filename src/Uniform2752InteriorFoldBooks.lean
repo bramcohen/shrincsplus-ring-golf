@@ -124,6 +124,4 @@ theorem caps (q : ℕ) (lo : 4 ≤ q) (hi : q ≤ 28) (p : Tapes (Fin q)) :
     Caps p (capsOf q) :=
   bookCaps_caps p (valid_book q lo hi).1 (valid_book q lo hi).2
 
-#print axioms valid_book
-#print axioms caps
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books

@@ -65,6 +65,5 @@ theorem localTransfer (k : Fin 3) (x : Ticket) (y : Bucket n) (j : ℕ) (r : Fin
   exact sum_le_sum_of_subset_of_nonneg
     (fun d hd => mem_filter.mpr ⟨mem_univ _,edgeLocal hd⟩)
     (fun d _ _ => mul_nonneg (slotNN _ _ _ _) (nn _ _))
-#print axioms localTransfer
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full

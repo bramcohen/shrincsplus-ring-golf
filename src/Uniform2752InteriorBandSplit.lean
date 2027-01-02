@@ -44,5 +44,4 @@ theorem follow (fuel : ℕ) (T : Terms) (Ks : List ℕ) (left w n : ℕ)
       (List.replicate j w ++ Ks) (left - j*w) (w/2))
     (fun _ _ h => growth K q _ _ _ _ _ h) T le early emit
 
-#print axioms follow
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Later.Loop

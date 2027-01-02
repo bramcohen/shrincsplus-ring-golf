@@ -111,7 +111,5 @@ theorem adaptive (hp : p = w.respond base T d)
     rw [choice k,same k]
     exact h.offered k
 
-#print axioms adaptive
-#print axioms same_offer
 end
 end Uniform2754.Menu.Transport.QueueSite.Layout

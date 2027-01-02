@@ -72,10 +72,5 @@ theorem jointOfLive {f : Kernel} (checks : LiveChecks f) (price : BookTests f) :
       Ordinary2754.Triple.Repair.Lag.Physical.exactRows ≤ 2530580843 :=
   jointOfRoom (roomOfLive checks price)
 
-#print axioms pairCost
-#print axioms priceIff
-#print axioms roomOfLive
-#print axioms pooledOfLive
-#print axioms jointOfLive
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
