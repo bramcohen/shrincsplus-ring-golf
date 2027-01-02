@@ -1,5 +1,6 @@
 import SignLogCapMomentWitness2752
-import SignLogHT3LeafEntry2752
+import SignLogHT3LeafReturned2752
+import SignLogA5FirstCut2752
 import SignLogCapTopBack2752
 import SignLogCapTopStatus2752
 import SignLogMatchedBlocks
