@@ -231,6 +231,13 @@ theorem tagData_observed_word (b : (seededTags a Q input).B)
 
 #print axioms tagData_observed_word
 #print axioms seededSelector
+#print axioms targetDecoder_splice
+#print axioms proposal_of_fiber
+#print axioms proposal_eq_none
+#print axioms tagData_injective
+#print axioms rowTag_data
+#print axioms tagData_live
+#print axioms rowFresh_of_table
 #print axioms row_live_fiber
 #print axioms rowTag
 #print axioms proposal_eq_some_iff

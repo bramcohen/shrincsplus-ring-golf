@@ -166,6 +166,7 @@ theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : Seeded
 #print axioms seededGame_of_proposal
 #print axioms seeded_ordered_fields
 #print axioms seededInstalledRows
+#print axioms seededPopulation
 #print axioms seeded_population_ordered
 #print axioms seeded_winner_fields
 end
