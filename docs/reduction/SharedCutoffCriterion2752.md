@@ -230,3 +230,17 @@ injection. An equality between `modelWordAt` and frame/rank metadata
 can then be proved by structural induction over the installed model,
 including the HT1 ragged branch. Cardinality and block permutation
 alone cannot replace that induction.
+
+The induction must carry **two embeddings and a disjointness
+invariant**, rather than just injectivity of the site map. At a node,
+carry `siteSlot : TreeSite sh ↪ Fin M.T` and the installed
+`M.outSlot : Fin M.newCap ↪ Fin M.T`, with disjoint ranges. The leaf
+case has empty `TreeSite`, so separation is immediate, even for a
+double tip with its separate scratch slot. At a join, the left and
+right old-rank site images use `left.outSlot` and `right.outSlot`,
+while descendant site images use the recursive `siteSlot`. The child
+disjointness invariant separates those two kinds of coordinates.
+`eL` and `eR` separate the children, and `eS` separates the new
+parent output from both. This proves injectivity and the new
+site/output disjointness in the same structural step. Omitting that
+stronger invariant leaves the within-child collision case open.
