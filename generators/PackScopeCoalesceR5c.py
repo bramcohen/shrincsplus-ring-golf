@@ -80,8 +80,10 @@ def is_hoistable_open(line: str) -> bool:
 
 
 def is_strict_abs_open(line: str) -> bool:
-    """True iff `line` is an `open` whose resolution is independent of any prior
-    relative `open` in the current section."""
+    """True iff `line` is an `open` (or section option) whose resolution is independent
+    of any prior relative `open` in the current section."""
+    if line in _HOISTABLE_SECTION_OPTS:
+        return True
     if not is_hoistable_open(line):
         return False
     rest = line[5:].strip()
@@ -237,20 +239,54 @@ def _merge_adjacent_ns(nodes):
     return merged
 
 
+_HOISTABLE_SECTION_OPTS = frozenset({
+    'set_option autoImplicit false',
+    'set_option backward.isDefEq.respectTransparency false',
+})
+
+
+def _split_plain_open(line: str) -> list[str]:
+    """If `line` is a plain multi-target `open A B C` (no scoped/hiding/renaming/parens/in),
+    split into `['open A', 'open B', 'open C']` so common prefixes hoist cleanly."""
+    if not is_hoistable_open(line):
+        return [line]
+    rest = line[5:].strip()
+    if rest.startswith('scoped ') or '(' in rest or ' renaming ' in rest:
+        return [line]
+    toks = rest.split()
+    if len(toks) <= 1:
+        return [line]
+    return ['open ' + t for t in toks]
+
+
 def _split_leading_opens(children):
     opens = []
     idx = 0
-    while idx < len(children) and children[idx][0] == 'line' and is_hoistable_open(children[idx][1]):
-        opens.append(children[idx][1])
-        idx += 1
+    while idx < len(children) and children[idx][0] == 'line':
+        ln = children[idx][1]
+        if is_hoistable_open(ln):
+            opens.extend(_split_plain_open(ln))
+            idx += 1
+        elif ln in _HOISTABLE_SECTION_OPTS:
+            opens.append(ln)
+            idx += 1
+        else:
+            break
     has_noncomp = False
     if idx == len(children) - 1 and children[idx][0] == 'noncomp':
         has_noncomp = True
         inner = children[idx][2]
         j = 0
-        while j < len(inner) and inner[j][0] == 'line' and is_hoistable_open(inner[j][1]):
-            opens.append(inner[j][1])
-            j += 1
+        while j < len(inner) and inner[j][0] == 'line':
+            ln = inner[j][1]
+            if is_hoistable_open(ln):
+                opens.extend(_split_plain_open(ln))
+                j += 1
+            elif ln in _HOISTABLE_SECTION_OPTS:
+                opens.append(ln)
+                j += 1
+            else:
+                break
         rest = inner[j:]
     else:
         rest = children[idx:]
@@ -279,7 +315,7 @@ def _hoist_common_opens_and_noncomp(nodes):
         return None
 
     def build_sec(opens, has_nc, rest):
-        body = [('line', o, 'open') for o in opens] + rest
+        body = [('line', o, 'set_option' if o.startswith('set_option ') else 'open') for o in opens] + rest
         if has_nc:
             return ('noncomp', None, body)
         return ('section', None, body)
@@ -343,7 +379,7 @@ def _hoist_common_opens_and_noncomp(nodes):
                     rem_ops = [o for o in ops_t[plen:] if o not in abs_set]
                     inner_secs.append(build_sec(rem_ops, nc_t and not best_nc, rest_t))
                 inner_secs = _hoist_common_opens_and_noncomp(inner_secs)
-                wrapper_body = [('line', o, 'open') for o in (best_pref + best_abs)] + inner_secs
+                wrapper_body = [('line', o, 'set_option' if o.startswith('set_option ') else 'open') for o in (best_pref + best_abs)] + inner_secs
                 if best_nc:
                     out.append(('noncomp', None, wrapper_body))
                 else:
@@ -407,6 +443,15 @@ def _fuse_ns(nodes):
     return out
 
 
+def _is_plain_open_line(l: str) -> bool:
+    if not l.startswith('open '):
+        return False
+    rest = l[5:].strip()
+    if not rest or rest.startswith('scoped ') or '(' in rest or ' renaming ' in rest or ' hiding ' in rest or ' in ' in l or l.endswith(' in'):
+        return False
+    return True
+
+
 def _render(nodes) -> str:
     lines: list[str] = []
 
@@ -414,7 +459,11 @@ def _render(nodes) -> str:
         for n in ns:
             k = n[0]
             if k == 'line':
-                lines.append(n[1])
+                l = n[1]
+                if lines and _is_plain_open_line(lines[-1]) and _is_plain_open_line(l):
+                    lines[-1] = lines[-1] + ' ' + l[5:].strip()
+                else:
+                    lines.append(l)
             elif k == 'section':
                 lines.append('section')
                 emit(n[2])

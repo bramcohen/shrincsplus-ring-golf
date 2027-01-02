@@ -350,15 +350,18 @@ def main():
         mod_prefix = 'ShrincsGolfCandidate.' if args.emit_venue else ''
         digest = hashlib.sha256()
         pack_sizes = {}
-        _opt_hb_re = re.compile(rb'^set_option maxHeartbeats (\d+)\s*$')
-        _opt_rd_re = re.compile(rb'^set_option maxRecDepth (\d+)\s*$')
-        _opt_ex_re = re.compile(rb'^set_option exponentiation\.threshold (\d+)\s*$')
+        _opt_hb_re = re.compile(rb'^set_option maxHeartbeats (\d+)(?:\s+in)?\s*$')
+        _opt_rd_re = re.compile(rb'^set_option maxRecDepth (\d+)(?:\s+in)?\s*$')
+        _opt_ex_re = re.compile(rb'^set_option exponentiation\.threshold (\d+)(?:\s+in)?\s*$')
         _opt_drop = {
             b'set_option Elab.async false',
             b'set_option profiler true in',
             b'set_option linter.unusedVariables false',
+            b'set_option linter.unusedVariables false in',
             b'set_option linter.constructorNameAsVariable false',
+            b'set_option linter.constructorNameAsVariable false in',
             b'set_option linter.unusedSimpArgs false',
+            b'set_option linter.unusedSimpArgs false in',
         }
         _scope_dirty_prefixes = (
             b'variable ', b'variables ', b'universe ', b'universes ',
@@ -433,10 +436,13 @@ def main():
                 kept = []
                 has_auto_false = False
                 for line in bodies[m].splitlines():
+                    if line[:1] in (b' ', b'\t'):
+                        kept.append(line)
+                        continue
                     s = line.strip()
                     if s in _opt_drop:
                         if s.startswith(b'set_option linter.'):
-                            lint_flags.add(s)
+                            lint_flags.add(s[:-3] if s.endswith(b' in') else s)
                         continue
                     if s == b'set_option autoImplicit false':
                         has_auto_false = True
