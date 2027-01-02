@@ -28,7 +28,7 @@ open _root_.Uniform2752.Reader.ConcreteKernel
 open _root_.Uniform2752.Reader.MenuMaskStable
   (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid PhysicalTag)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
