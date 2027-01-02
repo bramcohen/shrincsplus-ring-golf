@@ -97,17 +97,18 @@ theorem readerGateP_ofPlaced_self {sz : Sizes} {K V : Type} (g : ReaderGateP sz 
     congr 1
 
 /-- A relocated deep family gives the same replies while the changed label is still hidden. -/
-theorem deep_rule_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
-    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
-    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+theorem deep_rule_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu V')
+    {S S' : Loc → BitVec 256} {h moved : Hash} {l : Loc} {value : Lab}
+    (out : form l ≠ .out) (es : History size)
+    (labels : U S' moved = Function.update (U S h) l value)
+    (replies : ∀ r, r ≠ l → reply S' moved (U S' moved) r = reply S h (U S h) r)
     (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
     (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
-    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (release : d.release h es = d'.release moved es)
     (hidden : d.release h es l = false) (c : DCell) :
-    deepRule (d.layer S h) es c = deepRule (d'.layer S (refillDeep S h l word)) es c := by
-  let moved := refillDeep S h l word
+    deepRule (d.layer S h) es c = deepRule (d'.layer S' moved) es c := by
   let Δ := d.layer S h
-  let Δ' := d'.layer S moved
+  let Δ' := d'.layer S' moved
   change deepRule Δ es c = deepRule Δ' es c
   have otherHidden : d'.release moved es l = false := (congrFun release l).symm.trans hidden
   by_cases same : c.1 = l
@@ -129,30 +130,51 @@ theorem deep_rule_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
     unfold miss
     rw [sameKind, sameAvail]
   have sameOperands : gen Δ c.1 = gen Δ' c.1 := by
-    change operands (U S h) c.1 = operands (U S moved) c.1
-    rw [labels_refillDeep S h l word seed out]
-    exact (operands_update_of_not_input (U S h) l (deepOperand l word.toFin) c.1 input).symm
-  have sameWord : Δ.D c.1 (Δ.U c.1) = Δ'.D c.1 (Δ'.U c.1) :=
-    (reply_refillDeep_of_other S h l word seed out c.1 same).symm
+    change operands (U S h) c.1 = operands (U S' moved) c.1
+    rw [labels]
+    exact (operands_update_of_not_input (U S h) l value c.1 input).symm
+  have sameWord : Δ.D c.1 (Δ.U c.1) = Δ'.D c.1 (Δ'.U c.1) := (replies c.1 same).symm
   unfold deepRule
   rw [sameKind, sameMiss, sameOperands, sameWord]
 
-/-- The relocated deep word can affect a quarter operand only on an unavailable side. -/
-theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+theorem deep_rule_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
     (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
     (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
     (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c = deepRule (d'.layer S (refillDeep S h l word)) es c :=
+  deep_rule_eq_of_label_change d d' out es (labels_refillDeep S h l word seed out)
+    (reply_refillDeep_of_other S h l word seed out) cap cap' release hidden c
+
+theorem deep_rule_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) (seed : form l = .seed)
+    (es : History size) (cap : ∀ j : Bottom.Row, d.cap j.val = (Bottom.cap j).val)
+    (cap' : ∀ j : Bottom.Row, d'.cap j.val = (Bottom.cap j).val)
+    (release : d.release h es = d'.release (refillDeepSeed S h l word) es)
+    (hidden : d.release h es l = false) (c : DCell) :
+    deepRule (d.layer S h) es c =
+      deepRule (d'.layer (Function.update S l word) (refillDeepSeed S h l word)) es c :=
+  deep_rule_eq_of_label_change d d' (by simp [seed]) es (labels_refillDeepSeed S h l word seed)
+    (reply_refillDeepSeed_of_other S h l word seed) cap cap' release hidden c
+
+/-- The relocated deep word can affect a quarter operand only on an unavailable side. -/
+theorem quarter_answer_eq_of_label_change {V V' : Type} (d : Menu V) (d' : Menu V')
+    {S S' : Loc → BitVec 256} {h moved : Hash} {l : Loc} {value : Lab}
+    (labels : U S' moved = Function.update (U S h) l value) (es : History size)
+    (release : d.release h es = d'.release moved es)
     (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
-    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S (refillDeep S h l word)).pnonce r) :
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S' moved).pnonce r)
+    (unchanged : moved (ringQuery r) = h (ringQuery r)) :
     (d.Q S h).ans (d.release h) es r =
-      (d'.Q S (refillDeep S h l word)).ans (d'.release (refillDeep S h l word)) es r := by
-  let moved := refillDeep S h l word
+      (d'.Q S' moved).ans (d'.release moved) es r := by
   let left := (locator r.p r.site).1
   let right := (locator r.p r.site).2
   change (if d.release h es left = true ∧ d.release h es right = true then
       if (d.Q S h).Presc r then some (h (ringQuery r)) else none else none) =
     (if d'.release moved es left = true ∧ d'.release moved es right = true then
-      if (d'.Q S moved).Presc r then some (moved (ringQuery r)) else none else none)
+      if (d'.Q S' moved).Presc r then some (moved (ringQuery r)) else none else none)
   have sameRelease : d'.release moved es = d.release h es := release.symm
   rw [sameRelease]
   by_cases both : d.release h es left = true ∧ d.release h es right = true
@@ -166,15 +188,36 @@ theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
       have visible := both.2
       rw [same, hidden] at visible
       cases visible
-    have presc : (d.Q S h).Presc r ↔ (d'.Q S moved).Presc r := by
+    have presc : (d.Q S h).Presc r ↔ (d'.Q S' moved).Presc r := by
       change (r.x = U S h left ∧ r.y = U S h right ∧ (d.Q S h).pnonce r) ↔
-        (r.x = U S moved left ∧ r.y = U S moved right ∧ (d'.Q S moved).pnonce r)
-      rw [labels_refillDeep S h l word seed out, Function.update_of_ne leftNe,
-        Function.update_of_ne rightNe, accepted]
-    have unchanged : moved (ringQuery r) = h (ringQuery r) :=
-      refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1)
+        (r.x = U S' moved left ∧ r.y = U S' moved right ∧ (d'.Q S' moved).pnonce r)
+      rw [labels, Function.update_of_ne leftNe, Function.update_of_ne rightNe, accepted]
     simp only [if_pos both, presc, unchanged]
   · simp only [if_neg both]
+
+theorem quarter_answer_eq_of_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) (es : History size)
+    (release : d.release h es = d'.release (refillDeep S h l word) es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q S (refillDeep S h l word)).pnonce r) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q S (refillDeep S h l word)).ans (d'.release (refillDeep S h l word)) es r :=
+  quarter_answer_eq_of_label_change d d' (labels_refillDeep S h l word seed out) es release hidden r accepted
+    (refillDeep_off_deep S h l word out _ ((shape_disj (base S h) (ring_shape r)).1))
+
+theorem quarter_answer_eq_of_seed_refill {V V' : Type} (d : Menu V) (d' : Menu V')
+    (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) (seed : form l = .seed)
+    (es : History size) (release : d.release h es = d'.release (refillDeepSeed S h l word) es)
+    (hidden : d.release h es l = false) (r : Uniform2754.Calls.Wire.Ring)
+    (accepted : (d.Q S h).pnonce r ↔ (d'.Q (Function.update S l word) (refillDeepSeed S h l word)).pnonce r) :
+    (d.Q S h).ans (d.release h) es r =
+      (d'.Q (Function.update S l word) (refillDeepSeed S h l word)).ans
+        (d'.release (refillDeepSeed S h l word)) es r := by
+  refine quarter_answer_eq_of_label_change d d' (labels_refillDeepSeed S h l word seed)
+    es release hidden r accepted ?_
+  unfold refillDeepSeed relocateDeepQuery
+  rw [(shape_disj (proto (U S h)) (ring_shape r)).1]
 
 section installed
 variable {V J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
@@ -551,8 +594,12 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 
 #print axioms placeT_of_place
 #print axioms readerGateP_ofPlaced_self
+#print axioms deep_rule_eq_of_label_change
 #print axioms deep_rule_eq_of_refill
+#print axioms deep_rule_eq_of_seed_refill
+#print axioms quarter_answer_eq_of_label_change
 #print axioms quarter_answer_eq_of_refill
+#print axioms quarter_answer_eq_of_seed_refill
 #print axioms installedGridData_Δ
 #print axioms installedGridData_gate
 #print axioms installedDeepWord_operand

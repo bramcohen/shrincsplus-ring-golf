@@ -277,6 +277,21 @@ theorem refillDeepSeed_restore (S : Loc → BitVec 256) (h : Hash) (l : Loc) (wo
   rw [labels, law, relocateDeepQuery_comm want (U S h)]
   exact congrArg h (relocateDeepQuery_involutive (U S h) want q)
 
+theorem reply_refillDeepSeed_of_other (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l = .seed) (r : Loc) (other : r ≠ l) :
+    let moved := refillDeepSeed S h l word
+    let S' := Function.update S l word
+    reply S' moved (U S' moved) r = reply S h (U S h) r := by
+  intro moved S'
+  have law : U S' moved = Function.update (U S h) l (deepOperand l word.toFin) :=
+    labels_refillDeepSeed S h l word seed
+  rw [law]
+  unfold reply
+  split_ifs with rseed rout
+  · exact Function.update_of_ne other
+  · rfl
+  · exact congrArg h (relocateDeepQuery_at_packet _ _ r rout)
+
 /-- A joint class closed under seed refill and relocation keeps the selected seed word uniform. -/
 theorem word_law_of_seed_relocation (l : Loc) (seed : form l = .seed)
     (s : Finset ((Loc → BitVec 256) × Hash))
@@ -487,6 +502,7 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms refillDeep_at_packet
 #print axioms labels_refillDeepSeed
 #print axioms refillDeepSeed_restore
+#print axioms reply_refillDeepSeed_of_other
 #print axioms word_law_of_seed_relocation
 #print axioms labels_refillDeep
 #print axioms reply_refillDeep_of_other
