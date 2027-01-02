@@ -79,3 +79,15 @@ an earlier packet. This contradicts the `none` answer supplied by
 `nextUnread_spec`. Thus the site is fresh. The proof is generic and
 does not assert stability or uniqueness for the physical signer;
 their installed tip, join and root cases are part of unit 5.
+
+`physicalSiteDecode_of_stable` makes this sufficient condition precise for
+the actual merged cylinder. Its inputs are: every next unread packet lies in
+the finite domain; it has an installed site; previously labelled packets keep
+their site at the reached table; and a site identifies at most one packet at
+that table. The reached trace then rules out the initial observed set and
+proves that the decoded site is fresh. Together with
+`cylinder_ordinal_complete`, the only remaining unit-4 premises are those
+four concrete physical properties. The domain premise should follow from the
+native timed footprint; the tip, join and root packet identities and site
+stability are still gaps. These are logical implications, with no measured
+run time or size figure claimed.

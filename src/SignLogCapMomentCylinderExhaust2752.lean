@@ -18,6 +18,40 @@ def PhysicalSiteDecode {D : Finset Query} {S : Finset D} {α I : Type}
     ∃ (r : Unread S) (idx : I), r.val.val = q ∧
       site known q = some idx ∧ idx ∉ prefix.map Prod.snd
 
+/-- The physical decoder can be supplied by a domain proof, an installed
+packet/site map, and stability and uniqueness of that map on reached tables.
+Freshness then follows from the known-answer trace rather than being assumed. -/
+theorem physicalSiteDecode_of_stable {D : Finset Query} {S : Finset D} {α I : Type}
+    (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
+    (prog : OracleComp HashSpec α) (site : KnownAnswers → Query → Option I)
+    (inDomain : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Query),
+      CausalOrdinalTrace prog site z (cylinderKnown S v) prefix known →
+      nextUnread known prog = some q → q ∈ D)
+    (tag : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Query),
+      CausalOrdinalTrace prog site z (cylinderKnown S v) prefix known →
+      nextUnread known prog = some q → ∃ idx, site known q = some idx)
+    (stable : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers),
+      CausalOrdinalTrace prog site z (cylinderKnown S v) prefix known →
+      ∀ p ∈ prefix, site known p.1.val.val = some p.2)
+    (unique : ∀ (known : KnownAnswers) (q r : Query) (idx : I),
+      site known q = some idx → site known r = some idx → q = r) :
+    PhysicalSiteDecode prog site z (cylinderKnown S v) := by
+  intro prefix known q trace next
+  let h := hashOf ((m, mergeCyl S v z) : Sample D)
+  have held : Cyl S v (mergeCyl S v z) :=
+    (cyl_mergeCyl_iff S v v z).mpr rfl
+  have seed : (cylinderKnown S v).Agrees h := cylinderKnown_agrees m S v held
+  have value (r : Unread S) : h r.val.val = z r := by
+    rw [show h r.val.val = (mergeCyl S v z) r.val from hashOf_mem r.val]
+    rw [mergeCyl, dif_neg r.property]
+  have inD := inDomain prefix known q trace next
+  have outside := trace.next_unread_outside seed value q next inD
+  let unread : Unread S := ⟨⟨q,inD⟩,outside⟩
+  obtain ⟨idx, tagged⟩ := tag prefix known q trace next
+  have fresh := trace.fresh_site_of_stable seed value q idx next tagged
+    (stable prefix known trace) (fun r s hr hs => unique known r s idx hr hs)
+  exact ⟨unread,idx,rfl,tagged,fresh⟩
+
 theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type}
     (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
     (prog : OracleComp HashSpec α) (site : KnownAnswers → Query → Option I)
@@ -40,5 +74,6 @@ theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type
   exact CausalOrdinalTrace.complete seed value decode
 
 #print axioms cylinder_ordinal_complete
+#print axioms physicalSiteDecode_of_stable
 end
 end Alias29.U2752.LogCap.Price
