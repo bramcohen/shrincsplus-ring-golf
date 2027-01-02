@@ -104,3 +104,32 @@ dominance can raise the price, so the resulting cap
 fit still needs a numerical check. This overlaps the
 earlier interval and sparse LateDirect cuts and gives
 no independent bytes or measured kernel cost.
+
+## Compute the frontier maximum by a prefix scan
+
+Fix the shared coordinates `(bit,age,k,x,y,tx,ty)`.
+At each exact `(z,tz)` take the maximum of the existing
+normalized frontier bounds over the represented degrees.
+Use zero for an empty bucket, since frontier ticks are
+nonnegative. In each of the two permitted tz lanes,
+scan z in increasing order and keep the running maximum.
+For an endpoint with tz = 0 use its first lane. For an
+endpoint with tz = 2 take the maximum of the two lanes.
+This is exactly the maximum over the ordered relation:
+the input coordinates are fixed, the z scan includes
+precisely the admissible smaller last counts, and the
+chosen lanes include precisely the admissible smaller
+last tags. One pass over the buckets and the endpoint
+directory avoids an independent all-pairs search for
+each endpoint cell. Pools just take maxima over degrees
+at the identical count and bit.
+
+The same grouping can be applied to the local invoice
+terms of blocks eight through ten, using the exact
+normalized value `(I+12) / unitSize n` in each bucket.
+An upper envelope on those grouped invoices extends the
+endpoint transition induction through the terminal page,
+starting from zero. This alternative moves the remaining
+degree-specific proof to the invoice comparisons. It
+still needs the installed invoice suppliers, their
+coverage, and the original root checks.
