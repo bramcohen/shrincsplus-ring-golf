@@ -1,15 +1,19 @@
 import SignLogTargetTape2752
 import Uniform2752PhysJob
+import SignLogWrite2752
 
 /-! Separation of row-labelled requests from earlier permitted addresses.
 See docs/reduction/SharedRowHistorySeparation2752.md. -/
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
-open ShrincsGolf Alias29.Contest
+open ShrincsGolf RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
+open Uniform2754.Calls.Digest (Stage)
+open Uniform2752.PhysSelect (addrEq)
+open Signer.Scan (Bitmap)
 open Uniform2752.GiveUp.Phys (selectPhys selectPhys_some)
 open Classical
 noncomputable section
@@ -81,9 +85,69 @@ theorem row_not_in_shared_history {fs : History Place} {p : Place} {s : Fin 3} {
   · exact shared_addr_ne_history (selectPhys_some selected).2 stratum below old l (prior.2 _ row)
   · exact addr_ne_higher (below.trans_lt s.isLt) above (prior.2 _ row)
 
+
+/-- Every reached row from the recorded failure up to the root. -/
+def failureRow : Stage → ℕ
+  | .owner => 0
+  | .first => 1
+  | .second => 2
+  | .third => 3
+
+def RecordedPermission (fs : History Place) (q : Query) : Prop :=
+  ∃ f ∈ fs, ∃ l, failureRow f.2 ≤ l ∧ permitted (addr l f.1) q
+
+/-- A recorded failure address is determined by the bitmap/log data.
+The original place of that failure may vary between two interpretations. -/
+theorem failure_address_in_common_memory {fs gs : History Place} {t : MachineState}
+    (from : Both fs t) (into : Both gs t) {f : Place × Stage} (mem : f ∈ fs) :
+    ∃ g ∈ gs, g.2 = f.2 ∧ addrEq f.2 f.1 g.1 := by
+  have key (k : ℕ) (h : k ∈ Keys.keys fs) : k ∈ Keys.keys gs := by
+    have small := Keys.key_lt fs k h
+    exact (Keys.found gs t into.log k small).mp ((Keys.found fs t from.log k small).mpr h)
+  rcases f with ⟨p,f⟩
+  cases f with
+  | owner =>
+    have leaf : Keys.leaf p ∈ Keys.keys fs :=
+      (Keys.leaf_mem fs p).mpr ⟨(p,.owner),mem,rfl,rfl⟩
+    exact (Keys.leaf_mem gs p).mp (key _ leaf)
+  | first =>
+    have branch : Keys.branch p ∈ Keys.keys fs :=
+      (Keys.branch_mem fs p).mpr ⟨(p,.first),mem,rfl,rfl⟩
+    exact (Keys.branch_mem gs p).mp (key _ branch)
+  | second =>
+    have found : Bitmap.second fs p := ⟨(p,.second),mem,rfl,rfl⟩
+    exact ((Bitmap.encoding.mp into.bitmap p).2).mp
+      (((Bitmap.encoding.mp from.bitmap p).2).mpr found)
+  | third =>
+    have found : Bitmap.third fs p := ⟨(p,.third),mem,rfl,rfl⟩
+    have firstByte := (Bitmap.encoding.mp from.bitmap p).1
+    have secondByte := (Bitmap.encoding.mp into.bitmap p).1
+    rw [if_pos found] at firstByte
+    by_cases also : Bitmap.third gs p
+    · exact also
+    · rw [if_neg also,firstByte] at secondByte
+      exact (by decide : (1 : BitVec 8) ≠ 0) secondByte |>.elim
+
+theorem visited_addr_eq {p q : Place} {f : Stage} {l : ℕ}
+    (same : addrEq f p q) (visited : failureRow f ≤ l) : addr l p = addr l q := by
+  cases f <;> rcases l with _ | _ | _ | l <;>
+    simp only [addrEq,failureRow,addr] at same visited ⊢ <;>
+    first | omega | simp [same]
+
+theorem recorded_permission_common_memory {fs gs : History Place} {t : MachineState}
+    (from : Both fs t) (into : Both gs t) {q : Query} :
+    RecordedPermission fs q → RecordedPermission gs q := by
+  rintro ⟨f,mem,l,visited,okay⟩
+  obtain ⟨g,old,stage,same⟩ := failure_address_in_common_memory from into mem
+  refine ⟨g,old,l,by rw [stage]; exact visited,?_⟩
+  rw [← visited_addr_eq same visited]
+  exact okay
+
 #print axioms shared_addr_ne_history
 #print axioms addr_ne_higher
 #print axioms row_not_in_shared_history
+#print axioms failure_address_in_common_memory
+#print axioms recorded_permission_common_memory
 
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages
