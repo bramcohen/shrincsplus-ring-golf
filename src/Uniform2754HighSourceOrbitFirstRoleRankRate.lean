@@ -1,4 +1,4 @@
-import Uniform2754HighSourceOrbitFirstRoleRankRows
+import Uniform2754HighSourceOrbitFirstRoleCensus
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits
 open Finset Contacts Cover Batch
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -7,6 +7,151 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2800000
 set_option maxRecDepth 2600
+
+section
+set_option maxRecDepth 3000
+section
+set_option maxHeartbeats 450000
+set_option maxRecDepth 2600
+variable {n t h : ℕ} {f : FrameOf} {p : Tapes (Fin n)} {g : ℤ}
+namespace Suffix
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+variable {k : Fin 3} {r x : Ticket}
+
+namespace AnyCut
+open Paths
+abbrev Rank := _root_.Alias29.Digest.Ranks
+def agree (d : ℕ) (u v : Rank) :=
+  ∀ i : Fin 11,i.val < d → (splitRanks u).1 i=(splitRanks v).1 i
+
+def loose (d : ℕ) (P : Ticket → Prop) :=
+  ∀ x y : Ticket,x.1=y.1 → agree d x.2 y.2 → P x → P y
+
+def refresh (d : ℕ) (u v : Rank) : Rank :=
+  splitRanks.symm ((fun i => if i.val < d then (splitRanks u).1 i else (splitRanks v).1 i),
+    (splitRanks v).2)
+
+theorem revertRank (d : ℕ) (u v : Rank) :
+    refresh d (refresh d u v) (refresh d v u) = u := by
+  apply splitRanks.injective
+  simp only [refresh,Equiv.apply_symm_apply]
+  refine Prod.ext ?_ rfl
+  funext i
+  by_cases e : i.val < d <;> simp [e]
+
+def rerank (d : ℕ) (x : Ticket) (v : Rank) : Ticket := (x.1,refresh d x.2 v)
+
+theorem agreeRefresh (d : ℕ) (x v : Rank) : agree d (refresh d x v) x := by
+  intro i h
+  unfold refresh
+  rw [Equiv.apply_symm_apply]
+  exact if_pos h
+
+theorem looseEquiv {d : ℕ} {P : Ticket → Prop} (free : loose d P)
+    (x y : Ticket) (e : x.1=y.1) (q : agree d x.2 y.2) : P x ↔ P y :=
+  ⟨free x y e q, free y x e.symm (fun i h => (q i h).symm)⟩
+
+theorem stable {d : ℕ} {P : Ticket → Prop} (free : loose d P) (x : Ticket) (v : Rank) :
+    P (rerank d x v) ↔ P x := by
+  unfold rerank
+  apply looseEquiv free
+  · rfl
+  exact agreeRefresh d x.2 v
+
+def exchange (d : ℕ) (x : Ticket × Rank) := (rerank d x.1 x.2,refresh d x.2 x.1.2)
+theorem twice (d : ℕ) : Function.Involutive (exchange d) := by
+  rintro ⟨⟨x,u⟩,v⟩
+  simp only [exchange,rerank,revertRank]
+
+theorem swapIntegral {X Y : Type} [Fintype X] [Fintype Y]
+    (f : X → Y → ℚ) : avg (fun x => avg (f x)) = avg (fun z : X × Y => f z.1 z.2) := by
+  unfold avg
+  rw [←sum_div,div_div,Fintype.sum_prod_type,Fintype.card_prod,Nat.cast_mul,mul_comm]
+
+theorem rankAverage {X : Type} [Fintype X] {P : X → Prop} {Y : Type} [Fintype Y]
+    [Nonempty Y] (F : X → ℚ) (u : X × Y → X × Y)
+    (back : Function.Involutive u) (keeps : ∀ z,P (u z).1 ↔ P z.1) :
+    avg (fun x => Masks.ind (P x) * F x) =
+    avg (fun x => Masks.ind (P x) * avg (fun y => F (u (x,y)).1)) := by
+  let e : X × Y ≃ X × Y := back.toPerm
+  have left : avg (fun x => Masks.ind (P x)*F x) =
+      avg (fun z : X × Y => Masks.ind (P z.1)*F z.1) := by
+    rw [←swapIntegral (fun x (_ : Y) => Masks.ind (P x)*F x)]
+    simp_rw [avgConst]
+  rw [left]
+  simp_rw [←Return.avgMultiple]
+  rw [swapIntegral]
+  unfold avg
+  rw [←Equiv.sum_comp e]
+  exact congrArg (fun x : ℚ => x / _) (sum_congr rfl fun z _ => by
+    change Masks.ind (P (u z).1) * F (u z).1 = _
+    rw [keeps])
+
+theorem redraw {d : ℕ} {P : Ticket → Prop} (free : loose d P) (F : Ticket → ℚ) :
+    avg (fun x => Masks.ind (P x)*F x) =
+      avg (fun x => Masks.ind (P x)*avg (fun v => F (rerank d x v))) :=
+  rankAverage F (exchange d) (twice d) (fun z => stable free z.1 z.2)
+end AnyCut
+end Suffix
+end
+
+variable {n t h : ℕ} {f : FrameOf} {p : Tapes (Fin n)} {g : ℤ}
+namespace Suffix
+open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
+variable {k : Fin 3} {r x : Ticket}
+
+namespace AnyCut
+abbrev Population (n : ℕ) := Ticket × Bucket n
+abbrev DrawRanks (n : ℕ) := Rank × (Fin n → Rank)
+
+def rerankAll (d : ℕ) (p : Population n) (y : DrawRanks n) : Population n :=
+  (rerank d p.1 y.1,fun i => rerank d (p.2 i) (y.2 i))
+
+def tradeAll (d : ℕ) (p : Population n × DrawRanks n) : Population n × DrawRanks n :=
+  (rerankAll d p.1 p.2,
+   (refresh d p.2.1 p.1.1.2,fun i => refresh d (p.2.2 i) (p.1.2 i).2))
+
+theorem tradeBack (d : ℕ) : Function.Involutive (tradeAll (n:=n) d) := by
+  rintro ⟨⟨x,b⟩,⟨r,v⟩⟩
+  simp only [tradeAll,rerankAll,rerank,revertRank]
+
+def common (Q : Ticket → Prop) (A : Family n) (p : Population n) :=
+  Q p.1 ∧ history A p.2
+
+theorem commonMass (Q : Ticket → Prop) (A : Family n) :
+    probability (common Q A) = probability Q * probability (history A) := by
+  have fact (x : Ticket) (b : Bucket n) : Masks.ind (common Q A (x,b)) =
+      Masks.ind (Q x) * Masks.ind (history A b) := by
+    unfold common Masks.ind
+    split_ifs <;> norm_num <;> tauto
+  unfold probability
+  rw [←swapIntegral (fun x b => Masks.ind (common Q A (x,b)))]
+  simp_rw [fact,Return.avgMultiple]
+  unfold avg
+  rw [←sum_mul];ring
+
+theorem commonStay {Q : Ticket → Prop} {A : Family n} {d : ℕ}
+    (q : loose d Q) (a : ∀ i,loose d (A i)) (z : Population n × DrawRanks n) :
+    common Q A (tradeAll d z).1 ↔ common Q A z.1 := by
+  refine and_congr (stable q z.1.1 z.2.1) ?_
+  exact forall_congr' fun i => stable (a i) (z.1.2 i) (z.2.2 i)
+
+theorem refreshed {Q : Ticket → Prop} {A : Family n} {d : ℕ}
+    (q : loose d Q) (a : ∀ i,loose d (A i)) (F : Population n → ℚ) {K : ℚ}
+    (price : ∀ z, common Q A z → avg (fun v => F (rerankAll d z v)) ≤ K) :
+    avg (fun z => Masks.ind (common Q A z)*F z) ≤ probability Q * probability (history A) * K := by
+  rw [rankAverage F (tradeAll d) (tradeBack d) (commonStay q a),←commonMass,
+    mul_comm (probability _),probability,←Return.avgMultiple]
+  apply avgMono
+  intro z
+  by_cases m : common Q A z
+  · rw [show Masks.ind (common Q A z)=1 by simp [Masks.ind,m],one_mul,mul_one]
+    exact price z m
+  simp only [Masks.ind,if_neg m,zero_mul,mul_zero,le_refl]
+end AnyCut
+end Suffix
+end
+
 variable {n t h : ℕ} {f : FrameOf} {p : Tapes (Fin n)} {g : ℤ}
 namespace Suffix
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
@@ -47,7 +192,6 @@ theorem rateSum (W : Finset (Chart n k a t B)) (f : FrameOf) (g : ℤ)
   by_cases h : c.compatible f g z
   · simp only [Masks.ind,if_pos (base c m z h),one_mul]
   simp only [rate,Masks.ind,if_neg h,zero_mul,mul_zero]
-#print axioms rateSum
 end Chart
 end AnyCut
 end Suffix
@@ -98,8 +242,6 @@ theorem digitEq {x y : Ticket} (q : agree d x.2 y.2) {i : ℕ} (h : i/4 < d) :
   split
   next a => rw [q ⟨i/4,a⟩ h]
   rfl
-#print axioms freeMarked
-#print axioms digitEq
 end AnyCut
 end Suffix
 namespace Suffix
@@ -137,7 +279,6 @@ theorem rankBill {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (B/4) 
   intro a U
   rw [Chart.rateSum _ _ _ _ (d.admitted a U),baseMass,mul_assoc _ (C U.card)]
   exact refreshed (freeTarget k r j h) (freeHeld _ (freeMarked xs k r j g)) _ (rate a U)
-#print axioms rankBill
 end AnyCut.Plan
 end Suffix
 namespace Suffix
@@ -203,7 +344,6 @@ theorem shaped (B : ℕ) (a : ↥s ↪ Fin n) (U : Finset (Fin n)) (z : Populati
   refine sum_congr rfl fun c m => ?_
   have hs : c.S=U := (mem_filter.mp m).2.2
   simp only [Chart.rate,Chart.weight,hs,Masks.ind,ite_mul,zero_mul,one_mul,cost,Chart.shape]
-#print axioms shaped
 end Plan
 end AnyCut
 end Suffix
@@ -267,7 +407,6 @@ theorem censusPrice {C : ℕ → ℚ} (h : loose (B/4) d.Q) (g : ∀ i,loose (B/
   intro a U w _
   simp_rw [shaped]
   exact rate U _ (fun v _ => d.occurs a U w v)
-#print axioms censusPrice
 end Plan
 end AnyCut
 end Suffix

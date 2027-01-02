@@ -1,10 +1,150 @@
-import Uniform2754HighSourceOrbitNeighbors
+import Uniform2754HighSourceOrbitArea
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic
 open Finset _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open scoped Classical
 noncomputable section
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 18000
+
+section
+section
+section
+def succSite (u : Site) : Site := ⟨(u.val+1)%2049,Nat.mod_lt _ (by decide)⟩
+theorem cycleInj : Function.Injective succSite := by
+  intro u v e
+  have h := congrArg Fin.val e
+  change (u.val+1)%2049=(v.val+1)%2049 at h
+  exact Fin.ext (by omega)
+def residue (y : Site) (j : ℕ) (u : Site) :=
+  (((y.val:ℤ)-((u.val * 2^j : ℕ):ℤ))%2049).toNat
+theorem residueBound (y : Site) (j : ℕ) (u : Site) : residue y j u ≤ 2048 := by
+  unfold residue
+  omega
+
+theorem residueStep (y : Site) (j : ℕ) (u : Site) :
+    (residue y j (succSite u)+2^j)%2049=residue y j u := by
+  have e : ((succSite u).val * 2^j)%2049 = (u.val * 2^j + 2^j)%2049 := by
+    unfold succSite
+    dsimp only
+    rw [Nat.mod_mul_mod,Nat.add_mul,one_mul]
+  have h := congrArg Int.ofNat e
+  simp only [Int.ofNat_eq_coe,Int.natCast_emod] at h
+  rw [Int.natCast_add] at h
+  unfold residue
+  omega
+
+theorem wrap {A : Finset Site} {j : ℕ} {y u : Site} (l : j ≤ 11)
+    (hit : u ∈ (hits A j y).image Prod.fst) :
+    2049+residue y j u ≤ residue y j (succSite u)+2^j := by
+  obtain ⟨⟨x,b⟩,hx,rfl⟩ := mem_image.mp hit
+  obtain ⟨g,r⟩ := mem_filter.mp hx
+  have v := congrArg Fin.val r
+  change (x.val * 2^j+b)%2049=y.val at v
+  have bnd : b < 2^j := mem_range.mp (mem_product.mp g).2
+  have m : 2^j ≤ 2048 := Nat.pow_le_pow_right (by decide : 0<2) l
+  have key := congrArg Int.ofNat v
+  simp only [Int.ofNat_eq_coe,Int.natCast_emod,Int.natCast_add] at key
+  have eq : residue y j x=b := by unfold residue;omega
+  have w := residueStep y j x
+  dsimp only
+  omega
+end
+
+def exits (A : Finset Site) := A.image succSite \ A
+def width (m q r i : ℕ) :=
+    min (min m (2^i)) ((2^i*(m+q)+2048*r)/2049)
+
+theorem outgoing (A : Finset Site) (j : ℕ) (y : Site) :
+    (∑ u∈A,residue y j (succSite u)) ≤
+    (∑ u∈A,residue y j u)+2048*(exits A).card := by
+  rw [←sum_image cycleInj.injOn]
+  have sub : A.image succSite ⊆ A ∪ exits A := by
+    intro i hi
+    by_cases m : i∈A
+    · exact mem_union_left _ m
+    exact mem_union_right _ (mem_sdiff.mpr ⟨hi,m⟩)
+  refine le_trans (sum_le_sum_of_subset sub) ?_
+  rw [sum_union (show Disjoint A (exits A) by exact disjoint_sdiff_self_right)]
+  have h := sum_le_sum (s:=exits A) (fun i _ => residueBound y j i)
+  rw [sum_const,smul_eq_mul,mul_comm] at h
+  exact Nat.add_le_add_left h _
+
+theorem hitsLe {K A : Finset Site} (sub : K ⊆ A) (j : ℕ) (hj : j ≤ 11) (y : Site) :
+    2049*(hits K j y).card ≤ 2^j*A.card+2048*(exits A).card := by
+  let U := (hits K j y).image Prod.fst
+  have inc : U ⊆ A := by
+    intro x hx
+    obtain ⟨p,m,rfl⟩ := mem_image.mp hx
+    exact sub (mem_product.mp (mem_filter.mp m).1).1
+  have one (u : Site) : (if u∈U then 2049 else 0)+residue y j u ≤
+      residue y j (succSite u)+2^j := by
+    split
+    · exact wrap hj (by assumption)
+    rw [zero_add,←residueStep y j u]
+    exact Nat.mod_le _ _
+  have h := sum_le_sum (s:=A) fun i _ => one i
+  rw [sum_add_distrib,sum_add_distrib,←sum_filter,sum_const,sum_const,
+    show A.filter (fun u => u∈U)=U by ext i; simp [and_iff_right_of_imp (show i∈U → i∈A from fun m => inc m)],
+    show U.card=(hits K j y).card from card_image_of_injOn (leftInj K j y hj),
+    smul_eq_mul,smul_eq_mul,mul_comm _ 2049,mul_comm _ (2^j)] at h
+  have a := outgoing A j y
+  omega
+
+theorem paid {K A : Finset Site} (sub : K ⊆ A) {q : ℕ} (price : A.card ≤ K.card+q)
+    (i : ℕ) (hi : i≤11) (y : Site) :
+    (hits K i y).card ≤ width K.card q (exits A).card i := by
+  refine le_min (hitBound K i y hi) ?_
+  rw [Nat.le_div_iff_mul_le (by decide),mul_comm]
+  exact (hitsLe sub i hi y).trans (Nat.add_le_add_right (Nat.mul_le_mul_left _ price) _)
+end
+
+variable {H : Type} [Fintype H] (p : Tapes H)
+
+def available (s : ℕ) := known p (s+1) ∪ univ.image (fun i => step (p.pos i s) (!(p.dir i s)))
+
+theorem ordinary (s : ℕ) : known p (s+1) ⊆ available p s := subset_union_left
+
+theorem cardinal {q : ℕ} (hq : Fintype.card H ≤ q) (s : ℕ) :
+    (available p s).card ≤ (known p (s+1)).card + q := by
+  refine (card_union_le _ _).trans (Nat.add_le_add_left (card_image_le.trans ?_) _)
+  simpa using hq
+
+theorem boundaries (A : Finset Site) :
+    (exits A).card ≤ A.card ∧ (exits A).card + A.card ≤ 2049 := by
+  refine ⟨(card_le_card sdiff_subset).trans card_image_le,?_⟩
+  rw [←card_union_of_disjoint (show Disjoint (exits A) A from disjoint_sdiff_self_left)]
+  exact (card_le_univ _).trans (Fintype.card_fin 2049).le
+
+theorem nextStep (u : Site) : succSite (step u false) = step u true := by
+  apply Fin.ext
+  simp [step,succSite] <;> omega
+
+theorem injStep : Function.Injective (fun u => step u true) := by
+  intro u v e
+  have m := childInjective (eqChild _ _ _ _ e)
+  unfold Geometry.same at m
+  exact Fin.ext (by omega)
+
+theorem predecessor (s : ℕ) (hs : s < 46) :
+    (known p s).card+(exits (available p s)).card ≤ (available p s).card := by
+  let A := available p s
+  have sub : (known p s).image (fun u => step u true) ⊆ A.image succSite ∩ A := by
+    intro x hx
+    obtain ⟨u,hu,rfl⟩ := mem_image.mp hx
+    have j := (mem_filter.mp hu).2
+    rw [show 46-s=46-(s+1)+1 by omega,Joined] at j
+    have inc (b : Bool) : step u b ∈ A := by
+      rcases j b with g|⟨i,g⟩
+      · exact mem_union_left _ (mem_filter.mpr ⟨mem_univ _,g⟩)
+      exact mem_union_right _ (mem_image.mpr ⟨i,mem_univ _,g⟩)
+    exact mem_inter.mpr ⟨mem_image.mpr ⟨_,inc false,nextStep _⟩,inc true⟩
+  have h := card_le_card sub
+  rw [card_image_of_injective _ injStep] at h
+  refine (Nat.add_le_add_right h (exits A).card).trans ?_
+  rw [exits,add_comm,card_sdiff_add_card_inter]
+  exact card_image_le
+end
+
 def counts (f : Site → ℕ) : ℕ → Site → ℕ
   | 0,x => f x
   | i+1,x => counts f i (step x false)+counts f i (step x true)
@@ -61,7 +201,5 @@ theorem countAll (E : Finset Site) (h : ℕ) (x : Site) :
     have a := ih (step x false)
     have b := ih (step x true)
     omega
-#print axioms countHits
-#print axioms countAll
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic

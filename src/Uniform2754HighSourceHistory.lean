@@ -1,4 +1,4 @@
-import Uniform2754HighSourceProfile
+import Uniform2754HighSourceProducer
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Contacts Batch Finset
 open _root_.Alias29.Digest (Ticket)
@@ -7,6 +7,187 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 5000000
 set_option maxRecDepth 20000
+
+section
+open Contacts Finset Batch
+section
+set_option maxHeartbeats 3500000
+section
+open Contacts Batch Finset Paired
+set_option maxHeartbeats 4000000
+theorem constantPrice (n m : ℕ) (c : ℚ) :
+    orderedCost (univ : Finset (Fin n)) (fun _ => c) m = n.descFactorial m * c^m := by
+  have w (S : Finset (Fin n)) (h : S ∈ (univ : Finset (Fin n)).powersetCard m) :
+      ∏ _ ∈ S, c = c^m := by rw [prod_const,(mem_powersetCard.mp h).2]
+  rw [orderedCost,subsetCost,sum_congr rfl w,sum_const,nsmul_eq_mul,card_powersetCard,
+    card_univ,Fintype.card_fin,Nat.descFactorial_eq_factorial_mul_choose,Nat.cast_mul,mul_assoc]
+
+variable (k : Fin 3) (n h m : ℕ)
+
+theorem firstCase (x : Ticket) (hh : h≤11) (short : h≤10 ∨ m≤11) :
+    probability (bySize k x 0 h m (fun a : Bucket n => directMiss k a x)) ≤
+      (templates h m).card *
+        (probability (fun a : Bucket (n-m) => directMiss k a x) *
+          (n.descFactorial m * (1/2048:ℚ)^m)) := by
+  rw [←constantPrice]
+  apply bySizeBound k x _ (probNN _) _ _ hh short _ (fun _ => by norm_num)
+  intro b xs _ e len
+  have card : (owners xs).card=m := by
+    have g := menuCode e hh (by omega)
+    exact (mem_powersetCard.mp g.2.1).2.trans len
+  let P := fun a => matchesAt k (Event.path k x) 0 (heads xs a)
+  have cost (a : Fin n) (ha : a∈owners xs) : probability (P a) ≤ 1/2048 := by
+    have g := (Cover.Band.Trail.after _ e _ (headSpec a ha).1).1
+    have t : (heads xs a).i<h := g.1
+    exact firstMarker k x _ g.2.1 g.2.2.1 (by omega)
+  have q := firstAssignment k (owners xs) x P cost
+  rw [card,mul_comm] at q
+  rw [prod_const,card]
+  refine le_trans ?_ q
+  apply probMono
+  intro z hit
+  exact ⟨hit.1,((shapeIff (w:=Event.path k x) (i:=0) k z e hh).mp hit.2).1⟩
+
+def firstBySize (h m : ℕ) : Occurrence := fun k n b x =>
+  deepAt 0 k n b x ∧ ∃ xs, realization k x 0 h b xs ∧ xs.length=m
+
+theorem firstGeometry (hh : h≤11) (short : h≤10 ∨ m≤11) :
+    occurrenceCost (firstBySize h m) k n ≤ Load.unitCap k *
+      ((templates h m).card * (initialRate topHist 8 (Event.width k) (n-m) 0 1 *
+        (n.descFactorial m * (1/2048:ℚ)^m))) := by
+  have eq : initialRate topHist 8 (Event.width k) (n-m) 0 1 =
+      avg (fun x => probability (fun a : Bucket (n-m) => directMiss k a x)) := by
+    rw [←orderedEq]
+    simp [ordered,marked,weight,probability]
+  rw [targetCost,eq]
+  apply mul_le_mul_of_nonneg_left _ (Load.capPos k)
+  rw [mul_comm (avg _),←avgTimes,←avgTimes]
+  apply avgMono
+  intro x
+  rw [mul_comm _ (probability _)]
+  refine le_trans ?_ (firstCase k n h m x hh short)
+  apply probMono
+  exact fun b z => ⟨z.1.2.2.1,z.2⟩
+end
+
+variable {n : ℕ}
+
+def names (xs : List (Cover.Mark (Fin n))) := (xs.map Cover.Mark.key).reverse.dedup.reverse
+def links (xs : List (Cover.Mark (Fin n))) :=
+  (xs.map Cover.Mark.key).map (fun a => (names xs).idxOf a)
+
+theorem nameMembership (xs : List (Cover.Mark (Fin n))) (a : Fin n) :
+    a ∈ names xs ↔ a ∈ owners xs := by simp [names,owners]
+
+theorem nameLength (xs : List (Cover.Mark (Fin n))) :
+    (owners xs).card = (names xs).length := by
+  have eq : (names xs).toFinset=owners xs := by ext a;exact List.mem_toFinset.trans (nameMembership xs a)
+  rw [←eq]
+  exact List.toFinset_card_of_nodup (by simp [names,List.nodup_dedup])
+
+theorem nameKeys (xs : List (Cover.Mark (Fin n))) {j : ℕ} (count : (owners xs).card=j) :
+    ∃ σ : Equiv.Perm (Fin j), keys (owners xs) σ=names xs :=
+  encodeKeys (names xs) (owners xs) (count.symm.trans (nameLength xs)) (nameMembership xs)
+    (nameLength xs)
+
+theorem decodeLinks (xs : List (Cover.Mark (Fin n))) :
+    (links xs).map (fun i => (names xs)[i]?) = (xs.map Cover.Mark.key).map some := by
+  rw [links,List.map_map]
+  apply List.map_congr_left
+  intro a h
+  exact List.getElem?_idxOf (by simp [names,h])
+
+theorem recover {xs ys : List (Cover.Mark (Fin n))}
+    (g : xs.map Cover.forget=ys.map Cover.forget)
+    (p : links xs=links ys) (labels : names xs=names ys) : xs=ys := by
+  apply uniqueMarks g
+  apply List.map_injective_iff.mpr (show Function.Injective (@some (Fin n)) from fun _ _ e => Option.some.inj e)
+  rw [←decodeLinks,←decodeLinks,p,labels]
+
+def extraBits (xs : List (Cover.Mark (Fin n))) :=
+  ∑ a ∈ repeatedSet xs, (10-(heads xs a).i)
+
+theorem bitsLimit {xs : List (Cover.Mark (Fin n))} {t h : ℕ} {f : FrameOf} {p : Tapes (Fin n)}
+    (e : Cover.Complete f p t h xs) (hh : h≤11) : extraBits xs ≤20 := by
+  have u := returnCount e hh
+  unfold extraBits
+  refine le_trans (sum_le_sum (fun a (_ : a ∈ repeatedSet xs) => Nat.sub_le 10 (heads xs a).i)) ?_
+  rw [sum_const,smul_eq_mul]
+  omega
+
+theorem bitsPrice (xs : List (Cover.Mark (Fin n))) :
+    returnPrice xs=(1/2:ℚ)^extraBits xs := by
+  rw [returnPrice,extraBits,←prod_pow_eq_pow_sum,repeatedSet,prod_filter]
+  simp only [div_pow,one_pow]
+end
+
+structure Pattern where
+  route : List Cover.Tile
+  order : List ℕ
+  degree : ℕ
+  bits : ℕ
+  deriving DecidableEq
+
+variable {n : ℕ}
+def code (xs : List (Cover.Mark (Fin n))) : Pattern :=
+  ⟨xs.map Cover.forget,links xs,(owners xs).card,extraBits xs⟩
+
+variable (k : Fin 3) (x : Ticket) {i h : ℕ}
+
+def fitsPattern (i : ℕ) (s : Finset (List (Cover.Mark (Fin n)))) (A : Bucket n → Prop)
+    (u : Pattern) (b : Bucket n) :=
+  A b ∧ ∃ xs ∈ s, code xs=u ∧ shape k (Event.path k x) i xs b
+
+theorem patternPrice (i : ℕ) (s : Finset (List (Cover.Mark (Fin n)))) (A : Bucket n → Prop)
+    (u : Pattern) (rate : Fin n → ℚ) (mass : ℚ) (pos : ∀ a, 0≤rate a) (nn : 0 ≤ mass)
+    (each : ∀ xs ∈ s, code xs=u →
+      probability (fun b => A b ∧ shape k (Event.path k x) i xs b) ≤
+        mass * (∏ a ∈ owners xs, rate a) * returnPrice xs) :
+    probability (fitsPattern k x i s A u) ≤
+      mass * (1/2:ℚ)^u.bits * orderedCost univ rate u.degree := by
+  let B := fun S (σ : Equiv.Perm (Fin u.degree)) (b : Bucket n) =>
+    A b ∧ ∃ xs ∈ s, code xs=u ∧ owners xs=S ∧ keys S σ=names xs ∧ shape k (Event.path k x) i xs b
+  apply orderedUnion _ _ _ _ _ B
+  · rintro b ⟨a,xs,m,q,d⟩
+    have t : (owners xs).card=u.degree := congrArg Pattern.degree q
+    obtain ⟨σ,w⟩ := nameKeys xs t
+    exact ⟨_,mem_powersetCard.mpr ⟨subset_univ _,t⟩,σ,a,xs,m,q,rfl,w,d⟩
+  intro S _ σ
+  by_cases t : ∃ b, B S σ b
+  · obtain ⟨_,_,xs,m,q,r,v,_⟩ := t
+    have w := each xs m q
+    have bits : extraBits xs=u.bits := congrArg Pattern.bits q
+    rw [r,bitsPrice,bits,mul_right_comm] at w
+    refine le_trans ?_ w
+    apply probMono
+    rintro b ⟨a,ys,_,q',_,v',hit⟩
+    have same := q.trans q'.symm
+    have eq : xs=ys := recover (congrArg Pattern.route same) (congrArg Pattern.order same)
+      (v.symm.trans v')
+    rw [eq]
+    exact ⟨a,hit⟩
+  have zero : probability (B S σ)=0 := by simp [probability,avg,Masks.ind,not_exists.mp t]
+  rw [zero]
+  exact mul_nonneg (mul_nonneg nn (by positivity)) (prod_nonneg (fun a _ => pos a))
+
+theorem patternMenu (hh : h≤11) (i : ℕ) (A : Bucket n → Prop)
+    (rate : Pattern → Fin n → ℚ) (mass : Pattern → ℚ)
+    (pos : ∀ u a, 0≤rate u a) (nn : ∀ u, 0 ≤ mass u)
+    (each : ∀ xs ∈ menu k n i h hh x,
+      probability (fun b => A b ∧ shape k (Event.path k x) i xs b) ≤
+        mass (code xs) * (∏ a ∈ owners xs, rate (code xs) a) * returnPrice xs) :
+    probability (fun b => whole i h k n b x ∧ A b) ≤
+      ∑ u ∈ (menu k n i h hh x).image code,
+        mass u * (1/2:ℚ)^u.bits * orderedCost univ (rate u) u.degree := by
+  apply bucketUnion _ _ (fitsPattern k x i (menu k n i h hh x) A)
+  · intro b e
+    obtain ⟨xs,m,z⟩ := inMenu k n i h hh x b e.1
+    exact ⟨_,mem_image_of_mem _ m,e.2,xs,m,rfl,z⟩
+  intro u _
+  apply patternPrice k x _ _ _ _ _ _ (pos u) (nn u)
+  rintro xs m rfl
+  exact each xs m
+end
 
 variable {k : Fin 3} {n i h : ℕ} {x : Ticket} {H : Fin n → Ticket → Prop}
 
@@ -93,6 +274,5 @@ theorem Incoming.describe (v : Incoming k n i x H) (hh : h≤11) (last : i+h≤4
     fun a ha => v.center a (mem_inter.mp ha).2,
     fun a ha => v.stay a (mem_inter.mp ha).2 _ (by omega) (bounds a (mem_inter.mp ha).1),
     covered,paid⟩,fun _ _ => rfl⟩
-#print axioms Incoming.describe
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
