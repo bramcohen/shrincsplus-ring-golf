@@ -39,8 +39,13 @@ theorem unmark_loop (F : List PEnt) (x y : Nat) : (withL F x).foldl (fun (m : Na
   · rfl
   · exact mark_zero fun j hj e => h ⟨j, hj, e⟩
 
-shrincs_block mk0 := symRun {} (bm 0 1) 0x1000#64 1
-shrincs_block mk1 := symRun {} (bm 2 7) 0x1000#64 7
+abbrev mk0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 120#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem mk0 : (symRun {} (bm 0 1) 0x1000#64 1) = some mk0.res := by rfl
+abbrev mk1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x27) (.c 3#64))
+  ⟨⟨{ RegFile.init with r1 := (.ld (.bin .add (.reg .x2) (.c 120#64))), r5 := (.ld (.bin .add e0 (.c 0x117ff8#64))), r6 := e0, r14 := (.bin .sub (.c 0#64) (.reg .x14)), r31 := (.c 0x124000#64) }, [], [.valid ⟨(some e0), 0x117ff8#64⟩ 8, .valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+theorem mk1 : (symRun {} (bm 2 7) 0x1000#64 7) = some mk1.res := by rfl
 
 /-- `ms_mark` for a list `l` of entries. -/
 theorem mark_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i x ny : Nat} {F : List PEnt} (e : Env T s) (hi : T.Nd i) (hA : AtN T s i) (hpc : s.pc = ad b 467)
@@ -163,8 +168,15 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word}
 
-shrincs_block fu0 := symRun { noAlias := true } (bs 168 7) 0x1000#64 7
-shrincs_block fu1 := symRun {} (bs 179 9) 0x1000#64 9
+abbrev fu0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x8) (.c 6#64))
+  let e1 : E := (.bin .add (.reg .x22) e0)
+  ⟨⟨{ RegFile.init with r5 := (.bin .add (.bin .sll (.ld e1) (.c 3#64)) (.c 0x118000#64)), r6 := (.c 0x118000#64) }, [(⟨(some (.reg .x24)), 8#64⟩, (.reg .x25))], [.ne ⟨(some e1), 0#64⟩ ⟨(some (.reg .x24)), 8#64⟩, .valid ⟨(some e1), 0#64⟩ 8, .valid ⟨(some (.reg .x24)), 8#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+theorem fu0 : (symRun { noAlias := true } (bs 168 7) 0x1000#64 7) = some fu0.res := by rfl
+abbrev fu1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x25) (.c 3#64))
+  ⟨⟨{ RegFile.init with r5 := (.reg .x25), r6 := (.bin .add (.reg .x13) (.bin .sll (.bin .add (.bin .sll (.reg .x25) (.c 1#64)) (.reg .x25)) (.c 3#64))), r7 := e0, r30 := (.bin .add e0 (.c 0x172000#64)), r31 := (.c 0x118000#64) }, [], []⟩, (.c 0x1024#64), .fuel, 9, 9⟩
+theorem fu1 : (symRun {} (bs 179 9) 0x1000#64 9) = some fu1.res := by rfl
 
 /-- Memory that `m2_full` writes. -/
 abbrev fuR (i n : Nat) : List (Nat × Nat) := [(Tab.sa i + 8, Tab.sa i + 16), (aHL, aHL + 8 * 6144), (aHN, aHN + 8 * n)]

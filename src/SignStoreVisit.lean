@@ -19,9 +19,21 @@ def profileCode : List (BitVec 32) :=
    0x00139393, 0x00736333, 0x02613823, 0x00071337, 0x0e030313, 0x02613c23,
    0x7200006f]
 
-shrincs_block save := symRun {} saveCode 0x13c0#64 3
-shrincs_block pay := symRun { noAlias := true } payCode 0x13cc#64 11
-shrincs_block profile := symRun {} profileCode 0x13f8#64 13
+abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 80#64⟩, (.reg .x20)), (⟨(some (.reg .x2)), 72#64⟩, (.reg .x19)), (⟨(some (.reg .x2)), 64#64⟩, (.reg .x18))], [.valid ⟨(some (.reg .x2)), 80#64⟩ 8, .valid ⟨(some (.reg .x2)), 72#64⟩ 8, .valid ⟨(some (.reg .x2)), 64#64⟩ 8]⟩, (.c 0x13cc#64), .fuel, 3, 3⟩
+theorem save : (symRun {} saveCode 0x13c0#64 3) = some save.res := by rfl
+abbrev pay.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0x1010#64))
+  ⟨⟨{ RegFile.init with r1 := (.c 0x13f8#64), r6 := (.c 0x70000#64), r7 := (.c 0x1000#64), r15 := e0 }, [(⟨none, 0x70008#64⟩, e0), (⟨none, 0x70000#64⟩, (.ld (.c 0x1008#64))), (⟨(some (.reg .x2)), 8#64⟩, (.bin .add (.ld (.bin .add (.reg .x2) (.c 8#64))) (.c 1#64))), (⟨(some (.reg .x2)), 0#64⟩, (.reg .x25))], [.ne ⟨none, 0x1010#64⟩ ⟨(some (.reg .x2)), 0#64⟩, .ne ⟨none, 0x1010#64⟩ ⟨(some (.reg .x2)), 8#64⟩, .ne ⟨none, 0x1008#64⟩ ⟨(some (.reg .x2)), 0#64⟩, .ne ⟨none, 0x1008#64⟩ ⟨(some (.reg .x2)), 8#64⟩, .valid ⟨(some (.reg .x2)), 8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0#64⟩ 8]⟩, (.c 0x16dc#64), .jump, 11, 11⟩
+theorem pay : (symRun { noAlias := true } payCode 0x13cc#64 11) = some pay.res := by rfl
+abbrev profile.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff830#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sltu e1 (.c 0x138#64))
+  let e3 : E := (.bin .xor e2 (.c 1#64))
+  let e4 : E := (.bin .sll e3 (.c 1#64))
+  ⟨⟨{ RegFile.init with r6 := (.c 0x710e0#64), r7 := e4 }, [(⟨(some (.reg .x2)), 56#64⟩, (.c 0x710e0#64)), (⟨(some (.reg .x2)), 48#64⟩, (.bin .or (.bin .xor (.bin .sltu (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff820#64))) (.c 0x3c0#64)) (.c 1#64)) e4))], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 48#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff830#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff820#64⟩ 8]⟩, (.c 0x1b48#64), .jump, 13, 13⟩
+theorem profile : (symRun {} profileCode 0x13f8#64 13) = some profile.res := by rfl
 
 private theorem code_at : CodeAt image 0x13c0 (saveCode ++ payCode ++ profileCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

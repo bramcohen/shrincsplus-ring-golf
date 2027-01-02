@@ -22,8 +22,26 @@ open DigestGate (v z combine)
 
 def lookCode := targetCode.take 5
 def lastCode := targetCode.drop 6
-shrincs_block look := symRun {} lookCode 0x12fc#64 5
-shrincs_block lastPart := symRun {} lastCode 0x1314#64 17
+abbrev look.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.bin .mul (.bin .remu (.reg .x15) (.reg .x27)) (.reg .x28)), r14 := (.bin .add (.bin .sll (.bin .remu (.reg .x7) (.reg .x4)) (.c 2#64)) (.reg .x3)) }, [], []⟩, (.c 0x1310#64), .fuel, 5, 14⟩
+theorem look : (symRun {} lookCode 0x12fc#64 5) = some look.res := by rfl
+abbrev lastPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.reg .x14))
+  let e1 : E := (.bin .srl (.reg .x6) (.c 18#64))
+  let e2 : E := (.bin .and e1 (.c 127#64))
+  let e3 : E := (.bin .add e0 e2)
+  let e4 : E := (.bin .srl e1 (.c 7#64))
+  let e5 : E := (.bin .and e4 (.c 15#64))
+  let e6 : E := (.bin .mul e5 (.c 0x1380#64))
+  let e7 : E := (.bin .add e3 e6)
+  let e8 : E := (.bin .sub e7 (.reg .x29))
+  let e9 : E := (.bin .sltu e8 (.reg .x31))
+  let e10 : E := (.bin .sltu e7 (.reg .x30))
+  let e11 : E := (.bin .or e9 e10)
+  let e12 : E := (.bin .sll e11 (.c 3#64))
+  let e13 : E := (.bin .add e12 (.reg .x2))
+  ⟨⟨{ RegFile.init with r13 := e7, r14 := e13, r15 := e10, r24 := (.ld (.bin .add e13 (.c 0xfffffffffffffab0#64))) }, [], [.valid ⟨(some e13), 0xfffffffffffffab0#64⟩ 8]⟩, (.c 0x1358#64), .fuel, 17, 20⟩
+theorem lastPart : (symRun {} lastCode 0x1314#64 17) = some lastPart.res := by rfl
 
 private def slot (i base offset first second : Word) : Word :=
   (((DigestGate.bit (i-offset) second ||| DigestGate.bit i first) <<< (3:ℕ)) + base) +

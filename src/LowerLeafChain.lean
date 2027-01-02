@@ -42,12 +42,27 @@ theorem leaf_at (l : Layer) : CodeAt Signer.image (leafPC l) (leafCode l) := by
 theorem packet_at (l : Layer) : CodeAt Signer.image (chainPC l + 60) (packetCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block leaf0 := symRun {} (leafCode .ht0) 0x3efc 5
-shrincs_block leaf1 := symRun {} (leafCode .ht1) 0x4a14 5
-shrincs_block leaf2 := symRun {} (leafCode .ht2) 0x5518 5
-shrincs_block pkt0 := symRun {} (packetCode .ht0) 0x3f4c 11
-shrincs_block pkt1 := symRun {} (packetCode .ht1) 0x4a64 11
-shrincs_block pkt2 := symRun {} (packetCode .ht2) 0x5568 11
+abbrev leaf0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff818#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x800000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff818#64⟩ 8]⟩, (.c 0x3f10#64), .fuel, 5, 5⟩
+theorem leaf0 : (symRun {} (leafCode .ht0) 0x3efc 5) = some leaf0.res := by rfl
+abbrev leaf1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff820#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x810000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff820#64⟩ 8]⟩, (.c 0x4a28#64), .fuel, 5, 5⟩
+theorem leaf1 : (symRun {} (leafCode .ht1) 0x4a14 5) = some leaf1.res := by rfl
+abbrev leaf2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sub (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff828#64))) (.reg .x4)), r9 := (.c 0#64), r24 := (.c 0x820000#64), r28 := (.c 0x6000#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff828#64⟩ 8]⟩, (.c 0x552c#64), .fuel, 5, 5⟩
+theorem leaf2 : (symRun {} (leafCode .ht2) 0x5518 5) = some leaf2.res := by rfl
+abbrev pkt0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 53#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x3f78#64), .fuel, 11, 11⟩
+theorem pkt0 : (symRun {} (packetCode .ht0) 0x3f4c 11) = some pkt0.res := by rfl
+abbrev pkt1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 42#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0x1000#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x4a90#64), .fuel, 11, 11⟩
+theorem pkt1 : (symRun {} (packetCode .ht1) 0x4a64 11) = some pkt1.res := by rfl
+abbrev pkt2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x9) (.c 28#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.c 53#64), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0x2000#64)) e0) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x5594#64), .fuel, 11, 11⟩
+theorem pkt2 : (symRun {} (packetCode .ht2) 0x5568 11) = some pkt2.res := by rfl
 
 private def leafResult : Layer → Result | .ht0 => leaf0.res | .ht1 => leaf1.res | .ht2 => leaf2.res
 private def packetResult : Layer → Result | .ht0 => pkt0.res | .ht1 => pkt1.res | .ht2 => pkt2.res

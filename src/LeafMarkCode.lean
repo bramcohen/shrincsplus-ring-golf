@@ -1,7 +1,7 @@
 import SignImage2752
 import KeygenImage2752
 import Alias29StartBase
-import Alias29RvTactic
+import Alias29RvPath
 
 /-! HT3 leaf entry, chain marks and endpoints from the two deployed
 images. Only the signer advances the two arrays of retained marks. -/
@@ -77,10 +77,19 @@ theorem test_at (m : Mode) : CodeAt m.image m.test testCode := by
 theorem tail_at (m : Mode) : CodeAt m.image m.header (tailCode m) := by
   cases m <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block start := symRun {} startCode 6204 2
-shrincs_block init := symRun {} initCode 24316 10
-shrincs_block storeLo := symRun {} loCode 24468 2
-shrincs_block inc := symRun {} incCode 24480 2
+abbrev start.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r9 := (.c 0#64), r28 := (.c 0x6000#64) }, [], []⟩, (.c 0x1844#64), .fuel, 2, 2⟩
+theorem start : (symRun {} startCode 6204 2) = some start.res := by rfl
+abbrev init.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.c 0x3b1#64) (.reg .x4))
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.bin .sll e0 (.c 2#64)) (.c 0xe40000#64)), r9 := (.c 0#64), r20 := (.c 0xe40000#64), r24 := (.bin .add (.bin .sll e0 (.c 4#64)) (.c 0x830000#64)), r28 := (.c 0x6000#64) }, [], []⟩, (.c 0x5f24#64), .fuel, 10, 13⟩
+theorem init : (symRun {} initCode 24316 10) = some init.res := by rfl
+abbrev storeLo.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x24)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x24)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x24)), 8#64⟩ 8, .valid ⟨(some (.reg .x24)), 0#64⟩ 8]⟩, (.c 0x5f9c#64), .fuel, 2, 2⟩
+theorem storeLo : (symRun {} loCode 24468 2) = some storeLo.res := by rfl
+abbrev inc.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x6) (.c 4#64)), r24 := (.bin .add (.reg .x24) (.c 16#64)) }, [], []⟩, (.c 0x5fa8#64), .fuel, 2, 2⟩
+theorem inc : (symRun {} incCode 24480 2) = some inc.res := by rfl
 
 #print axioms init_at
 #print axioms test_at

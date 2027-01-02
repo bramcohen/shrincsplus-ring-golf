@@ -13,11 +13,26 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-shrincs_block mode := symRun {} (part 40 3) 0x1be8 3
-shrincs_block strip := symRun {} (part 43 3) 0x1bf4 3
-shrincs_block callDiv := symRun {} (part 46 1) 0x1c00 1
-shrincs_block branch := symRun {} (part 47 1) 0x1c04 1
-shrincs_block scale := symRun {} (part 48 8) 0x1c08 8
+abbrev mode.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 0xffffffffffffffff#64))
+  let e1 : E := (.bin .and e0 (.reg .x12))
+  ⟨⟨{ RegFile.init with r23 := e1 }, [], []⟩, (.ite .eq e1 (.c 0#64) (.c 0x1c00#64) (.c 0x1bf4#64)), .branch, 3, 3⟩
+theorem mode : (symRun {} (part 40 3) 0x1be8 3) = some mode.res := by rfl
+abbrev strip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r11 := (.bin .srl (.bin .sll (.reg .x11) (.c 8#64)) (.c 8#64)), r24 := (.bin .srl (.reg .x11) (.c 56#64)) }, [], []⟩, (.c 0x1c00#64), .fuel, 3, 3⟩
+theorem strip : (symRun {} (part 43 3) 0x1bf4 3) = some strip.res := by rfl
+abbrev callDiv.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1c04#64) }, [], []⟩, (.c 0x151c#64), .jump, 1, 1⟩
+theorem callDiv : (symRun {} (part 46 1) 0x1c00 1) = some callDiv.res := by rfl
+abbrev branch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x23) (.c 0#64) (.c 0x1c28#64) (.c 0x1c08#64)), .branch, 1, 1⟩
+theorem branch : (symRun {} (part 47 1) 0x1c04 1) = some branch.res := by rfl
+abbrev scale.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x10) (.c 131#64))
+  let e1 : E := (.bin .add e0 (.reg .x24))
+  let e2 : E := (.bin .sltu e1 (.reg .x24))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := (.c 131#64), r10 := e1, r11 := (.bin .add (.bin .add (.bin .mul (.reg .x11) (.c 131#64)) (.bin .mulhu (.reg .x10) (.c 131#64))) e2) }, [], []⟩, (.c 0x1c28#64), .fuel, 8, 17⟩
+theorem scale : (symRun {} (part 48 8) 0x1c08 8) = some scale.res := by rfl
 
 theorem divide_at : CodeAt image 0x151c CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
