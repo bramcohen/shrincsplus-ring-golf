@@ -95,6 +95,29 @@ def price_returns(edges, bodies, name, reach, row, roots, full, core, no_front, 
             for m in sorted(after):
                 print("thin-module", m, bodies.get(m, 0))
 
+    dates = name("Uniform2754LateIncompleteDates")
+    six = name("ChainPrefixProofOpenSix")
+    open_core = name("Uniform2753OpenCore")
+    assert edges[dates] == choices["pooled"] + [six, open_core]
+    small_dates = {dates: choices["pooled"] + [open_core, name("ChainPrefixProofOpenEnd"),
+                                               name("ChainPrefixProofOpenWeightedTrail")]}
+    assert name("Uniform2753ResidualCore") in reach([open_core])
+    for key, modules in [("dates", [dates]), ("product", port[4:5]), ("weighted", port[3:]),
+                         ("all", port), ("direct", port[:3])]:
+        before = returns(modules)
+        alone = reach(base + modules, split | warm, small_dates) - joint
+        live = reach(base + modules, split | warm, rewrite | small_dates)
+        both = live - joint
+        assert both <= alone <= before
+        print("dates-" + key, size(before), size(alone), size(both), len(before-both),
+              *(size(pool & (before-both)) for pool in pools))
+        assert (final in live) == (key in ("direct", "all"))
+        if key == "product":
+            for suffix in ("Uniform2753PaidPacket", "ChainOrderedProofNative40",
+                           "ChainOrderedProofNativeBits", "Uniform2753PacketFold",
+                           "ChainOrderedProofNativeGroup"):
+                assert name(suffix) in live
+
 
 if __name__ == "__main__":
     inventory.main(PACKER, SOURCE, partial(alternatives, combined=True, price_returns=price_returns))

@@ -397,3 +397,14 @@ only the size error. The control exceeded the limit by 5,439,368
 bytes and the update by 5,349,255 bytes. These figures exclude
 certificate assembly and do not establish a clean packed build,
 comparator acceptance or discharge of the named hypotheses.
+
+**Build blocker in both v11 controls.** As a follow-up to
+[g6m42's assembly finding](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8298468298),
+compare src/Alias29DpMath.lean line 126 with emitted
+ShrincsGolfCandidate/P48.lean line 1341. The original
+`(BitVec.ofNat_add ..).symm` becomes `(BitVec.wB ..).symm`
+on d45d5499ce and `(BitVec.qZ ..).symm` on 084990a9ed.
+The local lemma name changed along with the external reference.
+The venue checker's size results therefore describe broken
+packages. The root equality test does not check this reference.
+The estimate needs remeasurement after repairing the renamer.

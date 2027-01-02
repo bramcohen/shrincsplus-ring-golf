@@ -975,3 +975,53 @@ assembly. Even at the high removal fractions and the lower
 1,900,000-byte replacement assumption, keeping all four leaves
 a gap of 1,307,556 bytes. These are budget tests at unchanged
 caps. Package savings remain unmeasured.
+
+### Keeping the incomplete proof with a smaller date lemma
+
+The previous comparison kept LateIncompleteDates unchanged.
+It imports ChainPrefixProofOpenSix to use impossibleSix in
+incompleteUpper. Retain DpPooledCore and Uniform2753OpenCore.
+Replace the OpenSix dependency with ChainPrefixProofOpenEnd
+and ChainPrefixProofOpenWeightedTrail and extract only
+impossibleSix. The replay checks that OpenCore reaches
+Uniform2753ResidualCore, the source of upperCells.
+
+For the proof, use incompleteDates to restrict the sum to dates
+32 and 33. Earlier dates fail the lower date cutoff and later
+ones have zero incomplete component. Let the load be n with
+3 ≤ n ≤ 6. A witness of partialAt at either date gives, by
+GapEdges.widthLate, a gap g in the interval from 1 to n and
+an unfinished witness. Unpack the latter into a split with two
+lists of total length at most n + 2 and a regular concatenation.
+Now g ≤ n ≤ 6, so Weighted.shortMinimum contradicts the split,
+regularity and length bound. Thus the indicator is everywhere
+zero and so is its weighted average. This gives impossibleSix
+at both dates. Below load 3 the pooled sum already excludes the
+index. At loads at least 7 the filtered sum over upperCells is
+exactly the pair of remaining date contributions. This reuses
+the existing proof with the same bounds and no new numerical
+check, for an estimated +0 μG.
+
+The following measured R1 body bytes are the additional imports
+required after the five, front split and Warm cuts. Each row
+starts from that same graph. The last column uses the smaller
+date lemma and the previous pooled accounting import together.
+
+| Suppliers returned | Original B | Date change B | Both changes B |
+|---|---:|---:|---:|
+| LateIncompleteDates alone | 2,174,254 | 1,969,832 | 783,865 |
+| LateProductFastDP | 2,816,112 | 2,689,676 | 2,634,305 |
+| Last three LatePort imports | 4,431,485 | 4,305,049 | 4,249,678 |
+| All six LatePort imports | 7,301,530 | 7,299,830 | 7,299,830 |
+| First three LatePort imports only | 5,043,179 | 5,043,179 | 5,043,179 |
+
+With the last three imports, 84 modules leave. Of their
+181,807 bytes, 176,093 are in L and 5,714 in the shared pool.
+Applying the v11 ratio gives an estimated gross reduction of
+160,146 packed bytes before paying for the extracted lemma.
+With all six imports only four modules and 1,700 body bytes
+leave. PaidPacket still reaches Native40 and NativeBits and
+PacketFold still reaches NativeGroup in the product case.
+Those paths help explain why the isolated date saving cannot
+be applied to the whole proof. Kernel cost, namespace and
+instance closure and the direct replacement remain open.
