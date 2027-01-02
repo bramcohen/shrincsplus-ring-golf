@@ -395,7 +395,31 @@ private theorem dq_hit_iff_of_deep_request (ω : {ω : Ω // B.usable ω}) {i : 
       contradiction
   · exact Or.inl
 
-/-- Count deep hits in a group of installed draws sharing the first missing request. -/
+/-- A bound on the retained input label suffices even when the full word is conditioned. -/
+theorem deep_count_of_label (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q : Query} {es : History images2752.sizes} {c : DCell} {l : Loc} {y : Lab}
+    (fresh : cached q es = none)
+    (context : ∀ ω ∈ s,
+      Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es ∧
+      deepAt (GD.Δ ω) q = some c ∧ miss (GD.Δ ω) es c = some (l, y))
+    (atom : ((s.filter (fun ω => (GD.Δ ω).U l = y)).card : ℚ) ≤ s.card * (deepInputKind l).charge) :
+    (∀ ω ∈ s, opportunityKind B GD ω i = some (deepInputKind l)) ∧
+    ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * (deepInputKind l).charge := by
+  constructor
+  · intro ω hω
+    obtain ⟨ask, decoded, missing⟩ := context ω hω
+    exact opportunity_of_deep_request B GD ω hi ask fresh decoded missing
+  · have filters : s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+        (GD.Q ω) (GD.zavail ω) i) = s.filter (fun ω => (GD.Δ ω).U l = y) := by
+      apply Finset.filter_congr
+      intro ω hω
+      obtain ⟨ask, decoded, missing⟩ := context ω hω
+      exact (dq_hit_iff_of_deep_request B GD ω ask decoded).trans
+        (deep_event_iff_of_request B GD ω ask fresh decoded missing)
+    rw [filters]
+    exact atom
+
 theorem deep_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     {q : Query} {es : History images2752.sizes} {c : DCell} {l : Loc} {y : Lab}
     (fresh : cached q es = none)
@@ -407,19 +431,14 @@ theorem deep_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (h
     (∀ ω ∈ s, opportunityKind B GD ω i = some (deepInputKind l)) ∧
     ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
       (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * (deepInputKind l).charge := by
-  constructor
-  · intro ω hω
-    obtain ⟨ask, decoded, missing⟩ := context ω hω
-    exact opportunity_of_deep_request B GD ω hi ask fresh decoded missing
-  · by_cases empty : s = ∅
-    · simp [empty]
-    obtain ⟨w, hw⟩ := Finset.nonempty_iff_ne_empty.mpr empty
-    rw [deepInputKind_charge (GD.Δ w) (context w hw).2.2]
-    refine input_count s _ _ (deep_law (GD.Δ w) s _ (context w hw).2.2 word law ?_)
-    intro ω hω event
-    obtain ⟨ask, decoded, missing⟩ := context ω hω
-    have deep := (dq_hit_iff_of_deep_request B GD ω ask decoded).mp event
-    exact (operand ω hω).trans ((deep_event_iff_of_request B GD ω ask fresh decoded missing).mp deep)
+  apply deep_count_of_label B GD s hi fresh context
+  by_cases empty : s = ∅
+  · simp [empty]
+  obtain ⟨w, hw⟩ := Finset.nonempty_iff_ne_empty.mpr empty
+  rw [deepInputKind_charge (GD.Δ w) (context w hw).2.2]
+  refine input_count s _ _ (deep_law (GD.Δ w) s _ (context w hw).2.2 word law ?_)
+  intro ω hω eq
+  exact (operand ω hω).trans eq
 
 theorem opportunity_of_quarter_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     {q es r l y}
@@ -478,7 +497,29 @@ theorem dq_hit_iff_of_quarter_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} 
     apply ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mpr
     exact ⟨l, by rw [eq]; exact request⟩
 
-/-- Count `HitDQ` on a group that shares a quarter request and its selected input. -/
+/-- Count `HitDQ` from the retained quarter label on a group sharing the first missing input. -/
+theorem quarter_count_of_label (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q es r l y} (fresh : cached q es = none)
+    (context : ∀ ω ∈ s,
+      Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es ∧
+      (GD.Q ω).decode q = some r ∧ (GD.Q ω).request (GD.zavail ω) es r = some (l, y))
+    (atom : ((s.filter (fun ω => (GD.Q ω).Z l = y)).card : ℚ) ≤ s.card * LiveKind.charge .deep) :
+    (∀ ω ∈ s, opportunityKind B GD ω i = some .deep) ∧
+    ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * LiveKind.charge .deep := by
+  constructor
+  · intro ω hω
+    obtain ⟨ask, decoded, request⟩ := context ω hω
+    exact opportunity_of_quarter_request B GD ω hi ask fresh decoded request
+  · have filters : s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+        (GD.Q ω) (GD.zavail ω) i) = s.filter (fun ω => (GD.Q ω).Z l = y) := by
+      apply Finset.filter_congr
+      intro ω hω
+      obtain ⟨ask, decoded, request⟩ := context ω hω
+      exact dq_hit_iff_of_quarter_request B GD ω ask fresh decoded request
+    rw [filters]
+    exact atom
+
 theorem quarter_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     {q es r l y} (fresh : cached q es = none)
     (context : ∀ ω ∈ s,
@@ -490,15 +531,10 @@ theorem quarter_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ}
     (∀ ω ∈ s, opportunityKind B GD ω i = some .deep) ∧
     ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
       (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * LiveKind.charge .deep := by
-  constructor
-  · intro ω hω
-    obtain ⟨ask, decoded, request⟩ := context ω hω
-    exact opportunity_of_quarter_request B GD ω hi ask fresh decoded request
-  · refine input_count s _ _ (InputLaw.word (.ordinary y.val) word law ?_)
-    intro ω hω event
-    obtain ⟨ask, decoded, request⟩ := context ω hω
-    have eq := (dq_hit_iff_of_quarter_request B GD ω ask fresh decoded request).mp event
-    exact congrArg Fin.val ((operand ω hω).trans eq)
+  apply quarter_count_of_label B GD s hi fresh context
+  refine input_count s _ _ (InputLaw.word (.ordinary y.val) word law ?_)
+  intro ω hω eq
+  exact congrArg Fin.val ((operand ω hω).trans eq)
 
 theorem opportunity_of_upper (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     (upper_byte : ∀ q ∈ (GD.U ω).cells, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4)
@@ -908,10 +944,12 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_of_deep
 #print axioms deep_event_iff_of_request
 #print axioms dq_hit_iff_of_deep_request
+#print axioms deep_count_of_label
 #print axioms deep_count_of_request
 #print axioms opportunity_of_quarter_request
 #print axioms opportunity_of_quarter
 #print axioms dq_hit_iff_of_quarter_request
+#print axioms quarter_count_of_label
 #print axioms quarter_count_of_request
 #print axioms opportunity_of_upper
 #print axioms installed_quarter_middle_separate
