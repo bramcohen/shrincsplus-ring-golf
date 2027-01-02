@@ -25,20 +25,8 @@ def thresholds : List ℕ := [201, 202, 203, 204, 206, 208, 211, 214, 218, 222, 
 private theorem threshold_dates : (List.range 36).all (fun s =>
     thresholds.contains ((Wave.coverage 31 Wave.cap31 Q31.u Q31.d).getD s 0)) = true := by
   decide +kernel
-private theorem words201 : Sieve.Later.Words.complete TK 31 201 = true := by decide +kernel
-private theorem words202 : Sieve.Later.Words.complete TK 31 202 = true := by decide +kernel
-private theorem words203 : Sieve.Later.Words.complete TK 31 203 = true := by decide +kernel
-private theorem words204 : Sieve.Later.Words.complete TK 31 204 = true := by decide +kernel
-private theorem words206 : Sieve.Later.Words.complete TK 31 206 = true := by decide +kernel
-private theorem words208 : Sieve.Later.Words.complete TK 31 208 = true := by decide +kernel
-private theorem words211 : Sieve.Later.Words.complete TK 31 211 = true := by decide +kernel
-private theorem words214 : Sieve.Later.Words.complete TK 31 214 = true := by decide +kernel
-private theorem words218 : Sieve.Later.Words.complete TK 31 218 = true := by decide +kernel
-private theorem words222 : Sieve.Later.Words.complete TK 31 222 = true := by decide +kernel
-private theorem words223 : Sieve.Later.Words.complete TK 31 223 = true := by decide +kernel
-private theorem words225 : Sieve.Later.Words.complete TK 31 225 = true := by decide +kernel
-private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 31) = true := by
-  simp only [thresholds, List.all_cons, List.all_nil, words201, words202, words203, words204, words206, words208, words211, words214, words218, words222, words223, words225, Bool.and_self]
+private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 31) = true :=
+  all_c4 (all_c4 (all_c4 all_nil))
 theorem words_complete (s : ℕ) (hs : s < 36) :
     Sieve.Later.Words.complete TK 31 ((Wave.coverage 31 Wave.cap31 Q31.u Q31.d).getD s 0) = true := by
   apply List.all_eq_true.mp threshold_words
@@ -57,8 +45,4 @@ def cellDataOf (k : Fin 3) : CellData := cellDataFrom fronts loadBundle.2.2 k
 def earlyOf (k : Fin 3) : List Retained.Compact.Item := earlyFrom 31 loadBundle.2.2 k
 def middleOf (k : Fin 3) : List Retained.Compact.Item := middleFrom 31 loadBundle.2.2 k
 
-#print axioms caps_K
-#print axioms words_complete
-#print axioms wave_valid
-#print axioms cyclic_book
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load31

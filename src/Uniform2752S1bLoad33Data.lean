@@ -25,21 +25,8 @@ def thresholds : List ℕ := [197, 198, 199, 200, 201, 202, 205, 208, 211, 215, 
 private theorem threshold_dates : (List.range 36).all (fun s =>
     thresholds.contains ((Wave.coverage 33 Wave.cap33 Q33.u Q33.d).getD s 0)) = true := by
   decide +kernel
-private theorem words197 : Sieve.Later.Words.complete TK 33 197 = true := by decide +kernel
-private theorem words198 : Sieve.Later.Words.complete TK 33 198 = true := by decide +kernel
-private theorem words199 : Sieve.Later.Words.complete TK 33 199 = true := by decide +kernel
-private theorem words200 : Sieve.Later.Words.complete TK 33 200 = true := by decide +kernel
-private theorem words201 : Sieve.Later.Words.complete TK 33 201 = true := by decide +kernel
-private theorem words202 : Sieve.Later.Words.complete TK 33 202 = true := by decide +kernel
-private theorem words205 : Sieve.Later.Words.complete TK 33 205 = true := by decide +kernel
-private theorem words208 : Sieve.Later.Words.complete TK 33 208 = true := by decide +kernel
-private theorem words211 : Sieve.Later.Words.complete TK 33 211 = true := by decide +kernel
-private theorem words215 : Sieve.Later.Words.complete TK 33 215 = true := by decide +kernel
-private theorem words219 : Sieve.Later.Words.complete TK 33 219 = true := by decide +kernel
-private theorem words221 : Sieve.Later.Words.complete TK 33 221 = true := by decide +kernel
-private theorem words223 : Sieve.Later.Words.complete TK 33 223 = true := by decide +kernel
-private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 33) = true := by
-  simp only [thresholds, List.all_cons, List.all_nil, words197, words198, words199, words200, words201, words202, words205, words208, words211, words215, words219, words221, words223, Bool.and_self]
+private theorem threshold_words : thresholds.all (Sieve.Later.Words.complete TK 33) = true :=
+  all_cons (all_c4 (all_c4 (all_c4 all_nil)))
 theorem words_complete (s : ℕ) (hs : s < 36) :
     Sieve.Later.Words.complete TK 33 ((Wave.coverage 33 Wave.cap33 Q33.u Q33.d).getD s 0) = true := by
   apply List.all_eq_true.mp threshold_words
@@ -58,8 +45,4 @@ def cellDataOf (k : Fin 3) : CellData := cellDataFrom fronts loadBundle.2.2 k
 def earlyOf (k : Fin 3) : List Retained.Compact.Item := earlyFrom 33 loadBundle.2.2 k
 def middleOf (k : Fin 3) : List Retained.Compact.Item := middleFrom 33 loadBundle.2.2 k
 
-#print axioms caps_K
-#print axioms words_complete
-#print axioms wave_valid
-#print axioms cyclic_book
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Load33
