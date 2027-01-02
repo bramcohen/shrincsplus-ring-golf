@@ -290,6 +290,18 @@ For this record prove the following facts.
   and fields pass the unchanged packing checks and verifier
   for the associated key on the same h.
 
+[Insert.first_landed](../../src/SignLogHeapInsert2752.lean) proves
+the first lower tip insertion on the capped log image. The initial
+heap and the state after descent give `Tip.Vacant` and show that
+the parent differs from the root. The 17 store instructions take
+32 cycles. The append call reloads START and returns in five more
+instructions. Equal pointers let the twin test, END update and
+return to seek take four more, for 26 instructions and 41 cycles
+in total. `Tip.SavedAt` records the full 32-byte entry, the advanced
+cursor and unchanged memory outside the entry and header word.
+The call leaves `appendPC l + 4` in x1. Later appends with possible
+twins require a separate scan.
+
 The local path targets can be written as follows. Calls v is
 the list of full inputs in the completed record, and TraceTo
 is the path relation of VisitData.Path annotated with that list

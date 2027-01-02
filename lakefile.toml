@@ -5637,6 +5637,7 @@ globs = [
   "SignLogHeadTrace2752",
   "SignLogHeapBudget2752",
   "SignLogHeapFrames2752",
+  "SignLogHeapInsert2752",
   "SignLogHeapInstall2752",
   "SignLogHeapLinks2752",
   "SignLogHeapRange2752",
