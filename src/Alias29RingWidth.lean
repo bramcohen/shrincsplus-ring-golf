@@ -34,7 +34,7 @@ theorem count (s : MachineState) {h j : Nat} (hh : Height h) (hj : j < 46)
     (w : s.getReg .x23 = 2049#64) (h0 : s.getMem 4376#64 = BitVec.ofNat 64 h) :
     ∃ t k, Steps Sign.image s k k t ∧ k ≤ 7 ∧ t.pc = pc 70 ∧
       t.getReg .x21 = BitVec.ofNat 64 (width h j) ∧ RegsPreserved [.x21,.x22] s t ∧ t.mem = s.mem := by
-  have e := run 63 6 countSites (by decide) s hp (by rp countSites.res;rw [p];decide)
+  have e := run 63 6 countSites (by decide) s hp (by simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, countSites.res, and_true, true_and];rw [p];decide)
   have a : (countSites.res.toState s).pc = if (sitePower s).ult (s.getReg .x23) then pc 70 else pc 69 := rfl
   have y : (countSites.res.toState s).getReg .x21 = sitePower s := rfl
   have b : h+j+1 < 64 := by unfold Height at hh;omega

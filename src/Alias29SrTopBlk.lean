@@ -86,7 +86,7 @@ theorem tZ1 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = if a = s.getReg .x5 then 0#64 else s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kZ1 rfl (CodeAt.sub hc 24 3 (by decide)) s hpc (by simp only [Result.obligs, kZ1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h0), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), fun a => by simp only [SymState.toState_getMem, kZ1.res, memEval, Addr.eval, E.eval, BitVec.add_zero] <;> rfl⟩
-  rw [SymState.toState_pc]; dsimp only [kZ1.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kZ1.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tZ2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 27) :
     ∃ t, Stp image b 2 29 [.x5, .x6] s t ∧
@@ -103,7 +103,7 @@ theorem tZ3 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = if a = s.getReg .x5 + 56#64 then 0#64 else if a = s.getReg .x5 + 48#64 then 0#64 else if a = s.getReg .x5 + 40#64 then 0#64 else if a = s.getReg .x5 + 32#64 then 0#64 else if a = s.getReg .x5 + 24#64 then 0#64 else if a = s.getReg .x5 + 16#64 then 0#64 else if a = s.getReg .x5 + 8#64 then 0#64 else if a = s.getReg .x5 then 0#64 else s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kZ3 rfl (CodeAt.sub hc 29 10 (by decide)) s hpc (by simp only [Result.obligs, kZ3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h7, h6, h5, h4, h3, h2, h1, h0⟩), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), fun a => by simp only [SymState.toState_getMem, kZ3.res, memEval, Addr.eval, E.eval, BitVec.add_zero] <;> rfl⟩
-  rw [SymState.toState_pc]; dsimp only [kZ3.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kZ3.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tL (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 39) :
     ∃ t, Stp image b 3 48 [.x8, .x24] s t ∧
@@ -136,7 +136,7 @@ theorem tV (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc =
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kV rfl (CodeAt.sub hc 71 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kV.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kV.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tV2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 72) :
     ∃ t, Stp image b 2 74 [.x9, .x27] s t ∧
@@ -160,7 +160,7 @@ theorem tR2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kR2 rfl (CodeAt.sub hc 78 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kR2.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kR2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tN (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 79) :
     ∃ t, Stp image b 3 (if (s.getReg .x8 + 1#64).toNat < (s.getReg .x20 <<< 1).toNat then 71 else 82) [.x5, .x8] s t ∧
@@ -168,7 +168,7 @@ theorem tN (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc =
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kN rfl (CodeAt.sub hc 79 3 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kN.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kN.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tP0 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 83) :
     ∃ t, Stp image b 2 85 [.x8, .x27] s t ∧
@@ -184,7 +184,7 @@ theorem tPV (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kPV rfl (CodeAt.sub hc 85 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kPV.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kPV.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tPV2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 86) :
     ∃ t, Stp image b 2 88 [.x9, .x27] s t ∧
@@ -211,7 +211,7 @@ theorem tP2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = if a = s.getReg .x31 + 16#64 then 0#64 else if a = s.getReg .x31 + 8#64 then s.getReg .x15 else if a = s.getReg .x31 then s.getReg .x14 else s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kP2 rfl (CodeAt.sub hc 99 4 (by decide)) s hpc (by simp only [Result.obligs, kP2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨h2, h1, h0⟩), ?_, SymState.regsPreserved rfl s _⟩,
     fun a => by simp only [SymState.toState_getMem, kP2.res, memEval, Addr.eval, E.eval, BitVec.add_zero] <;> rfl⟩
-  rw [SymState.toState_pc]; dsimp only [kP2.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kP2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tP3 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 103) (h0 : Ok (s.getReg .x19 + s.getReg .x8 <<< 6 + 24#64)) (h1 : Ok (s.getReg .x19 + s.getReg .x8 <<< 6 + 56#64)) :
     ∃ t, Stp image b 8 111 [.x5, .x6] s t ∧
@@ -226,7 +226,7 @@ theorem tPN (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kPN rfl (CodeAt.sub hc 111 3 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kPN.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kPN.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tPE (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 114) :
     ∃ t, Stp image b 2 346 [.x10] s t ∧
@@ -249,7 +249,7 @@ theorem tD (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc =
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kD rfl (CodeAt.sub hc 118 1 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kD.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kD.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tD2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 119) :
     ∃ t, Stp image b 3 118 [.x8, .x9] s t ∧
@@ -266,7 +266,7 @@ theorem tM (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc =
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kM rfl (CodeAt.sub hc 304 3 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kM.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kM.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tM2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 307) :
     ∃ t, Stp image b 5 (if (s.getReg .x8 + 18446744073709551615#64) >>> 1 = 1#64 then 312 else 137) [.x5, .x8, .x9] s t ∧
@@ -275,7 +275,7 @@ theorem tM2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kM2 rfl (CodeAt.sub hc 307 5 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kM2.res, E.eval]; exact pcF (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kM2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tQ0 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 313) (h1 : Ok (s.getReg .x9 + 120#64)) (h2 : Ok (BinOp.sll.eval (s.getReg .x8 <<< 1) (s.getReg .x6) + s.getMem (s.getReg .x9 + 120#64))) :
     ∃ t, Stp image b 7 320 [.x5, .x6, .x27] s t ∧
@@ -291,7 +291,7 @@ theorem tQ1 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kQ1 rfl (CodeAt.sub hc 320 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kQ1.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kQ1.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tQ2 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 322) :
     ∃ t, Stp image b 2 324 [.x10, .x11] s t ∧
@@ -324,7 +324,7 @@ theorem tQ5 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc 
       ∀ a, t.getMem a = s.getMem a := by
   refine ⟨_, ⟨symRun_reloc kQ5 rfl (CodeAt.sub hc 342 3 (by decide)) s hpc (by simp only [Result.obligs, kQ5.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h0), ?_, SymState.regsPreserved rfl s _⟩,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [kQ5.res, E.eval]; exact pcT (by sr_c) rfl rfl
+  rw [SymState.toState_pc]; dsimp only [kQ5.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem tQ6 (hc : CodeAt image b CODE_ms_search) (s : MachineState) (hpc : s.pc = ad b 345) :
     ∃ t, Stp image b 1 82 [] s t ∧

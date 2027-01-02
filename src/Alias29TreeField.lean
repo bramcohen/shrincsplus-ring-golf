@@ -35,7 +35,7 @@ theorem coefFrame {s t : MachineState} {co : List Nat} (h : CoeffSame s t) (c : 
   have hl := c.len
   have e := c.mem i hi
   unfold FieldTree.NodeAt at e ⊢
-  refine ⟨(h _ ?_ ?_).trans e.1,(h _ ?_ ?_).trans e.2.1,(h _ ?_ ?_).trans e.2.2⟩ <;> unfold coefBufA <;> natw <;> omega
+  refine ⟨(h _ ?_ ?_).trans e.1,(h _ ?_ ?_).trans e.2.1,(h _ ?_ ?_).trans e.2.2⟩ <;> unfold coefBufA <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega
 
 def topOps (sk : SecretKey) (leaf : Nat → List Nat → OracleComp HashSpec Value) : Routines where
   coeff := coefsM (seed128 sk) 3 0
