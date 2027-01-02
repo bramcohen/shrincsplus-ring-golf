@@ -35,6 +35,7 @@ premises, with `base := withReleasePolicy a Q input d policy`:
 
 ```text
 ∃ p,
+  (∀ b, (p b).bid = inputBids b) ∧
   deskMatchesGrid a Q input b₀ p base f menu point complete ∧
   (∀ k : (seededTags a Q input).B × ReaderLeaf.DeskKey,
     actualBids (exactSevenProjection a Q input b₀ p base f menu point complete) k =
@@ -42,13 +43,26 @@ premises, with `base := withReleasePolicy a Q input d policy`:
   liveProjectionResult a Q input b₀ p base f menu point complete.
 ```
 
-Destruct `installed_seven_grid` once to obtain `p,matched,test`.
+Destruct `installed_seven_grid` once to obtain
+`p,preservesInputBids,matched,test`.
 For the bid field use `(exact_seven_bids ... k).1`; for the last
 field use `exact_seven_result ... matched test`. This closes the
 installed *supplier* composition without changing the selected desk
 or postulating a second grid. It still does not prove that the final
 Reader release policy is this `policy`, nor identify a linked physical
 record with a retained answer; those remain downstream obligations.
+
+There is also a bid-field gap. `installed_seven_grid` preserves
+`(p b).bid = inputBids b` for its arbitrary input `inputBids`, while
+`exact_seven_bids` concerns `actualBids exactSevenProjection`, whose
+row-seven bids are constructed from `p` and the selected targets.
+The theorem above deliberately states these as two different bid
+objects. Taking an input bid function whose rate is zero while the
+constructed `liveSevenBid` has rate seven shows that one cannot infer
+`(p b).bid = actualBids exactSevenProjection b` from these results.
+A final installed Reader that reads `p.bid` needs an additional
+choice or equality theorem tying that field to the exact projection;
+merely sharing `p` does not supply it.
 
 At the original integration revision `e5c11975b2300ada59699fe6ee876240ca5fe6d3`,
 the linked record source contains
