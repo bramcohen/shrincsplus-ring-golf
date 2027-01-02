@@ -226,6 +226,39 @@ private theorem digest_shape {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
     · exact Or.inr rfl
     · exact Or.inl rfl
 
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quietScan)
+
+/-- The decoder which uses the service's own carry reads the exact same word. -/
+theorem keep_service_word {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
+    (f : Failures) (k : Salt × Message)
+    (live : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f) :
+    let service : Signing := { r with accepted := fun p => p ∈ FrameDigest.keep f }
+    service.digest menu H k =
+      decoderP point2752 (quietScan (FrameDigest.pairCarry r.pair)) f (H (msg k.1 k.2)) := by
+  intro service
+  let w := H (msg k.1 k.2)
+  let out := decoderP point2752 (quietScan (FrameDigest.pairCarry r.pair)) f w
+  have same : (service.digest menu H k).isSome = out.isSome := by
+    apply (FrameDigest.eq_true_iff_eq _ _).mpr
+    unfold out
+    rw [FrameDigest.signing_isSome_iff_pick, FrameDigest.decoder_isSome_iff_pick]
+    simp only [FrameDigest.allowed_iff_usable_keep,live,true_and]
+    <;> rfl
+  have shape : out = none ∨ out = some w.toFin := by
+    unfold out decoderP
+    split
+    · exact screened_shape _ _
+    · split
+      · exact screened_shape _ _
+      · exact Or.inl rfl
+  change service.digest menu H k = out
+  have actual : service.digest menu H k = none ∨ service.digest menu H k = some w.toFin :=
+    digest_shape service menu H k
+  rcases actual with h | h <;> rcases shape with e | e <;> rw [h,e] at same ⊢ <;> first | rfl | cases same
+
+#print axioms keep_service_word
+
 variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
