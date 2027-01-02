@@ -50,9 +50,17 @@ def coefficient(c, k, e, i, o):
 
 
 def packed(c, i, o, e):
-    values = [coefficient(c, k, e, i, o) for k in range(29-e)]
+    values = [coefficient(c, k, e, i, o) for k in range(29 - e)] + [0] * e
     assert min(values) >= 0 and max(values) < 2**544
-    return hex(sum(v << (544*k) for k, v in enumerate(values)))
+    payload = 0
+    offsets = 0
+    position = 0
+    for k, value in enumerate(values):
+        payload |= value << position
+        position += value.bit_length()
+        assert position < 2**14
+        offsets |= position << (14 * (k + 1))
+    return f"({payload:#x}, {offsets:#x})"
 
 
 with (SRC / 'Uniform2754LateProductEndData.lean').open('w') as out:
@@ -63,13 +71,25 @@ namespace Uniform2754.LateProduct
 set_option maxRecDepth 10000
 set_option exponentiation.threshold 1024
 
-def chunkH (c : Nat) (i o : Bool) : List Nat := match c,i,o with''', file=out)
+private def encodedH (c : Nat) (i o : Bool) : List (Nat × Nat) := match c,i,o with''', file=out)
     for c, i, o in product(range(2), repeat=3):
         digits = ',\n    '.join(packed(c, i, o, e) for e in range(29))
         print(f'  | {c}, {str(bool(i)).lower()}, {str(bool(o)).lower()} => [{digits}]', file=out)
     print('''  | _, _, _ => []
 
+private def endOffset (offsets k : Nat) : Nat :=
+  (offsets >>> (14 * k)) % 16384
+
+private def decodeH (row : Nat × Nat) (k : Nat) : Nat :=
+  let start := endOffset row.2 k
+  let width := endOffset row.2 (k + 1) - start
+  (row.1 >>> start) % (2 ^ width)
+
+def chunkH (c : Nat) (i o : Bool) : List Nat :=
+  (encodedH c i o).map fun row =>
+    (List.range 29).foldl (fun code k => code + (decodeH row k <<< (544 * k))) 0
+
 def fastH (c k e _l : Nat) (i o : Bool) :=
-  ((chunkH c i o).getD e 0 >>> (544*k)) % (2^544)
+  if k < 29 then decodeH ((encodedH c i o).getD e (0, 0)) k else 0
 
 end Uniform2754.LateProduct''', file=out)
