@@ -37,11 +37,15 @@ def mkLine (a b c : ℕ) : Line := ⟨a, b, c⟩
 def mkRow (a b c : ℕ) : Row := ⟨a, b, c⟩
 
 instance : Lean.ToExpr Line where
-  toExpr | ⟨a, b, c⟩ => Lean.mkApp3 (Lean.mkConst ``mkLine) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
+  toExpr
+    | ⟨a, b, c⟩ =>
+      Lean.mkApp3 (Lean.mkConst ``mkLine) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
   toTypeExpr := Lean.mkConst ``Line
 
 instance : Lean.ToExpr Row where
-  toExpr | ⟨a, b, c⟩ => Lean.mkApp3 (Lean.mkConst ``mkRow) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
+  toExpr
+    | ⟨a, b, c⟩ =>
+      Lean.mkApp3 (Lean.mkConst ``mkRow) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
   toTypeExpr := Lean.mkConst ``Row
 
 def decB89 (s : String) : ℕ :=
