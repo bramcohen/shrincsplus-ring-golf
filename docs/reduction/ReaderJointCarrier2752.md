@@ -298,3 +298,31 @@ family is seededOrderedData. Its Room proof is the ordered
 component of installedPinnedRoom at the same pinned row data.
 Consequently the shared catalog and accepted set can be used
 without any new capacity premise or a different placement law.
+
+## Build AtDraw from shared issued evidence
+
+The physical inactive-owner argument depends on the selected
+member, its ordinary table, its raw ticket and the actual
+offered state. The catalog and accepted mask of that member
+are not premises. Generalize paidInactiveSuccessOfObservation
+to its actual DirectData parameter. The old theorem follows by
+using paidOrderedData as that parameter. For the shared draw,
+run offered_to_eligiblePaid on sharedData itself, then use the
+same joint owner start, observed carry and deterministic
+normalized observation to obtain the required snapshot.
+
+Ordering sharedData again with the same offerInputs is
+idempotent. Its cache and quarter examination were already
+built from its row fields and these offer inputs. The catalog
+and accepted replacement did not change those fields. Thus
+the existing offerAgreement, orderedInactive and orderedRanks
+apply on the exact shared carrier.
+
+Use directCache from offerAgreement. On this carrier,
+cacheGrid takes the previously constructed shared IssuedEvidence
+and the usual CacheLocal premise. orderedInactive and orderedRanks
+supply the links. Now atReadout gives AtDraw exactly as in
+winnerAtDrawOfLocal. The release comparison can be used to
+supply CacheLocal by cacheLocal_iff_release. It is a premise
+about the shared draw's readout, so this step does not require
+equating its receipts to the old winner catalog.
