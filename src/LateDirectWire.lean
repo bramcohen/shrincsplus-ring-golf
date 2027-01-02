@@ -39,14 +39,25 @@ structure Frame where
 
 def Frame.field (D : Frame) (g p : Nat) := (D.head >>> (36*g+12*p)) &&& 4095
 
+private def computedCodeBit : Nat := 36 * 29
+
+/-- Read the same code fields from a formula on one lane at a time. -/
+def Frame.computed (head : Nat) (fine : Nat → Nat → Bool → Nat)
+    (pool : Nat → Bool → Nat) : Frame :=
+  ⟨head ||| (2 ^ computedCodeBit),
+    fun j => fine (j / 8192) (j / 2 % 4096) (j % 2 == 1),
+    fun j => pool (j / 2) (j % 2 == 1)⟩
+
 def Frame.half (D : Frame) (n g r : Nat) (i : Bool) : Option Nat :=
-  arg (get D.body 38 (D.field g 2 + r)) fun bits =>
-  arg ((bits >>> (19*i.toNat)) &&& (2^19-1)) fun d =>
-    if d = 0 then none else some (unit n * decode d)
+  let code := if D.head.testBit computedCodeBit then D.body (8192*g + 2*r + i.toNat)
+    else arg (get D.body 38 (D.field g 2 + r)) fun bits =>
+      (bits >>> (19*i.toNat)) &&& (2^19-1)
+  arg code fun d => if d = 0 then none else some (unit n * decode d)
 
 def Frame.pooled (D : Frame) (n : Nat) (i : Bool) (k : Nat) : Option Nat :=
-  arg (get D.pools 19 (2*k+i.toNat)) fun d =>
-    if k ≤ n ∧ d ≠ 0 then some (unit n * decode d) else none
+  let j := 2*k+i.toNat
+  let code := if D.head.testBit computedCodeBit then D.pools j else get D.pools 19 j
+  arg code fun d => if k ≤ n ∧ d ≠ 0 then some (unit n * decode d) else none
 
 def Frame.access (D : Frame) (K : Directory) (n b : Nat) (i : Bool) (a : Nat) (w : State) :=
   arg (if a = 1 then w.x else 11+w.x) fun g =>

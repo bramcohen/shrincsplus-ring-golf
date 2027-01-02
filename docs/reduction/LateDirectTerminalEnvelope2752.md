@@ -69,7 +69,7 @@ this reader, since 29 groups of 36 bits use exactly
 the lower 1044 bits. The existing header field
 formula is unchanged for g < 29. In direct mode
 the fine reader is indexed by g and r, with r
-encoded in the low 12 bits of the argument. The
+encoded in the 12 bits above the lane bit. The
 pool reader is indexed by 2k+i. Use the existing
 packed access for the other frames.
 
