@@ -5946,6 +5946,7 @@ globs = [
   "SignLogRetryHandoff2752",
   "SignLogRetryLeaf2752",
   "SignLogRetryLower2752",
+  "SignLogRetryMemory2752",
   "SignLogRetryPair2752",
   "SignLogRetryPrefix2752",
   "SignLogRetryProgress2752",

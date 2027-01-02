@@ -177,6 +177,32 @@ last-fuel case. The existing reload at 0x1220 is essential.
 
 ## 3. Local failure and retry
 
+### Capped signer
+
+[LogCap.ScanAt.failed_memory](../../src/SignLogRetryMemory2752.lean)
+checks all four handlers on `SignerLog.image`. `refused_memory` starts
+at any of the six status-four sites and includes nine dispatch steps.
+The handlers take at most 13 ordinary cycles, or exactly `r.extra`
+after dispatch. Neither path spends a HASH block.
+
+At 0x1450 the retry reads the advanced paid count `j` first. With
+`j = 15` it closes by rejection in 6 cycles without needing a saved
+index. Otherwise the helper at 0x3bd4 sets the bound for the advanced
+index `i`. If `i + 2^21 * j ≥ 2^25`, rejection takes 40 cycles from
+0x1450. A continuing retry reaches 0x1238 in 37 cycles.
+
+The caller supplies the prior scan, tape prefix and stable projection,
+plus the saved values and a `MemoryFrame` at the failure site. This
+frame requires the stack, the advanced counters read by the retry and
+an unchanged bitmap and log. Only a continuing retry needs valid
+count tables and agreement on `SavedWord` and the projection's support.
+The next scan records the failed stage, extends the tape by the current
+answer and retains the projection. `failed_saved` keeps the same HT3
+tree and its 822 records. Given the original `Chosen` witness,
+`failed_visit_data` also recovers both count tables and the menu.
+
+### Original specification for the earlier signer
+
 Use [FailureAt](../../src/SignHistoryRetry.lean) unchanged on
 third and second. On first and owner require respectively PC
 0x8cd8 and 0x8ce8 and (t.getMem 4320).toNat = pos p.
