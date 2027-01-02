@@ -199,7 +199,7 @@ theorem entryGap_installed {D : Finset Query} (sk : SecretKey) (m : Message)
     have le : n₀ ≤ T := (Cuts.cutAt_spec cut).1.le.trans (Nat.le_of_not_gt room)
     exact tags q ((calls_execute_mono h image z le).subset hq)
 
-private theorem ordinary_prefix {h : Hash} {s t : MachineState} {n c : ℕ}
+theorem ordinary_prefix {h : Hash} {s t : MachineState} {n c : ℕ}
     (steps : Steps image s n c t) :
     Prefix image h (fun _ => False) s t n ∧ TracePrefix h (fun _ => False) s t n [] := by
   induction steps with
@@ -309,6 +309,7 @@ theorem stepAt_of_live_skip {D : Finset Query} (sk : SecretKey) (m : Message)
 #print axioms seedSeen_on_live
 #print axioms fixed_of_trace_prefix
 #print axioms entryGap_installed
+#print axioms ordinary_prefix
 #print axioms fixed_segment_trace
 #print axioms next_cut_calls_of_skip
 #print axioms stepAt_of_live_skip
