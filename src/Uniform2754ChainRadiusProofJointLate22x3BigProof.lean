@@ -25,6 +25,7 @@ namespace Scalar
 namespace Direct
 namespace Variable
 namespace Late22x3Big
+open WarmMini.Tail.Late22x3Big
 set_option maxRecDepth 32000
 set_option maxHeartbeats 15000000
 set_option exponentiation.threshold 120000
@@ -86,16 +87,16 @@ theorem quoteRow (z h : ℕ) (hp : 0 < h)
   | 2 => rfl
   | _+3 => rfl
 
-theorem price4 (n : ℕ) : fee L B (costs 4 n) = WarmMini.Tail.Late22x3Big.v4 L B n := by
+theorem price4 (n : ℕ) : fee L B (costs 4 n) = v4 L B n := by
   have e : costs 4 0 = ⟨66560,768,68608,1024⟩ := by apply ticketEq; decide +kernel
   have f : costs 4 1 = ⟨121344,768,161792,1024⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v4]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v4]
+  | zero => rw [e];simp [fee,v4]
+  | succ n => rw [stable,f];simp [fee,v4]
 
-theorem valid4 : Real L B 1 4 (WarmMini.Tail.Late22x3Big.dx4 L B) := by
+theorem valid4 : Real L B 1 4 (dx4 L B) := by
   have lo : shape.down 4 = 0 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx4
+  unfold Real dx4
   refine realizeRow (rank:=0) (by decide) (fun _ => rfl)
     (price4 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -105,16 +106,16 @@ theorem valid4 : Real L B 1 4 (WarmMini.Tail.Late22x3Big.dx4 L B) := by
   · rw [lo]
     exact emptyRow L B
 
-theorem price12 (n : ℕ) : fee L B (costs 12 n) = WarmMini.Tail.Late22x3Big.v12 L B n := by
+theorem price12 (n : ℕ) : fee L B (costs 12 n) = v12 L B n := by
   have e : costs 12 0 = ⟨33792,384,71680,1024⟩ := by apply ticketEq; decide +kernel
   have f : costs 12 1 = ⟨60672,384,161792,1024⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v12]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v12]
+  | zero => rw [e];simp [fee,v12]
+  | succ n => rw [stable,f];simp [fee,v12]
 
-theorem valid12 : Real L B 2 12 (WarmMini.Tail.Late22x3Big.dx12 L B) := by
+theorem valid12 : Real L B 2 12 (dx12 L B) := by
   have lo : shape.down 12 = 4 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx12
+  unfold Real dx12
   refine realizeRow (rank:=1) (by decide) (fun _ => rfl)
     (price12 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -124,16 +125,16 @@ theorem valid12 : Real L B 2 12 (WarmMini.Tail.Late22x3Big.dx12 L B) := by
   · rw [lo]
     exact valid4 L B
 
-theorem price28 (n : ℕ) : fee L B (costs 28 n) = WarmMini.Tail.Late22x3Big.v28 L B n := by
+theorem price28 (n : ℕ) : fee L B (costs 28 n) = v28 L B n := by
   have e : costs 28 0 = ⟨17408,192,69632,768⟩ := by apply ticketEq; decide +kernel
   have f : costs 28 1 = ⟨30336,192,121344,768⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v28]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v28]
+  | zero => rw [e];simp [fee,v28]
+  | succ n => rw [stable,f];simp [fee,v28]
 
-theorem valid28 : Real L B 3 28 (WarmMini.Tail.Late22x3Big.dx28 L B) := by
+theorem valid28 : Real L B 3 28 (dx28 L B) := by
   have lo : shape.down 28 = 12 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx28
+  unfold Real dx28
   refine realizeRow (rank:=2) (by decide) (fun _ => rfl)
     (price28 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -143,16 +144,16 @@ theorem valid28 : Real L B 3 28 (WarmMini.Tail.Late22x3Big.dx28 L B) := by
   · rw [lo]
     exact valid12 L B
 
-theorem price60 (n : ℕ) : fee L B (costs 60 n) = WarmMini.Tail.Late22x3Big.v60 L B n := by
+theorem price60 (n : ℕ) : fee L B (costs 60 n) = v60 L B n := by
   have e : costs 60 0 = ⟨9216,96,36864,384⟩ := by apply ticketEq; decide +kernel
   have f : costs 60 1 = ⟨15168,96,60672,384⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v60]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v60]
+  | zero => rw [e];simp [fee,v60]
+  | succ n => rw [stable,f];simp [fee,v60]
 
-theorem valid60 : Real L B 4 60 (WarmMini.Tail.Late22x3Big.dx60 L B) := by
+theorem valid60 : Real L B 4 60 (dx60 L B) := by
   have lo : shape.down 60 = 28 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx60
+  unfold Real dx60
   refine realizeRow (rank:=3) (by decide) (fun _ => rfl)
     (price60 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -162,16 +163,16 @@ theorem valid60 : Real L B 4 60 (WarmMini.Tail.Late22x3Big.dx60 L B) := by
   · rw [lo]
     exact valid28 L B
 
-theorem price124 (n : ℕ) : fee L B (costs 124 n) = WarmMini.Tail.Late22x3Big.v124 L B n := by
+theorem price124 (n : ℕ) : fee L B (costs 124 n) = v124 L B n := by
   have e : costs 124 0 = ⟨5120,48,20480,192⟩ := by apply ticketEq; decide +kernel
   have f : costs 124 1 = ⟨7584,48,30336,192⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v124]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v124]
+  | zero => rw [e];simp [fee,v124]
+  | succ n => rw [stable,f];simp [fee,v124]
 
-theorem valid124 : Real L B 5 124 (WarmMini.Tail.Late22x3Big.dx124 L B) := by
+theorem valid124 : Real L B 5 124 (dx124 L B) := by
   have lo : shape.down 124 = 60 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx124
+  unfold Real dx124
   refine realizeRow (rank:=4) (by decide) (fun _ => rfl)
     (price124 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -181,16 +182,16 @@ theorem valid124 : Real L B 5 124 (WarmMini.Tail.Late22x3Big.dx124 L B) := by
   · rw [lo]
     exact valid60 L B
 
-theorem price252 (n : ℕ) : fee L B (costs 252 n) = WarmMini.Tail.Late22x3Big.v252 L B n := by
+theorem price252 (n : ℕ) : fee L B (costs 252 n) = v252 L B n := by
   have e : costs 252 0 = ⟨3072,24,4096,64⟩ := by apply ticketEq; decide +kernel
   have f : costs 252 1 = ⟨3792,24,10112,64⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v252]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v252]
+  | zero => rw [e];simp [fee,v252]
+  | succ n => rw [stable,f];simp [fee,v252]
 
-theorem valid252 : Real L B 6 252 (WarmMini.Tail.Late22x3Big.dx252 L B) := by
+theorem valid252 : Real L B 6 252 (dx252 L B) := by
   have lo : shape.down 252 = 124 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx252
+  unfold Real dx252
   refine realizeRow (rank:=5) (by decide) (fun _ => rfl)
     (price252 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -200,16 +201,16 @@ theorem valid252 : Real L B 6 252 (WarmMini.Tail.Late22x3Big.dx252 L B) := by
   · rw [lo]
     exact valid124 L B
 
-theorem price508 (n : ℕ) : fee L B (costs 508 n) = WarmMini.Tail.Late22x3Big.v508 L B n := by
+theorem price508 (n : ℕ) : fee L B (costs 508 n) = v508 L B n := by
   have e : costs 508 0 = ⟨1024,4,0,0⟩ := by apply ticketEq; decide +kernel
   have f : costs 508 1 = ⟨1024,4,0,0⟩ := by apply ticketEq; decide +kernel
   cases n with
-  | zero => rw [e];simp [fee,WarmMini.Tail.Late22x3Big.v508]
-  | succ n => rw [stable,f];simp [fee,WarmMini.Tail.Late22x3Big.v508]
+  | zero => rw [e];simp [fee,v508]
+  | succ n => rw [stable,f];simp [fee,v508]
 
-theorem valid508 : Real L B 7 508 (WarmMini.Tail.Late22x3Big.dx508 L B) := by
+theorem valid508 : Real L B 7 508 (dx508 L B) := by
   have lo : shape.down 508 = 252 := by decide +kernel
-  unfold Real WarmMini.Tail.Late22x3Big.dx508
+  unfold Real dx508
   refine realizeRow (rank:=6) (by decide) (fun _ => rfl)
     (price508 L B) (quoteRow _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -221,7 +222,7 @@ theorem valid508 : Real L B 7 508 (WarmMini.Tail.Late22x3Big.dx508 L B) := by
 
 
 theorem rearPricing10 (B n : ℕ) (hn : n ≤ 14) :
-    BatchMenu.back n 22 10 ({3} : Mask) true n B = WarmMini.Tail.Late22x3Big.pay 256 B n := by
+    BatchMenu.back n 22 10 ({3} : Mask) true n B = pay 256 B n := by
   have h : Draws.ceiling (ceilingDepth 3) pile = 508 := by decide +kernel
   have k : floorDue 22 (Ordinary2754.cap 22) 3 10 = 256 := by decide +kernel
   simp [BatchMenu.back,Wide.History2754.firstLoss]
@@ -230,37 +231,37 @@ theorem rearPricing10 (B n : ℕ) (hn : n ≤ 14) :
   simp only [h,k,unroll,←tableEq]
   exact valid508 n B 521 256 n (by omega)
 
-theorem bills10 (n : Fin 15) : WarmMini.Tail.Late22x3Big.bill10 n.val := by
+theorem bills10 (n : Fin 15) : bill10 n.val := by
   fin_cases n
-  · exact WarmMini.Tail.Late22x3Big.checked10x0
-  · exact WarmMini.Tail.Late22x3Big.checked10x1
-  · exact WarmMini.Tail.Late22x3Big.checked10x2
-  · exact WarmMini.Tail.Late22x3Big.checked10x3
-  · exact WarmMini.Tail.Late22x3Big.checked10x4
-  · exact WarmMini.Tail.Late22x3Big.checked10x5
-  · exact WarmMini.Tail.Late22x3Big.checked10x6
-  · exact WarmMini.Tail.Late22x3Big.checked10x7
-  · exact WarmMini.Tail.Late22x3Big.checked10x8
-  · exact WarmMini.Tail.Late22x3Big.checked10x9
-  · exact WarmMini.Tail.Late22x3Big.checked10x10
-  · exact WarmMini.Tail.Late22x3Big.checked10x11
-  · exact WarmMini.Tail.Late22x3Big.checked10x12
-  · exact WarmMini.Tail.Late22x3Big.checked10x13
-  · exact WarmMini.Tail.Late22x3Big.checked10x14
+  · exact checked10x0
+  · exact checked10x1
+  · exact checked10x2
+  · exact checked10x3
+  · exact checked10x4
+  · exact checked10x5
+  · exact checked10x6
+  · exact checked10x7
+  · exact checked10x8
+  · exact checked10x9
+  · exact checked10x10
+  · exact checked10x11
+  · exact checked10x12
+  · exact checked10x13
+  · exact checked10x14
 
 theorem allRows10 (n s j : ℕ) (hn : n ≤ 14) (hs : s ≤ n) (hj : j ≤ n) :
     finalRows 22 10 ({3} : Mask) true n s j =
-      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (WarmMini.Tail.Late22x3Big.expected10 n) (s*(n+1)+j) := by
+      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (expected10 n) (s*(n+1)+j) := by
   have h := bills10 ⟨n,by omega⟩
-  change WarmMini.Tail.Late22x3Big.pay 256 1 n < BatchMenu.radix n ∧
-    WarmMini.Tail.Late22x3Big.pay 256 (BatchMenu.radix n) n = WarmMini.Tail.Late22x3Big.expected10 n at h
+  change pay 256 1 n < BatchMenu.radix n ∧
+    pay 256 (BatchMenu.radix n) n = expected10 n at h
   rw [backRead _ _ _ _ _ _ _ hs hj (by rw [rearPricing10 _ _ hn]; exact h.1),
     pull,rearPricing10 _ _ hn,h.2]
 
 #print axioms allRows10
 
 theorem rearPricing11 (B n : ℕ) (hn : n ≤ 14) :
-    BatchMenu.back n 22 11 ({3} : Mask) true n B = WarmMini.Tail.Late22x3Big.pay 160 B n := by
+    BatchMenu.back n 22 11 ({3} : Mask) true n B = pay 160 B n := by
   have h : Draws.ceiling (ceilingDepth 3) pile = 508 := by decide +kernel
   have k : floorDue 22 (Ordinary2754.cap 22) 3 11 = 160 := by decide +kernel
   simp [BatchMenu.back,Wide.History2754.firstLoss]
@@ -269,30 +270,30 @@ theorem rearPricing11 (B n : ℕ) (hn : n ≤ 14) :
   simp only [h,k,unroll,←tableEq]
   exact valid508 n B 521 160 n (by omega)
 
-theorem bills11 (n : Fin 15) : WarmMini.Tail.Late22x3Big.bill11 n.val := by
+theorem bills11 (n : Fin 15) : bill11 n.val := by
   fin_cases n
-  · exact WarmMini.Tail.Late22x3Big.checked11x0
-  · exact WarmMini.Tail.Late22x3Big.checked11x1
-  · exact WarmMini.Tail.Late22x3Big.checked11x2
-  · exact WarmMini.Tail.Late22x3Big.checked11x3
-  · exact WarmMini.Tail.Late22x3Big.checked11x4
-  · exact WarmMini.Tail.Late22x3Big.checked11x5
-  · exact WarmMini.Tail.Late22x3Big.checked11x6
-  · exact WarmMini.Tail.Late22x3Big.checked11x7
-  · exact WarmMini.Tail.Late22x3Big.checked11x8
-  · exact WarmMini.Tail.Late22x3Big.checked11x9
-  · exact WarmMini.Tail.Late22x3Big.checked11x10
-  · exact WarmMini.Tail.Late22x3Big.checked11x11
-  · exact WarmMini.Tail.Late22x3Big.checked11x12
-  · exact WarmMini.Tail.Late22x3Big.checked11x13
-  · exact WarmMini.Tail.Late22x3Big.checked11x14
+  · exact checked11x0
+  · exact checked11x1
+  · exact checked11x2
+  · exact checked11x3
+  · exact checked11x4
+  · exact checked11x5
+  · exact checked11x6
+  · exact checked11x7
+  · exact checked11x8
+  · exact checked11x9
+  · exact checked11x10
+  · exact checked11x11
+  · exact checked11x12
+  · exact checked11x13
+  · exact checked11x14
 
 theorem allRows11 (n s j : ℕ) (hn : n ≤ 14) (hs : s ≤ n) (hj : j ≤ n) :
     finalRows 22 11 ({3} : Mask) true n s j =
-      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (WarmMini.Tail.Late22x3Big.expected11 n) (s*(n+1)+j) := by
+      _root_.Uniform2754.Small.Packed.limb (BatchMenu.radix n) (expected11 n) (s*(n+1)+j) := by
   have h := bills11 ⟨n,by omega⟩
-  change WarmMini.Tail.Late22x3Big.pay 160 1 n < BatchMenu.radix n ∧
-    WarmMini.Tail.Late22x3Big.pay 160 (BatchMenu.radix n) n = WarmMini.Tail.Late22x3Big.expected11 n at h
+  change pay 160 1 n < BatchMenu.radix n ∧
+    pay 160 (BatchMenu.radix n) n = expected11 n at h
   rw [backRead _ _ _ _ _ _ _ hs hj (by rw [rearPricing11 _ _ hn]; exact h.1),
     pull,rearPricing11 _ _ hn,h.2]
 

@@ -8,9 +8,8 @@ namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.Scan.Stores.OwnerOffer (Entry Tree)
+open Signer.Scan.Stores.OwnerOffer (Entry)
 open Alias29.U2752.LogHeads.Append (pointer Chain)
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 variable {s t : MachineState} {x d q : Word} {ws : List Word} {A : Word → Prop}

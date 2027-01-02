@@ -69,9 +69,6 @@ theorem scalarRootBound_22_16 :
 
 end
 
-#print axioms blk_all_ok_22_16
-#print axioms root_ok_22_16
-#print axioms rad_ok_22_16
 #print axioms cellScalar_ok_22_16
 #print axioms fullRadius_22_16
 #print axioms scalarRootBound_22_16

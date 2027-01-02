@@ -43,19 +43,16 @@ theorem accumK_4_1 : accumCornersK 144 2368 4 1 0 7 = encS 144 2368 (SK_4_1.getD
   have e7 := blockK_4_1_7
   simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.foldl_append] at e0 e1 e2 e3 e4 e5 e6 e7
   rw [e0, e1, e2, e3, e4, e5, e6, e7]
-#print axioms accumK_4_1
 
 theorem accK_4_1 : checkFromAcc 4 1 0 7 (finishD 1 0 (SK_4_1.getD 45 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 4 1 0 7 = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2), (5, 0), (5, 1), (5, 2), (6, 0), (6, 1), (6, 2), (7, 0), (7, 1), (7, 2)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decide +kernel
-#print axioms accK_4_1
 
 theorem checkK_4_1 : checkFromStoreK 144 2368 4 1 0 7 (SK_4_1.getD 45 default) = true :=
   checkFromStoreK_of 144 2368 4 1 0 7 _ (by decide +kernel) (by decide +kernel)
     (by decide +kernel) accK_4_1
-#print axioms checkK_4_1
 
 theorem sliceK_4_1 : checkShapeSlice 4 1 0 7 = true := by
   refine checkShapeSliceK_sound 144 2368 4 1 0 7 ?_
@@ -63,6 +60,5 @@ theorem sliceK_4_1 : checkShapeSlice 4 1 0 7 = true := by
   rw [accumK_4_1]
   exact checkFromStoreK_sound 144 2368 4 1 0 7 _ checkK_4_1
 
-#print axioms sliceK_4_1
 
 end Uniform2754.ChainDetailed.Product.RankCert

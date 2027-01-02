@@ -1,5 +1,6 @@
 import Uniform2752InteriorPairBridge2752
 import Uniform2752InteriorJointWordTable
+import Uniform2752S1bCheckFast
 
 /-! # Fast kernel evaluator for `fastJointKernel` (`L.3.4.1`)
 
@@ -711,6 +712,58 @@ theorem buildMatInCached_eq (k : Fin 3) (c : Case) (prev : ℕ)
 def sieveCache (q : ℕ) : List (List (List ℕ)) :=
   (List.range (2 * q + 5)).map fun r => sieveRef q r (Wave.Books.capsOf q)
 
+noncomputable def sieveCacheFast (q : ℕ) : List (List (List ℕ)) :=
+  let caps := capsOf q (Wave.Books.capsOf q)
+  let tab := Uniform2752RetainedFrontUniversalMenus.menuTableOf caps
+    Uniform2752RetainedFrontUniversalMenus.univMenuAll
+  (List.range (2 * q + 5)).map fun r =>
+    let W := _root_.Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast.CheckFrontFast.finalArrQ q r caps
+    let em := _root_.Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.CheckFront.extraMatQ q r tab
+    (List.range 3).map fun first => (List.range 7).map fun z =>
+      ((List.range (Uniform2752InteriorBandSieveRef.CUT + 1)).map fun h =>
+        _root_.Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast.CheckFrontFast.mainSuffixArr W first z h +
+        _root_.Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.CheckFront.extraSuffixAtQ em first z h).foldl max 0
+
+theorem sieveCacheFast_eq (q : ℕ) : sieveCacheFast q = sieveCache q := by
+  unfold sieveCacheFast sieveCache sieveRef
+  dsimp only
+  apply List.map_congr_left
+  intro r _
+  dsimp only
+  apply List.map_congr_left
+  intro first _
+  apply List.map_congr_left
+  intro z hz
+  have hz7 : z < 7 := List.mem_range.mp hz
+  refine congrArg (List.foldl max 0) ?_
+  apply List.map_congr_left
+  intro h hh
+  have hh8 : h < 8 := by
+    have := List.mem_range.mp hh
+    unfold Uniform2752InteriorBandSieveRef.CUT at this
+    omega
+  exact (_root_.Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast.CheckFrontFast.suffix_HRef_fast
+    q r first z h (capsOf q (Wave.Books.capsOf q)) (Wave.Books.capsOf q) rfl hz7 hh8).symm
+
+def coverCache (q : ℕ) : List ℕ :=
+  Short2755.Primary.RootGame.Alias29.Contacts.Wave.coverage q
+    Short2755.Primary.RootGame.Alias29.Contacts.Wave.Cyclic.cap28
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.uOf q)
+    (Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books.dOf q)
+
+def bandRatesCached (coverTab : List ℕ) (k : Fin 3) (q : ℕ) (c : Case) :
+    Uniform2752InteriorBandRates.Rates :=
+  Uniform2752InteriorBandRates.rates {} Uniform2752InteriorBandTariffCheck.PK
+    { u := 16 * 2 ^ k.val
+      q := q
+      e := c.2.1
+      j := c.2.2
+      triple := c.1
+      direct := Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Large.Direct.Frame.allowances c.1
+      cover := coverTab
+      tariffOf := Uniform2752InteriorBandTariff.tariff Uniform2752InteriorBandTariffCheck.TK q
+      tables := transportTabs }
+
 def upperRefCached (sieveTab : List (List (List ℕ))) (q r first : ℕ) (triple : Bool)
     (K : ℕ → ℕ) : List ℕ :=
   if triple then
@@ -735,9 +788,9 @@ def sieveTableCached (sieveTab : List (List (List ℕ))) (q b : ℕ) (m : Dated.
     upperRefCached sieveTab q r m.first m.triple m.K
   (Uniform2752InteriorBandFirstTerms.firstTerms rows m.front m.cap (centers b) (before b)).getD []
 
-def fastJointDataCached (sieveTab : List (List (List ℕ)))
-    (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) : Dated.Data :=
-  let R := bandRates k q c
+def fastJointDataOfRates (sieveTab : List (List (List ℕ)))
+    (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) : Dated.Data :=
   let menu : ℕ → Dated.Menu := fun f =>
     let p := R.front.getD f (0, 0)
     { front := ⟨p.1, p.2⟩
@@ -757,34 +810,52 @@ def fastJointDataCached (sieveTab : List (List (List ℕ)))
           if sites.getD l 0 ≠ 0 then some (buildMatInCached k c prev R b f (l + 1) 0) else none
         mix := if b = c.2.2 / 4 then sieveTableCached sieveTab q (c.2.2 / 4) (menu f) else [] } }
 
-def fastJointKernelCached (sieveTab : List (List (List ℕ))) : Kernel := fun k q c prev =>
-  ((Dated.inputs k q c (fastJointDataCached sieveTab k q c prev)).roundedValue).getD 0
+def fastJointKernelOfRates (sieveTab : List (List (List ℕ)))
+    (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ)
+    (R : Uniform2752InteriorBandRates.Rates) : ℕ :=
+  match R with
+  | ⟨slots, arrivals, front, guard⟩ =>
+    let R' : Uniform2752InteriorBandRates.Rates := ⟨slots, arrivals, front, guard⟩
+    ((Dated.inputs k q c (fastJointDataOfRates sieveTab k q c prev R')).roundedValue).getD 0
+
+def fastJointKernelCached (sieveTab : List (List (List ℕ))) (coverTab : List ℕ) : Kernel :=
+  fun k q c prev =>
+    fastJointKernelOfRates sieveTab k q c prev (bandRatesCached coverTab k q c)
 
 theorem fastJointKernelCached_eq (k : Fin 3) (q : ℕ) (c : Case) (prev : ℕ) :
-    fastJointKernelCached (sieveCache q) k q c prev = fastJointKernel k q c prev := by
-  unfold fastJointKernelCached fastJointKernel Dated.inputs
-  have hblk : ∀ b : ℕ,
-      Dated.block c (fastJointDataCached (sieveCache q) k q c prev) b =
-        Dated.block c (fastJointData k q c prev) b := by
-    intro b
-    unfold Dated.block fastJointDataCached fastJointData Dated.fill jointLedgers
-    simp only [List.map_map]
-    congr 1
-    apply List.map_congr_left
-    intro f _
-    unfold Dated.flagSrc Dated.emit
-    simp only [Function.comp_apply, buildMatInCached_eq]
-    congr 1
-    by_cases hb : b = c.2.2 / 4
-    · simp only [hb, ↓reduceIte]
-      unfold sieveTableCached Dated.sieveTable Dated.menuRows
-      simp only [upperRefCached_eq]
-    · simp [hb]
-  have hblks : ((List.range 11).reverse.map (Dated.block c (fastJointDataCached (sieveCache q) k q c prev))) =
-      ((List.range 11).reverse.map (Dated.block c (fastJointData k q c prev))) :=
-    List.map_congr_left fun b _ => hblk b
-  rw [hblks]
-  rfl
+    fastJointKernelCached (sieveCacheFast q) (coverCache q) k q c prev = fastJointKernel k q c prev := by
+  rw [sieveCacheFast_eq]
+  unfold fastJointKernelCached fastJointKernelOfRates fastJointKernel
+  have hR : bandRatesCached (coverCache q) k q c = bandRates k q c := rfl
+  rw [hR]
+  cases hmk : bandRates k q c with
+  | mk slots arrivals front guard =>
+    dsimp only
+    unfold Dated.inputs
+    have hblk : ∀ b : ℕ,
+        Dated.block c (fastJointDataOfRates (sieveCache q) k q c prev ⟨slots, arrivals, front, guard⟩) b =
+          Dated.block c (fastJointData k q c prev) b := by
+      intro b
+      unfold Dated.block fastJointDataOfRates fastJointData Dated.fill jointLedgers
+      rw [hmk]
+      simp only [List.map_map]
+      congr 1
+      apply List.map_congr_left
+      intro f _
+      unfold Dated.flagSrc Dated.emit
+      simp only [Function.comp_apply, buildMatInCached_eq]
+      congr 1
+      by_cases hb : b = c.2.2 / 4
+      · simp only [hb, ↓reduceIte]
+        unfold sieveTableCached Dated.sieveTable Dated.menuRows
+        simp only [upperRefCached_eq]
+      · simp [hb]
+    have hblks : ((List.range 11).reverse.map
+        (Dated.block c (fastJointDataOfRates (sieveCache q) k q c prev ⟨slots, arrivals, front, guard⟩))) =
+        ((List.range 11).reverse.map (Dated.block c (fastJointData k q c prev))) :=
+      List.map_congr_left fun b _ => hblk b
+    rw [hblks]
+    simp only [fastJointDataOfRates, fastJointData, hmk]
 
 /-! ### 4. Pure `List` form of `pairY` -/
 
@@ -896,7 +967,7 @@ theorem pairY_eq_pairYList (f : Kernel) (k : Fin 3) (q : ℕ) :
   rw [prevList_eq_prev]
 
 theorem pairY_fastJointKernelCached_eq (k : Fin 3) (q : ℕ) :
-    pairY fastJointKernel k q = pairYList (fastJointKernelCached (sieveCache q)) k q := by
+    pairY fastJointKernel k q = pairYList (fastJointKernelCached (sieveCacheFast q) (coverCache q)) k q := by
   rw [pairY_eq_pairYList]
   unfold pairYList
   congr 1
@@ -904,9 +975,20 @@ theorem pairY_fastJointKernelCached_eq (k : Fin 3) (q : ℕ) :
   intro p _
   exact (fastJointKernelCached_eq k q p.1 p.2).symm
 
+theorem pairBound_of_cached (k : Fin 3) (q : ℕ) (a b : ℕ)
+    (sieve : List (List (List ℕ))) (cover : List ℕ)
+    (hs : sieve = sieveCacheFast q) (hc : cover = coverCache q)
+    (hb : 0 < b) (hw : W k q = (a : ℚ) / b)
+    (hcached : a * pairYList (fastJointKernelCached sieve cover) k q ≤
+      cs75 k q * (b * ((16 * 2 ^ k.val) ^ q * 2 ^ 200))) :
+    W k q * ((pairY (Dated.kernel (supplyOf jointLedgers)) k q : ℚ) /
+      ((16 * 2 ^ k.val : ℚ) ^ q * 2 ^ 200)) ≤ (cs75 k q : ℚ) :=
+  pairBound_of_nat k q a b hb hw (by rw [pairY_fastJointKernelCached_eq k q, ← hs, ← hc]; exact hcached)
+
 #print axioms masks_bookProfiles_eq
 #print axioms lookupMaskTab_eq
 #print axioms buildMatInCached_eq
+#print axioms sieveCacheFast_eq
 #print axioms upperRefCached_eq
 #print axioms fastJointKernelCached_eq
 #print axioms pairY_eq_pairYList

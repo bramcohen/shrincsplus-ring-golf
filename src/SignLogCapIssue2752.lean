@@ -1,9 +1,40 @@
-import SignLogCapIssueStatement2752
+import SignLogImage2752
+import SignIssueWire2752
+import Alias29ColumnContest
 import SignLogCapIssueCaller2752
 
-/-! A single tree relation links the boot and all payments for this key.
-See SignLogCapIssue2752.md. -/
 namespace Alias29.U2752.SignerLog.CapIssue
+set_option maxRecDepth 16000
+set_option maxHeartbeats 1500000
+
+section
+open ShrincsGolf OracleComp
+open Alias29.Contest (machinePrograms)
+open Signer.IssueWire (wire accepts)
+def Statement : Prop :=
+  ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey),
+    (evalWithAnswerFn h (sub.run .keygen sk)).output = some pk →
+    Issued.Signing sub wire h sk m (Issued.SplitSalt.ask m) (accepts h m pk) (2^25) 15
+
+theorem parsed (cert : Statement) {h : Hash} {sk : SecretKey} {m : Message}
+    {pk : PublicKey} {buf : Bytes sub.sizes.signature}
+    (key : (evalWithAnswerFn h (sub.run .keygen sk)).output = some pk)
+    (out : evalWithAnswerFn h (machinePrograms sub .sign (sk,m)) = some buf) :
+    Issued.Parsed wire h (Issued.SplitSalt.ask m) (accepts h m pk) buf := by
+  apply (cert h sk m pk key).parsed
+  simpa only [machinePrograms,evalWithAnswerFn_map] using out
+
+theorem verified (cert : Statement) {C : Nat}
+    (cycles : sub.VerificationCycles C) (room : C < CYCLE_LIMIT) :
+    ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey) (buf : Bytes sub.sizes.signature),
+      (evalWithAnswerFn h (sub.run .keygen sk)).output = some pk →
+      (evalWithAnswerFn h (sub.run .sign (sk,m))).output = some buf →
+      (evalWithAnswerFn h (sub.run .verify (m,pk,buf))).output.isSome = true :=
+  Issued.verify_sign (s := sub) wire Issued.SplitSalt.ask accepts cert
+    Signer.IssueWire.verify cycles room
+end
+
+section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.LogCap
@@ -11,10 +42,6 @@ open Alias29.Contest
 open SignerLog.History (im)
 open Uniform2752.GiveUp.Phys (selectPhys)
 open Signer.Scan (reply Paying)
-set_option autoImplicit false
-set_option maxRecDepth 16000
-set_option maxHeartbeats 1500000
-
 def Starts (continuation : MachineState → Hash → Message → PublicKey → Top → Prop) : Prop :=
   ∀ (h : Hash) (sk : SecretKey) (m : Message) (pk : PublicKey),
     (evalWithAnswerFn h (sub.run .keygen sk)).output = some pk →
@@ -40,7 +67,6 @@ theorem issue_of_visits (w : Windows im) (visits : Starts Visits) : Statement :=
   intro h sk m pk key
   obtain ⟨top,start,visit⟩ := visits h sk m pk key
   exact ⟨top,start,paid_paths w visit⟩
+end
 
-#print axioms issue
-#print axioms issue_of_visits
 end Alias29.U2752.SignerLog.CapIssue

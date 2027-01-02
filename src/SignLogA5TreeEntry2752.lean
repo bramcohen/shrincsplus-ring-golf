@@ -6,64 +6,13 @@ import SignLogRingEntry2752
 See SignLogA5TreeEntry2752.md. The profile computations below follow
 the private helpers in SignLogAttached2752. -/
 namespace Alias29.U2752.Signer.Scan.Stores.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
-
-variable {t u : MachineState} {p : Place} {a : BitVec 256}
-
-private theorem coordinates (d : MachineState) :
-    let v := Fields.suffix0 0x16dc d
-    v.getMem 4336 = d.getReg .x16 ∧ v.getMem 4344 = d.getReg .x13 ∧
-      v.getMem 4352 = d.getReg .x12 ∧ v.getMem 4328 = d.getMem 4160 &&& 511 ∧
-    v.getMem 4320 = packCoords (d.getMem 4160 &&& 511) (d.getReg .x16) (d.getReg .x13) (d.getReg .x12) :=
-  ⟨rfl,rfl,rfl,rfl,rfl⟩
-
-
-private theorem profile_writes (base : u.getReg .x2 = 0x18d0)
-    (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
-    (row : u.getMem 4352 = BitVec.ofNat 64 p.2.2.2.val) :
-    (profile.res.toState u).getMem 0x1900 = BitVec.ofNat 64 (profileNumber p) ∧
-      (profile.res.toState u).getMem 0x1908 = 0x710e0 := by
-  simp only [Result.toState_getMem, profile.res, memEval, Addr.eval, E.eval, BinOp.eval, base]
-  change (((if BitVec.ult (u.getMem 4336) 960 then 1#64 else 0) ^^^ 1) |||
-    (((if BitVec.ult (u.getMem 4352) 312 then 1#64 else 0) ^^^ 1) <<< (1 : Nat))) =
-    BitVec.ofNat 64 (profileNumber p) ∧ (0x710e0 : Word) = 0x710e0
-  simp only [col, row, profileNumber, BitVec.ult, decide_eq_true_eq, BitVec.toNat_ofNat,
-    show (960 : Word).toNat = 960 from rfl, show (312 : Word).toNat = 312 from rfl,
-    Nat.mod_eq_of_lt (by omega : p.2.1.val < 2^64),
-    Nat.mod_eq_of_lt (by omega : p.2.2.2.val < 2^64)]
-  split_ifs <;> exact ⟨rfl, trivial⟩
-
-private theorem finish_profile (base : u.getReg .x2 = 0x18d0)
-    (first : u.getMem 4328 = BitVec.ofNat 64 p.1.val)
-    (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
-    (slot : u.getMem 4344 = BitVec.ofNat 64 p.2.2.1.val)
-    (row : u.getMem 4352 = BitVec.ofNat 64 p.2.2.2.val)
-    (packed : u.getMem 4320 = packCoords (BitVec.ofNat 64 p.1.val) (BitVec.ofNat 64 p.2.1.val)
-      (BitVec.ofNat 64 p.2.2.1.val) (BitVec.ofNat 64 p.2.2.2.val)) :
-    Decoded (profile.res.toState u) p := by
-  obtain ⟨number, cursor⟩ := profile_writes (p := p) base col row
-  refine ⟨?_, ?_, ?_, ?_, ?_, number, cursor⟩
-  all_goals simp only [Result.toState_getMem, profile.res, memEval, Addr.eval, E.eval, base]
-  · exact first
-  · exact col
-  · exact slot
-  · exact row
-  · exact packed
-
-private theorem decoded_body (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
-    (first : t.getMem 4160 &&& 511 = BitVec.ofNat 64 p.1.val) :
-    Decoded (profile.res.toState (Fields.suffix0 0x16dc t)) p := by
-  obtain ⟨col, slot, row, low, packed⟩ := coordinates t
-  rw [first, args.column, args.slot, args.row] at packed
-  exact finish_profile (u := Fields.suffix0 0x16dc t) (p := p) base
-    (low.trans first) (col.trans args.column) (slot.trans args.slot) (row.trans args.row) packed
 
 theorem synthetic (v : MachineState) (p : Place) :
     Decoded (SignerLog.Scan.TargetStages.decode
@@ -92,13 +41,12 @@ theorem synthetic (v : MachineState) (p : Place) :
 end Alias29.U2752.Signer.Scan.Stores.A5
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Attached (Layer)
 open Attached.Route (shift)
 open Uniform2752.Digest (Place)
 open LowerLeaf (seedWords)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

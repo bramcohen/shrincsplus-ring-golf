@@ -12,10 +12,9 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.Stores.Owner (Height)
 open Signer.Scan.Stores.Owner.LogRows (attempt)
-open LogHeads.Append (Accept Chain pointer bucket parent)
+open LogHeads.Append (Accept Chain bucket parent)
 open LogHeads.Bucket (Site)
 open LogHeads.Bucket.Site (Inserted finishOwner)
-set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 
@@ -41,5 +40,4 @@ theorem publish (q : Hash) (height : h.seek = l.seek) (pc : s.pc = l.seek+528)
     exact .inl ⟨t,(Leg.steps q (run.trans next)).weaken le_rfl (by omega),ins,ok,sz⟩
   · exact .inr ⟨t,(Leg.steps q run).weaken le_rfl bound,miss,mem,out.regs,bad⟩
 
-#print axioms publish
 end Alias29.U2752.LogCap.OwnerWalk

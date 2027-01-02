@@ -4,7 +4,7 @@ import SignLogTargetTail2752
 
 /-! The capped tail estimate with only the row input left. See SignLogA5Tail2752.md. -/
 namespace Alias29.U2752.LogCap.BootProof
-open ShrincsGolf ShrincsGolf.Riscv OracleComp OracleComp.EvalDist
+open ShrincsGolf OracleComp.EvalDist
 open Alias29.Contest
 open SignerLog (sub)
 open SignerLog.Scan.TargetStages (visit S tailLoaded stage3 stage2 stage1 stage0
@@ -12,7 +12,6 @@ open SignerLog.Scan.TargetStages (visit S tailLoaded stage3 stage2 stage1 stage0
 open Uniform2752.GiveUp.Phys.LogCapTail (CapStageModel HasCappedRows ActiveCappedRows
   Covers hasCappedRows_of_all cap_tail_lt cap_tail_le)
 open scoped Classical BigOperators ENNReal
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 18000
 

@@ -2,14 +2,12 @@ import SignLogA5DeepBlocks2752
 
 /-! See SignLogA5DeepRow2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Deep
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores (atByte)
-open Stores.Owner (Height framePtr)
+open Stores.Owner (Height)
 open TopSeek
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2800000
 

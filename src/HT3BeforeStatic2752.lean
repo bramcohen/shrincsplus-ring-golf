@@ -8,8 +8,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (read)
-open TopCombine (loc)
-set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1650000
 

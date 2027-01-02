@@ -4,18 +4,12 @@ import SignLogCapLowerSweepResume2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route (depth)
 open Uniform2752.Digest (Place)
-open LowerFrames (seekPC)
-open LogHeads.FreshDraw (RootState drawChild peerChild child_return_fresh_scan)
-open LogHeads.Append (pointer)
-open LogHeads.Scan (Suffix saved firstSlot label)
-open TopSeek (loc first Kept)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
@@ -61,6 +55,4 @@ theorem Drawn.pair (d : Drawn l a i j k step) (b : Bounds l j k step r s)
   rcases show step%2 = 0 ∨ step%2 = 1 by omega with e|e <;>
     rw [e] at ok ⊢ <;> exact ok
 
-#print axioms Forest.trail
-#print axioms Drawn.pair
 end Alias29.U2752.LogHeap.Meter

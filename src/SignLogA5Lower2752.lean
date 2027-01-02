@@ -7,14 +7,12 @@ import SignLogCompareReport2752
 /-! See docs/reduction/SignLogA5Lower2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
-open Attached (Inputs lower Handoff Layer resultPC pathPC revealSteps advanceCost markBase count)
-open Attached.Route (Request Report Following row cursor)
+open Attached (Inputs lower Handoff Layer revealSteps advanceCost)
+open Attached.Route (Request Report cursor)
 open TargetStages (stop successPC)
 open TargetStages.Issue (Prefix TreePath ownerStop)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -75,7 +73,6 @@ open Attached.Route (Request Report HeadFrame Picked row_eq cursor_eq)
 open Alias29.U2752.LogCap (HasCounts)
 open Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex)
 open Issue (Prefix treeRun)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2752ChildRepairNode
 import Uniform2752ReuseGeo
 
@@ -31,6 +32,53 @@ open Uniform2752.Reuse
 open Alias29.SearchCost (Tb cost grid lev full)
 open ShrincsGolfCandidate.Match Finset BigOperators
 open scoped Classical
+
+def mkLine (a b c : ℕ) : Line := ⟨a, b, c⟩
+def mkRow (a b c : ℕ) : Row := ⟨a, b, c⟩
+
+instance : Lean.ToExpr Line where
+  toExpr
+    | ⟨a, b, c⟩ =>
+      Lean.mkApp3 (Lean.mkConst ``mkLine) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
+  toTypeExpr := Lean.mkConst ``Line
+
+instance : Lean.ToExpr Row where
+  toExpr
+    | ⟨a, b, c⟩ =>
+      Lean.mkApp3 (Lean.mkConst ``mkRow) (Lean.mkRawNatLit a) (Lean.mkRawNatLit b) (Lean.mkRawNatLit c)
+  toTypeExpr := Lean.mkConst ``Row
+
+def decB89 (s : String) : ℕ :=
+  s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
+
+def unzig (p z : ℕ) : ℕ :=
+  if z % 2 = 0 then p + z / 2 else p - (z + 1) / 2
+
+def decNDGo (p : ℕ) : List String → List ℕ
+  | [] => []
+  | s :: rest => let x := unzig p (decB89 s); x :: decNDGo x rest
+
+def decND (s : String) : List ℕ :=
+  if s == "" then [] else decNDGo 0 (s.splitOn ",")
+
+def decLDGo (pa pb pc : ℕ) : List String → List Line
+  | sa :: sb :: sc :: rest =>
+      let a := unzig pa (decB89 sa); let b := unzig pb (decB89 sb); let c := unzig pc (decB89 sc)
+      ⟨a, b, c⟩ :: decLDGo a b c rest
+  | _ => []
+
+def decLD (s : String) : List Line :=
+  if s == "" then [] else decLDGo 0 0 0 (s.splitOn ",")
+
+def decRDGo (pa pb pc : ℕ) : List String → List Row
+  | sa :: sb :: sc :: rest =>
+      let a := unzig pa (decB89 sa); let b := unzig pb (decB89 sb); let c := unzig pc (decB89 sc)
+      ⟨a, b, c⟩ :: decRDGo a b c rest
+  | _ => []
+
+def decRD (s : String) : List Row :=
+  if s == "" then [] else decRDGo 0 0 0 (s.splitOn ",")
+
 noncomputable section
 set_option Elab.async false
 set_option maxHeartbeats 1100000

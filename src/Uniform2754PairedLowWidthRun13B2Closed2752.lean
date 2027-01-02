@@ -1,7 +1,4 @@
-import ShrinkMaskCut2752
-import ShrinkMaskColumns2752
 import Uniform2754PairedLowProfile17B7
-import Uniform2754PairedLowDigitCore
 import Uniform2754PairedLowTrim
 import Uniform2754PairedLowWidthRun13B3Closed2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun13B2
@@ -9,25 +6,8 @@ open FastRows
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
-def source := WidthRun13B3.result
-def raw := trimStage Profile17B7.data 13 8 2 source
-def mask : Nat := 0x30000000000000000000000000070000000000000000000000000070000000000000000000000000000000000000003c000000000000f0000000000001c00000000000000000000000001c00000000000000000000000003c000000000000000000000000000000000000000f0000000000003c000000000000700000000000000000000000000700000000000000000000000000f0000000000000000000000000000000000000003c000000000000f00000000000038000000000000000000000000038000000000000000000000000038000000000000000000000000000000000000001e00000000000078000000000000f00000000000000000000000000f00000000000000000000000000f0000000000000000000000000000000000000007c000000000001f00000000000030000000000000000000000000070000000000000000000000000070000000000000000000000000000000000000001c00000000000070000000000000e00000000000000000000000000e00000000000000000000000001e00000000000000000000000000000000000000078000000000001e0000000000003c00000000000000000000000007c00000000000000000000000007c000000000000000000000000000000000000001f0000000000007c000000000001e00000000000000000000000001e00000000000000000000000003e000000000000000000000000000000000000000f8000000000003e
-def offers : Columns := MaskColumns.offers mask raw
-def enormous := MaskColumns.enormous raw 13
-def result := layer 13 raw offers enormous
-theorem wideFits : MaskColumns.fits (MaskColumns.wideDigit raw) (3*(13+1)) = true := by decide +kernel
-#print axioms wideFits
-theorem broadOK : wideTest 13 raw enormous = true :=
-  MaskColumns.wide_of_fits wideFits
-#print axioms broadOK
-theorem fits0 : MaskColumns.fitsSlice mask raw 0 9 = true := by decide +kernel
-#print axioms fits0
-theorem part0 : test raw offers 0 9 = true :=
-  MaskColumns.slice_of_fits fits0 (by decide)
-#print axioms part0
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  exact MaskColumns.fits_at fits0 _ (by omega) (by omega)
-#print axioms digits
+def raw := trimStage Profile17B7.data 13 8 2 WidthRun13B3.result
+def mask : Nat := eval% MaskColumns.decMask "1#=VH1U?+U?+U._H.v.v&U+_H+v'v'U/_H/v/v)U._H&v&v&U+_H'v'v'U&_H&v%v%|||||@%|B0"
+def result := mkRes 13 mask raw
+theorem ok : Ok 13 mask raw := ok_of 13 mask raw
 end Alias29.PairLite.Tape.P1.Compact.WidthRun13B2

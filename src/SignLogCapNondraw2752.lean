@@ -64,11 +64,11 @@ set_option maxRecDepth 16000
 def stopStep {V : Type} (xs ys : List V) : ℕ :=
   min (2 * xs.length) (2 * ys.length + 1)
 
-theorem stopStep_le_two_mul {V : Type} (xs ys : List V) {M : ℕ} (hx : xs.length ≤ M) :
+private theorem stopStep_le_two_mul {V : Type} (xs ys : List V) {M : ℕ} (hx : xs.length ≤ M) :
     stopStep xs ys ≤ 2 * M :=
   (Nat.min_le_left _ _).trans (Nat.mul_le_mul_left 2 hx)
 
-theorem two_mul_le_stopStep {V : Type} (xs ys : List V) {m : ℕ}
+private theorem two_mul_le_stopStep {V : Type} (xs ys : List V) {m : ℕ}
     (hx : m ≤ xs.length) (hy : m ≤ ys.length) :
     2 * m ≤ stopStep xs ys := by
   unfold stopStep
@@ -177,7 +177,7 @@ theorem disc_length_eq_cntS {V α : Type} [DecidableEq α] {T m : ℕ}
 
 /-- At a modulus-`1` join on full child lists of length `m`, `disc` produces `m * m` pairs, so
 any `cap ≤ m * m` always fills completely with zero shortage. -/
-theorem disc_mod_one_full {V : Type} (xs ys : List V) {m cap : ℕ}
+private theorem disc_mod_one_full {V : Type} (xs ys : List V) {m cap : ℕ}
     (hx : xs.length = m) (hy : ys.length = m) (hcap : cap ≤ m * m) :
     ((disc (fun _ _ => true) xs ys (stopStep xs ys)).take cap).length = cap := by
   have hstop : stopStep xs ys = m + m := by unfold stopStep; omega
@@ -205,16 +205,16 @@ theorem disc_mod_one_full {V : Type} (xs ys : List V) {m cap : ℕ}
 /-! ### 2. Compositional bottom-up nondraw tree `TreeModel Q V` and its 4 combinators -/
 
 /-- Non-dependent slot reader returning the first `len ≤ cap` decoded slot answers. -/
-def slotRead {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
+private def slotRead {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
     (ω : Fin T → Ans) (len : ℕ) : List V :=
   ((List.finRange cap).take len).map (fun k => dec (ω (slot k)))
 
-theorem slotRead_length {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
+private theorem slotRead_length {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
     (ω : Fin T → Ans) {len : ℕ} (hlen : len ≤ cap) :
     (slotRead slot dec ω len).length = len := by
   simp [slotRead, Nat.min_eq_left hlen]
 
-theorem slotRead_getElem {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
+private theorem slotRead_getElem {V : Type} {T cap : ℕ} (slot : Fin cap ↪ Fin T) (dec : Ans → V)
     (ω : Fin T → Ans) {len : ℕ} (hlen : len ≤ cap) (k : ℕ)
     (hk : k < (slotRead slot dec ω len).length) :
     (slotRead slot dec ω len)[k] =
@@ -247,27 +247,17 @@ def embAddRight (A B : ℕ) : Fin B ↪ Fin (A + B) where
 @[simp] theorem embAddRight_val (A B : ℕ) (j : Fin B) :
     (embAddRight A B j).val = A + j.val := rfl
 
-theorem embAdd_disjoint (A B : ℕ) (i : Fin A) (j : Fin B) :
+private theorem embAdd_disjoint (A B : ℕ) (i : Fin A) (j : Fin B) :
     embAddLeft A B i ≠ embAddRight A B j := by
   intro h
   have hv : i.val = A + j.val := congrArg Fin.val h
   omega
 
-theorem finset_map_disjoint {α β : Type} [DecidableEq β] {A B : ℕ}
-    (e1 : Fin A ↪ α) (e2 : Fin B ↪ α) (f : α ↪ β)
-    (hsep : ∀ i j, e1 i ≠ e2 j) :
-    Disjoint (univ.map (e1.trans f)) (univ.map (e2.trans f)) := by
-  rw [Finset.disjoint_left]
-  intro x hx1 hx2
-  obtain ⟨i, _, rfl⟩ := mem_map.mp hx1
-  obtain ⟨j, _, heq⟩ := mem_map.mp hx2
-  exact hsep i j (f.injective heq.symm)
-
-def orderedSlotPairs {T n : ℕ} (emb : Fin n ↪ Fin T) : Finset (Fin T × Fin T) :=
+private def orderedSlotPairs {T n : ℕ} (emb : Fin n ↪ Fin T) : Finset (Fin T × Fin T) :=
   (univ.filter (fun p : Fin n × Fin n => p.1.val < p.2.val)).image
     (fun p => (emb p.1, emb p.2))
 
-theorem orderedSlotPairs_sep {T n : ℕ} (emb : Fin n ↪ Fin T) :
+private theorem orderedSlotPairs_sep {T n : ℕ} (emb : Fin n ↪ Fin T) :
     ∀ p ∈ orderedSlotPairs emb, p.1 ≠ p.2 := by
   intro p hp
   obtain ⟨q, hq, rfl⟩ := mem_image.mp hp
@@ -275,11 +265,6 @@ theorem orderedSlotPairs_sep {T n : ℕ} (emb : Fin n ↪ Fin T) :
   intro heq
   have := emb.injective heq
   omega
-
-theorem orderedSlotPairs_card_le {T n : ℕ} (emb : Fin n ↪ Fin T) :
-    #(orderedSlotPairs emb) ≤ n * n := by
-  refine card_image_le.trans ((card_filter_le _ _).trans ?_)
-  simp [card_univ, Fintype.card_prod, Fintype.card_fin]
 
 private theorem not_nodup_ofFn_pair {V : Type} {m : ℕ} (f : Fin m → V)
     (hnot : ¬ (List.ofFn f).Nodup) :
@@ -316,19 +301,40 @@ private theorem slotRead_not_nodup_cover {V : Type} {T cap : ℕ}
   exact ⟨(slot i, slot j), mem_image.mpr ⟨(i, j), mem_filter.mpr ⟨mem_univ _, hlt⟩, rfl⟩,
     (hlow _ _ heq).symm⟩
 
-def mapPairs {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
+private def mapPairs {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
     Finset (Fin T2 × Fin T2) :=
   S.image (fun p => (e p.1, e p.2))
 
-theorem mapPairs_sep {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) {S : Finset (Fin T1 × Fin T1)}
+private theorem mapPairs_sep {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) {S : Finset (Fin T1 × Fin T1)}
     (hsep : ∀ p ∈ S, p.1 ≠ p.2) : ∀ p ∈ mapPairs e S, p.1 ≠ p.2 := by
   intro p hp
   obtain ⟨q, hq, rfl⟩ := mem_image.mp hp
   exact fun heq => hsep q hq (e.injective heq)
 
-theorem mapPairs_card_le {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
-    #(mapPairs e S) ≤ #S :=
-  card_image_le
+private theorem union_sep {T : ℕ} {A B : Finset (Fin T × Fin T)}
+    (hA : ∀ p ∈ A, p.1 ≠ p.2) (hB : ∀ p ∈ B, p.1 ≠ p.2) :
+    ∀ p ∈ A ∪ B, p.1 ≠ p.2 :=
+  fun p hp => (mem_union.mp hp).elim (hA p) (hB p)
+
+private theorem nodup_map_getElem?_inj {α β : Type} {ps : List α} (hnd : ps.Nodup)
+    (pkt : α ↪ β) {a b : ℕ} {q : β}
+    (ha : (ps[a]?).map pkt = some q) (hb : (ps[b]?).map pkt = some q) : a = b := by
+  obtain ⟨va, ha', rfl⟩ := Option.map_eq_some_iff.mp ha
+  obtain ⟨vb, hb', heq⟩ := Option.map_eq_some_iff.mp hb
+  cases pkt.injective heq
+  obtain ⟨_, hva⟩ := List.getElem?_eq_some_iff.mp ha'
+  obtain ⟨_, hvb⟩ := List.getElem?_eq_some_iff.mp hb'
+  exact (List.Nodup.getElem_inj_iff hnd).mp (hva.trans hvb.symm)
+
+private theorem map_eq_slotRead {α Q V : Type} {T cap : ℕ}
+    (eS : Fin cap ↪ Fin T) (dec : Ans → V) (ω : Fin T → Ans) (z : Q → Ans)
+    (pkt : α → Q) (ps : List α) (hps : ps.length ≤ cap)
+    (hw : ∀ (k : ℕ) (hk : k < ps.length), ω (eS ⟨k, lt_of_lt_of_le hk hps⟩) = z (pkt (ps[k]'hk))) :
+    ps.map (fun v => dec (z (pkt v))) = slotRead eS dec ω ps.length :=
+  List.ext_getElem (by simp [slotRead_length eS dec ω hps]) fun k h1 h2 => by
+    have hk : k < ps.length := by simpa using h1
+    rw [List.getElem_map, slotRead_getElem eS dec ω hps k h2]
+    exact congrArg dec (hw k hk).symm
 
 /-- Pure bottom-up nondraw subtree over query domain `Q` and node value type `V`, coupled
 identically (`evalPhys z = evalSlot ω`) to a strictly causal, always-fresh `T`-slot schedule. -/
@@ -379,65 +385,67 @@ def prefixSlots (M : TreeModel Q V) {m T_amb : ℕ} (hm : m ≤ M.newCap)
     (emb : Fin M.T ↪ Fin T_amb) : Fin m ↪ Fin T_amb :=
   (Fin.castLEEmb hm).trans (M.outSlot.trans emb)
 
+private theorem guardSlot_spec [DecidableEq V] {T cap : ℕ} (slot : Fin cap ↪ Fin T)
+    (dec : Ans → V) (ω : Fin T → Ans) (xs : List V)
+    (he : (if (slotRead slot dec ω cap).Nodup then some (slotRead slot dec ω cap) else none) = some xs) :
+    xs.Nodup ∧ cap ≤ xs.length ∧ xs.length ≤ cap := by
+  split_ifs at he with hnd; cases he; rw [slotRead_length _ _ _ le_rfl]; exact ⟨hnd, le_rfl, le_rfl⟩
+
+private theorem guardSlot_entry [DecidableEq V] {T cap : ℕ} (slot : Fin cap ↪ Fin T)
+    (dec : Ans → V) (ω : Fin T → Ans) (xs : List V) (k : ℕ) (hk : k < xs.length)
+    (he : (if (slotRead slot dec ω cap).Nodup then some (slotRead slot dec ω cap) else none) = some xs) :
+    xs[k] = dec (ω (slot ⟨k, lt_of_lt_of_le hk (guardSlot_spec slot dec ω xs he).2.2⟩)) := by
+  split_ifs at he with hnd; cases he; exact slotRead_getElem _ _ _ le_rfl k hk
+
+private theorem guardSlot_fail [DecidableEq V] {T cap : ℕ} (slot : Fin cap ↪ Fin T)
+    (dec : Ans → V) (hlow : ∀ a b : Ans, dec a = dec b → lowBits 119 a = lowBits 119 b)
+    (ω : Fin T → Ans)
+    (hnone : (if (slotRead slot dec ω cap).Nodup then some (slotRead slot dec ω cap) else none) = none) :
+    False ∨ ∃ p ∈ orderedSlotPairs slot, lowBits 119 (ω p.2) = lowBits 119 (ω p.1) := by
+  split_ifs at hnone with hnd; exact Or.inr (slotRead_not_nodup_cover _ dec hlow ω hnd)
+
 /-- Combinator 1: Single-call tip (`cap` distinct queries `pkt : Fin cap ↪ Q`). -/
 def singleTip [DecidableEq V] (cap : ℕ) (pkt : Fin cap ↪ Q) (dec : Ans → V)
     (hlow : ∀ a b : Ans, dec a = dec b → lowBits 119 a = lowBits 119 b) :
-    TreeModel Q V where
-  T := cap
-  oldCap := cap
-  newCap := cap
-  old_le_new := le_rfl
-  region := Set.range pkt
-  evalPhys z :=
-    let xs := List.ofFn (fun k : Fin cap => dec (z (pkt k)))
-    if xs.Nodup then some xs else none
-  evalSlot ω :=
-    let xs := slotRead (Function.Embedding.refl (Fin cap)) dec ω cap
-    if xs.Nodup then some xs else none
-  ask t _ := some (pkt t)
-  outSlot := Function.Embedding.refl (Fin cap)
-  outDec := dec
-  low119 := hlow
-  causal _ _ _ _ := rfl
-  in_region t _ _ hq := ⟨t, Option.some.inj hq⟩
-  always_fresh t _ q hq := by
+    TreeModel Q V :=
+  let askFn : Fin cap → (Fin cap → Ans) → Option Q := fun t _ => some (pkt t)
+  have hfresh_fn : ∀ (t : Fin cap) ω q, askFn t ω = some q → FreshAt askFn t ω q := by
+    intro t _ _ hq
     obtain rfl := Option.some.inj hq
     refine ⟨rfl, fun s hs heq => ?_⟩
-    have := pkt.injective (Option.some.inj heq)
-    subst this
+    cases pkt.injective (Option.some.inj heq)
     exact Nat.lt_irrefl _ hs
-  coupled_eq z ω hfr := by
-    have hlist : List.ofFn (fun k : Fin cap => dec (z (pkt k))) =
-        slotRead (Function.Embedding.refl (Fin cap)) dec ω cap := by
-      refine List.ext_getElem (by simp [slotRead]) fun k h1 h2 => ?_
-      have hk : k < cap := by simpa using h1
-      have hfk : FreshAt (fun (t : Fin cap) (_ : Fin cap → Ans) => some (pkt t))
-          ⟨k, hk⟩ ω (pkt ⟨k, hk⟩) := by
-        refine ⟨rfl, fun s hs he => ?_⟩
-        have := pkt.injective (Option.some.inj he)
-        subst this
-        exact Nat.lt_irrefl _ hs
-      simp [slotRead, hfr ⟨k, hk⟩ (pkt ⟨k, hk⟩) hfk]
-    dsimp only
-    rw [hlist]
-  slot_spec ω xs he := by
-    dsimp only at he
-    split_ifs at he with hnd
-    cases he
-    rw [slotRead_length _ _ _ le_rfl]
-    exact ⟨hnd, le_rfl, le_rfl⟩
-  slot_entry ω xs k hk he := by
-    dsimp only at he
-    split_ifs at he with hnd
-    cases he
-    exact slotRead_getElem _ _ _ le_rfl k hk
-  oldShort _ := False
-  repPairs := orderedSlotPairs (Function.Embedding.refl (Fin cap))
-  rep_sep := orderedSlotPairs_sep _
-  fail_cover ω hnone := by
-    dsimp only at hnone
-    split_ifs at hnone with hnd
-    exact Or.inr (slotRead_not_nodup_cover _ dec hlow ω hnd)
+  { T := cap
+    oldCap := cap
+    newCap := cap
+    old_le_new := le_rfl
+    region := Set.range pkt
+    evalPhys := fun z =>
+      let xs := List.ofFn (fun k : Fin cap => dec (z (pkt k)))
+      if xs.Nodup then some xs else none
+    evalSlot := fun ω =>
+      let xs := slotRead (Function.Embedding.refl (Fin cap)) dec ω cap
+      if xs.Nodup then some xs else none
+    ask := askFn
+    outSlot := Function.Embedding.refl (Fin cap)
+    outDec := dec
+    low119 := hlow
+    causal := fun _ _ _ _ => rfl
+    in_region := fun t _ _ hq => ⟨t, Option.some.inj hq⟩
+    always_fresh := hfresh_fn
+    coupled_eq := fun z ω hfr => by
+      have hlist : List.ofFn (fun k : Fin cap => dec (z (pkt k))) =
+          slotRead (Function.Embedding.refl (Fin cap)) dec ω cap :=
+        List.ext_getElem (by simp [slotRead]) fun k h1 _ => by
+          have hk : k < cap := by simpa using h1
+          simp [slotRead, hfr ⟨k, hk⟩ _ (hfresh_fn ⟨k, hk⟩ ω _ rfl)]
+      dsimp only; rw [hlist]
+    slot_spec := guardSlot_spec _ dec
+    slot_entry := guardSlot_entry _ dec
+    oldShort := fun _ => False
+    repPairs := orderedSlotPairs (Function.Embedding.refl (Fin cap))
+    rep_sep := orderedSlotPairs_sep _
+    fail_cover := guardSlot_fail _ dec hlow }
 
 /-- Combinator 2: Double-call tip (`cap` stage-1 queries `pkt1` + `cap` stage-2 queries `pkt2`). -/
 def doubleTip [DecidableEq V] (cap : ℕ) (pkt1 : Fin cap ↪ Q)
@@ -446,107 +454,71 @@ def doubleTip [DecidableEq V] (cap : ℕ) (pkt1 : Fin cap ↪ Q)
     (h12_disj : ∀ k1 k2 a, pkt1 k1 ≠ pkt2 k2 a)
     (dec : Ans → V)
     (hlow : ∀ a b : Ans, dec a = dec b → lowBits 119 a = lowBits 119 b) :
-    TreeModel Q V where
-  T := cap + cap
-  oldCap := cap
-  newCap := cap
-  old_le_new := le_rfl
-  region := Set.range pkt1 ∪ {q | ∃ k a, pkt2 k a = q}
-  evalPhys z :=
-    let xs := List.ofFn (fun k : Fin cap => dec (z (pkt2 k (z (pkt1 k)))))
-    if xs.Nodup then some xs else none
-  evalSlot ω :=
-    let xs := slotRead (embAddRight cap cap) dec ω cap
-    if xs.Nodup then some xs else none
-  ask t ω :=
-    if ht : t.val < cap then
-      some (pkt1 ⟨t.val, ht⟩)
+    TreeModel Q V :=
+  let askFn : Fin (cap + cap) → (Fin (cap + cap) → Ans) → Option Q := fun t ω =>
+    if ht : t.val < cap then some (pkt1 ⟨t.val, ht⟩)
     else
       let k : Fin cap := ⟨t.val - cap, by omega⟩
       some (pkt2 k (ω (embAddLeft cap cap k)))
-  outSlot := embAddRight cap cap
-  outDec := dec
-  low119 := hlow
-  causal t ω1 ω2 hprev := by
-    dsimp only
-    split_ifs with ht
-    · rfl
-    · congr 2
-      exact hprev (embAddLeft cap cap ⟨t.val - cap, by omega⟩) (by simp only [embAddLeft_val]; omega)
-  in_region t ω q hq := by
-    dsimp only at hq
-    split_ifs at hq with ht
-    · exact Or.inl ⟨⟨t.val, ht⟩, Option.some.inj hq⟩
-    · exact Or.inr ⟨⟨t.val - cap, by omega⟩, _, Option.some.inj hq⟩
-  always_fresh t ω q hq := by
+  have hfresh_fn : ∀ (t : Fin (cap + cap)) ω q, askFn t ω = some q → FreshAt askFn t ω q := by
+    intro t ω q hq
     refine ⟨hq, fun s hs heq => ?_⟩
     have hsq := heq.trans hq.symm
-    dsimp only at hsq
+    dsimp only [askFn] at hsq
     split_ifs at hsq with hst htt
-    · have hv := congrArg Fin.val (pkt1.injective (Option.some.inj hsq))
-      dsimp only at hv; omega
+    · have hv := congrArg Fin.val (pkt1.injective (Option.some.inj hsq)); dsimp only at hv; omega
     · exact h12_disj _ _ _ (Option.some.inj hsq)
     · exact h12_disj _ _ _ (Option.some.inj hsq).symm
-    · have hv := congrArg Fin.val (h2_inj _ _ _ _ (Option.some.inj hsq))
-      dsimp only at hv; omega
-  coupled_eq z ω hfr := by
-    let askFn : Fin (cap + cap) → (Fin (cap + cap) → Ans) → Option Q := fun t w =>
-      if ht : t.val < cap then some (pkt1 ⟨t.val, ht⟩)
-      else
-        let k : Fin cap := ⟨t.val - cap, by omega⟩
-        some (pkt2 k (w (embAddLeft cap cap k)))
-    have hfr_all : ∀ (t : Fin (cap + cap)) (q : Q), askFn t ω = some q → ω t = z q := by
-      intro t q hq
-      refine hfr t q ⟨hq, fun s hs heq => ?_⟩
-      have hsq := heq.trans hq.symm
-      dsimp only [askFn] at hsq
-      split_ifs at hsq with hst htt
-      · have hv := congrArg Fin.val (pkt1.injective (Option.some.inj hsq))
-        dsimp only at hv; omega
-      · exact h12_disj _ _ _ (Option.some.inj hsq)
-      · exact h12_disj _ _ _ (Option.some.inj hsq).symm
-      · have hv := congrArg Fin.val (h2_inj _ _ _ _ (Option.some.inj hsq))
-        dsimp only at hv; omega
-    have hlist : List.ofFn (fun k : Fin cap => dec (z (pkt2 k (z (pkt1 k))))) =
-        slotRead (embAddRight cap cap) dec ω cap := by
-      refine List.ext_getElem (by simp [slotRead]) fun idx h1 h2 => ?_
-      have hidx : idx < cap := by simpa using h1
-      let k : Fin cap := ⟨idx, hidx⟩
-      have hw1 : ω (embAddLeft cap cap k) = z (pkt1 k) := by
-        apply hfr_all (embAddLeft cap cap k) (pkt1 k)
-        dsimp only [askFn]
-        rw [dif_pos (show (embAddLeft cap cap k).val < cap from k.isLt)]
-        rfl
-      have hw2 : ω (embAddRight cap cap k) = z (pkt2 k (z (pkt1 k))) := by
-        apply hfr_all (embAddRight cap cap k) (pkt2 k (z (pkt1 k)))
-        dsimp only [askFn]
-        rw [dif_neg (show ¬ (embAddRight cap cap k).val < cap by
-          change ¬ cap + k.val < cap; omega)]
-        have hk_sub : (⟨(embAddRight cap cap k).val - cap, by
-            change cap + k.val - cap < cap; have := k.isLt; omega⟩ : Fin cap) = k :=
-          Fin.ext (by change cap + k.val - cap = k.val; omega)
-        rw [hk_sub, hw1]
-      simp [slotRead, show (⟨idx, hidx⟩ : Fin cap) = k from rfl, hw2]
-    dsimp only
-    rw [hlist]
-  slot_spec ω xs he := by
-    dsimp only at he
-    split_ifs at he with hnd
-    cases he
-    rw [slotRead_length _ _ _ le_rfl]
-    exact ⟨hnd, le_rfl, le_rfl⟩
-  slot_entry ω xs k hk he := by
-    dsimp only at he
-    split_ifs at he with hnd
-    cases he
-    exact slotRead_getElem _ _ _ le_rfl k hk
-  oldShort _ := False
-  repPairs := orderedSlotPairs (embAddRight cap cap)
-  rep_sep := orderedSlotPairs_sep _
-  fail_cover ω hnone := by
-    dsimp only at hnone
-    split_ifs at hnone with hnd
-    exact Or.inr (slotRead_not_nodup_cover _ dec hlow ω hnd)
+    · have hv := congrArg Fin.val (h2_inj _ _ _ _ (Option.some.inj hsq)); dsimp only at hv; omega
+  { T := cap + cap
+    oldCap := cap
+    newCap := cap
+    old_le_new := le_rfl
+    region := Set.range pkt1 ∪ {q | ∃ k a, pkt2 k a = q}
+    evalPhys := fun z =>
+      let xs := List.ofFn (fun k : Fin cap => dec (z (pkt2 k (z (pkt1 k)))))
+      if xs.Nodup then some xs else none
+    evalSlot := fun ω =>
+      let xs := slotRead (embAddRight cap cap) dec ω cap
+      if xs.Nodup then some xs else none
+    ask := askFn
+    outSlot := embAddRight cap cap
+    outDec := dec
+    low119 := hlow
+    causal := fun t ω1 ω2 hprev => by
+      dsimp only [askFn]; split_ifs with ht
+      · rfl
+      · congr 2; exact hprev (embAddLeft cap cap ⟨t.val - cap, by omega⟩) (by simp only [embAddLeft_val]; omega)
+    in_region := fun t ω q hq => by
+      dsimp only [askFn] at hq; split_ifs at hq with ht
+      · exact Or.inl ⟨⟨t.val, ht⟩, Option.some.inj hq⟩
+      · exact Or.inr ⟨⟨t.val - cap, by omega⟩, _, Option.some.inj hq⟩
+    always_fresh := hfresh_fn
+    coupled_eq := fun z ω hfr => by
+      have hlist : List.ofFn (fun k : Fin cap => dec (z (pkt2 k (z (pkt1 k))))) =
+          slotRead (embAddRight cap cap) dec ω cap :=
+        List.ext_getElem (by simp [slotRead]) fun idx h1 _ => by
+          have hidx : idx < cap := by simpa using h1
+          let k : Fin cap := ⟨idx, hidx⟩
+          have hw1 : ω (embAddLeft cap cap k) = z (pkt1 k) :=
+            hfr _ _ (hfresh_fn (embAddLeft cap cap k) ω (pkt1 k) (by
+              dsimp only [askFn]; rw [dif_pos (show (embAddLeft cap cap k).val < cap from k.isLt)] ))
+          have hw2 : ω (embAddRight cap cap k) = z (pkt2 k (z (pkt1 k))) :=
+            hfr _ _ (hfresh_fn (embAddRight cap cap k) ω _ (by
+              dsimp only [askFn]
+              rw [dif_neg (show ¬ (embAddRight cap cap k).val < cap by change ¬ cap + k.val < cap; omega)]
+              have hk_sub : (⟨(embAddRight cap cap k).val - cap, by
+                  change cap + k.val - cap < cap; have := k.isLt; omega⟩ : Fin cap) = k :=
+                Fin.ext (by change cap + k.val - cap = k.val; omega)
+              rw [hk_sub, hw1]))
+          simp [slotRead, show (⟨idx, hidx⟩ : Fin cap) = k from rfl, hw2]
+      dsimp only; rw [hlist]
+    slot_spec := guardSlot_spec _ dec
+    slot_entry := guardSlot_entry _ dec
+    oldShort := fun _ => False
+    repPairs := orderedSlotPairs (embAddRight cap cap)
+    rep_sep := orderedSlotPairs_sep _
+    fail_cover := guardSlot_fail _ dec hlow }
 
 /-- Combinator 3: Unary chain step (e.g. Owner quarter/half unary degrees `6..0`). -/
 def unaryStep [DecidableEq V] (child : TreeModel Q V)
@@ -591,29 +563,14 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
     · cases hch : child.evalSlot (ω ∘ eL) with
       | none => rw [hch] at hq; cases hq
       | some xs =>
-        rw [hch] at hq
-        dsimp only at hq
-        obtain ⟨hnd, _, _⟩ := child.slot_spec (ω ∘ eL) xs hch
-        cases hget : xs[t.val - child.T]? with
-        | none => rw [hget] at hq; cases hq
-        | some vt =>
-          rw [hget] at hq
-          obtain rfl := Option.some.inj hq
-          split_ifs at heq with hst
-          · have hreg1 := child.in_region ⟨s.val, hst⟩ (ω ∘ eL) (pkt vt) heq
-            exact Set.disjoint_left.mp hdisj hreg1 ⟨vt, rfl⟩
-          · rw [hch] at heq
-            dsimp only at heq
-            cases hgets : xs[s.val - child.T]? with
-            | none => rw [hgets] at heq; cases heq
-            | some vs =>
-              rw [hgets] at heq
-              have hveq : vs = vt := pkt.injective (Option.some.inj heq)
-              subst hveq
-              obtain ⟨ht_lt, hvt⟩ := List.getElem?_eq_some_iff.mp hget
-              obtain ⟨hs_lt, hvs⟩ := List.getElem?_eq_some_iff.mp hgets
-              have hidx := (List.Nodup.getElem_inj_iff hnd).mp (hvs.trans hvt.symm)
-              omega
+        rw [hch] at hq; dsimp only at hq
+        obtain ⟨vt, hget, rfl⟩ := Option.map_eq_some_iff.mp hq
+        split_ifs at heq with hst
+        · exact Set.disjoint_left.mp hdisj (child.in_region ⟨s.val, hst⟩ (ω ∘ eL) (pkt vt) heq) ⟨vt, rfl⟩
+        · rw [hch] at heq; dsimp only at heq
+          have hidx := nodup_map_getElem?_inj (child.slot_spec (ω ∘ eL) xs hch).1 pkt heq
+            (Option.map_eq_some_iff.mpr ⟨vt, hget, rfl⟩)
+          omega
   { T := child.T + child.newCap
     oldCap := child.oldCap
     newCap := child.newCap
@@ -665,24 +622,13 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
       | none => rfl
       | some xs =>
         obtain ⟨_, _, hlen_le⟩ := child.slot_spec (ω ∘ eL) xs hch
-        have hys_eq : xs.map (fun v => dec (z (pkt v))) = slotRead eR dec ω xs.length := by
-          refine List.ext_getElem (by simp [slotRead_length eR dec ω hlen_le]) fun k h1 h2 => ?_
-          have hk : k < xs.length := by simpa using h1
-          have hk_cap : k < child.newCap := lt_of_lt_of_le hk hlen_le
-          let tk := eR ⟨k, hk_cap⟩
-          have hask_tk : askFn tk ω = some (pkt (xs[k]'hk)) := by
+        have hys_eq := map_eq_slotRead eR dec ω z pkt xs hlen_le fun k hk =>
+          hfr _ _ (hfresh_fn (eR ⟨k, lt_of_lt_of_le hk hlen_le⟩) ω _ (by
             dsimp only [askFn]
-            rw [dif_neg (show ¬ tk.val < child.T by change ¬ child.T + k < child.T; omega), hch]
+            rw [dif_neg (by change ¬ child.T + k < child.T; omega), hch]
             dsimp only
-            have hsub : tk.val - child.T = k := by change child.T + k - child.T = k; omega
-            rw [hsub, List.getElem?_eq_getElem hk]
-            rfl
-          have hwtk : ω tk = z (pkt (xs[k]'hk)) :=
-            hfr tk _ (hfresh_fn tk ω _ hask_tk)
-          rw [List.getElem_map, slotRead_getElem eR dec ω hlen_le k h2]
-          exact congrArg dec hwtk.symm
-        dsimp only
-        rw [hys_eq]
+            rw [show child.T + k - child.T = k by omega, List.getElem?_eq_getElem hk]; rfl))
+        dsimp only; rw [hys_eq]
     slot_spec := by
       intro ω ys he
       dsimp only at he
@@ -698,24 +644,16 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
         exact ⟨hnd, hold_le, hnew_le⟩
     slot_entry := by
       intro ω ys k hk he
-      have ⟨len, hlen, heq⟩ : ∃ len, len ≤ child.newCap ∧ slotRead eR dec ω len = ys := by
-        have he' := he
-        dsimp only at he'
-        cases hch : child.evalSlot (ω ∘ eL) with
-        | none => rw [hch] at he'; cases he'
-        | some xs =>
-          rw [hch] at he'
-          dsimp only at he'
-          split_ifs at he' with hnd
-          exact ⟨xs.length, (child.slot_spec (ω ∘ eL) xs hch).2.2, Option.some.inj he'⟩
-      exact slotRead_entry_of_eq eR dec ω hlen heq k hk _
+      have he' := he; dsimp only at he'
+      cases hch : child.evalSlot (ω ∘ eL) with
+      | none => rw [hch] at he'; cases he'
+      | some xs =>
+        rw [hch] at he'; dsimp only at he'; split_ifs at he'
+        exact slotRead_entry_of_eq eR dec ω (child.slot_spec _ xs hch).2.2
+          (Option.some.inj he') k hk _
     oldShort := fun ω => child.oldShort (ω ∘ eL)
     repPairs := mapPairs eL child.repPairs ∪ orderedSlotPairs eR
-    rep_sep := by
-      intro p hp
-      rcases mem_union.mp hp with h1 | h2
-      · exact mapPairs_sep eL child.rep_sep p h1
-      · exact orderedSlotPairs_sep eR p h2
+    rep_sep := union_sep (mapPairs_sep eL child.rep_sep) (orderedSlotPairs_sep eR)
     fail_cover := by
       intro ω hnone
       dsimp only at hnone
@@ -803,42 +741,20 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
         cases hR : right.evalSlot (ω ∘ eR) with
         | none => rw [hL, hR] at hq; cases hq
         | some ys =>
-          rw [hL, hR] at hq
-          dsimp only at hq
-          let ps := (disc agree xs ys (stopStep xs ys)).take newCap
-          have hps_nd : ps.Nodup :=
-            ((disc_nodup agree xs ys (left.slot_spec _ xs hL).1
-              (right.slot_spec _ ys hR).1 _).sublist (List.take_sublist _ _))
-          cases hget : ps[t.val - T_LR]? with
-          | none =>
-            rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[t.val - T_LR]? =
-              none from hget] at hq
-            cases hq
-          | some pqt =>
-            rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[t.val - T_LR]? =
-              some pqt from hget] at hq
-            obtain rfl := Option.some.inj hq
-            split_ifs at heq with hs1 hs2
-            · have hqL := left.in_region ⟨s.val, hs1⟩ (ω ∘ eL) (pkt pqt) heq
-              exact Set.disjoint_left.mp hdisjPkt (Or.inl hqL) ⟨pqt, rfl⟩
-            · have hqR := right.in_region ⟨s.val - left.T, by omega⟩ (ω ∘ eR) (pkt pqt) heq
-              exact Set.disjoint_left.mp hdisjPkt (Or.inr hqR) ⟨pqt, rfl⟩
-            · rw [hL, hR] at heq
-              dsimp only at heq
-              cases hgets : ps[s.val - T_LR]? with
-              | none =>
-                rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[s.val - T_LR]? =
-                  none from hgets] at heq
-                cases heq
-              | some pqs =>
-                rw [show ((disc agree xs ys (stopStep xs ys)).take newCap)[s.val - T_LR]? =
-                  some pqs from hgets] at heq
-                have hpq : pqs = pqt := pkt.injective (Option.some.inj heq)
-                subst hpq
-                obtain ⟨ht_lt, hpqt⟩ := List.getElem?_eq_some_iff.mp hget
-                obtain ⟨hs_lt, hpqs⟩ := List.getElem?_eq_some_iff.mp hgets
-                have hidx := (List.Nodup.getElem_inj_iff hps_nd).mp (hpqs.trans hpqt.symm)
-                omega
+          rw [hL, hR] at hq; dsimp only at hq
+          have hps_nd : ((disc agree xs ys (stopStep xs ys)).take newCap).Nodup :=
+            (disc_nodup agree xs ys (left.slot_spec _ xs hL).1
+              (right.slot_spec _ ys hR).1 _).sublist (List.take_sublist _ _)
+          obtain ⟨pqt, hget, rfl⟩ := Option.map_eq_some_iff.mp hq
+          split_ifs at heq with hs1 hs2
+          · exact Set.disjoint_left.mp hdisjPkt
+              (Or.inl (left.in_region ⟨s.val, hs1⟩ (ω ∘ eL) (pkt pqt) heq)) ⟨pqt, rfl⟩
+          · exact Set.disjoint_left.mp hdisjPkt
+              (Or.inr (right.in_region ⟨s.val - left.T, by omega⟩ (ω ∘ eR) (pkt pqt) heq)) ⟨pqt, rfl⟩
+          · rw [hL, hR] at heq; dsimp only at heq
+            have hidx := nodup_map_getElem?_inj hps_nd pkt heq
+              (Option.map_eq_some_iff.mpr ⟨pqt, hget, rfl⟩)
+            omega
   { T := T_LR + newCap
     oldCap := oldCap
     newCap := newCap
@@ -921,28 +837,15 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
         | some ys =>
           let ps := (disc agree xs ys (stopStep xs ys)).take newCap
           have hps_le : ps.length ≤ newCap := List.length_take_le _ _
-          have hzs_eq : ps.map (fun pq => dec (z (pkt pq))) = slotRead eS dec ω ps.length := by
-            refine List.ext_getElem (by simp [slotRead_length eS dec ω hps_le]) fun k h1 h2 => ?_
-            have hk : k < ps.length := by simpa using h1
-            have hk_cap : k < newCap := lt_of_lt_of_le hk hps_le
-            let tk := eS ⟨k, hk_cap⟩
-            have hask_tk : askFn tk ω = some (pkt (ps[k]'hk)) := by
+          have hzs_eq := map_eq_slotRead eS dec ω z pkt ps hps_le fun k hk =>
+            hfr _ _ (hfresh_fn (eS ⟨k, lt_of_lt_of_le hk hps_le⟩) ω _ (by
               dsimp only [askFn, T_LR]
-              rw [dif_neg (show ¬ tk.val < left.T by
-                  change ¬ left.T + right.T + k < left.T; omega),
-                dif_neg (show ¬ tk.val < left.T + right.T by
-                  change ¬ left.T + right.T + k < left.T + right.T; omega), hL, hR]
+              rw [dif_neg (by change ¬ left.T + right.T + k < left.T; omega),
+                dif_neg (by change ¬ left.T + right.T + k < left.T + right.T; omega), hL, hR]
               dsimp only
-              have hsub : tk.val - (left.T + right.T) = k := by
-                change left.T + right.T + k - (left.T + right.T) = k; omega
-              rw [hsub]
+              rw [show left.T + right.T + k - (left.T + right.T) = k by omega]
               change (ps[k]?).map pkt = some (pkt (ps[k]'hk))
-              rw [List.getElem?_eq_getElem hk]
-              rfl
-            have hwtk : ω tk = z (pkt (ps[k]'hk)) :=
-              hfr tk _ (hfresh_fn tk ω _ hask_tk)
-            rw [List.getElem_map, slotRead_getElem eS dec ω hps_le k h2]
-            exact congrArg dec hwtk.symm
+              rw [List.getElem?_eq_getElem hk]; rfl))
           dsimp only
           change (if ((ps.map fun pq => dec (z (pkt pq))).Nodup ∧
               oldCap ≤ (ps.map fun pq => dec (z (pkt pq))).length) then _ else none) =
@@ -967,33 +870,23 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
           exact ⟨hcond.1, hcond.2, by rw [slotRead_length eS dec ω hps_le]; exact hps_le⟩
     slot_entry := by
       intro ω zs k hk he
-      have ⟨len, hlen, heq⟩ : ∃ len, len ≤ newCap ∧ slotRead eS dec ω len = zs := by
-        have he' := he
-        dsimp only at he'
-        cases hL : left.evalSlot (ω ∘ eL) with
-        | none => rw [hL] at he'; cases he'
-        | some xs =>
-          cases hR : right.evalSlot (ω ∘ eR) with
-          | none => rw [hL, hR] at he'; cases he'
-          | some ys =>
-            rw [hL, hR] at he'
-            dsimp only at he'
-            split_ifs at he' with hcond
-            exact ⟨((disc agree xs ys (stopStep xs ys)).take newCap).length,
-              List.length_take_le _ _, Option.some.inj he'⟩
-      exact slotRead_entry_of_eq eS dec ω hlen heq k hk _
+      have he' := he; dsimp only at he'
+      cases hL : left.evalSlot (ω ∘ eL) with
+      | none => rw [hL] at he'; cases he'
+      | some xs =>
+        cases hR : right.evalSlot (ω ∘ eR) with
+        | none => rw [hL, hR] at he'; cases he'
+        | some ys =>
+          rw [hL, hR] at he'; dsimp only at he'; split_ifs at he'
+          exact slotRead_entry_of_eq eS dec ω (List.length_take_le _ _)
+            (Option.some.inj he') k hk _
     oldShort := fun ω =>
       (∃ xs ys, left.evalSlot (ω ∘ eL) = some xs ∧ right.evalSlot (ω ∘ eR) = some ys ∧
         ((disc agree xs ys (stopStep xs ys)).take newCap).length < oldCap) ∨
       left.oldShort (ω ∘ eL) ∨ right.oldShort (ω ∘ eR)
     repPairs := (mapPairs eL left.repPairs ∪ mapPairs eR right.repPairs) ∪ orderedSlotPairs eS
-    rep_sep := by
-      intro p hp
-      rcases mem_union.mp hp with h12 | h3
-      · rcases mem_union.mp h12 with h1 | h2
-        · exact mapPairs_sep eL left.rep_sep p h1
-        · exact mapPairs_sep eR right.rep_sep p h2
-      · exact orderedSlotPairs_sep eS p h3
+    rep_sep := union_sep (union_sep (mapPairs_sep eL left.rep_sep) (mapPairs_sep eR right.rep_sep))
+      (orderedSlotPairs_sep eS)
     fail_cover := by
       intro ω hnone
       dsimp only at hnone
@@ -1049,6 +942,45 @@ theorem joinNode_mod_one_no_oldShort [DecidableEq V]
   · exact hL_clear _ hLo
   · exact hR_clear _ hRo
 
+private theorem prefixSlots_disjoint {m T_amb newCap : ℕ}
+    (left right : TreeModel Q V) (hmL : m ≤ left.newCap) (hmR : m ≤ right.newCap)
+    (emb : Fin ((left.T + right.T) + newCap) ↪ Fin T_amb) :
+    Disjoint
+      (univ.map (left.prefixSlots hmL (((embAddLeft left.T right.T).trans
+        (embAddLeft (left.T + right.T) newCap)).trans emb)))
+      (univ.map (right.prefixSlots hmR (((embAddRight left.T right.T).trans
+        (embAddLeft (left.T + right.T) newCap)).trans emb))) := by
+  rw [Finset.disjoint_left]
+  intro x hxL hxR
+  obtain ⟨i, _, rfl⟩ := mem_map.mp hxL
+  obtain ⟨j, _, heq⟩ := mem_map.mp hxR
+  exact embAdd_disjoint left.T right.T _ _
+    ((embAddLeft (left.T + right.T) newCap |>.trans emb).injective heq).symm
+
+private theorem joinNode_here_join {T_amb b m n_out newCap : ℕ} (hb : b ≤ 256)
+    (agree : V → V → Bool) (left right : TreeModel Q V)
+    (hmL : m ≤ left.newCap) (hmR : m ≤ right.newCap)
+    (hagree : ∀ a1 a2 : Ans,
+      agree (left.outDec a1) (right.outDec a2) = decide (lowBits b a1 = lowBits b a2))
+    (emb : Fin ((left.T + right.T) + newCap) ↪ Fin T_amb) :
+    Join (fun ω : Fin T_amb → Ans =>
+      ∃ xs ys,
+        left.evalSlot ((ω ∘ emb) ∘ ((embAddLeft left.T right.T).trans
+          (embAddLeft (left.T + right.T) newCap))) = some xs ∧
+        right.evalSlot ((ω ∘ emb) ∘ ((embAddRight left.T right.T).trans
+          (embAddLeft (left.T + right.T) newCap))) = some ys ∧
+        m ≤ xs.length ∧ m ≤ ys.length ∧
+        ((disc agree xs ys (stopStep xs ys)).take newCap).length < n_out) b m n_out := by
+  refine slot_join hb _ _ (prefixSlots_disjoint left right hmL hmR emb) (by simp) (by simp) ?_
+  rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
+  have hcnt := disc_length_eq_cntS agree (lowBits b) left.outDec right.outDec hagree _ _ ω xs ys
+    hxs_len hys_len
+    (fun k hk => left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL)
+    (fun k hk => right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR)
+  have hpre := (disc_prefix agree xs ys (two_mul_le_stopStep xs ys hxs_len hys_len)).length_le
+  rw [List.length_take] at hlt
+  omega
+
 /-- Inductive `Orders.Owner` step for a power-of-two `joinNode` (`oldShort` shortage certificate). -/
 theorem joinNode_oldShort_owner [DecidableEq V] {T_amb b m : ℕ} (hb : b ≤ 256)
     (agree : V → V → Bool)
@@ -1072,37 +1004,13 @@ theorem joinNode_oldShort_owner [DecidableEq V] {T_amb b m : ℕ} (hb : b ≤ 25
         (embAddLeft (left.T + right.T) newCap) |>.trans emb)))) :
     Owner oldCap ((b, m) :: xs_prof) (fun ω =>
       (joinNode agree oldCap newCap hold_new left right hdisjLR pkt hdisjPkt dec hlow119).oldShort
-        (ω ∘ emb)) := by
-  let T_LR := left.T + right.T
-  let eL := (embAddLeft left.T right.T).trans (embAddLeft T_LR newCap)
-  let eR := (embAddRight left.T right.T).trans (embAddLeft T_LR newCap)
-  have hmL : m ≤ left.newCap := hL_old.trans left.old_le_new
-  have hmR : m ≤ right.newCap := hR_old.trans right.old_le_new
-  let sL : Fin m ↪ Fin T_amb := left.prefixSlots hmL (eL.trans emb)
-  let sR : Fin m ↪ Fin T_amb := right.prefixSlots hmR (eR.trans emb)
-  have hdisj_sLR : Disjoint (univ.map sL) (univ.map sR) := by
-    rw [Finset.disjoint_left]
-    intro x hxL hxR
-    obtain ⟨i, _, rfl⟩ := mem_map.mp hxL
-    obtain ⟨j, _, heq⟩ := mem_map.mp hxR
-    have hinj := (embAddLeft T_LR newCap |>.trans emb).injective heq
-    exact embAdd_disjoint left.T right.T _ _ hinj.symm
-  let here : (Fin T_amb → Ans) → Prop := fun ω =>
-    ∃ xs ys, left.evalSlot ((ω ∘ emb) ∘ eL) = some xs ∧
-      right.evalSlot ((ω ∘ emb) ∘ eR) = some ys ∧
-      ((disc agree xs ys (stopStep xs ys)).take newCap).length < oldCap
-  refine Owner.node (here := here) (fun _ h => h) ?_ oL oR
-  refine slot_join hb (univ.map sL) (univ.map sR) hdisj_sLR (by simp) (by simp) ?_
-  rintro ω ⟨xs, ys, hL, hR, hlt⟩
-  have hxs_len : m ≤ xs.length := hL_old.trans (left.slot_spec _ xs hL).2.1
-  have hys_len : m ≤ ys.length := hR_old.trans (right.slot_spec _ ys hR).2.1
-  have hcnt := disc_length_eq_cntS agree (lowBits b) left.outDec right.outDec hagree sL sR ω xs ys
-    hxs_len hys_len
-    (fun k hk => left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL)
-    (fun k hk => right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR)
-  have hpre := (disc_prefix agree xs ys (two_mul_le_stopStep xs ys hxs_len hys_len)).length_le
-  rw [List.length_take] at hlt
-  omega
+        (ω ∘ emb)) :=
+  Owner.node
+    (fun _ h => h.imp_left fun ⟨xs, ys, hL, hR, hlt⟩ =>
+      ⟨xs, ys, hL, hR, hL_old.trans (left.slot_spec _ xs hL).2.1,
+        hR_old.trans (right.slot_spec _ ys hR).2.1, hlt⟩)
+    (joinNode_here_join hb agree left right (hL_old.trans left.old_le_new)
+      (hR_old.trans right.old_le_new) hagree emb) oL oR
 
 /-- Enlarged-shortage `Orders.Owner` step on `(evalSlot = some zs ∧ zs.length < n_out)` for
 Owner changed levels (`extraOwner u`) and HT0 changed non-root levels (`extraHT`). -/
@@ -1129,53 +1037,24 @@ theorem joinNode_extraShort_owner [DecidableEq V] {T_amb b m n_out : ℕ} (hb : 
     Owner n_out ((b, m) :: xs_prof) (fun ω => ∃ zs,
       (joinNode agree oldCap newCap hold_new left right hdisjLR pkt hdisjPkt dec hlow119).evalSlot
         (ω ∘ emb) = some zs ∧ zs.length < n_out) := by
-  let T_LR := left.T + right.T
-  let eL := (embAddLeft left.T right.T).trans (embAddLeft T_LR newCap)
-  let eR := (embAddRight left.T right.T).trans (embAddLeft T_LR newCap)
-  let sL : Fin m ↪ Fin T_amb := left.prefixSlots hL_new (eL.trans emb)
-  let sR : Fin m ↪ Fin T_amb := right.prefixSlots hR_new (eR.trans emb)
-  have hdisj_sLR : Disjoint (univ.map sL) (univ.map sR) := by
-    rw [Finset.disjoint_left]
-    intro x hxL hxR
-    obtain ⟨i, _, rfl⟩ := mem_map.mp hxL
-    obtain ⟨j, _, heq⟩ := mem_map.mp hxR
-    have hinj := (embAddLeft T_LR newCap |>.trans emb).injective heq
-    exact embAdd_disjoint left.T right.T _ _ hinj.symm
-  let here : (Fin T_amb → Ans) → Prop := fun ω =>
-    ∃ xs ys, left.evalSlot ((ω ∘ emb) ∘ eL) = some xs ∧
-      right.evalSlot ((ω ∘ emb) ∘ eR) = some ys ∧
-      m ≤ xs.length ∧ m ≤ ys.length ∧
-      ((disc agree xs ys (stopStep xs ys)).take newCap).length < n_out
-  refine Owner.node (here := here) ?_ ?_ oL oR
-  · rintro ω ⟨zs, hev, hlt⟩
-    dsimp only [joinNode] at hev
-    cases hL : left.evalSlot ((ω ∘ emb) ∘ eL) with
-    | none => rw [hL] at hev; cases hev
-    | some xs =>
-      cases hR : right.evalSlot ((ω ∘ emb) ∘ eR) with
-      | none => rw [hL, hR] at hev; cases hev
-      | some ys =>
-        rw [hL, hR] at hev
-        dsimp only at hev
-        split_ifs at hev with hcond
-        cases hev
-        have hps_le : ((disc agree xs ys (stopStep xs ys)).take newCap).length ≤ newCap :=
-          List.length_take_le _ _
-        rw [slotRead_length _ _ _ hps_le] at hlt
-        by_cases hx : xs.length < m
-        · exact Or.inr (Or.inl ⟨xs, hL, hx⟩)
-        · by_cases hy : ys.length < m
-          · exact Or.inr (Or.inr ⟨ys, hR, hy⟩)
-          · exact Or.inl ⟨xs, ys, hL, hR, Nat.le_of_not_lt hx, Nat.le_of_not_lt hy, hlt⟩
-  · refine slot_join hb (univ.map sL) (univ.map sR) hdisj_sLR (by simp) (by simp) ?_
-    rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
-    have hcnt := disc_length_eq_cntS agree (lowBits b) left.outDec right.outDec hagree sL sR ω xs ys
-      hxs_len hys_len
-      (fun k hk => left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL)
-      (fun k hk => right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR)
-    have hpre := (disc_prefix agree xs ys (two_mul_le_stopStep xs ys hxs_len hys_len)).length_le
-    rw [List.length_take] at hlt
-    omega
+  refine Owner.node ?_ (joinNode_here_join hb agree left right hL_new hR_new hagree emb) oL oR
+  let eL := (embAddLeft left.T right.T).trans (embAddLeft (left.T + right.T) newCap)
+  let eR := (embAddRight left.T right.T).trans (embAddLeft (left.T + right.T) newCap)
+  rintro ω ⟨zs, hev, hlt⟩
+  dsimp only [joinNode] at hev
+  cases hL : left.evalSlot ((ω ∘ emb) ∘ eL) with
+  | none => rw [hL] at hev; cases hev
+  | some xs =>
+    cases hR : right.evalSlot ((ω ∘ emb) ∘ eR) with
+    | none => rw [hL, hR] at hev; cases hev
+    | some ys =>
+      rw [hL, hR] at hev; dsimp only at hev; split_ifs at hev; cases hev
+      rw [slotRead_length _ _ _ (List.length_take_le _ _)] at hlt
+      by_cases hx : xs.length < m
+      · exact Or.inr (Or.inl ⟨xs, hL, hx⟩)
+      · by_cases hy : ys.length < m
+        · exact Or.inr (Or.inr ⟨ys, hR, hy⟩)
+        · exact Or.inl ⟨xs, ys, hL, hR, Nat.le_of_not_lt hx, Nat.le_of_not_lt hy, hlt⟩
 
 /-- Unchanged subtree base case for `extraOwner` / `extraHT`: any node with `oldCap = newCap`
 cannot satisfy `evalSlot = some zs ∧ zs.length < oldCap`. -/
@@ -1197,17 +1076,9 @@ def joinNodeFixedSite {T_amb : ℕ} (k : Fin 3) (d : Fin 8)
   let T_LR := left.T + right.T
   let eL := (embAddLeft left.T right.T).trans (embAddLeft T_LR newCap)
   let eR := (embAddRight left.T right.T).trans (embAddLeft T_LR newCap)
-  let sL := left.prefixSlots (hL_old.trans left.old_le_new) (eL.trans emb)
-  let sR := right.prefixSlots (hR_old.trans right.old_le_new) (eR.trans emb)
-  { left := univ.map sL
-    right := univ.map sR
-    disjoint := by
-      rw [Finset.disjoint_left]
-      intro x hxL hxR
-      obtain ⟨i, _, rfl⟩ := mem_map.mp hxL
-      obtain ⟨j, _, heq⟩ := mem_map.mp hxR
-      have hinj := (embAddLeft T_LR newCap |>.trans emb).injective heq
-      exact embAdd_disjoint left.T right.T _ _ hinj.symm
+  { left := univ.map (left.prefixSlots (hL_old.trans left.old_le_new) (eL.trans emb))
+    right := univ.map (right.prefixSlots (hR_old.trans right.old_le_new) (eR.trans emb))
+    disjoint := prefixSlots_disjoint left right _ _ emb
     left_size := by simp
     right_size := by simp }
 
@@ -1332,10 +1203,10 @@ def rawSlot (ω : Fin M.T → Ans) : Option (List Label × List Label) :=
   | some xs, some ys => some (xs.map M.toLabel, ys.map M.toLabel)
   | _, _ => none
 
-theorem rawPhys_none_left (z : Q → Ans) (hL : M.left.evalPhys z = none) :
+private theorem rawPhys_none_left (z : Q → Ans) (hL : M.left.evalPhys z = none) :
     M.rawPhys z = none := by unfold rawPhys; rw [hL]
 
-theorem rawPhys_none_right (z : Q → Ans) (xs : List V)
+private theorem rawPhys_none_right (z : Q → Ans) (xs : List V)
     (hL : M.left.evalPhys z = some xs) (hR : M.right.evalPhys z = none) :
     M.rawPhys z = none := by unfold rawPhys; rw [hL, hR]
 
@@ -1382,7 +1253,7 @@ theorem raw_coupled_eq (z : Q → Ans) (ω : Fin M.T → Ans)
 
 /-- Concrete nondraw `Orders.Root` realization with stopped lazy half-step truncation
 `stopStep L R = min (2 * L.length) (2 * R.length + 1)`. -/
-def rootFromRaw (i : Fin 4) : Option (List Label × List Label) → Root
+private def rootFromRaw (i : Fin 4) : Option (List Label × List Label) → Root
   | none => ⟨[], [], rootAgree i⟩
   | some (L, R) =>
     let s := stopStep L R
@@ -1416,40 +1287,6 @@ private theorem not_good_rootFromRaw_none (j : Fin 4) :
   have := hg.2.2
   rw [h0] at this
   exact Nat.not_le_of_gt (offers_pos j) this
-
-/-- Unconditional `Nodup` of `left`, `right`, and `order i` for every `z : Q → Ans`. -/
-theorem rootOf_nodup [DecidableEq Q] (z : Q → Ans) :
-    (M.rootOf z).left.Nodup ∧ (M.rootOf z).right.Nodup ∧ ((M.rootOf z).order i).Nodup := by
-  cases hL : M.left.evalPhys z with
-  | none =>
-    unfold rootOf
-    rw [M.rawPhys_none_left z hL]
-    dsimp only [rootFromRaw]
-    refine ⟨List.nodup_nil, List.nodup_nil, ?_⟩
-    exact ((disc_nodup _ _ _ List.nodup_nil List.nodup_nil _).map pack_injective).sublist
-      (List.take_sublist _ _)
-  | some xs =>
-    cases hR : M.right.evalPhys z with
-    | none =>
-      unfold rootOf
-      rw [M.rawPhys_none_right z xs hL hR]
-      dsimp only [rootFromRaw]
-      refine ⟨List.nodup_nil, List.nodup_nil, ?_⟩
-      exact ((disc_nodup _ _ _ List.nodup_nil List.nodup_nil _).map pack_injective).sublist
-        (List.take_sublist _ _)
-    | some ys =>
-      unfold rootOf
-      rw [M.rawPhys_some z xs ys hL hR]
-      dsimp only [rootFromRaw]
-      let L := xs.map M.toLabel
-      let R := ys.map M.toLabel
-      let s := stopStep L R
-      have hndL : (L.take ((s + 1) / 2)).Nodup :=
-        ((M.left.phys_spec z xs hL).1.map M.toLabel.injective).sublist (List.take_sublist _ _)
-      have hndR : (R.take (s / 2)).Nodup :=
-        ((M.right.phys_spec z ys hR).1.map M.toLabel.injective).sublist (List.take_sublist _ _)
-      exact ⟨hndL, hndR, ((disc_nodup _ _ _ hndL hndR _).map pack_injective).sublist
-        (List.take_sublist _ _)⟩
 
 /-- `(M.rootOf z).Good i` strictly implies both subtrees succeeded with zero intermediate twins
 and met all old capacities (`oldWidth i.val ≤ xs.length, ys.length`). -/
@@ -1508,11 +1345,8 @@ def childSlots : Fin 2 → (Fin (rowChildCap i.val) ↪ Fin M.T)
 def allRepPairs : Finset (Fin M.T × Fin M.T) :=
   mapPairs M.eL M.left.repPairs ∪ mapPairs M.eR M.right.repPairs
 
-theorem allRepPairs_sep : ∀ p ∈ M.allRepPairs, p.1 ≠ p.2 := by
-  intro p hp
-  rcases mem_union.mp hp with hL | hR
-  · exact mapPairs_sep M.eL M.left.rep_sep p hL
-  · exact mapPairs_sep M.eR M.right.rep_sep p hR
+theorem allRepPairs_sep : ∀ p ∈ M.allRepPairs, p.1 ≠ p.2 :=
+  union_sep (mapPairs_sep M.eL M.left.rep_sep) (mapPairs_sep M.eR M.right.rep_sep)
 
 private theorem list_filter_le_slot_card {c : ℕ}
     (dec : Ans → V) (slot : Fin c ↪ Fin M.T) (ω : Fin M.T → Ans)
@@ -1573,25 +1407,23 @@ theorem ovf_transfer (z : Q → Ans) (ω : Fin M.T → Ans)
       unfold ovfSlot at hovf_slot
       rw [M.rawSlot_some ω xs ys hL hR] at hovf_slot
       dsimp only [ovfFromRaw] at hovf_slot
+      have side {b : ℕ} (s : Fin 2) (dec : Ans → V) (zs : List V)
+          (hlen : zs.length ≤ rowChildCap i.val)
+          (hent : ∀ k (hk : k < zs.length), zs[k] = dec (ω (M.childSlots s ⟨k, lt_of_lt_of_le hk hlen⟩)))
+          (hmod : ∀ a, (M.toLabel (dec a)).val % 2 ^ 120 % rowMod i.val = label120 (rowMod i.val) a) :
+          ((zs.map M.toLabel).filter (fun x => x.val % 2 ^ 120 % rowMod i.val = b)).length ≤
+            #{t : Fin (rowChildCap i.val) | label120 (rowMod i.val) (ω (M.childSlots s t)) = b} :=
+        M.list_filter_le_slot_card dec (M.childSlots s) ω zs hlen hent
+          (fun x => x.val % 2 ^ 120 % rowMod i.val = b)
+          (fun a => label120 (rowMod i.val) a = b)
+          (fun a ha => by rw [← hmod a]; exact ha)
       rcases hovf_slot with ⟨b, hb_lt, h257⟩ | ⟨b, hb_lt, h257⟩
-      · refine ⟨⟨0, by decide⟩, ⟨b, hb_lt⟩, h257.trans ?_⟩
-        have hlen : xs.length ≤ rowChildCap i.val := by
-          rw [rowChildCap_eq_width, ← M.left_new]
-          exact (M.left.slot_spec _ xs hL).2.2
-        exact M.list_filter_le_slot_card M.left.outDec (M.childSlots ⟨0, by decide⟩) ω xs hlen
-          (fun k hk => M.left.slot_entry (ω ∘ M.eL) xs k hk hL)
-          (fun x => x.val % 2 ^ 120 % rowMod i.val = b)
-          (fun a => label120 (rowMod i.val) a = b)
-          (fun a ha => by rw [← M.label_mod_left a]; exact ha)
-      · refine ⟨⟨1, by decide⟩, ⟨b, hb_lt⟩, h257.trans ?_⟩
-        have hlen : ys.length ≤ rowChildCap i.val := by
-          rw [rowChildCap_eq_width, ← M.right_new]
-          exact (M.right.slot_spec _ ys hR).2.2
-        exact M.list_filter_le_slot_card M.right.outDec (M.childSlots ⟨1, by decide⟩) ω ys hlen
-          (fun k hk => M.right.slot_entry (ω ∘ M.eR) ys k hk hR)
-          (fun x => x.val % 2 ^ 120 % rowMod i.val = b)
-          (fun a => label120 (rowMod i.val) a = b)
-          (fun a ha => by rw [← M.label_mod_right a]; exact ha)
+      · exact ⟨⟨0, by decide⟩, ⟨b, hb_lt⟩, h257.trans (side ⟨0, by decide⟩ M.left.outDec xs
+          (by rw [rowChildCap_eq_width, ← M.left_new]; exact (M.left.slot_spec _ xs hL).2.2)
+          (fun k hk => M.left.slot_entry (ω ∘ M.eL) xs k hk hL) M.label_mod_left)⟩
+      · exact ⟨⟨1, by decide⟩, ⟨b, hb_lt⟩, h257.trans (side ⟨1, by decide⟩ M.right.outDec ys
+          (by rw [rowChildCap_eq_width, ← M.right_new]; exact (M.right.slot_spec _ ys hR).2.2)
+          (fun k hk => M.right.slot_entry (ω ∘ M.eR) ys k hk hR) M.label_mod_right)⟩
 
 /-- Slot old-shortage event at the root of `M`: either a subtree had an old shortage, or both
 subtrees succeeded and the old `oldWidth × oldWidth` square had `< (data i.val).offers` matches. -/
@@ -1652,6 +1484,12 @@ theorem old_transfer (z : Q → Ans) (ω : Fin M.T → Ans)
         exact Nat.le_of_not_lt hge
       exact Or.inl (Or.inl ⟨xs, ys, hL, hR, hlt⟩)
 
+private theorem childPrefix_disjoint {m : ℕ} (hmL : m ≤ M.left.newCap) (hmR : m ≤ M.right.newCap) :
+    Disjoint (univ.map (M.left.prefixSlots hmL M.eL)) (univ.map (M.right.prefixSlots hmR M.eR)) := by
+  rw [Finset.disjoint_left]; intro x hxL hxR
+  obtain ⟨a, _, rfl⟩ := mem_map.mp hxL; obtain ⟨b, _, heq⟩ := mem_map.mp hxR
+  exact embAdd_disjoint M.left.T M.right.T _ _ heq.symm
+
 /-- Old-prefix root slot embeddings `Fin (oldWidth i.val) ↪ Fin M.T`. -/
 def oldLeftSlots : Fin (oldWidth i.val) ↪ Fin M.T :=
   M.left.prefixSlots (by rw [← M.left_old]; exact M.left.old_le_new) M.eL
@@ -1659,32 +1497,20 @@ def oldLeftSlots : Fin (oldWidth i.val) ↪ Fin M.T :=
 def oldRightSlots : Fin (oldWidth i.val) ↪ Fin M.T :=
   M.right.prefixSlots (by rw [← M.right_old]; exact M.right.old_le_new) M.eR
 
-theorem oldSlots_disjoint : Disjoint (univ.map M.oldLeftSlots) (univ.map M.oldRightSlots) := by
-  rw [Finset.disjoint_left]
-  intro x hxL hxR
-  obtain ⟨a, _, rfl⟩ := mem_map.mp hxL
-  obtain ⟨b, _, heq⟩ := mem_map.mp hxR
-  exact embAdd_disjoint M.left.T M.right.T _ _ heq.symm
+theorem oldSlots_disjoint : Disjoint (univ.map M.oldLeftSlots) (univ.map M.oldRightSlots) :=
+  M.childPrefix_disjoint _ _
 
 /-- Enlarged root slot embeddings `Fin (width i.val) ↪ Fin M.T`. -/
-def newLeftSlots : Fin (width i.val) ↪ Fin M.T :=
+private def newLeftSlots : Fin (width i.val) ↪ Fin M.T :=
   M.left.prefixSlots (by rw [M.left_new]) M.eL
 
-def newRightSlots : Fin (width i.val) ↪ Fin M.T :=
+private def newRightSlots : Fin (width i.val) ↪ Fin M.T :=
   M.right.prefixSlots (by rw [M.right_new]) M.eR
 
-theorem newSlots_disjoint : Disjoint (univ.map M.newLeftSlots) (univ.map M.newRightSlots) := by
-  rw [Finset.disjoint_left]
-  intro x hxL hxR
-  obtain ⟨a, _, rfl⟩ := mem_map.mp hxL
-  obtain ⟨b, _, heq⟩ := mem_map.mp hxR
-  exact embAdd_disjoint M.left.T M.right.T _ _ heq.symm
+private theorem newSlots_disjoint : Disjoint (univ.map M.newLeftSlots) (univ.map M.newRightSlots) :=
+  M.childPrefix_disjoint _ _
 
-/-- Enlarged-shortage decomposition on `Fin M.T → Ans`: when `(M.rootOf z).Good i` holds and
-`((M.rootOf z).order i).length < Ncap i.val`, either `left` produced `< width i.val` items, or
-`right` produced `< width i.val` items, or both produced `width i.val` items and the full
-`width × width` root join had `< Ncap i.val` matches. -/
-theorem extra_transfer (z : Q → Ans) (ω : Fin M.T → Ans)
+private theorem extra_transfer (z : Q → Ans) (ω : Fin M.T → Ans)
     (hfr : ∀ t q, FreshAt M.ask t ω q → ω t = z q)
     (hex : (M.rootOf z).Good i ∧ ¬ M.ovfOf z ∧ ((M.rootOf z).order i).length < Ncap i.val) :
     (∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ M.right.evalSlot (ω ∘ M.eR) = some ys ∧
@@ -1762,55 +1588,40 @@ theorem capEvents_owner [Fintype Q] [DecidableEq Q]
       exact Nat.mod_mod_of_dvd x.toNat (by decide : 128 ∣ 2 ^ 120)
     rw [h7 a, h7 b]
     simp [Fin.ext_iff]
-  have hold_owner : Owner 722181 (profile u) M.rootOldShortSlot := by
-    rw [hprof_eq]
-    refine Owner.node (fun _ h => h) ?_ oL_old oR_old
-    refine slot_join (by decide : 7 ≤ 256) (univ.map M.oldLeftSlots) (univ.map M.oldRightSlots)
-      M.oldSlots_disjoint (by rw [card_map, card_fin]; decide)
-      (by rw [card_map, card_fin]; decide) ?_
-    rintro ω ⟨xs, ys, hL, hR, hlt⟩
-    have hxs_len : oldWidth (0 : Fin 4).val ≤ xs.length :=
-      M.left_old ▸ (M.left.slot_spec _ xs hL).2.1
-    have hys_len : oldWidth (0 : Fin 4).val ≤ ys.length :=
-      M.right_old ▸ (M.right.slot_spec _ ys hR).2.1
-    have hcnt := disc_length_eq_cntS (rootAgree 0) (lowBits 7)
-      (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
-      hagree7 M.oldLeftSlots M.oldRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
-      (by simpa using hxs_len) (by simpa using hys_len)
-      (fun k hk => by
-        rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
-      (fun k hk => by
-        rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
-    rw [← hcnt]
-    exact hlt
-  let X_slot : (Fin M.T → Ans) → Prop := fun ω =>
-    (∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ M.right.evalSlot (ω ∘ M.eR) = some ys ∧
-      width (0 : Fin 4).val ≤ xs.length ∧ width (0 : Fin 4).val ≤ ys.length ∧
-      (disc (rootAgree 0) (xs.map M.toLabel) (ys.map M.toLabel) (2 * width (0 : Fin 4).val)).length <
-        Ncap 0) ∨
-    (∃ xs, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ xs.length < 12250) ∨
-    (∃ ys, M.right.evalSlot (ω ∘ M.eR) = some ys ∧ ys.length < 12250)
-  have hextra_owner : Owner 1150000 (extraOwner u) X_slot := by
-    rw [hextra_eq]
-    refine Owner.node (fun _ h => h) ?_ oL_ext oR_ext
-    refine slot_join (by decide : 7 ≤ 256) (univ.map M.newLeftSlots) (univ.map M.newRightSlots)
-      M.newSlots_disjoint (by rw [card_map, card_fin]; decide)
-      (by rw [card_map, card_fin]; decide) ?_
+  have rootJoin {m n : ℕ} (hmL : m ≤ M.left.newCap) (hmR : m ≤ M.right.newCap) :
+      Join (fun ω : Fin M.T → Ans =>
+        ∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ M.right.evalSlot (ω ∘ M.eR) = some ys ∧
+          m ≤ xs.length ∧ m ≤ ys.length ∧
+          (disc (rootAgree 0) (xs.map M.toLabel) (ys.map M.toLabel) (2 * m)).length < n) 7 m n := by
+    refine slot_join (by decide : 7 ≤ 256)
+      (univ.map (M.left.prefixSlots hmL M.eL)) (univ.map (M.right.prefixSlots hmR M.eR))
+      (M.childPrefix_disjoint hmL hmR) (by simp) (by simp) ?_
     rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
     have hcnt := disc_length_eq_cntS (rootAgree 0) (lowBits 7)
       (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
-      hagree7 M.newLeftSlots M.newRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
+      hagree7 (M.left.prefixSlots hmL M.eL) (M.right.prefixSlots hmR M.eR)
+      ω (xs.map M.toLabel) (ys.map M.toLabel)
       (by simpa using hxs_len) (by simpa using hys_len)
-      (fun k hk => by
-        rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
-      (fun k hk => by
-        rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
-    rw [← hcnt]
-    exact hlt
-  have hrep : RepeatsCap 40
-      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
-    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
-  exact owner_coupled_capEvents M.causal hu hold_owner hrep hextra_owner M.childSlots
+      (fun k hk => by rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
+      (fun k hk => by rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
+    rwa [← hcnt]
+  have hold_owner : Owner 722181 (profile u) M.rootOldShortSlot := by
+    rw [hprof_eq]
+    exact Owner.node
+      (fun _ h => h.imp_left fun ⟨xs, ys, hL, hR, hlt⟩ =>
+        ⟨xs, ys, hL, hR, M.left_old ▸ (M.left.slot_spec _ xs hL).2.1,
+          M.right_old ▸ (M.right.slot_spec _ ys hR).2.1, hlt⟩)
+      (rootJoin (m := 9667) (n := 722181)
+        (by rw [← M.left_old]; exact M.left.old_le_new)
+        (by rw [← M.right_old]; exact M.right.old_le_new)) oL_old oR_old
+  have hextra_owner : Owner 1150000 (extraOwner u) _ := by
+    rw [hextra_eq]
+    exact Owner.node (fun _ h => h)
+      (rootJoin (m := 12250) (n := 1150000)
+        (by rw [M.left_new]; decide) (by rw [M.right_new]; decide)) oL_ext oR_ext
+  exact owner_coupled_capEvents M.causal hu hold_owner
+    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
+    hextra_owner M.childSlots
     M.old_transfer M.ovf_transfer (fun z ω hfr hex => M.extra_transfer z ω hfr hex)
 
 /-- Concrete `CapEvents 1 M.rootOf M.ovfOf` for HT0. -/
@@ -1823,40 +1634,22 @@ theorem capEvents_ht0 [Fintype Q] [DecidableEq Q]
     (oR_ext : Owner 11800 extraHT
       (fun ω => ∃ ys, M.right.evalSlot (ω ∘ M.eR) = some ys ∧ ys.length < 11800)) :
     CapEvents 1 M.rootOf M.ovfOf := by
-  have hrep : RepeatsCap 34
-      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
-    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
-  let here_slot : (Fin M.T → Ans) → Prop := fun ω =>
-    ∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ M.right.evalSlot (ω ∘ M.eR) = some ys ∧
-      width (1 : Fin 4).val ≤ xs.length ∧ width (1 : Fin 4).val ≤ ys.length ∧
-      (disc (rootAgree 1) (xs.map M.toLabel) (ys.map M.toLabel) (2 * width (1 : Fin 4).val)).length <
-        Ncap 1
-  have htop : Projected here_slot
-      (miss124 (N := 2 ^ 120) (univ.map M.newLeftSlots) (univ.map M.newRightSlots)) := by
-    refine slot_miss124 (univ.map M.newLeftSlots) (univ.map M.newRightSlots) ?_
-    rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
-    have hagree124 : ∀ a b : Ans,
-        rootAgree 1 (M.toLabel (M.left.outDec a)) (M.toLabel (M.right.outDec b)) =
-          decide ((lowBits 120 a).val % 124 = (lowBits 120 b).val % 124) := by
-      intro a b
-      unfold rootAgree
-      rw [M.label_mod_left a, M.label_mod_right b]
-      rfl
-    have hcnt := disc_length_eq_cntS (rootAgree 1) (fun a => (lowBits 120 a).val % 124)
-      (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
-      hagree124 M.newLeftSlots M.newRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
-      (by simpa using hxs_len) (by simpa using hys_len)
-      (fun k hk => by
-        rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
-      (fun k hk => by
-        rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
-    rw [hcnt] at hlt
-    simpa only [miss124, cntS, Ncap] using hlt
-  exact ht0_coupled_capEvents M.causal hold_upper hrep
-    M.newSlots_disjoint (by rw [card_map, card_fin]; decide)
-    (by rw [card_map, card_fin]; decide)
-    htop oL_ext oR_ext M.childSlots
+  refine ht0_coupled_capEvents M.causal hold_upper
+    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
+    M.newSlots_disjoint (by rw [card_map, card_fin]; decide) (by rw [card_map, card_fin]; decide)
+    (slot_miss124 (univ.map M.newLeftSlots) (univ.map M.newRightSlots) ?_)
+    oL_ext oR_ext M.childSlots
     M.old_transfer M.ovf_transfer (fun z ω hfr hex => M.extra_transfer z ω hfr hex)
+  rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
+  have hcnt := disc_length_eq_cntS (rootAgree 1) (fun a => (lowBits 120 a).val % 124)
+    (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
+    (fun a b => by unfold rootAgree; rw [M.label_mod_left a, M.label_mod_right b]; rfl)
+    M.newLeftSlots M.newRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
+    (by simpa using hxs_len) (by simpa using hys_len)
+    (fun k hk => by rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
+    (fun k hk => by rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
+  rw [hcnt] at hlt
+  simpa only [miss124, cntS, Ncap] using hlt
 
 /-- Concrete `CapEvents` for unchanged upper rows HT1 (`k = 0`, `i = 2`) and HT2 (`k = 1`, `i = 3`). -/
 theorem capEvents_ht12 [Fintype Q] [DecidableEq Q]
@@ -1864,84 +1657,11 @@ theorem capEvents_ht12 [Fintype Q] [DecidableEq Q]
     (M : RootModel Q V ⟨k.val + 2, by omega⟩)
     (hrep_card : #M.allRepPairs ≤ 2 ^ 33)
     (hold_upper : Upper ⟨k.val + 1, by omega⟩ M.rootOldShortSlot) :
-    CapEvents ⟨k.val + 2, by omega⟩ M.rootOf M.ovfOf := by
-  have hrep : RepeatsCap 33
-      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
-    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
-  exact upper_unchanged_coupled_capEvents k M.causal hold_upper hrep M.childSlots
-    M.old_transfer M.ovf_transfer
-
-/-- Direct `CapLocal` supplier theorem from a `RootModel ((drawSplit h.draw).N) V i` whose
-`CapEvents` have been discharged (`capEvents_owner`, `capEvents_ht0`, or `capEvents_ht12`). -/
-theorem capLocal_of_rootModel {D : Finset Query} {i : Fin 4} {p : Digest.Place} {b c : ℕ}
-    {s : MachineState} {O Out : Type}
-    (h : Header D i p b c) (n : ℕ) (u : D → Ans) (tape : Fin (2 ^ 25) → Ans)
-    (F : Stages O Out) (t : Hash)
-    (M : RootModel ((drawSplit h.draw).N) V i)
-    (events : CapEvents i M.rootOf M.ovfOf)
-    (carry : ((drawSplit h.draw).N → Ans) → Fin (newCT i.val))
-    (sim : ∀ v : R D i.val p → Ans,
-      let z := ((drawSplit h.draw).equiv v).1
-      (M.rootOf z).Good i → ¬ M.ovfOf z → localFailure i p F (oracleAt s n u tape v) t →
-      lost (strictHit (carry z)) (matchOffer (carry z))
-        (fun j => oracleAt s n u tape v (packet i.val b c (payload j)))
-        ((M.rootOf z).order i) 14 = true) :
-    CapLocal h s n u tape F t :=
-  capLocal_of_events h n u tape F t carry M.rootOf M.ovfOf events sim
-
-/-- Direct `CapReached` supplier theorem from a `RootModel ((drawSplit h.draw).N) V i`. -/
-theorem capReached_of_rootModel {D : Finset Query} {i : Fin 4} {p : Digest.Place} {b c : ℕ}
-    {s : MachineState} {O Out : Type} {S : Salt → BitVec 256 → Stages O Out}
-    (h : Header D i p b c) (n : ℕ) (x : RetryPrefix.Env D (2 ^ 25))
-    (a : BitVec 256) (u : D → Ans)
-    (supply :
-      let tape := Function.update x.2 (Refresh.pos (2 ^ 25) n) a
-      let F := fixedStages s S n u a
-      let t := oracleAt (i := i) (p := p) s n u tape (fun _ => 0)
-      Reached i p F t →
-      ∃ (M : RootModel ((drawSplit h.draw).N) V i)
-        (carry : ((drawSplit h.draw).N → Ans) → Fin (newCT i.val)),
-        CapEvents i M.rootOf M.ovfOf ∧
-        ∀ v : R D i.val p → Ans,
-          let z := ((drawSplit h.draw).equiv v).1
-          (M.rootOf z).Good i → ¬ M.ovfOf z → localFailure i p F (oracleAt s n u tape v) t →
-          lost (strictHit (carry z)) (matchOffer (carry z))
-            (fun j => oracleAt s n u tape v (packet i.val b c (payload j)))
-            ((M.rootOf z).order i) 14 = true) :
-    CapReached h s S n x a u := by
-  intro hreach
-  obtain ⟨M, carry, events, sim⟩ := supply hreach
-  exact M.capLocal_of_rootModel h n u _ _ _ events carry sim
+    CapEvents ⟨k.val + 2, by omega⟩ M.rootOf M.ovfOf :=
+  upper_unchanged_coupled_capEvents k M.causal hold_upper
+    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
+    M.childSlots M.old_transfer M.ovf_transfer
 
 end RootModel
-
-#print axioms disc_take_half
-#print axioms disc_length_eq_cntS
-#print axioms disc_mod_one_full
-#print axioms TreeModel.phys_spec
-#print axioms TreeModel.singleTip
-#print axioms TreeModel.doubleTip
-#print axioms TreeModel.unaryStep
-#print axioms TreeModel.joinNode
-#print axioms TreeModel.joinNode_mod_one_no_oldShort
-#print axioms TreeModel.joinNode_oldShort_owner
-#print axioms TreeModel.joinNode_extraShort_owner
-#print axioms TreeModel.unchanged_extraShort_empty
-#print axioms TreeModel.joinNode_fixed_short
-#print axioms RootModel.causal
-#print axioms RootModel.always_fresh
-#print axioms RootModel.raw_coupled_eq
-#print axioms RootModel.rootOf_nodup
-#print axioms RootModel.good_no_twins
-#print axioms RootModel.rootOf_order_eq_stopped
-#print axioms RootModel.ovf_transfer
-#print axioms RootModel.old_transfer
-#print axioms RootModel.extra_transfer
-#print axioms RootModel.capEvents_owner
-#print axioms RootModel.capEvents_ht0
-#print axioms RootModel.capEvents_ht12
-#print axioms RootModel.capLocal_of_rootModel
-#print axioms RootModel.capReached_of_rootModel
-
 end
 end Uniform2752.GiveUp.LogRows.Orders

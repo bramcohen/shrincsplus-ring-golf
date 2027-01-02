@@ -8,324 +8,124 @@ set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 2000000
 set_option Elab.async false
 
-theorem sum1_0_false :
-    (Sums.test poolTable 1 0 false false &&
-     Sums.test poolTable 1 0 false true) = true := by decide +kernel
+private abbrev T (k : Nat) (i : Bool) := (Sums.test poolTable 1 k i false && Sums.test poolTable 1 k i true) = true
+private theorem pT (k : Nat) : T k true := by rw [Bool.and_eq_true]; exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _, Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
 
-theorem sum1_0_true :
-    (Sums.test poolTable 1 0 true false &&
-     Sums.test poolTable 1 0 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_0_false : T 0 false := by decide +kernel
 
-theorem sum1_1_false :
-    (Sums.test poolTable 1 1 false false &&
-     Sums.test poolTable 1 1 false true) = true := by decide +kernel
+theorem sum1_0_true : T 0 true := pT 0
 
-theorem sum1_1_true :
-    (Sums.test poolTable 1 1 true false &&
-     Sums.test poolTable 1 1 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_1_false : T 1 false := by decide +kernel
 
-theorem sum1_2_false :
-    (Sums.test poolTable 1 2 false false &&
-     Sums.test poolTable 1 2 false true) = true := by decide +kernel
+theorem sum1_1_true : T 1 true := pT 1
 
-theorem sum1_2_true :
-    (Sums.test poolTable 1 2 true false &&
-     Sums.test poolTable 1 2 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_2_false : T 2 false := by decide +kernel
 
-theorem sum1_3_false :
-    (Sums.test poolTable 1 3 false false &&
-     Sums.test poolTable 1 3 false true) = true := by decide +kernel
+theorem sum1_2_true : T 2 true := pT 2
 
-theorem sum1_3_true :
-    (Sums.test poolTable 1 3 true false &&
-     Sums.test poolTable 1 3 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_3_false : T 3 false := by decide +kernel
 
-theorem sum1_4_false :
-    (Sums.test poolTable 1 4 false false &&
-     Sums.test poolTable 1 4 false true) = true := by decide +kernel
+theorem sum1_3_true : T 3 true := pT 3
 
-theorem sum1_4_true :
-    (Sums.test poolTable 1 4 true false &&
-     Sums.test poolTable 1 4 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_4_false : T 4 false := by decide +kernel
 
-theorem sum1_5_false :
-    (Sums.test poolTable 1 5 false false &&
-     Sums.test poolTable 1 5 false true) = true := by decide +kernel
+theorem sum1_4_true : T 4 true := pT 4
 
-theorem sum1_5_true :
-    (Sums.test poolTable 1 5 true false &&
-     Sums.test poolTable 1 5 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_5_false : T 5 false := by decide +kernel
 
-theorem sum1_6_false :
-    (Sums.test poolTable 1 6 false false &&
-     Sums.test poolTable 1 6 false true) = true := by decide +kernel
+theorem sum1_5_true : T 5 true := pT 5
 
-theorem sum1_6_true :
-    (Sums.test poolTable 1 6 true false &&
-     Sums.test poolTable 1 6 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_6_false : T 6 false := by decide +kernel
 
-theorem sum1_7_false :
-    (Sums.test poolTable 1 7 false false &&
-     Sums.test poolTable 1 7 false true) = true := by decide +kernel
+theorem sum1_6_true : T 6 true := pT 6
 
-theorem sum1_7_true :
-    (Sums.test poolTable 1 7 true false &&
-     Sums.test poolTable 1 7 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_7_false : T 7 false := by decide +kernel
 
-theorem sum1_8_false :
-    (Sums.test poolTable 1 8 false false &&
-     Sums.test poolTable 1 8 false true) = true := by decide +kernel
+theorem sum1_7_true : T 7 true := pT 7
 
-theorem sum1_8_true :
-    (Sums.test poolTable 1 8 true false &&
-     Sums.test poolTable 1 8 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_8_false : T 8 false := by decide +kernel
 
-theorem sum1_9_false :
-    (Sums.test poolTable 1 9 false false &&
-     Sums.test poolTable 1 9 false true) = true := by decide +kernel
+theorem sum1_8_true : T 8 true := pT 8
 
-theorem sum1_9_true :
-    (Sums.test poolTable 1 9 true false &&
-     Sums.test poolTable 1 9 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_9_false : T 9 false := by decide +kernel
 
-theorem sum1_10_false :
-    (Sums.test poolTable 1 10 false false &&
-     Sums.test poolTable 1 10 false true) = true := by decide +kernel
+theorem sum1_9_true : T 9 true := pT 9
 
-theorem sum1_10_true :
-    (Sums.test poolTable 1 10 true false &&
-     Sums.test poolTable 1 10 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_10_false : T 10 false := by decide +kernel
 
-theorem sum1_11_false :
-    (Sums.test poolTable 1 11 false false &&
-     Sums.test poolTable 1 11 false true) = true := by decide +kernel
+theorem sum1_10_true : T 10 true := pT 10
 
-theorem sum1_11_true :
-    (Sums.test poolTable 1 11 true false &&
-     Sums.test poolTable 1 11 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_11_false : T 11 false := by decide +kernel
 
-theorem sum1_12_false :
-    (Sums.test poolTable 1 12 false false &&
-     Sums.test poolTable 1 12 false true) = true := by decide +kernel
+theorem sum1_11_true : T 11 true := pT 11
 
-theorem sum1_12_true :
-    (Sums.test poolTable 1 12 true false &&
-     Sums.test poolTable 1 12 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_12_false : T 12 false := by decide +kernel
 
-theorem sum1_13_false :
-    (Sums.test poolTable 1 13 false false &&
-     Sums.test poolTable 1 13 false true) = true := by decide +kernel
+theorem sum1_12_true : T 12 true := pT 12
 
-theorem sum1_13_true :
-    (Sums.test poolTable 1 13 true false &&
-     Sums.test poolTable 1 13 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_13_false : T 13 false := by decide +kernel
 
-theorem sum1_14_false :
-    (Sums.test poolTable 1 14 false false &&
-     Sums.test poolTable 1 14 false true) = true := by decide +kernel
+theorem sum1_13_true : T 13 true := pT 13
 
-theorem sum1_14_true :
-    (Sums.test poolTable 1 14 true false &&
-     Sums.test poolTable 1 14 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_14_false : T 14 false := by decide +kernel
 
-theorem sum1_15_false :
-    (Sums.test poolTable 1 15 false false &&
-     Sums.test poolTable 1 15 false true) = true := by decide +kernel
+theorem sum1_14_true : T 14 true := pT 14
 
-theorem sum1_15_true :
-    (Sums.test poolTable 1 15 true false &&
-     Sums.test poolTable 1 15 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_15_false : T 15 false := by decide +kernel
 
-theorem sum1_16_false :
-    (Sums.test poolTable 1 16 false false &&
-     Sums.test poolTable 1 16 false true) = true := by decide +kernel
+theorem sum1_15_true : T 15 true := pT 15
 
-theorem sum1_16_true :
-    (Sums.test poolTable 1 16 true false &&
-     Sums.test poolTable 1 16 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_16_false : T 16 false := by decide +kernel
 
-theorem sum1_17_false :
-    (Sums.test poolTable 1 17 false false &&
-     Sums.test poolTable 1 17 false true) = true := by decide +kernel
+theorem sum1_16_true : T 16 true := pT 16
 
-theorem sum1_17_true :
-    (Sums.test poolTable 1 17 true false &&
-     Sums.test poolTable 1 17 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_17_false : T 17 false := by decide +kernel
 
-theorem sum1_18_false :
-    (Sums.test poolTable 1 18 false false &&
-     Sums.test poolTable 1 18 false true) = true := by decide +kernel
+theorem sum1_17_true : T 17 true := pT 17
 
-theorem sum1_18_true :
-    (Sums.test poolTable 1 18 true false &&
-     Sums.test poolTable 1 18 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_18_false : T 18 false := by decide +kernel
 
-theorem sum1_19_false :
-    (Sums.test poolTable 1 19 false false &&
-     Sums.test poolTable 1 19 false true) = true := by decide +kernel
+theorem sum1_18_true : T 18 true := pT 18
 
-theorem sum1_19_true :
-    (Sums.test poolTable 1 19 true false &&
-     Sums.test poolTable 1 19 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_19_false : T 19 false := by decide +kernel
 
-theorem sum1_20_false :
-    (Sums.test poolTable 1 20 false false &&
-     Sums.test poolTable 1 20 false true) = true := by decide +kernel
+theorem sum1_19_true : T 19 true := pT 19
 
-theorem sum1_20_true :
-    (Sums.test poolTable 1 20 true false &&
-     Sums.test poolTable 1 20 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_20_false : T 20 false := by decide +kernel
 
-theorem sum1_21_false :
-    (Sums.test poolTable 1 21 false false &&
-     Sums.test poolTable 1 21 false true) = true := by decide +kernel
+theorem sum1_20_true : T 20 true := pT 20
 
-theorem sum1_21_true :
-    (Sums.test poolTable 1 21 true false &&
-     Sums.test poolTable 1 21 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_21_false : T 21 false := by decide +kernel
 
-theorem sum1_22_false :
-    (Sums.test poolTable 1 22 false false &&
-     Sums.test poolTable 1 22 false true) = true := by decide +kernel
+theorem sum1_21_true : T 21 true := pT 21
 
-theorem sum1_22_true :
-    (Sums.test poolTable 1 22 true false &&
-     Sums.test poolTable 1 22 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_22_false : T 22 false := by decide +kernel
 
-theorem sum1_23_false :
-    (Sums.test poolTable 1 23 false false &&
-     Sums.test poolTable 1 23 false true) = true := by decide +kernel
+theorem sum1_22_true : T 22 true := pT 22
 
-theorem sum1_23_true :
-    (Sums.test poolTable 1 23 true false &&
-     Sums.test poolTable 1 23 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_23_false : T 23 false := by decide +kernel
 
-theorem sum1_24_false :
-    (Sums.test poolTable 1 24 false false &&
-     Sums.test poolTable 1 24 false true) = true := by decide +kernel
+theorem sum1_23_true : T 23 true := pT 23
 
-theorem sum1_24_true :
-    (Sums.test poolTable 1 24 true false &&
-     Sums.test poolTable 1 24 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_24_false : T 24 false := by decide +kernel
 
-theorem sum1_25_false :
-    (Sums.test poolTable 1 25 false false &&
-     Sums.test poolTable 1 25 false true) = true := by decide +kernel
+theorem sum1_24_true : T 24 true := pT 24
 
-theorem sum1_25_true :
-    (Sums.test poolTable 1 25 true false &&
-     Sums.test poolTable 1 25 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_25_false : T 25 false := by decide +kernel
 
-theorem sum1_26_false :
-    (Sums.test poolTable 1 26 false false &&
-     Sums.test poolTable 1 26 false true) = true := by decide +kernel
+theorem sum1_25_true : T 25 true := pT 25
 
-theorem sum1_26_true :
-    (Sums.test poolTable 1 26 true false &&
-     Sums.test poolTable 1 26 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_26_false : T 26 false := by decide +kernel
 
-theorem sum1_27_false :
-    (Sums.test poolTable 1 27 false false &&
-     Sums.test poolTable 1 27 false true) = true := by decide +kernel
+theorem sum1_26_true : T 26 true := pT 26
 
-theorem sum1_27_true :
-    (Sums.test poolTable 1 27 true false &&
-     Sums.test poolTable 1 27 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_27_false : T 27 false := by decide +kernel
 
-theorem sum1_28_false :
-    (Sums.test poolTable 1 28 false false &&
-     Sums.test poolTable 1 28 false true) = true := by decide +kernel
+theorem sum1_27_true : T 27 true := pT 27
 
-theorem sum1_28_true :
-    (Sums.test poolTable 1 28 true false &&
-     Sums.test poolTable 1 28 true true) = true := by
-  rw [Bool.and_eq_true]
-  exact ⟨Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _,
-    Idle.pooled _ (by decide : 1 ≤ 1 ∧ 1 ≤ 3) _ _⟩
+theorem sum1_28_false : T 28 false := by decide +kernel
+
+theorem sum1_28_true : T 28 true := pT 28
 
 theorem sums1 (d : Nat) (h : d ≤ 28) (i o : Bool) :
     Sums.test poolTable 1 d i o = true := by

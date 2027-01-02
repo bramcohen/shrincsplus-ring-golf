@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHistoryRetry
 
 /-! Retained mark copies in the attached part of the 2,752-byte signer.
@@ -25,31 +26,31 @@ def loop2Code : List (BitVec 32) :=
    0x00923023, 0x00843483, 0x00923423, 0x01043483, 0x00923823, 0x00818193,
    0x01820213, 0x51028293, 0xfff30313, 0xfc0312e3]
 
-abbrev setup1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r3 := (.c 0x42000#64), r4 := (.c 0x70678#64), r5 := (.c 0x810000#64), r6 := (.c 22#64), r7 := (.c 24#64) }, [], []⟩, (.c 0x206c#64), .fuel, 6, 6⟩
+abbrev setup1.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0x42000), r4 := (eC 0x70678), r5 := (eC 0x810000), r6 := (eC 22), r7 := (eC 24) }, [], []⟩, (eC 0x206c), .fuel, 6, 6⟩
 theorem setup1 : (symRun {} setup1Code 0x2054#64 6) = some setup1.res := by rfl
-abbrev loop1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x6) (.c 0xffffffffffffffff#64))
-  let e1 : E := (.ld (.reg .x3))
-  let e2 : E := (.bin .sub (.c 42#64) e1)
-  let e3 : E := (.bin .mul e2 (.reg .x7))
-  let e4 : E := (.bin .add e3 (.reg .x5))
-  let e5 : E := (.bin .add e4 (.c 16#64))
-  let e6 : E := (.ld e5)
-  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 8#64)), r4 := (.bin .add (.reg .x4) (.c 24#64)), r5 := (.bin .add (.reg .x5) (.c 0x408#64)), r6 := e0, r8 := e4, r9 := e6 }, [(⟨(some (.reg .x4)), 16#64⟩, e6), (⟨(some (.reg .x4)), 8#64⟩, (.ld (.bin .add e4 (.c 8#64)))), (⟨(some (.reg .x4)), 0#64⟩, (.ld e4))], [.valid ⟨(some (.reg .x4)), 16#64⟩ 8, .ne ⟨(some e4), 16#64⟩ ⟨(some (.reg .x4)), 0#64⟩, .ne ⟨(some e4), 16#64⟩ ⟨(some (.reg .x4)), 8#64⟩, .valid ⟨(some e4), 16#64⟩ 8, .valid ⟨(some (.reg .x4)), 8#64⟩ 8, .ne ⟨(some e4), 8#64⟩ ⟨(some (.reg .x4)), 0#64⟩, .valid ⟨(some e4), 8#64⟩ 8, .valid ⟨(some (.reg .x4)), 0#64⟩ 8, .valid ⟨(some e4), 0#64⟩ 8, .valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0x206c#64) (.c 0x20ac#64)), .branch, 16, 19⟩
+abbrev loop1.res : Result :=
+  let e0 := (bA (eR .x6) (eC 0xffffffffffffffff))
+  let e1 := (.ld (eR .x3))
+  let e2 := (bS (eC 42) e1)
+  let e3 := (bM e2 (eR .x7))
+  let e4 := (bA e3 (eR .x5))
+  let e5 := (bA e4 (eC 16))
+  let e6 := (.ld e5)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 8)), r4 := (bA (eR .x4) (eC 24)), r5 := (bA (eR .x5) (eC 0x408)), r6 := e0, r8 := e4, r9 := e6 }, [((mA .x4 16), e6), ((mA .x4 8), (.ld (bA e4 (eC 8)))), ((mA .x4 0), (.ld e4))], [.valid (mA .x4 16) 8, .ne ⟨(some e4), 16#64⟩ (mA .x4 0), .ne ⟨(some e4), 16#64⟩ (mA .x4 8), .valid ⟨(some e4), 16#64⟩ 8, .valid (mA .x4 8) 8, .ne ⟨(some e4), 8#64⟩ (mA .x4 0), .valid ⟨(some e4), 8#64⟩ 8, .valid (mA .x4 0) 8, .valid ⟨(some e4), 0#64⟩ 8, .valid (mA .x3 0) 8]⟩, (.ite .ne e0 (eC 0) (eC 0x206c) (eC 0x20ac)), .branch, 16, 19⟩
 theorem loop1 : (symRun { noAlias := true } loop1Code 0x206c#64 16) = some loop1.res := by rfl
-abbrev setup2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r3 := (.c 0x42000#64), r4 := (.c 0x70888#64), r5 := (.c 0x820000#64), r6 := (.c 21#64), r7 := (.c 24#64) }, [], []⟩, (.c 0x1f24#64), .fuel, 6, 6⟩
+abbrev setup2.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0x42000), r4 := (eC 0x70888), r5 := (eC 0x820000), r6 := (eC 21), r7 := (eC 24) }, [], []⟩, (eC 0x1f24), .fuel, 6, 6⟩
 theorem setup2 : (symRun {} setup2Code 0x1f0c#64 6) = some setup2.res := by rfl
-abbrev loop2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x6) (.c 0xffffffffffffffff#64))
-  let e1 : E := (.ld (.reg .x3))
-  let e2 : E := (.bin .sub (.c 53#64) e1)
-  let e3 : E := (.bin .mul e2 (.reg .x7))
-  let e4 : E := (.bin .add e3 (.reg .x5))
-  let e5 : E := (.bin .add e4 (.c 16#64))
-  let e6 : E := (.ld e5)
-  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 8#64)), r4 := (.bin .add (.reg .x4) (.c 24#64)), r5 := (.bin .add (.reg .x5) (.c 0x510#64)), r6 := e0, r8 := e4, r9 := e6 }, [(⟨(some (.reg .x4)), 16#64⟩, e6), (⟨(some (.reg .x4)), 8#64⟩, (.ld (.bin .add e4 (.c 8#64)))), (⟨(some (.reg .x4)), 0#64⟩, (.ld e4))], [.valid ⟨(some (.reg .x4)), 16#64⟩ 8, .ne ⟨(some e4), 16#64⟩ ⟨(some (.reg .x4)), 0#64⟩, .ne ⟨(some e4), 16#64⟩ ⟨(some (.reg .x4)), 8#64⟩, .valid ⟨(some e4), 16#64⟩ 8, .valid ⟨(some (.reg .x4)), 8#64⟩ 8, .ne ⟨(some e4), 8#64⟩ ⟨(some (.reg .x4)), 0#64⟩, .valid ⟨(some e4), 8#64⟩ 8, .valid ⟨(some (.reg .x4)), 0#64⟩ 8, .valid ⟨(some e4), 0#64⟩ 8, .valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0x1f24#64) (.c 0x1f64#64)), .branch, 16, 19⟩
+abbrev loop2.res : Result :=
+  let e0 := (bA (eR .x6) (eC 0xffffffffffffffff))
+  let e1 := (.ld (eR .x3))
+  let e2 := (bS (eC 53) e1)
+  let e3 := (bM e2 (eR .x7))
+  let e4 := (bA e3 (eR .x5))
+  let e5 := (bA e4 (eC 16))
+  let e6 := (.ld e5)
+  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 8)), r4 := (bA (eR .x4) (eC 24)), r5 := (bA (eR .x5) (eC 0x510)), r6 := e0, r8 := e4, r9 := e6 }, [((mA .x4 16), e6), ((mA .x4 8), (.ld (bA e4 (eC 8)))), ((mA .x4 0), (.ld e4))], [.valid (mA .x4 16) 8, .ne ⟨(some e4), 16#64⟩ (mA .x4 0), .ne ⟨(some e4), 16#64⟩ (mA .x4 8), .valid ⟨(some e4), 16#64⟩ 8, .valid (mA .x4 8) 8, .ne ⟨(some e4), 8#64⟩ (mA .x4 0), .valid ⟨(some e4), 8#64⟩ 8, .valid (mA .x4 0) 8, .valid ⟨(some e4), 0#64⟩ 8, .valid (mA .x3 0) 8]⟩, (.ite .ne e0 (eC 0) (eC 0x1f24) (eC 0x1f64)), .branch, 16, 19⟩
 theorem loop2 : (symRun { noAlias := true } loop2Code 0x1f24#64 16) = some loop2.res := by rfl
 
 private theorem code1 : CodeAt image 0x2054 (setup1Code ++ loop1Code) :=

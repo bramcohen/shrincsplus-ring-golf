@@ -7,23 +7,17 @@ set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
 set_option Elab.async false
 
-def z10 := fetch data 19
-def v10 := Tree.read (fun k => broad 16 16 1 k (memo v9)) z10
-theorem V10 : v10 = uniform 16 16 10 := certifyBroadFast 16 16 9 v9 z10 V9 (by decide +kernel)
-def t10 := fetch data 20
-def c10 := Tree.read (uncached 16 16 9 v9 c9) t10
-theorem C10 : c10 = phase 16 16 10 := certifyFast 16 16 9 v9 c9 t10 V9 C9 (by decide +kernel)
+def v10 := mkV 16 16 9 v9 data 19
+theorem V10 : v10 = uniform 16 16 10 := cv 16 16 9 v9 data 19 V9
+def c10 := mkC 16 16 9 v9 c9 data 20
+theorem C10 : c10 = phase 16 16 10 := cc 16 16 9 v9 c9 data 20 V9 C9
 
 def b11 := fun k => broad 16 16 0 k (memo v10)
 theorem B11 : b11 = uniform 16 16 11 := by unfold b11; rw [V10]; rfl
 
 theorem result :
     finishAt 16 16 0 = 13020362782044796927109613928767423429541046 ∧
-    finishAt 16 16 16 = 5898124532583647441741287580600662413916046 := by
-  rw [← finishTwoStagesFast_eq 16 16 0 v9 c9 V9 C9,
-      ← finishTwoStagesFast_eq 16 16 16 v9 c9 V9 C9]
-  decide +kernel
-#print axioms result
+    finishAt 16 16 16 = 5898124532583647441741287580600662413916046 := finish2 16 16 v9 c9 V9 C9
 
 namespace W32
 theorem VX : v9 = uniform 32 16 9 := V9
@@ -36,11 +30,7 @@ def g11 := fun k => broad 32 16 0 k (memo g10)
 theorem GK : g11 = uniform 32 16 11 := by unfold g11; rw [GH]; rfl
 theorem result :
     finishAt 32 16 0 = 188928020014091833959635068409070664433874692562 ∧
-    finishAt 32 16 16 = 78726197831455232611284248121119780196444202058 := by
-  rw [← finishTwoStagesFast_eq 32 16 0 v9 c9 VX CX,
-      ← finishTwoStagesFast_eq 32 16 16 v9 c9 VX CX]
-  decide +kernel
-#print axioms result
+    finishAt 32 16 16 = 78726197831455232611284248121119780196444202058 := finish2 32 16 v9 c9 VX CX
 end W32
 
 namespace W64
@@ -54,11 +44,7 @@ def g11 := fun k => broad 64 16 0 k (memo g10)
 theorem GK : g11 = uniform 64 16 11 := by unfold g11; rw [GH]; rfl
 theorem result :
     finishAt 64 16 0 = 3194029418418702381496454814857384149513260791381670 ∧
-    finishAt 64 16 16 = 1245173474201536139303559603966519261732063308327586 := by
-  rw [← finishTwoStagesFast_eq 64 16 0 v9 c9 VX CX,
-      ← finishTwoStagesFast_eq 64 16 16 v9 c9 VX CX]
-  decide +kernel
-#print axioms result
+    finishAt 64 16 16 = 1245173474201536139303559603966519261732063308327586 := finish2 64 16 v9 c9 VX CX
 end W64
 
 end Alias29.Integer.Alias29Check16

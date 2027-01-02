@@ -1,34 +1,7 @@
 import Uniform2754Load17Defs
-noncomputable section
 namespace Alias29.Integer.Recover.Load17
 set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
-set_option linter.unusedVariables false
-
-theorem q1LLLLLL : Tree.test a1 t1.left.left.left.left.left.left = true := by decide +kernel
-theorem q1LLLLLR : Tree.test a1 t1.left.left.left.left.left.right = true := by decide +kernel
-theorem q1LLLLL : Tree.test a1 t1.left.left.left.left.left = true :=
-  Tree.join _ t1.left.left.left.left.left q1LLLLLL q1LLLLLR
-theorem q1LLLLRL : Tree.test a1 t1.left.left.left.left.right.left = true := by decide +kernel
-theorem q1LLLLRR : Tree.test a1 t1.left.left.left.left.right.right = true := by decide +kernel
-theorem q1LLLLR : Tree.test a1 t1.left.left.left.left.right = true :=
-  Tree.join _ t1.left.left.left.left.right q1LLLLRL q1LLLLRR
-theorem q1LLLL : Tree.test a1 t1.left.left.left.left = true :=
-  Tree.join _ t1.left.left.left.left q1LLLLL q1LLLLR
-theorem q1LLLRLL : Tree.test a1 t1.left.left.left.right.left.left = true := by decide +kernel
-theorem q1LLLRLR : Tree.test a1 t1.left.left.left.right.left.right = true := by decide +kernel
-theorem q1LLLRL : Tree.test a1 t1.left.left.left.right.left = true :=
-  Tree.join _ t1.left.left.left.right.left q1LLLRLL q1LLLRLR
-theorem q1LLLRRL : Tree.test a1 t1.left.left.left.right.right.left = true := by decide +kernel
-theorem q1LLLRRR : Tree.test a1 t1.left.left.left.right.right.right = true := by decide +kernel
-theorem q1LLLRR : Tree.test a1 t1.left.left.left.right.right = true :=
-  Tree.join _ t1.left.left.left.right.right q1LLLRRL q1LLLRRR
-theorem q1LLLR : Tree.test a1 t1.left.left.left.right = true :=
-  Tree.join _ t1.left.left.left.right q1LLLRL q1LLLRR
-theorem q1LLL : Tree.test a1 t1.left.left.left = true :=
-  Tree.join _ t1.left.left.left q1LLLL q1LLLR
-
-#print axioms q1LLL
-
+theorem q1LLL : Tree.test a1 t1.left.left.left = true := Tree.join8 _ _
 end Alias29.Integer.Recover.Load17

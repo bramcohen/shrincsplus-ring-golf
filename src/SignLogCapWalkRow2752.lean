@@ -4,13 +4,11 @@ import SignLogCapChildAtRow2752
 /-! Transfer the row interface of SignLogCapChildAtRow2752 with exact
 costs on the installed image. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.Lazy
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair (paidReload paidEnter paidSelect)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -103,7 +101,4 @@ theorem Row.pendingPaid (a : Row s j n k) (deep : 1 < j) (pc : s.pc = l.seek)
   rw [pending,if_pos rfl] at node
   exact ⟨_,run,keep,by rw [siteHeight_seek]; exact next,node,dr,other,step,bit,cur.trans saved⟩
 
-#print axioms Parent.returnPaid
-#print axioms Parent.descendPaid
-#print axioms Row.pendingPaid
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

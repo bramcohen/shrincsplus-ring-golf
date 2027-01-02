@@ -5,19 +5,16 @@ import SignLogRingTwinClear2752
 /-! The same clear endpoints carry both traces and the live retry words.
 See SignLogA5Rows2752.md and SignLogA5Install2752.md. -/
 namespace Alias29.U2752.Signer.Scan.RingRows.LogCharge
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Stores.RingMeta (Ordinary item capAt)
-open Uniform2754.Calls (cap cost fixed Width exactCosts)
+open Uniform2754.Calls (cap)
 open Alias29.U2752.SignerLog.Scan.TargetStages (Metadata metadata_run)
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2000000
 
 variable {s t : MachineState} {d : Nat}
-
 
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet good goodTrans)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (ownerStop)
@@ -49,7 +46,6 @@ private theorem copyStorageWord (out : Row2.Output s t d) (hi : d ≤ 6)
   have := w.bounds cap
   unfold InputStorage PathStorage Storage at ha
   omega
-
 
 attribute [local irreducible] price
 
@@ -136,7 +132,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

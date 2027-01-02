@@ -14,12 +14,10 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.Owner
-open Signer.Scan.Stores.Owner.LogRows (childLayout remaining)
 open Signer.Scan.Attached.Route (height)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Returned)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2400000
 
@@ -93,6 +91,4 @@ theorem edge_back_deep (deep : 2 ≤ r) (phys : Physical (height p) q t₀ a u)
   simp only [Cut.isOffer, Bool.false_eq_true, if_false]
   exact regs'
 
-#print axioms Store.lazyRow
-#print axioms edge_back_deep
 end Alias29.U2752.LogCap.OwnerWalk

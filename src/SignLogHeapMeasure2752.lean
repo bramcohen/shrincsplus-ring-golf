@@ -37,7 +37,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 
 /-- The phase rules of one search, as hypotheses. -/
 structure Phases (l : Layer) (h : Hash) where

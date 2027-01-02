@@ -2,14 +2,13 @@ import SignLogCapLowerBounds2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LowerFrames (seekPC)
 open TopSeek (loc incWord stateAddr)
 open TopSeek.Deep (matchAt Changed)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -43,5 +42,4 @@ theorem Bounds.debit (a : Bounds l j k step r s) (pc : s.pc = loc (seekPC l) 24)
     rw [a.position,a.current,show r+i = r+v-1 by omega] at x y
     exact .inr ⟨by omega,here,w,⟨r+v-1,by omega,rfl⟩,x,y⟩
 
-#print axioms Bounds.debit
 end Alias29.U2752.LogHeap.Meter

@@ -3,12 +3,11 @@ import SignLogCapPick2752
 
 /-! See docs/reduction/SignLogCapRootWindow2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
 open FreshDraw (CapSeekWindow RootFresh RootLayout drawChild peerChild)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 

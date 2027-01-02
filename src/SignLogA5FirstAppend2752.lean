@@ -8,7 +8,6 @@ open Stores.Owner (Height)
 open Stores.Owner.Heap (beginAt width)
 open Attached.Route (height)
 open Cache (Slot credit)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2500000
 

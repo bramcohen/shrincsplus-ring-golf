@@ -20,8 +20,6 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
 namespace Reuse
 open Forward
-local notation "Evt" => Fin 11 → Marked → ℚ
-local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 open Paired.Duty.Numeric

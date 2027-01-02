@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterSliceMass
+import Uniform2754TransportBottomDriverOuterSliceApply
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -28,6 +28,47 @@ open OracleComp.EvalDist
 open scoped ENNReal
 namespace Outer
 namespace Joint
+section
+local instance eqDec (X : Type) : DecidableEq X := Classical.typeDecidableEq X
+variable {A M : Type} [Fintype A] [Nonempty A] [Fintype M]
+def fiber (m : A → M) (k : M) := univ.filter (fun a => m a = k)
+def weight (m : A → M) := project (counting A) m
+omit [Nonempty A] in
+theorem project_ev (μ : Law A) (m : A → M) (f : M → ℚ) :
+    (project μ m).ev f = μ.ev (fun a => f (m a)) := by
+  simp only [Law.ev,project,sum_mul]
+  rw [sum_comm]
+  apply sum_congr rfl
+  intro a _
+  rw [sum_eq_single (m a)]
+  · simp
+  · intro k _ ne
+    simp [Ne.symm ne]
+  · simp
+theorem mask_mean (m : A → M) (f : A → ℚ) :
+    (counting A).ev f = (weight m).ev fun k => (∑ a ∈ fiber m k, f a) / (fiber m k).card := by
+  rw [weight,project_ev,counting_ev,counting_ev]
+  congr 1
+  have bykey (g : A → ℚ) : (∑ a, g a) = ∑ k, ∑ a ∈ fiber m k, g a := by
+    simp only [fiber,sum_filter]
+    rw [sum_comm]
+    simp
+  rw [bykey f,bykey (fun a => (∑ t ∈ fiber m (m a), f t) / (fiber m (m a)).card)]
+  apply sum_congr rfl
+  intro k _
+  by_cases h : (fiber m k).Nonempty
+  · have hp : (0:ℚ) < (fiber m k).card := Nat.cast_pos.mpr (card_pos.mpr h)
+    symm
+    calc
+      _ = ∑ _a ∈ fiber m k, (∑ t ∈ fiber m k, f t) / (fiber m k).card := by
+        apply sum_congr rfl
+        intro a ha
+        rw [(mem_filter.mp ha).2]
+      _ = _ := by rw [sum_const,nsmul_eq_mul,mul_div_cancel₀ _ hp.ne']
+  · rw [not_nonempty_iff_eq_empty.mp h]
+    simp
+end
+
 variable {M I : Type} [Fintype M] [Fintype I] {Q : ℕ}
 def charge (m : Table → M) (f : Table → ℚ) (k : M) :=
   (∑ t ∈ fiber m k, f t) / (fiber m k).card
@@ -51,7 +92,6 @@ theorem filter_eq {m : Table → M} {k : M} {z : Config}
 
 theorem table_mean (m : Table → M) (f : Table → ℚ) :
     (counting Table).ev f = (weight m).ev (charge m f) := mask_mean m f
-#print axioms table_mean
 end Joint
 end Outer
 end

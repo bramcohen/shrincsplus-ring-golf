@@ -3,10 +3,9 @@ import SignLogCapLowerBank2752
 /-! Physical directory invariant for the owner walk. A rejected write
 leaves the directory unchanged. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open LogHeads.Append (Bank Pending pointer)
 open Signer.Scan.Stores.Owner.LogRows (untouched)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -75,8 +74,4 @@ theorem Heads.publish (a : Heads s head live ps ends)
     · exact size
     · exact a.bound i
 
-#print axioms Heads.clear
-#print axioms Heads.move
-#print axioms Heads.peer
-#print axioms Heads.publish
 end Alias29.U2752.LogCap.OwnerWalk

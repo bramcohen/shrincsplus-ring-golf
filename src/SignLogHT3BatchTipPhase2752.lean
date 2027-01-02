@@ -9,7 +9,6 @@ snapshot `q`, re-taken after each finished tip, so every first-pass store lemma 
   finished (`Done`, all `cap` records), frames up to `f` keep OUT = USED and STOP.
 * `Snap.insert` : a tip insertion at `f` keeps `Snap` with the count one higher.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

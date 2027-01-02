@@ -5,11 +5,10 @@ import HT3FirstReturn2752
 /-! Frames at the actual heap writes. The record bound includes both
 label slots and is stricter than Group.slotOK at the first HT0 buffer. -/
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Frames (addr)
-open LeafMark (Mode Runs)
+open LeafMark (Mode)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
@@ -93,15 +92,4 @@ theorem LazyJoin.poolBanks (x : LazyJoin m h s t u (addr j) up d l r n)
     (slot : d.toNat + 32 ≤ Group.Lazy.base i + 32 * Frames.capacity i) :
     BankFrame s u := x.banks hj (bank_pool hi slot)
 
-#print axioms bank_node
-#print axioms bank_cursor
-#print axioms bank_first
-#print axioms bank_twins
-#print axioms bank_inserted
-#print axioms bank_step
-#print axioms bank_descend
-#print axioms EmptyUpdate.banks
-#print axioms LazyJoin.banks
-#print axioms bank_pool
-#print axioms LazyJoin.poolBanks
 end Alias29.U2752.HT3.Launch

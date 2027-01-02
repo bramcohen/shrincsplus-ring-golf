@@ -2,12 +2,11 @@ import SignLogCapLowerVisit2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.TopSeek.Deep
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LogHeap.Meter (free_visit)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -40,5 +39,4 @@ theorem dispatch (pc : s.pc = LowerFrames.seekPC l) (span : Span (s.getReg .x4) 
     outcome.partner.trans otherEq,outcome.step.trans (same 24),
     outcome.bit.trans (congrArg side (same 24)),outcome.cursor.trans (same 28)⟩
 
-#print axioms dispatch
 end Alias29.U2752.TopSeek.Deep

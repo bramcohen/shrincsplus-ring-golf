@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerPath
 
 /-! The three owner-tree return sites. A selected pair enters the
@@ -87,14 +88,14 @@ structure Cursor (l : Height) (r j : Nat) (p : Pairs) (m d : Word) (s : MachineS
   table : s.getReg .x21 = m
   dest : s.getReg .x22 = d
 
-abbrev init4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff840#64))), r20 := (.c 8#64), r21 := (.c 0xffb380#64), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))) }, [], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff840#64⟩ 8]⟩, (.c 0x71b8#64), .fuel, 5, 5⟩
+abbrev init4.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (.ld (bA (eR .x2) (eC 0xfffffffffffff840))), r20 := (eC 8), r21 := (eC 0xffb380), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8, .valid (mA .x2 0xfffffffffffff840) 8]⟩, (eC 0x71b8), .fuel, 5, 5⟩
 theorem init4 : (symRun {} (setup .h4) 0x71a4 5) = some init4.res := by rfl
-abbrev init5.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff840#64))), r20 := (.c 16#64), r21 := (.c 0xffb3a0#64), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))) }, [], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff840#64⟩ 8]⟩, (.c 0x7270#64), .fuel, 5, 5⟩
+abbrev init5.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (.ld (bA (eR .x2) (eC 0xfffffffffffff840))), r20 := (eC 16), r21 := (eC 0xffb3a0), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8, .valid (mA .x2 0xfffffffffffff840) 8]⟩, (eC 0x7270), .fuel, 5, 5⟩
 theorem init5 : (symRun {} (setup .h5) 0x725c 5) = some init5.res := by rfl
-abbrev init6.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff840#64))), r20 := (.c 32#64), r21 := (.c 0xffb3c0#64), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))) }, [], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff840#64⟩ 8]⟩, (.c 0x7328#64), .fuel, 5, 5⟩
+abbrev init6.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (.ld (bA (eR .x2) (eC 0xfffffffffffff840))), r20 := (eC 32), r21 := (eC 0xffb3c0), r22 := (.ld (bA (eR .x2) (eC 56))) }, [], [.valid (mA .x2 56) 8, .valid (mA .x2 0xfffffffffffff840) 8]⟩, (eC 0x7328), .fuel, 5, 5⟩
 theorem init6 : (symRun {} (setup .h6) 0x7314 5) = some init6.res := by rfl
 
 theorem start (pc : s.pc = entry l) (base : s.getReg .x2 = 0x18d0)

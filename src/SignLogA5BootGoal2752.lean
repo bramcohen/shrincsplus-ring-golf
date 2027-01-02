@@ -2,10 +2,9 @@ import SignLogA5Launch2752
 
 /-! See SignLogA5Launch2752.md, HT3 boot handoff. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
-set_option autoImplicit false
 set_option maxRecDepth 22000
 
 def launchGoal : Prop :=

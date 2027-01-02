@@ -7,7 +7,6 @@ The machine facts that feed it (at most 800 instructions per new record, 2000 pe
 where the executions are; this module only adds them up. -/
 
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-set_option autoImplicit false
 
 /-- Capacities by depth 1..H, from the note's table. -/
 def caps : Nat → List Nat
@@ -105,13 +104,5 @@ capacity. -/
 theorem storage_end : 0x104000 + 72 * slotsF 4 < 0x800000 ∧
     0x104000 + 72 * slotsF 5 < 0x800000 ∧ 0x104000 + 72 * slotsF 6 < 0x800000 := by
   refine ⟨?_, ?_, ?_⟩ <;> decide
-
-#print axioms Pot.step
-#print axioms Pot.within
-#print axioms table4
-#print axioms table5
-#print axioms table6
-#print axioms room
-#print axioms storage_end
 
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

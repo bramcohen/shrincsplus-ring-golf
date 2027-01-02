@@ -1,3 +1,4 @@
+import ProductScalarBHelper
 import ProductScalar25_16Cuts2752Table
 
 set_option autoImplicit false
@@ -11,76 +12,12 @@ set_option Elab.async false
 open Short2755.Primary.RootGame
 open Short2755.Primary.RootGame.Alias29
 
-private def part0_25_16 := checkRowStep fullLow 16 0 25 (valT_25_16 0) (valT_25_16 1)
-private theorem part0_25_16at0 : CellCommon.checkRange 0 2 part0_25_16 = true := by decide +kernel
-private theorem part0_25_16at2 : CellCommon.checkRange 2 5 part0_25_16 = true := by decide +kernel
-private theorem part0_25_16at5 : CellCommon.checkRange 5 9 part0_25_16 = true := by decide +kernel
-private theorem part0_25_16at9 : CellCommon.checkRange 9 15 part0_25_16 = true := by decide +kernel
-private theorem part0_25_16at15 : CellCommon.checkRange 15 26 part0_25_16 = true := by decide +kernel
-theorem blk0_ok_25_16 :
-    checkBlockStep fullLow 25 16 0 (valT_25_16 0) (valT_25_16 1) = true :=
-  scalarAllOfRange (p := part0_25_16) (n := 26)
-    (CellCommon.checkRange_of_cuts (p := part0_25_16) [2, 5, 9, 15, 26] 0 (by decide)
-      ⟨part0_25_16at0, part0_25_16at2, part0_25_16at5, part0_25_16at9, part0_25_16at15, trivial⟩)
+theorem blk0_ok_25_16 : checkBlockStep fullLow 25 16 0 (valT_25_16 0) (valT_25_16 1) = true := blkCuts5 2 5 9 15
 
-private def part1_25_16 := checkRowStep fullLow 16 1 25 (valT_25_16 1) (valT_25_16 2)
-private theorem part1_25_16at0 : CellCommon.checkRange 0 2 part1_25_16 = true := by decide +kernel
-private theorem part1_25_16at2 : CellCommon.checkRange 2 5 part1_25_16 = true := by decide +kernel
-private theorem part1_25_16at5 : CellCommon.checkRange 5 9 part1_25_16 = true := by decide +kernel
-private theorem part1_25_16at9 : CellCommon.checkRange 9 15 part1_25_16 = true := by decide +kernel
-private theorem part1_25_16at15 : CellCommon.checkRange 15 26 part1_25_16 = true := by decide +kernel
-theorem blk1_ok_25_16 :
-    checkBlockStep fullLow 25 16 1 (valT_25_16 1) (valT_25_16 2) = true :=
-  scalarAllOfRange (p := part1_25_16) (n := 26)
-    (CellCommon.checkRange_of_cuts (p := part1_25_16) [2, 5, 9, 15, 26] 0 (by decide)
-      ⟨part1_25_16at0, part1_25_16at2, part1_25_16at5, part1_25_16at9, part1_25_16at15, trivial⟩)
+theorem blk1_ok_25_16 : checkBlockStep fullLow 25 16 1 (valT_25_16 1) (valT_25_16 2) = true := blkCuts5 2 5 9 15
 
-private def part2_25_16 := checkRowStep fullLow 16 2 25 (valT_25_16 2) (valT_25_16 3)
-private theorem part2_25_16at0 : CellCommon.checkRange 0 2 part2_25_16 = true := by decide +kernel
-private theorem part2_25_16at2 : CellCommon.checkRange 2 5 part2_25_16 = true := by decide +kernel
-private theorem part2_25_16at5 : CellCommon.checkRange 5 9 part2_25_16 = true := by decide +kernel
-private theorem part2_25_16at9 : CellCommon.checkRange 9 15 part2_25_16 = true := by decide +kernel
-private theorem part2_25_16at15 : CellCommon.checkRange 15 26 part2_25_16 = true := by decide +kernel
-theorem blk2_ok_25_16 :
-    checkBlockStep fullLow 25 16 2 (valT_25_16 2) (valT_25_16 3) = true :=
-  scalarAllOfRange (p := part2_25_16) (n := 26)
-    (CellCommon.checkRange_of_cuts (p := part2_25_16) [2, 5, 9, 15, 26] 0 (by decide)
-      ⟨part2_25_16at0, part2_25_16at2, part2_25_16at5, part2_25_16at9, part2_25_16at15, trivial⟩)
+theorem blk2_ok_25_16 : checkBlockStep fullLow 25 16 2 (valT_25_16 2) (valT_25_16 3) = true := blkCuts5 2 5 9 15
 
-private def part3_25_16 := checkRowStep fullLow 16 3 25 (valT_25_16 3) (valT_25_16 4)
-private theorem part3_25_16at0 : CellCommon.checkRange 0 2 part3_25_16 = true := by decide +kernel
-private theorem part3_25_16at2 : CellCommon.checkRange 2 5 part3_25_16 = true := by decide +kernel
-private theorem part3_25_16at5 : CellCommon.checkRange 5 9 part3_25_16 = true := by decide +kernel
-private theorem part3_25_16at9 : CellCommon.checkRange 9 15 part3_25_16 = true := by decide +kernel
-private theorem part3_25_16at15 : CellCommon.checkRange 15 26 part3_25_16 = true := by decide +kernel
-theorem blk3_ok_25_16 :
-    checkBlockStep fullLow 25 16 3 (valT_25_16 3) (valT_25_16 4) = true :=
-  scalarAllOfRange (p := part3_25_16) (n := 26)
-    (CellCommon.checkRange_of_cuts (p := part3_25_16) [2, 5, 9, 15, 26] 0 (by decide)
-      ⟨part3_25_16at0, part3_25_16at2, part3_25_16at5, part3_25_16at9, part3_25_16at15, trivial⟩)
+theorem blk3_ok_25_16 : checkBlockStep fullLow 25 16 3 (valT_25_16 3) (valT_25_16 4) = true := blkCuts5 2 5 9 15
 
-#print axioms part0_25_16at0
-#print axioms part0_25_16at2
-#print axioms part0_25_16at5
-#print axioms part0_25_16at9
-#print axioms part0_25_16at15
-#print axioms blk0_ok_25_16
-#print axioms part1_25_16at0
-#print axioms part1_25_16at2
-#print axioms part1_25_16at5
-#print axioms part1_25_16at9
-#print axioms part1_25_16at15
-#print axioms blk1_ok_25_16
-#print axioms part2_25_16at0
-#print axioms part2_25_16at2
-#print axioms part2_25_16at5
-#print axioms part2_25_16at9
-#print axioms part2_25_16at15
-#print axioms blk2_ok_25_16
-#print axioms part3_25_16at0
-#print axioms part3_25_16at2
-#print axioms part3_25_16at5
-#print axioms part3_25_16at9
-#print axioms part3_25_16at15
-#print axioms blk3_ok_25_16
 end Uniform2754.ChainDetailed.Product

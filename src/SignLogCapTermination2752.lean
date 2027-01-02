@@ -5,7 +5,6 @@ import VerificationFixedHash
 namespace Alias29.U2752.LogCap
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open SignLoop (Prices Plan)
-set_option autoImplicit false
 set_option maxRecDepth 12000
 set_option maxHeartbeats 1500000
 
@@ -52,32 +51,62 @@ def Local (s : Submission) (h : Hash) (x : Input s.sizes .sign) : Prop :=
 
 variable {im : Image} {h : Hash} {ready pay : Index}
 
-theorem Loop.close (loop : Loop im h ready pay) (n i j : ℕ) (t : MachineState)
-    (left : 2^25 - i = n) (cut : Cut ready i j t) :
-    FixedSegment im h Done t (budget plan.blocks i j) (budget plan.ordinary i j) := by
+theorem close_plan (pl : Plan)
+    (hb : ∀ i j, Active i j → pl.blocks.scan ≤ budget pl.blocks i j ∧
+      budget pl.blocks (i+1) j ≤ budget pl.blocks i j - pl.blocks.scan ∧
+      pl.blocks.attempt + budget pl.blocks (i+1) (j+1) ≤ budget pl.blocks i j - pl.blocks.scan)
+    (ho : ∀ i j, Active i j → pl.ordinary.scan ≤ budget pl.ordinary i j ∧
+      budget pl.ordinary (i+1) j ≤ budget pl.ordinary i j - pl.ordinary.scan ∧
+      pl.ordinary.attempt + budget pl.ordinary (i+1) (j+1) ≤ budget pl.ordinary i j - pl.ordinary.scan)
+    (hf0 : 0 ≤ pl.blocks.finish) (hf3 : 3 ≤ pl.ordinary.finish)
+    (act : ∀ i j t, ready i j t → Active i j)
+    (scan : ∀ i j t, ready i j t →
+      FixedSegment im h (fun u => Cut ready (i+1) j u ∨ pay i j u) t pl.blocks.scan pl.ordinary.scan)
+    (paid : ∀ i j t, pay i j t →
+      FixedSegment im h (Cut ready (i+1) (j+1)) t pl.blocks.attempt pl.ordinary.attempt)
+    (rej : ∀ t : MachineState, t.pc = 0x136c → FixedSegment im h Done t 0 3)
+    (n i j : ℕ) (t : MachineState) (left : 2^25 - i = n) (cut : Cut ready i j t) :
+    FixedSegment im h Done t (budget pl.blocks i j) (budget pl.ordinary i j) := by
   induction n generalizing i j t with
   | zero =>
     rcases cut with live | ⟨off,pc⟩
-    · have := loop.active i j t live
-      unfold Active at this
-      omega
+    · have := act i j t live; unfold Active at this; omega
     · rw [budget, if_neg off, budget, if_neg off]
-      exact (loop.reject t pc).weaken (by decide) (by decide)
+      exact (rej t pc).weaken hf0 hf3
   | succ n ih =>
     rcases cut with live | ⟨off,pc⟩
     · have next : 2^25 - (i+1) = n := by omega
-      have a := loop.active i j t live
-      obtain ⟨b,bskip,bpay⟩ := bounds i j a plan.blocks (.inl rfl)
-      obtain ⟨o,oskip,opay⟩ := bounds i j a plan.ordinary (.inr rfl)
+      have a := act i j t live
+      obtain ⟨b,bskip,bpay⟩ := hb i j a
+      obtain ⟨o,oskip,opay⟩ := ho i j a
       rw [← Nat.add_sub_of_le b, ← Nat.add_sub_of_le o]
-      refine (loop.scan i j t live).bind ?_
+      refine (scan i j t live).bind ?_
       rintro u (skip | hit)
       · exact (ih (i+1) j u next skip).weaken bskip oskip
-      · exact ((loop.paid i j u hit).bind (fun v c => ih (i+1) (j+1) v next c)).weaken bpay opay
+      · exact ((paid i j u hit).bind (fun v c => ih (i+1) (j+1) v next c)).weaken bpay opay
     · rw [budget, if_neg off, budget, if_neg off]
-      exact (loop.reject t pc).weaken (by decide) (by decide)
+      exact (rej t pc).weaken hf0 hf3
+
+theorem Loop.close (loop : Loop im h ready pay) (n i j : ℕ) (t : MachineState)
+    (left : 2^25 - i = n) (cut : Cut ready i j t) :
+    FixedSegment im h Done t (budget plan.blocks i j) (budget plan.ordinary i j) :=
+  close_plan plan (fun i j a => bounds i j a plan.blocks (.inl rfl))
+    (fun i j a => bounds i j a plan.ordinary (.inr rfl)) (by decide) (by decide)
+    loop.active loop.scan loop.paid loop.reject n i j t left cut
 
 variable {s : Submission} {x : Input s.sizes .sign}
+
+theorem run_seg (O : ℕ) {B C : ℕ}
+    (seg : FixedSegment (s.image .sign) h Done (initialState s .sign x) B O)
+    (hC : O + ORACLE_QUERY_RISCV_CYCLES * B ≤ C) :
+    let r := evalWithAnswerFn h (s.run .sign x)
+    r.compressions ≤ B ∧ r.cycles ≤ C := by
+  obtain ⟨hb,ho⟩ := seg.sound CYCLE_LIMIT
+  have hc := (Nat.add_le_add ho (Nat.mul_le_mul_left ORACLE_QUERY_RISCV_CYCLES hb)).trans hC
+  rw [Execution.residual_add (execute_hashCharged _ h _ _)] at hc
+  dsimp only
+  rw [s.run_compressions,s.run_cycles]
+  exact ⟨hb,hc⟩
 
 theorem Local.close (paths : Local s h x) :
     FixedSegment (s.image .sign) h Done (initialState s .sign x)
@@ -92,13 +121,8 @@ theorem totals :
 
 theorem Local.run (paths : Local s h x) :
     let r := evalWithAnswerFn h (s.run .sign x)
-    r.compressions ≤ 139844304 ∧ r.cycles ≤ 67017582400 := by
-  obtain ⟨hb,ho⟩ := paths.close.sound CYCLE_LIMIT
-  have hc := Nat.add_le_add ho (Nat.mul_le_mul_left ORACLE_QUERY_RISCV_CYCLES hb)
-  rw [Execution.residual_add (execute_hashCharged _ h _ _)] at hc
-  dsimp only
-  rw [s.run_compressions,s.run_cycles]
-  exact ⟨hb,hc⟩
+    r.compressions ≤ 139844304 ∧ r.cycles ≤ 67017582400 :=
+  run_seg 48837822880 (by rw [← totals.1, ← totals.2.1]; exact paths.close) (by decide)
 
 theorem Local.terminates (paths : Local s h x) :
     (evalWithAnswerFn h (s.run .sign x)).cycles < CYCLE_LIMIT :=
@@ -118,12 +142,4 @@ theorem termination (s : Submission)
     s.Termination :=
   s.termination_of_cases key (fun h x => (sign h x).terminates) verify
 
-#print axioms bounds
-#print axioms Loop.close
-#print axioms Local.close
-#print axioms totals
-#print axioms Local.run
-#print axioms Local.terminates
-#print axioms Local.not_unfinished
-#print axioms termination
 end Alias29.U2752.LogCap

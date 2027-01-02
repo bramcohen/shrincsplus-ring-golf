@@ -3,13 +3,12 @@ import HT3LaunchGroupSide2752
 /-! Compare one pending left label with a completed right record.
 The first match and one-slot exhaustion take the same number of steps. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Frames (addr)
 open TopSeek
 open LeafMark (Mode)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
@@ -47,10 +46,7 @@ theorem Built.compare (b : Built m s u v w ws (2*j+1) r) (a : Waiting v j l key)
         same,drawn,sibling,node,left,right⟩
     obtain ⟨z,run,pair⟩ := draw.pair
     exact ⟨z,run,pair.frame,pair.mode,pair.regs,pair.keep,.inl ⟨same,pair,pair.step.trans a.step⟩⟩
-  have code : CodeAt m.image (seek m) TopSeek.code := by
-    cases m with
-    | keygen => exact TopSeek.keygen
-    | sign => exact TopSeek.signer
+  have code : CodeAt m.image (seek m) TopSeek.code := mode_seek m
   obtain ⟨t,up,pc,old,frame,draw,opp,step,side,cursor⟩ :=
     resume code b.pc drawn (by rw [parent]; exact node) sibling
   rw [parent,a.step] at step side

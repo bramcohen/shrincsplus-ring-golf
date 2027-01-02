@@ -11,7 +11,6 @@ Descents of the HT3 first pass in any image holding the seek code, in frame-inde
   reach seek on child `2j + STEP % 2`.
 * `descend_root` : the same at the root in 13 steps.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64

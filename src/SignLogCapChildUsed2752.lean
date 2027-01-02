@@ -4,8 +4,6 @@ import HT3MatchedFields2752
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Storage and the tip case". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Stores.OwnerOffer (Entry)
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 variable {H i j n : Nat} (L : Layout H) {count : Nat → Nat} {s : MachineState}

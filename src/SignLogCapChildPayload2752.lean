@@ -4,7 +4,6 @@ import SignLogCapPhysicalLists2752
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Which lists are being executed". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 
 def payloadNat (a : BitVec 256) : Nat :=
   a.toNat % 2^120 + (a.extractLsb' 128 64).toNat % 131 * 2^120

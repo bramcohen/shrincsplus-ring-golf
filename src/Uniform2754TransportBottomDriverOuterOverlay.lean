@@ -1,5 +1,5 @@
 import Alias29ColumnReply
-import Uniform2754TransportBottomDriverOuterEntry
+import Uniform2754TransportBottomDriverOuterFrames
 import Uniform2754TransportBottomDriverOuterRead
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
@@ -27,14 +27,23 @@ attribute [local irreducible] frame msg frames
 
 
 
+section
+def mapRows {D : Type} (a : Message × Salt ≃ D) : (D → BitVec 256) ≃ Rows :=
+  (Equiv.arrowCongr a.symm BitVec.equivFin.toEquiv).trans (Equiv.curry Message Salt Answer)
+def readWith (D : Finset Query) (a : Message × Salt ≃ ↥D) (g : Hash) : Rows :=
+  fun m r => (g (a (m,r)).val).toFin
+theorem raw_read (D : Finset Query) (a : Message × Salt ≃ ↥D) (x : ↥D → BitVec 256) :
+    readWith D a (extend D ∅ x) = mapRows a x := by
+  funext m r
+  have step : mapRows a x m r = (x (a (m,r))).toFin := rfl
+  rw [step,readWith,value]
+end
+
 theorem combined_read (D : Finset Query) (a : Message × Salt ≃ ↥D)
     (e : ∀ m r, frame (a (m,r)).val = some (r,m)) (g : Hash) (fib : FibTab) (H : DigTab) :
     readWith D a (mergeH g fib H) = combined fib H := by
   funext m r
   rw [readWith,combined,rawReply g fib H (a (m,r)).val (e m r)]
-
-#print axioms combined_read
-
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

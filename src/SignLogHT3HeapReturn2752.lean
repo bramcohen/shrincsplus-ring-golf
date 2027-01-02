@@ -10,7 +10,6 @@ open Alias29.Images.FieldTree (Node)
 open Signer.Scan (Chosen chosenPair)
 open Signer.TopTokens (mark)
 open Uniform2752.Asked (calls calls_bind calls_pure)
-set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 650000
 

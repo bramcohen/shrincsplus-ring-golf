@@ -15,7 +15,6 @@ open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route (Request Following Ring)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2400000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -83,7 +82,4 @@ theorem Pay.rows_with_decode (x : ShrincsGolf.Input sub.sizes .sign)
   · intro v atRing
     exact owner fs old t d p v a sel pay decode atRing.1 atRing.2
 
-#print axioms launch_with_decode
-#print axioms row_with_decode
-#print axioms Pay.rows_with_decode
 end Alias29.U2752.LogCap

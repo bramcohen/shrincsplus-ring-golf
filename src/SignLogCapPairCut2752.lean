@@ -8,14 +8,11 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
 open TargetStages.Issue (Prefix TracePrefix ownerStop)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
-open LogHeads (Agree)
 variable {l : Tree} {s t u : MachineState} {n m : Nat} {h : Hash}
 
 open TopHash Uniform2752.JoinLabel
@@ -26,7 +23,6 @@ theorem headed_x16 {s t : MachineState} {a : BitVec 256} {l r : Word} (data : Pa
   simp only [headed, SymState.toState_getReg, storeHead.res, RegFile.get, E.eval, UnOp.eval,
     BinOp.eval, data.x13, data.x14]
   rfl
-
 
 theorem atInsert (h : Hash) (pc : s.pc = loc l.seek 90)
     (pair : PairReady s) (table : HT3.Matched.Table s n m) :

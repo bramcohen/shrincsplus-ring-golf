@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.LogHeads.Append (pointer Bank)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -61,8 +60,4 @@ theorem clearBoth (pc : s.pc = 0x3be8) (layout : Layout s p q) :
     emptyBank _ layout.leftValid (fun j hj => out.zero j hj _ (.inl rfl)),
     emptyBank _ layout.rightValid (fun j hj => out.zero j hj _ (.inr rfl))⟩
 
-#print axioms shifted_injective
-#print axioms half
-#print axioms emptyBank
-#print axioms clearBoth
 end Alias29.U2752.LogHeads

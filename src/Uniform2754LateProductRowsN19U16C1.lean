@@ -8,54 +8,41 @@ set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 1000000
 set_option Elab.async false
 
-private theorem setupN19U16C1 : setupOK 19 16 1 = true := by decide +kernel
-private theorem firstN19U16C1 : allK 19 (firstOK (zero words) 19 16 1) = true := by decide +kernel
-private theorem rowN19U16C1B1false :
-    allK 19 (fullOK (run words) 19 16 1 1 false) = true := by decide +kernel
-private theorem rowN19U16C1B1true :
-    allK 19 (fullOK (run words) 19 16 1 1 true) = true := by decide +kernel
-private theorem rowN19U16C1B2false :
-    allK 19 (fullOK (run words) 19 16 1 2 false) = true := by decide +kernel
-private theorem rowN19U16C1B2true :
-    allK 19 (fullOK (run words) 19 16 1 2 true) = true := by decide +kernel
-private theorem rowN19U16C1B3false :
-    allK 19 (fullOK (run words) 19 16 1 3 false) = true := by decide +kernel
-private theorem rowN19U16C1B3true :
-    allK 19 (fullOK (run words) 19 16 1 3 true) = true := by decide +kernel
-private theorem rowN19U16C1B4false :
-    allK 19 (fullOK (run words) 19 16 1 4 false) = true := by decide +kernel
-private theorem rowN19U16C1B4true :
-    allK 19 (fullOK (run words) 19 16 1 4 true) = true := by decide +kernel
-private theorem rowN19U16C1B5false :
-    allK 19 (fullOK (run words) 19 16 1 5 false) = true := by decide +kernel
-private theorem rowN19U16C1B5true :
-    allK 19 (fullOK (run words) 19 16 1 5 true) = true := by decide +kernel
-private theorem rowN19U16C1B6false :
-    allK 19 (fullOK (run words) 19 16 1 6 false) = true := by decide +kernel
-private theorem rowN19U16C1B6true :
-    allK 19 (fullOK (run words) 19 16 1 6 true) = true := by decide +kernel
-private theorem rowN19U16C1B7false :
-    allK 19 (fullOK (run words) 19 16 1 7 false) = true := by decide +kernel
-private theorem rowN19U16C1B7true :
-    allK 19 (fullOK (run words) 19 16 1 7 true) = true := by decide +kernel
+private abbrev A (b : Nat) (i : Bool) := allK 19 (fullOK (run words) 19 16 1 b i) = true
+private theorem s0 : setupOK 19 16 1 = true := by decide +kernel
+private theorem f0 : allK 19 (firstOK (zero words) 19 16 1) = true := by decide +kernel
+private theorem r1f : A 1 false := by decide +kernel
+private theorem r1t : A 1 true := by decide +kernel
+private theorem r2f : A 2 false := by decide +kernel
+private theorem r2t : A 2 true := by decide +kernel
+private theorem r3f : A 3 false := by decide +kernel
+private theorem r3t : A 3 true := by decide +kernel
+private theorem r4f : A 4 false := by decide +kernel
+private theorem r4t : A 4 true := by decide +kernel
+private theorem r5f : A 5 false := by decide +kernel
+private theorem r5t : A 5 true := by decide +kernel
+private theorem r6f : A 6 false := by decide +kernel
+private theorem r6t : A 6 true := by decide +kernel
+private theorem r7f : A 7 false := by decide +kernel
+private theorem r7t : A 7 true := by decide +kernel
 
 theorem rowsN19U16C1 : RowChecks words 19 16 1 := by
-  refine ⟨setupN19U16C1, ?_, atK firstN19U16C1⟩
+  refine ⟨s0, ?_, atK f0⟩
   intro b lo hi i
   rcases (show b = 1 ∨ b = 2 ∨ b = 3 ∨ b = 4 ∨ b = 5 ∨ b = 6 ∨ b = 7 by omega) with rfl | rfl | rfl | rfl | rfl | rfl | rfl <;> cases i
-  · exact atK rowN19U16C1B1false
-  · exact atK rowN19U16C1B1true
-  · exact atK rowN19U16C1B2false
-  · exact atK rowN19U16C1B2true
-  · exact atK rowN19U16C1B3false
-  · exact atK rowN19U16C1B3true
-  · exact atK rowN19U16C1B4false
-  · exact atK rowN19U16C1B4true
-  · exact atK rowN19U16C1B5false
-  · exact atK rowN19U16C1B5true
-  · exact atK rowN19U16C1B6false
-  · exact atK rowN19U16C1B6true
-  · exact atK rowN19U16C1B7false
-  · exact atK rowN19U16C1B7true
+  · exact atK r1f
+  · exact atK r1t
+  · exact atK r2f
+  · exact atK r2t
+  · exact atK r3f
+  · exact atK r3t
+  · exact atK r4f
+  · exact atK r4t
+  · exact atK r5f
+  · exact atK r5t
+  · exact atK r6f
+  · exact atK r6t
+  · exact atK r7f
+  · exact atK r7t
 
 end Uniform2754.LateProduct.Fast

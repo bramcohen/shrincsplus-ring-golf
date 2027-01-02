@@ -4,12 +4,11 @@ import HT3MarksRound
 endpoint. The retained slots are read at the end of execution. -/
 
 namespace Alias29.U2752.Signer.HT3Marks
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree
 open LeafMark
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1400000
 

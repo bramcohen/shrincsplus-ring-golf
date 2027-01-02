@@ -453,8 +453,4 @@ theorem guard_ok : checkRange 0 2002 (checkGuardAt 9 stateBankCell gBankQ9 bank1
   checkRange_of_cuts [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512, 544, 576, 608, 640, 672, 704, 736, 768, 800, 832, 864, 896, 928, 960, 992, 1024, 1056, 1088, 1120, 1152, 1184, 1216, 1248, 1280, 1312, 1344, 1376, 1408, 1440, 1472, 1504, 1536, 1568, 1600, 1632, 1664, 1696, 1728, 1760, 1792, 1824, 1856, 1888, 1920, 1952, 1984, 2002] 0 (by decide)
     ⟨sG_0, sG_1, sG_2, sG_3, sG_4, sG_5, sG_6, sG_7, sG_8, sG_9, sG_10, sG_11, sG_12, sG_13, sG_14, sG_15, sG_16, sG_17, sG_18, sG_19, sG_20, sG_21, sG_22, sG_23, sG_24, sG_25, sG_26, sG_27, sG_28, sG_29, sG_30, sG_31, sG_32, sG_33, sG_34, sG_35, sG_36, sG_37, sG_38, sG_39, sG_40, sG_41, sG_42, sG_43, sG_44, sG_45, sG_46, sG_47, sG_48, sG_49, sG_50, sG_51, sG_52, sG_53, sG_54, sG_55, sG_56, sG_57, sG_58, sG_59, sG_60, sG_61, sG_62, trivial⟩
 
-#print axioms gBankQ9_eq
-#print axioms radBank9_32_eq
-#print axioms wf_ok_all
-#print axioms guard_ok
 end Uniform2754.ChainDetailed.Product.Cell9_32

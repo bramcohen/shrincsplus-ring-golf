@@ -1,34 +1,7 @@
 import Uniform2754Load21Defs
-noncomputable section
 namespace Alias29.Integer.Recover.Load21
 set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
-set_option linter.unusedVariables false
-
-theorem q1LLRLLL : Tree.test a1 t1.left.left.right.left.left.left = true := by decide +kernel
-theorem q1LLRLLR : Tree.test a1 t1.left.left.right.left.left.right = true := by decide +kernel
-theorem q1LLRLL : Tree.test a1 t1.left.left.right.left.left = true :=
-  Tree.join _ t1.left.left.right.left.left q1LLRLLL q1LLRLLR
-theorem q1LLRLRL : Tree.test a1 t1.left.left.right.left.right.left = true := by decide +kernel
-theorem q1LLRLRR : Tree.test a1 t1.left.left.right.left.right.right = true := by decide +kernel
-theorem q1LLRLR : Tree.test a1 t1.left.left.right.left.right = true :=
-  Tree.join _ t1.left.left.right.left.right q1LLRLRL q1LLRLRR
-theorem q1LLRL : Tree.test a1 t1.left.left.right.left = true :=
-  Tree.join _ t1.left.left.right.left q1LLRLL q1LLRLR
-theorem q1LLRRLL : Tree.test a1 t1.left.left.right.right.left.left = true := by decide +kernel
-theorem q1LLRRLR : Tree.test a1 t1.left.left.right.right.left.right = true := by decide +kernel
-theorem q1LLRRL : Tree.test a1 t1.left.left.right.right.left = true :=
-  Tree.join _ t1.left.left.right.right.left q1LLRRLL q1LLRRLR
-theorem q1LLRRRL : Tree.test a1 t1.left.left.right.right.right.left = true := by decide +kernel
-theorem q1LLRRRR : Tree.test a1 t1.left.left.right.right.right.right = true := by decide +kernel
-theorem q1LLRRR : Tree.test a1 t1.left.left.right.right.right = true :=
-  Tree.join _ t1.left.left.right.right.right q1LLRRRL q1LLRRRR
-theorem q1LLRR : Tree.test a1 t1.left.left.right.right = true :=
-  Tree.join _ t1.left.left.right.right q1LLRRL q1LLRRR
-theorem q1LLR : Tree.test a1 t1.left.left.right = true :=
-  Tree.join _ t1.left.left.right q1LLRL q1LLRR
-
-#print axioms q1LLR
-
+theorem q1LLR : Tree.test a1 t1.left.left.right = true := Tree.join8 _ _
 end Alias29.Integer.Recover.Load21

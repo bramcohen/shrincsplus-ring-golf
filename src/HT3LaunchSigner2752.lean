@@ -7,7 +7,6 @@ namespace ShrincsGolf.Riscv.FixedSegment
 open OracleComp OracleSpec RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base (execute_pure_ordinary_none)
-set_option autoImplicit false
 
 variable {image : Image} {h : Hash} {post : MachineState → Prop} {s : MachineState}
 
@@ -59,7 +58,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open LeafMark (Mode Runs)
 open PaidSign (Piece)
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1200000
 

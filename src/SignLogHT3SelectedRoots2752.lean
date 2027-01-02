@@ -3,11 +3,10 @@ import SignLogHT3WalkRecords2752
 
 /-! Read the selected original HT3 roots before copying. See SignLogSelectedCells2752. -/
 namespace Alias29.U2752.Signer.Scan.HT3.Opening
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.SignerLog.HT3Walk
-set_option autoImplicit false
 set_option maxHeartbeats 1000000
 set_option maxRecDepth 9000
 def OccupiedValues (t : MachineState) : Prop :=

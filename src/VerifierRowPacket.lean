@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRowSetup
 import EvaluatedHashStep
 import ExecutionChargeAlgebra
@@ -65,12 +66,12 @@ structure Request (s t : MachineState) (serial : Word) : Prop where
   exact : hashInput t = query (s.getMem 4096) serial (node s)
   kept : Kept s t
 
-abbrev packet.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
-  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
-  let e2 : E := (.bin .or e0 e1)
-  let e3 : E := (.bin .add (.reg .x28) (.c 0xffffffffffffff00#64))
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1, r28 := e3 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .sll (.reg .x13) (.c 63#64))), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, e3)], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x1bf4#64), .ecall, 14, 14⟩
+abbrev packet.res : Result :=
+  let e0 := (bR (eR .x14) (eC 1))
+  let e1 := (bL (eR .x15) (eC 63))
+  let e2 := (bO e0 e1)
+  let e3 := (bA (eR .x28) (eC 0xffffffffffffff00))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1, r28 := e3 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bL (eR .x13) (eC 63))), ((mA .x10 32), (eC 0)), ((mA .x10 24), (eC 0)), ((mA .x10 8), e3)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x1bf4), .ecall, 14, 14⟩
 theorem packet : (symRun {} (part 151 15) (pc 151) 15) = some packet.res := by rfl
 
 theorem prepare (a : Cursor s i w (n+1)) :

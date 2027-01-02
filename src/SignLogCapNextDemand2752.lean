@@ -3,7 +3,6 @@ import SignLogCapDescendant2752
 /-! See docs/reduction/SignLogCapNextDemand2752.md. -/
 namespace Uniform2752.GiveUp.LogRows.Orders
 open ShrincsGolfCandidate.Match (disc newp disc_prefix)
-set_option autoImplicit false
 set_option maxRecDepth 4000
 set_option maxHeartbeats 400000
 

@@ -5,11 +5,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open Signer.Scan.Attached.Route.LowerCall.Tip (matched codeBase)
-open LowerFrames (seekPC)
-open LogHeads (appendPC)
+open Signer.Scan.Attached.Route.LowerCall.Tip (codeBase)
 open TopHash (Space stored slot start parent)
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3500000
 
@@ -66,7 +63,4 @@ theorem node (l : Layer) (h : Space s) :
     rw [away l h _ (.inl gap)] at eq
     exact eq.symm
 
-#print axioms fields
-#print axioms away
-#print axioms node
 end Alias29.U2752.OwnerMatched.Meter

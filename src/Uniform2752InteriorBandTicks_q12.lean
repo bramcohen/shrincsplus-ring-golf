@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandTicksCodec
 import Uniform2752InteriorBandPlan
 import Uniform2752InteriorFoldTickDefs
 
@@ -13,162 +14,20 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 2400000
 
 namespace InteriorFold.Bands
+open TickCodec
+set_option Elab.async false
 
-@[irreducible] def bands_0_12 : List TickRow := [
-  (false, 0xc, 0x1, 0x25c5d4aae63666ad3dc05b5007a3f, 0xbcd),
-  (false, 0x4, 0x2, 0xa62882f7faac6310196381d3ef74, 0x33f),
-  (false, 0xc, 0x2, 0x51f53c0b349e36d27b5c6871ba0, 0x1a),
-  (false, 0x4, 0x3, 0x12b1fc1c8cd3013628747e11c98fb, 0x5d8),
-  (false, 0xc, 0x3, 0xb705b955fed98168449438bdd60, 0x3a),
-  (false, 0x4, 0x4, 0xcfefb0c0bbfeea8b61051decea8b, 0x410),
-  (false, 0xc, 0x4, 0x8eb88e2208c00e94455a040151e, 0x2d),
-  (false, 0x4, 0x5, 0x7c75ee6c9e27f7aa1775eb9e43d993, 0x26e12),
-  (false, 0xc, 0x5, 0x1f52549522cf99657b3cf2e8c8789, 0x9c9),
-  (false, 0x2, 0x6, 0xac6d47aab823d6e7799846bee2c2cf, 0x35dd0),
-  (false, 0x6, 0x6, 0x26d1d1defca719540e5147faeb14a2, 0xc207),
-  (false, 0xc, 0x6, 0x7af642b4fbfa00f41ec62d49d87, 0x27),
-  (false, 0x2, 0x7, 0x1ec699144715d195df295a852780246, 0x99d24),
-  (false, 0x6, 0x7, 0xb1ce2e821ca182a0e34ce2f9a0190b, 0x378b2),
-  (false, 0xc, 0x7, 0xf701561ef949dea18e81d429cbd, 0x4e),
-  (false, 0x2, 0x8, 0x7de26f459aeb0de7368dfecebf4664, 0x27530),
-  (false, 0x6, 0x8, 0x1eb7bbb8bfabb0c34fe52d3a4d41e0, 0x9988),
-  (false, 0xc, 0x8, 0x5df3a7eb7f055c2ba386d6dabff, 0x1e),
-  (false, 0x2, 0x9, 0x84e352eb575e66baa652cc3a8e1bc1, 0x29831),
-  (false, 0x6, 0x9, 0x1b8699f70ecd931ae02f35197e3507, 0x8994),
-  (false, 0xc, 0x9, 0x4e93050237747a6d37b131e025b, 0x19),
-  (false, 0x2, 0xa, 0xd4ffe29a2cd740bdfc063d9c81d31a, 0x4289a),
-  (false, 0x6, 0xa, 0x20128db1ef9f90ed6d75b6a4990801, 0xa04e),
-  (false, 0xc, 0xa, 0x56eb9e6a9757ba87ab7e01da7ca, 0x1c),
-  (false, 0x2, 0xb, 0x14662dee4333b3c591ecedfb3483985, 0x65f52),
-  (false, 0x6, 0xb, 0x3082d7ea3460cf0c39598006d28a53, 0xf277),
-  (false, 0xc, 0xb, 0x840ec3d975386856ed423176e15, 0x2a),
-  (false, 0x2, 0xc, 0x61893803b57aaa3bd1c8e8d9e785d3, 0x1e780),
-  (false, 0x6, 0xc, 0x12d7dde36169f9e5e95a507387af56, 0x5e2f),
-  (false, 0xc, 0xc, 0x329cefbb765a095424af2c126e8, 0x10),
-  (false, 0x2, 0xd, 0x632e047333dd05c43940c38cda8412, 0x1efb7),
-  (false, 0x6, 0xd, 0xff02b43cb48ec4f9062cbf7ef2fd9, 0x4faa),
-  (false, 0xc, 0xd, 0x24ecaaed91dae9eeec83c058362, 0xc),
-  (false, 0x2, 0xe, 0xa0a52325d330304bfe8c07c9229a3e, 0x322ed),
-  (false, 0x6, 0xe, 0x127d8da150bc05ae3879153e3e3ee5, 0x5c6b),
-  (false, 0xc, 0xe, 0x283a4cd3bbe83e888e095fe7db4, 0xd),
-  (false, 0x2, 0xf, 0xf55ca7c406d8aca59ab0390b2f9200, 0x4ca5a),
-  (false, 0x6, 0xf, 0x1c0b985113df3e9afa3b661ce1252f, 0x8c2d),
-  (false, 0xc, 0xf, 0x3c7816fcd5727d1732220ba9035, 0x13),
-  (false, 0x4, 0x10, 0xd23e22a08a88d1ffae8a60ce23db9d, 0x41ad2),
-  (false, 0xc, 0x10, 0x174f44001d36d9b18553b9432b080, 0x749),
-  (false, 0x4, 0x11, 0xe2451ac776a24e6f7865f928aca32d, 0x46aee),
-  (false, 0xc, 0x11, 0x102a56c604f5fbad35b273e596c28, 0x50d),
-  (false, 0x2, 0x12, 0x7d57385fee9a7c95a8c0c2a5c08495, 0x27279),
-  (false, 0x6, 0x12, 0xb93d5c16451731b8226c435c4e193, 0x39de),
-  (false, 0xc, 0x12, 0x151cec3c01dbf932a8c10195bef, 0x7),
-  (false, 0x2, 0x13, 0xbc498de11eece230039aae6706f035, 0x3ad16),
-  (false, 0x6, 0x13, 0x10eb7e88f582f88611c3e416623545, 0x5492),
-  (false, 0xc, 0x13, 0x1fa6f9a6f3d9291e414a3ae0cd6, 0xa),
-  (false, 0x4, 0x14, 0x978cb14383f5d3e8d82aaae79aef06, 0x2f577),
-  (false, 0xc, 0x14, 0xda6bbbac6457c8c1151086a89d6e, 0x444),
-  (false, 0x4, 0x15, 0x9d2760d69b5f9c69ed2c17a378d85a, 0x3117a),
-  (false, 0xc, 0x15, 0x5fb66d23fca6be620295444f7d1e, 0x1df),
-  (false, 0x2, 0x16, 0x554862b2c4dfcebf9a170d772c0f80, 0x1aa42),
-  (false, 0x6, 0x16, 0x59156d860a20e031468680da8383d, 0x1bd5),
-  (false, 0xc, 0x16, 0x65f4569755a28d6637da4e1f74, 0x2),
-  (false, 0x2, 0x17, 0x7c3a44997fba7f157f0b60665e7823, 0x26ce8),
-  (false, 0x6, 0x17, 0x744d14bd11c41a7603c3f2f4107bd, 0x2455),
-  (false, 0xc, 0x17, 0x6a5ad50e7235669cd349c26c0b, 0x3),
-  (false, 0x4, 0x18, 0x61e67660cd40301863b4949e70c1e0, 0x1e952),
-  (false, 0xc, 0x18, 0x3fd062e56dddc83a872a426fb2e9, 0x13f),
-  (false, 0x4, 0x19, 0x672237c848a7880eb50b1963feaac2, 0x2037a),
-  (false, 0xc, 0x19, 0x316b811da5c32e59cf1ce09f9e57, 0xf8),
-  (false, 0x4, 0x1a, 0xae874d32dcca5ef40ef619e1002a64, 0x36851),
-  (false, 0xc, 0x1a, 0x3eda3abd3d9eed149d039d71781e, 0x13b),
-  (false, 0x4, 0x1b, 0xe5a33d4182a11805a80032b262f854, 0x47bc3),
-  (false, 0xc, 0x1b, 0x3ea71bb9a5411347e4845dc09faa, 0x13a),
-  (true, 0x4, 0x5, 0x105192e67f6d43201a94aeeb625a842, 0x51901),
-  (true, 0xc, 0x5, 0x2e7427adcc2bc98826f56be13688, 0xe9),
-  (true, 0x2, 0x6, 0x1f02aa30fd8e074f3c7300426dbc527, 0x9afe8),
-  (true, 0x6, 0x6, 0x158c17d7fac7c1c020e813837c504d, 0x6bb3),
-  (true, 0xc, 0x6, 0xbe1b802e10f81687d2ec2260ea, 0x4),
-  (true, 0x1, 0x7, 0x19ccf22ddbe17e2901cd66b5e1c9c51, 0x80f46),
-  (true, 0x3, 0x7, 0xcea2707e1d9c0dc054bb466129aa18, 0x408ca),
-  (true, 0x7, 0x7, 0x25a1e1a6d1959bd2584b7bfd24e1c, 0xbc2),
-  (true, 0xc, 0x7, 0x12c5f41970ca825262eacbcba1, 0x1),
-  (true, 0x2, 0x8, 0x16080f163ce711e0dfe18d28331ec23, 0x6e1dc),
-  (true, 0x6, 0x8, 0x10f37f2cbb81c73a01ef1b5a1e749a, 0x54ba),
-  (true, 0xc, 0x8, 0x7d398e5640389af1eff3ca2de4, 0x3),
-  (true, 0x1, 0x9, 0x1907aa1547ed100d1a0dad8d8ef7611, 0x7d1a6),
-  (true, 0x3, 0x9, 0x144306d5c2254ee4aac7d3a34093deb, 0x65457),
-  (true, 0x7, 0x9, 0x5ea237a131c00ba194f23518d5aa2, 0x1d90),
-  (true, 0xc, 0x9, 0x5f8aa1a910d731a8039252534d, 0x2),
-  (true, 0x1, 0xa, 0x214d47dce483d11b0fea090fbabd937, 0xa6728),
-  (true, 0x2, 0xa, 0xc9d057ae9ce8e012c5dc622817208b, 0x3f0b1),
-  (true, 0x3, 0xa, 0xc25ed1b5354afdbef25159cbac0b6, 0x3cb8),
-  (true, 0x6, 0xa, 0x3588a82f9e9497fc02e4f95ab7582, 0x10ba),
-  (true, 0xc, 0xa, 0x592b31f21c339884aec1cd107ee, 0x1c),
-  (true, 0x1, 0xb, 0x30d146b9a71c986911352e3d0a705e6, 0xf3ff0),
-  (true, 0x2, 0xb, 0x118435c76a3921fe9fd28e17e3c1076, 0x578cb),
-  (true, 0x3, 0xb, 0x1097ef19fe8bf3f4c2c6425fddc1d6, 0x52f0),
-  (true, 0x6, 0xb, 0x46178fa8c58ecbd74790b622ba8a7, 0x15e6),
-  (true, 0xc, 0xb, 0x6c8a9b78cd927fd94e58f1aa687, 0x22),
-  (true, 0x1, 0xc, 0x12f5885039a4533d641cfd36c476664, 0x5ec2a),
-  (true, 0x3, 0xc, 0xf35df300a9863dd2f364deeffd52f9, 0x4c062),
-  (true, 0x7, 0xc, 0x350ce5ee4868f7681bc5aa66fdc5d, 0x1093),
-  (true, 0xc, 0xc, 0x2ea6015393fbb8123760fd18b3, 0x1),
-  (true, 0x1, 0xd, 0x13b3d301609b534393661f253375a66, 0x6279b),
-  (true, 0x3, 0xd, 0xde8f56694dc96a9f3c92fcdf794e91, 0x45863),
-  (true, 0x7, 0xd, 0x33567b253b72d367c41eb78f73a2a, 0x100a),
-  (true, 0xc, 0xd, 0x2df4c5c985a9166afc900f52cc, 0x1),
-  (true, 0x1, 0xe, 0x119d3e053cb81c33179416e6890b7a8, 0x5809d),
-  (true, 0x3, 0xe, 0xc1b6925d4302483d3a8b7b8aaff558, 0x3c835),
-  (true, 0x7, 0xe, 0x2886a25358ab0ca1678bb47d5790d, 0xca9),
-  (true, 0xc, 0xe, 0x22e2c32f18ce5eab58d00f9f05, 0x1),
-  (true, 0x1, 0xf, 0x19e1c8c89a47db3639a8e95d4283c77, 0x815c9),
-  (true, 0x3, 0xf, 0x10b552251d6e9fd0552e16a1538bb5b, 0x5382a),
-  (true, 0x7, 0xf, 0x33f7bd230f6f5f4cbb48661aa2d06, 0x103c),
-  (true, 0xc, 0xf, 0x291f78c86d97dcf4292a67fa81, 0x1),
-  (true, 0x2, 0x10, 0x1a2150f74d1bf937a2a34aac39033c3, 0x829a1),
-  (true, 0x6, 0x10, 0x1d4ec2ad6ca7f3df709589cf550b81, 0x927c),
-  (true, 0xc, 0x10, 0x19ac9d6eac1bf0de0b5e428d408, 0x9),
-  (true, 0x2, 0x11, 0x19b19501ba78548d44b2aef5a80074a, 0x806ba),
-  (true, 0x6, 0x11, 0x19a4b2a61fa93da44e524eacc04fd0, 0x802c),
-  (true, 0xc, 0x11, 0x18c5a5b60258aa7646d79d27851, 0x8),
-  (true, 0x2, 0x12, 0x1d18a0caa79b12bbfcfbc21de8b97fb, 0x916d4),
-  (true, 0x6, 0x12, 0x1a8c4d36f99557fbe27690e161887b, 0x84b1),
-  (true, 0xc, 0x12, 0x15a3b722a566cbc7bc3e377e0b3, 0x7),
-  (true, 0x1, 0x13, 0x137d0f900206566c6adadcb2fb05db2, 0x61680),
-  (true, 0x3, 0x13, 0xc438e95b75c5906bb650649669985b, 0x3d4bf),
-  (true, 0x7, 0x13, 0x222eaea46fe34d1189c9002eb6036, 0xaae),
-  (true, 0xc, 0x13, 0x19b6c87cb0e0d54f5062b68644, 0x1),
-  (true, 0x2, 0x14, 0x12926148abd7552cb220265588ee7d6, 0x5cd30),
-  (true, 0x6, 0x14, 0x13ff1a8c352da70046d51806d38de9, 0x63f2),
-  (true, 0xc, 0x14, 0x10b9ae65b2c3bba1197e44f26ef, 0x6),
-  (true, 0x2, 0x15, 0x1237835da889d05881c687e4777746e, 0x5b0ce),
-  (true, 0x6, 0x15, 0x11758c873ace0b1a6daa561b6d544e, 0x5744),
-  (true, 0xc, 0x15, 0x106df815e9600f6f4b7ef0c89d9, 0x6),
-  (true, 0x2, 0x16, 0x173b261eb25098690fe817de6b8b4ca, 0x741ca),
-  (true, 0x6, 0x16, 0x13813675de307e90d8e6ac333125cb, 0x617d),
-  (true, 0xc, 0x16, 0xebef443c7602e745ebc801272a, 0x5),
-  (true, 0x2, 0x17, 0x21a716a60a8e7b8e19844ba23e1f2c9, 0xa8335),
-  (true, 0x6, 0x17, 0x1948b103bbe64a2e4edc2fc171175a, 0x7e60),
-  (true, 0xc, 0x17, 0x100c46c0ebb69107c1bbbff23d7, 0x6),
-  (true, 0x2, 0x18, 0xee7a2668785a9eb7b34985886c3764, 0x4a7f1),
-  (true, 0x6, 0x18, 0xed1633e3f65c808ae97d58117d229, 0x4a10),
-  (true, 0xc, 0x18, 0xb55067010f66e13000e7c13aa3, 0x4),
-  (true, 0x2, 0x19, 0xe7b760a0c415b089b315084efc986a, 0x48626),
-  (true, 0x6, 0x19, 0xcf6b3a44c94fedc76f84de9f5e921, 0x40cc),
-  (true, 0xc, 0x19, 0xb547118a15d4b0517ec9daed56, 0x4),
-  (true, 0x2, 0x1a, 0x126f826fb46f820d1d406d6e4f39bc5, 0x5c24c),
-  (true, 0x6, 0x1a, 0xea67adda71cf44103a91d35f56f48, 0x493a),
-  (true, 0xc, 0x1a, 0xad103bc57a494cb6190ecaa7b6, 0x4),
-  (true, 0x2, 0x1b, 0x1a88ca349a9c59936afc829ddbcc0ce, 0x849f4),
-  (true, 0x6, 0x1b, 0x12ea3dca917c46097b42875c11f051, 0x5e8b),
-  (true, 0xc, 0x1b, 0xbb926547f49166c14404705ba4, 0x4)]
+private abbrev wn_0_12 : ℕ := 0x2daf64d05743003d364b5bf3e9573779eef93b2522df72b69d51025c970a8709f4dcda930f1
+private abbrev wd_0_12 : ℕ := 0x923f47dfc80000000000000000000000000000
+@[irreducible] def bands_0_12 : List TickRow := eval% decTickRows2 wn_0_12 (wd_0_12 * ((16 * 2^0)^12 * 2^200)) 16 "4S*CR2.H_'*LXjOzHU7A'X%$s?m9%>u(I)XqI^_'4W(ZZZ0)[vnB^?uUVxF'^&^Hn[o=37<W=poX6&(4]0RqP<#&.S4o/72q:X'c%SYt,<wLzy}`U^MW514b,ie]EOP=Oi4by90,@'i'?PkB<m%,A0<>U5id9(4h)+T&N6q+HT[<?,iOg^$n({p;G9<qty6',1{f=rv*n$BrT6u&qnU]|8<wX<0o4l+I(jb)5t;oVKab96;$s5&*RFppv@GZ2+xWGG+%*s)1XDNt7c^_To5jqI|qS4q4ukf6h?0,dKIm3hwj$x'Cxhb~|r+S+QAu$C(F8*x$(^A5zAmk8Aw[)GOI&Z4v)JL^'9~RB(lOJO`Uf$}'Yg3qwX71EU6exV;'r**|zcx:*)D8'C2|<@@+CE4{(Ej_Lb^]SNKrgGrTS%&*E2$[8)4f>CCaxTCSOL+&$,qyXO?V+m0QUWVIqg95$(z2G;RNUfbl'Nj:wZ%+/>3kI:.r8]1;I5*Wndx++$b&2gUaMSFM/Z`jQ)B[5),&(v3iFV*WeG)p]#b%1&Ea>gayho;PS90n&Jk;+0_a#q_1pc/NpS;9VNSL5/&M[f}`<$mRZtaYk'e%6&JktiIgVqT:KKMq|<cR+5U[}waA{Zb0EN.ny^jG54%SB]+Y,=5FE?~HaM]%;(V1w+={ji;k`_dZ]/J{+:^W2&4jdR0jryqsEu5G59%hb%/R19|#ttbKjz:%@+Ow5?eOEcV)<CcA5DF8+?|@PP#G8rh#woEe~^+x5>'0?4`/tyC+#;iAaTb(E*<WSy<c'AfNDc{@gwej5D'T7pre^&YsD~ml%G`{(J*oNNx87]/eS%%qc=.xt5I&1,AYnl{heXpN1chMw%O'B9E]2hXpmRAq=xY3Q3+NH'+Laf7dG;gF{%'Z(^5M$K~0`RkG?lm{M{RA(%T)R7NNS<YSj4A;pOPs[[+SXb*(W+x7qV:@mIjh1S5R%2t3*lVNug.v>#%kV(Y(9p>1QU_MP#EMU:|VZN5X%`)eB`szP?_)09M%Hk(_(K=^W6&}0jq,}LZ>Mr85^$2ibN8q{wAHJO3;:Gu%d%zRq2vPyL1LHD.Pu+7V+c5B.bF,Q|($aK8Klp%Y5aK8ymd`zG]cH)Lh/.%i'>jNsm)d$CPe:qr':1,+h:]jmjR%~<a~QQ()FVf5fLxBKh=mMSNm/@lJG(n&FmD66J,X,%^nF%lkD45ljqBc<z6;*UJ}CCA+b(s&W+l~mJ|'$;9Q;]K_ru5qZ+EpPC15510U6FWlI(x)&F2+M[SrY2v_>G`qJT5vil[_et@jv&|aE|QOi(}*y{0.~Jv4,]lJ3W6{]P5{iWz5e%gG37F?rKTJkRi,%v_qN8CUNeKp~HxW]s_gVq3^2ZnOJL>s0AowiOn52jMc3h*A}}F;s2C{G,Umh*cA%i(2%qjD|XSmO;_kn1vICLvPSTtlZB%cNE2=:,kFagLC>qSQl32R(QE*1BPAGMHvTX}IP2D3keWD*A'nsP3.W,L;xRO.tZ_p*82w0nS7DKzd*{&7Ox05P*m+fm6dtDpPTyNt9UwXjpG4NA&knTf0HO#)k_uT4qz#R(w2VBWXBiXNO1qr/9ODXzAsj0a>kIBfQO/7B1vB?X[Pba,ESOcd(WN6I@BC;8QU'^+^#ZNO0_zHiq5r4zfBSsBckDINT6JwpY_syVWugI[9L0~1P&)}Ac~SKJH]o(=Qh#][jQSIn~zS3:a(GR%x@Oo7mV%.IT33*#/u?}~KM~)(u`$),#:3nf*hbY}zv4~PNY?$o7#n0wpCNQzV2c@&}P+,cWiH&2q;L~Yb3e4>)6QXW`[Qdx.A<l}UnXQ)6%V*1^Ra'V}Wfc4eUG<FLd`)*J=(ja/_5vT[m}O`AN_.PKbf.=GrS}fNi~<x_'Q_+Id5Mu2wNG&yDYi$8+vW^.A)5pYB/%O9w#$2'Ux`.5zUz@:]=vv'Pa/dENd.vN;+*3u]I^K,9c$@K}Qd*cwv%^+,(F:21oSJ;s,Wc,~)vlxIofrt6{[QMTs`35bX'`=yzVSw>a*>PNi,hL1=kz,t>[|]TI&VN8Qi)d,p*~*O{J=(JW#.'LmWh*tfV>`&,97kbu1k`U*`81J4U.~e0$^2z)1(SNn2A?'GV'#IxMyQG0vj,5Qn,:@Rg&Hz]@(cP~iXR/(Wm..,i*`Ry)j+^A10DjX`=3o5>&5s86tGXB[PbPE2M`b>z@t/uY#<UL0CtEVE$$:7^9JJ|R2+(JZ<lT(`C$i)_TT8+zdLR+75w<PJ27wt_o(>{yF5ig.oD1mVItpLhR9C$bxxJAB_%Uc`H$cRe3IkSy(M)c$u8$PO4,INYD*.vLJ6Sat2k.dVNw_{.w0]HI6vg@oK8z5`M$O8vC1`/u:l8WnYUQO&.kn4nRk|p[D3|jZ&eNZR&)kww7GYMoef?n#x>JW9X%)_^'nC1E9[;gG=7IE#`Q,uTe%t|v*yjDQsiaPY.=19$++or[v_ftOR2)gVXc;2hQG5wHq*G>oI&MO`W$0|q/;K83:?]lBs^1P_.*Mtj#}n2GQ]HEZpK8VV^ZD4srl*1RnYoWw~m`+`]$/1{k`k8&'$Q[K<Z9Pd0r:0Q;WoQY|S6&0FO&eVcafE4dd(<mK2g^:4x<S`b$#l$YCA;w_8,@@cpyPi6]G^Qd6WKJ,q}iuH3F=Vhseh3/^eg%ipQg?tJ~T`g$+mQM,8=w9X.g}<BpPn+:O%<lb8o6W*[}#GL*:VmR0*}g<j+HtN+}Xg]H5`kjjE1{4ZRTl{a,'nfPs+$JY:)@^T&OoA5?bj<RVrLDRQ9xUKApB=Kz<hJM`pji,Q|Cz?*d3`'@s.Px.6DUAHW_lzKr??fWG<fVwQ[//h~vT=~Vi;(Eyr2`ugY]Jq.ZN%&{M&}OTP}2blmou@e(ro=SRLA#aRV|_u.ylm8+/^3w(65~h|`zm4+8yra#'e_,}Z[J"
 
-theorem weight_0_12 : W 0 12 = (0x2daf64d05743003d364b5bf3e9573779eef93b2522df72b69d51025c970a8709f4dcda930f1 : ℚ) / 0x923f47dfc80000000000000000000000000000 := by
+theorem weight_0_12 : W 0 12 = (wn_0_12 : ℚ) / wd_0_12 := by
   unfold W weightW
   decide +kernel
 
 theorem check_0_12 : ∀ c ∈ cases selected 0 12,
-    0x2daf64d05743003d364b5bf3e9573779eef93b2522df72b69d51025c970a8709f4dcda930f1 * xOf bands_0_12 c ≤
-      tOf bands_0_12 c * 0x923f47dfc80000000000000000000000000000 * ((16 * 2^0)^12 * 2^200) := by
+    wn_0_12 * xOf bands_0_12 c ≤
+      tOf bands_0_12 c * wd_0_12 * ((16 * 2^0)^12 * 2^200) := by
   decide +kernel
 
 theorem hT_0_12 : ∀ c ∈ cases selected 0 12,
@@ -179,120 +38,18 @@ theorem hT_0_12 : ∀ c ∈ cases selected 0 12,
 theorem sum_0_12 : ∑ c ∈ cases selected 0 12, tOf bands_0_12 c = 0x135a397 := by
   decide +kernel
 
-#print axioms hT_0_12
-#print axioms sum_0_12
 
-@[irreducible] def bands_1_12 : List TickRow := [
-  (false, 0xc, 0x1, 0xf4da28e879e53f6cb426ad8ed567216, 0x228),
-  (false, 0xc, 0x2, 0x245ea8401543b179a1a6c553dd9f4808d, 0x51d9),
-  (false, 0xc, 0x3, 0x3e6aba4ec341a8d8881919cbf56bbbbf8, 0x8c77),
-  (false, 0x4, 0x4, 0xf01222507bb6b94ba720af5ab4721d03, 0x21c5),
-  (false, 0xc, 0x4, 0x81d8daf4d6d14228eca6455fc34b2da, 0x125),
-  (false, 0x4, 0x5, 0x493aa6fed5b15beef78a8bc2c032e408e, 0xa4cc),
-  (false, 0xc, 0x5, 0x1bdf30d67842bc0a55c6cb834a2c93cc, 0x3ec),
-  (false, 0x4, 0x6, 0x166cf4b6babadbc0433b21716f976d5461, 0x3277a),
-  (false, 0xc, 0x6, 0x4a561f71ab15b0d7ae2d6d8ba9e36ba9, 0xa75),
-  (false, 0x4, 0x7, 0x2396cbba2bde62d178a8950e133014c21f, 0x50173),
-  (false, 0xc, 0x7, 0x7b83f2c8cc5090dee689f85bab34a30a, 0x1160),
-  (false, 0x4, 0x8, 0x49bcbf139adeae1504d510591700d17b3, 0xa5f1),
-  (false, 0xc, 0x8, 0x14fef0790fd6bd29072d20bbe84f6b80, 0x2f4),
-  (false, 0x4, 0x9, 0x5cb993e21c398db69b70e5459b2c3175a, 0xd0ac),
-  (false, 0xc, 0x9, 0x12dde9240db9bcaae87babbac65decee, 0x2a8),
-  (false, 0x4, 0xa, 0xb0ff771ad373421440049400d12baf4ab, 0x18e53),
-  (false, 0xc, 0xa, 0x24487b19d9151cf996f537e1adc4e31f, 0x51b),
-  (false, 0x4, 0xb, 0x10e527dbcee56c93d6cd04f57a72177ca9, 0x26058),
-  (false, 0xc, 0xb, 0x36d1297e811ace146dc872cac7d0c999, 0x7b6),
-  (false, 0x4, 0xc, 0x3b4abf588e2a4173999414029b34adf6a, 0x856f),
-  (false, 0xc, 0xc, 0xd874131998ee7180b5136ff982233d5, 0x1e8),
-  (false, 0x4, 0xd, 0x42aa1192d2fd382c7b31b99669bf79ab2, 0x9606),
-  (false, 0xc, 0xd, 0xb5f6c7dd6077c3773bea27daeb6b77c, 0x19a),
-  (false, 0x4, 0xe, 0x7831e24db2c8cb38ecbba2ec34fb2f3d2, 0x10e7e),
-  (false, 0xc, 0xe, 0x10fa4bf2822eec56d2879b6725cfed8f, 0x264),
-  (false, 0x4, 0xf, 0xb632a5d47a45681c3722eeb5cee97f26f, 0x19a06),
-  (false, 0xc, 0xf, 0x194deef048f10fecf93089fa488ddaaa, 0x390),
-  (false, 0x4, 0x10, 0x2c1a4f228366d6c13d64ea1db44e81c68, 0x6341),
-  (false, 0xc, 0x10, 0x8fab3b1dbed9cfec101244f849763fa, 0x144),
-  (false, 0x4, 0x11, 0x2fefdc3cbe997c4c30c8c198ec53b110f, 0x6be1),
-  (false, 0xc, 0x11, 0x7165c0955f95c62e29ccdbaabcda249, 0x100),
-  (false, 0x4, 0x12, 0x57678525aee3394d68dec5cc7ece3eb24, 0xc4b3),
-  (false, 0xc, 0x12, 0x9f322c41287b09aea518b658a017785, 0x167),
-  (false, 0x4, 0x13, 0x81ea7737fe5c61aeec59400fa6ade76df, 0x1245e),
-  (false, 0xc, 0x13, 0xe8bb46e3674dc55ca525492b867e29d, 0x20c),
-  (false, 0x4, 0x14, 0x1fd682ef49c77fb61d4b0034f8e773c69, 0x47a7),
-  (false, 0xc, 0x14, 0x59f4b896941c6c74fcf740e0ae4ac75, 0xcb),
-  (false, 0x4, 0x15, 0x21267a9f080454034a046052ddbac888b, 0x4a9b),
-  (false, 0xc, 0x15, 0x3a088e55098bc01492233262b4f3113, 0x83),
-  (false, 0x4, 0x16, 0x3acfd4f21ca02abaccf2a4942d204c969, 0x845b),
-  (false, 0xc, 0x16, 0x4eae5b53e5cc6caaadb4772ac180d25, 0xb2),
-  (false, 0x4, 0x17, 0x54f327c13ce3642e671207d11d41367f7, 0xbf2d),
-  (false, 0xc, 0x17, 0x6649607ff29e634b087bf379e6ce7ec, 0xe7),
-  (false, 0x4, 0x18, 0x149658feec09e05b0237a542ee4981a3a, 0x2e55),
-  (false, 0xc, 0x18, 0x28c712a78b30627c26adffcacc9bdf2, 0x5c),
-  (false, 0x4, 0x19, 0x15ba2229723178fbc9f190e23326d3901, 0x30e6),
-  (false, 0xc, 0x19, 0x22a04a5f5913d998356682ae085ea80, 0x4e),
-  (false, 0x4, 0x1a, 0x24bea2813e1fc91cac5bb1986ebb30d70, 0x52b1),
-  (false, 0xc, 0x1a, 0x2f8418167893982462461bbb4e1d853, 0x6b),
-  (false, 0x4, 0x1b, 0x3058573f25880a985f47aaf39318029f2, 0x6ccd),
-  (false, 0xc, 0x1b, 0x393cbd8d5b0cb4ec28405c442917da1, 0x81),
-  (true, 0x4, 0x4, 0x3933e09a7a299cf8af25e4ce0c2d8c3bd, 0x80bb),
-  (true, 0xc, 0x4, 0x25330f023c69fc976baa36d5b426415, 0x54),
-  (true, 0x4, 0x5, 0xd67a312148a0d74eaf620f3933468c982, 0x1e2ab),
-  (true, 0xc, 0x5, 0x82128b81954be1a91919e749d822456, 0x125),
-  (true, 0x4, 0x6, 0x131db98776fd73aa0d3dc1ae3e393ddd44, 0x2b050),
-  (true, 0xc, 0x6, 0xb15a6484f2c8f59d2eec0f1e2d3f641, 0x190),
-  (true, 0x4, 0x7, 0x1ca850fab8be0490a56b1743128dcc6a4e, 0x407de),
-  (true, 0xc, 0x7, 0x1087bd60a5eacb47426cee8ddead1b5b, 0x254),
-  (true, 0x4, 0x8, 0xc000b72d1fbc6c618da318f0e0fd73ec9, 0x1b017),
-  (true, 0xc, 0x8, 0x50d3cb28bd0343c1095c28cac971bf8, 0xb6),
-  (true, 0x4, 0x9, 0x1ea44694e2b2719c88d31e30590942b3f3, 0x44f50),
-  (true, 0xc, 0x9, 0x294fb6c6f11b3634d18ccbd8cdf22812, 0x5d0),
-  (true, 0x2, 0xa, 0xb3ab5b138484ed86f0aa8e9978d19e613, 0x19456),
-  (true, 0x6, 0xa, 0x2bc89ab852c777cb4121c1fefc661a067, 0x6289),
-  (true, 0xc, 0xa, 0x15210492028721ccde68593f19a143, 0x3),
-  (true, 0x2, 0xb, 0x10667957791ed14de38a8e93dc016e0626, 0x24e86),
-  (true, 0x6, 0xb, 0x3dc55e2bf24a2960dc06cb43d780e276f, 0x8b03),
-  (true, 0xc, 0xb, 0x1b3bfaeec6619ca0a422d05cd3aa51, 0x4),
-  (true, 0x4, 0xc, 0x15689c03ead7fcfeaaace443bb59a11bf9, 0x302dc),
-  (true, 0xc, 0xc, 0x1627ff51c060b458b7941a872fd53a1f, 0x31e),
-  (true, 0x4, 0xd, 0x16bcb4246dcb6e8b7b3851424dff0a261f, 0x332b2),
-  (true, 0xc, 0xd, 0x156c8f867ee15da5cd59da5ffa0fd8d6, 0x304),
-  (true, 0x4, 0xe, 0x1d6a8fec33b9ca95bb92350f758776ddfb, 0x42330),
-  (true, 0xc, 0xe, 0x18110ccaeb33b6212fa03512e721c828, 0x363),
-  (true, 0x2, 0xf, 0xd07fe159ef675a6e9530eb20e38171065, 0x1d537),
-  (true, 0x6, 0xf, 0x2716e452a5c3841c915a588cd7b680550, 0x57f8),
-  (true, 0xc, 0xf, 0xd39e3026e0ae5965b4e1e593b0628, 0x2),
-  (true, 0x4, 0x10, 0x11708f29736bb30c9a4a04e62f822e84ae, 0x273f3),
-  (true, 0xc, 0x10, 0xf5530bd750b336faff9c51d1b366865, 0x229),
-  (true, 0x4, 0x11, 0xf8f29ce87cbe8d6904e8ad08ece1e8c27, 0x2303e),
-  (true, 0xc, 0x11, 0xda6029e1bc95153cd092b98e460ada6, 0x1ec),
-  (true, 0x4, 0x12, 0x13e3add0adf3535ae31609bf8b602b2b2e, 0x2cc28),
-  (true, 0xc, 0x12, 0xf2e7ec948bf7e177d2b1d649f0c9daa, 0x223),
-  (true, 0x4, 0x13, 0x1cbeb54e3366e3e0e90c65ea4547c12a0e, 0x40b04),
-  (true, 0xc, 0x13, 0x142f439bdde9068996d804ca440e0042, 0x2d7),
-  (true, 0x4, 0x14, 0xcd58154d7fe0fd8c8506540cc46cfc38e, 0x1ce1d),
-  (true, 0xc, 0x14, 0xaa7612edfb6e90df87335f193a97f3e, 0x180),
-  (true, 0x4, 0x15, 0xc6c7223878153fed1abdcb1371404ff8e, 0x1bf56),
-  (true, 0xc, 0x15, 0x9dcb8f9672dd2d91c25bd74de0b6262, 0x164),
-  (true, 0x4, 0x16, 0xfa7201a2503ea6f82af99b5d3c6f6b153, 0x2339c),
-  (true, 0xc, 0x16, 0xacf4aa322298dca3a9d68c8dd461bff, 0x186),
-  (true, 0x4, 0x17, 0x166e70a0ef83eaac8a267cbb0974ef29a4, 0x327b0),
-  (true, 0xc, 0x17, 0xe36b95c9afb39d7f8e45cb4fc64d7b2, 0x200),
-  (true, 0x4, 0x18, 0xa3130007ba5314a83cbd39214ad75762e, 0x16efd),
-  (true, 0xc, 0x18, 0x7c0b229ae7fd4e5b44a1cc7bc1824d3, 0x118),
-  (true, 0x4, 0x19, 0x9ec3ee631592ff9f4649600d1d849291e, 0x1654b),
-  (true, 0xc, 0x19, 0x73e2cfe768bc459ee2807b48b4bbb23, 0x105),
-  (true, 0x4, 0x1a, 0xc5c7ee0bb7bd88626bd86e1202fe54844, 0x1bd18),
-  (true, 0xc, 0x1a, 0x816c9cbaec027b893389dde00d3cfb4, 0x124),
-  (true, 0x4, 0x1b, 0x11a0c50bc1fae3eff44bf73421726a72bf, 0x27abb),
-  (true, 0xc, 0x1b, 0xa8149971df90322c047bec1be85a7f1, 0x17b)]
+private abbrev wn_1_12 : ℕ := 0x524796c46d5b470160c9cdf65cdcdcf190e3b2ad0b1701681eb7fe2c1fbc9815f3dcfcd475
+private abbrev wd_1_12 : ℕ := 0x248fd1f7f20000000000000000000000000000
+@[irreducible] def bands_1_12 : List TickRow := eval% decTickRows2 wn_1_12 (wd_1_12 * ((16 * 2^1)^12 * 2^200)) 18 "4S$QS7eAWa+<;S~cGb?,]_4X^;Hs*?JxEbaDBFgA?zN14_$+<2=+?0TkAI9N0?=f`:}'c;]'ZUEPp3Q2*Ud)N7'~54bls=T,v?8im=mpjmD<o:'i$=>5GK7rq_n~{u^>&m=S84h%gom2f#+<^Qq;h>dQ)5%'n)<vRhbrxe>`Qo~L$r~mC&4m*@@_AY2:=.UMJ$r>t0u$'s,{PYU09rg#+91*,zWP>[U4r01p}bl&>,X(9^&(89UR6'x$>+5}9fPDXB1#Q(|(yNI^4w%(yH{4ELjb+HY%??]th)'}$[}_L_*TcR]oO.HzdxW@s4|$r*Q}JaU.p$c@36n)N9H(&&+`dQ$QHL6Fv@m;_bahv95%&W@t_b%IeUV:N:;M8Sgd(+'fY=w[:EI_u@aoDNM4X/O5*(GM&eIL6RLeLKhu0O8Gh(1$&CEVVnNa+$~oRYMo/F(L50$AmU'zI0C:AP=K4)rBRn(6$2z~hnKR(y$7IaC/#U$>F55$.eN'5g((gM,3hIdxrgP(;%,9#/la?k(_||g+enV)y65:$aCno6iIKgZK~bS6ZN7n(@&4qQqq2Qs~79tB.J|H3gt5?%P+OsLr?)DdC3K~VdC'2(DjK0N~>KORbIs5jZ5VeTL5CtRmy]od3YpTy]auzq/H(IpNJ*(_?nBhscKT@S>?kK5Hciqbc|5w`iXp7F=qRw1(O$SZi):00H6q7Z#F5jBn0+5M}.=w&}T~nYC<T&0D;@v(T%<TItou~5XtD#odH1=1I55S$JnK)U.J867JFG&~n}@r(XV/<_):8Nbik4V]2Z1o;h5WUl.vei{cWhM,eUIx}oM(^X58g^649@<Ylnmfha*~95]D.w2x7{G<(&Yf0h=}7Q(d$%YBV}/jOv=XILB0;|%sQ5bOUN1/OQS:|Px<QIRUS?(i$Og{@:]p#@9Jk7uv0r$qW5g][E<bsDwG|61(3pd|fR(mDI.E_V=yx@?G=.<>Mnni5l:W@~<H*FLpPMU4cj63a(rF6[WZPw`_yV)GU|C%n:E5q72tv9hYrsNZQ8j+~x%<(w^qSzlA29inWakJ;xaz6]5v>>~6a)xs[~X(A;.e0w3(|q.:g41(*[#j,)},%hgW'5{Cb:hpDVu(}uQ)FiY[L1Rd$#(A6|%g`lr=^t;8X%{gE_b8Y)s}XXj[eu/^Wb+Ow(Ri&haC4.hy~t7twN[tv3{$+_gl~QqV4&BxsiRyms`DR6Rn(CTPfxysn,]KT`qfGzIM2_m$+2j{y2VrsYY4x(G>4]URs+$tx2>C.5;<Q.qkIpGKqw_r$]G21:vg9,QQivjB'h9QRx&D=nxaRVFW.vLPq;Xj,#A_vPgFHa%+kO7^Hg|BPW_mR}+WsF%nhI2HmwfxQ#>c<$M_|'(qWco*TmdOkamBXjB6cP&&0s9:;x8)vQ'b<o.X(q^5V%ixwFmDAfri=@4hYI//]h`#fkP>jwJ[jZ3='mV_{tP+'Y/H>gulVarc|z9`*&>jXV+$*:]yFl4^oA.a(}z>VO4W`(yl:=FPGpyWYhyWg#tpS1(~=vjDs|d($JO#]n%;VL,`0%47<iJ3tmo.|SU?P8e$jS6)DhiJdjgDRg#JPAElVig``5%,fd^Y>c?lM,{Rd1c:X:S;+9#1e3ck6B168;#Z8NDUU`:%E/uq]OdpcojlqfI(1@iP@&_;A=UXE36N?~D|:[uoy(V?bTjT%pE&&*&W#5A@RcU2`=M4'x48TdqiNAc?~K}HSE't?p;]2T,#tN%&2R<B|2:`D$QkglJ,@JK?jl3<1/jndSJ'Cy]EZ+Ee],i%P$kHC8hU`I$Bs>}jBISBWpG4JMOb$TSO(W$V}S#2c9j'pnNxNFl7X`N$PL<0C*k{L5dI&(<)[sVST+'+8;ZRK<VHYyCkc|nxYL`S$}hoq<@$~JD@M:jgy_n4SY&Y>74*U#EC&cqE=r5iY54`X$'CMT4m^*VLVPqx<5;i6S_&Nzn@5dj&X1^Y|['M<;?i`]|BQV.cq:_#DM)OWwWe{Sd'F>o|[a{v4i48+n]8,2T7`c$(ff1<jL3+7?h?6kycW~Si)='`XXlycdW((FD#v$}Dq`h$GsqqtGT%n5rF%4b(oH.Sn%qgl$[1j;Cfo(m/'[.(H6`li`44wW1IQ.MVbg?{lH3Ss%j{:(0#)ig<ug*j$&sQ6Z`qe0nO[^OU{<cYh7Kn#1=Sx&MFVJuKdHZ^C,}ngLj>j6`vl^7t*nbhAK[uD&(NNQ_S}'y'k_{{d$A>I*op_m8[hz`|$&%rp;~Fdd_i'3$U&5PQ"
 
-theorem weight_1_12 : W 1 12 = (0x524796c46d5b470160c9cdf65cdcdcf190e3b2ad0b1701681eb7fe2c1fbc9815f3dcfcd475 : ℚ) / 0x248fd1f7f20000000000000000000000000000 := by
+theorem weight_1_12 : W 1 12 = (wn_1_12 : ℚ) / wd_1_12 := by
   unfold W weightW
   decide +kernel
 
 theorem check_1_12 : ∀ c ∈ cases selected 1 12,
-    0x524796c46d5b470160c9cdf65cdcdcf190e3b2ad0b1701681eb7fe2c1fbc9815f3dcfcd475 * xOf bands_1_12 c ≤
-      tOf bands_1_12 c * 0x248fd1f7f20000000000000000000000000000 * ((16 * 2^1)^12 * 2^200) := by
+    wn_1_12 * xOf bands_1_12 c ≤
+      tOf bands_1_12 c * wd_1_12 * ((16 * 2^1)^12 * 2^200) := by
   decide +kernel
 
 theorem hT_1_12 : ∀ c ∈ cases selected 1 12,
@@ -303,72 +60,18 @@ theorem hT_1_12 : ∀ c ∈ cases selected 1 12,
 theorem sum_1_12 : ∑ c ∈ cases selected 1 12, tOf bands_1_12 c = 0x54f817 := by
   decide +kernel
 
-#print axioms hT_1_12
-#print axioms sum_1_12
 
-@[irreducible] def bands_2_12 : List TickRow := [
-  (false, 0xc, 0x1, 0x765a88e540b6c3b56446c1ca2a23c37550, 0x9),
-  (false, 0xc, 0x2, 0x112decfa095a1832fc7b4287edd477ec124f, 0x131),
-  (false, 0xc, 0x3, 0x7fd9cc8976f2e53b6296fb3f7d4136df605c0, 0x8da6),
-  (false, 0xc, 0x4, 0xc4a2c17a3c792067194a41dd8b3802b9165bb, 0xd9db),
-  (false, 0xc, 0x5, 0x1e6aba259751b68cbd69bd301123203b863876, 0x21b31),
-  (false, 0xc, 0x6, 0x2616e83748f2803940c4c2b6c5a9e04e7f4850, 0x2a333),
-  (false, 0x4, 0x7, 0xa518133e352c869c28ebea3221c670640855, 0xb6f),
-  (false, 0xc, 0x7, 0x12628a522dfa04003319f3c2b8286e4ad14, 0x15),
-  (false, 0xc, 0x8, 0xc223eb31c9421c68aa896d72ee3765192732d, 0xd718),
-  (false, 0xc, 0x9, 0xc1893bc0540130849a7c11b323688877eac18, 0xd66c),
-  (false, 0xc, 0xa, 0x17dad4f9dcbeafe77b8b31578195b9782680d8, 0x1a6de),
-  (false, 0xc, 0xb, 0x22bbc723009676b6f0730ec1514e9325a4e277, 0x267b6),
-  (false, 0xc, 0xc, 0x8a35889390fd7da2a7b58b72081393941132f, 0x9920),
-  (false, 0xc, 0xd, 0x8341e7dec2086269ac84d5a95a94f0e55dca4, 0x916c),
-  (false, 0xc, 0xe, 0xd1142382aff5eafa4b0344a1bc026a09bbff4, 0xe7a5),
-  (false, 0xc, 0xf, 0x12e67f6a6f0453f74bf6f8ceed21f65d36b53c, 0x14f0b),
-  (false, 0xc, 0x10, 0x66aa0e3d926b5c68431e4bb2d271e332b6643, 0x71bf),
-  (false, 0xc, 0x11, 0x5fe52e4df77c355014b36c33ac1a7c879c1e7, 0x6a3f),
-  (false, 0xc, 0x12, 0x90c1ae27c45e9e25b59da701399a768449e8a, 0xa061),
-  (false, 0xc, 0x13, 0xce9fb0297272af66ebed44e345e445ec67197, 0xe4ec),
-  (false, 0xc, 0x14, 0x496a0a1139cf2386704b58220d4f4b9205ce3, 0x5157),
-  (false, 0xc, 0x15, 0x403070d88c19bd36058e5d3e96ab4799a7e1b, 0x471e),
-  (false, 0xc, 0x16, 0x5e60c1e071530ef072192614df385ef6df248, 0x6891),
-  (false, 0xc, 0x17, 0x827563511d2071856c3303fc4b489bd78b18f, 0x908a),
-  (false, 0xc, 0x18, 0x2e48513986388ee81f6f7bd4528a11519a7d1, 0x3347),
-  (false, 0xc, 0x19, 0x290f5883c4df8d03ed7fafb38db7ae57ea990, 0x2d7e),
-  (false, 0xc, 0x1a, 0x3a1f7e4ae747b3252f1082a1f6c9a2527bdfc, 0x4066),
-  (false, 0xc, 0x1b, 0x4acee9714996f54017d218e6451ebde304c0a, 0x52e2),
-  (true, 0xc, 0x3, 0x2f3233a8505f3b60a8990f1c31676acb917b7, 0x344b),
-  (true, 0xc, 0x4, 0x5005898d1f84fa1432922c8094a5ede76b50a, 0x58a9),
-  (true, 0xc, 0x5, 0x5993611639815d30860e1101edb5ddc91f08f, 0x633e),
-  (true, 0xc, 0x6, 0x7a99994aedbb5cebafbcaadce48e384b19b73, 0x87d5),
-  (true, 0xc, 0x7, 0xb89234ea975301bed31818d70e7ce490d9f89, 0xcc7e),
-  (true, 0xc, 0x8, 0x465210ca6e221f295da61c979d59473205537, 0x4de9),
-  (true, 0xc, 0x9, 0x253f21b2917646a555d5a56f169050fe676802, 0x29442),
-  (true, 0xc, 0xa, 0x2cad820f4b84dea37ab80778cd6e0969f5cb13, 0x317fd),
-  (true, 0x4, 0xb, 0x102f77915a01c0992c15dfe89f67d29ab8095, 0x11ef),
-  (true, 0xc, 0xb, 0x5e445c9ec64cb679294a83dc480ab5dab4, 0x7),
-  (true, 0xc, 0xc, 0x18c2606d18e982c5b149a7117c71ec09ccfcf7, 0x1b6e6),
-  (true, 0xc, 0xd, 0x15e6ddaea52297eaeb28b158163f8a8cc9cc93, 0x1843f),
-  (true, 0xc, 0xe, 0x1a7b07b2c6207f91a6a9751428806e41655858, 0x1d56a),
-  (true, 0xc, 0xf, 0x23f114e50565da270d63b46d85c3add232f9d8, 0x27d20),
-  (true, 0xc, 0x10, 0xf82100413cba142aaaa4a5ecc34333c7355e0, 0x112e8),
-  (true, 0xc, 0x11, 0xe87183a69018872bc9b45a060603a1c93e19c, 0x10187),
-  (true, 0xc, 0x12, 0x117ac1b0bdbceb62a6ecff23764829d31b4b6b, 0x135db),
-  (true, 0xc, 0x13, 0x1867e3c4e6dbfe6328fb4e915a55f2294ef556, 0x1b0a2),
-  (true, 0xc, 0x14, 0xbe234b24ce08adf6c1ddf8dcbc978ab5d7277, 0xd2a8),
-  (true, 0xc, 0x15, 0xaedec8a00327ff7f018bf2ebbbcdfdd0562ea, 0xc1be),
-  (true, 0xc, 0x16, 0xd0dedfeed910f76a5d3329e1a0da71b3e74f3, 0xe76a),
-  (true, 0xc, 0x17, 0x1236f38d11f07a4ce50c342cb1076f46ea1d9f, 0x142e3),
-  (true, 0xc, 0x18, 0x8fe9f5bceeebcec963e9a160ce2d97dc0ccec, 0x9f72),
-  (true, 0xc, 0x19, 0x84d466c858ee1f68a8565ac958bb24eeb63fc, 0x932a),
-  (true, 0xc, 0x1a, 0x9de2a90c8595b6a7d56fc7b45703c0f600894, 0xaeed),
-  (true, 0xc, 0x1b, 0xd8dcc0101b02ab51d6f3a66a7a390ba3bb6ef, 0xf044)]
+private abbrev wn_2_12 : ℕ := 0x1440ee9f6cf9ab1d3bdd0338815e54171699798d1f7e76de3db0244aa4cce3b718aa431025
+private abbrev wd_2_12 : ℕ := 0x1247e8fbf900000000000000000000000000000
+@[irreducible] def bands_2_12 : List TickRow := eval% decTickRows2 wn_2_12 (wd_2_12 * ((16 * 2^2)^12 * 2^200)) 21 "4QE/Ckgzoik[ca`#D@~Vf|Z4W1ay`yQSD6mil(f=U.exWlY4^6+XSN<N?P[:8HMhTI,9siVa4c?ok#7[]{$F<?HN=wbLG;Q$(4hit=g,AP=bXg`?E$S1q>wnW84m{;&LOe[i2Yq.czYM;LX:PoP'r$MKBs`^aXfQa[9JHV++V4,?4pwAwsPYcl[lBVA8pxXPJW24w?N~/6;y@N7S'2r5[LK3N;o14|?G>H@3b?4I`C,<S;F}z/X#e5%Z$r]}'N6xy0<$3h5nuxNsm45*s`'~V?8U93+%1RxN(jaQ5NK507VSbHn)#:)d*$F%gRp]5T_&556W}'>QS'~WVCbZ:bY1_XxnR5:AY<|YXV*?n#d?sx#e.pSBtR5?Nm+iJn{)8v3&^K:co>(CM'L5D2ShrMR]MTQvFs5/TBIAk>d95I1WSYp72h,C=ki(5/CKLV<h,5N8Oxv6pUz%K?Hk_&*3D`ufjX5SA:#Zjgdy#<8u6:C[@9{{CD/5X.G2XE%da%9_S%2nIw{aq,kG5^,*_fn4fM#`Lu29WSn^6`O&n5c1D60@0/$=xXb++?.#0*6Qn.5h6Mm2ia2A]nlVWyPWwa]kY9n5m)UUpDYt3`vIQQ%uhTQ%2)o(5r(n%SuUNS&>yf*(`w.(rHe$J5w+8F8a~JGK]L#ALx&qO6{0,V5|.XwhNi(X+>$T|MT;($vvM@{_^)b58zlakQ;?{$ZojutV/dQv_c/AAUD`/a#]I7e(]/CYlQN`0_h0b%``h%?Eeh0PXh^{2{Q.Ar_m5CcqTvU,ghAzA@jf(oE@zmd_r>/+b*}t1cujW1(kgWyTFF^K_w,zhw]P/]a/Z0Tww52,R?N;$_|yC:ab'?c$mJRwxrW6*d[OfX`&$/3m%{TPl^zfD##~45[AB/tES*%>3Rm&ZOR#Qf8F|z:5n`c+I`(>FZWX'5hZ/_B2CLbD7=y4`0])6?yJeg@DsETi<?&G.T5Q$`5UYn~Wizfm|M[3q6'Z@p>|cp`:`|%)a&}Q>YOV~W^]ZmP'g2i`?vG?<VtL$_Lnk4'dIOVA+5{L`DG.dRC]B]:lwQQ||>;Own6H+`IDuv/37dYOs}C%}<H%*i@v0#`NKXQxP[Y=6Xx|#n2l#}JnCel`S[<2fGH|X}GKCiyG6Xbj8(e6`X>w#XphYg;gW6=Zx'3,^T@T[`^<hS;}^pAz/01f|?G[N;<{ID`cAV]KvN)k$KCvs~ngUi}eyYf`hM:BOrL@{_H4ry:n2':Y7l_[`m8E5qU8P&7|QahsJ'4v{g0NL`r6m#SSE<~zWPwdhIX,5~l6m@`w:C39o{eE:Kjtj~MMPASeAmD`|BcJHH.rX92cX[<s|w.V5cyK"
 
-theorem weight_2_12 : W 2 12 = (0x1440ee9f6cf9ab1d3bdd0338815e54171699798d1f7e76de3db0244aa4cce3b718aa431025 : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
+theorem weight_2_12 : W 2 12 = (wn_2_12 : ℚ) / wd_2_12 := by
   unfold W weightW
   decide +kernel
 
 theorem check_2_12 : ∀ c ∈ cases selected 2 12,
-    0x1440ee9f6cf9ab1d3bdd0338815e54171699798d1f7e76de3db0244aa4cce3b718aa431025 * xOf bands_2_12 c ≤
-      tOf bands_2_12 c * 0x1247e8fbf900000000000000000000000000000 * ((16 * 2^2)^12 * 2^200) := by
+    wn_2_12 * xOf bands_2_12 c ≤
+      tOf bands_2_12 c * wd_2_12 * ((16 * 2^2)^12 * 2^200) := by
   decide +kernel
 
 theorem hT_2_12 : ∀ c ∈ cases selected 2 12,
@@ -379,8 +82,6 @@ theorem hT_2_12 : ∀ c ∈ cases selected 2 12,
 theorem sum_2_12 : ∑ c ∈ cases selected 2 12, tOf bands_2_12 c = 0x2fa09d := by
   decide +kernel
 
-#print axioms hT_2_12
-#print axioms sum_2_12
 
 end InteriorFold.Bands
 end

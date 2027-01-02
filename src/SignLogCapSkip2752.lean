@@ -5,10 +5,9 @@ import SignLogSkip2752
 namespace Alias29.U2752.LogCap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Contest
-open Alias29.U2752.Signer.Scan (Frame Advanced restored Outside)
+open Alias29.U2752.Signer.Scan (Frame Advanced restored)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -60,7 +59,4 @@ theorem ScanAt.marked (d : ScanAt entry tree h mark fs i j s) (adv : Advanced s 
     exact d.target.first.symm | (refine Eq.trans ?_ (adv.keep _ ?_); rfl; decide) |
     exact absurd hr (by decide)
 
-#print axioms ScanAt.again
-#print axioms ScanAt.direct
-#print axioms ScanAt.marked
 end Alias29.U2752.LogCap

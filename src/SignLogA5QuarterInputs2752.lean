@@ -9,9 +9,8 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Attached.Route (height)
 open Stores.Owner (Height)
-open Signer.MenuMiss (degree row Hold FrameAt)
+open Signer.MenuMiss (row FrameAt)
 open Signer.MenuChain (load)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
@@ -65,7 +64,7 @@ theorem MenuData.loads (f : MenuData h s t) (ho : o < h.count) (hi : i < 2) (hj 
   exact ⟨atIndex m (by unfold m; omega),atIndex (m+1) (by unfold m; omega)⟩
 
 namespace QuarterPath
-open Signer.MenuMiss (Safe SafeAt menu)
+open Signer.MenuMiss (Safe menu)
 theorem copy (f : FrameAt o i s t) (ho : o < 64) : KeptCopy s t := by
   refine ⟨fun q hq => f q (.inl ?_),fun q lo hi => f q (.inl ?_)⟩ <;>
     unfold Safe menu <;> omega

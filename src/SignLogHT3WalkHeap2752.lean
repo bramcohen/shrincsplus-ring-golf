@@ -1,29 +1,128 @@
+import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import Mathlib.Order.Interval.Finset.Nat
+import Mathlib.Tactic.Ring
 import SignLogHT3WalkTip2752
 import SignLogHT3WalkDescend2752
-import SignLogHT3WalkPotential2752
-
-/-!
-The heap layer of the HT3 first pass (docs/reduction/HT3FirstPassWalk2752.md).
-
-* `Written r q` : the doublewords the first pass may change: the hash ports, the START/END and
-  STEP/CUR doublewords of each frame, and the list areas (from the reference `r`).
-* `Shape r M` : the static layout at the reference state `r` (lists above the frames, ordered and
-  below `0xff6000`, LIMIT, LEFT, PARENT, label modulus `M j`, and the tip node triples).
-* `Heap r s c st cur` : the frame fields of `s` in terms of counts `c`, STEPs `st` and cursors
-  `cur`, with every unwritten doubleword equal to `r`.
-* `Heap.static` : the static doublewords of each frame keep their reference values.
-* `Heap.tip_inputs` : at a tip frame with room, every hypothesis of `tip_event` holds, with
-  `n = c j` and modulus `M (j/2)`.
--/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+section
+def cap (j : Nat) : Nat :=
+  if j < 2 then 1 else if j < 4 then 7183 else if j < 8 then 1492 else if j < 16 then 543
+  else if j < 32 then 263 else if j < 64 then 180 else if j < 128 then 144
+  else if j < 206 then 140 else if j < 256 then 14 else if j < 412 then 13 else 5
+
+def stepCap (j : Nat) : Nat := 2 * cap (2 * j) + 1
+
+def recCost (n : Nat) : Nat := 7 * n + 435
+def stepCost (x : Nat) : Nat := 4 * (x / 2 + 1) + 40
+
+def recSum (N : Nat) : Nat := 7 * (N * (N - 1) / 2) + 435 * N
+
+def stepSum (M : Nat) : Nat := 4 * ((M / 2) * (M / 2 - 1) + (M % 2) * (M / 2)) + 44 * M
+
+theorem half_succ (n : Nat) : (n + 1) * n / 2 = n * (n - 1) / 2 + n := by
+  cases n with
+  | zero => rfl
+  | succ m =>
+    have e : (m + 1 + 1) * (m + 1) = (m + 1) * m + 2 * (m + 1) := by ring
+    rw [e, Nat.add_mul_div_left _ _ (by decide)]
+    simp
+
+theorem recSum_succ (n : Nat) : recSum (n + 1) = recSum n + recCost n := by
+  unfold recSum recCost
+  rw [Nat.add_sub_cancel, half_succ]
+  ring
+
+theorem stepSum_succ (x : Nat) : stepSum (x + 1) = stepSum x + stepCost x := by
+  unfold stepSum stepCost
+  rcases Nat.even_or_odd' x with ⟨k, rfl | rfl⟩
+  · have a : (2 * k + 1) / 2 = k := by omega
+    have b : (2 * k + 1) % 2 = 1 := by omega
+    have c : 2 * k / 2 = k := by omega
+    have d : 2 * k % 2 = 0 := by omega
+    rw [a, b, c, d]
+    cases k with
+    | zero => rfl
+    | succ m => simp only [Nat.add_sub_cancel]; ring
+  · have a : (2 * k + 1 + 1) / 2 = k + 1 := by omega
+    have b : (2 * k + 1 + 1) % 2 = 0 := by omega
+    have c : (2 * k + 1) / 2 = k := by omega
+    have d : (2 * k + 1) % 2 = 1 := by omega
+    rw [a, b, c, d]
+    cases k with
+    | zero => rfl
+    | succ m => simp only [Nat.add_sub_cancel]; ring
+
+theorem recSum_mono {a b : Nat} (h : a ≤ b) : recSum a ≤ recSum b := by
+  induction h with
+  | refl => exact le_rfl
+  | step _ ih => rw [recSum_succ]; omega
+
+theorem stepSum_mono {a b : Nat} (h : a ≤ b) : stepSum a ≤ stepSum b := by
+  induction h with
+  | refl => exact le_rfl
+  | step _ ih => rw [stepSum_succ]; omega
+
+def recLeft (N c : Nat) : Nat := recSum N - recSum c
+def stepLeft (M x : Nat) : Nat := stepSum M - stepSum x
+
+def nodes : Finset Nat := Finset.Ico 2 824
+def joins : Finset Nat := Finset.Ico 1 412
+
+def phi (c st : Nat → Nat) : Nat :=
+  (∑ j ∈ nodes, recLeft (cap j) (c j)) + ∑ j ∈ joins, stepLeft (stepCap j) (st j)
+
+theorem sum_update (s : Finset Nat) (f : Nat → Nat → Nat) (c : Nat → Nat) {j : Nat} (hj : j ∈ s)
+    (v : Nat) :
+    (∑ i ∈ s, f i (Function.update c j v i)) + f j (c j) = (∑ i ∈ s, f i (c i)) + f j v := by
+  rw [← Finset.add_sum_erase s _ hj, ← Finset.add_sum_erase s (fun i => f i (c i)) hj]
+  have rest : ∑ i ∈ s.erase j, f i (Function.update c j v i) = ∑ i ∈ s.erase j, f i (c i) := by
+    refine Finset.sum_congr rfl fun i hi => ?_
+    rw [Function.update_of_ne (Finset.ne_of_mem_erase hi)]
+  simp only [Function.update_self, rest]
+  omega
+
+theorem phi_record (c st : Nat → Nat) {j : Nat} (lo : 2 ≤ j) (hi : j < 824) (room : c j < cap j) :
+    phi (Function.update c j (c j + 1)) st + recCost (c j) = phi c st := by
+  have mem : j ∈ nodes := Finset.mem_Ico.mpr ⟨lo, hi⟩
+  have e := sum_update nodes (fun i x => recLeft (cap i) x) c mem (c j + 1)
+  have mono := recSum_mono (Nat.succ_le_of_lt room)
+  have split : recLeft (cap j) (c j) = recLeft (cap j) (c j + 1) + recCost (c j) := by
+    unfold recLeft
+    rw [recSum_succ] at mono ⊢
+    omega
+  unfold phi
+  omega
+
+theorem phi_step (c st : Nat → Nat) {j : Nat} (lo : 1 ≤ j) (hi : j < 412)
+    (room : st j < stepCap j) :
+    phi c (Function.update st j (st j + 1)) + stepCost (st j) = phi c st := by
+  have mem : j ∈ joins := Finset.mem_Ico.mpr ⟨lo, hi⟩
+  have e := sum_update joins (fun i x => stepLeft (stepCap i) x) st mem (st j + 1)
+  have mono := stepSum_mono (Nat.succ_le_of_lt room)
+  have split : stepLeft (stepCap j) (st j) = stepLeft (stepCap j) (st j + 1) + stepCost (st j) := by
+    unfold stepLeft
+    rw [stepSum_succ] at mono ⊢
+    omega
+  unfold phi
+  omega
+
+def phi0 : Nat := (∑ j ∈ nodes, recSum (cap j)) + ∑ j ∈ joins, stepSum (stepCap j)
+
+theorem phi_le (c st : Nat → Nat) : phi c st ≤ phi0 := by
+  unfold phi phi0
+  exact Nat.add_le_add
+    (Finset.sum_le_sum fun j _ => Nat.sub_le _ _)
+    (Finset.sum_le_sum fun j _ => Nat.sub_le _ _)
+
+theorem phi0_eq : phi0 = 685593058 := by decide +kernel
+end
+section
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.JoinLabel
-
-variable {r s : MachineState} {M : Nat → Nat} {c st : Nat → Nat} {cur : Nat → Word} {j : Nat}
+variable {r s : MachineState} {M : Nat → Nat} {c st : Nat → Nat} {cur : Nat → Word} {j f : Nat}
 
 def lo32 (s : MachineState) (q : Word) : Word := (extractWord32 (s.getMem q) 0).zeroExtend 64
 def hi32 (s : MachineState) (q : Word) : Word := (extractWord32 (s.getMem q) 1).zeroExtend 64
@@ -68,6 +167,23 @@ structure Heap (r s : MachineState) (c st : Nat → Nat) (cur : Nat → Word) : 
   cursor : ∀ j, 1 ≤ j → j < 412 → TopSeek.word s (frame j) 28 = cur j
   outside : ∀ q, ¬ Written r q → s.getMem q = r.getMem q
 
+structure HeapUpTo (f : Nat) (r s : MachineState) (c st : Nat → Nat) (cur : Nat → Word) :
+    Prop where
+  start : ∀ j, 1 ≤ j → j < 824 → listStart s j = listStart r j
+  finish : ∀ j, 2 ≤ j → j ≤ f → j < 824 → listEnd s j = listStart r j + 32 * c j
+  bound : ∀ j, 2 ≤ j → j ≤ f → j < 824 → c j ≤ cap j
+  step : ∀ j, 1 ≤ j → j ≤ f → j < 412 → TopSeek.word s (frame j) 24 = BitVec.ofNat 64 (st j)
+  cursor : ∀ j, 1 ≤ j → j ≤ f → j < 412 → TopSeek.word s (frame j) 28 = cur j
+  outside : ∀ q, ¬ Written r q → s.getMem q = r.getMem q
+
+theorem Heap.toUpTo (h : Heap r s c st cur) : HeapUpTo 823 r s c st cur :=
+  ⟨h.1, fun j a _ b => h.2 j a b, fun j a _ b => h.3 j a b,
+    fun j a _ b => h.4 j a b, fun j a _ b => h.5 j a b, h.6⟩
+
+theorem HeapUpTo.toHeap (h : HeapUpTo 823 r s c st cur) : Heap r s c st cur :=
+  ⟨h.1, fun j a b => h.2 j a (by omega) b, fun j a b => h.3 j a (by omega) b,
+    fun j a b => h.4 j a (by omega) b, fun j a b => h.5 j a (by omega) b, h.6⟩
+
 theorem frame_lt (hj : j < 824) : (frame j).toNat < 0x9ee00 := by
   rw [frame_nat (by omega)]; omega
 
@@ -77,7 +193,6 @@ theorem frame_add_nat (hj : j < 824) (d : Nat) (hd : d < 64) :
     Nat.mod_eq_of_lt (show d < 2^64 by omega),
     Nat.mod_eq_of_lt (show 0x92000 + 64*j + d < 2^64 by omega)]
 
-/-- A frame doubleword at offset `d ∈ {8, 16, 32, 40, 48, 56}` is never written. -/
 theorem static_unwritten (shape : Shape r M) (lo : 1 ≤ j) (hj : j < 824) (d : Nat)
     (hd : d < 64) (h8 : d % 8 = 0) (h0 : d ≠ 0) (h24 : d ≠ 24) :
     ¬ Written r (frame j + BitVec.ofNat 64 d) := by
@@ -90,15 +205,19 @@ theorem static_unwritten (shape : Shape r M) (lo : 1 ≤ j) (hj : j < 824) (d : 
     simp at this; omega
   · have := shape.listLo k k1 k2; omega
 
+theorem HeapUpTo.static (heap : HeapUpTo f r s c st cur) (shape : Shape r M) (lo : 1 ≤ j)
+    (hj : j < 824) (d : Nat) (hd : d < 64) (h8 : d % 8 = 0) (h0 : d ≠ 0) (h24 : d ≠ 24) :
+    s.getMem (frame j + BitVec.ofNat 64 d) = r.getMem (frame j + BitVec.ofNat 64 d) :=
+  heap.outside _ (static_unwritten shape lo hj d hd h8 h0 h24)
+
 theorem Heap.static (heap : Heap r s c st cur) (shape : Shape r M) (lo : 1 ≤ j) (hj : j < 824)
     (d : Nat) (hd : d < 64) (h8 : d % 8 = 0) (h0 : d ≠ 0) (h24 : d ≠ 24) :
     s.getMem (frame j + BitVec.ofNat 64 d) = r.getMem (frame j + BitVec.ofNat 64 d) :=
-  heap.outside _ (static_unwritten shape lo hj d hd h8 h0 h24)
+  heap.toUpTo.static shape lo hj d hd h8 h0 h24
 
 theorem toNat_zext32 (x : BitVec 32) : (x.zeroExtend 64).toNat = x.toNat := by
   rw [BitVec.zeroExtend_eq_setWidth, BitVec.toNat_setWidth_of_le (by decide)]
 
-/-- Every hypothesis of `tip_event` at a tip frame with room. -/
 theorem Heap.tip_inputs (heap : Heap r s c st cur) (shape : Shape r M)
     (ports : TopHash.Ports s) (ptr : s.getReg .x4 = frame j) (lo : 412 ≤ j) (hj : j < 824)
     (room : c j < cap j) :
@@ -173,9 +292,8 @@ theorem Heap.tip_inputs (heap : Heap r s c st cur) (shape : Shape r M)
   · rw [slotN]; unfold MEMORY_BYTES; omega
   · rw [ptr, fj]; omega
   · rw [ptr, startN, fj]; omega
-
+end
 #print axioms static_unwritten
 #print axioms Heap.static
 #print axioms Heap.tip_inputs
-
 end Alias29.U2752.SignerLog.HT3Walk

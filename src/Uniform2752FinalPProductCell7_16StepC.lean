@@ -430,11 +430,4 @@ theorem guard_ok : checkRange 0 792 (checkGuardAt 7 stateBankCell gBankQ7 bank11
   checkRange_of_cuts [32, 64, 96, 128, 160, 192, 224, 256, 288, 320, 352, 384, 416, 448, 480, 512, 544, 576, 608, 640, 672, 704, 736, 768, 792] 0 (by decide)
     ⟨sG_0, sG_1, sG_2, sG_3, sG_4, sG_5, sG_6, sG_7, sG_8, sG_9, sG_10, sG_11, sG_12, sG_13, sG_14, sG_15, sG_16, sG_17, sG_18, sG_19, sG_20, sG_21, sG_22, sG_23, sG_24, trivial⟩
 
-#print axioms step_block_8
-#print axioms step_block_9
-#print axioms step_block_10
-#print axioms gBankQ7_eq
-#print axioms radBank7_16_eq
-#print axioms wf_ok_all
-#print axioms guard_ok
 end Uniform2754.ChainDetailed.Product.Cell7_16

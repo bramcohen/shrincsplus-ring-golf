@@ -2,13 +2,12 @@ import SignLogCapChildFilter2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "Which lists are being executed". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.OwnerTip (w)
 open Signer.Scan.Stores.OwnerOffer (Entry)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 
 variable {H m z : Nat} {t : MachineState} {a : BitVec 256} {x : RowLabel} {p : Word}
 

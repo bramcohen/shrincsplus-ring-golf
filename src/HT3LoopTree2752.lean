@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (Items)
 open TopCombine (loc)
 open Signer.Scan.Attached.Route.LowerCall.Batch (mem_of_halves)
-set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1500000
 

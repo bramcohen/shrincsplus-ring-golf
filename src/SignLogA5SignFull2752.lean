@@ -3,14 +3,13 @@ import Top2752Narrow
 
 /-! Bind both outcomes to the restricted return. See SignLogA5FullPass2752.md. -/
 namespace Alias29.U2752.Top.Mem
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
 open SignerLog.HT3Clear (restricted returnedPC)
 open SignerLog.HT3Walk (liveCall)
 open Signer.Scan (chosenPair)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2500000
 

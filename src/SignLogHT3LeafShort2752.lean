@@ -2,12 +2,11 @@ import SignLogHT3SliceEntry2752
 
 /-! Ordinary setup paths in the tree window. See SignLogHT3LeafSeek2752. -/
 namespace Alias29.U2752.SignerLog.LeafSeek
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3Return (Path Route topWindow topCut suffix suffix_at)
 open SignerLog.Scan.PathWindow (slice_run)
-set_option autoImplicit false
 
 theorem short {s t : MachineState} {k c : Nat} (h : Hash)
     (size : image.code.length = 8006) (run : Steps topWindow s k c t) :

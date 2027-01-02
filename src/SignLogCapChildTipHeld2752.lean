@@ -9,7 +9,6 @@ open Signer.OwnerTip (w read)
 open Signer.OwnerMenu (Entry Choices requested tipExtension)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1900000
 

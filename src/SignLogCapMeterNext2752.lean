@@ -4,13 +4,10 @@ import SignLogCapMeterFill2752
 /-! Cycle accounting for Top2752ScanNext.
 See docs/reduction/LogCapMeter2752.md. -/
 namespace Alias29.U2752.Top.Mem.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
-open Alias29.Images.FieldTree (nodeLo0 nodeLo1 InMerkle)
-open Alias29.U2752.HT3.Frames (addr lists)
-set_option autoImplicit false
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
@@ -267,7 +264,4 @@ theorem visit_priced (c : HT3.Matched.Blocks im b) (T : Leaves) :
     have vr := visit_priced c T r w.2.2.2.2.2 nr
     exact visit_join c T w nd vl vr
 
-#print axioms visit_tip
-#print axioms visit_join
-#print axioms visit_priced
 end Alias29.U2752.Top.Mem.Meter

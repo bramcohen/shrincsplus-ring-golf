@@ -72,6 +72,69 @@ theorem hfresh_of_stages (i : ℕ) (j : Level)
   hfresh sk top m tree0 mark0 hD i j run entry step seed
     (fun g hl w => price_width sk top m tree0 mark0 hD j w cov hl (seed g hl) (data g hl w))
 
+/-- Discharge `WidthBound` directly from `JointStageCouplings` (`CERT.3.2.6.C`, `RL-40`),
+    automatically proving the physical-selection class membership `hsub` from `hl` and `seed`. -/
+theorem price_width_of_joint (j : Level) (w : Width)
+    (cov : Covered (D := D) sk m)
+    (hl : liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i ((m, g) : Sample D) = some j)
+    (seed : SeedSeen sk top m tree0 mark0 i g)
+    (st : StageTimes D) (succ3 succ2 succ1 succ0 : (D → BitVec 256) → Prop)
+    (scan : ∀ h, transcript sub sk (keyedView tree0 top) (keyedView mark0 top) top i (m, h) =
+        view sk top m tree0 mark0 i g →
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = some j →
+      kindAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = .fresh →
+      widthAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = w →
+      runBlocks sub sk (m, h) (st.tScan h).val ≤
+        feeAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) + 1)
+    (hstop : ∀ h, transcript sub sk (keyedView tree0 top) (keyedView mark0 top) top i (m, h) =
+        view sk top m tree0 mark0 i g →
+      liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = some j →
+      kindAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = .fresh →
+      widthAt sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = w →
+      (¬ succ3 h → costHT1 sub sk m st h = 0 ∧ costHT0 sub sk m st h = 0 ∧
+        costOwn sub sk m st h = 0 ∧
+        costTerm sub sk (keyedView tree0 top) (keyedView mark0 top) m i st h = 0 ∧
+        (liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) (m, h)).elim 1 sheet15Flow.value ≤
+          (Uniform2752.SignSheet15.nextValAt Uniform2752.SignSheet15.quotes15 j : ℝ)) ∧
+      (succ3 h → ¬ succ2 h → costHT0 sub sk m st h = 0 ∧ costOwn sub sk m st h = 0 ∧
+        costTerm sub sk (keyedView tree0 top) (keyedView mark0 top) m i st h = 0 ∧
+        (liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) (m, h)).elim 1 sheet15Flow.value ≤
+          (Uniform2752.SignSheet15.nextValAt Uniform2752.SignSheet15.quotes15 j : ℝ)) ∧
+      (succ3 h → succ2 h → ¬ succ1 h → costOwn sub sk m st h = 0 ∧
+        costTerm sub sk (keyedView tree0 top) (keyedView mark0 top) m i st h = 0 ∧
+        (liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) (m, h)).elim 1 sheet15Flow.value ≤
+          (Uniform2752.SignSheet15.nextValAt Uniform2752.SignSheet15.quotes15 j : ℝ)) ∧
+      (succ3 h → succ2 h → succ1 h → ¬ succ0 h →
+        costTerm sub sk (keyedView tree0 top) (keyedView mark0 top) m i st h = 0 ∧
+        (liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) (m, h)).elim 1 sheet15Flow.value ≤
+          (Uniform2752.SignSheet15.nextValAt Uniform2752.SignSheet15.quotes15 j : ℝ)) ∧
+      (succ3 h → succ2 h → succ1 h → succ0 h →
+        costTerm sub sk (keyedView tree0 top) (keyedView mark0 top) m i st h ≤ 154 ∧
+        liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) (i + 1) (m, h) = none))
+    (jc : JointStageCouplings sub sk (keyedView tree0 top) (keyedView mark0 top) top m i j
+      (view sk top m tree0 mark0 i g)
+      (q0C sk top m tree0 mark0 hD i (kap sk top m tree0 mark0 i g))
+      (markC sk top m tree0 mark0 i (kap sk top m tree0 mark0 i g))
+      (fsC sk top m tree0 mark0 i (kap sk top m tree0 mark0 i g))
+      w st succ3 succ2 succ1 succ0) :
+    WidthBound sk top m tree0 mark0 hD i j g w := by
+  refine price_width sk top m tree0 mark0 hD j w cov hl seed
+    (StageData.ofJointCoupling st succ3 succ2 succ1 succ0 scan hstop ?_ jc)
+  intro h e live fresh wide
+  have k := (view_iff_kap hl seed (g' := h)).mp e
+  have hq := (cut_hq (hD := hD) i j _ h k live).symm
+  have hmk := (cut_hmark i j _ h k live).symm
+  have hfs := (cut_hfs i j _ h k live).symm
+  have hpk : physKind sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) = .fresh w :=
+    (kindAt_fresh_iff sub sk (keyedView tree0 top) (keyedView mark0 top) i (m, h) w).mp ⟨fresh, wide⟩
+  have hrep : scanReply sub sk i (m, h) = h (q0C sk top m tree0 mark0 hD i (kap sk top m tree0 mark0 i g)) := by
+    unfold scanReply hashOf
+    rw [hq, extend, dif_pos (q0C sk top m tree0 mark0 hD i (kap sk top m tree0 mark0 i g)).property]
+  rw [← hmk, ← hfs, ← hrep]
+  exact hpk
+
+#print axioms price_width_of_joint
+
 #print axioms price_width
 #print axioms hfresh_of_stages
 

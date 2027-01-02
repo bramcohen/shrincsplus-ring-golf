@@ -4,12 +4,11 @@ import HT3BeforeStatic2752
 /-! The first tip and two empty scans leave all fields of the
 seven header records used at the end of keygen intact. -/
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (read w)
-open LeafMark (Mode Runs)
-set_option autoImplicit false
+open LeafMark (Mode)
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1300000
 

@@ -11,7 +11,6 @@ open Alias29.U2752.Signer.Scan.Stores.OwnerOffer.Callback (Veto Done Resume)
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Opening (Typed)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

@@ -8,7 +8,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores
 open Signer.Scan.Stores.Owner (Height)
-set_option autoImplicit false
 set_option maxHeartbeats 1000000
 
 theorem Key.flagSlot (k : Key) :

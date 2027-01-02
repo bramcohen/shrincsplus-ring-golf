@@ -9,11 +9,10 @@ them need to be preserved between loading the image and scanning the salt.
 -/
 
 namespace Alias29.U2752.SignerLog.Scan
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1500000
 

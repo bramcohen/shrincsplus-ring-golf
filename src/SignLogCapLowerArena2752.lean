@@ -8,13 +8,10 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open Signer.Scan.Attached.Route.LowerCall (Again parent)
-open Signer.Scan.Stores.UpperOffer (Snapshot Outside)
+open Signer.Scan.Attached.Route.LowerCall (Again)
+open Signer.Scan.Stores.UpperOffer (Outside)
 open Signer.Scan.Stores.UpperOffer.Callback (Away Unchanged)
 open LowerFrames (count)
-open LogHeads.Append (Bank pointer)
-open LogHeads.Scan (Held saved cur)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -69,8 +66,4 @@ theorem Arena.changed (base : Arena l a s) (e : TopSeek.Deep.Changed s t w)
   intro x high
   exact e.keep x (by intro eq; rw [eq] at high; omega)
 
-#print axioms Arena.empty
-#print axioms Arena.resume
-#print axioms Arena.root
-#print axioms Arena.changed
 end Alias29.U2752.LogHeap.Meter

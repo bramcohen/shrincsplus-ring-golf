@@ -7,18 +7,13 @@ set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
 set_option Elab.async false
 
-def z6 := fetch data 11
-def v6 := Tree.read (fun k => broad 16 7 5 k (memo v5)) z6
-theorem V6 : v6 = uniform 16 7 6 := certifyBroadFast 16 7 5 v5 z6 V5 (by decide +kernel)
-def t6 := fetch data 12
-def c6 := Tree.read (uncached 16 7 5 v5 c5) t6
-theorem C6 : c6 = phase 16 7 6 := certifyFast 16 7 5 v5 c5 t6 V5 C5 (by decide +kernel)
+def v6 := mkV 16 7 5 v5 data 11
+theorem V6 : v6 = uniform 16 7 6 := cv 16 7 5 v5 data 11 V5
+def c6 := mkC 16 7 5 v5 c5 data 12
+theorem C6 : c6 = phase 16 7 6 := cc 16 7 5 v5 c5 data 12 V5 C5
 
-def z7 := fetch data 13
-def v7 := Tree.read (fun k => broad 16 7 4 k (memo v6)) z7
-theorem V7 : v7 = uniform 16 7 7 := certifyBroadFast 16 7 6 v6 z7 V6 (by decide +kernel)
-def t7 := fetch data 14
-def c7 := Tree.read (uncached 16 7 6 v6 c6) t7
-theorem C7 : c7 = phase 16 7 7 := certifyFast 16 7 6 v6 c6 t7 V6 C6 (by decide +kernel)
-#print axioms C7
+def v7 := mkV 16 7 6 v6 data 13
+theorem V7 : v7 = uniform 16 7 7 := cv 16 7 6 v6 data 13 V6
+def c7 := mkC 16 7 6 v6 c6 data 14
+theorem C7 : c7 = phase 16 7 7 := cc 16 7 6 v6 c6 data 14 V6 C6
 end Alias29.Integer.Alias29Check07

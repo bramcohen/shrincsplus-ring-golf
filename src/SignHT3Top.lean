@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHT3Select
 
 /-! First HT3 edge, including the special quotient from the opposite
@@ -10,23 +11,23 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1200000
 
-abbrev edge.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.c 0xffb360#64) }, [], []⟩, (.ite .ne (.reg .x21) (.c 0xffb360#64) (.c 0x1bd8#64) (.c 0x1bac#64)), .branch, 3, 3⟩
+abbrev edge.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (eC 0xffb360) }, [], []⟩, (.ite .ne (eR .x21) (eC 0xffb360) (eC 0x1bd8) (eC 0x1bac)), .branch, 3, 3⟩
 theorem edge : (symRun {} (part 22 3) 0x1ba0 3) = some edge.res := by rfl
-abbrev address.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r7 := (.bin .add (.reg .x2) (.bin .sll (.bin .xor (.bin .sltu (.c 0#64) (.reg .x7)) (.c 1#64)) (.c 4#64))) }, [], []⟩, (.c 0x1bbc#64), .fuel, 4, 4⟩
+abbrev address.res : Result :=
+  ⟨⟨{ RegFile.init with r7 := (bA (eR .x2) (bL (bX (.bin .sltu (eC 0) (eR .x7)) (eC 1)) (eC 4))) }, [], []⟩, (eC 0x1bbc), .fuel, 4, 4⟩
 theorem address : (symRun {} (part 25 4) 0x1bac 4) = some address.res := by rfl
-abbrev special.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x7) (.c 0xfffffffffffffac0#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .add (.reg .x7) (.c 0xfffffffffffffac8#64))
-  let e3 : E := (.ld e2)
-  ⟨⟨{ RegFile.init with r7 := (.c 0x70d08#64), r10 := e1, r11 := e3 }, [(⟨none, 0x70d10#64⟩, e3), (⟨none, 0x70d08#64⟩, e1)], [.valid ⟨(some (.reg .x7)), 0xfffffffffffffac8#64⟩ 8, .valid ⟨(some (.reg .x7)), 0xfffffffffffffac0#64⟩ 8]⟩, (.c 0x1c34#64), .jump, 7, 7⟩
+abbrev special.res : Result :=
+  let e0 := (bA (eR .x7) (eC 0xfffffffffffffac0))
+  let e1 := (.ld e0)
+  let e2 := (bA (eR .x7) (eC 0xfffffffffffffac8))
+  let e3 := (.ld e2)
+  ⟨⟨{ RegFile.init with r7 := (eC 0x70d08), r10 := e1, r11 := e3 }, [(⟨none, 0x70d10#64⟩, e3), (⟨none, 0x70d08#64⟩, e1)], [.valid (mA .x7 0xfffffffffffffac8) 8, .valid (mA .x7 0xfffffffffffffac0) 8]⟩, (eC 0x1c34), .jump, 7, 7⟩
 theorem special : (symRun {} (part 29 7) 0x1bbc 7) = some special.res := by rfl
-abbrev more.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x17) (.c 16#64))
-  let e1 : E := (.ld e0)
-  ⟨⟨{ RegFile.init with r17 := (.un (.ld .wu 0) e1), r18 := (.un (.ld .wu 4) e1), r21 := (.bin .add (.reg .x21) (.c 2#64)) }, [], [.valid ⟨(some (.reg .x17)), 16#64⟩ 4, .align8 (.reg .x17), .valid ⟨(some (.reg .x17)), 20#64⟩ 4]⟩, (.c 0x1b7c#64), .jump, 4, 4⟩
+abbrev more.res : Result :=
+  let e0 := (bA (eR .x17) (eC 16))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r17 := (.un (.ld .wu 0) e1), r18 := (.un (.ld .wu 4) e1), r21 := (bA (eR .x21) (eC 2)) }, [], [.valid (mA .x17 16) 4, .align8 (eR .x17), .valid (mA .x17 20) 4]⟩, (eC 0x1b7c), .jump, 4, 4⟩
 theorem more : (symRun {} (part 59 4) 0x1c34 4) = some more.res := by rfl
 
 variable {s t : MachineState} {i r j : Nat} {m d : Word}

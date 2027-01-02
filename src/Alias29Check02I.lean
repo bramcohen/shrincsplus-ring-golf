@@ -29,5 +29,4 @@ theorem size10u64 : shapeSafe 2 1 (phase 64 2 10) := by
   decide +kernel
 theorem sizeAll : (shapeSafe 2 10 (phase 16 2 1)) ∧ (shapeSafe 2 9 (phase 16 2 2)) ∧ (shapeSafe 2 8 (phase 16 2 3)) ∧ (shapeSafe 2 7 (phase 16 2 4)) ∧ (shapeSafe 2 6 (phase 16 2 5)) ∧ (shapeSafe 2 5 (phase 16 2 6)) ∧ (shapeSafe 2 4 (phase 16 2 7)) ∧ (shapeSafe 2 3 (phase 16 2 8)) ∧ (shapeSafe 2 2 (phase 16 2 9)) ∧ (shapeSafe 2 1 (phase 16 2 10)) ∧ (shapeSafe 2 1 (phase 32 2 10)) ∧ (shapeSafe 2 1 (phase 64 2 10)) :=
   ⟨size1u16,size2u16,size3u16,size4u16,size5u16,size6u16,size7u16,size8u16,size9u16,size10u16,size10u32,size10u64⟩
-#print axioms sizeAll
 end Alias29.Integer.Alias29Check02

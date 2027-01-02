@@ -10,8 +10,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree
 open LeafMark
-open LeafAll (digits limbs prologue)
-set_option autoImplicit false
+open LeafAll (digits)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1400000
 

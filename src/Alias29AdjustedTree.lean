@@ -22,6 +22,37 @@ theorem Tree.join (f : Nat → Nat) (t : Tree)
   cases t with
   | leaf => exact hl
   | split => rw [Tree.test,Bool.and_eq_true]; exact ⟨hl,hr⟩
+theorem Tree.join4 (f : Nat → Nat) (t : Tree)
+    (h0 : t.left.left.test f = true) (h1 : t.left.right.test f = true)
+    (h2 : t.right.left.test f = true) (h3 : t.right.right.test f = true) : t.test f = true :=
+  Tree.join f t (Tree.join f t.left h0 h1) (Tree.join f t.right h2 h3)
+theorem Tree.join8p (f : Nat → Nat) (t : Tree)
+    (h0 : t.left.left.left.test f = true) (h1 : t.left.left.right.test f = true)
+    (h2 : t.left.right.left.test f = true) (h3 : t.left.right.right.test f = true)
+    (h4 : t.right.left.left.test f = true) (h5 : t.right.left.right.test f = true)
+    (h6 : t.right.right.left.test f = true) (h7 : t.right.right.right.test f = true) : t.test f = true :=
+  Tree.join4 f t (Tree.join f t.left.left h0 h1) (Tree.join f t.left.right h2 h3)
+    (Tree.join f t.right.left h4 h5) (Tree.join f t.right.right h6 h7)
+theorem Tree.join8 (f : Nat → Nat) (t : Tree)
+    (h0 : t.left.left.left.test f = true := by decide +kernel)
+    (h1 : t.left.left.right.test f = true := by decide +kernel)
+    (h2 : t.left.right.left.test f = true := by decide +kernel)
+    (h3 : t.left.right.right.test f = true := by decide +kernel)
+    (h4 : t.right.left.left.test f = true := by decide +kernel)
+    (h5 : t.right.left.right.test f = true := by decide +kernel)
+    (h6 : t.right.right.left.test f = true := by decide +kernel)
+    (h7 : t.right.right.right.test f = true := by decide +kernel) : t.test f = true :=
+  Tree.join8p f t h0 h1 h2 h3 h4 h5 h6 h7
+theorem Tree.join16 (f : Nat → Nat) (t : Tree)
+    (hl : t.left.test f = true := by exact Tree.join8 _ _)
+    (hr : t.right.test f = true := by exact Tree.join8 _ _) : t.test f = true :=
+  Tree.join f t hl hr
+theorem Tree.join64 (f : Nat → Nat) (t : Tree)
+    (h0 : t.left.left.test f = true := by exact Tree.join16 _ _)
+    (h1 : t.left.right.test f = true := by exact Tree.join16 _ _)
+    (h2 : t.right.left.test f = true := by exact Tree.join16 _ _)
+    (h3 : t.right.right.test f = true := by exact Tree.join16 _ _) : t.test f = true :=
+  Tree.join4 f t h0 h1 h2 h3
 theorem Tree.ok (f : Nat → Nat) (t : Tree) (h : t.test f = true) : t.read f = f := by
   funext j
   induction t with

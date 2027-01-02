@@ -16,7 +16,6 @@ open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
 open Alias29.Shortage (Ans)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
@@ -53,6 +52,28 @@ theorem ChildSteps.draws (steps : ChildSteps h l p c a sa X xs ys)
       (by omega) (Nat.le_trans cap.length_le (lists.leftCap y))
       (steps.right j small live y item)
 
+theorem physical_owner_of {Q V : Type} [DecidableEq Q] (M : RootModel Q V 0)
+    (z : Q → Ans) (good : (M.rootOf z).Good 0) (ok : ¬ M.ovfOf z)
+    {start s : MachineState} {n b : Nat} {S : OwnerData → List RowLabel → List RowLabel → Prop}
+    (draws : ∀ {Y xs ys root}, S Y xs ys → StoppedLists root (rowTag 0) xs ys →
+      RealDraws (ownerModel h p l c (selectedAt h p a sa)) h ownerStop 0 (rowTag 0) xs ys
+        (Checkpoint h l p c a sa Y))
+    (body : ∀ ls rs, M.left.evalPhys z = some ls → M.right.evalPhys z = some rs →
+      ls.length ≤ width 0 → rs.length ≤ width 0 → ∃ X,
+      S X (ls.map M.toLabel) (rs.map M.toLabel) ∧ Point l p c a sa 0 s ∧ X 0 s b)
+    (callback : Handle h l (selectedAt h p a sa)) (pre : Prefix image h ownerStop start s n)
+    (zero : pad s = 0) (credit : 1150000 ≤ slots s) (work : n+b ≤ 700000000) :
+    Prepared h c (answer h p 0) ((M.rootOf z).order 0) start := by
+  obtain ⟨ls,rs,left,right,lsize,rsize,lists⟩ := physical_lists M z good ok
+  obtain ⟨Y,steps,point,data⟩ := body ls rs left right lsize rsize
+  have init : Checkpoint h l p c a sa Y 0 (s,b) := ⟨s,0,b,.refl,by simp,rfl,rfl,point,data⟩
+  have run := ((draws steps lists).dispatch lists).complete (s := (s,b)) clear_owner
+    lists.agree (by rw [Nat.min_eq_left (Nat.zero_le _)]; exact init)
+  have size : ((M.rootOf z).order 0).length ≤ 1150000 := by
+    rw [Root.order,List.length_take]
+    exact Nat.min_le_left _ _
+  exact (owner_heap (p := p)).prepare callback run pre zero (size.trans credit) work size
+
 theorem physical_owner {Q V : Type} [DecidableEq Q] (M : RootModel Q V 0)
     (z : Q → Ans) (good : (M.rootOf z).Good 0) (ok : ¬ M.ovfOf z)
     {start s : MachineState} {n b : Nat}
@@ -62,16 +83,8 @@ theorem physical_owner {Q V : Type} [DecidableEq Q] (M : RootModel Q V 0)
       Point l p c a sa 0 s ∧ X 0 s b)
     (callback : Handle h l (selectedAt h p a sa)) (pre : Prefix image h ownerStop start s n)
     (zero : pad s = 0) (credit : 1150000 ≤ slots s) (work : n+b ≤ 700000000) :
-    Prepared h c (answer h p 0) ((M.rootOf z).order 0) start := by
-  obtain ⟨ls,rs,left,right,lsize,rsize,lists⟩ := physical_lists M z good ok
-  obtain ⟨Y,steps,point,data⟩ := body ls rs left right lsize rsize
-  have init : Checkpoint h l p c a sa Y 0 (s,b) := ⟨s,0,b,.refl,by simp,rfl,rfl,point,data⟩
-  have run := ((steps.draws lists).dispatch lists).complete (s := (s,b)) clear_owner
-    lists.agree (by rw [Nat.min_eq_left (Nat.zero_le _)]; exact init)
-  have size : ((M.rootOf z).order 0).length ≤ 1150000 := by
-    rw [Root.order,List.length_take]
-    exact Nat.min_le_left _ _
-  exact (owner_heap (p := p)).prepare callback run pre zero (size.trans credit) work size
+    Prepared h c (answer h p 0) ((M.rootOf z).order 0) start :=
+  physical_owner_of M z good ok (fun steps lists => steps.draws lists) body callback pre zero credit work
 
 end
 end Alias29.U2752.LogHeads.Bucket.Site

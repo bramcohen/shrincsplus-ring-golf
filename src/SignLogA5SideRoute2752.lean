@@ -7,11 +7,10 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
-open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
+open Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
 
@@ -33,13 +32,13 @@ theorem selected (v : Valid g) (hi : j < 2) (s : MachineState) :
     ptr g s j = Alias29.U2752.Signer.MenuMiss.half g.owner.toNat j (s.getByte (g.table j)).toNat := by
   have := v.owner
   apply BitVec.eq_of_toNat_eq
-  rw [Alias29.U2752.Signer.Scan.Stores.Cached.ptr,v.half_nat hi,Alias29.U2752.Signer.MenuMiss.half,Alias29.U2752.Signer.MenuMiss.w,Alias29.U2752.Signer.MenuMiss.menu,
+  rw [Stores.Cached.ptr,v.half_nat hi,Alias29.U2752.Signer.MenuMiss.half,Alias29.U2752.Signer.MenuMiss.w,Alias29.U2752.Signer.MenuMiss.menu,
     bv_ofNat_toNat_of_lt (by omega)]
   omega
 
-private theorem returned {k : Nat} (c : Alias29.U2752.Signer.Scan.Stores.Cached.Side g j s)
+private theorem returned {k : Nat} (c : Stores.Cached.Side g j s)
     (out : Alias29.U2752.Signer.MenuMiss.Filled g.owner.toNat j k s t) :
-    Alias29.U2752.Signer.Scan.Stores.Cached.Side g j t ∧ Alias29.U2752.Signer.Scan.Stores.Cached.WalkRegs s t :=
+    Stores.Cached.Side g j t ∧ Stores.Cached.WalkRegs s t :=
   ⟨⟨⟨⟨(out.regs _ (by decide)).trans c.state,(out.regs _ (by decide)).trans c.mode,
     (out.regs _ (by decide)).trans c.src,(out.regs _ (by decide)).trans c.len,
     (out.regs _ (by decide)).trans c.dst⟩,(out.regs _ (by decide)).trans c.radix,
@@ -50,8 +49,8 @@ private theorem returned {k : Nat} (c : Alias29.U2752.Signer.Scan.Stores.Cached.
 theorem heapCopy (a : HeapOnly s t) : KeptCopy s t :=
   ⟨fun z hz => a z (by omega),fun z lo hi => a z (.inl (by omega))⟩
 
-theorem bounds (a : KeptCopy s t) (valid : Valid g) (b : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s) : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g t := by
-  have high : Alias29.U2752.Signer.Scan.Stores.Menu.High s t := fun z hz => a.inputs z (by omega)
+theorem bounds (a : KeptCopy s t) (valid : Valid g) (b : Stores.Menu.Bounds g s) : Stores.Menu.Bounds g t := by
+  have high : Stores.Menu.High s t := fun z hz => a.inputs z (by omega)
   constructor
   · intro j hj
     rw [(commonHalf high valid hj).1]
@@ -105,7 +104,7 @@ private theorem branch (a : Probe.Tested g i.val s u)
 theorem route (q : Hash) (valid : Valid g) (owner : g.owner.toNat = o.val)
     (data : MenuData h s t) (cache : Paired L s t)
     (a : Probe.Tested g i.val s u) (b : Probe.Tested g i.val t v)
-    (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Alias29.U2752.Signer.Scan.Stores.Menu.Bounds g s)
+    (key : (s.getByte (g.table i.val)).toNat = k.val) (size : Stores.Menu.Bounds g s)
     (la : OfferAt p s) (lb : OfferAt p t) :
     ∃ l r len M, good q ownerStop (.leaf p) u l len ∧ good q ownerStop (.leaf p) v r len ∧
       Paired M l r ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧

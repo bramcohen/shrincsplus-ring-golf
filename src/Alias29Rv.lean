@@ -1302,6 +1302,22 @@ theorem Result.toState_getMem_of_read (r : Result) (s : MachineState) {cfg : Con
 theorem Result.toState_getMem_frame (r : Result) (s : MachineState) (a : Word)
     (h : ∀ p ∈ r.st.mem, a ≠ p.1.eval s) : (r.toState s).getMem a = s.getMem a :=
   memEval_frame s _ a h
+namespace S
+abbrev zC (n : Nat) : E := .c (BitVec.ofNat 64 n)
+abbrev zR (r : Reg) : E := .reg r
+abbrev zM (r : Reg) (n : Nat) : Addr := ⟨some (.reg r), BitVec.ofNat 64 n⟩
+abbrev zZ (n : Nat) : Addr := ⟨none, BitVec.ofNat 64 n⟩
+abbrev zV (r : Reg) (n : Nat) : Oblig := .valid ⟨some (.reg r), BitVec.ofNat 64 n⟩ 8
+abbrev zA (a b : E) : E := .bin .add a b
+abbrev zS (a b : E) : E := .bin .sub a b
+abbrev zU (a b : E) : E := .bin .mul a b
+abbrev zL (a b : E) : E := .bin .sll a b
+abbrev zG (a b : E) : E := .bin .srl a b
+abbrev zN (a b : E) : E := .bin .and a b
+abbrev zO (a b : E) : E := .bin .or a b
+abbrev zX (a b : E) : E := .bin .xor a b
+abbrev zT (a b : E) : E := .bin .sltu a b
+end S
 end ShrincsGolfCandidate.M167_2832.Machine.Rv
 end
 

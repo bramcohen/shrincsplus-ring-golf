@@ -30,8 +30,6 @@ open PhysicalSum.ChainRim.Temperature (Current)
 
 namespace Reuse
 open Forward
-local notation "Evt" => Fin 11 → Marked → ℚ
-local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
 
 
