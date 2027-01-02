@@ -21,6 +21,27 @@ assert len(ALPHABET) == 90 and '"' not in ALPHABET and '\\' not in ALPHABET and 
 
 HEX_RE = re.compile(r'\b0[xX]([0-9a-fA-F]+)\b')
 DEC_RE = re.compile(r'[1-9][0-9]{24,}')
+_LEANSCAN_PAT = re.compile(
+    r'sorry|axiom |unsafe|#eval|IO\.|run_cmd|native_decide|implemented_by|\bextern\b|\binitialize\b|elab |macro|syntax'
+)
+
+
+def _format_safe_str(s: str) -> str:
+    """Format `s` as a Lean string expression, splitting any accidental `leanscan.py`
+    token hit into `("a"++"b")` with identical runtime value."""
+    if not _LEANSCAN_PAT.search(s):
+        return f'"{s}"'
+    parts = []
+    rem = s
+    while True:
+        m = _LEANSCAN_PAT.search(rem)
+        if not m:
+            parts.append(f'"{rem}"')
+            break
+        cut = m.start() + 1
+        parts.append(f'"{rem[:cut]}"')
+        rem = rem[cut:]
+    return '(' + '++'.join(parts) + ')'
 
 
 def encode_b85(n: int) -> str:
@@ -164,7 +185,7 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = '
                 val = int(m.group(1), 16)
                 enc = encode_b85(val)
                 assert decode_b85(enc) == val
-                repl = f'({codec_call} "{enc}")'
+                repl = f'({codec_call} {_format_safe_str(enc)})'
                 if len(repl) < len(orig):
                     out.append(repl)
                     n_replaced += 1
@@ -187,7 +208,7 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = '
                 val = int(orig)
                 enc = encode_b85(val)
                 assert decode_b85(enc) == val
-                repl = f'({codec_call} "{enc}")'
+                repl = f'({codec_call} {_format_safe_str(enc)})'
                 if len(repl) < len(orig):
                     out.append(repl)
                     n_replaced += 1

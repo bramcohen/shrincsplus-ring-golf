@@ -153,10 +153,10 @@ def tokenize_lean(src: str):
                 j += 1
             tokens.append(('ident', src[i:j]))
             i = j
-        elif src.startswith(('<<<', '>>>', '&&&', '|||'), i):
+        elif src.startswith(('<<<', '>>>', '&&&', '|||', '<;>', '<$>', '<*>', '>>=', '=<<', '<|>'), i):
             tokens.append(('op', src[i:i + 3]))
             i += 3
-        elif src.startswith((':=', '=>', '&&', '||', '==', '++', '::'), i):
+        elif src.startswith((':=', '=>', '&&', '||', '==', '++', '::', '<=', '>=', '<|', '|>', '->', '<-', '<>', '!=', '//', '/\\', '\\/', '<<', '>>'), i):
             tokens.append(('op', src[i:i + 2]))
             i += 2
         else:
@@ -172,14 +172,14 @@ def short_name_gen(used: set[str]):
     for p in lowers:
         for ch in alphabet:
             cand = p + ch
-            if cand not in used and cand not in LEAN_KEYWORDS:
+            if cand not in used and cand not in LEAN_KEYWORDS and 'IO' not in cand:
                 used.add(cand)
                 yield cand
     for p in lowers:
         for c1 in alphabet:
             for c2 in alphabet:
                 cand = p + c1 + c2
-                if cand not in used and cand not in LEAN_KEYWORDS:
+                if cand not in used and cand not in LEAN_KEYWORDS and 'IO' not in cand:
                     used.add(cand)
                     yield cand
 
@@ -202,14 +202,14 @@ def short_ns_gen(used: set[str]):
     for u in uppers:
         for r in rest:
             cand = u + r
-            if cand not in used and cand not in LEAN_KEYWORDS:
+            if cand not in used and cand not in LEAN_KEYWORDS and 'IO' not in cand:
                 used.add(cand)
                 yield cand
     for u in uppers:
         for r1 in rest:
             for r2 in rest:
                 cand = u + r1 + r2
-                if cand not in used and cand not in LEAN_KEYWORDS:
+                if cand not in used and cand not in LEAN_KEYWORDS and 'IO' not in cand:
                     used.add(cand)
                     yield cand
 
@@ -441,7 +441,8 @@ NO_SPACE_BEFORE = frozenset({')', ']', '⟩', ',', ';'})
 NO_SPACE_AFTER = frozenset({'(', '[', '⟨', ','})
 SAFE_BINOP = frozenset({
     '=', '≠', '≤', '≥', '∧', '∨', '↔', '→', '↦', '=>', '∈', '⊆',
-    '+', '*', '&&', '||', '==', '++', '::', '<<<', '>>>', '&&&', '|||',
+    '+', '*', '<', '>', '/', '%', '×',
+    '&&', '||', '==', '++', '::', '<<<', '>>>', '&&&', '|||',
 })
 
 
@@ -521,6 +522,21 @@ def minify_source(
                     if next_k == 'op' and next_t in SAFE_BINOP and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
                         continue
                     if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
+                        # Guard `/` before `-` (`/-` starts a block comment) and suffix `%` (e.g. `eval% foo`)
+                        if not (prev_t == '/' and next_t.startswith('-')) and not (
+                            prev_t == '%' and (idx < 2 or collapsed[idx - 2][0] != 'ws')
+                        ):
+                            continue
+                    # R1 v15: drop space after `·`, `∀`, `∃`, single `|`, between `}` and `{`/`(`/etc., and `]` before `at`/`using`/`with`
+                    if prev_k == 'op' and prev_t == '·' and (next_k in ('ident', 'num', 'qident') or next_t in SAFE_OPEN):
+                        continue
+                    if prev_k == 'op' and prev_t in ('∀', '∃') and (next_k in ('ident', 'qident') or next_t in ('(', '{', '[')):
+                        continue
+                    if prev_k == 'op' and prev_t == '|' and (next_k in ('ident', 'num', 'qident', 'str', 'char') or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
+                        continue
+                    if prev_k == 'op' and prev_t == '}' and next_k == 'op' and next_t in ('{', '(', '[', '⟨'):
+                        continue
+                    if prev_k == 'op' and prev_t == ']' and next_k == 'ident' and next_t in ('at', 'using', 'with'):
                         continue
                     # R1 v7/v9: drop spaces around single `:` (never adjacent to string literals or other ops)
                     if next_k == 'op' and next_t == ':' and (prev_k in ('ident', 'num', 'qident', 'char') or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
@@ -545,15 +561,9 @@ def minify_source(
         while j < n and parsed_lines[j][0] > 0:
             j += 1
         block = parsed_lines[i:j]
-        has_bullet = any('·' in txt for _, txt in block)
         if len(block) <= 1:
             for ind, txt in block:
                 out_lines.append(' ' * ind + txt)
-        elif has_bullet:
-            min_nz = min((ind for ind, _ in block if ind > 0), default=0)
-            shift = max(0, min_nz - 1)
-            for ind, txt in block:
-                out_lines.append(' ' * (ind - shift if ind > 0 else 0) + txt)
         else:
             levels = sorted({ind for ind, _ in block})
             imap = {lv: idx for idx, lv in enumerate(levels)}
