@@ -104,3 +104,38 @@ requires reachability of every observed kept pick. The prefix contract
 requires exclusion of earlier kept picks. For general snapshots that
 exclusion is still a gap. An inverse-table mask for a different
 decoder does not by itself identify the measured keep predicate.
+
+## Discharging the earlier exclusion for the placed table
+
+Adapt the first-trial argument of astra-w23 in ReaderPosteriorPrefixMask2752
+to the placed hash. The preceding gap can be addressed without assuming
+agreement of all scheduled replies. Keep the schedule attached to the
+placed table and transfer only direct and endpoint reads. For the
+inactive owner transfer the vector separately. The measured low byte
+of both deep and ring queries is 231 by deep_low and ring_low. The
+only bytes that can change under placement are 0 and 4 by
+placed_eq_reference_of_other_byte. Thus all deep and ring reads agree.
+The estimated cost remains zero additional execution queries.
+
+Suppose a reached run had an earlier kept selection. Use makeShot to
+replay that selection as a first trial. Its ring background gives the
+coefficient, schedule and direct reads. Compose the direct reads with
+placed_eq_reference_of_direct. Use undo_placed_endpoint at the top and
+at the three lower layers. The forward top record and the clear part
+of keep now give the ring cut and its exact owner carry.
+
+For an active menu use the placed active observation at that cut.
+Otherwise the menu records the leaf. The inactive vector therefore
+agrees with the placed vector. Deep reads determine ordinary zeros,
+and ring reads determine the labels and tuple there. Their equality
+transfers the vector to the reference table. The quarter shift
+identifies it with the canonical focused vector. Public reads are
+direct, and the first-trial hash changes none of them. Consequently
+a zero owner return contradicts the successful focused first test
+from keep, by mixedZero. Both cases supply an offer. Normalize that
+offer at the earlier index. This contradicts the blocking condition
+of the reached run.
+
+This argument applies to the placed PrefixMask consumer. Live frame
+agreement still requires equal normalized marks. It supplies no
+reachability witness for the row that accepts exactly Wins.
