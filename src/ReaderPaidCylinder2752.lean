@@ -623,7 +623,7 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
     have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x₂.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
+      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega
@@ -640,7 +640,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     (hit : (treeRun x.h u l).1.pc = successPC l) :
     ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
       (∃ a z n m, Prefix image x.h (stop l) u a n ∧ TracePrefix x.h (stop l) a z m qs ∧
-        n + m ≤ SignerLog.Scan.TargetStages.Retry.allowance l) ∧
+        n + m ≤ SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -670,7 +670,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     have endMiss : Endpoint image (stop l) zMiss := Or.inl (Or.inr (Or.inl miss))
     have hroom : kPre + (4 + kBuild) + jSetup + (kRun + 4) ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
+      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega
@@ -701,7 +701,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
     have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
+      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega

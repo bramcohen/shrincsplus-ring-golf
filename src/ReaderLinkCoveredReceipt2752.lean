@@ -124,7 +124,7 @@ open Short2755.Primary.RootGame.FitsCert (Tail)
 open _root_.Uniform2752.Reader.PaidCylinder (paid_record_with_trace seenMap)
 open _root_.Uniform2752.GiveUp.LogRows (addr)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (stop rowIndex readTarget successPC)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (allowance)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (allowance)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (row)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel
