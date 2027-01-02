@@ -975,6 +975,16 @@ theorem pairY_fastJointKernelCached_eq (k : Fin 3) (q : ℕ) :
   intro p _
   exact (fastJointKernelCached_eq k q p.1 p.2).symm
 
+theorem pairBound_of_cached (k : Fin 3) (q : ℕ) (a b : ℕ)
+    (sieve : List (List (List ℕ))) (cover : List ℕ)
+    (hs : sieve = sieveCacheFast q) (hc : cover = coverCache q)
+    (hb : 0 < b) (hw : W k q = (a : ℚ) / b)
+    (hcached : a * pairYList (fastJointKernelCached sieve cover) k q ≤
+      cs75 k q * (b * ((16 * 2 ^ k.val) ^ q * 2 ^ 200))) :
+    W k q * ((pairY (Dated.kernel (supplyOf jointLedgers)) k q : ℚ) /
+      ((16 * 2 ^ k.val : ℚ) ^ q * 2 ^ 200)) ≤ (cs75 k q : ℚ) :=
+  pairBound_of_nat k q a b hb hw (by rw [pairY_fastJointKernelCached_eq k q, ← hs, ← hc]; exact hcached)
+
 #print axioms masks_bookProfiles_eq
 #print axioms lookupMaskTab_eq
 #print axioms buildMatInCached_eq
