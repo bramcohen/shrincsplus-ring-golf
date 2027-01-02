@@ -5,6 +5,10 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 
 open ShrincsGolf Finset
 open _root_.Alias29.U2752 (images2752)
+open _root_.Alias29.U2754.Images (request installationSeed)
+open _root_.Uniform2752.Reader.Prep (Tags)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+open CappedWriter (size)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
 open Uniform2754.Compiler.Tape.Channel
 open Uniform2754.Compiler.Tape.Channel.Live
@@ -110,7 +114,25 @@ theorem r6Row_charged_ask (ω : {ω : Ω // B.usable ω}) {i : ℕ}
     simp [r6Kind, past]
   exact r6Kind_eligible_ask B GD ω hi upperPlain active
 
+theorem installed_upperPlain {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
+    {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+    [MemberTab (Member F T a D R) D]
+    (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω}) :
+    ∀ q ∈ ((WalkGates.installedGridData rows Q sites back).U ω).cells, frame q = none := by
+  intro q mem
+  let t := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) t
+  let h := _root_.Alias29.Contest.extend D ∅ (MemberTab.tab t)
+  change q ∈ (Physical.upperData (Physical.actualUpper r.menu.keep) (r.menu.rawUpper h)).cells at mem
+  have byte := Physical.upper_low (Physical.actualUpper r.menu.keep) (r.menu.rawUpper h) q mem
+  apply frame_none_of_byte
+  rcases byte with zero | four <;> omega
+
 #print axioms r6Kind_eligible_ask
 #print axioms r6Row_charged_ask
+#print axioms installed_upperPlain
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.LiveFees
