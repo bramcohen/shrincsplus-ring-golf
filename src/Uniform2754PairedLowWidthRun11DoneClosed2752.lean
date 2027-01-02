@@ -23,109 +23,67 @@ namespace WidthRun11B10
 def schedule := slot beginPlan 10 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
 theorem below : Below (play schedule 11 8 1) result := by
   refine layerLe (q:=11) (D:=8) (m:=0) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=beginPlan) (by decide) (by rw [← firstPlan]; exact fun _ _ _ _ _ _ => le_rfl)
     (trimLe (q:=11) (D:=8) (B:=source) Profile17B9.at10 (by decide) (by decide) (fun h => False.elim (h rfl))) ?_ broadOK
   exact cut_all (part0)
-#print axioms below
 end WidthRun11B10
 namespace WidthRun11B9
 def schedule := slot WidthRun11B10.schedule 9 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 2) result := by
-  refine layerLe (q:=11) (D:=8) (m:=1) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B10.schedule) (by decide) WidthRun11B10.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B9.checked (by decide) (by decide) (fun _ => WidthRun11B10.bounded)) ?_ broadOK
-  exact cut_all (test_merge (part0) part4)
-#print axioms below
+theorem below : Below (play schedule 11 8 2) result :=
+  stepBelow WidthRun11B10.below Profile17B9.checked WidthRun11B10.bounded (cut_all (tm (part0) part4)) broadOK
 end WidthRun11B9
 namespace WidthRun11B8
 def schedule := slot WidthRun11B9.schedule 8 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 3) result := by
-  refine layerLe (q:=11) (D:=8) (m:=2) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B9.schedule) (by decide) WidthRun11B9.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B9.at8 (by decide) (by decide) (fun _ => WidthRun11B9.bounded)) ?_ broadOK
-  exact cut_all (test_merge (part0) part4)
-#print axioms below
+theorem below : Below (play schedule 11 8 3) result :=
+  stepBelow WidthRun11B9.below Profile17B9.at8 WidthRun11B9.bounded (cut_all (tm (part0) part4)) broadOK
 end WidthRun11B8
 namespace WidthRun11B7
 def schedule := slot WidthRun11B8.schedule 7 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 4) result := by
-  refine layerLe (q:=11) (D:=8) (m:=3) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B8.schedule) (by decide) WidthRun11B8.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.checked (by decide) (by decide) (fun _ => WidthRun11B8.bounded)) ?_ broadOK
-  exact cut_all (test_merge (part0) part3)
-#print axioms below
+theorem below : Below (play schedule 11 8 4) result :=
+  stepBelow WidthRun11B8.below Profile17B7.checked WidthRun11B8.bounded (cut_all (tm (part0) part3)) broadOK
 end WidthRun11B7
 namespace WidthRun11B6
 def schedule := slot WidthRun11B7.schedule 6 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 5) result := by
-  refine layerLe (q:=11) (D:=8) (m:=4) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B7.schedule) (by decide) WidthRun11B7.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.at6 (by decide) (by decide) (fun _ => WidthRun11B7.bounded)) ?_ broadOK
-  exact cut_all (test_merge (test_merge (part0) part2) part6)
-#print axioms below
+theorem below : Below (play schedule 11 8 5) result :=
+  stepBelow WidthRun11B7.below Profile17B7.at6 WidthRun11B7.bounded (cut_all (tm (tm (part0) part2) part6)) broadOK
 end WidthRun11B6
 namespace WidthRun11B5
 def schedule := slot WidthRun11B6.schedule 5 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 6) result := by
-  refine layerLe (q:=11) (D:=8) (m:=5) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B6.schedule) (by decide) WidthRun11B6.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.at5 (by decide) (by decide) (fun _ => WidthRun11B6.bounded)) ?_ broadOK
-  exact cut_all (test_merge (test_merge (part0) part2) part5)
-#print axioms below
+theorem below : Below (play schedule 11 8 6) result :=
+  stepBelow WidthRun11B6.below Profile17B7.at5 WidthRun11B6.bounded (cut_all (tm (tm (part0) part2) part5)) broadOK
 end WidthRun11B5
 namespace WidthRun11B4
 def schedule := slot WidthRun11B5.schedule 4 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 7) result := by
-  refine layerLe (q:=11) (D:=8) (m:=6) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B5.schedule) (by decide) WidthRun11B5.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.at4 (by decide) (by decide) (fun _ => WidthRun11B5.bounded)) ?_ broadOK
-  exact cut_all (test_merge (test_merge (part0) part2) part5)
-#print axioms below
+theorem below : Below (play schedule 11 8 7) result :=
+  stepBelow WidthRun11B5.below Profile17B7.at4 WidthRun11B5.bounded (cut_all (tm (tm (part0) part2) part5)) broadOK
 end WidthRun11B4
 namespace WidthRun11B3
 def schedule := slot WidthRun11B4.schedule 3 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 8) result := by
-  refine layerLe (q:=11) (D:=8) (m:=7) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B4.schedule) (by decide) WidthRun11B4.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.at3 (by decide) (by decide) (fun _ => WidthRun11B4.bounded)) ?_ broadOK
-  exact cut_all (test_merge (part0) part3)
-#print axioms below
+theorem below : Below (play schedule 11 8 8) result :=
+  stepBelow WidthRun11B4.below Profile17B7.at3 WidthRun11B4.bounded (cut_all (tm (part0) part3)) broadOK
 end WidthRun11B3
 namespace WidthRun11B2
 def schedule := slot WidthRun11B3.schedule 2 offers
 theorem bounded : Bounded result 11 :=
   layerBound _ _ _ _ (coherentOfCheck digits)
-#print axioms bounded
-theorem below : Below (play schedule 11 8 9) result := by
-  refine layerLe (q:=11) (D:=8) (m:=8) (V:=enormous) (B:=source)
-    (E:=raw) (C:=offers) (K:=WidthRun11B3.schedule) (by decide) WidthRun11B3.below
-    (trimLe (q:=11) (D:=8) (B:=source) Profile17B7.at2 (by decide) (by decide) (fun _ => WidthRun11B3.bounded)) ?_ broadOK
-  exact cut_all (part0)
-#print axioms below
+theorem below : Below (play schedule 11 8 9) result :=
+  stepBelow WidthRun11B3.below Profile17B7.at2 WidthRun11B3.bounded (cut_all (part0)) broadOK
 end WidthRun11B2
 end Alias29.PairLite.Tape.P1.Compact
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.PairedLow

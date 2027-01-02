@@ -41,4 +41,6 @@ theorem cut_all {B : Rates} {C : Columns} (h : test B C 0 9 = true) :
   fun i => cut h i.val (Nat.zero_le _) (by omega)
 #print axioms cut_all
 
+abbrev tm {B : Rates} {C : Columns} {lo a b : ℕ} := @test_merge B C lo a b
+
 end Alias29.PairLite.Tape.P1

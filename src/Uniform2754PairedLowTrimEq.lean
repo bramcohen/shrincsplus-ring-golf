@@ -1,3 +1,4 @@
+import Uniform2754PairedLowLayer
 import Uniform2754PairedLowTrim
 import Uniform2754PairedLowCompactEq
 namespace Alias29.PairLite.Tape.P1.Compact
@@ -18,4 +19,12 @@ theorem trimLe {T : Data} {q D b Q DD : ℕ} {B : Rates}
   rw [trimStageEq]
   exact stageLe v hq hd h
 #print axioms trimLe
+theorem stepBelow {T : Data} {q D m Q DD V : ℕ} {B : Rates} {C : Columns} {K : Program}
+    (e : Below (play K q D m) B) (v : Verified (10 - m) Q DD T) (hb : Bounded B q)
+    (h : ∀ i : Fin 9, test (trimStage T q D (10 - m) B) C i.val 1 = true)
+    (w : wideTest q (trimStage T q D (10 - m) B) V = true)
+    (hm : m ≤ 10 := by decide) (hq : q ≤ Q := by decide) (hd : D ≤ DD := by decide) :
+    Below (play (slot K (10 - m) C) q D (m + 1)) (layer q (trimStage T q D (10 - m) B) C V) :=
+  layerLe hm e (trimLe v hq hd fun _ => hb) h w
+
 end Alias29.PairLite.Tape.P1.Compact
