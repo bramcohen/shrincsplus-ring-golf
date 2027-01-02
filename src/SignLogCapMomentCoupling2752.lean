@@ -1,5 +1,6 @@
 import SignLogCapMomentOwnerCouple2752
 import SignLogCapDescendant2752
+import SignLogHeapRuleTip2752
 
 /-! The joint stage split and corrected rank counts for CERT.3.2.6.C.
 See StageCouplingSplit2752. -/
@@ -417,6 +418,73 @@ private def ht0Minimum : ℕ → ℕ
 def installedOwnerTree (w : Width) : Shp := growOwnerTree ownerMinimum 0 (shape w)
 
 def installedHT0Tree : Shape := growStageTree ht0Minimum 0 ht0
+
+section HeapShape
+open Signer.Scan.Attached (Layer)
+open LowerFrames (count choose)
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machine.Base
+open Uniform2752.JoinLabel (Fits divisor rem_val)
+
+/-- The shape whose node dimensions are installed in the lower heap. -/
+def lowerStageShape : Layer → Shape
+  | .ht0 => installedHT0Tree
+  | .ht1 => ht1
+  | .ht2 => ht2
+
+/-- Enumerate frame number, join modulus and output cap; the root has no stored output list. -/
+def shapeHeapRows : ℕ → Shape → List (ℕ × ℕ × ℕ)
+  | j, .leaf width => [(j, 0, width)]
+  | j, .join m _ cap l r =>
+    (j, m, if j = 1 then 0 else cap) ::
+      (shapeHeapRows (2 * j) l ++ shapeHeapRows (2 * j + 1) r)
+
+/-- The installed rows in physical frame order. -/
+def installedHeapRows (l : Layer) : List (ℕ × ℕ × ℕ) :=
+  (List.range' 1 (count l - 1)).map fun j => (j, LogHeap.modulus l j, LogHeap.capacity l j)
+
+theorem installed_stage_shape_rows (l : Layer) :
+    (shapeHeapRows 1 (lowerStageShape l)).mergeSort (fun a b => decide (a.1 ≤ b.1)) =
+      installedHeapRows l := by
+  cases l <;> decide +kernel
+
+theorem installed_stage_shape_rows_perm (l : Layer) :
+    (shapeHeapRows 1 (lowerStageShape l)).Perm (installedHeapRows l) := by
+  rw [← installed_stage_shape_rows l]
+  exact (List.mergeSort_perm _ _).symm
+
+/-- A join's two incoming tape widths agree with its children's output caps. -/
+def stageChildWidths : Shape → Bool
+  | .leaf _ => true
+  | .join _ width _ l r =>
+    (l.out == width) && (r.out == width) && stageChildWidths l && stageChildWidths r
+
+theorem installed_stage_child_widths (l : Layer) : stageChildWidths (lowerStageShape l) = true := by
+  cases l <;> decide +kernel
+
+theorem installed_tip_parent_mod_one (l : Layer) {j : ℕ}
+    (leaf : count l / 2 ≤ j) (bound : j < count l) : LogHeap.modulus l (j / 2) = 1 := by
+  cases l <;> simp only [count, choose] at leaf bound <;>
+    simp (disch := omega) only [LogHeap.modulus, LogHeap.schedule, if_pos, if_neg]
+
+/-- Both kinds of installed tip land under a modulus-one join and have tag zero. -/
+theorem installed_tip_tag_zero (l : Layer) (H : LogHeap.Logical.Heap) (v : BitVec 256)
+    (leaf : count l / 2 ≤ H.active) (bound : H.active < count l) :
+    LogHeap.Logical.tipLabel l H v = 0 := by
+  have modOne (a : Word) : rv64_remu a (divisor 1) = 0 := by
+    apply BitVec.eq_of_toNat_eq
+    rw [rem_val (show Fits 1 by unfold Fits; decide)]
+    simp
+  unfold LogHeap.Logical.tipLabel
+  rw [installed_tip_parent_mod_one l leaf bound]
+  unfold TopHash.residue
+  rw [modOne] <;> rfl
+
+#print axioms installed_stage_shape_rows
+#print axioms installed_stage_child_widths
+#print axioms installed_tip_parent_mod_one
+#print axioms installed_tip_tag_zero
+end HeapShape
 
 abbrev InstalledOwnerRanks (w : Width) :=
   (ShpSite (installedOwnerTree w) ⊕ Fin (installedOwnerTree w).cap) ⊕ Half w ⊕ Quarter w
