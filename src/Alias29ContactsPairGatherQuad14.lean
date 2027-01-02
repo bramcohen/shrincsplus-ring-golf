@@ -6,7 +6,10 @@ set_option exponentiation.threshold 400000
 def packet140 := gatherRead (eval% gatherData 16 1 4 0)
 def packet141 := gatherRead (eval% gatherData 16 1 4 1)
 def packet142 := gatherRead (eval% gatherData 16 1 4 2)
-theorem packet140_ok := okG 16 1 4 0 packet140
-theorem packet141_ok := okG 16 1 4 1 packet141
-theorem packet142_ok := okG 16 1 4 2 packet142
+theorem packet140_ok : ∀ i o : Bool, agrees 16 1 4 0 i o (packet140 i o) :=
+  okG 16 1 4 0 packet140
+theorem packet141_ok : ∀ i o : Bool, agrees 16 1 4 1 i o (packet141 i o) :=
+  okG 16 1 4 1 packet141
+theorem packet142_ok : ∀ i o : Bool, agrees 16 1 4 2 i o (packet142 i o) :=
+  okG 16 1 4 2 packet142
 end Alias29.PairLite

@@ -18,7 +18,7 @@ namespace Coins
 
 variable {A U K : Finset (Fin n)} {q z : ℕ} {E O : ℕ → ℕ → ℚ}
 section
-    {Y : Wide.Repair.Offer (Fin n)}
+variable {Y : Wide.Repair.Offer (Fin n)}
 abbrev Docket (n : ℕ) := Finset (Fin n) × Wide.Repair.Offer (Fin n)
 def Sheet.docket (x : Sheet n) : Docket n := (x.A,x.Y)
 
@@ -80,7 +80,7 @@ theorem fixedReady (h : covers n E) (m : ready q z n s E O) : fixed q z n s E O 
 #print axioms fixedReady
 end
 
-    {Y : Wide.Repair.Offer (Fin n)} {r : Fin n → Run}
+variable {Y : Wide.Repair.Offer (Fin n)} {r : Fin n → Run}
 
 abbrev Ask := ℕ → ℕ → ℕ → Finset (Fin 4) → ℚ
 abbrev Supply := ℕ → ℕ → ℕ → ℚ

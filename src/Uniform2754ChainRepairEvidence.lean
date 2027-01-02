@@ -17,7 +17,7 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 namespace Coins
 variable {q z : ℕ} {i : Fin n} {ys : OrderedOffers n} {b : Bucket n}
 section
-    {v : Role} {r : Draw n} {u : ℕ}
+variable {v : Role} {r : Draw n} {u : ℕ}
 
 theorem activeStart (l : B=28 ∨ B=32) (fit : viable q z B k x b ys)
     (h : Timing.whenPaid k B x b ys i u) (block : (s=28 ∧ B=28) ∨ s=32)
@@ -67,7 +67,7 @@ theorem events (l : B=28 ∨ B=32) (fit : viable q z B k x b ys)
 #print axioms events
 end
 
-    {v : DrawRanks n} {r : Draw n} {U T : Finset (Fin n)} {e : Plan.Key n}
+variable {v : DrawRanks n} {r : Draw n} {U T : Finset (Fin n)} {e : Plan.Key n}
 
 structure block (q z s : ℕ) (v : DrawRanks n) (a : Fin n → Contacts.Path) (w : Contacts.Path)
     (A : Finset (Fin n)) (Y : Wide.Repair.Offer (Fin n)) : Prop where
