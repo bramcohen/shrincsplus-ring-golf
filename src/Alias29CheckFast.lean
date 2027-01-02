@@ -2035,6 +2035,31 @@ theorem finishTwoStagesFast_eq (u q r : Nat) (U9 F9 : Nat → Nat)
       rw [hU_unused]
       exact hfast0
 
+def mkV (u q d : Nat) (U : Nat → Nat) (data : List Tree) (idx : Nat) : Nat → Nat :=
+  Tree.read (fun k => broad u q (10 - d) k (memo U)) (fetch data idx)
+
+def mkC (u q d : Nat) (U F : Nat → Nat) (data : List Tree) (idx : Nat) : Nat → Nat :=
+  Tree.read (uncached u q d U F) (fetch data idx)
+
+theorem cv (u q d : Nat) (U : Nat → Nat) (data : List Tree) (idx : Nat)
+    (hU : U = uniform u q d)
+    (ht : checkBroadFast u q (10 - d) U (fetch data idx) = true := by decide +kernel) :
+    mkV u q d U data idx = uniform u q (d + 1) :=
+  certifyBroadFast u q d U (fetch data idx) hU ht
+
+theorem cc (u q d : Nat) (U F : Nat → Nat) (data : List Tree) (idx : Nat)
+    (hU : U = uniform (firstWidth u (11 - d)) q d)
+    (hF : F = phase (firstWidth u (11 - d)) q d)
+    (ht : checkStageFast u q d U F (fetch data idx) = true := by decide +kernel) :
+    mkC u q d U F data idx = phase u q (d + 1) :=
+  certifyFast u q d U F (fetch data idx) hU hF ht
+
+theorem finish2 (u q : Nat) (U9 F9 : Nat → Nat) {a b : Nat}
+    (hU : U9 = uniform u q 9) (hF : F9 = phase u q 9)
+    (h : finishTwoStagesFast u q 0 U9 F9 = a ∧ finishTwoStagesFast u q 16 U9 F9 = b := by decide +kernel) :
+    finishAt u q 0 = a ∧ finishAt u q 16 = b := by
+  rw [← finishTwoStagesFast_eq u q 0 U9 F9 hU hF, ← finishTwoStagesFast_eq u q 16 U9 F9 hU hF]
+  exact h
 
 end CheckFast
 end Alias29.Integer
