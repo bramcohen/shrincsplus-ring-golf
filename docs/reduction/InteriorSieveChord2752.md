@@ -159,3 +159,30 @@ The exact region results give a possible implementation only if
 the aggregate generator or another proof eliminates the retained
 original coefficient inputs. The lossy screen does not establish
 any safe tariff replacement.
+
+## Short-path tree reachability
+
+The `Uniform2752InteriorBandSieveColData*` source also has 198
+literal key subtrees and 198 literal accumulator subtrees. A
+prefix decoder can exactly recover these constructors. Key buckets
+store the common prefix length with the previous retained arc
+list, its remaining arcs, a byte for the counts of erased ages
+3, 4 and 5, and the group index. Recompute the multiplicity
+from the sorted erased ages. Recompute the fee from the retained
+boundary arcs. Every erased arc is interior, so deleting it
+cannot remove a boundary arc or introduce a new one. For key
+nodes retain the decimal pivot significand and exponent. In
+the accumulator trees retain the positive difference between
+successive leaf indices and their weights. A node may omit a
+pivot equal to its first right-hand leaf and records any other
+pivot explicitly. Induction on the tree verifies each reading
+rule, including the previous index state after finishing a
+subtree.
+
+The source pilot at `561069c34d` reconstructed all 396 subtrees
+exactly. The literal bodies occupied 1,792,545 bytes and a
+whole-byte base-85 encoding occupied 408,890 characters before
+decoder and wrapper costs. This is **zero potential savings
+on the pinned S2 root**. Its R4 stage contains no
+`Uniform2752InteriorBandSieveColData*` module. The surviving
+short computation uses the separate short reference path.
