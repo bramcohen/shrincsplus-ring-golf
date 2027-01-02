@@ -81,7 +81,7 @@ theorem ordered_active_prefix (t : Member F T a D R) :
   have atPlace : (orderedCache d F₀ t).active x.p := by
     rwa [trial.place]
   obtain ⟨r,yes⟩ := atPlace.1
-  obtain ⟨seek,high,_⟩ := ownerStartAt_spec input x.p (offerCarry t x.p)
+  obtain ⟨seek,high⟩ := jointOwnerStartAt_spec input x.p (offerCarry t x.p)
   rw [offerCarry_eq paid] at seek
   have obs : s.ActiveObservation x.p (Payment.result x .ht0).2.2 :=
     ⟨F₀.start t x.p,input,F₀.higher t x.p,r,seek,high,yes,

@@ -61,12 +61,12 @@ theorem seeded_decode :
   let b := rowTag a Q input e fib on atFiber
   have picked : proposal a Q input e = some b :=
     proposal_of_fiber a Q input e fib on atFiber
-  obtain ⟨raw, _, table, coin, fiber, seed⟩ := (proposal_eq_some_iff a Q input e b).mp picked
+  obtain ⟨raw, _, _, coin, fiber, seed⟩ := (proposal_eq_some_iff a Q input e b).mp picked
   let key := tagData a Q input b
   let dummy := (rowValue a Q input e).2.2.2.1
-  have project : phiShift (domain a Q) (quarter_book (bank a Q)) key.seed key.target =
-      spliceMsg e.2.2.1 dummy := by
-    rw [← table, ← seed]
+  have project : phiShift (domain a Q) (quarter_book (bank a Q)) key.seed
+      (seededRecord a Q input b).spliced = spliceMsg e.2.2.1 dummy := by
+    rw [seeded_record_spliced a Q input e b picked, ← seed]
     exact phiShift_spliced_inverse (quarter_book (bank a Q)) (rowValue a Q input e).1 e.2.2.1 dummy
   have selector : seededFiber a Q input b₀ e = key.fiber := by
     simp only [seededFiber, fiber, Option.getD_some]
@@ -76,27 +76,17 @@ theorem seeded_decode :
     freshTag (seededTags a Q input) a (domain a Q) (Fin (decoded a Q input).N)
       (fun e => (rowValue a Q input e).2.2.2.1) (seededFiber a Q input b₀) e
   rw [tag]
-  change TagRecord.mk key.raw (phiShift (domain a Q) (quarter_book (bank a Q)) key.seed key.target)
-      ((coinSample a).out key.coin) key.fiber =
+  change TagRecord.mk key.raw (phiShift (domain a Q) (quarter_book (bank a Q)) key.seed
+      (seededRecord a Q input b).spliced) ((coinSample a).out key.coin) key.fiber =
     TagRecord.mk e.2.1.1 (spliceMsg e.2.2.1 dummy)
       ((coinSample a).out e.2.2.2.1.1) (seededFiber a Q input b₀ e)
   rw [project, selector, ← raw, ← coin]
 
 theorem seeded_frame_word (e : SeededRows a Q input) (b : (seededTags a Q input).B)
-    (picked : proposal a Q input e = some b) (on : rowFresh a Q input e = true) (l : Salt × Message) :
+    (picked : proposal a Q input e = some b) (_on : rowFresh a Q input e = true) (l : Salt × Message) :
     (seededRecord a Q input b).selector (l,(obsHead a Q input e).2 l) =
-      observedWords a Q e.2.2.1 l := by
-  have pos : 0 < kernel a Q input e.2.1.1 e.2.2.1 (rowValue a Q input e) :=
-    (decoded a Q input).weight_pos e.2.1.1 e.2.2.1 e.2.2.2.2
-  let live := fun s : SeedWords => decide (usable (rowDecisions a Q input e.2.2.1 s))
-  let dec := fun s : SeedWords => targetDecoder a Q input e.2.1.1 (shift a Q s e.2.2.1)
-  obtain ⟨fib, hfib, fixed⟩ := posteriorProductWt_frame live dec (observedWords a Q e.2.2.1)
-    (rowValue a Q input e) on pos
-  obtain ⟨_,_,_,_,indexed,_⟩ := (proposal_eq_some_iff a Q input e b).mp picked
-  have eq : fib = (tagData a Q input b).fiber := Option.some.inj (hfib.symm.trans indexed)
-  change (tagData a Q input b).fiber (l,dec (rowValue a Q input e).1 (observedWords a Q e.2.2.1 l)) = _
-  rw [← eq]
-  exact fixed l
+      observedWords a Q e.2.2.1 l :=
+  tagData_observed_word a Q input e b picked l
 
 variable (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
 
