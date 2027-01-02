@@ -39,12 +39,12 @@ theorem permitted_off_message {a : Uniform2752.Reuse.Mask.Addr} {q : Query}
   exact ok.1 (BitVec.eq_of_toNat_eq tag)
 
 /-- Retain the exact request trace and packet permissions of the launch and builder. -/
-theorem built_with_permitted_calls {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
+theorem built_with_counted_permissions {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
     (req : Request A old decoded p n k l s) (h : Hash) :
     ∃ (u v : MachineState) (qs : List Query),
       LowerFrames.Leaf l (resultPC l) s u ∧ SignerLog.Leaf.Built l h u v ∧
       FixedSegment image h (Eq v) s (blocks l) (4 + residual l) ∧
-      TimedCalls h image s v qs ∧ ∀ a, ∀ q ∈ qs, permitted a q := by
+      TimedCalls h image s v qs ∧ qs.length = blocks l ∧ ∀ a, ∀ q ∈ qs, permitted a q := by
   obtain ⟨u,run,leaf⟩ := enter req.pc
   rw [req.link] at leaf
   have pc : u.pc = LowerLeaf.base l := by rw [leaf.pc]; cases l <;> rfl
@@ -52,11 +52,20 @@ theorem built_with_permitted_calls {A : Word → Prop} {old decoded : MachineSta
   obtain ⟨v,qs,_,_,path,calls,trace,len,_,_,cost,out⟩ := SignerLog.Leaf.build_prefix h pc sp
   have timed := Price.TimedCalls.of_stopped path calls
   refine ⟨u,v,qs,leaf,out,.steps run (trace.fixed.weaken len.le ?_),
-    (Price.TimedCalls.of_steps run).trans timed,?_⟩
+    (Price.TimedCalls.of_steps run).trans timed,len,?_⟩
   · unfold residual
     omega
   · intro a
     exact (LowerLeaf.installedQueries a pc pc sp sp rfl rfl calls calls len len).2
+
+theorem built_with_permitted_calls {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
+    (req : Request A old decoded p n k l s) (h : Hash) :
+    ∃ (u v : MachineState) (qs : List Query),
+      LowerFrames.Leaf l (resultPC l) s u ∧ SignerLog.Leaf.Built l h u v ∧
+      FixedSegment image h (Eq v) s (blocks l) (4 + residual l) ∧
+      TimedCalls h image s v qs ∧ ∀ a, ∀ q ∈ qs, permitted a q := by
+  obtain ⟨u,v,qs,leaf,built,cost,trace,_,perms⟩ := built_with_counted_permissions req h
+  exact ⟨u,v,qs,leaf,built,cost,trace,perms⟩
 
 theorem built_with_timed_calls {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
     (req : Request A old decoded p n k l s) (h : Hash) :
@@ -192,6 +201,7 @@ theorem ht_report_with_calls {old decoded : MachineState} {n k : ℕ}
   exact ⟨t,qs,report,price,trace.toPrefixCalls⟩
 
 #print axioms permitted_off_message
+#print axioms built_with_counted_permissions
 #print axioms built_with_permitted_calls
 #print axioms ht_report_off_message
 #print axioms ht_handoff_off_message
