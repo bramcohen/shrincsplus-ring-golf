@@ -1,0 +1,161 @@
+# Reader opportunity transport and conditional counts (R.13.6.2.u4/u5)
+
+This note refines `W2ReaderBounds2752.md` for the installed draw. It concerns
+the opportunity classifier on `bramcohen/w2-reader-deep-opportunity`, the
+installed menus in `ReaderInstalledOrdinary2752`, and the conditional law in
+`ReaderMeasureProof2752.md` §5.2. The proofs below distinguish a charged
+opportunity from its later equality hit. The last section records the
+installed obligations that are **not** discharged by the pointwise arguments.
+
+## 1. A transport relation that leaves the counted value free
+
+Fix a suffix index `i` and two installed assignments `a,b`. Say their
+*tested prefixes agree* when their runs have the same `Run ... i`, including
+the same query `q`, history `es`, cache state and next action. The following
+two relations refer only to the tested ask.
+
+* `QuarterPre(a,b,q,es)` says `Q_a.decode q = Q_b.decode q = some r`,
+  `Q_a.zeros r = Q_b.zeros r = (l₀,l₁)`, and both availability bits at
+  `(es,l₀)` and `(es,l₁)` agree. It deliberately says nothing about
+  `Q_a.Z l` or `Q_b.Z l`.
+* `UnaryPre(a,b,q,es)` says `M_a.decode q = M_b.decode q = some r`,
+  `M_a.kind r = M_b.kind r = .unary`,
+  `M_a.selU r = M_b.selU r = some j`, and
+  `hid_a es j ↔ hid_b es j`. It deliberately says nothing about
+  `M_a.val j` or `M_b.val j`.
+
+**Transport lemma.** On agreeing tested prefixes, `QuarterPre` implies
+`Q_a.request zavail_a es r = Q_b.request zavail_b es r` and hence the same
+quarter opportunity class. `UnaryPre` implies equality of
+`hiddenRequest M_a hid_a es r` and `hiddenRequest M_b hid_b es r`, namely
+`some (j,r.x)` when the common hidden test holds and `none` otherwise.
+Neither conclusion requires equality of the counted labels.
+
+*Proof.* Unfold `QData.request`. If the left bit is false, both requests are
+`some (l₀,r.x)`; otherwise the right bit selects either `some (l₁,r.y)` or
+`none` identically. For unary middle, unfold `selected` and then
+`hiddenRequest`: the former is `some (j,r.x)` and the filter inspects exactly
+`hid es j`. The query and operand agree because the tested runs agree. The
+earlier priority tests in `opportunityKind` also agree when the installed
+deep decoder and shape exclusions are retained; a quarter query cannot be
+both deep and quarter by the packet shape law, while `Physical.separate`
+excludes quarter and middle. ∎
+
+This relation is strictly weaker than `SameSlot` in
+`Uniform2752NonceFields.lean`: that structure equates `M.val j`, so using it
+to prove a conditional hit count would already freeze the variable being
+counted. `Uniform2752ReaderMiddleSide.hiddenRequest_congr` has the right
+request conclusion but more global hypotheses than `UnaryPre` needs.
+
+## 2. Exact hit predicates after transport
+
+Within a `QuarterPre` class, let `l` and `y` be the common request if it is
+nonempty. Then
+
+`Q.Hit zavail es r ↔ Q.Z l = y`.
+
+The forward implication is `QData.hit_iff_request`; the reverse follows by
+its converse with `request = some (l,y)`. If the request is empty, `Q.Hit` is
+false. This holds for either missing side, including a left missing side
+when the right is also missing. The left-first rule prevents two charges.
+
+Within a `UnaryPre` class with a nonempty hidden request, the unary clause
+of `MData.Hit` reduces to
+
+`M.Hit hid es r ↔ M.val j = r.x`.
+
+If the hidden request is empty, the unary hit is false. Thus the *charged
+opportunity* is the pre-hit request `some (j,r.x)`; the *hit* additionally
+tests equality with the varied label. A hit-dependent `r6Kind` cannot replace
+this request: its middle charge vanishes at every miss.
+
+## 3. A finite weighted conditional counting lemma
+
+Let `F` be a finite class of installed assignments with nonnegative weights
+`w(a)`. Suppose the pre-hit request is constant and nonempty on `F`, with
+selected coordinate `c` and submitted operand `y`. Let `L(a)` be its actual
+label. Assume the conditional atom bound
+
+`Σ_{a∈F, L(a)=y} w(a) ≤ ρ · Σ_{a∈F} w(a)`.
+
+If every hit in `F` implies `L(a)=y`, then
+
+`Σ_{a∈F} w(a)·1[hit(a)] ≤ ρ · Σ_{a∈F} w(a)·1[opportunity(a)]`.
+
+*Proof.* Opportunity is true throughout `F`, so the right side is
+`ρ Σ_F w`. Nonnegativity bounds the hit sum by the selected atom sum.
+Empty-request classes contribute zero on both sides. Sum over the partition
+by retained context, suffix index, decoded ring, selected coordinate and
+submitted operand. No uniformity of weights or equal fibre sizes is needed.
+∎
+
+For quarter zeros, use the projected deep-word atom bound at the selected
+row-two zero, `ρ = rateC` (or the compatible deep price). For unary middle,
+fix all other active menu labels and the projected symbolic record `τ_p`.
+The eligible set is `A₁₂₉ \ E_j(τ_p)` with `|E_j| ≤ 24` and base atom
+mass at most `m`. If the unconditioned mass factor for the retained context
+is `a₀`, then the selected atom is at most `a₀ m`, while the whole class has
+mass `a₀(1-ν(E_j)) ≥ a₀(1-24m)`. Hence
+
+`ρ = m/(1-24m) = readerGamma`.
+
+The denominator is positive by the menu law. This is the precise point
+where `ReaderMeasureProof2752.md` §5.2's projected product law is needed.
+The atom assertion must hold **after conditioning on the tested prefix and
+request**. An unconditional marginal does not suffice: if a uniform bit
+`L` is disclosed by the request `y=L`, the hit has probability one on every
+request class even though each unconditional atom has probability one half.
+
+## 4. Combining deep, guard, and quarter opportunities once
+
+For each tested ask, `opportunityKind` is an `Option LiveKind`, so it carries
+at most one charge. Deep decoding is tried first; its missing input maps to
+`deepInputKind`, which selects `.low` at row 45 degree 35, `.guard` at row 45
+degree 34, and `.deep` elsewhere. Only when deep decoding fails is quarter
+decoding tried; its first missing zero maps to `.deep`. The deep and quarter
+packet shapes are disjoint on installed gates, so a deep hit cannot lose its
+charge to quarter priority. The quarter left-first request likewise forbids
+charging both row-two children of one packet.
+
+Partition the hit sum by the first successful decoder, then by the selected
+location and retained context. Apply §3 with the corresponding price on
+each part. A single pointwise `opportunityKind` indicator then majorizes
+the combined deep/guard/quarter weighted hit sum. Since the sets are
+disjoint, this yields the `eD` charge without a factor of two or a second
+fee at a quarter ask. This `eD` statement uses the opportunity-based
+`liveH0 (opportunityKind ...)`, not the old hit-dependent `installedH0`
+formed from `r6Kind`. The row fee bound follows from
+`opportunity_eligible_ask` plus the installed row-7 paid-ask comparison;
+it does not follow from the definition of `opportunityKind` alone.
+
+## 5. Actual installed replay obligations
+
+The transport and count lemmas above are conditional. To apply them to the
+actual installed draw, a replacement operation for the selected label must
+produce a closed weighted class of **usable installed assignments** while
+preserving the pre-hit fields. For quarter, the assignment changes
+`Menu.Q.Z = U S h` and potentially `h`, the seed/table placement and the
+release test. For unary middle, it can change `visits.val`, but also
+`visits.selected`, `active` and `hidden`. Thus equality of the tested prefix
+or hidden predicate cannot be inferred from equality of the query alone.
+
+A sufficient replay induction is: preserve the normalized paid base, the
+seed and table relocation relation, salt replies of every earlier issue,
+and each earlier sign payload; prove every earlier read of the changed
+input returns the fixed fallback while unavailable; prove every earlier
+read of its *output* also returns the fallback using unary or two-child
+grant closure. At the tested step, preservation of the resulting history
+gives identical `zavail`/`hid`; retention of the packet site gives the same
+`Q.decode`/`M.decode`; retention of `visits.selected (nextSlot r)` gives
+the unary selector. The selected value remains free. These are exactly the
+premises of §1 and make §3's conditioning legitimate.
+
+The current source supplies pieces (`ReaderInstalledGrant.available`,
+`Uniform2752NoncePicked.selectUnary`,
+`Uniform2752ReaderMiddleSide.hiddenRequest_congr`, the inverse placement
+and word laws cited in `W2ReaderBounds2752.md`). It does not yet supply a
+single actual installed replacement-and-replay theorem with the conditional
+mass law. The counterexample in §3 shows why omitting that step would be
+unsound. This note therefore establishes the paper reduction and identifies
+the exact missing installed witness; it does not claim R.13.6.2.u4/u5 are
+closed on the current source.
