@@ -114,6 +114,7 @@ def TogetherWithJudgedOffers (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H 
     (∀ q ∈ qs, P q) ∧ NativeOfferTape l I h H qs offers ∧
     NativeOfferStatuses l I h (s.getMem 0x18f0).toNat tag offers ∧
     (∀ o ∈ offers, Preserved s o.state) ∧
+    offers.length ≤ slots s ∧
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
@@ -151,7 +152,7 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
     refine ⟨none,qs,v,[],trivial,done,allow,classified,.miss at0 shape charge active,.miss,
-      by intro o mem; cases mem,?_⟩
+      by intro o mem; cases mem,Nat.zero_le _,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
@@ -203,7 +204,8 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
       intro o mem
       rw [List.mem_singleton.mp mem]
       exact r.transfer.frame
-    refine ⟨tag,calls,v,[round.offer],valid,r.finish cost active act mine,ok,carryClass,.final round,judges,frames,?_⟩
+    refine ⟨tag,calls,v,[round.offer],valid,r.finish cost active act mine,ok,carryClass,.final round,judges,frames,
+      cs.pos,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -215,7 +217,7 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
     have first := r.repeatAt cost hit act mine
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag,rs,w,offers,valid,tail,allowTail,tailClass,receipts,judges,tailFrames,models⟩ :=
+    obtain ⟨tag,rs,w,offers,valid,tail,allowTail,tailClass,receipts,judges,tailFrames,tailCredit,models⟩ :=
       together_with_judged_offers h tree first.seek first.caller
       nextPermit hit.shape active lk built saved fromRow
       (fun t fr => callback t (first.frame.trans fr))
@@ -227,9 +229,13 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
       rcases List.mem_cons.mp mem with rfl | earlier
       · exact r.transfer.frame
       · exact first.frame.trans (tailFrames o earlier)
+    have credit : (round.offer :: offers).length ≤ slots s := by
+      simp only [List.length_cons]
+      have debit := first.smaller
+      omega
     refine ⟨tag,calls ++ rs,w,round.offer :: offers,valid,first.append tail,allowJoin ok allowTail,
       fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),.more round receipts,
-      .resume round.offer (act.resume_screened_false mine carry) judges,frames,?_⟩
+      .resume round.offer (act.resume_screened_false mine carry) judges,frames,credit,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -248,7 +254,7 @@ theorem together_with_offers {P : Query → Prop} {H : Heap} {s : MachineState} 
     (fromRow : ∀ q, row2752 q = some (addr (judgeIndex l) p) → P q)
     (callback : ∀ t, Preserved s t → P (query (parent l) t)) :
     TogetherWithOffers p l I h H s P := by
-  obtain ⟨tag,qs,t,offers,valid,run,allowed,classified,receipts,_,_,models⟩ :=
+  obtain ⟨tag,qs,t,offers,valid,run,allowed,classified,receipts,_,_,_,models⟩ :=
     together_with_judged_offers h tree at0 cs permit shape one links made archive fromRow callback
   exact ⟨tag,qs,t,offers,valid,run,allowed,classified,receipts,models⟩
 

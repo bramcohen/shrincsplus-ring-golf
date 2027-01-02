@@ -191,24 +191,48 @@ private theorem NativeOfferRound.query_count {l : Layer} {I : Inputs} {h : Hash}
   simp only [List.length_append,List.length_cons,List.length_nil,Nat.zero_add]
   omega
 
+theorem SeekStop.realized_end {l : Layer} {I : Inputs} {h : Hash} {H : Heap} {L : Ledger}
+    {s : MachineState} {n : ℕ} (at0 : AtSeek l I H s) (shape : Shape l H none)
+    (stop : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L⟩ n) :
+    ∃ t, Realizes l I ((succ l I h)^[n] ⟨H,.seek,L⟩).H t := by
+  let c : Config := ⟨H,.seek,L⟩
+  let P := detPhases (I := I) (h := h) (Offer := RootHit l I) (books_true l) (fun _ _ r => r)
+  have init : P.Real c s := ⟨⟨at0,trivial,shape⟩,fun no => by cases no⟩
+  obtain ⟨t,live⟩ := (P.reach (fun _ => True) (fun _ _ _ _ _ => trivial) init trivial stop.early n le_rfl).2
+  have endPhase : PhaseReal l I (RootHit l I) ((succ l I h)^[n] ⟨H,.seek,L⟩) t := live.1.1
+  simp only [PhaseReal,stop.done] at endPhase
+  rcases endPhase with ⟨real,_⟩ | hit
+  · exact ⟨t,real⟩
+  · exact ⟨t,hit.real⟩
+
 /-- A physical offer tape charges weighted record growth and one query per offer. -/
-theorem NativeOfferTape.query_count {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+theorem NativeOfferTape.realized_query_count {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
     {qs : List Query} {offers : List (NativeOffer l I)} (tape : NativeOfferTape l I h H qs offers) :
-    ∃ G extra, storedQueryCount l H + qs.length = storedQueryCount l G + offers.length + extra ∧ extra ≤ 1 := by
+    ∃ G t extra, Realizes l I G t ∧
+      storedQueryCount l H + qs.length = storedQueryCount l G + offers.length + extra ∧ extra ≤ 1 := by
   induction tape with
   | miss seek shape stop _ =>
+    obtain ⟨t,real⟩ := stop.realized_end seek shape
     obtain ⟨extra,eq,possible⟩ := stop.native_tree_charge seek shape
-    exact ⟨_,extra,by simpa using eq,by rcases possible with zero | ⟨one,_⟩ <;> omega⟩
-  | final round => exact ⟨round.offer.heap,0,by simpa using round.query_count,by decide⟩
+    exact ⟨_,t,extra,real,by simpa using eq,by rcases possible with zero | ⟨one,_⟩ <;> omega⟩
+  | final round => exact ⟨round.offer.heap,round.state,0,round.hit.real,by simpa using round.query_count,by decide⟩
   | more round rest ih =>
-    obtain ⟨G,extra,tail,small⟩ := ih
+    obtain ⟨G,t,extra,real,tail,small⟩ := ih
     have first := round.query_count
-    refine ⟨G,extra,?_,small⟩
+    refine ⟨G,t,extra,real,?_,small⟩
     rw [List.length_append,List.length_cons]
     omega
 
+theorem NativeOfferTape.query_count {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    {qs : List Query} {offers : List (NativeOffer l I)} (tape : NativeOfferTape l I h H qs offers) :
+    ∃ G extra, storedQueryCount l H + qs.length = storedQueryCount l G + offers.length + extra ∧ extra ≤ 1 := by
+  obtain ⟨G,_,extra,_,count,small⟩ := tape.realized_query_count
+  exact ⟨G,extra,count,small⟩
+
 #print axioms native_tree_step_charge
 #print axioms native_tree_trail_charge
+#print axioms SeekStop.realized_end
+#print axioms NativeOfferTape.realized_query_count
 #print axioms NativeOfferTape.query_count
 
 end
