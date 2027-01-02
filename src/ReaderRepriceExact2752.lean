@@ -22,7 +22,7 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
-open _root_.Uniform2752.Reader.ConcreteKernel (matchedPerm2752 matchedPerm2752_spec oldEligible)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -55,7 +55,7 @@ variable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))

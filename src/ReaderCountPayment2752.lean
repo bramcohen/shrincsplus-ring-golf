@@ -15,8 +15,11 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ
 open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.FitsCert (Tail Branch P)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open _root_.Alias29.TableRun (erun)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2754.DigestP (Carry)
@@ -65,7 +68,7 @@ variable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))

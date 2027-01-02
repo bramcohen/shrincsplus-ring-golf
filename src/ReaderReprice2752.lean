@@ -24,7 +24,7 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
-open _root_.Uniform2752.Reader.ConcreteKernel (matchedPerm2752 matchedPerm2752_spec oldEligible)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -35,7 +35,8 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form gridServiceP gridDestP gridIEP key Run IGen
+    StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -57,7 +58,7 @@ variable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -175,7 +176,7 @@ theorem remainingReader_of_joint_rows
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -190,7 +191,7 @@ theorem remainingReader_of_joint_rows
     (upper_basis :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
-      Physical.UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
+      UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
     (h_upper_rows :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
@@ -238,7 +239,7 @@ theorem remainingReader_of_joint_rows
         (∀ i ≤ Q - 6, real pg (key a' s') h p t i = Run p t x i) →
         ¬ (w.I ∨ L_ev ω.1 a' s') → ¬ η_ev ω.1 a' s' →
         let es := (Run p t x (Q - 6)).1.2
-        ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
+        ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
     (UsE : Rows (tagInputs2752 (domain a Q)
@@ -247,12 +248,12 @@ theorem remainingReader_of_joint_rows
         (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
         (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
         (paidBase (bank a Q) input) sel).T
-      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
-    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
+      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) × (S.winnerSpec f ordered).P.spare → Prop)
+    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e, d)) → UsE e)
     (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
     (Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop)
     (PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
+    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e.val, d)) a' s' →
       (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d)
     (hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
       (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))
