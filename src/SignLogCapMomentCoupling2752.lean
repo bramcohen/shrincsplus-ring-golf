@@ -1,4 +1,5 @@
 import SignLogCapMomentOwnerCouple2752
+import SignLogCapDescendant2752
 
 /-! The joint stage split and corrected rank counts for CERT.3.2.6.C.
 See StageCouplingSplit2752. -/
@@ -197,6 +198,93 @@ def growTreeSites (minimum : ℕ → ℕ) :
     sumRanks (sumRanks edge edge)
       (sumRanks (growTreeSites minimum (depth + 1) l) (growTreeSites minimum (depth + 1) r))
 
+private def restrictChildTape {R : Type} {old wide : ℕ} (fits : old ≤ wide)
+    (tape : Uniform2752.Salt.Tape wide R) : Uniform2752.Salt.Tape old R :=
+  tape ∘ sumRanks (Fin.castLEEmb fits) (Fin.castLEEmb fits)
+
+private theorem restrict_child_tape_rows {R : Type} [Nonempty R] {old wide : ℕ}
+    (fits : old ≤ wide) (tape : Uniform2752.Salt.Tape wide R) :
+    Uniform2752.Salt.left (restrictChildTape fits tape) = (Uniform2752.Salt.left tape).take old ∧
+    Uniform2752.Salt.right (restrictChildTape fits tape) = (Uniform2752.Salt.right tape).take old := by
+  constructor
+  · apply List.ext_getElem (by simp [Uniform2752.Salt.left, List.length_take, Nat.min_eq_left fits])
+    intro i hi _
+    have small : i < old := by simpa [Uniform2752.Salt.left] using hi
+    unfold Uniform2752.Salt.left
+    simp only [List.getElem_take, List.getElem_map, List.getElem_range, Uniform2752.Salt.row,
+      dif_pos small, dif_pos (small.trans_le fits)] <;> rfl
+  · apply List.ext_getElem (by simp [Uniform2752.Salt.right, List.length_take, Nat.min_eq_left fits])
+    intro i hi _
+    have small : i < old := by simpa [Uniform2752.Salt.right] using hi
+    unfold Uniform2752.Salt.right
+    simp only [List.getElem_take, List.getElem_map, List.getElem_range, Uniform2752.Salt.row,
+      dif_pos small, dif_pos (small.trans_le fits)] <;> rfl
+
+/-- Retain the old prefix of each residue tape, preserving its side and node. -/
+def restrictStageResidues (minimum : ℕ → ℕ) :
+    (depth : ℕ) → (sh : Shape) → ResTree (growStageTree minimum depth sh) → ResTree sh
+  | _, .leaf _, _ => ()
+  | depth, .join _ n _ l r, tape =>
+    (restrictChildTape (le_max_left n (minimum (depth + 1))) tape.1,
+      restrictStageResidues minimum (depth + 1) l tape.2.1,
+      restrictStageResidues minimum (depth + 1) r tape.2.2)
+
+/-- Every reached node can satisfy the old demand inside its original rank square. -/
+def OldDemand : (sh : Shape) → ResTree sh → ℕ → Prop
+  | .leaf width, _, demand => demand ≤ width
+  | .join m n out l r, tape, demand =>
+    letI : Nonempty (Fin (max 1 m)) :=
+      ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 m)⟩⟩
+    let stopped := Uniform2752.Salt.reach tape.1 demand
+    demand ≤ out ∧
+      demand ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left tape.1)
+        (Uniform2752.Salt.right tape.1) (2 * n)).length ∧
+      OldDemand l tape.2.1 ((stopped + 1) / 2) ∧ OldDemand r tape.2.2 (stopped / 2)
+
+/-- The enlarged and priced ideal trees charge the same cost on a successful old demand. -/
+theorem WShape_grow_eq_of_old_demand (wt : ℕ) (minimum : ℕ → ℕ) :
+    ∀ (sh : Shape) (depth : ℕ) (tape : ResTree (growStageTree minimum depth sh)) (demand : ℕ),
+      OldDemand sh (restrictStageResidues minimum depth sh tape) demand →
+      WShape wt (growStageTree minimum depth sh) tape demand =
+        WShape wt sh (restrictStageResidues minimum depth sh tape) demand
+  | .leaf _, _, _, _, _ => rfl
+  | .join m n out l r, depth, tape, demand, valid => by
+    letI : Nonempty (Fin (max 1 m)) :=
+      ⟨⟨0, Nat.lt_of_lt_of_le Nat.zero_lt_one (le_max_left 1 m)⟩⟩
+    let fits : n ≤ max n (minimum (depth + 1)) := le_max_left _ _
+    let old := restrictChildTape fits tape.1
+    let oldLeft := restrictStageResidues minimum (depth + 1) l tape.2.1
+    let oldRight := restrictStageResidues minimum (depth + 1) r tape.2.2
+    let stopped := Uniform2752.Salt.reach old demand
+    change demand ≤ out ∧
+      demand ≤ (disc Uniform2752.Salt.same (Uniform2752.Salt.left old)
+        (Uniform2752.Salt.right old) (2 * n)).length ∧
+      OldDemand l oldLeft ((stopped + 1) / 2) ∧ OldDemand r oldRight (stopped / 2) at valid
+    obtain ⟨left, right⟩ := restrict_child_tape_rows fits tape.1
+    have enough := valid.2.1
+    change demand ≤ (disc Uniform2752.Salt.same
+      (Uniform2752.Salt.left (restrictChildTape fits tape.1))
+      (Uniform2752.Salt.right (restrictChildTape fits tape.1)) (2 * n)).length at enough
+    rw [left, right, Uniform2752.GiveUp.LogRows.Orders.disc_take_old_square _ _ _ le_rfl] at enough
+    have stoppedEq : stopped = Uniform2752.Salt.reach tape.1 demand := by
+      change Uniform2752.Salt.reach (restrictChildTape fits tape.1) demand = _
+      unfold Uniform2752.Salt.reach
+      rw [left, right]
+      exact Uniform2752.GiveUp.LogRows.Orders.tauH_take_old_square _ _ _
+        (by simpa [Uniform2752.Salt.left] using fits)
+        (by simpa [Uniform2752.Salt.right] using fits) enough
+    have leftCost := WShape_grow_eq_of_old_demand wt minimum l (depth + 1) tape.2.1
+      ((stopped + 1) / 2) valid.2.2.1
+    have rightCost := WShape_grow_eq_of_old_demand wt minimum r (depth + 1) tape.2.2
+      (stopped / 2) valid.2.2.2
+    change Uniform2752.Salt.reach tape.1 demand +
+        WShape wt (growStageTree minimum (depth + 1) l) tape.2.1
+          ((Uniform2752.Salt.reach tape.1 demand + 1) / 2) +
+        WShape wt (growStageTree minimum (depth + 1) r) tape.2.2
+          (Uniform2752.Salt.reach tape.1 demand / 2) =
+      stopped + WShape wt l oldLeft ((stopped + 1) / 2) + WShape wt r oldRight (stopped / 2)
+    rw [← stoppedEq, leftCost, rightCost]
+
 private def ownerMinimum : ℕ → ℕ
   | 0 => stageLimit 0
   | 1 => stageCap 0
@@ -373,6 +461,7 @@ theorem expect_joint_ordinal_coupled_le {Q I Spare : Type}
 #print axioms later_installed_offer_limits
 #print axioms owner_old_projection_fair
 #print axioms ht0_old_projection_fair
+#print axioms WShape_grow_eq_of_old_demand
 #print axioms installed_owner_ranks_card
 #print axioms installed_ht0_ranks_card
 #print axioms installed_owner_price_tape_fair
