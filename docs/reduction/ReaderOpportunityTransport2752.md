@@ -260,3 +260,29 @@ without equating the two chosen values. The existing
 owner therefore needs the salt-snapshot hidden-test argument above and a
 separate covered-slot proof. Using an away-owner congruence at `p` would
 freeze the very label being counted.
+
+### 5.2 Ordered cache selector theorem at the varied owner
+
+Let `R,L` and `R',L'` be two installed ordered table/vector assignments.
+Fix an owner `p` and a structural slot `s` for which
+`Block.decode p s = some column` in both assignments (the decoder depends
+only on `p,s`). Suppose each assigned snapshot at `p` is covered and each
+ordered cache is active at `p`. `Count.Ordered.chosenMem` gives, on both
+sides, a chosen label in the corresponding current label list. The
+structural decoder implies `VariableSlot s`; owner activity plus the
+chosen membership gives `Cache.valid s`. Apply
+`Cache.selected_eq_of_valid`: the selected source is identical even though
+the two chosen labels, label lists and actual packet replies may differ.
+
+This is an owner-local theorem: it does not invoke `TraceData.hidden` or
+`MenuMatch`, whose hypotheses exclude the varied owner. The remaining
+request transport needs the tested prefix and salt-snapshot agreement from
+§5.1, plus unary packet decoding at the common query. The conditional
+mass law still needs the closed replacement class described in §3.
+
+The intended Lean theorem is `Count.Ordered.selected_eq_at_covered`, with
+inputs `R,L,R',L'`, arbitrary read functions on each side, `activeA`,
+`activeB`, `R p = some a`, `R' p = some b`, `a.Covered`, `b.Covered`,
+`s.p = widen (packed p)` and `Block.decode p s = some c`; its conclusion is
+`(cache R L one two).selected s =
+ (cache R' L' one' two').selected s`.
