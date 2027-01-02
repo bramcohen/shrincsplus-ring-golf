@@ -12,3 +12,12 @@ message, without assuming that canonical salts are distinct.
 
 The off-window mismatch still requires a live seed and a word accepted
 by its decoder. The finite counting argument does not supply either.
+
+If a live measured seed accepts a chosen word, apply the frame mismatch
+construction at the frame supplied here. Its source salt component is
+the same before and after message splicing because the payload and
+message are fixed. Thus the existential frame has an accepting decoder
+reply while the placed signing digest returns none. The two normalized
+top pairs of the spliced snapshot equal their original values. This is
+still conditional on the live accepting instance and concerns arbitrary
+Snapshot records.
