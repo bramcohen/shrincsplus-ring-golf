@@ -299,14 +299,21 @@ def collect_rename_map(
         (c for c in candidates if c not in forbidden and all_idents[c] >= 2),
         key=lambda c: (-(all_idents[c] * (len(c) - 2)), c),
     )
+    # v11: also rename single-occurrence long declarations (len >= 5) after all >=2 decls
+    single_eligible = sorted(
+        (c for c in candidates if c not in forbidden and c not in mod_stems and all_idents[c] == 1 and len(c) >= 5),
+        key=lambda c: (-len(c), c),
+    )
     gen = short_name_gen(used_idents)
     rmap = {c: next(gen) for c in eligible}
+    for c in single_eligible:
+        rmap[c] = next(gen)
 
     if rename_namespaces:
         ns_eligible = sorted(
             (c for c in ns_candidates
              if c not in forbidden and c not in decl_names and c not in EXTERNAL_NS
-             and c not in mod_stems and c not in rmap and all_idents[c] >= 3),
+             and c not in mod_stems and c not in rmap and all_idents[c] >= 2),
             key=lambda c: (-(all_idents[c] * (len(c) - 2)), c),
         )
         ns_gen = short_ns_gen(used_idents)

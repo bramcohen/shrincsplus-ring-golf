@@ -432,17 +432,61 @@ def main():
             lint_flags: set[bytes] = set()
             all_auto_false = True
             hoisted_bodies: list[tuple[str, bytes]] = []
+            _decl_head_prefixes = (
+                b'def ', b'theorem ', b'lemma ', b'abbrev ', b'instance ', b'instance:',
+                b'structure ', b'class ', b'inductive ', b'opaque ', b'private ',
+                b'protected ', b'noncomputable ', b'unsafe ', b'partial ',
+            )
+
+            def _wraps_decl(mlines: list[bytes], start_idx: int) -> bool:
+                """True iff the command wrapped by `set_option ... in` at `start_idx`
+                is a parsed declaration (possibly behind stacked `set_option ... in`,
+                `open scoped ... in`, attributes `@[...]`, or comments)."""
+                j = start_idx + 1
+                n_ml = len(mlines)
+                while j < n_ml:
+                    ln = mlines[j]
+                    s = ln.strip()
+                    if not s or s.startswith(b'--') or s.startswith(b'/-'):
+                        j += 1
+                        continue
+                    if ln[:1] in (b' ', b'\t'):
+                        return False
+                    if s.startswith(b'set_option ') and s.endswith(b' in'):
+                        j += 1
+                        continue
+                    if s.startswith(b'open scoped ') and s.endswith(b' in'):
+                        j += 1
+                        continue
+                    if s.startswith(b'@['):
+                        # Inline attribute `@[simp] def ...` or standalone `@[simp]` line
+                        rb = s.find(b']')
+                        if rb != -1 and s[rb + 1:].strip():
+                            s = s[rb + 1:].strip()
+                        else:
+                            j += 1
+                            continue
+                    if s == b'noncomputable section':
+                        return False
+                    return any(s.startswith(p) for p in _decl_head_prefixes)
+                return False
+
             for m in group:
                 kept = []
                 has_auto_false = False
-                for line in bodies[m].splitlines():
+                mlines = bodies[m].splitlines()
+                for li, line in enumerate(mlines):
                     if line[:1] in (b' ', b'\t'):
                         kept.append(line)
                         continue
                     s = line.strip()
+                    is_in = s.endswith(b' in')
                     if s in _opt_drop:
+                        if is_in and not _wraps_decl(mlines, li):
+                            kept.append(line)
+                            continue
                         if s.startswith(b'set_option linter.'):
-                            lint_flags.add(s[:-3] if s.endswith(b' in') else s)
+                            lint_flags.add(s[:-3] if is_in else s)
                         continue
                     if s == b'set_option autoImplicit false':
                         has_auto_false = True
@@ -450,16 +494,27 @@ def main():
                         continue
                     if mm := _opt_hb_re.match(s):
                         v = int(mm.group(1))
+                        # v11: keep `set_option maxHeartbeats 0 in` scoped (never disable pack-wide heartbeat guard)
+                        # and only hoist positive `set_option maxHeartbeats N in` when wrapping a parsed declaration.
+                        if is_in and (v == 0 or not _wraps_decl(mlines, li)):
+                            kept.append(line)
+                            continue
                         if v == 0 or max_hb == 0:
                             max_hb = 0
                         else:
                             max_hb = v if max_hb is None else max(max_hb, v)
                         continue
                     if mm := _opt_rd_re.match(s):
+                        if is_in and not _wraps_decl(mlines, li):
+                            kept.append(line)
+                            continue
                         v = int(mm.group(1))
                         max_rd = v if max_rd is None else max(max_rd, v)
                         continue
                     if mm := _opt_ex_re.match(s):
+                        if is_in and not _wraps_decl(mlines, li):
+                            kept.append(line)
+                            continue
                         v = int(mm.group(1))
                         max_ex = v if max_ex is None else max(max_ex, v)
                         continue
@@ -477,11 +532,6 @@ def main():
                 parts.append(lf + b'\n')
             if max_hb is not None:
                 parts.append(f'set_option maxHeartbeats {max_hb}\n'.encode())
-                if max_hb == 0:
-                    hoisted_bodies = [
-                        (m, b'\n'.join(l for l in b.splitlines() if l.strip() != b'set_option maxHeartbeats 0 in'))
-                        for m, b in hoisted_bodies
-                    ]
             if max_rd is not None:
                 parts.append(f'set_option maxRecDepth {max_rd}\n'.encode())
             if max_ex is not None:

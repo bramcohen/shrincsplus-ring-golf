@@ -582,9 +582,7 @@ def _hoist_common_vars(nodes):
     return out
 
 
-def coalesce(src: str) -> tuple[str, int]:
-    """Coalesce scopes and hoist common opens/variables in a single pack file.
-    Returns (new_src, bytes_saved). Guaranteed never to increase size."""
+def _coalesce_once(src: str) -> tuple[str, int]:
     tree = _parse_pack(src)
     if tree is None:
         return src, 0
@@ -603,6 +601,20 @@ def coalesce(src: str) -> tuple[str, int]:
     if b1 < b0:
         return out, b0 - b1
     return src, 0
+
+
+def coalesce(src: str) -> tuple[str, int]:
+    """Coalesce scopes and hoist common opens/variables to a fixed point (max 5 passes).
+    Returns (new_src, total_bytes_saved). Guaranteed never to increase size."""
+    cur = src
+    tot_sav = 0
+    for _ in range(5):
+        nxt, sav = _coalesce_once(cur)
+        if sav <= 0:
+            break
+        cur = nxt
+        tot_sav += sav
+    return cur, tot_sav
 
 
 def self_check() -> None:
