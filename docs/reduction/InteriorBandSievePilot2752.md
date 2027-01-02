@@ -95,3 +95,35 @@ done
 The comparison finds zero differences against the historical Data files.
 The green base has 47 Data files totaling 33,565 bytes. The combined
 tree has 34 totaling 5,006,058 bytes. Packaging cost remains open.
+
+## VM results for the literal repair
+
+On bd250f87e9 the clean Data5 job `20270102T143628-g6r7-rl25-clean5`
+passed with 27 reused modules, including the identical Data5 object.
+The independent timing for that source is 274.13 s above. The zero peak
+reported by the cached job is not a fresh measurement.
+
+On 51318f4680 the other 33 modules all passed. Times below are measured
+wall seconds from the individual VM logs, in the order of the indices.
+Peak RSS in MiB comes from each job summary. Each job reported 30 modules,
+26 reused, zero failures and zero private imports.
+
+| Data indices | Wall seconds | Peak MiB | VM job |
+| --- | --- | ---: | --- |
+| 0, 22, 23 | 261.54, 200.77, 201.15 | 7814 | `20270102T142730-g6r7-rl25-bins0` |
+| 1, 21, 24 | 255.68, 188.94, 108.59 | 7691 | `20270102T142730-g6r7-rl25-bins1` |
+| 2, 20, 25 | 258.66, 186.97, 103.12 | 7656 | `20270102T142730-g6r7-rl25-bins2` |
+| 3, 19, 26 | 264.11, 188.39, 106.32 | 7660 | `20270102T144515-g6r7-rl25-bins3` |
+| 4, 18, 27 | 264.59, 184.64, 104.36 | 7654 | `20270102T144515-g6r7-rl25-bins4` |
+| 6, 17, 28 | 390.19, 210.36, 102.00 | 7649 | `20270102T144515-g6r7-rl25-bins5` |
+| 7, 16, 29 | 396.84, 282.77, 103.10 | 7712 | `20270102T144515-g6r7-rl25-bins6` |
+| 8, 15, 30 | 262.19, 191.06, 104.26 | 7739 | `20270102T144515-g6r7-rl25-bins7` |
+| 9, 14, 31 | 244.93, 179.09, 95.26 | 7823 | `20270102T144515-g6r7-rl25-bins8` |
+| 10, 13, 32 | 231.91, 166.82, 68.38 | 7869 | `20270102T144515-g6r7-rl25-bins9` |
+| 11, 12, 33 | 284.95, 203.89, 65.82 | 7810 | `20270102T144515-g6r7-rl25-bins10` |
+
+Across all 34 modules the largest measured wall time was 396.84 s for
+Data7. The largest job peak was 7,869 MiB. These are component bounds
+observed during the sweep. They do not measure end-to-end build time.
+The combined repair landed on the integration branch at
+`17bcf6624d93cbfc9878737281ee295f191e1374`.
