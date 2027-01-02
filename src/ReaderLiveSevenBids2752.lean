@@ -176,15 +176,16 @@ theorem installed_exact_seven_result (hQ : 6 ≤ Q)
     (initial : T.B → Desk images2752.sizes) :
     let base := withReleasePolicy a Q input d policy
     ∃ p : T.B → Desk images2752.sizes,
+      (∀ b, (p b).bid = inputBids b) ∧
       deskMatchesGrid a Q input b₀ p base f menu point complete ∧
       (∀ k : T.B × ReaderLeaf.DeskKey,
         actualBids (exactSevenProjection a Q input b₀ p base f menu point complete) k =
           liveSevenBid a Q input b₀ p base f menu point complete k) ∧
       liveProjectionResult a Q input b₀ p base f menu point complete := by
   intro base
-  obtain ⟨p, _, matched, test⟩ :=
+  obtain ⟨p, preservesInputBids, matched, test⟩ :=
     installed_seven_grid a Q input b₀ d f menu point complete hQ policy inputBids initial
-  exact ⟨p, matched,
+  exact ⟨p, preservesInputBids, matched,
     fun k => (exact_seven_bids a Q input b₀ p base f menu point complete k).1,
     exact_seven_result a Q input b₀ p base f menu point complete matched test⟩
 
