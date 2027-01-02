@@ -36805,6 +36805,7 @@ globs = [
   "SignLogCapMomentCausalOrdinal2752",
   "SignLogCapMomentSharedHTCap2752",
   "SignLogCapMomentSharedHTPrice2752",
+  "SignLogCapMomentSharedBuilderPrices2752",
   "SignLogCapMomentSharedHTReached2752",
   "SignLogCapMomentPaidNoReady2752",
   "SignLogCapMomentPaidOfferTrace2752",
