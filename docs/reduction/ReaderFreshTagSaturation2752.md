@@ -58,7 +58,7 @@ The lemma `tag_total` with the forward tag input's
 ## The present-tag count
 
 For each tag `b), use `S.freshRowCount b b r H`. The first
-argument is an initial slot and can be chosen to be `b) within
+argument is an initial slot and can be chosen to be `b` within
 this summand. Sum the equality over `r : Starts` and `H : DigTab`.
 These are finite function types. Each of the two tabulated
 probability distributions has sum one by `ev_const` and
