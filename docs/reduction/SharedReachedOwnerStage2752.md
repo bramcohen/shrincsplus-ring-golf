@@ -332,6 +332,19 @@ same pick, mark, and reply. Injectivity of `some` gives `w=w'`;
 ported as an independent green-base lemma. It justifies choosing
 one `OwnerAux w` for an entire witnessed observation cylinder.
 
+The stage observation contains this context verbatim. In fact,
+`obsC ... T g = obsC ... T' g'` for **any** two times `T,T'`
+implies equality of `ctxOf ... g` and `ctxOf ... g'` by projecting
+the second component. Hence, if both samples have shared kind,
+`shared_width_of_ctx` gives equal `widthAt` values without needing
+equal times or an equality of physical machine states. Equality of
+two `Chain.stageObs` values supplies the required `obsC` equality
+by its second projection, so every nonempty reached observation
+class has one width. In the Owner joint coupling, choose that width
+from a representative of the class and use `OwnerAux w` on its
+entire coordinate cylinder. This avoids a width subfiber that might
+fail to be a cylinder.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
