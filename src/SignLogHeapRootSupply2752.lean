@@ -144,6 +144,7 @@ def Fits (l : Layer) : Prop :=
 
 theorem fits_ht0 : Fits .ht0 := by unfold Fits; decide +kernel
 theorem fits_ht1 : Fits .ht1 := by unfold Fits; decide +kernel
+theorem fits_ht2 : Fits .ht2 := by unfold Fits; decide +kernel
 
 theorem result_root_with_permissions {allowed : Query → Prop}
     (fr : FramedRuns l (inputsOf l s) h allowed) (fits : Fits l)
@@ -174,5 +175,6 @@ theorem result_root (fr : FramedRuns l (inputsOf l s) h) (fits : Fits l)
 
 #print axioms result_root_with_frame
 #print axioms result_root_with_permissions
+#print axioms fits_ht2
 
 end Alias29.U2752.LogHeap.Logical.Traverse

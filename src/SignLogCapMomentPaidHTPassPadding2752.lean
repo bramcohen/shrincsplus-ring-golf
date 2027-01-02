@@ -50,13 +50,31 @@ private theorem execute_calls_le_steps (im : Image) (h : Hash) (n : ℕ) :
       · rw [execute_ordinary n fetched stepped, calls_map]
         exact (ih t).trans (Nat.le_succ _)
 
-/-- Both physical following states have at least thirteen scan-free instructions. -/
+private theorem ht_builder_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
+    (next : Request extra old decoded p n k l s) (h : Hash) (entry : MachineState) :
+    ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
+  obtain ⟨_,_,qs,_,_,_,trace,len,allow⟩ := built_with_counted_permissions next h
+  obtain ⟨fuel,_,splits⟩ := trace
+  have actual := splits 0
+  rw [Nat.zero_add] at actual
+  change _ = qs ++ [] at actual
+  rw [List.append_nil] at actual
+  have enough := execute_calls_le_steps image h fuel s
+  rw [actual,len] at enough
+  have minimum : 13 ≤ LowerLeaf.All.blocks l := by cases l <;> decide
+  refine ⟨fuel,minimum.trans enough,?_⟩
+  intro q mem
+  rw [actual] at mem
+  exact permitted_off_message (allow (.leaf p) q mem) entry
+
+/-- Every physical following state has at least thirteen scan-free instructions. -/
 theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer} {n k : ℕ}
-    (next : Following extra old decoded p n k l s) (lower : l = .ht0 ∨ l = .ht1)
+    (next : Following extra old decoded p n k l s)
     (h : Hash) (entry : MachineState) :
     ∃ fuel ≥ 13, ∀ q ∈ calls h (execute image fuel s), q ∉ Set.range (message entry) := by
-  rcases lower with rfl | rfl
-  · change Ring extra old decoded p n k s at next
+  cases l with
+  | ht0 =>
+    change Ring extra old decoded p n k s at next
     obtain ⟨_,fuel,meta,lo⟩ := SignerLog.Scan.TargetStages.metadata_run_with_floor next.pc h
     have empty : calls h (execute image fuel s) = [] := by
       have run := meta.steps.execute 0
@@ -66,20 +84,8 @@ theorem ht_handoff_padding {old decoded s : MachineState} {p : Place} {l : Layer
     intro q mem
     rw [empty] at mem
     cases mem
-  · change Request extra old decoded p n k .ht0 s at next
-    obtain ⟨_,_,qs,_,_,_,trace,len,allow⟩ := built_with_counted_permissions next h
-    obtain ⟨fuel,_,splits⟩ := trace
-    have actual := splits 0
-    rw [Nat.zero_add] at actual
-    change _ = qs ++ [] at actual
-    rw [List.append_nil] at actual
-    have enough := execute_calls_le_steps image h fuel s
-    rw [actual,len] at enough
-    have minimum : 13 ≤ LowerLeaf.All.blocks .ht0 := by decide
-    refine ⟨fuel,minimum.trans enough,?_⟩
-    intro q mem
-    rw [actual] at mem
-    exact permitted_off_message (allow (.leaf p) q mem) entry
+  | ht1 => exact ht_builder_padding (l := .ht0) next h entry
+  | ht2 => exact ht_builder_padding (l := .ht1) next h entry
 
 /-- A scan-free physical handoff with a scan-free following prefix excludes all
 Ready candidates from its start through the actual handoff time. -/
@@ -126,16 +132,16 @@ theorem last_ht_request_stop_window {D : Finset Query} (sk : SecretKey)
     (live : Price.runOpen sub sk x a)
     (scan : ScanAt (Price.entryOf sub sk x) (tree x) (Price.hashOf x) (mark x) fs i 14 old)
     (req : Request extra old decoded p (2^25-(i+1)) (26-(14+1)) l (Price.runState sub sk x a))
-    (tabs : Tables (Price.runState sub sk x a)) (lower : l = .ht0 ∨ l = .ht1) :
+    (tabs : Tables (Price.runState sub sk x a)) :
     ∃ b, a ≤ b ∧ Price.runOpen sub sk x b ∧
       ((Following extra old decoded p (2^25-(i+1)) (26-(14+1)) l (Price.runState sub sk x b) ∧
         Tables (Price.runState sub sk x b)) ∨ (Price.runState sub sk x b).pc = 0x136c) ∧
       ∀ r, a ≤ r → r ≤ b → ¬ Price.readyOf sub sk tree mark x (i+1) 14 (Price.runState sub sk x r) := by
   obtain ⟨t,qs,report,atReport,trace,off,handoff⟩ :=
-    ht_handoff_off_message req tabs (Price.hashOf x) lower (Price.entryOf sub sk x)
+    ht_handoff_off_message req tabs (Price.hashOf x) (Price.entryOf sub sk x)
   rcases report.tag with hit | miss
   · obtain ⟨u,next,tables,path,_⟩ := handoff hit
-    have pad := ht_handoff_padding next lower (Price.hashOf x) (Price.entryOf sub sk x)
+    have pad := ht_handoff_padding next (Price.hashOf x) (Price.entryOf sub sk x)
     obtain ⟨b,ab,openEnd,state,quiet⟩ := no_ready_through_timed_handoff sk tree mark live path off pad
     refine ⟨b,ab,openEnd,.inl ?_,fun r lo hi => quiet r (i+1) 14 lo hi⟩
     rw [state]

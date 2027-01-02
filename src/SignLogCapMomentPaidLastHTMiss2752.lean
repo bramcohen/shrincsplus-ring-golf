@@ -57,7 +57,7 @@ theorem final_ht_miss_to_reject {entry tree old decoded s : MachineState} {h : H
       (∀ q ∈ qs, q ∉ Set.range (message entry)) ∧
       ((t.getReg .x10 = 0 ∨ t.getReg .x10 = 4) →
         ∃ u, u.pc = 0x136c ∧ TimedCalls h image s u qs) := by
-  obtain ⟨t,first,rest,report,keep,_,path,_,off⟩ := ht_report_off_message req tabs h lower entry
+  obtain ⟨t,first,rest,report,keep,_,path,_,off⟩ := ht_report_off_message req tabs h entry
   refine ⟨t,first ++ rest,report,off,?_⟩
   intro miss
   have back := lower_back scan req report (keep.counts tabs)

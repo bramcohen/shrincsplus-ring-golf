@@ -22,7 +22,7 @@ open SignerLog.Scan.Offers (FramedResultAt after_builder extra_safe offerCalls o
 open SignerLog.Scan.TargetStages (permitted)
 open Price (TimedCalls)
 open LowerLeaf.All (blocks)
-open LogHeap.Logical.Traverse (Fits result_with_permissions fits_ht0 fits_ht1 search_trail_off_message)
+open LogHeap.Logical.Traverse (Fits result_with_permissions fits_ht0 fits_ht1 fits_ht2 search_trail_off_message)
 open Uniform2752.Digest (Place)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (PrefixCalls)
 set_option autoImplicit false
@@ -78,7 +78,7 @@ theorem built_with_timed_calls {A : Word → Prop} {old decoded : MachineState} 
 /-- The actual HT body call list avoids the message region of any signer entry. -/
 theorem ht_report_off_message {old decoded : MachineState} {n k : ℕ}
     (req : Request extra old decoded p n k l s) (tab : allCounts (Signer.Scan.Bitmap.mem s))
-    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) (entry : MachineState) :
+    (h : Hash) (entry : MachineState) :
     ∃ (t : MachineState) (builderCalls searchCalls : List Query),
       Report extra p l s t ∧ Preserved s t ∧
       FixedSegment image h (Eq t) s (rowCost l).1 ((rowCost l).2 - 3082492) ∧
@@ -88,9 +88,10 @@ theorem ht_report_off_message {old decoded : MachineState} {n k : ℕ}
   obtain ⟨u,v,qs,lead,built,front,frontCalls,allowed⟩ := built_with_permitted_calls req h
   obtain ⟨pc,env,zero,keep⟩ := after_builder req tab lead built
   have fits : Fits l := by
-    rcases lower with rfl | rfl
-    · exact fits_ht0
-    · exact fits_ht1
+    cases l with
+    | ht0 => exact fits_ht0
+    | ht1 => exact fits_ht1
+    | ht2 => exact fits_ht2
   have offer_allowed (w : MachineState) (q : Query) (mem : q ∈ offerCalls l w) :
       q ∉ Set.range (message entry) := by
     unfold offerCalls at mem
@@ -130,7 +131,7 @@ theorem ht_report_with_builder_permissions {old decoded : MachineState} {n k : �
       FixedSegment image h (Eq t) s (rowCost l).1 ((rowCost l).2 - 3082492) ∧
       TimedCalls h image s t (builderCalls ++ searchCalls) ∧
       ∀ a, ∀ q ∈ builderCalls, permitted a q := by
-  obtain ⟨t,qs,rs,rep,frame,price,trace,allowed,_⟩ := ht_report_off_message req tab h lower s
+  obtain ⟨t,qs,rs,rep,frame,price,trace,allowed,_⟩ := ht_report_off_message req tab h s
   exact ⟨t,qs,rs,rep,frame,price,trace,allowed⟩
 
 theorem ht_report_with_timed_frame {old decoded : MachineState} {n k : ℕ}
@@ -154,13 +155,13 @@ theorem ht_report_with_timed_calls {old decoded : MachineState} {n k : ℕ}
 /-- A successful handoff preserves the complete body call list and its message exclusion. -/
 theorem ht_handoff_off_message {old decoded : MachineState} {n k : ℕ}
     (req : Request extra old decoded p n k l s) (tab : Tables s)
-    (h : Hash) (lower : l = .ht0 ∨ l = .ht1) (entry : MachineState) :
+    (h : Hash) (entry : MachineState) :
     ∃ (t : MachineState) (qs : List Query), Report extra p l s t ∧ Tables t ∧
       TimedCalls h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message entry)) ∧
       (t.getReg .x10 = 1 → ∃ v, Following extra old decoded p n k l v ∧ Tables v ∧
         TimedCalls h image s v qs ∧ FixedSegment image h (Eq v) s
           (rowCost l).1 ((rowCost l).2 - 3082492 + handoffCost l)) := by
-  obtain ⟨t,first,rest,rep,keep,body,trace,_,off⟩ := ht_report_off_message req tab h lower entry
+  obtain ⟨t,first,rest,rep,keep,body,trace,_,off⟩ := ht_report_off_message req tab h entry
   have tables := keep.counts tab
   refine ⟨t,first ++ rest,rep,tables,trace,off,?_⟩
   intro hit
@@ -180,7 +181,7 @@ theorem ht_report_through_handoff {old decoded : MachineState} {n k : ℕ}
       (t.getReg .x10 = 1 → ∃ v, Following extra old decoded p n k l v ∧ Tables v ∧
         TimedCalls h image s v qs ∧ FixedSegment image h (Eq v) s
           (rowCost l).1 ((rowCost l).2 - 3082492 + handoffCost l)) := by
-  obtain ⟨t,qs,rep,tables,trace,_,handoff⟩ := ht_handoff_off_message req tab h lower s
+  obtain ⟨t,qs,rep,tables,trace,_,handoff⟩ := ht_handoff_off_message req tab h s
   exact ⟨t,qs,rep,tables,trace,handoff⟩
 
 theorem built_with_calls {A : Word → Prop} {old decoded : MachineState} {n k : ℕ}
