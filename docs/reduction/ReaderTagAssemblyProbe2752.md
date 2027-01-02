@@ -23,7 +23,9 @@ The written linked record source contains
 `ReaderRetainedTipPrefix2752` imports that module but does not invoke
 `paidNodeAt_of_record` or `paidNodeAt`; no other `src` module invokes
 either symbol. Thus the current downstream probe checks import closure,
-not semantic consumption of the linked record. The supplier path fixes one
+not semantic consumption of the linked record. Likewise,
+`ReaderLiveSevenBids2752` has no importing downstream source module
+in this integration revision. The supplier path fixes one
 `withReleasePolicy` paid base, its tagged live grid, one desk family,
 and the actual chosen bids; the latter reads a paid node from a
 matched record. The source files do not yet state a single theorem
