@@ -30,8 +30,6 @@ open PhysicalSum.ChainRim.Temperature (Current)
 
 namespace Reuse
 open Forward
-local notation "Evt" => Fin 11 → Marked → ℚ
-local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
 
 
@@ -61,7 +59,7 @@ theorem fromSaved {S : Setup} {j : ℕ} {W : Population} {D : ℕ → ℕ} {L : 
     (r : Saved S j W D)
     (hf : (List.range (S.q+1)).map
       (WarmCore.Intake.Light.gross (WarmCore.Intake.Light.eligible W) S.q) = L)
-    (h : ∀ k : Fin (S.q+1), L[k.val]! + D k.val < 2^192) :
+    (h : ∀ k : Fin (S.q+1), L[k.val]! + D k.val < 2^192 := by decide +kernel) :
     HasLight S j := by
   unfold HasLight warmSource
   rw [←r.seen,←r.costs]
