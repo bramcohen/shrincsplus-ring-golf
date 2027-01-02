@@ -9,7 +9,6 @@ import ReaderInstalledSuffixBill2752
 paid-call family so that no second choice of base or input is made here. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open scoped Classical
@@ -20,7 +19,7 @@ set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 250000
 set_option exponentiation.threshold 10000
 
-variable {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {lo : 380724 ≤ Q} {hi : Q - 2 ≤ 2^127}
 
 /-- R.13.4.4 supplies the issued field for the very same back table as R.13.5. -/
@@ -40,7 +39,8 @@ def certificate_bounds {input sel proj S} (spec : CertificateDirectInput a Q lo 
 
 #print axioms certificate_bounds
 
-open Short2755.Windows (castQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
 
 /-- R.14.ASM for exactly the score used in certificate_bounds. -/
 theorem certificate_transfer_of_spec {input sel proj S} (_spec : ConcreteDirectSpec a Q lo hi input sel proj S) :
@@ -120,12 +120,12 @@ end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -150,7 +150,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -165,12 +165,34 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 open Uniform2752.Reader.ConcreteKernel
+
+/-- Match freshness with the permutation for each fixed raw ticket. -/
+theorem certificate_same_by_raw {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
+    {kernel : RawTable → Tables (domain a Q) → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → Y) (shift : RawTable → Y → Equiv.Perm (Tables (domain a Q)))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card Y)
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tg a Q input sel).T
+    let D := domain a Q
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible (F a Q input) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input)
+        (shift e.2.1.1 (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
+  let good := fun h => decide (usable
+    (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input) h))
+  have old := forward_old_base_card (domain a Q) (bank a Q) (C a Q input) sel a (Fin dk.N) b l
+  simp only [Fintype.card_fin] at old
+  exact old.trans (fresh_decoded_base_card_by_raw (tg a Q input sel).T a (domain a Q)
+    dk seed shift good marginal b l).symm
 
 /-- R.13.2.2. Supply same' for the paid base and the shifted decoder. -/
 theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
@@ -186,14 +208,10 @@ theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
       oldEligible (F a Q input) T a D (Fin dk.N) e = l} =
     Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
       decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input)
-        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
-  let good := fun h => decide (usable
-    (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input) h))
-  have old := forward_old_base_card (domain a Q) (bank a Q) (C a Q input) sel a (Fin dk.N) b l
-  simp only [Fintype.card_fin] at old
-  exact old.trans (fresh_decoded_base_card (tg a Q input sel).T a (domain a Q)
-    dk seed shift good marginal b l).symm
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} :=
+  certificate_same_by_raw (input := input) (sel := sel) dk seed (fun _ => shift) marginal b l
 
+#print axioms certificate_same_by_raw
 #print axioms certificate_same
 
 /-- The paid freshness field for the installed posterior, using the seed
@@ -202,7 +220,7 @@ def installedFresh
     (e : Rows (tg a Q input sel).T a (domain a Q)
       (Fin (InstalledPosterior.decoded a Q input).N)) : Bool :=
   let dk := InstalledPosterior.decoded a Q input
-  decide (usable (InstalledPosterior.rowDecisions a Q input e.2.2.1
+  decide (usable (InstalledPosterior.rowDecisions a Q input e.2.1.1 e.2.2.1
     (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1))
 
 /-- The per-base count for the exact decoder and freshness field above. -/
@@ -214,8 +232,8 @@ theorem installedFresh_same (b : PosteriorBase a) (l : Bool) :
       oldEligible (F a Q input) T a D R e = l} =
     Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧
       installedFresh (input := input) (sel := sel) e = l} :=
-  certificate_same (input := input) (sel := sel)
-    (InstalledPosterior.decoded a Q input) Prod.fst (InstalledPosterior.shift a Q)
+  certificate_same_by_raw (input := input) (sel := sel)
+    (InstalledPosterior.decoded a Q input) Prod.fst (InstalledPosterior.normalizedShift a Q)
     (InstalledPosterior.seed_count a Q input) b l
 
 #print axioms installedFresh

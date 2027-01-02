@@ -10,7 +10,6 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
@@ -26,14 +25,13 @@ open scoped Classical BigOperators
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open Short2755.Primary.RootGame.Alias29.External (Game)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.U2752 (legacy2752)
 noncomputable section
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query)
   (Q : ℕ) (R' : Type) [Fintype R']
   (fresh' : Rows T a D R' → Bool)
   (same' : ∀ b l,
@@ -43,6 +41,13 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J]
 
 def freshAtMember (t : Member F T a D (Tp (min 4 (Q - 2)) × R')) : Rows T a D R' :=
   (stripPrefix T a D Q R' (liftedPerm2752 F T a D Q R' fresh' same' t.val)).1
+
+theorem freshAtMember_live (u : Member F T a D (Tp (min 4 (Q - 2)) × R')) :
+    fresh' (freshAtMember F T a D Q R' fresh' same' u) = true := by
+  rw [freshAtMember, liftedPerm2752_row]
+  let v : Member F T a D R' :=
+    ⟨(stripPrefix T a D Q R' u.val).1, u.property⟩
+  exact matchedPerm2752_fresh_live F T a D R' fresh' same' v
 
 variable (H : Rows T a D R' → Starts × DigTab)
     (t : Member F T a D (Tp (min 4 (Q - 2)) × R'))
@@ -55,7 +60,7 @@ theorem freshAtMember_head :
 theorem matchedWinnerStart (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (d : DirectData (Member F T a D (Tp (min 4 (Q - 2)) × R')))
     (f : OwnerInputs (Member F T a D (Tp (min 4 (Q - 2)) × R')))
-    (hb : Bank.book ⊆ D) (A : Rows T a D R' → Message → BitVec 256)
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (A : Rows T a D R' → Message → BitVec 256)
     (G : Rows T a D R' → Game _root_.Alias29.Digest.Answer) :
     letI := liftedMemberTab2752 F T a D Q R' fresh' same'
     let e := freshAtMember F T a D Q R' fresh' same'
@@ -67,6 +72,7 @@ theorem matchedWinnerStart (input : ShrincsGolf.Input legacy2752.sizes .sign)
   exact (posteriorStart input d f hb Q e H A G t).trans
     (congrArg Prod.fst (freshAtMember_head F T a D Q R' fresh' same' H t))
 
+#print axioms freshAtMember_live
 #print axioms freshAtMember_head
 #print axioms matchedWinnerStart
 end

@@ -26,7 +26,7 @@ open _root_.Alias29.U2752 (legacy2752)
 namespace SignedRow
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open RiscvZkvm.Rv64
 open Physical (Slot)
 open Uniform2754.Calls.Wire (Ring)
@@ -65,7 +65,7 @@ variable (input : ShrincsGolf.Input legacy2752.sizes .sign) (X : PointOwner)
 
 def offers (r : RawTable) (u : Hash) : PointOwner :=
   { X with
-    start := fun p => ownerStartAt input p (offerCarryOf r u p)
+    start := fun p => jointOwnerStartAt input p (offerCarryOf r u p)
     higher := fun p => ∃ x : Paid, x.p = p ∧ EligiblePaid r u x }
 
 theorem offers_eq (sch : TopReplay.Scheduled raw h g)

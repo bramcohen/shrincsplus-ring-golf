@@ -91,6 +91,15 @@ theorem member_key (aligned : MemberAlignment Q xs tags) (i : I) :
   rw [raw]
   exact ⟨congrArg (fun p : Option (Node × Node) => p.getD (0,0)) result.1,result.2⟩
 
+theorem tag_tree (aligned : MemberAlignment Q xs tags) (i : I) :
+    (paidCopy d hb Q (xs i)).tree =
+      (tagLeaf tags desks (xs i).tag).physical.tree programs a (Q - 2) := by
+  let t := (xs i).member
+  change treeAt a Q (coinAt T a D R t.val)
+      (packetKey (ordinaryHash t) (directRows d hb t).signing.pair) =
+    treeAt a Q (tags (xs i).tag).coins (tags (xs i).tag).key
+  rw [(aligned i).2.2, (member_key d hb Q xs tags aligned i).2]
+
 theorem tag_transport (aligned : MemberAlignment Q xs tags) (obs : ObservedRow d Q xs) :
     Transported d hb Q xs (tagLeaf tags desks) := by
   intro i
@@ -101,6 +110,7 @@ theorem tag_opening (aligned : MemberAlignment Q xs tags) (obs : ObservedRow d Q
   visible_opening d hb Q xs _ (tag_transport d hb Q xs tags desks aligned obs)
 
 #print axioms member_key
+#print axioms tag_tree
 #print axioms tag_transport
 #print axioms tag_opening
 end SignedRow

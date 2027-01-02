@@ -23,14 +23,16 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.SourceObservation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2754.Digest (Answer)
-open Short2755.Windows (castQ)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (Game config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External (Game config)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open _root_.Alias29.TableRun (erun)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
-  (PairGrid ReaderAtom atomLaw gameAt optionsAt Slot ServiceTag Suffix)
+  (PairGrid ReaderAtom atomLaw gameAt optionsAt Slot ServiceTag)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
@@ -77,11 +79,11 @@ def tapeSplitEquiv (Q : ℕ) :
       exact congrArg d (Fin.ext (by omega))
 
 theorem joinTape_tail (Q : ℕ) (hQ : 6 ≤ Q) (p : Tp (min 4 (Q - 2))) (s : Tp (Q - 6)) :
-    Suffix.tailTape (joinTape Q p s) = fun j : Fin ((Q - 2) - 4) => s ⟨j.val, by omega⟩ := by
+    _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape (joinTape Q p s) = fun j : Fin ((Q - 2) - 4) => s ⟨j.val, by omega⟩ := by
   funext j
   have hmin : min 4 (Q - 2) = 4 := by omega
   have hnot : ¬ (4 + j.val < min 4 (Q - 2)) := by omega
-  simp only [Suffix.tailTape, Suffix.idx, joinTape, dif_neg hnot]
+  simp only [_root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.tailTape, _root_.Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Suffix.idx, joinTape, dif_neg hnot]
   exact congrArg s (Fin.ext (by omega))
 
 /-! ## 2. Point probability factorization of `atomLaw` -/
@@ -117,7 +119,7 @@ theorem atomLaw_point {q : ℕ} (g : Game Answer) (dd : ProbComp (Option Answer)
 section ObservationCount
 variable {J Z K V : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query)
   (Q : ℕ) (R' : Type) [Fintype R'] [Nonempty R']
   (P : Template K V (eligible F T a D (Tp (min 4 (Q - 2)) × R')))
 
@@ -178,14 +180,14 @@ def pairGridEquiv :
 /-- Tag assignment on `PairGrid (P.space (Q - 6))` lifted from a row-level tag map. -/
 def gridTag (tagRow : Rows T a D R' → Option T.B) (i : PairGrid (P.space (Q - 6))) :
     Option T.B :=
-  tagRow (gridRow T a D Q R' P i.1)
+  tagRow (gridRow (F := F) T a D Q R' P i.1)
 
 /-- Reader atom observation on `PairGrid (P.space (Q - 6))` combining row-level `(Starts, DigTab)`
 with the concatenated `(prefix, suffix)` tape of length `Q - 2`. -/
 def gridObs (obsHead : Rows T a D R' → Starts × DigTab) (i : PairGrid (P.space (Q - 6))) :
     ReaderAtom (Q - 2) :=
-  let h := obsHead (gridRow T a D Q R' P i.1)
-  (h.1, h.2, joinTape Q (gridPrefix T a D Q R' P i.1) (gridSuffix T a D Q R' P i.1))
+  let h := obsHead (gridRow (F := F) T a D Q R' P i.1)
+  (h.1, h.2, joinTape Q (gridPrefix (F := F) T a D Q R' P i.1) (gridSuffix (F := F) T a D Q R' P i.1))
 
 /-- Exact `(tag, obs)` empirical count on `PairGrid (P.space (Q - 6))` from row-level
 `(tagRow, obsHead)` counts (`1.1.1.13.2.2.7`). -/
@@ -204,13 +206,13 @@ theorem observation_count
     (hRows : 0 < Fintype.card (Rows T a D R'))
     (b : T.B) (y : ReaderAtom (Q - 2)) :
     castQ ((((univ.filter fun i : PairGrid (P.space (Q - 6)) =>
-        gridTag T a D Q R' P tagRow i = some b).filter
-      fun i => gridObs T a D Q R' P obsHead i = y).card : ℚ) /
+        gridTag (F := F) T a D Q R' P tagRow i = some b).filter
+      fun i => gridObs (F := F) T a D Q R' P obsHead i = y).card : ℚ) /
       ((Fintype.card (P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128))) =
     castQ (T.w b) * Pr[= y | atomLaw (Q - 2)
       (gameAt F T Q zSlots hu b) (optionsAt F T Q zSlots b)] := by
   rcases y with ⟨r, H, d⟩
-  let eqv := pairGridEquiv T a D Q R' P
+  let eqv := pairGridEquiv (F := F) T a D Q R' P
   let Aux := Tables D × P.spare × Fin (2 ^ 128) × Fin (2 ^ 128)
   have hAuxPos : 0 < Fintype.card Aux := by
     haveI : Nonempty P.spare := P.hasSpare
@@ -218,8 +220,8 @@ theorem observation_count
   have hTapePos : 0 < Fintype.card (Uniform2754.Compiler.Tape (Q - 2)) := Fintype.card_pos
   -- Numerator cardinality via `pairGridEquiv`
   let S_grid := (univ.filter fun i : PairGrid (P.space (Q - 6)) =>
-      gridTag T a D Q R' P tagRow i = some b).filter
-    fun i => gridObs T a D Q R' P obsHead i = (r, H, d)
+      gridTag (F := F) T a D Q R' P tagRow i = some b).filter
+    fun i => gridObs (F := F) T a D Q R' P obsHead i = (r, H, d)
   let S_row := univ.filter fun e : Rows T a D R' => tagRow e = some b ∧ obsHead e = (r, H)
   have hnum : S_grid.card = S_row.card * Fintype.card Aux := by
     have hbij : S_grid.card =
@@ -237,14 +239,14 @@ theorem observation_count
           invFun := fun x => ⟨eqv.symm x.1, by
             refine mem_filter.mpr ⟨mem_filter.mpr ⟨mem_univ _, ?_⟩, ?_⟩
             · have h1 : eqv (eqv.symm x.1) = x.1 := eqv.apply_symm_apply x.1
-              have hrow : gridRow T a D Q R' P (eqv.symm x.1).1 = x.1.1 :=
+              have hrow : gridRow (F := F) T a D Q R' P (eqv.symm x.1).1 = x.1.1 :=
                 congrArg Prod.fst h1
               simpa [gridTag, hrow] using x.2.1.1
             · have h1 : eqv (eqv.symm x.1) = x.1 := eqv.apply_symm_apply x.1
-              have hrow : gridRow T a D Q R' P (eqv.symm x.1).1 = x.1.1 :=
+              have hrow : gridRow (F := F) T a D Q R' P (eqv.symm x.1).1 = x.1.1 :=
                 congrArg Prod.fst h1
-              have htape : joinTape Q (gridPrefix T a D Q R' P (eqv.symm x.1).1)
-                  (gridSuffix T a D Q R' P (eqv.symm x.1).1) = x.1.2.1 :=
+              have htape : joinTape Q (gridPrefix (F := F) T a D Q R' P (eqv.symm x.1).1)
+                  (gridSuffix (F := F) T a D Q R' P (eqv.symm x.1).1) = x.1.2.1 :=
                 congrArg (fun u => u.2.1) h1
               simp only [gridObs, hrow, htape, x.2.1.2, x.2.2]⟩
           left_inv := fun i => Subtype.ext (eqv.symm_apply_apply i.1)
@@ -325,8 +327,8 @@ theorem observation_count_le
     (hRows : 0 < Fintype.card (Rows T a D R'))
     (b : T.B) (y : ReaderAtom (Q - 2)) :
     castQ ((((univ.filter fun i : PairGrid (P.space (Q - 6)) =>
-        gridTag T a D Q R' P tagRow i = some b).filter
-      fun i => gridObs T a D Q R' P obsHead i = y).card : ℚ) /
+        gridTag (F := F) T a D Q R' P tagRow i = some b).filter
+      fun i => gridObs (F := F) T a D Q R' P obsHead i = y).card : ℚ) /
       ((Fintype.card (P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128))) ≤
     castQ (T.w b) * Pr[= y | atomLaw (Q - 2)
       (gameAt F T Q zSlots hu b) (optionsAt F T Q zSlots b)] :=

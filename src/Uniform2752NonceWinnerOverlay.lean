@@ -62,7 +62,7 @@ theorem winnerCacheOffMask (raw : v.val.2.1.1 = t.val.2.1.1)
     exact (offerCarryOf_congr sch dir p).symm
   have start : f'.start v = f'.start t := by
     funext p
-    change ownerStartAt input p (offerCarry v p) = ownerStartAt input p (offerCarry t p)
+    change jointOwnerStartAt input p (offerCarry v p) = jointOwnerStartAt input p (offerCarry t p)
     rw [carry]
   have higher : f'.higher v = f'.higher t := by
     funext p
