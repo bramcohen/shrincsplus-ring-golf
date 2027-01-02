@@ -84,4 +84,25 @@ theorem stepSaved {s : Setup} {n : Nat} {w : Occupancy} {debt : Nat → Nat}
       (cache (pin s n w (patch s.q (s.rank n w) cached) debt fine closed) s.q spent) :=
   pinned (advance h hq hrows) hf hc ht
 
+abbrev nextW (s : Setup) (n : Nat) (w : Occupancy) (c : Bank) : Occupancy :=
+  clip s.late (patch s.q (s.rank n w) c)
+
+abbrev nextD (s : Setup) (n : Nat) (w : Occupancy) (c : Bank)
+    (debt : Nat → Nat) (fine closed spent : List Nat) : Nat → Nat :=
+  cache (pin s n w (patch s.q (s.rank n w) c) debt fine closed) s.q spent
+
+theorem mkH (s : Setup) (n : Nat) (w : Occupancy) (c : Bank)
+    (debt : Nat → Nat) (fine closed spent : List Nat)
+    (h : Saved s n w debt)
+    (hf : (List.range (s.q + 1)).map (gross (eligible w) s.q) = fine := by decide +kernel)
+    (hq : 9 ≤ s.q := by decide)
+    (hrows : (List.range (s.q + 1)).all (part s n w c) = true := by decide +kernel)
+    (hc : (List.range (s.q + 1)).map
+      (gross (reject (clip s.late (patch s.q (s.rank n w) c))
+        (patch s.q (s.rank n w) c)) s.q) = closed := by decide +kernel)
+    (ht : (List.range (s.q + 1)).map
+      (pin s n w (patch s.q (s.rank n w) c) debt fine closed) = spent := by decide +kernel) :
+    Saved s (n + 1) (nextW s n w c) (nextD s n w c debt fine closed spent) :=
+  stepSaved c closed spent h hf hq hrows hc ht
+
 #print axioms stepSaved
