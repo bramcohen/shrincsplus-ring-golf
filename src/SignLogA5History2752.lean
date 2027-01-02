@@ -95,6 +95,7 @@ structure StageReturn (x : Paid) (d : MachineState) (l : Layer)
   call : SelectedUpper x.h l t
   bankFrom : BankFrom x.old t
   archive : ArchiveAt x.h x.p l s t
+  resultPath : ∃ k, Prefix image x.h (stop l) s t k
 
 def handedStep (x : Paid) (d : MachineState) (l : Layer)
     (s : MachineState) (y : ℕ) (u z : MachineState) : Prop :=

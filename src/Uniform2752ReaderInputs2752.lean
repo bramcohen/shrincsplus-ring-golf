@@ -43,11 +43,14 @@ set_option exponentiation.threshold 10000
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.FitsCert (Tail Branch P)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open _root_.Alias29.TableRun (erun)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2754.DigestP (Carry)
@@ -57,6 +60,7 @@ open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask
   (avgKeys nu productFail layoutDeep upperHiTop upperHiSuffix upperHiBranch UpperRow OwnerRow
    L2752 W2752)
+open Uniform2754.Compiler.Channel (states)
 open Uniform2754.Compiler.Tape.ReaderService (Desk Bid)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
 open _root_.Uniform2752.Reader.PaidCylinder
@@ -70,10 +74,10 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Compiler.Tape.Channel (Raw real)
+open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign
-   IGen ILaunch StepsOff HitDQ HitMid HitUp J states readerGamma readerGamma')
+   IGen ILaunch StepsOff HitDQ HitMid HitUp J readerGamma readerGamma')
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (Supplier)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow

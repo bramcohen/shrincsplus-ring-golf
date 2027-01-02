@@ -5,7 +5,7 @@ import Uniform2752NoncePaidBase
 /-! # Concrete installed-population assembly (`RemainingReaderHypotheses` (2), K4 / Risk #6)
 
 Wires `K0` (`Uniform2752NonceDirectCache`), `K1` (`ReaderQuarterShift2752`),
-`K2` (`ReaderConcreteKernel2752`), and `K3` (`ReaderMenuMaskStable2752`) together with
+`K2` (`ReaderConcreteKernel2752`), and the capacity of the installed plan together with
 `SignedRow.unusableMass`, `SignedRow.poolReadout`, `Template.realize`, and
 `Draw.physical_transfer` to discharge the entire `(2)` population block
 (`P`, `neSpace`, `hRows`, `Usable`, `X`, `count`, `transfer`, `tagRow`, `obsHead`,
@@ -20,9 +20,11 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
@@ -49,7 +51,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open scoped ENNReal Classical BigOperators
 noncomputable section
 
-/-- Concrete `K0–K3` kernel and `DirectData` specification on `D := PopulationScope.domain a Q`
+/-- Concrete kernel, row capacity and `DirectData` specification on `D := PopulationScope.domain a Q`
 for a fixed signing `input`, selector `sel`, and panel map `panels`, using `C := paidBase (bank a Q) input`
 and constant rows `fun _ _ => Ut₀/Us₀/Ub₀/Uo₀ (bank a Q) C`. -/
 structure ConcretePopulationSpec
@@ -106,67 +108,7 @@ structure ConcretePopulationSpec
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N))
-  projBase : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → B_ker
-  projBase_indep : ∀ e₁ e₂, e₁.2.1 = e₂.2.1 → e₁.2.2.2.1 = e₂.2.2.2.1 →
-    projBase e₁ = projBase e₂
-  live_fresh : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → Prop
-  Q_fresh : Template Empty Supplier.Var live_fresh
-  physical : Half → Half → Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → Tables (domain a Q)
-  fixed : ∀ i j (u : {e // live_fresh e}) q, ¬ Q_fresh.mask i j (domain a Q) u q →
-    physical i j u.val q = Q_fresh.fixedTable i j (domain a Q) u q
-  allRows : ∀ i j c (y : Tables (domain a Q)),
-    let tg := tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel
-    Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) //
-      (coinAt tg.T a (domain a Q) _ e, physical i j e) = (c, y)} =
-    Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) //
-      (coinAt tg.T a (domain a Q) _ e,
-        originalAt tg.T a (domain a Q) _ installationSeed (sites a Q) e i j) = (c, y)}
-  phys_on_A : ∀ i j c A y (v : {e // live_fresh e}),
-    coinAt _ a (domain a Q) _ v.val = c → Q_fresh.mask i j (domain a Q) v = A →
-    physical i j v.val = y → ∀ q, A q → physical i j v.val q = v.val.2.2.1 q
-  ker_same : ∀ i j c A y z (v : {e // live_fresh e}),
-    coinAt _ a (domain a Q) _ v.val = c → Q_fresh.mask i j (domain a Q) v = A →
-    physical i j v.val = y →
-    let b := projBase v.val
-    let h := v.val.2.2.1
-    let s := v.val.2.2.2.2.2
-    ker b (overlay A h z) (dk.dec b h s) = ker b h (dk.dec b h s)
-  shifted_live : ∀ i j c A y z (v : {e // live_fresh e})
-    (hc : coinAt _ a (domain a Q) _ v.val = c)
-    (hA : Q_fresh.mask i j (domain a Q) v = A) (hy : physical i j v.val = y),
-    let b := projBase v.val
-    let h := v.val.2.2.1
-    let s := v.val.2.2.2.2.2
-    let s' := (dk.fiberEquiv b h (overlay A h z) (dk.dec b h s)
-      (ker_same i j c A y z v hc hA hy) ⟨s, rfl⟩).1
-    let e' := replaceTableSlot _ a (domain a Q) Q dk v.val (overlay A h z) s'
-    ∃ (hl' : live_fresh e'),
-      Q_fresh.mask i j (domain a Q) ⟨e', hl'⟩ = A ∧
-      physical i j e' = overlay A y z
-  hlive : ∀ u,
+  orderedRoom :
     let D := domain a Q
     let hb := bank a Q
     let C := paidBase hb input
@@ -174,33 +116,8 @@ structure ConcretePopulationSpec
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
     let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
-    live_fresh (liftedMove2752 F tg.T a D Q (Fin dk.N) fresh' same' u)
-  hmask : ∀ i j u,
-    let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
-    letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin dk.N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin dk.N) fresh' same'
-    let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.mask i j D ⟨liftedMove2752 F tg.T a D Q (Fin dk.N) fresh' same' u, hlive u⟩ =
-      P.mask i j D u
-  hfix : ∀ i j u,
-    let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
-    letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin dk.N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin dk.N) fresh' same'
-    let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.fixedTable i j D ⟨liftedMove2752 F tg.T a D Q (Fin dk.N) fresh' same' u, hlive u⟩ =
-      P.fixedTable i j D u
+    letI := liftedMemberTab2752 F tg.T a D Q (Fin dk.N) fresh' same'
+    SignedRow.Room (directRows d hb) Q (sites a Q)
   tagRow_fresh : Rows (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -307,21 +224,11 @@ def P : Template Empty Supplier.Var
   letI := S.memberTab
   plan (compiled S.rows Q) (sites a Q)
 
-/-- `ColumnLaw` on `Q_fresh` from `K3` `columnLaw_of_fiber_shift`. -/
-theorem colLaw :
-    Nonempty (ColumnLaw S.Q_fresh (coinAt (tg a Q input sel).T a (domain a Q) _)
-      (originalAt (tg a Q input sel).T a (domain a Q) _ installationSeed (sites a Q))) :=
-  columnLaw_of_fiber_shift (tg a Q input sel).T a (domain a Q) Q S.dk S.projBase S.live_fresh
-    S.Q_fresh S.physical (originalAt (tg a Q input sel).T a (domain a Q) _ installationSeed (sites a Q))
-    S.projBase_indep S.fixed S.allRows S.phys_on_A S.ker_same S.shifted_live
-
-/-- `SignedRow.Room` on `S.rows` from `K3` `liftedRoom_of_columnLaw`. -/
+/-- Capacity of the exact compiled plan used by the fallback. -/
 theorem room :
     letI := S.memberTab
     SignedRow.Room S.rows Q (sites a Q) :=
-  liftedRoom_of_columnLaw (F a Q input) (tg a Q input sel).T a (domain a Q) Q S.dk S.live_fresh S.Q_fresh
-    (originalAt (tg a Q input sel).T a (domain a Q) _ installationSeed (sites a Q))
-    S.fresh' S.same' (Classical.choice S.colLaw) S.P S.hlive S.hmask S.hfix
+  S.orderedRoom
 
 /-- Unified fallback construction giving BOTH `Physical` (`Draw.physical_transfer`) AND
 `PoolReadout` (`poolPopulation` / `PoolBounds`) on the SAME `b` (`opus-b1` D5). -/
@@ -429,7 +336,7 @@ def obsHead : Rows (tg a Q input sel).T a (domain a Q) (Fin S.dk.N) → Starts �
 
 /-- Discharged `idle_of_unusable` (`K2` `idle_of_perm`). -/
 theorem idle_of_unusable (i : PairGrid (S.P.space (Q - 6))) (hnu : ¬ S.B.usable i.1) :
-    gridTag (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
+    gridTag (F := F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
   letI : Nonempty (Fin S.dk.N) := S.neFin
   exact idle_of_perm (F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N)
     S.fresh' S.same' S.P S.back S.tagRow_fresh S.hdead i hnu
@@ -453,7 +360,6 @@ theorem rowCount (b₀ b : (tg a Q input sel).T.B) (r : Starts) (H : DigTab) :
 
 end ConcretePopulationSpec
 
-#print axioms ConcretePopulationSpec.colLaw
 #print axioms ConcretePopulationSpec.room
 #print axioms ConcretePopulationSpec.back_phys_and_readout
 #print axioms ConcretePopulationSpec.neSpace

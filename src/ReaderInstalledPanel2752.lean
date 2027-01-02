@@ -59,8 +59,8 @@ structure Signing where
 namespace Signing
 variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
 
-def digest : DigTab := fun key =>
-  let y := h (msg key.1 key.2)
+def digest (_menu : Menu V) (g : Hash) : DigTab := fun key =>
+  let y := g (msg key.1 key.2)
   (pick (mark r.pair) y).bind fun p => if held r.accepted p then some y.toFin else none
 
 theorem digest_eq_of_accepted_eq_active (same : r.accepted = d.active) :

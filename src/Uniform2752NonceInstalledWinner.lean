@@ -1,5 +1,6 @@
 import Uniform2752CertificateReader
 import Uniform2752NonceInstalledRows2752
+import ReaderColumnMaskOnly2752
 
 /-! InstalledWinnerPopulation2752. -/
 set_option autoImplicit false
@@ -10,9 +11,11 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
@@ -64,73 +67,15 @@ structure InstalledRows
     (F a Q input)
     (tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N))
-  live_fresh : Rows (tg a Q input sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N) → Prop
-  Q_fresh : Template Empty Supplier.Var live_fresh
-  physical : Half → Half → Rows (tg a Q input sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N) → Tables (domain a Q)
-  fixed : ∀ i j (u : {e // live_fresh e}) q, ¬ Q_fresh.mask i j (domain a Q) u q →
-    physical i j u.val q = Q_fresh.fixedTable i j (domain a Q) u q
-  allRows : ∀ i j c (y : Tables (domain a Q)),
-    let tg := tg a Q input sel
-    Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N) //
-      (coinAt tg.T a (domain a Q) _ e, physical i j e) = (c, y)} =
-    Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N) //
-      (coinAt tg.T a (domain a Q) _ e,
-        originalAt tg.T a (domain a Q) _ installationSeed (sites a Q) e i j) = (c, y)}
-  phys_on_A : ∀ i j c A y (v : {e // live_fresh e}),
-    coinAt _ a (domain a Q) _ v.val = c → Q_fresh.mask i j (domain a Q) v = A →
-    physical i j v.val = y → ∀ q, A q → physical i j v.val q = v.val.2.2.1 q
-  preserved : ∀ i j c A y z (v : {e // live_fresh e}),
-    coinAt _ a (domain a Q) _ v.val = c → Q_fresh.mask i j (domain a Q) v = A →
-    physical i j v.val = y →
-    let b := v.val.2.1.1
-    let h := v.val.2.2.1
-    let s := v.val.2.2.2.2.2
-    let seed := ((InstalledPosterior.decoded a Q input).dec b h s).1
-    InstalledPosterior.rowDecisions a Q input (overlay A h z) seed =
-      InstalledPosterior.rowDecisions a Q input h seed ∧
-    InstalledPosterior.carryOfTop b (overlay A h z) = InstalledPosterior.carryOfTop b h ∧
-    InstalledPosterior.observedWords a Q (overlay A h z) = InstalledPosterior.observedWords a Q h
-  shifted_live : ∀ i j c A y z (v : {e // live_fresh e})
-    (hc : coinAt _ a (domain a Q) _ v.val = c)
-    (hA : Q_fresh.mask i j (domain a Q) v = A) (hy : physical i j v.val = y),
-    let b := v.val.2.1.1
-    let h := v.val.2.2.1
-    let s := v.val.2.2.2.2.2
-    let ok := preserved i j c A y z v hc hA hy
-    let s' := ((InstalledPosterior.decoded a Q input).fiberEquiv b h (overlay A h z) ((InstalledPosterior.decoded a Q input).dec b h s)
-      (InstalledPosterior.kernel_congr a Q input b ((InstalledPosterior.decoded a Q input).dec b h s) ok.1 ok.2.1 ok.2.2) ⟨s, rfl⟩).1
-    let e' := replaceTableSlot _ a (domain a Q) Q (InstalledPosterior.decoded a Q input) v.val (overlay A h z) s'
-    ∃ (hl' : live_fresh e'),
-      Q_fresh.mask i j (domain a Q) ⟨e', hl'⟩ = A ∧
-      physical i j e' = overlay A y z
-  hlive : ∀ u,
+  orderedRoom :
     let D := domain a Q
     let hb := bank a Q
-    let F := F a Q input
-    let tg := tg a Q input sel
-    live_fresh (liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u)
-  hmask : ∀ i j u,
-    let D := domain a Q
-    let hb := bank a Q
-    let F := F a Q input
-    let tg := tg a Q input sel
-    letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel))
-    let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.mask i j D ⟨liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u, hlive u⟩ =
-      P.mask i j D u
-  hfix : ∀ i j u,
-    let D := domain a Q
-    let hb := bank a Q
-    let F := F a Q input
-    let tg := tg a Q input sel
-    letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel))
-    let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.fixedTable i j D ⟨liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u, hlive u⟩ =
-      P.fixedTable i j D u
+    let T := (tg a Q input sel).T
+    letI := liftedMemberTab2752 (F a Q input) T a D Q
+      (Fin (InstalledPosterior.decoded a Q input).N)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel))
+    SignedRow.Room (directRows d hb) Q (sites a Q)
   proposal : Rows (tg a Q input sel).T a (domain a Q) (Fin (InstalledPosterior.decoded a Q input).N) →
     Option (tg a Q input sel).T.B
   obsHead_fresh : Rows (tg a Q input sel).T a (domain a Q) (Fin (InstalledPosterior.decoded a Q input).N) →
@@ -180,23 +125,7 @@ def installedPopulation (R : InstalledRows a Q input sel panels) :
   fresh' := installedFresh (input := input) (sel := sel)
   same' := installedFresh_same (input := input) (sel := sel)
   d := R.d
-  projBase := fun e => e.2.1.1
-  projBase_indep := fun _ _ h _ => congrArg Prod.fst h
-  live_fresh := R.live_fresh
-  Q_fresh := R.Q_fresh
-  physical := R.physical
-  fixed := R.fixed
-  allRows := R.allRows
-  phys_on_A := R.phys_on_A
-  ker_same := by
-    intro i j c A y z v hc hA hy b h t
-    have ok := R.preserved i j c A y z v hc hA hy
-    exact InstalledPosterior.kernel_congr a Q input b
-      ((InstalledPosterior.decoded a Q input).dec b h t) ok.1 ok.2.1 ok.2.2
-  shifted_live := R.shifted_live
-  hlive := R.hlive
-  hmask := R.hmask
-  hfix := R.hfix
+  orderedRoom := R.orderedRoom
   tagRow_fresh := fun e =>
     if installedFresh (input := input) (sel := sel) e then R.proposal e else none
   obsHead_fresh := R.obsHead_fresh
@@ -212,6 +141,61 @@ def installedPopulation (R : InstalledRows a Q input sel panels) :
     cases h : installedFresh (input := input) (sel := sel) e <;> simp [h]
   complete := R.complete
 
+open Uniform2754.Compiler
+open DirectColumn (MaskFields orderedMaskColumnLaw)
+
+/-- Use the normalized posterior's column law on the same rows that
+the installed population will order and place in its fallback. -/
+theorem installedOrderedRoomOfMaskFields
+    (point : PointOwner) (menu : Menu Supplier.Var)
+    (d : DirectData (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)))
+    (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)))
+    (pin : MaskFields (tg a Q input sel).T a Q (InstalledPosterior.decoded a Q input)
+      (fun t => t.2.1.1) (F a Q input)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel)) menu d) :
+    letI := liftedMemberTab2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+      (Fin (InstalledPosterior.decoded a Q input).N)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel))
+    SignedRow.Room (directRows (orderedData d (offerInputs input f)) (bank a Q)) Q (sites a Q) := by
+  letI := liftedMemberTab2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+    (Fin (InstalledPosterior.decoded a Q input).N)
+    (installedFresh (input := input) (sel := sel))
+    (installedFresh_same (input := input) (sel := sel))
+  obtain ⟨law⟩ := orderedMaskColumnLaw (tg a Q input sel).T a Q
+    (InstalledPosterior.decoded a Q input) (InstalledPosterior.flat a Q input)
+    (fun t => t.2.1.1) (sites a Q) (F a Q input)
+    (installedFresh (input := input) (sel := sel))
+    (installedFresh_same (input := input) (sel := sel)) input (bank a Q) point menu d f pin
+  exact law.room (Q - 6)
+
+/-- Pin the actual member data before rebuilding the ordered cache. -/
+theorem installedPinnedRoom
+    (point : PointOwner) (menu : Menu Supplier.Var)
+    (d : DirectData (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)))
+    (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N))) :
+    letI := liftedMemberTab2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+      (Fin (InstalledPosterior.decoded a Q input).N)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel))
+    let pinned := DirectColumn.pinData (tg a Q input sel).T a Q
+      (InstalledPosterior.decoded a Q input) (fun t => t.2.1.1) (F a Q input)
+      (installedFresh (input := input) (sel := sel))
+      (installedFresh_same (input := input) (sel := sel)) menu d
+    let ordered := orderedData pinned (offerInputs input f)
+    SignedRow.Room (directRows ordered (bank a Q)) Q (sites a Q) ∧
+      orderedData ordered (offerInputs input f) = ordered := by
+  dsimp only
+  exact ⟨installedOrderedRoomOfMaskFields point menu _ f
+    ⟨fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl, fun _ => rfl⟩, rfl⟩
+
+#print axioms installedPinnedRoom
+#print axioms installedOrderedRoomOfMaskFields
 #print axioms installedPopulation
 end ConcretePopulationSpec
 end

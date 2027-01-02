@@ -32,11 +32,13 @@ set_option exponentiation.threshold 10000
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.FitsCert (P)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open _root_.Alias29.TableRun (erun)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2754.Digest (Answer)
@@ -56,6 +58,9 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp LiveKind liveJ liveH0 liveZ liveHu liveStar rowFee ind readerGamma readerGamma' Mid
     h2_2752 h3_2752)
+open Uniform2754.Compiler (real)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+  (GridData gridServiceP gridDestP gridIEP key Run IGen StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -92,7 +97,7 @@ attribute [instance] FibreHitFamily.finL FibreHitFamily.finC FibreHitFamily.finV
 
 /-- Fibre-hits partition and count data for `eM` (`R.13.5.2` / `R.13.6.2`, audit D5). -/
 structure MiddleFibreFamily {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (Z : Ω → Half → Half → ℚ) : Type 1 where
+    (B : CappedGrid.Draw Ω Empty V (Q - 6) D) (Z : Ω → Half → Half → ℚ) : Type 1 where
   C : Fin (Q - 6) → Type
   V_fib : Fin (Q - 6) → Type
   [finC : ∀ i, Fintype (C i)]
@@ -130,7 +135,7 @@ structure ConcreteDirectSpec
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw)
     (proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -278,7 +283,7 @@ def remainingReaderHypotheses_of_spec
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -453,7 +458,7 @@ variable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))

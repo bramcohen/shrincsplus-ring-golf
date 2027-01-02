@@ -127,9 +127,9 @@ theorem idle_of_perm {K V : Type} [Nonempty R']
     (hdead : ∀ e, fresh' e = false → tagRow_fresh e = none)
     (i : PairGrid (P.space (Q - 6)))
     (hnu : ¬ (P.expanded (Q - 6) back).usable i.1) :
-    gridTag T a D Q R' P (tagRow_of_perm F T a D R' fresh' same' tagRow_fresh) i = none := by
+    gridTag (F := F) T a D Q R' P (tagRow_of_perm F T a D R' fresh' same' tagRow_fresh) i = none := by
   apply hdead
-  have hspec := (matchedPerm2752_spec F T a D R' fresh' same' (gridRow T a D Q R' P i.1)).2
+  have hspec := (matchedPerm2752_spec F T a D R' fresh' same' (gridRow (F := F) T a D Q R' P i.1)).2
   rw [hspec, oldEligible, decide_eq_false_iff_not]
   exact hnu
 
@@ -171,6 +171,16 @@ structure DecodedKernel (K : B_ker → Tables D → X_ker → ℚ) where
   dec : B_ker → Tables D → Fin N → X_ker
   count : ∀ b h x, (Fintype.card {s : Fin N // dec b h s = x} : ℚ) = N * K b h x
 
+/-- The current slot witnesses positive mass of its decoded value. -/
+theorem DecodedKernel.weight_pos {K : B_ker → Tables D → X_ker → ℚ}
+    (dk : DecodedKernel K) (b : B_ker) (h : Tables D) (j : Fin dk.N) :
+    0 < K b h (dk.dec b h j) := by
+  letI : Nonempty {s : Fin dk.N // dk.dec b h s = dk.dec b h j} := ⟨⟨j, rfl⟩⟩
+  have pos : 0 < (Fintype.card {s : Fin dk.N // dk.dec b h s = dk.dec b h j} : ℚ) := by
+    exact_mod_cast (Fintype.card_pos (α := {s : Fin dk.N // dk.dec b h s = dk.dec b h j}))
+  rw [dk.count] at pos
+  exact pos_of_mul_pos_left pos (Nat.cast_nonneg dk.N)
+
 /-- Build `DecodedKernel K` from any nonnegative normalized rational kernel `K`. -/
 def mkDecodedKernel (K : B_ker → Tables D → X_ker → ℚ)
     (nn : ∀ b h x, 0 ≤ K b h x) (one : ∀ b h, ∑ x, K b h x = 1) :
@@ -201,6 +211,7 @@ end DecodedKernelSection
 #print axioms liftedMove2752_coin
 #print axioms idle_of_perm
 #print axioms rowCount_card_of_perm
+#print axioms DecodedKernel.weight_pos
 #print axioms DecodedKernel.fiberEquiv
 
 end
