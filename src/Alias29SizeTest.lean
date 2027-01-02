@@ -15,4 +15,10 @@ instance (q j : Nat) (F : Nat → Nat) : Decidable (shapeSafe q j F) := by
   unfold shapeSafe;dsimp only;infer_instance
 def singleSafe (q : Nat) (f : Nat → Nat) := ∀ k ≤ q, f k < 2^240
 instance (q : Nat) (f : Nat → Nat) : Decidable (singleSafe q f) := by unfold singleSafe;infer_instance
+abbrev SZ (u q j k : Nat) := shapeSafe q j (phase u q k) ∧ singleSafe q (uniform u q k)
+theorem szOf {u q j k : Nat} {c v : Nat → Nat}
+    (hc : c = phase u q k) (hv : v = uniform u q k)
+    (h : shapeSafe q j c ∧ singleSafe q v) : SZ u q j k := by
+  rwa [← hc, ← hv]
+
 end Alias29.Integer
