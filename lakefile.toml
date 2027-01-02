@@ -8158,6 +8158,7 @@ globs = [
   "Uniform2752FreshVisitAvg",
   "Uniform2752FreshVisitAvg2",
   "Uniform2752FrontBuckets",
+  "Uniform2752FrontStream",
   "Uniform2752FullBuild",
   "Uniform2752FullJoinFacts",
   "Uniform2752GateAvg",
