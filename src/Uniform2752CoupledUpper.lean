@@ -76,6 +76,23 @@ def UData.ans (es : History sz) (q : Query) : Option (BitVec 256) :=
 def UData.Hit (es : History sz) (q : Query) : Prop :=
   U.chain q ∧ U.uavail es q = false ∧ U.liveOp q = U.liveLab q
 
+/-- Select the operand of an upper chain call whose live input is unavailable. -/
+def UData.request (es : History sz) (q : Query) : Option Lab :=
+  if U.chain q ∧ U.uavail es q = false then some (U.liveOp q) else none
+
+theorem UData.hit_iff_request (es : History sz) (q : Query) :
+    U.Hit es q ↔ U.request es q = some (U.liveLab q) := by
+  unfold UData.Hit UData.request
+  constructor
+  · rintro ⟨chain, unavailable, eq⟩
+    rw [if_pos ⟨chain, unavailable⟩, eq]
+  · intro hit
+    by_cases live : U.chain q ∧ U.uavail es q = false
+    · rw [if_pos live] at hit
+      exact ⟨live.1, live.2, Option.some.inj hit⟩
+    · rw [if_neg live] at hit
+      contradiction
+
 /-- **Named record property.**  The physical chain packet carries the correct live operand. -/
 def PhysLive : Prop := ∀ q, U.chain q → U.phys q → U.liveOp q = U.liveLab q
 
@@ -235,6 +252,7 @@ theorem tableword4 (hQ : ∀ r, Q.W r = T (ringQuery r)) (hR : ∀ q, R.W q = T 
     · cases dc; rfl
     · cases dc
 
+#print axioms UData.hit_iff_request
 #print axioms coupled_full4
 #print axioms other_event_cases4
 #print axioms gate_disj4
