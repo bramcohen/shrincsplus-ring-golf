@@ -2,6 +2,7 @@ import SignLogRetainedBankEdge2752
 import SignLogCapMomentSkipRoute2752
 import SignLogCapMomentSkipClock2752
 import SignLogCapMomentSharedContinuation2752
+import SignLogCapMomentCutQueries2752
 
 /-! The actual next canonical state keeps the retained bank after a skip.
 See docs/reduction/SharedPaidBankSkip2752.md. -/
@@ -12,6 +13,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machin
 open SignerLog (image sub)
 open SignerLog.Scan.TargetStages.Retry.A5 (BankFrom ScanKept)
 open Uniform2752.Digest (Mark)
+open Uniform2752.Asked (calls calls_map)
 open Uniform2752.GiveUp.Phys (selectPhys)
 open Classical
 noncomputable section
@@ -20,12 +22,13 @@ set_option maxRecDepth 22000
 set_option maxHeartbeats 4200000
 
 /-- Transport the retained bank through a canonical no-payment edge. -/
-theorem canonical_bank_skip {D : Finset Query} (sk : SecretKey)
+theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}
     (live : liveAt sub sk tree mark i x = some j) (next : liveAt sub sk tree mark (i+1) x = some k)
     (skip : kindAt sub sk tree mark i x = .skip)
     (bank : BankFrom (tree x) (cutState sub sk tree mark i x)) :
-    BankFrom (tree x) (cutState sub sk tree mark (i+1) x) := by
+    BankFrom (tree x) (cutState sub sk tree mark (i+1) x) ∧
+      (HistoricalAt sk tree mark i x → HistoricalAt sk tree mark (i+1) x) := by
   let c := cutTime sub sk (readyOf sub sk tree mark) i x
   let d := cutTime sub sk (readyOf sub sk tree mark) (i+1) x
   have first := trace_cut_ready sub sk (readyOf sub sk tree mark) i x j live
@@ -99,10 +102,34 @@ theorem canonical_bank_skip {D : Finset Query} (sk : SecretKey)
     change Cuts.time (readyOf sub sk tree mark x) (runOpen sub sk x) (runState sub sk x) CYCLE_LIMIT (i+1) = b
     unfold Cuts.time
     rw [hit] <;> rfl
-  change BankFrom (tree x) (runState sub sk x d)
-  rw [time,stateB]
-  exact bankAt.2
+  constructor
+  · change BankFrom (tree x) (runState sub sk x d)
+    rw [time,stateB]
+    exact bankAt.2
+  · intro old
+    have canonical := fsAt_scanAt sub sk tree mark next
+    change ScanAt (entryOf sub sk x) (tree x) (hashOf x) (mark x)
+      (fsAt sub sk tree mark (i+1) x) (i+1) k.val (runState sub sk x d) at canonical
+    rw [time,stateB] at canonical
+    have onlyScan : calls h (execute image (13+n) (runState sub sk x c)) = [scanQuery sub sk i x] := by
+      rw [scan_raw_calls scan n,tail,calls_map]
+      rfl
+    have raw := next_readAt_split sk tree mark i x
+      (show d = c+(13+n) from time) first.2.1
+    unfold HistoricalAt
+    rw [raw,onlyScan]
+    exact HistoricalQueries.transfer bankAt.1.both canonical.both
+      (HistoricalQueries.append old (HistoricalQueries.scan sk x i))
 
+theorem canonical_bank_skip {D : Finset Query} (sk : SecretKey)
+    (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}
+    (live : liveAt sub sk tree mark i x = some j) (next : liveAt sub sk tree mark (i+1) x = some k)
+    (skip : kindAt sub sk tree mark i x = .skip)
+    (bank : BankFrom (tree x) (cutState sub sk tree mark i x)) :
+    BankFrom (tree x) (cutState sub sk tree mark (i+1) x) :=
+  (canonical_data_skip sk tree mark live next skip bank).1
+
+#print axioms canonical_data_skip
 #print axioms canonical_bank_skip
 
 end

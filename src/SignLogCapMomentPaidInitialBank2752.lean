@@ -1,6 +1,7 @@
 import SignLogCapMomentPaidCanonicalBoot2752
 import SignLogCapMomentPaidTimedPrefix2752
 import SignLogRetainedBankStopped2752
+import SignLogCapMomentCutQueries2752
 
 /-! The top bank belongs to the actual first canonical scan.
 See docs/reduction/SharedPaidInitialBank2752.md. -/
@@ -12,6 +13,7 @@ open SignerLog (image sub)
 open SignerLog.Scan.TargetStages (startup)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.TargetStages.Retry.A5 (BankFrom)
+open Uniform2752.Asked (calls)
 open Classical
 noncomputable section
 set_option autoImplicit false
@@ -40,24 +42,24 @@ theorem stopped_prefix_before_cut {im : Image} {h : Hash} {C : MachineState → 
         exact ih next short
 
 /-- The first canonical live scan has the bank of its exact returned tree. -/
-theorem canonical_initial_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
+theorem canonical_initial_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) 0 x = some j) :
-    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) 0 x) := by
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) 0 x) ∧ HistoricalAt sk (treeK sk) (markK sk) 0 x := by
   obtain ⟨p,pick,mark,returned,_,_⟩ := canonical_paid_startup sk x live
   let h := hashOf x
   let n := frontSteps sk x.1 h
   have kept := (returned.initialKept_exact pick).2.1
-  obtain ⟨frame,room,_,_⟩ := returned.boot
+  obtain ⟨frame,room,common,_⟩ := returned.boot
   have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
   obtain ⟨same,ticks⟩ := boot_before_scan frame.pc (by omega)
-  obtain ⟨_,steps,_,path,trace⟩ := startup_first_with_path frame.pc limit
+  obtain ⟨_,steps,bootCalls,path,trace⟩ := startup_first_with_path frame.pc limit
     (by rw [same]; exact frame.state) (by rw [same]; exact frame.counter)
     (by rw [same]; exact frame.paid)
   have nlimit : n < CYCLE_LIMIT := by
     change frontSteps sk x.1 h < CYCLE_LIMIT
     rw [steps,ticks]
     exact room.trans_lt (by decide +kernel)
-  obtain ⟨⟨openEnd,endState⟩,_⟩ := TimedCalls.of_stopped_at_length path trace
+  obtain ⟨⟨openEnd,endState⟩,raw⟩ := TimedCalls.of_stopped_at_length path trace
   have state : runState sub sk x n = evalWithAnswerFn h (startup sk x.1) := endState
   have liveN : runOpen sub sk x n := openEnd
   have ready : readyOf sub sk (treeK sk) (markK sk) x 0 0 (runState sub sk x n) := by
@@ -77,11 +79,29 @@ theorem canonical_initial_bank {D : Finset Query} (sk : SecretKey) (x : Sample D
     have off := stopped_prefix_before_cut path short
     obtain ⟨_,candidate⟩ := (Nat.find_spec hit).2.2
     exact off candidate.pc
-  unfold cutState
-  rw [time,state]
-  exact kept.2
+  constructor
+  · unfold cutState
+    rw [time,state]
+    exact kept.2
+  · unfold HistoricalAt HistoricalQueries
+    intro q member
+    have read : readAt sub sk (treeK sk) (markK sk) 0 x = calls h (startup sk x.1) := by
+      unfold readAt
+      rw [time]
+      have eq := raw 0
+      rw [Nat.zero_add] at eq
+      change _ = _ ++ [] at eq
+      simpa only [List.append_nil] using eq
+    rw [read,bootCalls] at member
+    exact .inr (.inl (common q member))
+
+theorem canonical_initial_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) 0 x = some j) :
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) 0 x) :=
+  (canonical_initial_data sk x live).1
 
 #print axioms stopped_prefix_before_cut
+#print axioms canonical_initial_data
 #print axioms canonical_initial_bank
 
 end

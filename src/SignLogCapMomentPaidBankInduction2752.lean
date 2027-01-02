@@ -11,6 +11,7 @@ open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image sub)
 open Signer.Scan (reply)
+open SignerLog.Scan.TargetStages (RecordedPermission)
 open SignerLog.Scan.TargetStages.Retry.A5 (Paid BankFrom ScanKept a5_paid_bank_return)
 open Uniform2752.Asked (calls calls_map)
 open Uniform2752.Digest (Place)
@@ -22,13 +23,14 @@ set_option maxRecDepth 24000
 set_option maxHeartbeats 6500000
 
 /-- The paid branch reaches the actual following cut and keeps the prior bank. -/
-theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
+theorem canonical_data_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j k : Level} {p : Place}
     (live : liveAt sub sk (treeK sk) (markK sk) i x = some j)
     (next : liveAt sub sk (treeK sk) (markK sk) (i+1) x = some k)
     (sel : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) = some p)
     (bank : BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x)) :
-    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) (i+1) x) := by
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) (i+1) x) ∧
+      (HistoricalAt sk (treeK sk) (markK sk) i x → HistoricalAt sk (treeK sk) (markK sk) (i+1) x) := by
   let c := cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) i x
   let d := cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) (i+1) x
   let a := c + 13
@@ -51,7 +53,7 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
     change (runAt sub sk x a).exit = .unfinished ∧ (runAt sub sk x a).state = _
     rw [splitRun, show 13 = 0+1+12 by decide, (LogCap.call scan).execute h 0]
     exact ⟨rfl,rfl⟩
-  obtain ⟨paid,w0,w,skEq,msgEq,hashEq,treeEq,markEq,_,ixEq,levelEq,oldEq,launch,tail,_⟩ :=
+  obtain ⟨paid,w0,w,skEq,msgEq,hashEq,treeEq,markEq,fsEq,ixEq,levelEq,oldEq,launch,tail,_⟩ :=
     canonical_selected_launch sk x live sel bank.small
   have entryEq : paid.entry = entryOf sub sk x := by
     unfold Paid.entry
@@ -67,7 +69,7 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
   obtain ⟨n,finish,requests⟩ := tail.trans trace
   let b := a+n
   obtain ⟨openB,stateB⟩ := timed_endpoint_after sk x opened.1 finish
-  rcases stop with yes | reject | ⟨f,kept,_⟩
+  rcases stop with yes | reject | ⟨f,kept,visits⟩
   · exfalso
     let u := max (d+13) b
     have enough : d+13 ≤ u := le_max_left _ _
@@ -89,7 +91,7 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
       have zero := runBlocks_eq_at_reject sk x openB pc (n := d+12) (by omega)
       omega
   · obtain ⟨keptScan,keptBank⟩ := kept
-    rw [entryEq,treeEq,hashEq,markEq,ixEq,levelEq] at keptScan
+    rw [entryEq,treeEq,hashEq,markEq,fsEq,ixEq,levelEq] at keptScan
     rw [treeEq] at keptBank
     have readyB : readyOf sub sk (treeK sk) (markK sk) x (i+1) (j.val+1) (runState sub sk x b) := by
       rw [stateB]
@@ -119,15 +121,52 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
         (runState sub sk x) CYCLE_LIMIT (i+1) = b
       unfold Cuts.time
       rw [hit] <;> rfl
-    change BankFrom (treeK sk x) (runState sub sk x d)
-    rw [time,stateB]
-    exact keptBank
+    constructor
+    · change BankFrom (treeK sk x) (runState sub sk x d)
+      rw [time,stateB]
+      exact keptBank
+    · intro old
+      have canonical := fsAt_scanAt sub sk (treeK sk) (markK sk) next
+      change ScanAt (entryOf sub sk x) (treeK sk x) (hashOf x) (markK sk x)
+        (fsAt sub sk (treeK sk) (markK sk) (i+1) x) (i+1) k.val (runState sub sk x d) at canonical
+      rw [time,stateB] at canonical
+      have localReads : calls h (execute image n (runState sub sk x a)) = qs := by
+        have eq := requests 0
+        rw [Nat.zero_add] at eq
+        change _ = qs ++ [] at eq
+        simpa only [List.append_nil] using eq
+      have paidReads : calls h (execute image (13+n) (runState sub sk x c)) =
+          [scanQuery sub sk i x] ++ qs := by
+        rw [scan_raw_calls scan n,← opened.2,localReads]
+        rfl
+      have raw := next_readAt_split sk (treeK sk) (markK sk) i x
+        (show d = c+(13+n) from time.trans (by dsimp only [b,a]; omega)) first.2.1
+      let history := fsAt sub sk (treeK sk) (markK sk) i x
+      have laterReads : HistoricalQueries ((paid.p,f)::history) qs := by
+        intro q mem
+        obtain ⟨l,low,_,allowed⟩ := visits q mem
+        exact .inr (.inr ⟨(paid.p,f),List.mem_cons_self,l,low,allowed⟩)
+      unfold HistoricalAt
+      rw [raw,paidReads]
+      exact HistoricalQueries.transfer keptScan.both canonical.both
+        (HistoricalQueries.append (HistoricalQueries.cons_record (paid.p,f) old)
+          ((HistoricalQueries.scan sk x i).append laterReads))
 
-theorem canonical_cut_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
+theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {i : ℕ} {j k : Level} {p : Place}
+    (live : liveAt sub sk (treeK sk) (markK sk) i x = some j)
+    (next : liveAt sub sk (treeK sk) (markK sk) (i+1) x = some k)
+    (sel : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) = some p)
+    (bank : BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x)) :
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) (i+1) x) :=
+  (canonical_data_paid sk x live next sel bank).1
+
+theorem canonical_cut_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
-    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x) := by
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x) ∧
+      HistoricalAt sk (treeK sk) (markK sk) i x := by
   induction i generalizing j with
-  | zero => exact canonical_initial_bank sk x live
+  | zero => exact canonical_initial_data sk x live
   | succ i ih =>
     cases prev : liveAt sub sk (treeK sk) (markK sk) i x with
     | none =>
@@ -137,14 +176,27 @@ theorem canonical_cut_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
       rw [prev] at live
       cases live
     | some k =>
-      have bank := ih prev
+      obtain ⟨bank,historical⟩ := ih prev
       cases sel : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) with
       | none =>
         have kind : physKind sub sk (treeK sk) (markK sk) i x = .skip :=
           (SignerLog.History.kind_skip _ _ _).mpr sel
-        apply canonical_bank_skip sk (treeK sk) (markK sk) prev live _ bank
-        simp only [kindAt,kind]
-      | some p => exact canonical_bank_paid sk x prev live sel bank
+        have skip : kindAt sub sk (treeK sk) (markK sk) i x = .skip := by simp only [kindAt,kind]
+        obtain ⟨retained,queries⟩ := canonical_data_skip sk (treeK sk) (markK sk) prev live skip bank
+        exact ⟨retained,queries historical⟩
+      | some p =>
+        obtain ⟨retained,queries⟩ := canonical_data_paid sk x prev live sel bank
+        exact ⟨retained,queries historical⟩
+
+theorem canonical_cut_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
+    BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x) :=
+  (canonical_cut_data sk x live).1
+
+theorem canonical_historical_queries {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
+    HistoricalAt sk (treeK sk) (markK sk) i x :=
+  (canonical_cut_data sk x live).2
 
 theorem canonical_keyed_shared_last_no_ready {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j)
@@ -154,7 +206,9 @@ theorem canonical_keyed_shared_last_no_ready {D : Finset Query} (sk : SecretKey)
   canonical_shared_last_no_ready sk x live last shared (canonical_cut_bank sk x live).small
 
 #print axioms canonical_bank_paid
+#print axioms canonical_cut_data
 #print axioms canonical_cut_bank
+#print axioms canonical_historical_queries
 #print axioms canonical_keyed_shared_last_no_ready
 
 end
