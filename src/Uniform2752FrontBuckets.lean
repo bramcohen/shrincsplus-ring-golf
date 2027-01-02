@@ -26,8 +26,8 @@ theorem retain (p : α → Bool) (k : α) (hk : p k = true) (E : List (α × β)
   | nil => rfl
   | cons e es ih =>
     by_cases h : e.1 = k
-    · simp [List.filter_cons, h, hk, ih]
-    · cases hp : p e.1 <;> simp [List.filter_cons, hp, h, ih]
+    · simp [h, hk, ih]
+    · cases hp : p e.1 <;> simp [hp, h, ih]
 
 theorem bucket_filter (p : α → Bool) (G : α → List β → Nat) (E : List (α × β)) :
     bucketSum (E.filter fun e => p e.1) G =
