@@ -96,3 +96,16 @@ must still be shown to emit `completedOfferPacket l p x`, and the
 key must still be identified with the ordinal position in the
 priced offer list. Those are unit-5 gaps. No timing or size figure
 is claimed in this inverse argument.
+
+The data and offer inverses can share one static site type. Use
+`Fin U.T ⊕ Index`: try the installed nondraw `upperPacketSlot` first,
+then the root `offerPacketIndex`. For a completed offer packet, the
+nondraw inverse must be `none`: a `some` result would give an atom
+whose `Atom.query` equals the offer packet, contradicting
+`upperAtom_ne_completedOffer`. Thus every completed offer packet
+decodes to its offer key. Two queries decoding to the same left
+slot are equal by `upperPacketSlot_unique`; two on the right are
+equal by `offerPacketIndex_unique`; left and right constructors
+cannot be equal. This gives packet-to-site uniqueness across both
+families without a probabilistic premise. Native packet membership
+and the offer key's ordinal rank remain open.

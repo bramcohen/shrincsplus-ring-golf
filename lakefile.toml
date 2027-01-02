@@ -36815,6 +36815,7 @@ globs = [
   "SignLogCapMomentCausalTraceSupport2752",
   "SignLogCapMomentChain2752",
   "SignLogCapMomentClosing2752",
+  "SignLogCapMomentCombinedPacketSite2752",
   "SignLogCapMomentCoupling2752",
   "SignLogCapMomentCutClass2752",
   "SignLogCapMomentCutQueries2752",

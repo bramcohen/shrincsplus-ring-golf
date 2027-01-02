@@ -36,6 +36,19 @@ theorem upperPacketSlot_at (l : Layer) (I : Inputs) (p : Place)
   change U.mappedPacketSlot packet words q = some j
   exact U.mappedPacketSlot_at packet words j q asked
 
+theorem upperPacketSlot_some (l : Layer) (I : Inputs) (p : Place)
+    (words : Fin (model (layerNumber l) (number (layerNumber l))).T → Ans)
+    (j : Fin (model (layerNumber l) (number (layerNumber l))).T) (q : Query)
+    (mapped : upperPacketSlot l I p words q = some j) :
+    ((model (layerNumber l) (number (layerNumber l))).ask j words).map
+      (Atom.query (load I) (layerNumber l) p) = some q := by
+  let k := layerNumber l
+  let U := model k (number k)
+  let packet : Atom ↪ Query :=
+    ⟨Atom.query (load I) k p, Atom.query_inj (load I) k p⟩
+  change U.mappedPacketSlot packet words q = some j at mapped
+  exact U.mappedPacketSlot_some packet words j q mapped
+
 theorem upperPacketSlot_unique (l : Layer) (I : Inputs) (p : Place)
     (words : Fin (model (layerNumber l) (number (layerNumber l))).T → Ans)
     (q r : Query) (j : Fin (model (layerNumber l) (number (layerNumber l))).T)
@@ -50,6 +63,7 @@ theorem upperPacketSlot_unique (l : Layer) (I : Inputs) (p : Place)
   exact U.mappedPacketSlot_unique packet words q r j hq hr
 
 #print axioms upperPacketSlot_at
+#print axioms upperPacketSlot_some
 #print axioms upperPacketSlot_unique
 end
 end Alias29.U2752.LogCap.Price
