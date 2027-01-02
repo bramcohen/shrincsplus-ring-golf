@@ -94,20 +94,40 @@ theorem prescribed : Prescribed (base S h) h := by
   change reply S h (U S h) l = h (packet (U S h) l)
   rw [reply,if_neg seed,if_neg out]
 
-theorem labels_eq (g : Hash)
-    (same : ∀ l, form l ≠ .out → form l ≠ .seed →
+theorem labels_eq_below (g : Hash) (limit : ℕ)
+    (same : ∀ l, height l < limit → form l ≠ .out → form l ≠ .seed →
       h (packet (U S h) l) = g (packet (U S h) l)) :
-    U S h = U S g := by
-  funext l
+    ∀ l, height l < limit → U S h l = U S g l := by
+  intro l
   refine (measure height).wf.induction l ?_
-  intro l ih
+  intro l ih below
   have step : reply S h (U S h) l = reply S g (U S h) l := by
     unfold reply
     split_ifs with seed out
     · rfl
     · rfl
-    · exact same l out seed
-  rw [unfoldU S h l,unfoldU S g l,step,reply_eq S g (u := U S h) (v := U S g) (l := l) ih]
+    · exact same l below out seed
+  have prior (a : Loc) (ha : height a < height l) : U S h a = U S g a :=
+    ih a ha (ha.trans below)
+  rw [unfoldU S h l, unfoldU S g l, step, reply_eq S g (l := l) prior]
+
+theorem labels_eq (g : Hash)
+    (same : ∀ l, form l ≠ .out → form l ≠ .seed →
+      h (packet (U S h) l) = g (packet (U S h) l)) :
+    U S h = U S g := by
+  funext l
+  exact labels_eq_below S h g (height l + 1) (fun a _ => same a) l (Nat.lt_succ_self _)
+
+/-- Editing a location's own block leaves its prescribed packet address unchanged. -/
+theorem packet_eq_of_off_location (g : Hash) (l : Loc)
+    (keep : ∀ c : DCell, c.1 ≠ l → h (deepQuery c) = g (deepQuery c)) :
+    packet (U S h) l = packet (U S g) l := by
+  have prior (a : Loc) (ha : height a < height l) : U S h a = U S g a := by
+    refine labels_eq_below S h g (height l) ?_ a ha
+    intro b hb _ _
+    exact keep (b, operands (U S h) b) (fun same => (lt_irrefl _ : ¬ height l < height l) (same ▸ hb))
+  unfold packet
+  rw [operands_eq prior]
 
 #print axioms unary_lt
 #print axioms pair_lt
@@ -115,6 +135,8 @@ theorem labels_eq (g : Hash)
 #print axioms reply_eq
 #print axioms unfoldU
 #print axioms prescribed
+#print axioms labels_eq_below
 #print axioms labels_eq
+#print axioms packet_eq_of_off_location
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed

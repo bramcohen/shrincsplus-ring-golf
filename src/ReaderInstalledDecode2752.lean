@@ -52,6 +52,31 @@ theorem encode_eq (c : DCell) : cellVal c = (deepQuery c).2.toNat := by
   change cellVal c = (BitVec.ofNat 512 (cellVal c)).toNat
   rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt bound]
 
+theorem deepQuery_inj : Function.Injective deepQuery := by
+  intro c c' same
+  apply cell_inj
+  rw [encode_eq c, encode_eq c', same]
+
+/-- A replacement at a nonseed location's own packet sets its retained label. -/
+theorem label_update_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) :
+    let q := packet (U S h) l
+    let moved := Function.update h q word
+    packet (U S moved) l = q ∧ U S moved l = deepOperand l word.toFin := by
+  intro q moved
+  have keep (c : DCell) (other : c.1 ≠ l) : h (deepQuery c) = moved (deepQuery c) := by
+    have distinct : deepQuery c ≠ q := by
+      intro same
+      change deepQuery c = deepQuery (l, operands (U S h) l) at same
+      exact other (congrArg Prod.fst (deepQuery_inj same))
+    change h (deepQuery c) = Function.update h q word (deepQuery c)
+    rw [Function.update_of_ne distinct]
+  have address : packet (U S moved) l = q := (packet_eq_of_off_location S h moved l keep).symm
+  refine ⟨address, ?_⟩
+  rw [unfoldU S moved l, reply, if_neg seed, if_neg out, address]
+  change deepOperand l (Function.update h q word q).toFin = deepOperand l word.toFin
+  rw [Function.update_self]
+
 theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
     (ok : kind Δ c.1 ≠ .out) : deepAt Δ (deepQuery c) = some c := by
   unfold deepAt
@@ -93,6 +118,8 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms cell_inj
 #print axioms not_form_of_deep_miss
 #print axioms encode_eq
+#print axioms deepQuery_inj
+#print axioms label_update_at_packet
 #print axioms decode
 #print axioms seed_indices
 #print axioms seed_gen
