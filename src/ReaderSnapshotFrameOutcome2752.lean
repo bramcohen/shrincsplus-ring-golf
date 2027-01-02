@@ -425,22 +425,23 @@ theorem normalized_placed_eq_of_reference_scanInput {coin : Draw}
   normalized_placed_eq_of_top_triples u (bank a Q)
     ((placed_top_triples_eq_scanInput a Q u seed).trans reference.symm)
 
-theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
+theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
     (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
-    (m : Message) {trial : Trial Empty}
+    (m : Message) (i : ℕ) (room : i < 2^25) {trial : Trial Empty}
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
     let old := posteriorSourceWith a Q input u x owner menu
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
-    let k := (sourceFirstSalt src m,m)
+    let k := (sourceSaltAt src m i,m)
     src.Fits (domain a Q) trial →
     TopTokens.mark src.pair = TopTokens.mark old.pair →
-    (∀ p, sourceFirstPick src m = some p → src.menu.active p) →
+    (∀ j < i, sourcePickAt src m j = none) →
+    (∀ p, sourcePickAt src m i = some p → src.menu.active p) →
     r.signing.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 (observedWords a Q u.posteriorOrdinary k) := by
-  intro src old r k fit marks active
+  intro src old r k fit marks prior active
   let f := rowDecisions a Q input u.posteriorOrdinary x.1
   let w := observedWords a Q u.posteriorOrdinary k
   have word := placed_frame_word a Q u k
@@ -459,20 +460,40 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
     simp only [FrameDigest.picked,← mark,FrameDigest.allowed_iff_usable_keep,usable,true_and]
   have bridge (p : Place) (selected : picked r.signing.pair w p) :
       r.signing.accepted p ↔ p ∈ FrameDigest.keep f := by
-    have hit : sourceFirstPick src m = some p := by
-      unfold sourceFirstPick
+    have hit : sourcePickAt src m i = some p := by
+      unfold sourcePickAt
       change pick (TopTokens.mark r.signing.pair) (u.placed (bank a Q) (msg k.1 k.2)) = some p
       rw [word]
       exact selected
-    exact posteriorPlacedWins_iff_shiftedKeep_at_firstPick a Q input u x owner menu p m
-      fit (active p hit) hit
+    exact posteriorPlacedWins_iff_shiftedKeep_after_digest_misses a Q input u x owner menu p m i room
+      fit (active p hit) prior hit
   have bits := signing.trans (((FrameDigest.agree_iff_at_pick _ _).2 bridge).trans decoder.symm)
   exact (digest_frame_iff_of_word a Q input u r.signing r.menu x.1 k
     (u.placed (bank a Q)) word).2 ((FrameDigest.eq_true_iff_eq _ _).1 bits)
 
+theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (m : Message) {trial : Trial Empty}
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
+    let k := (sourceFirstSalt src m,m)
+    src.Fits (domain a Q) trial →
+    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    (∀ p, sourceFirstPick src m = some p → src.menu.active p) →
+    r.signing.digest r.menu (u.placed (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 (observedWords a Q u.posteriorOrdinary k) := by
+  intro src old r k fit marks active
+  exact placed_digest_live_frame_eq_after_digest_misses a Q input u x owner menu game shell
+    tree rule m 0 (by decide) live fit marks (fun j hj => (Nat.not_lt_zero j hj).elim) active
+
 #print axioms placed_frame_word
 #print axioms normalized_placed_eq_of_top_triples
 #print axioms normalized_placed_eq_of_reference_scanInput
+#print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
 
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
