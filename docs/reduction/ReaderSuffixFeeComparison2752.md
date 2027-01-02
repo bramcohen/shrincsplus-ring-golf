@@ -131,3 +131,36 @@ This reduces the positive-position alignment to the existing
 `Copy.Matches` witness and the tree, observation and opening
 identifications. The actual `Matches` and the opening
 identification across the installed and desk games remain inputs.
+
+## Choose the matched game before installing the desk
+
+The active slot game is already determined by the tag carry and
+failure row. Unfold `ReaderCharge.gameAt` and the active branch of
+`slots` in `Uniform2752ReaderPhysical`. The slot has input
+`quietScan (leaf b).carry`. In `Slot.selected`, the two game
+branches use the input and failures. Neither branch inspects the
+optional service, and the active branch of `slots` ignores `b₀`.
+
+With the `F`, `T`, `Q` and `hu` binders of `gameAt`, use
+
+```lean
+def tagGame (carry : T.B → Carry point2752) (b : T.B) : Game Answer :=
+  (⟨quietScan (carry b), rfl, none⟩ : Slot (Q - 2)).selected
+    (F (T.tagKey b)) (hu _ (T.tag_live b))
+
+theorem gameAt_panels_eq_tagGame (leaf : T.B → ReaderLeaf) (b₀ b : T.B) :
+    gameAt F T Q (slots T a Q (panels D T leaf) b₀) hu b =
+      tagGame F T Q hu (fun tag => (leaf tag).carry) b := rfl
+```
+
+Choose `G y := tagGame F T Q hu carries (label y)` in
+`matchedCopies` and `posteriorData`, where `carries` is the
+fixed tag carry field. The phase that chooses the desk does not
+enter this definition. On any observed tag, the construction of
+`paidCopy` gives its lookup as `opening (config (G y))` at the
+matched head. The displayed identity rewrites the game's argument
+to the actual active slot game for every `b₀`. This supplies the
+desk-side opening identification above once the tag and observation
+have been identified. The equality with the compiled signer's
+own digest-derived opening, used to show payload agreement, remains
+a separate premise.
