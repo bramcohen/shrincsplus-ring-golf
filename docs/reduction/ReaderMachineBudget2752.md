@@ -32,23 +32,79 @@ using the same Rows type as in the displayed UsE. Use the equivalence
 Its inverse unpacks flatten and regroups the same coordinates.
 Replace UsE's domain by E₀ and use Φ(e,d) in hUsE and Φ(e.val,d)
 in hcovL. Apply ReaderPopSuppliers2752.hL_pop_of_preExchange with
-Φ directly in place of hL_pop_of_localPool. In each block fix e
+Φ directly in place of hL_pop_of_localPool. Equivalently use the
+right-associated Rows × Tables D × P.spare of tapeEquiv and
+hL_pop_of_template in ReaderPopGate47_2752 with eligibility of
+the first coordinate. In each block fix e
 and both halves a',s'. Vary only d : Tp n, so ω = Φ(e,d) and
 i = (ω,a',s'). There are B^n possible d.
 
 ## Two predicates independent of the event choices
 
-Define O(i) to mean that ω is usable and, with that witness, all
-of the following hold in the notation of h_machine.
+Define O(i) to mean that ω is usable and, with that witness,
+w.Keep, no IGen, no gridIEP before n, real = Run through n, and
+¬w.I all hold in the notation of h_machine. Usability proofs are
+immaterial by proof irrelevance.
 
-* w.Keep, no IGen, no gridIEP before n, real = Run through n, and
-  ¬w.I.
-* There is **no** witness of the displayed existential conclusion
-  of h_machine with the event argument of Installed set to False.
+**There is no further machine-witness test.** At arbitrary arguments
+a Machine proof f and Installed proof u imply the event parameter
+E of Installed. The whole argument in the opens of localRun is
 
-Keep the full existential, including the freedom to choose g,r,T.
-In particular failure of one proposed witness is insufficient.
-Usability proofs are immaterial by proof irrelevance.
+    obtain ⟨⟨S⟩, ev⟩ := localRun f u
+    exact ev (Wide.Scan2754P.event_of_Steps _ _ _ S)
+
+Indeed localRun in ReaderVerifierRelease2752 gives nonempty StepsAt
+and the implication from the event at those very arguments to E.
+Uniform2752DescentAssembly.event_of_Steps supplies that event.
+In particular Machine and Installed False are incompatible for
+every choice of g, r, T and the other existential variables.
+
+Consequently h_machine is equivalent to the pointwise inclusion
+O ⊆ L_ev ∪ η_ev. Forward, if neither event holds, h_machine gives
+a machine and a nonempty installed witness. Eliminate the latter
+in Prop and deduce η_ev by the preceding argument, a contradiction.
+Backward, the antecedents give O and exclude both events. Eliminate
+that contradiction into the required existential. This equivalence
+leaves the entire burden of proving the inclusion. It does not
+grant either event for free.
+
+One can also consume the inclusion directly at relChoice of
+ReaderInstalledSuffixBill2752. Choose the pair ([],0). For StepsOff
+the supplied premises give O and exclude both events, again
+contradicting inclusion. For the implication from the empty-list
+event use event_nil as in release_pair. Thus this intermediate
+route does not need to construct a verifier witness once inclusion
+has been established.
+
+## Eliminate the replay test on installed winner rows
+
+With IssuedEvidence for these same rows, O equals usability together
+with w.Clear and ¬w.I. Equivalently replace ¬w.I in this last
+conjunction by activity at every service sign before w.N.
+
+Use directScan and SignedRow.grid to get OnDraw as in installedHIL.
+Rewrite size, seed, service, tree, labels and event. The Keep,
+no-generation and no-input premises of O become exactly w.Clear.
+For replay compare the two real walks by scopeWalk at each index
+using OnDraw.domain. The required agreement between gridDestP and
+w.h on D follows from OnDraw.hash, Draw.lastTable and usability,
+as in installedHIL. In particular do not equate the hashes everywhere.
+
+The forward direction now drops replay. For the reverse direction
+suppose w.Clear and ¬w.I. Induct up to w.N maintaining w.Agree at
+all indices through the current step and activity at every strictly
+earlier sign. Agreement at zero is definitional. At a sign, if
+inactive, use the current agreement, earlier activity, the input
+exclusion of Clear and Trial.fits to build ILaunch at this index.
+Trial.hIL contradicts ¬w.I. Thus the sign is active and
+ReaderInstalledRunGrid2752.advance with IssuedEvidence gives next
+agreement. At a nonsign use trialOther unless freshAt holds.
+In that case apply trialFresh with drawCoupled. Clear excludes w.E
+at this index and gen_list applied to a seedAt witness would give
+IGen, also excluded. This proves replay and all the activity claims.
+Conversely all signs active rules out First and hence w.I directly.
+The induction only needs the installed advance lemma in the sign
+branch. For the winner specialization use issuedEvidence_winner.
 
 Define C(i) to mean that for every b₀,b with gridTag i = some b,
 the conclusion of h_vis_mark holds. Use that game's terminal signal
@@ -80,9 +136,7 @@ Multiplying by A gives P. Both are integers, so there is no rounding
 in passing between sums of rational indicators and cardinalities.
 There are n single indices and choose(n,2) strictly increasing pairs.
 
-**Necessity.** On O, if both L_ev and η_ev are false, h_machine
-applies. Rewrite its Installed event by propext using ¬η_ev to get
-the forbidden False witness. Thus O implies L_ev or η_ev. The latter
+**Necessity.** On O the inclusion gives L_ev or η_ev. The latter
 implies C by h_vis_mark. Every residual tape therefore has L_ev and
 its e satisfies UsE by hUsE. If there is no usable tape the residual
 is empty. Otherwise use hcovL for this same e and halves, then the
@@ -94,10 +148,7 @@ finite union bound and the individual capacities just calculated.
     L_ev(i) := O(i) ∧ ¬C(i).
 
 Both vanish off usability. The mark implication follows immediately.
-Given the antecedents of h_machine, neither event holds, so O is
-false. Its other conjuncts are supplied, hence by classical logic
-there is a False witness. Change its event parameter back by propext
-using the supplied ¬η_ev. No monotonicity of Installed is required.
+The inclusion follows by cases on C, hence h_machine follows too.
 
 In each block inject its residual tape subtype into the disjoint sum
 
@@ -147,7 +198,7 @@ clause can cost many tapes. Each visible key still permits only
 2^71 ceil(2^64 / 135) distinct words by physicalCap 7.
 
 For a sufficient proof one can replace O in the count by any
-proved superset, for instance failure of a specific construction
-on the antecedents. The concrete residual bound, replay for the
+proved superset, for instance the usable Keep event with no IGen
+or gridIEP. The concrete residual bound, replay for the
 step count and the underlying installed data remain gaps. The
 criterion by itself supplies no estimate of their success.
