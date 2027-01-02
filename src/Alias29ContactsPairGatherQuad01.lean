@@ -9,10 +9,16 @@ def packet012 := gatherRead (eval% gatherData 16 0 1 2)
 def packet013 := gatherRead (eval% gatherData 16 0 1 3)
 def packet014 := gatherRead (eval% gatherData 16 0 1 4)
 def packet015 := gatherRead (eval% gatherData 16 0 1 5)
-theorem packet010_ok := okG 16 0 1 0 packet010
-theorem packet011_ok := okG 16 0 1 1 packet011
-theorem packet012_ok := okG 16 0 1 2 packet012
-theorem packet013_ok := okG 16 0 1 3 packet013
-theorem packet014_ok := okG 16 0 1 4 packet014
-theorem packet015_ok := okG 16 0 1 5 packet015
+theorem packet010_ok : ∀ i o : Bool, agrees 16 0 1 0 i o (packet010 i o) :=
+  okG 16 0 1 0 packet010
+theorem packet011_ok : ∀ i o : Bool, agrees 16 0 1 1 i o (packet011 i o) :=
+  okG 16 0 1 1 packet011
+theorem packet012_ok : ∀ i o : Bool, agrees 16 0 1 2 i o (packet012 i o) :=
+  okG 16 0 1 2 packet012
+theorem packet013_ok : ∀ i o : Bool, agrees 16 0 1 3 i o (packet013 i o) :=
+  okG 16 0 1 3 packet013
+theorem packet014_ok : ∀ i o : Bool, agrees 16 0 1 4 i o (packet014 i o) :=
+  okG 16 0 1 4 packet014
+theorem packet015_ok : ∀ i o : Bool, agrees 16 0 1 5 i o (packet015 i o) :=
+  okG 16 0 1 5 packet015
 end Alias29.PairLite
