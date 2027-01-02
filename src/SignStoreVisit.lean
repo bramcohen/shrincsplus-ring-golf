@@ -88,7 +88,7 @@ theorem enter_decode (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0) :
   obtain ⟨q, g⟩ := pay_run (s := save.res.toState s) rfl base
   refine ⟨_, r.trans q, h.trans g, rfl, rfl, base, ?_⟩
   simp only [Result.toState_getMem, Result.toState_getReg, save.res, pay.res,
-    memEval, Addr.eval, E.eval, RegFile.get, BinOp.eval, base]
+    memEval, Addr.eval, E.eval, RegFile.get, RegFile.init, BinOp.eval, base]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 /-- The two failure handlers each perform one SB. The address premise
