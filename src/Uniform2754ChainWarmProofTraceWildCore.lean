@@ -26,6 +26,3 @@ def proposal (u b q n r : Nat) :=
   let xs := (List.range (n+1)).map (fun i => Proposal.estimate u b q n i)
   lane (Proposal.fromList xs) q n r
 
-elab "warmTap " u:num b:num q:num n:num r:num : term => do
-  return Lean.mkNatLit (proposal u.getNat b.getNat q.getNat n.getNat (2^r.getNat))
-
