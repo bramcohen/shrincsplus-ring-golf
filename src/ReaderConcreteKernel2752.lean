@@ -192,14 +192,18 @@ def mkDecodedKernel (K : B_ker → Tables D → X_ker → ℚ)
   let hcnt := Classical.choose_spec (Classical.choose_spec h).2
   ⟨N, hN, dec, hcnt⟩
 
-/-- **Trap D fix:** whenever `K b h' x = K b h x`, the `Fin N` fibers of `dec b h` and `dec b h'`
-over `x` have identical cardinality, yielding an explicit fiber bijection. -/
+/-- Equal kernel weights give a bijection of decoder tickets, including for a changed payload. -/
+def DecodedKernel.fiberEquivOfWeight {K : B_ker → Tables D → X_ker → ℚ} (dk : DecodedKernel K)
+    (b : B_ker) (h h' : Tables D) (x x' : X_ker) (heq : K b h' x' = K b h x) :
+    {s : Fin dk.N // dk.dec b h s = x} ≃ {s' : Fin dk.N // dk.dec b h' s' = x'} :=
+  Fintype.equivOfCardEq (by
+    apply Nat.cast_injective (R := ℚ)
+    rw [dk.count b h x, dk.count b h' x', heq])
+
 def DecodedKernel.fiberEquiv {K : B_ker → Tables D → X_ker → ℚ} (dk : DecodedKernel K)
     (b : B_ker) (h h' : Tables D) (x : X_ker) (heq : K b h' x = K b h x) :
     {s : Fin dk.N // dk.dec b h s = x} ≃ {s' : Fin dk.N // dk.dec b h' s' = x} :=
-  Fintype.equivOfCardEq (by
-    apply Nat.cast_injective (R := ℚ)
-    rw [dk.count b h x, dk.count b h' x, heq])
+  dk.fiberEquivOfWeight b h h' x x heq
 
 end DecodedKernelSection
 
@@ -212,6 +216,7 @@ end DecodedKernelSection
 #print axioms idle_of_perm
 #print axioms rowCount_card_of_perm
 #print axioms DecodedKernel.weight_pos
+#print axioms DecodedKernel.fiberEquivOfWeight
 #print axioms DecodedKernel.fiberEquiv
 
 end

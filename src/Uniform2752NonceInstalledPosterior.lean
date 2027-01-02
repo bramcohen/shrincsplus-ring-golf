@@ -393,17 +393,32 @@ def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
     (fun raw h s => decide (usable (rowDecisions a Q input raw h s)))
     (rowDecoder a Q input) (fun _ h => observedWords a Q h)
 
-/-- Preservation of the three observable inputs suffices for equality of the weight. -/
+/-- The posterior weight can be compared across a change of seed as well as a change of table. -/
+theorem kernel_congr_payload (raw : RawTable) {h g : Tables (domain a Q)} {x y : Payload}
+    (tail : x.2 = y.2) (decisionsEq : rowDecisions a Q input raw h x.1 = rowDecisions a Q input raw g y.1)
+    (carryEq : carryOfTop raw h = carryOfTop raw g) (wordsEq : observedWords a Q h = observedWords a Q g) :
+    kernel a Q input raw h x = kernel a Q input raw g y := by
+  simp only [kernel, posteriorKernel, posteriorProductWt, rowDecoder,
+    decisionsEq, carryEq, wordsEq, tail]
+
 theorem kernel_congr (raw : RawTable) {h g : Tables (domain a Q)} (x : Payload)
     (decisionsEq : rowDecisions a Q input raw h x.1 = rowDecisions a Q input raw g x.1)
     (carryEq : carryOfTop raw h = carryOfTop raw g) (wordsEq : observedWords a Q h = observedWords a Q g) :
-    kernel a Q input raw h x = kernel a Q input raw g x := by
-  simp only [kernel, posteriorKernel, posteriorProductWt, rowDecoder,
-    decisionsEq, carryEq, wordsEq]
+    kernel a Q input raw h x = kernel a Q input raw g x :=
+  kernel_congr_payload a Q input raw rfl decisionsEq carryEq wordsEq
 
 def decoded : DecodedKernel (kernel a Q input) := by
   unfold kernel
   exact posteriorDecodedKernel _ _ _
+
+/-- Pair the actual installed decoder tickets once the observed posterior inputs agree. -/
+def decoded_fiber_congr_payload (raw : RawTable) {h g : Tables (domain a Q)} {x y : Payload}
+    (tail : x.2 = y.2) (decisionsEq : rowDecisions a Q input raw h x.1 = rowDecisions a Q input raw g y.1)
+    (carryEq : carryOfTop raw h = carryOfTop raw g) (wordsEq : observedWords a Q h = observedWords a Q g) :
+    {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw h j = x} ≃
+      {j : Fin (decoded a Q input).N // (decoded a Q input).dec raw g j = y} :=
+  (decoded a Q input).fiberEquivOfWeight raw h g x y
+    (kernel_congr_payload a Q input raw tail decisionsEq carryEq wordsEq).symm
 
 theorem flat : Marginal.Flat (kernel a Q input) := by
   unfold kernel
@@ -443,7 +458,9 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms observedWords_normalizedShift
 #print axioms observedWords_eq
 #print axioms kernel_congr
+#print axioms kernel_congr_payload
 #print axioms decoded
+#print axioms decoded_fiber_congr_payload
 #print axioms flat
 #print axioms seed_count
 end
