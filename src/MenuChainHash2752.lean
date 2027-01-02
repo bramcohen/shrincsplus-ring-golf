@@ -11,6 +11,8 @@ set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 800000
 
+variable {im : Image}
+
 section
 
 variable {s t : MachineState} {hdr dest tag : Word} {base d nonce : Nat} {x y : Triple}
@@ -32,8 +34,8 @@ private theorem prepared (p : Ports s hdr) (r : RegsPreserved clobbered s t)
     q.src q.len (by decide) (by decide) buf, frame⟩
 
 set_option maxHeartbeats 2500000 in
-theorem pair (h : Ready s hdr base d nonce dest) :
-    ∃ t, Steps image s 31 31 t ∧ t.pc = 28836 ∧
+theorem pair (inst : CodeAt im 28712 code) (h : Ready s hdr base d nonce dest) :
+    ∃ t, Steps im s 31 31 t ∧ t.pc = 28836 ∧
       Prepared s t hdr (pairTag base nonce) (load s (s.getReg .x6)) (load s (s.getReg .x7)) ∧
       RegsPreserved clobbered s t ∧ t.getReg .x28 = pairTag base nonce ∧
       t.getReg .x29 = serial base d ∧ t.getReg .x30 = dest+24 := by
@@ -47,7 +49,7 @@ theorem pair (h : Ready s hdr base d nonce dest) :
       | exact h.right.valid (k := 0) (by decide) (by decide)
       | exact h.right.valid (k := 8) (by decide) (by decide)
       | exact h.right.valid (k := 16) (by decide) (by decide)
-  have sub : CodeAt image 28712 (part 0 31) := CodeAt.sub code_at 0 31 (by decide)
+  have sub : CodeAt im 28712 (part 0 31) := CodeAt.sub inst 0 31 (by decide)
   have run := symRun_sound pairPrep sub s h.pc valid
   let t := pairPrep.res.toState s
   have r : RegsPreserved clobbered s t := SymState.regsPreserved rfl s _
@@ -70,14 +72,14 @@ theorem pair (h : Ready s hdr base d nonce dest) :
     rw [h.out]
     rfl
 
-theorem unary (pc : s.pc = 28888) (p : Ports s hdr) (cur : Current s x)
+theorem unary (inst : CodeAt im 28712 code) (pc : s.pc = 28888) (p : Ports s hdr) (cur : Current s x)
     (next : s.getReg .x28 + (-256#64) = tag) :
-    ∃ t, Steps image s 14 14 t ∧ t.pc = 28944 ∧ Prepared s t hdr tag x zero ∧
+    ∃ t, Steps im s 14 14 t ∧ t.pc = 28944 ∧ Prepared s t hdr tag x zero ∧
       RegsPreserved smallRegs s t ∧ t.getReg .x28 = tag := by
   have valid : unaryPrep.res.obligs s := by
     simp only [Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, unaryPrep.res, p.src]
     decide
-  have sub : CodeAt image 28888 (part 44 14) := CodeAt.sub code_at 44 14 (by decide)
+  have sub : CodeAt im 28888 (part 44 14) := CodeAt.sub inst 44 14 (by decide)
   have run := symRun_sound unaryPrep sub s pc valid
   let t := unaryPrep.res.toState s
   have r : RegsPreserved smallRegs s t := SymState.regsPreserved rfl s _
@@ -107,6 +109,18 @@ inductive Path (q : Hash) : MachineState → Nat → Nat → Nat → MachineStat
   | trans {s t u i j b d c e} (first : Path q s i b c t) (last : Path q t j d e u) :
       Path q s (i+j) (b+d) (c+e) u
 
+/-- Ordered requests and exact instruction, one-block query and ordinary
+cycle counts for a terminating interval. -/
+inductive Traced (im : Image) (q : Hash) :
+    MachineState → Nat → Nat → Nat → MachineState → List Query → Prop where
+  | steps {s t n c} (run : Steps im s n c t) : Traced im q s n 0 c t []
+  | request {s} (op : fetch im s = some (.base .ECALL)) (mode : s.getReg .x5 = 0)
+      (valid : hashArgumentsValid s = true) (one : (hashInput s).blocks = 1) :
+      Traced im q s 1 1 0 (writeHash s (q (hashInput s))) [hashInput s]
+  | trans {s t u i j b d c e xs ys} (first : Traced im q s i b c t xs)
+      (last : Traced im q t j d e u ys) :
+      Traced im q s (i+j) (b+d) (c+e) u (xs ++ ys)
+
 variable {q : Hash} {s t u : MachineState} {hdr dest tag : Word}
   {base nonce d n b c : Nat} {x y : Triple}
 
@@ -123,6 +137,18 @@ theorem Path.fixed (path : Path q s n b c t) : FixedSegment image q (Eq t) s b c
 
 theorem Path.cost {i j k : Nat} (path : Path q s n b c t)
     (a : n = i) (r : b = j) (z : c = k) : Path q s i j k t := by
+  rwa [← a, ← r, ← z]
+
+variable {xs : List Query}
+
+theorem Traced.toPath (path : Traced image q s n b c t xs) : Path q s n b c t := by
+  induction path with
+  | steps run => exact .steps run
+  | request op mode valid one => exact .request op mode valid one
+  | trans _ _ left right => exact left.trans right
+
+theorem Traced.cost {i j k : Nat} (path : Traced im q s n b c t xs)
+    (a : n = i) (r : b = j) (z : c = k) : Traced im q s i j k t xs := by
   rwa [← a, ← r, ← z]
 
 structure Reply (s t : MachineState) (hdr : Word) (a : BitVec 256) : Prop where
@@ -152,14 +178,13 @@ private theorem reply (p : Ports s hdr) (a : BitVec 256) :
       | exact MachineState.getMem_setMem_eq
       | rw [MachineState.getMem_setMem_ne (by decide)]
 
-theorem call (q : Hash) (p : Prepared s t hdr tag x y) (op : fetch image t = some (.base .ECALL)) :
-    ∃ u, Path q t 1 1 0 u ∧ Reply t u hdr (q (query hdr tag x y)) := by
+theorem call (q : Hash) (p : Prepared s t hdr tag x y) (op : fetch im t = some (.base .ECALL)) :
+    ∃ u, Traced im q t 1 1 0 u [query hdr tag x y] ∧ Reply t u hdr (q (query hdr tag x y)) := by
   have valid : hashArgumentsValid t = true :=
     hashArgumentsValid_of _ 0x2000 0x2040 1 p.ports.src p.ports.len p.ports.dst le_rfl
       (by decide) (by decide) (by decide) (by decide)
-  refine ⟨_, .request op p.ports.op valid (by rw [p.input]; rfl), ?_⟩
-  rw [p.input]
-  exact reply p.ports _
+  rw [← p.input]
+  exact ⟨_, .request op p.ports.op valid (by rw [p.input]; rfl), reply p.ports _⟩
 
 theorem mod131 (x : Word) : rv64_remu x 131#64 = w (x.toNat % 131) := by
   apply BitVec.eq_of_toNat_eq
@@ -198,14 +223,14 @@ structure AtDegree (s : MachineState) (hdr dest : Word) (base d n : Nat) (x : Tr
 
 private theorem radix (x : Word) : rv64_remu x 131#64 = w (x.toNat % 131) := mod131 x
 
-private theorem readPair (rep : Reply s t hdr a) (pc : t.pc = 28840)
+private theorem readPair (inst : CodeAt im 28712 code) (rep : Reply s t hdr a) (pc : t.pc = 28840)
     (h28 : t.getReg .x28 = pairTag base nonce) (bd : base+1792 < 2^32) :
-    ∃ u, Steps image t 12 15 u ∧ u.pc = 28988 ∧ Current u (unpack a) ∧
+    ∃ u, Steps im t 12 15 u ∧ u.pc = 28988 ∧ Current u (unpack a) ∧
       u.getReg .x28 = serial base 7 ∧ RegsPreserved smallRegs t u ∧ u.mem = t.mem := by
   have valid : pairRead.res.obligs t := by
     simp only [Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, pairRead.res, rep.ports.dst]
     decide
-  have sub : CodeAt image 28840 (part 32 12) := CodeAt.sub code_at 32 12 (by decide)
+  have sub : CodeAt im 28840 (part 32 12) := CodeAt.sub inst 32 12 (by decide)
   have steps := symRun_sound pairRead sub t pc valid
   refine ⟨_, steps, rfl, ?_, ?_, SymState.regsPreserved rfl t _, rfl⟩
   · have r0 : t.getMem 0x2040#64 = a.extractLsb' 0 64 := rep.lo
@@ -216,13 +241,13 @@ private theorem readPair (rep : Reply s t hdr a) (pc : t.pc = 28840)
   · change (t.getReg .x28 <<< (32 : Nat)) >>> (32 : Nat) = _
     rw [h28, low_tag bd]
 
-private theorem readUnary (rep : Reply s t hdr a) (pc : t.pc = 28948) :
-    ∃ u, Steps image t 10 13 u ∧ u.pc = 28988 ∧ Current u (unpack a) ∧
+private theorem readUnary (inst : CodeAt im 28712 code) (rep : Reply s t hdr a) (pc : t.pc = 28948) :
+    ∃ u, Steps im t 10 13 u ∧ u.pc = 28988 ∧ Current u (unpack a) ∧
       RegsPreserved [.x6,.x7,.x13,.x14,.x15] t u ∧ u.mem = t.mem := by
   have valid : unaryRead.res.obligs t := by
     simp only [Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, unaryRead.res, rep.ports.dst]
     decide
-  have sub : CodeAt image 28948 (part 59 10) := CodeAt.sub code_at 59 10 (by decide)
+  have sub : CodeAt im 28948 (part 59 10) := CodeAt.sub inst 59 10 (by decide)
   have steps := symRun_sound unaryRead sub t pc valid
   refine ⟨_, steps, rfl, ?_, ?_, rfl⟩
   · have r0 : t.getMem 0x2040#64 = a.extractLsb' 0 64 := rep.lo
@@ -247,30 +272,34 @@ theorem Ports.move {rs : List Reg} (p : Ports s hdr) (r : RegsPreserved rs s t)
     (keep _ (by decide)).trans p.src, (keep _ (by decide)).trans p.len,
     (keep _ (by decide)).trans p.dst, mem.trans p.header, pad.trans p.pad⟩
 
+def firstQuery (s : MachineState) (hdr : Word) (base nonce : Nat) :=
+  query hdr (pairTag base nonce) (load s (s.getReg .x6)) (load s (s.getReg .x7))
+
 def initial (q : Hash) (s : MachineState) (hdr : Word) (base nonce : Nat) :=
   absorb q hdr (pairTag base nonce) (load s (s.getReg .x6)) (load s (s.getReg .x7))
 
-theorem start (q : Hash) (h : Ready s hdr base d nonce dest) :
-    ∃ u, Path q s 44 1 46 u ∧ AtDegree u hdr dest base d 7 (initial q s hdr base nonce) ∧
+theorem start (inst : CodeAt im 28712 code) (q : Hash) (h : Ready s hdr base d nonce dest) :
+    ∃ u, Traced im q s 44 1 46 u [firstQuery s hdr base nonce] ∧
+      AtDegree u hdr dest base d 7 (initial q s hdr base nonce) ∧
       Scratch s u ∧ RegsPreserved clobbered s u := by
-  obtain ⟨t, prep, pc, p, regs, tag, stop, slot⟩ := pair h
-  obtain ⟨v, hash, rep⟩ := call q p ((CodeAt.fetch_at code_at 31 _ rfl t pc).trans decode_ecall)
+  obtain ⟨t, prep, pc, p, regs, tag, stop, slot⟩ := pair inst h
+  obtain ⟨v, hash, rep⟩ := call q p ((CodeAt.fetch_at inst 31 _ rfl t pc).trans decode_ecall)
   have outpc : v.pc = 28840 := by rw [rep.pc, pc]; rfl
   obtain ⟨u, step, done, cur, pos, keep, mem⟩ :=
-    readPair rep outpc ((rep.regs _).trans tag) h.bound
+    readPair inst rep outpc ((rep.regs _).trans tag) h.bound
   have ports := rep.ports.move keep (by decide) (congrFun mem _) (congrFun mem _)
   have tail : RegsPreserved smallRegs t u := fun i hi => (keep i hi).trans (rep.regs i)
   have all := regs.trans tail (c := clobbered) (fun _ h => h) (by decide)
-  refine ⟨u, ((Path.steps prep).trans hash).trans (.steps step), ?_,
+  refine ⟨u, ((Traced.steps prep).trans hash).trans (.steps step), ?_,
     (p.frame.trans rep.frame).trans (fun z _ => congrFun mem z), all⟩
   exact ⟨done, by rw [all _ (by decide)]; exact h.even, ports, h.record, h.apart,
     (all _ (by decide)).trans h.out, (all _ (by decide)).trans h.serial, h.bound,
     (tail _ (by decide)).trans stop, (tail _ (by decide)).trans slot, h.degree,
     le_rfl, pos, cur⟩
 
-theorem onward (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
+theorem onward (inst : CodeAt im 28712 code) (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
     (pc : t.pc = 28888) (ports : Ports t hdr) (same : ∀ r, t.getReg r = s.getReg r) :
-    ∃ u, Path q t 25 1 27 u ∧
+    ∃ u, Traced im q t 25 1 27 u [query hdr (serial base n) x zero] ∧
       AtDegree u hdr dest base d n (absorb q hdr (serial base n) x zero) ∧
       Scratch t u ∧ RegsPreserved smallRegs t u := by
   have now : Current t x := ⟨(same _).trans h.cur.lo, (same _).trans h.cur.mid,
@@ -279,17 +308,17 @@ theorem onward (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
     rw [same, h.pos, serial, Nat.mul_succ, ← Nat.add_assoc, w, BitVec.ofNat_add (base+256*n) 256,
       BitVec.add_assoc, show (256#64 : Word) + (-256#64) = 0#64 by decide]
     exact BitVec.add_zero _
-  obtain ⟨v, prep, callpc, p, regs, tag⟩ := unary pc ports now delta
-  obtain ⟨b, hash, rep⟩ := call q p ((CodeAt.fetch_at code_at 58 _ rfl v callpc).trans decode_ecall)
+  obtain ⟨v, prep, callpc, p, regs, tag⟩ := unary inst pc ports now delta
+  obtain ⟨b, hash, rep⟩ := call q p ((CodeAt.fetch_at inst 58 _ rfl v callpc).trans decode_ecall)
   have outpc : b.pc = 28948 := by rw [rep.pc, callpc]; rfl
-  obtain ⟨u, step, done, cur, keep, mem⟩ := readUnary rep outpc
+  obtain ⟨u, step, done, cur, keep, mem⟩ := readUnary inst rep outpc
   have ports' := rep.ports.move keep (by decide) (congrFun mem _) (congrFun mem _)
   have all : RegsPreserved smallRegs t u := by
     intro i hi
     exact (keep i (by intro m; exact hi ((by decide : ∀ j ∈ [Reg.x6,.x7,.x13,.x14,.x15],
       j ∈ smallRegs) i m))).trans ((rep.regs i).trans (regs i hi))
   have ok : RegsPreserved smallRegs s u := fun i hi => (all i hi).trans (same i)
-  refine ⟨u, ((Path.steps prep).trans hash).trans (.steps step), ?_,
+  refine ⟨u, ((Traced.steps prep).trans hash).trans (.steps step), ?_,
     (p.frame.trans rep.frame).trans (fun z _ => congrFun mem z), all⟩
   exact ⟨done, by rw [ok _ (by decide)]; exact h.even, ports', h.record, h.apart,
     (ok _ (by decide)).trans h.out, (ok _ (by decide)).trans h.initial, h.bound,

@@ -5723,6 +5723,7 @@ globs = [
   "SignLogMatchedReturns2752",
   "SignLogMatchedRoot2752",
   "SignLogMatchedWalk2752",
+  "SignLogMenuChain2752",
   "SignLogMenuClear2752",
   "SignLogMenuSeek2752",
   "SignLogMenuStart2752",
