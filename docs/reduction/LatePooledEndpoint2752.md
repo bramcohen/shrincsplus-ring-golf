@@ -167,3 +167,52 @@ weakened endpoint. The direct opening profile test in
 `LateLoadScaledPages2752.md` used the original fine and
 pool model. Reusing those profile literals with the new
 pooled inputs would need a new price check.
+
+## Proof boundary using the existing schedule lemma
+
+The coefficient comparison can reuse `Packed.branchEq` and
+avoid a new unpacking proof. The intended internal statement,
+in the namespace of `Sat.high`, is
+
+```lean
+theorem high_normalized_le
+    {u b n m k cap : ℕ} {A : Deck} {Qn Qm : Page}
+    (hu : Width u) (ok : Agrees A 28 u b)
+    (hk : k ≤ n) (hn : n ≤ m) (hm : m ≤ 28)
+    (hQ : ∀ o s, s ≤ n →
+      (Qn.pool o s : ℚ) / unitSize n ≤
+      (Qm.pool o s : ℚ) / unitSize m) (i : Bool) :
+    (high u b n A Qn i k cap : ℚ) / Packed.scale u b n (unitSize n) ≤
+      (high u b m A Qm i k cap : ℚ) / Packed.scale u b m (unitSize m)
+```
+
+For each load `r` define the continuation for the schedule at
+indices `e,l) to be zero unless `cap≤e+l` and
+`k+e+l≤r`. Otherwise use the rate dot product with
+`Qr.pool`, divided by `denominator b (k+e+l)` and
+`unitSize r`. Expand the valid dot product by `byPacket`.
+Every rate is natural, and every output index of a valid
+smaller dot product satisfies `s≤k+e+l≤n`. Thus
+`hQ` suffices inside the smaller support. Outside it, the
+smaller continuation is zero and the larger one is
+nonnegative. The order is therefore pointwise on all
+`Nat × Nat`.
+
+Apply `Packed.branchEq` with `s=unitSize r` and the
+right-cut continuation, using `Larger.poolRowsEq` and
+`Packed.rightCut` to identify `Sat.high`. The normalized
+sum is now an existing `schedule` over the fraction map
+of `Packed.pool u b r k (r-k)`. For fixed nonnegative
+pairs, `visit` takes a nonnegative function to another
+and is monotone under pointwise order. It also dominates
+its input pointwise, by dropping its two nonnegative
+additional summands. Induction on the list lifts all three
+facts to `schedule`. The defining recursion gives
+`schedule (xs ++ ys) F = schedule ys (schedule xs F)`
+by induction on `xs` generalizing `F`. Apply monotonicity
+to change continuations on the smaller list. Then apply
+the domination fact to the appended suffix to obtain the
+larger row. This proof never assumes equal packed radices
+for two different loads. The statement is an intended
+Lean transcription boundary, pending the normal build and
+proof audit.
