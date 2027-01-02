@@ -305,3 +305,19 @@ the previously proved service digest. Thus on a live slot the prefix
 mask and selector readback hold for this installed record. No additional
 randomness is used (estimated additional random bits, zero). Agreement
 of the entire service with the required game and its cost is still a gap.
+
+## Reading a frame after a physical write
+
+The installed selector must recover the word on the table after the
+measured placement writes its replies. Fix a pad index and any reply
+function. The ordinary input agrees with the frozen snapshot on the
+sampled seed footprint by retention. The same input agrees with the
+written table on that footprint because its cells have no outgoing
+link. Therefore all three tables have identical sampled decisions
+and observed words. Liveness of the written table transfers to the
+frozen one. The installed selector on the installed options recovers
+the written word by the live readback theorem. In the inactive case
+the decoded payload has no selector, by positive mass and the inactive
+posterior formula. This dichotomy is unconditional over the write
+function. It does not assert successful readback in the inactive case.
+The estimated extra number of retained cells is zero.
