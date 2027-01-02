@@ -1,11 +1,12 @@
+import Uniform2754ChainWarmProofTraceStreamDebt
 import Uniform2754ChainWarmProofTraceStream64Q8S5
 namespace WarmCore.Intake.Light.Stream.Stream64Q8
 set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 
-def fine := [1382460170433647181470005500585919573,150283037986778496277254817772817150,4007305768654259409176810605035674,13549391653907361008735401907989,19249436640745009517634911288,0,0,0,0]
-def wild := [2082703525792241171795602988,1372991363120345585659523335,1304277446004234278429998727,757698787547495016848092363,190275294953196007664095418,14709008267726714232548419,6181699430261983279796,1371537030788512404,126560258694127]
+def fine : List Nat := eval% b90List ",5yj73'9h7hs([g#t4N~$#-2(E'SW(*[yW}mb|A~%G:7Fo{wuUbs*,x$4O~eli'Q3nqo.>zFr06~+H=Xu8iI7F#C-<I~~~~"
+def wild : List Nat := eval% b90List "ux8ciEogGXaTrh~Y$C>eeC%m%.l/Z~V?(ao%C6x{jGs4~@lj}#.[uI#$720~*Ncl1mchPckU2h~W*78B_7}a|-`6~${='5W|,00w=~&SZItO%=M;~%^0+3ZVH"
 theorem allStages : (List.range 6).all s.test = true := by
   exact List.all_eq_true.mpr (fun i hi => h6.passed i (List.mem_range.mp hi))
 theorem paid : (List.range 9).map (gross (eligible (s.state 6)) 8) = fine := by

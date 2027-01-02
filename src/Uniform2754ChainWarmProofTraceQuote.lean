@@ -49,4 +49,38 @@ def fromList (xs : List Nat) : Row := fun i => xs.getD i 0
 def estimateRow (u b q n : Nat) : List Nat :=
   (List.range (n + 1)).map (estimate u b q n)
 
+def estimateFlat (u b q : Nat) : List Nat :=
+  (List.range (q + 1)).map fun n => estimate u b q (q - n) 0
+
+def estimateRows (u b q : Nat) : List (List Nat) :=
+  (List.range (q + 1)).map fun n => estimateRow u b q (q - n)
+
 end WarmCore.Proposal
+
+namespace WarmCore
+
+def rowSheet : List (List Nat) → Sheet
+  | [] => fun _ _ => 0
+  | row :: rows => put rows.length (Proposal.fromList row) (rowSheet rows)
+
+def rowsOK (f : Shape) (q : Nat) : List (List Nat) → Bool
+  | [] => true
+  | row :: rows => rowOK f q rows.length (Proposal.fromList row) && rowsOK f q rows
+
+theorem rowsLayer_aux (f : Shape) (q : Nat) :
+    ∀ (rows : List (List Nat)), rowsOK f q rows = true →
+      allBefore (fun n row => rowOK f q n row = true) rows.length (rowSheet rows)
+  | [], _ => nilOK _ _
+  | row :: rows, h => by
+    simp only [rowsOK, Bool.and_eq_true] at h
+    exact addOK h.1 (rowsLayer_aux f q rows h.2)
+
+theorem rowsLayer (f : Shape) (q : Nat) (rows : List (List Nat))
+    (hlen : rows.length = q + 1) (hok : rowsOK f q rows = true) :
+    layerOK f q (rowSheet rows) := by
+  unfold layerOK
+  rw [← hlen]
+  exact rowsLayer_aux f q rows hok
+
+#print axioms rowsLayer
+end WarmCore

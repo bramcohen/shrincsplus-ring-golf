@@ -4,7 +4,7 @@ set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 
-def fine := [64111009431288083890899008485725534849,8355678987272101784188328509987681937,255241007201745662544592648850571135,1572678976578730423680047537627742,4703318769530826547330186955214,8529653115348917899172871040,5634400250305434353052026,0,0,0,0,0,0,0,0]
+def fine : List Nat := eval% b90List "'g/Bc^Wtn*?m/xrIFr}J~Z`92|cRc=U;4J:NDykR~$c'@2SJW&WH^'Q]$v|2~xrG)%F,5YzA.,Brq/~9ox,g4nP3kkR)$EY~&eU}W:Fb4(_#R&j~6yN$t@AL2IH&[~~~~~~~~"
 def wild := wild6
 theorem allStages : (List.range 6).all s.test = true := by
   exact List.all_eq_true.mpr (fun i hi => h6.passed i (List.mem_range.mp hi))
