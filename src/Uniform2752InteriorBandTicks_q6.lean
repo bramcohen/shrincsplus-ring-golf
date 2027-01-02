@@ -1,3 +1,4 @@
+import Uniform2752InteriorBandTicksCodec
 import Uniform2752InteriorBandPlan
 import Uniform2752InteriorFoldTickDefs
 
@@ -13,58 +14,10 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 2400000
 
 namespace InteriorFold.Bands
+open TickCodec
+set_option Elab.async false
 
-@[irreducible] def bands_0_6 : List TickRow := [
-  (false, 0x6, 0x1, 0x10c60d01ed0619cf0c9c8, 0x4),
-  (false, 0x6, 0x2, 0x1c152a397f205129d63e9, 0x6),
-  (false, 0x6, 0x3, 0x30effa64996366e7142cd, 0xb),
-  (false, 0x6, 0x4, 0x24f66d1942905bab6e654, 0x8),
-  (false, 0x6, 0x5, 0x2ca25b8f858d3b8bb9019c8, 0x951),
-  (false, 0x6, 0x6, 0xfe75c649668d91a9e65c9cd, 0x351c),
-  (false, 0x6, 0x7, 0x1a78f2918f45949d22cd8878, 0x5867),
-  (false, 0x6, 0x8, 0x8f8dfe50512206fa4c1bdb5, 0x1df6),
-  (false, 0x6, 0x9, 0xa1529702f42591b7b6374ef, 0x21ac),
-  (false, 0x6, 0xa, 0xca14423c44004db612d6c24, 0x2a2d),
-  (false, 0x6, 0xb, 0x135e2937c5c2fe5ac25ee545, 0x40ad),
-  (false, 0x6, 0xc, 0x5eed799220daa056987d013, 0x13d0),
-  (false, 0x6, 0xd, 0x66411ba6501e12fef19e7ad, 0x1558),
-  (false, 0x6, 0xe, 0x8146f09edc38722376b88a1, 0x1afc),
-  (false, 0x6, 0xf, 0xc7545f76d40b773378af9d4, 0x299a),
-  (false, 0x6, 0x10, 0x477458d23254117878f0990, 0xeea),
-  (false, 0x6, 0x11, 0x4f468c4504a70aad87f5b5e, 0x108c),
-  (false, 0x6, 0x12, 0x6383d50f88b23cdc43b071e, 0x14c5),
-  (false, 0x6, 0x13, 0x975d15380e3d6105110149b, 0x1f98),
-  (false, 0x6, 0x14, 0x34a38150df5edef24c57053, 0xafd),
-  (false, 0x6, 0x15, 0x3884de73dda1ff669e50acf, 0xbcc),
-  (false, 0x6, 0x16, 0x4509bbb62a20f0ddb7b136a, 0xe69),
-  (false, 0x6, 0x17, 0x645ba8d8b569d7ef4225550, 0x14f3),
-  (false, 0x6, 0x18, 0x22b3d797eb86d1dc45c8dd9, 0x73f),
-  (false, 0x6, 0x19, 0x25bda0ac21f52a27c718991, 0x7e1),
-  (false, 0x6, 0x1a, 0x2babba2caa05291431a4bbb, 0x91e),
-  (false, 0x6, 0x1b, 0x3a50832c8dd6ab4d8e6f68c, 0xc2c),
-  (true, 0x6, 0x5, 0xdc605562445e03e4d3da54, 0x2e0),
-  (true, 0x6, 0x6, 0x4257e5b938cdb4048c65528, 0xdd9),
-  (true, 0x6, 0x7, 0x678657c9f5476486754998d, 0x159c),
-  (true, 0x6, 0x8, 0x28cb6fa10701b563b3c910a, 0x884),
-  (true, 0x6, 0x9, 0x2f5896e61112ec02b1ba5e29, 0x9e1b),
-  (true, 0x6, 0xa, 0x3e1fe44d06f18cccd06c9114, 0xcf74),
-  (true, 0x6, 0xb, 0x5a5dad48354c6b02c10f9e6b, 0x12dc3),
-  (true, 0x6, 0xc, 0x1df78761713c57a1f09585c6, 0x6412),
-  (true, 0x6, 0xd, 0x1e44b7566734e0dd5d6cf682, 0x6514),
-  (true, 0x6, 0xe, 0x1960f70c68ee0b79bca0c670, 0x54c0),
-  (true, 0x6, 0xf, 0x24f9bced67a62ae7f007cb72, 0x7b79),
-  (true, 0x6, 0x10, 0x107871a8a9058cfd8b956362, 0x3700),
-  (true, 0x6, 0x11, 0x10c82f998b989dd0764b30d3, 0x380b),
-  (true, 0x6, 0x12, 0x12aa6d62a7e29e3d4c54fe11, 0x3e55),
-  (true, 0x6, 0x13, 0x1b3f20eb1a650617c63e456d, 0x5afd),
-  (true, 0x6, 0x14, 0xbc0e975da2a81db7e737554, 0x2740),
-  (true, 0x6, 0x15, 0xbd807b3c951376a6c77aef2, 0x278d),
-  (true, 0x6, 0x16, 0xf579940b5ac42e633e17ff1, 0x333c),
-  (true, 0x6, 0x17, 0x163d47009ec5b319e0a9ae4b, 0x4a44),
-  (true, 0x6, 0x18, 0x9ad275bb0f6508482333086, 0x2050),
-  (true, 0x6, 0x19, 0x9b2d4eb017add80be3df1ed, 0x2063),
-  (true, 0x6, 0x1a, 0xc7cc2bc69d9f06ac2484f88, 0x29b3),
-  (true, 0x6, 0x1b, 0x11bf92a1ac5beecf1b85a110, 0x3b45)]
+@[irreducible] def bands_0_6 : List TickRow := eval% decTickRows "*R1'Os,W:u;y(U_<'*W1*R2UTUNm~H_MK)*]11+>@`x;j@GJ6,/*b1,t|2CN'jIiihJ+*h2E{sUsz8;5C]_<D>Q*n3%1^;RC`tiWKn{t[$b)*s3&X@GAC{Ox%z.=lB%lM*w3$79`Bj3T~KQNA;/z8*}3$DiTByN}BUdNuzQ$(k+&3$djpG]C;O#_6_j.$A|++3%[n2wHJ[?p~DSM3%&|+02m9AaH'pq*.Y4b=]D+52rn.>l~Xa/8s9=Cae+:3$+Eo_w~O[YB?IYxqi+@3$bbSV<7SY)1r4*k$@B+D2ZEea2vy%L1bV5ZNJ+I2aADgD=zVJYJM}NS)+N2pfQ?L&fa;L`w6N`*+S3$=4NPI?6:IYy7AQ~s+X2L()}0wzEgsg2IMC;+^2O#og&tcHUR`uG,EV+c2XT7|^XfO[PU8:{L~+h2qE9uQx4.vUos'T`Y+m2>Hb&lLs#9x:{Nb8[+r2@ei6)Hkr'rQnY7:I+w2E8u?,@W){`'p*M=y+|2PElnKh:Ph5;&h.F]Uh2.O?uuzPH/Py)*k+4Um2VOaJ4l.q7pv~3JKGUr2sk/1p'R+vA7f/GbNUw2C&w8$C;vJ}fPZZ<8U}3)HMY0D7f3#KTY`l'~fV&3+HGom,*T3_$E_g#)V+V+308:WT8ou0+1;.(~,TCV13''rZDN,_,|X#mq2&2_V63'+T#'w0xYIXXWMP&5RV;3&J~yd#7d(Z6X_pN%b)V@3(#5]Welh?pLBb(q&v7VE3%8T=HBVIY*'~Bao$gLVJ3%<A[9s6MN2;M)f,$jIVO3%S;o5'GbyMRYE5O$|?VT3&bgce;XltKIQ]Nv%snVY3$Y,Q&u5n3la/Zc}$9_V_3$Z6M*k@6<)2dWD2$:QVd3%)luLnAIhlVS#gI$[gVi3&#jlWx71|Ew{Ub(%C:Vn3$?nB57fVxR7$[+F$$wVs3$@*^Wi])``U%3Lf$%/Vx3$c&X#0{Yj2A'CkD$@[V}3%H+TcrH$+h8zPP#$sY"
 
 theorem weight_0_6 : W 0 6 = (0x1e85d22fa01b2ce30821627499262e56f17d19d40f274cedc398229fe7910b422349203e3c9 : ℚ) / 0x923f47dfc80000000000000000000000000000 := by
   unfold W weightW
@@ -83,61 +36,8 @@ theorem hT_0_6 : ∀ c ∈ cases selected 0 6,
 theorem sum_0_6 : ∑ c ∈ cases selected 0 6, tOf bands_0_6 c = 0x93f6c := by
   decide +kernel
 
-#print axioms hT_0_6
-#print axioms sum_0_6
 
-@[irreducible] def bands_1_6 : List TickRow := [
-  (false, 0x6, 0x1, 0x19c3f87a01bcb1abcd08bb, 0x1),
-  (false, 0x6, 0x2, 0x282c3a031d15f7263ee06e, 0x1),
-  (false, 0x6, 0x3, 0x4e00a7144378ecd0db2925, 0x2),
-  (false, 0x6, 0x4, 0x25003f2efeba0f4b967a0922, 0x7e),
-  (false, 0x6, 0x5, 0xc7b48259b7528f0a09402fbe, 0x2a4),
-  (false, 0x6, 0x6, 0x1136b588fd09fbaca12997ed4, 0x3a4),
-  (false, 0x6, 0x7, 0x1c06152138cd387e84f5aebc1, 0x5ed),
-  (false, 0x6, 0x8, 0x8ecf6cc454cbb17ebd8e372e, 0x1e4),
-  (false, 0x6, 0x9, 0xa1780bdac73073bc5ad0a4ea, 0x223),
-  (false, 0x6, 0xa, 0xcbe3c602636da07360e3020f, 0x2b2),
-  (false, 0x6, 0xb, 0x13b59e4b28a2ee0e7cfc09f29, 0x42b),
-  (false, 0x6, 0xc, 0x59b63a08ecc43b141ce0af5c, 0x130),
-  (false, 0x6, 0xd, 0x6155fd645b8480885e7b6998, 0x14a),
-  (false, 0x6, 0xe, 0x7abfbbdd5f1c749ae3cbb9a7, 0x1a0),
-  (false, 0x6, 0xf, 0xbdf0f0fd0f39999f9aab1e83, 0x283),
-  (false, 0x6, 0x10, 0x40094be2e85f231f07137141, 0xd9),
-  (false, 0x6, 0x11, 0x467ae269304c9856553b641e, 0xef),
-  (false, 0x6, 0x12, 0x5861cf0064f9da9a93acffa3, 0x12b),
-  (false, 0x6, 0x13, 0x8661a32c0295ec8022b9f093, 0x1c7),
-  (false, 0x6, 0x14, 0x2e5a2d7e1e9213198779acf8, 0x9d),
-  (false, 0x6, 0x15, 0x31bb03204ba7bb2220973966, 0xa9),
-  (false, 0x6, 0x16, 0x3cbd68ae4c8274dd2ab8ff4b, 0xce),
-  (false, 0x6, 0x17, 0x584beb915f71a1e5a9238929, 0x12b),
-  (false, 0x6, 0x18, 0x1e6b32ae1c718185caa7627b, 0x67),
-  (false, 0x6, 0x19, 0x2111dfe4c3721af57975d9b9, 0x70),
-  (false, 0x6, 0x1a, 0x264353e79f21073e6e1ae5be, 0x82),
-  (false, 0x6, 0x1b, 0x33175ab6dabd78cbfdbf23ff, 0xad),
-  (true, 0x6, 0x4, 0xc311d62e7b0fb14a3fde483, 0x2a),
-  (true, 0x6, 0x5, 0x2fd17ec9fac019b30364b26c, 0xa2),
-  (true, 0x6, 0x6, 0x4797bab527d39af4a9dbfc8f, 0xf3),
-  (true, 0x6, 0x7, 0x6d1bd6a4e5b3849b235946c2, 0x172),
-  (true, 0x6, 0x8, 0x281e8210cba9bae140299864, 0x88),
-  (true, 0x6, 0x9, 0x1c68d6970a2a7aa8c1362cb82, 0x602),
-  (true, 0x6, 0xa, 0x25baaaf89cd461a9b501c5de0, 0x7fa),
-  (true, 0x6, 0xb, 0x37480db095519ad939fedd281, 0xbb0),
-  (true, 0x6, 0xc, 0x1129d5fa60ffc137a3f79102b, 0x3a1),
-  (true, 0x6, 0xd, 0x1289be34ea6c26c0898b7f465, 0x3ec),
-  (true, 0x6, 0xe, 0x18d54c0fcc8f4cde21dfe1a05, 0x540),
-  (true, 0x6, 0xf, 0x244a34fa659df6efe2566d4f4, 0x7ad),
-  (true, 0x6, 0x10, 0xdcd19b6f1813aa79d9b22cb8, 0x2eb),
-  (true, 0x6, 0x11, 0xc4a85a3adfd9a1108b057b2f, 0x29a),
-  (true, 0x6, 0x12, 0x105523ff5c471ef89d118f176, 0x374),
-  (true, 0x6, 0x13, 0x17d5d73aec968898ab40af9c0, 0x50a),
-  (true, 0x6, 0x14, 0xa2b8b7f341e314f93031f75a, 0x227),
-  (true, 0x6, 0x15, 0xa47163bac9f7b8ca3fc5c817, 0x22d),
-  (true, 0x6, 0x16, 0xd57a92bbdf6c414e7929be9f, 0x2d3),
-  (true, 0x6, 0x17, 0x135773552358b737385c1f88b, 0x417),
-  (true, 0x6, 0x18, 0x86af4ca25a8e3bc73677c90c, 0x1c8),
-  (true, 0x6, 0x19, 0x87f9cf1826ffa1ea9e2421f6, 0x1cc),
-  (true, 0x6, 0x1a, 0xaf81309921f8e05d9ef26015, 0x252),
-  (true, 0x6, 0x1b, 0xf96eaae6f369b36755d148be, 0x34c)]
+@[irreducible] def bands_1_6 : List TickRow := eval% decTickRows "*R2$8=wqcZ#+g*)w|$*W2$v{4&F)~Oy%U6)$*]2&dthGd4gt`J?>Y%*c3(#QP&&rHB6LcPKq$H*h3?$Q{Sypwr?Yu<Rg*R*m3I;E:3e')da1IO+D.D*r3a`:z_VHRb)KWXjl4r*w37@kofi+GV`}X$zL(F*|39p{x8}nu5.<tIG4)*+%3?XMM%f(I>~Z/|}O*a+*3N`VDM<2#8A630&x/r+0300=mxGLnJ{HcZFD&F+5313.9@VzF0Qa*2&>&a+:34ZSi''P9eG3T$O9']+?3=c]bSYXP;T%H^P**1+D3+`adB)YJDj9:iHM%I+I3,T/bYm}|>AXTNgF%`+N3/{+a't{G=[TDdCf&A+S3642SG'bWk6]Cr^A((+X3)<DYHO4T$BG&waT$h+^3)fPNj0~>K<uG(>{$t+c3+7TOZ#)//puAQ)W%>+h3/z'|hIF/J@R>UuY&A+m3'.DemmjyERE;Bct$1+r3'N^iYRW/h3c<XO/$:+w3(3sIx_TriTg$lnu$L+|3)w(T?>mbFxEN}=z$xUb3$_Kk/kOn}j'u(:WNUh3)N7.|1eEzTRaI?_$mUm3,bazIwGf#ZUHhE=%dUr32iLs3Tw<)xQw&.w'.Uw3(JNHb+e]{3V6D&)$RU|3bPHLz~JnpIBv4.{5+V%3v`z=o#z:HH6yt0q:cV*4$A`<iuK(bT/UH9fGE:V03I1WY<ota9Z5N#0x.AV53L/Df|YITF|0k9$*/2V:3YhdY32VCoiiTB<A2yV?3sUVJ5SLfO?H2VdZ9pVD3AsX7eMkU8E3cnlc+?VI3>ZHTP0dXvWwJVqd*HVN3GCebop0chmG+<Yi,oVS3WY@+Qp`.gGJ#w>y2BVX3:$7U662Oc]L3cuN)/V^3::3nW(?}W>.JK{t)5Vc3@t7,TOw*_d&)x}&+&Vh3Mrv)67';KZ;w$'d/^Vm367qzxepaZu*;mB}()Vr36GWb_SF+Y]*v0Rg(.Vw3;gr5~ptz~|jP0=p)ZV|3Eg{kF6IaVK7s{J.,F"
 
 theorem weight_1_6 : W 1 6 = (0x3dd5be789d25d8c6b0a218e89339a578ee7e08d7adb06c8cb480908c74b791c5a773264d0b : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
   unfold W weightW
@@ -156,62 +56,8 @@ theorem hT_1_6 : ∀ c ∈ cases selected 1 6,
 theorem sum_1_6 : ∑ c ∈ cases selected 1 6, tOf bands_1_6 c = 0x7c89 := by
   decide +kernel
 
-#print axioms hT_1_6
-#print axioms sum_1_6
 
-@[irreducible] def bands_2_6 : List TickRow := [
-  (false, 0x6, 0x1, 0x302f29adda9ca53d53931de, 0x1),
-  (false, 0x6, 0x2, 0x5ef9942a6c62cac1a92c921, 0x1),
-  (false, 0x6, 0x3, 0x8860a6edc77f0324b335020dd, 0x4),
-  (false, 0x6, 0x4, 0xc9532a4b9d4d50092cb1bfdbc, 0x5),
-  (false, 0x6, 0x5, 0x1046220dc31116852859695a2b, 0x7),
-  (false, 0x6, 0x6, 0x160accfdf14a7528e726d7702a, 0x9),
-  (false, 0x6, 0x7, 0x23f814d180b2b36128af7c329f, 0xf),
-  (false, 0x6, 0x8, 0xadec729efc28edc8616cbdf4b, 0x5),
-  (false, 0x6, 0x9, 0xc2e69a2d03859695b9e4a97f1, 0x5),
-  (false, 0x6, 0xa, 0xf5a28cef100ad46426cc80c5e, 0x7),
-  (false, 0x6, 0xb, 0x17a9f6f41e68482627671a49cb, 0xa),
-  (false, 0x6, 0xc, 0x67d84cc9d213e7faa1ce91309, 0x3),
-  (false, 0x6, 0xd, 0x6f8494aac452129653a57508e, 0x3),
-  (false, 0x6, 0xe, 0x8cd49789d591015b1c372566e, 0x4),
-  (false, 0x6, 0xf, 0xd9ad613ec3fefb8dd877efe51, 0x6),
-  (false, 0x6, 0x10, 0x48d7388f125963f5e1b480cc8, 0x2),
-  (false, 0x6, 0x11, 0x500947d2b75725db15db1bf45, 0x2),
-  (false, 0x6, 0x12, 0x6453cf02662f12780949ac872, 0x3),
-  (false, 0x6, 0x13, 0x9882cca06c22436239df0a461, 0x4),
-  (false, 0x6, 0x14, 0x348cb78f0b9c1fb5ec809d76f, 0x2),
-  (false, 0x6, 0x15, 0x385b4b8662071c8b405f898ea, 0x2),
-  (false, 0x6, 0x16, 0x44d330b11b68aafceac2738ba, 0x2),
-  (false, 0x6, 0x17, 0x640abf18d9ffa4c287b7b93a9, 0x3),
-  (false, 0x6, 0x18, 0x227814a2a2837727f7f9cd813, 0x1),
-  (false, 0x6, 0x19, 0x257842a1623d115f6d400ba6c, 0x1),
-  (false, 0x6, 0x1a, 0x2b5a4be9921abd3b915b6ebb7, 0x2),
-  (false, 0x6, 0x1b, 0x39e2e0f35fc4dec4352e17011, 0x2),
-  (true, 0x6, 0x3, 0x263ef58f6699db75d89a99333, 0x1),
-  (true, 0x6, 0x4, 0x33c8e0b474bc3f47bdabfc0ab, 0x2),
-  (true, 0x6, 0x5, 0x3f5cb514307ee10fd048afd8d, 0x2),
-  (true, 0x6, 0x6, 0x5d1ebf7a1f7ebd70e44e0f593, 0x3),
-  (true, 0x6, 0x7, 0x8e3f3f3bdd0c0685af2c5547e, 0x4),
-  (true, 0x6, 0x8, 0x310e51eafe490b580cdb01440, 0x2),
-  (true, 0x6, 0x9, 0x2261b883a3560169a2a5e8cc6e, 0xe),
-  (true, 0x6, 0xa, 0x2d861811a684e007387473060c, 0x12),
-  (true, 0x6, 0xb, 0x4285b0783fb4482eccccb8eddc, 0x1b),
-  (true, 0x6, 0xc, 0x161caba58f27543dab9f7cd61f, 0x9),
-  (true, 0x6, 0xd, 0x16001f31083cf1f7dc47741e04, 0x9),
-  (true, 0x6, 0xe, 0x1d7c766758a43ffa6f9efa06c7, 0xc),
-  (true, 0x6, 0xf, 0x2972c7daf2029a80f4dff9faaf, 0x11),
-  (true, 0x6, 0x10, 0xd770cf36794e7640a39043500, 0x6),
-  (true, 0x6, 0x11, 0xe2ba210be9427035ae31410e8, 0x6),
-  (true, 0x6, 0x12, 0x12b5fa8c0f6e06c195741c7b75, 0x8),
-  (true, 0x6, 0x13, 0x1b4d15b3d6972b9c0306c1eee1, 0xb),
-  (true, 0x6, 0x14, 0xba1d6233edc8370c0f160ce08, 0x5),
-  (true, 0x6, 0x15, 0xbb7ce9b8caaaf91d7218f3571, 0x5),
-  (true, 0x6, 0x16, 0xf3112b03f35d9825c5137540b, 0x6),
-  (true, 0x6, 0x17, 0x16054ea1907be4a787a1236fcb, 0x9),
-  (true, 0x6, 0x18, 0x9940061d7d01fea10bbedadb8, 0x4),
-  (true, 0x6, 0x19, 0x9a61d46e0fbdac1f1a2475f58, 0x4),
-  (true, 0x6, 0x1a, 0xc718690e1052f8ed09dd00f14, 0x5),
-  (true, 0x6, 0x1b, 0x11af48d87d66430ff372c47a5d, 0x7)]
+@[irreducible] def bands_2_6 : List TickRow := eval% decTickRows "*R2Ha#B}/(;CqvxO0$*W2m<W,;KkPy]6_IK$*]4&=5LGo8lYUaEbTvp'*b4'pje$zP&_L>)0IS%(*g4);ZjgYWrbIoJ`2#?**l4+OEzV_Gn(o=hLF)Z,*q41pd&v8EJh,((l8Nh3*v4'4MfTVD$W^F:E+L7(*{4'bs:O5P_rJx^tq21(+$4(vbawf5izf,D5ec.*+)4,,Tk?5=9d>v7u`n(.+/4%Pjog1MT5f7Q>4)Q&+44%bFXrG)<Q()46,s2&+94&FovdkZeeIn_+#sg'+>4(93>7Cspvp*X$.rt)+C4$h`{<z&AND3pme*%%+H4$x9dnGxc^r6$_}%5%+M4%I2XY*#h@o[hsv)V&+R4&a.Dc<'N_,IdxAZ,'+W4$;h,278kf:G}G;39%+]4$C}f>E$hZD#Zpv6>%+b4$_|`@2%c6R@Ly:7y%+g4%HT}ix`880?xwK`3&+l3oZqfUtdBg[]lqup$+q3v,I7OEeL$AZ38:m$+v4$&pMLKQ@'F]q<zLW%+{4$G>djD1q1h[UKTKx%U]3wk[Uto0'ZlzA)Qv$Ub4$:+)aGGq;m;x6S7$%Ug4$S1M.1)fZKZUa?;`%Ul4%9VUR[k%OWa9/%Kr&Uq4&Iusz%B7)E{r'??i'Uv4$44PGJJD#7T@<Zm<%U{418fGp&4Q'FRmg1wZ2V$45RZOVd9a~og<dgse6V)4=Yp)[b(yKSTBF+xB?V/4+QlS1FaN)VYjP6vr,V44+Mxx`g%cVxh_}[ye,V94/C4C.3FPfs$]%@$10V>43zM[S@IAky)4cr@75VC4(4AXM>G/9O+?H3q@)VH4(Li;x+%%x[*^>?ua)VM4*6#I$:gKlfOO7,w9+VR4.QQ^R=Z1)0vb.VqE/VW4'Nq`hlLAw#(`Xfuy(V]4'Qo3${MF*yBc'q%r(Vb4(q/J[wEb0:1e#YmK)Vg4+N^(dCb.KZ+[B76O,Vl4&beD2$qYlhpva7W2'Vq4&e2u2,&pY;{vJT|%'Vv4'kzFZy.siD={g5c8(V{4)mM|z~V:8SK'Ib'^*"
 
 theorem weight_2_6 : W 2 6 = (0x72e0c01edf2653bf3148a21c4c8ee6ed087c474a408f1d81aa618fc44fbd5edfc4556aa77 : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
   unfold W weightW
@@ -230,8 +76,6 @@ theorem hT_2_6 : ∀ c ∈ cases selected 2 6,
 theorem sum_2_6 : ∑ c ∈ cases selected 2 6, tOf bands_2_6 c = 0x133 := by
   decide +kernel
 
-#print axioms hT_2_6
-#print axioms sum_2_6
 
 end InteriorFold.Bands
 end
