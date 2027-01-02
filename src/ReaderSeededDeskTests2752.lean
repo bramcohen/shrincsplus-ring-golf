@@ -20,7 +20,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain)
 open ReaderService ReaderService.VisibleDesk
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open scoped Classical
 
 noncomputable section

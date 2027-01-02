@@ -111,7 +111,7 @@ open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open CappedWriter (size)
 open ReaderService ReaderService.VisibleDesk
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open scoped Classical
 
 noncomputable section

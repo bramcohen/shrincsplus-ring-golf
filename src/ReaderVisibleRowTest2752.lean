@@ -14,7 +14,7 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (frame opening)
 open Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (actionTable2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Form live tapeAt)
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open ReaderService ReaderService.VisibleDesk ReaderService.MarkCapacity
 open scoped Classical
 

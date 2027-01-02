@@ -53,7 +53,7 @@ local notation "seven" => fun _ : Key => (7 : Fin 14)
 
 open _root_.Alias29.U2754.Images (RawTable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 
 local notation "xs" => fun z : LiveGrid => family (idx z)
 local notation "pre" => fun z : LiveGrid => seededPaidPrefix a Q input (idx z)
@@ -112,6 +112,65 @@ theorem live_seven_joint (test : sevenGridTest a Q input b₀ desks d f menu poi
     live_seven_pays a Q input b₀ desks d f menu point complete test,
     live_seven_marks a Q input b₀ desks d f menu point complete⟩
 
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind Run)
+
+def exactSevenSource : VisibleSource T.B := ⟨leafs,seven,chosen⟩
+
+def exactSevenProjection : TagLeafProjection T.B := projected leafs bids
+
+local notation "projection" => exactSevenProjection a Q input b₀ desks d f menu point complete
+local notation "source7" => exactSevenSource a Q input b₀ desks d f menu point complete
+
+theorem exact_seven_bids (k : Key) :
+    actualBids projection k = bids k ∧
+      (actualBids projection k).target = (source7).required k := ⟨rfl,rfl⟩
+
+theorem exact_seven_paths
+    (matched : deskMatchesGrid a Q input b₀ desks d f menu point complete)
+    (test : sevenGridTest a Q input b₀ desks d f menu point complete) :
+    letI := S.memberTab
+    VisibleOpening S.d (bank a Q) Q xs (source7).leaf ∧
+    (∀ b, Priced ((projection).desk b).quote) ∧
+    ∀ z : LiveGrid, let c := paidCopy S.d (bank a Q) Q (family (idx z))
+                    let p := (projection).desk c.tag
+                    let billTag := ((projection).leaf c.tag).paidTag programs a (Q - 2)
+                    let u := atomFor z
+                    let g := (family (idx z)).game
+                    c.Matches p ∧
+                      (∀ j ≤ Q - 6, Run (c.target p) c.tree Desk.labels j = c.path j) ∧
+                      fee z ≤ billTag.rateSum g u ∧ ((need) z → billTag.marked g u) ∧
+                      castQ (4*floorQ + (fee z + ind ((need) z))) ≤
+                        castQ (4*floorQ) + billTag.bill g u := by
+  intro inst
+  letI := S.memberTab
+  obtain ⟨fit,pays,marks⟩ := live_seven_joint a Q input b₀ desks d f menu point complete test
+  refine ⟨?_,ReaderLeaf.bid_priced leafs bids fit,?_⟩
+  · exact tag_opening S.d (bank a Q) Q xs (seededRecord a Q input) desks
+      (fun z => seededCopies_originalAlignment a Q input b₀ desks (idx z))
+      (fun z => seededCopies_observed a Q input b₀ desks d f menu (idx z))
+  · intro z c p billTag u g
+    have paths := projected_paths S.d (bank a Q) Q xs
+      (fun b => (seededRecord a Q input b).selector) leafs
+      ⟨fun _ => rfl,fun t => matched (idx t)⟩ bids z
+    exact ⟨paths.1,paths.2,pays z,marks z,billTag.charge_bill g u (marks z) (pays z)⟩
+
+theorem exact_seven_result
+    (matched : deskMatchesGrid a Q input b₀ desks d f menu point complete)
+    (test : sevenGridTest a Q input b₀ desks d f menu point complete) :
+    liveProjectionResult a Q input b₀ desks d f menu point complete := by
+  letI := S.memberTab
+  obtain ⟨opening,priced,paths⟩ :=
+    exact_seven_paths a Q input b₀ desks d f menu point complete matched test
+  obtain ⟨z⟩ := shared_grid_inhabited a Q input b₀ desks d f menu point complete
+  refine ⟨source7,projection,rfl,rfl,⟨z,(family (idx z)).member.property⟩,opening,?_,?_,priced,paths⟩
+  · exact fun _ => ⟨rfl,rfl,rfl,rfl,rfl,fun _ _ _ => rfl,fun _ _ => rfl⟩
+  · intro k
+    have fields := live_seven_full_price a Q input b₀ desks d f menu point complete k
+    exact ⟨live_seven_feasible a Q input b₀ desks d f menu point complete k,fields.1,fields.2.1⟩
+
+#print axioms exact_seven_bids
+#print axioms exact_seven_paths
+#print axioms exact_seven_result
 #print axioms live_seven_feasible
 #print axioms live_seven_full_price
 #print axioms live_seven_marks

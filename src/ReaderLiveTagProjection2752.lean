@@ -53,7 +53,7 @@ local notation "seven" => fun _ : Key => (7 : Fin 14)
 
 open _root_.Alias29.U2754.Images (RawTable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 
 local notation "xs" => fun z : LiveGrid => family (idx z)
 local notation "pre" => fun z : LiveGrid => seededPaidPrefix a Q input (idx z)

@@ -14,7 +14,7 @@ open _root_.Alias29.TableRun
 open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame opening)
 open Uniform2754.Compiler.Tape
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open ReaderService ReaderService.VisibleDesk
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Run Form live len_eq tapeAt)
 open scoped Classical

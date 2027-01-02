@@ -85,7 +85,7 @@ open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (opening)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
 open Uniform2754.Compiler.Tape
-open Channel Channel.Live
+open Uniform2754.Compiler.Channel Uniform2754.Compiler.Channel.Live
 open ReaderService ReaderService.VisibleDesk ReaderService.MarkCapacity
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Run live step_done)
 open scoped Classical
