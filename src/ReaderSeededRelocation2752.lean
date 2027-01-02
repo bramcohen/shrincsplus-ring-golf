@@ -6,6 +6,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_row)
@@ -17,12 +18,23 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (DCell Tp deepAt deepQ
 open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (U base form labels_eq labels_refillDeep labels_refillDeepSeed mask_deep_query operands proto
-    refillDeep refillDeep_off_deep refillDeepSeed relocateDeepQuery)
+  (U available available_congr_of_issued_salts base form grantHide grantHideEq labels_eq labels_refillDeep
+    labels_refillDeepSeed mask_deep_query msg_low operands ordinaryZeros proto refillDeep refillDeep_off_deep
+    refillDeepSeed relocateDeepQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count
+  (vectorAt)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count.Ordered
+  (observed)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
+  (EligiblePaid offerCarryOf)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+  (DirectData OwnerInputs jointOwnerStartAt orderedCache orderedTable ordinaryHash ordinaryVector pinnedOffers)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open DirectColumn (SeedWords)
 open scoped Classical
@@ -180,11 +192,68 @@ theorem member_refillDeepSeed (u : SeededMember a Q input) (l : Loc) (word : Bit
     member_realign_of_hash a Q input u S' moved preserved
   exact ⟨v, raw, coin, payload, tape, head, table, labels.trans (labels_refillDeepSeed x.1 H l word seed)⟩
 
+/-- The actual pinned ordered cache agrees on a pair of members related by quarter realignment. -/
+theorem pinnedCache_realign (d : DirectData (SeededMember a Q input))
+    (f : OwnerInputs (SeededMember a Q input)) (u v : SeededMember a Q input)
+    (raw : v.val.2.1.1 = u.val.2.1.1) (after : Tables (domain a Q)) :
+    letI := seededMemberTab a Q input
+    let S := (d.row u).seed
+    let S' := (d.row v).seed
+    (∀ q : ↥(domain a Q), deepAt (base S (ordinaryHash u)) q.val = none → after q = MemberTab.tab u q) →
+    MemberTab.tab v = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after →
+    orderedCache d (pinnedOffers input f) u = orderedCache d (pinnedOffers input f) v := by
+  intro inst S S' agree table
+  let H := ordinaryHash u
+  let H' := ordinaryHash v
+  have phys : H' = extend (domain a Q) ∅
+      (realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after) :=
+    congrArg (extend (domain a Q) ∅) table
+  have snapshots : orderedTable d (pinnedOffers input f) u = orderedTable d (pinnedOffers input f) v := by
+    funext p
+    change observed p (ordinaryZeros S H p) H (jointOwnerStartAt input p (offerCarryOf u.val.2.1.1 H p))
+        (∃ x : Paid, x.p = p ∧ EligiblePaid u.val.2.1.1 H x) =
+      observed p (ordinaryZeros S' H' p) H' (jointOwnerStartAt input p (offerCarryOf v.val.2.1.1 H' p))
+        (∃ x : Paid, x.p = p ∧ EligiblePaid v.val.2.1.1 H' x)
+    rw [phys, raw]
+    exact (orderedState_realign a Q input u.val.2.1.1 S S' (MemberTab.tab u) after agree p).1
+  have vectors : ordinaryVector d.row u = ordinaryVector d.row v := by
+    funext p
+    change vectorAt p (ordinaryZeros S H p) H = vectorAt p (ordinaryZeros S' H' p) H'
+    rw [phys]
+    exact (orderedState_realign a Q input u.val.2.1.1 S S' (MemberTab.tab u) after agree p).2
+  simp only [orderedCache, snapshots, vectors] <;> rfl
+
+/-- The ordinary grants and hidden-slot tests are unchanged on every common history. -/
+theorem ordinaryGrant_realign (u v : SeededMember a Q input) (S S' : SeedWords)
+    (after : Tables (domain a Q)) (profile : P → Fin 3) (cap : ℕ → ℕ) :
+    letI := seededMemberTab a Q input
+    (∀ q : ↥(domain a Q), deepAt (base S (ordinaryHash u)) q.val = none → after q = MemberTab.tab u q) →
+    MemberTab.tab v = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after →
+    available point2752 (ordinaryHash u) profile cap = available point2752 (ordinaryHash v) profile cap ∧
+      grantHide profile cap (ordinaryHash u) = grantHide profile cap (ordinaryHash v) := by
+  intro inst agree table
+  have physical (q : Query) (low : q.2.toNat % 256 ≠ 231) : ordinaryHash u q = ordinaryHash v q := by
+    change extend (domain a Q) ∅ (MemberTab.tab u) q = extend (domain a Q) ∅ (MemberTab.tab v) q
+    rw [table]
+    exact realignHash_eq_of_low a Q (MemberTab.tab u) after S S' agree q low
+  constructor
+  · funext es
+    apply available_congr_of_issued_salts
+    intro m sig _
+    apply physical
+    have low := msg_low m (_root_.Alias29.U2752.Signer.IssueWire.wire.salt sig)
+    exact fun bad => (by decide : 3 ≠ 231) (low.symm.trans bad)
+  · apply grantHideEq
+    intro r m
+    exact physical _ (fun bad => (by decide : 3 ≠ 231) ((msg_low m r).symm.trans bad))
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
 #print axioms member_realign
 #print axioms member_realign_of_hash
 #print axioms member_refillDeep
 #print axioms member_refillDeepSeed
+#print axioms pinnedCache_realign
+#print axioms ordinaryGrant_realign
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

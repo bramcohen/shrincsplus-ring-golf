@@ -4,12 +4,14 @@ import Uniform2752NonceAwayVector
 import ReaderPosteriorPaid2752
 import Uniform2752NonceOwnerStart
 import ReaderPaidOwnerWords2752
+import Uniform2752NonceCarryCongruence
 
 /-! The ordered owner reads agree with the canonical paid block. See ReaderJointCarrier2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
@@ -33,7 +35,8 @@ open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
 open _root_.Uniform2752.Reader.FocusedOwner (E focus)
 open _root_.Uniform2752.Reader.FocusedFoot (focusedFoot focused_replace)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
-open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase PaidOwnerWords)
+open _root_.Uniform2752.Reader.PaidCylinder
+  (PaidCell paidBase PaidOwnerWords paidOwnerHash paidOwnerWords_of_extension observed_eq_of_paid_words)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix movedClass rawRef sameMove unmove)
 open _root_.Uniform2752.Reader.PlaceLayers (cls idxL treesL)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
@@ -51,6 +54,9 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (allowed canonical checkedSome dependency focused focusedQuarter focusedSame lowAt observed publicAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate (Direct)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (Scheduled)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
+  (EligiblePaid eligiblePaid_iff_of_schedule offerCarryOf offerCarryOf_congr)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
   (jointOwnerStartAt jointOwnerStartAt_of_lt)
 open Short2755.Primary.RootGame.FitsCert (P)
@@ -347,6 +353,29 @@ theorem rowDecisions_realign (input : Input legacy2752.sizes .sign) (raw : RawTa
     focused_replace (posteriorPaidPolicy hb input) E x y same
   exact replacement.mask_eq
 
+theorem realignHash_eq_of_low (before after : Tables (domain a Q)) (S S' : SeedWords)
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base S (extend (domain a Q) ∅ before)) q.val = none → after q = before q)
+    (q : Query) (low : q.2.toNat % 256 ≠ 231) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' before after
+    extend (domain a Q) ∅ before q = extend (domain a Q) ∅ aligned q := by
+  intro aligned
+  let D := domain a Q
+  let H := extend D ∅ before
+  let G := extend D ∅ aligned
+  change H q = G q
+  by_cases inside : q ∈ D
+  · let d : ↥D := ⟨q, inside⟩
+    have offQuarter : ¬ ∃ r, isQuarter r ∧ ringQuery r = d.val := by
+      rintro ⟨r, _, eq⟩
+      change ringQuery r = q at eq
+      rw [← eq] at low
+      simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low <;> omega
+    have same := (realignAfterDeep_off_quarter D (quarter_book (bank a Q)) S S' before after d
+      offQuarter).trans (agree d (deep_off_of_low S H low))
+    simpa only [H, G, extend, dif_pos inside] using same.symm
+  · simp only [H, G, extend, dif_neg inside]
+
 /-- Realignment preserves all three inputs to the paid posterior. -/
 theorem posterior_inputs_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
     (before after : Tables (domain a Q)) (S S' : SeedWords)
@@ -356,21 +385,9 @@ theorem posterior_inputs_realign (input : Input legacy2752.sizes .sign) (raw : R
     rowDecisions a Q input raw before S = rowDecisions a Q input raw aligned S' ∧
       carryOfTop raw before = carryOfTop raw aligned ∧ observedWords a Q before = observedWords a Q aligned := by
   intro aligned
-  let D := domain a Q
-  let H := extend D ∅ before
-  let G := extend D ∅ aligned
-  have physical (q : Query) (low : q.2.toNat % 256 ≠ 231) : H q = G q := by
-    by_cases inside : q ∈ D
-    · let d : ↥D := ⟨q, inside⟩
-      have offQuarter : ¬ ∃ r, isQuarter r ∧ ringQuery r = d.val := by
-        rintro ⟨r, _, eq⟩
-        change ringQuery r = q at eq
-        rw [← eq] at low
-        simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low <;> omega
-      have same := (realignAfterDeep_off_quarter D (quarter_book (bank a Q)) S S' before after d
-        offQuarter).trans (agree d (deep_off_of_low S H low))
-      simpa only [H, G, extend, dif_pos inside] using same.symm
-    · simp only [H, G, extend, dif_neg inside]
+  let H := extend (domain a Q) ∅ before
+  let G := extend (domain a Q) ∅ aligned
+  have physical := realignHash_eq_of_low a Q before after S S' agree
   have upper := (key_eq_of_upper_reads raw H G (fun q kind => by
     apply physical q
     rcases (class_cell kind).2 with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega)).1
@@ -491,6 +508,46 @@ theorem normalizedSpliced_quarter_word (raw : RawTable) (h : Tables (domain a Q)
     extend (domain a Q) ∅ h e.val
   simpa [extend, d.property, e.property] using word.trans moved
 
+/-- The ordered observation uses the same paid words, start and upper-exit test on both tables. -/
+theorem orderedState_realign (input : Input legacy2752.sizes .sign) (raw : RawTable)
+    (S S' : SeedWords) (before after : Tables (domain a Q))
+    (agree : ∀ q : ↥(domain a Q),
+      deepAt (base S (extend (domain a Q) ∅ before)) q.val = none → after q = before q)
+    (p : P) :
+    let aligned := realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' before after
+    let H := extend (domain a Q) ∅ before
+    let H' := extend (domain a Q) ∅ aligned
+    (observed p (ordinaryZeros S H p) H (jointOwnerStartAt input p (offerCarryOf raw H p))
+        (∃ x : Paid, x.p = p ∧ EligiblePaid raw H x) =
+      observed p (ordinaryZeros S' H' p) H' (jointOwnerStartAt input p (offerCarryOf raw H' p))
+        (∃ x : Paid, x.p = p ∧ EligiblePaid raw H' x)) ∧
+      vectorAt p (ordinaryZeros S H p) H = vectorAt p (ordinaryZeros S' H' p) H' := by
+  intro aligned H H'
+  let Y := spliceMsg (normalizedShift a Q raw S before) (fun _ => 0)
+  have old : PaidOwnerWords p (ordinaryZeros S H p) H (paidOwnerHash p Y) :=
+    paidOwnerWords_of_extension Y
+      (normalizedSpliced_public_word a Q raw before S _)
+      (normalizedSpliced_low_word a Q raw before S _)
+      (normalizedSpliced_quarter_word a Q raw before S _ p)
+  have new : PaidOwnerWords p (ordinaryZeros S' H' p) H' (paidOwnerHash p Y) :=
+    paidOwnerWords_realign (bank a Q) S S' before after p _ agree old
+  have physical := realignHash_eq_of_low a Q before after S S' agree
+  have direct (q : Query) (h : Direct q) : H' q = H q := by
+    apply (physical q ?_).symm
+    rcases h.2.1 with low | low <;> omega
+  have schedule : Scheduled raw H H' := by
+    intro q _ k atClass
+    have someClass : (cls q).isSome = true := by simp [atClass]
+    have tag := ((actualUpper (fun _ => False)).parsed q someClass).2
+    apply (physical q ?_).symm
+    rcases tag with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega
+  have higher : (∃ x : Paid, x.p = p ∧ EligiblePaid raw H x) ↔
+      (∃ x : Paid, x.p = p ∧ EligiblePaid raw H' x) :=
+    exists_congr fun x => and_congr_right fun _ => eligiblePaid_iff_of_schedule schedule direct x
+  refine ⟨?_, old.vector.symm.trans new.vector⟩
+  rw [← offerCarryOf_congr schedule direct p, ← propext higher]
+  exact observed_eq_of_paid_words _ _ old new
+
 theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
     (p : P) (L : Width.Labels (width p) Alphabet) (x : Snapshot p)
@@ -558,6 +615,7 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 #print axioms paidOwnerWords_realign
 #print axioms normalizedShift_realign
 #print axioms rowDecisions_realign
+#print axioms realignHash_eq_of_low
 #print axioms posterior_inputs_realign
 #print axioms decoded_fiber_realign
 #print axioms normalizedShift_splice_on_row
@@ -570,6 +628,7 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
 #print axioms normalizedSpliced_public_word
 #print axioms normalizedSpliced_low_word
 #print axioms normalizedSpliced_quarter_word
+#print axioms orderedState_realign
 #print axioms normalizedShift_focused_owner_reads
 #print axioms normalizedShift_paid_owner_succeeds
 end
