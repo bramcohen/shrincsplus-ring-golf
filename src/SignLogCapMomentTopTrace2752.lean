@@ -18,7 +18,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 22000
 
-private theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
+theorem top_return_prefix {h : Hash} {cut : MachineState → Prop}
     {s t : MachineState} {n : Nat} {qs : List Query}
     (live : LivePath SignerLog.image h s t n)
     (pref : Prefix SignerLog.image h cut s t n)
@@ -101,7 +101,7 @@ theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
   have all := first.trans last
   rw [← Top.Mem.SignerHeap.calls_root h sk] at all
   have room := (Nat.add_le_add hd hn).trans walk_fuel
-  obtain ⟨p, q⟩ := returnPrefix all.live all.observed all.trace
+  obtain ⟨p, q⟩ := top_return_prefix all.live all.observed all.trace
   have stop : returnedPC t := out.pc
   have state := congrArg Prod.fst (p.finish (.inl stop) room)
   have queried := q.finish (Steps.refl t) stop room
