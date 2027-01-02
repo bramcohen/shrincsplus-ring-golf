@@ -55,6 +55,52 @@ theorem column_length_le {p : P} {t : Fin 6} (S : Finset (Rank p t))
     cases w <;> decide +kernel
   exact size.trans (cap (width p) t)
 
+/-- Replacing the chosen rank by an allowed label preserves distinctness and the exclusion set. -/
+theorem column_update_excluded {p : P} {t : Fin 6} (S : Finset (Rank p t))
+    (v : Rank p t → Alphabet) (i : Rank p t) (hi : i ∈ S) (w : Alphabet)
+    (nodup : (column S v).Nodup)
+    (allowed : wireLabel w ∉ (column S v).toFinset.erase (wireLabel (v i))) :
+    (column S (Function.update v i w)).Nodup ∧
+      (column S (Function.update v i w)).toFinset.erase (wireLabel w) =
+        (column S v).toFinset.erase (wireLabel (v i)) := by
+  have memcol (f : Rank p t → Alphabet) (a : Lab) :
+      a ∈ (column S f).toFinset ↔ ∃ j ∈ S, wireLabel (f j) = a := by
+    simp only [List.mem_toFinset, column, List.mem_map, Finset.mem_sort]
+  have injective {j k : Rank p t} (hj : j ∈ S) (hk : k ∈ S)
+      (eq : wireLabel (v j) = wireLabel (v k)) : j = k := by
+    unfold column at nodup
+    exact List.inj_on_of_nodup_map nodup ((Finset.mem_sort _).mpr hj) ((Finset.mem_sort _).mpr hk) eq
+  have other {j : Rank p t} (hj : j ∈ S) (ji : j ≠ i) :
+      wireLabel (v j) ∈ (column S v).toFinset.erase (wireLabel (v i)) :=
+    Finset.mem_erase.mpr ⟨fun eq => ji (injective hj hi eq), (memcol v _).mpr ⟨j, hj, rfl⟩⟩
+  constructor
+  · unfold column
+    refine (List.nodup_map_iff_inj_on (S.sort_nodup (· ≤ ·))).mpr ?_
+    intro j hj k hk eq
+    have hjS := (Finset.mem_sort _).mp hj
+    have hkS := (Finset.mem_sort _).mp hk
+    by_cases ji : j = i <;> by_cases ki : k = i
+    · exact ji.trans ki.symm
+    · rw [ji, Function.update_self, Function.update_of_ne ki] at eq
+      exact (allowed (eq.symm ▸ other hkS ki)).elim
+    · rw [ki, Function.update_of_ne ji, Function.update_self] at eq
+      exact (allowed (eq ▸ other hjS ji)).elim
+    · rw [Function.update_of_ne ji, Function.update_of_ne ki] at eq
+      exact injective hjS hkS eq
+  · ext a
+    simp only [Finset.mem_erase, memcol]
+    constructor
+    · rintro ⟨different, j, hj, eq⟩
+      have ji : j ≠ i := by
+        rintro rfl
+        exact different (by simpa only [Function.update_self] using eq.symm)
+      rw [Function.update_of_ne ji] at eq
+      exact ⟨fun chosen => ji (injective hj hi (eq.trans chosen)), j, hj, eq⟩
+    · rintro ⟨different, j, hj, eq⟩
+      have ji : j ≠ i := fun same => different (eq.symm.trans (congrArg (wireLabel ∘ v) same))
+      refine ⟨fun e => allowed (eq.trans e ▸ other hj ji), j, hj, ?_⟩
+      simpa only [Function.update_of_ne ji] using eq
+
 theorem columnEq {p : P} {t : Fin 6} {S T : Finset (Rank p t)}
     {v w : Rank p t → Alphabet} (same : S = T)
     (eq : ∀ i ∈ S, v i = w i) : column S v = column T w := by
@@ -168,6 +214,7 @@ end Ordered
 
 #print axioms columnIndex
 #print axioms column_length_le
+#print axioms column_update_excluded
 #print axioms columnEq
 #print axioms columnRanks
 end
