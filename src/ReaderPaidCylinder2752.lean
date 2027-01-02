@@ -502,7 +502,7 @@ theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
     ⟨h₁,a₁,G₁,qs₁,st₁,run₁,cov₁,record₁⟩ ⟨h₂,a₂,G₂,qs₂,st₂,run₂,cov₂,record₂⟩ compat
   exact ⟨records,showsOpp_unique won₁ won₂ opp₁ opp₂⟩
 
-private theorem picked_zero_pair {l : Layer} {p : Place} {z : MachineState}
+theorem picked_zero_pair {l : Layer} {p : Place} {z : MachineState}
     {a b : Lower.Pairs} (pickA : Picked p l a z) (pickB : Picked p l b z) :
     a 0 = b 0 := by
   have top : a (Lower.depth (lower l) (row p l)) = b (Lower.depth (lower l) (row p l)) :=
@@ -600,10 +600,12 @@ theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
     (v : PaidCell D p l → Ans) (all : fullBlock v x.h) :
     ∃ r b, paidHit (D := D) p l t c r b ∧ Cylinders.matchesBlock r v ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
-        ∃ (z : MachineState) (pairs : Lower.Pairs) (k : ℕ),
+        ∃ (z : MachineState) (pairs : Lower.Pairs) (k kEntry : ℕ),
           let ptr := Lower.chosen (lower l) i.val 0 pairs
           let value := BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
-          Prefix image x.h (stop l) u z k ∧ Picked x.p l pairs z ∧
+          Prefix image x.h (stop l) u z k ∧ Prefix image x.h (stop l) o z kEntry ∧
+            z.pc = resultPC l ∧ z.getReg .x10 = 1 ∧
+            Attached.Inputs l (row x.p l) (cursor x.p l) pairs z ∧ Picked x.p l pairs z ∧
             PaidTerminalNode p l t c r b i value ∧
             readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -659,7 +661,8 @@ theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
       · cases hval
     · intro i hi
       obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
-      have physicalPrefix := ((preEntry.trans preBuild).trans preSetup).trans preRun
+      have entryPrefix := (preBuild.trans preSetup).trans preRun
+      have physicalPrefix := preEntry.trans entryPrefix
       let ptr := Lower.chosen (lower l) i.val 0 pairs
       let value := BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
       have won : Won l (taggedInputs (layerNumber l) p t) G z := run.result.1
@@ -677,12 +680,13 @@ theorem paid_covers_with_tip {D : Finset Query} (hb : Bank.book ⊆ D)
         refine ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows, tipPairs, tipPick, ?_⟩
         change BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8))) = _
         rw [ptrEq]
-      refine ⟨z, pairs, kPre + kBuild + jSetup + kRun, physicalPrefix, pick, terminal, ?_⟩
+      refine ⟨z, pairs, kPre + (kBuild + jSetup + kRun), kBuild + jSetup + kRun,
+        physicalPrefix, entryPrefix, run.result.1.pc, run.result.1.one, args, pick, terminal, ?_⟩
       obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
         SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
-      have full : TreePath x.h l u zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
+      have full : TreePath x.h l u zEnd (kPre + (kBuild + jSetup + kRun) + jCut) :=
         ⟨physicalPrefix.trans treeCut.path, treeCut.pc⟩
-      have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
+      have hroom : kPre + (kBuild + jSetup + kRun) + jCut ≤ CYCLE_LIMIT := by
         have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
         unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
         omega
@@ -708,7 +712,7 @@ theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
     paid_covers_with_tip hb p l t c launch entry same carry tag hit v all
   refine ⟨r, b, accepted, matched, ?_⟩
   intro i hi
-  obtain ⟨_, _, _, _, _, _, target⟩ := covered i hi
+  obtain ⟨_, _, _, _, _, _, _, _, _, _, _, target⟩ := covered i hi
   exact target
 
 /-! ### 5. Unified `Calls D` (`paidFocusedCalls`) and unconditional `Reader.{ft, fs, fb, fo}` -/

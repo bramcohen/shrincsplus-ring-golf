@@ -6,7 +6,8 @@ import SignLogRetainedSuccess2752
 The result tag includes the final heap so both model runs can use it. -/
 namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Attached (Layer resultPC)
+open Signer.Scan
+open Signer.Scan.Attached (Layer lower resultPC)
 open Signer.Scan.Attached.Route (Picked)
 open Signer.Scan.Attached.Route.LowerCall (parent link Again Preserved slots)
 open Signer.Scan.Stores.UpperOffer (Snapshot query)
