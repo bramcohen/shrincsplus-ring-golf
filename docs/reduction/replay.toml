@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3SuffixBillRepair2752]
+note = "Carbon3SuffixBillRepair2752.md"
+lines = [
+  "action-table-14-ok row7-cap 322638096043556469568787138910193975296 usable-tag 54/54 ablations 585 270 756",
+  "r6kind-unframed-arms 6/6 bare-upshape-ce 1 suffix-traces 4096/4096 PASS",
+]
