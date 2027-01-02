@@ -43,7 +43,7 @@ set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
 
 namespace LiveFees
-open Uniform2754.Compiler.Tape.ReaderService.Account (hiddenRequest miss_position)
+open Uniform2754.Compiler.Tape.ReaderService.Account (hiddenRequest hiddenRequest_hit miss_position)
 open Uniform2754.Compiler.Tape.ReaderService.SitePlan (deepPrice)
 
 def deepInputKind (location : Loc) : LiveKind :=
@@ -204,6 +204,77 @@ theorem not_first_of_star (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q 
   rw [hsnap] at hf
   exact not_form_starQuery B GD ω hf.1
 
+private theorem opportunity_of_first (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (first : First (states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩)) :
+    opportunityKind B GD ω i = some .seed := by
+  unfold opportunityKind
+  rw [dif_pos hi]
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some (Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i) := rfl
+  rw [snap] at first ⊢
+  generalize Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i = z at first ⊢
+  obtain ⟨⟨action, es⟩, rel⟩ := z
+  cases action with
+  | done _ => exact False.elim first
+  | sign _ _ => exact False.elim first
+  | ask q _ =>
+      change Form q ∧ cached q es = none at first
+      have ordinary : q ≠ starQuery := fun eq => not_form_starQuery B GD ω (eq ▸ first.1)
+      simp [ordinary, unframed first.1, first.1, first.2]
+
+private theorem opportunity_of_star (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (star : Star (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i) :
+    opportunityKind B GD ω i = some .suffix := by
+  obtain ⟨es, k, rel, run⟩ := star
+  unfold opportunityKind
+  rw [dif_pos hi]
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some ((Raw.ask starQuery k, es), rel) := congrArg some run
+  rw [snap] <;> simp
+
+theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none)
+    (hit : HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i) :
+    opportunityKind B GD ω i = some .middle := by
+  obtain ⟨q, k, es, rel, r, run, fresh, decoded, middle⟩ := hit
+  have enc := (GD.M ω).dec_enc q r decoded
+  have shape : Shape q := by rw [enc]; exact ring_shape r
+  obtain ⟨no_deep, no_form⟩ := shape_disj (GD.Δ ω) shape
+  have byte : q.2.toNat % 256 = 231 := by
+    rw [enc]
+    simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low]
+  have ordinary : q ≠ starQuery := by
+    intro eq
+    rw [eq, padQ_low] at byte
+    omega
+  have plain : frame q = none := by
+    apply Alias29.Shortage.Replay.plain
+    rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536), byte]
+    decide
+  have no_quarter := (separate q).resolve_right (by simp [decoded])
+  obtain ⟨j, request⟩ := hiddenRequest_hit (GD.M ω) (GD.hid ω) es r middle
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some ((Raw.ask q k, es), rel) := congrArg some run
+  unfold opportunityKind
+  rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, no_quarter, decoded, request]
+
+theorem installed_quarter_middle_separate {J Z : Type} [Fintype Z] [DecidableEq J]
+    {F : J → Failures} {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+    [MemberTab (Member F T a D R) D]
+    (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
+    (ω : {w : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable w})
+    (q : Query) :
+    let GD := WalkGates.installedGridData rows Q sites back
+    (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none := by
+  let t := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) t
+  let h := _root_.Alias29.Contest.extend D ∅ (MemberTab.tab t)
+  change (r.menu.Q r.seed h).decode q = none ∨ (r.menu.M h).decode q = none
+  exact Physical.separate r.menu.active (r.menu.Q r.seed h) r.menu.visits.dummy
+    (r.menu.visits.raw r.menu.active) q
+
 def installedD0 (ω : Ω) (_a' _s' : Half) : ℚ :=
   if hu : B.usable ω then
     ind (∃ i < Q - 6, HitDQ (GD.Δ ⟨ω, hu⟩) (B.labels ⟨ω, hu⟩) (B.tree ⟨ω, hu⟩)
@@ -283,6 +354,36 @@ theorem r6_star_le (hΔ : GD.Δ = B.layer) (ω : {ω : Ω // B.usable ω}) (a' s
     rw [if_neg (fun h => hs h.2)]
     split_ifs <;> norm_num
 
+theorem opportunity_hJ (ω : {ω : Ω // B.usable ω}) :
+    (J (states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6)) : ℚ) ≤
+      liveJ (opportunityKind B GD ω) (Q - 6) := by
+  have seed := installed_hJ B GD ω
+  unfold installedJx at seed
+  rw [dif_pos ω.2] at seed
+  refine seed.trans ?_
+  unfold liveJ kindCount
+  refine sum_le_sum fun i mem => ind_le_one_of _ _ ?_
+  intro at_seed
+  have hi := mem_range.mp mem
+  unfold r6Kind at at_seed
+  rw [dif_pos hi] at at_seed
+  dsimp only at at_seed
+  apply opportunity_of_first B GD ω hi
+  split_ifs at at_seed <;> first | assumption | contradiction
+
+theorem opportunity_star_le (hΔ : GD.Δ = B.layer) (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
+    drawStars B ω.1 a' s' ≤ liveStar (opportunityKind B GD ω) (Q - 6) := by
+  refine (r6_star_le B GD hΔ ω a' s').trans ?_
+  unfold liveStar kindCount
+  refine sum_le_sum fun i mem => ind_le_one_of _ _ ?_
+  intro at_star
+  have hi := mem_range.mp mem
+  unfold r6Kind at at_star
+  rw [dif_pos hi] at at_star
+  dsimp only at at_star
+  apply opportunity_of_star B GD ω hi
+  split_ifs at at_star <;> first | assumption | contradiction
+
 theorem installed_hD0 (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
     ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
       (GD.Q ω) (GD.zavail ω) i) ≤ installedD0 B GD ω.1 a' s' := by
@@ -300,6 +401,21 @@ theorem installed_hM (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
   rw [hM, hH, ← hΔ]
   exact ind_hitMid_le_middleCount (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
     (GD.M ω) (GD.hid ω)
+
+theorem installedM_le_opportunityZ (hΔ : GD.Δ = B.layer) (hgate : GD.gate Tf = B.gate)
+    (ω : {ω : Ω // B.usable ω}) (a' s' : Half)
+    (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none) :
+    installedM B ω.1 a' s' ≤ liveZ (opportunityKind B GD ω) (Q - 6) := by
+  unfold installedM drawMids middleCount liveZ kindCount
+  rw [dif_pos ω.2, Fin.sum_univ_eq_sum_range]
+  have hM : (B.gate ω a' s').M = GD.M ω := by rw [← hgate]; rfl
+  have hide : (B.gate ω a' s').hid = GD.hid ω := by rw [← hgate]; rfl
+  rw [hM, hide, ← hΔ]
+  refine sum_le_sum fun i mem => ind_le_one_of _ _ ?_
+  rintro ⟨_, middle⟩
+  apply opportunity_of_middle B GD ω (mem_range.mp mem) separate
+  exact (hitMid_iff_mid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+    (GD.M ω) (GD.hid ω) i).mpr middle
 
 theorem installed_hA (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
     ind (∃ i < Q - 6, HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
@@ -473,12 +589,19 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_eligible_ask
 #print axioms opportunity_budget
 #print axioms opportunity_rowFee_le
+#print axioms opportunity_of_first
+#print axioms opportunity_of_star
+#print axioms opportunity_of_middle
+#print axioms installed_quarter_middle_separate
+#print axioms opportunity_hJ
+#print axioms opportunity_star_le
 #print axioms not_form_starQuery
 #print axioms not_first_of_star
 #print axioms installed_hJ
 #print axioms r6_star_le
 #print axioms installed_hD0
 #print axioms installed_hM
+#print axioms installedM_le_opportunityZ
 #print axioms installed_hA
 #print axioms installed_d0
 #print axioms installed_m0
