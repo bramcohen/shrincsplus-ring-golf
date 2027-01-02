@@ -31,6 +31,30 @@ quarter opportunity class. `UnaryPre` implies equality of
 `some (j,r.x)` when the common hidden test holds and `none` otherwise.
 Neither conclusion requires equality of the counted labels.
 
+The intended Lean interfaces, using W2's `QData.request` and
+`hiddenRequest`, are:
+
+```lean
+theorem quarter_request_congr {sz : Sizes}
+    (A B : QData) (va vb : History sz → Loc → Bool)
+    (ea eb : History sz) (r : Ring)
+    (zeros : A.zeros r = B.zeros r)
+    (left : va ea (A.zeros r).1 = vb eb (B.zeros r).1)
+    (right : va ea (A.zeros r).2 = vb eb (B.zeros r).2) :
+    A.request va ea r = B.request vb eb r
+
+theorem unary_hiddenRequest_congr {sz : Sizes} {V : Type}
+    (A B : MData V) (ha hb : History sz → V → Prop)
+    (ea eb : History sz) (r : Ring)
+    (ka : A.kind r = .unary) (kb : B.kind r = .unary)
+    (sel : A.selU r = B.selU r)
+    (hidden : ∀ j, A.selU r = some j → (ha ea j ↔ hb eb j)) :
+    hiddenRequest A ha ea r = hiddenRequest B hb eb r
+```
+
+Both are pointwise algebraic statements. The actual installed replacement
+theorem must supply their hypotheses; they are not those replacement theorems.
+
 *Proof.* Unfold `QData.request`. If the left bit is false, both requests are
 `some (l₀,r.x)`; otherwise the right bit selects either `some (l₁,r.y)` or
 `none` identically. For unary middle, unfold `selected` and then
