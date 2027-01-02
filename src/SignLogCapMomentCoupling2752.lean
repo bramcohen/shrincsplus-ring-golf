@@ -462,6 +462,253 @@ def stageChildWidths : Shape → Bool
 theorem installed_stage_child_widths (l : Layer) : stageChildWidths (lowerStageShape l) = true := by
   cases l <;> decide +kernel
 
+/-- The installed-style frame and rank of an output word in a shape. -/
+def treeSiteFrameRank : (frame : ℕ) → (sh : Shape) → TreeSite sh → ℕ × ℕ
+  | _, .leaf _, site => site.elim
+  | frame, .join _ _ _ _ _, .inl (.inl k) => (2 * frame, k.val)
+  | frame, .join _ _ _ _ _, .inl (.inr k) => (2 * frame + 1, k.val)
+  | frame, .join _ _ _ l _, .inr (.inl site) => treeSiteFrameRank (2 * frame) l site
+  | frame, .join _ _ _ _ r, .inr (.inr site) => treeSiteFrameRank (2 * frame + 1) r site
+
+private theorem shape_heap_rows_frame_ge :
+    ∀ (sh : Shape) (frame : ℕ) (row : ℕ × ℕ × ℕ), row ∈ shapeHeapRows frame sh → frame ≤ row.1
+  | .leaf width, frame, row, present => by
+    have eq : row = (frame, 0, width) := List.mem_singleton.mp present
+    rw [eq] <;> exact le_rfl
+  | .join m _ cap l r, frame, row, present => by
+    change row ∈ (frame, m, if frame = 1 then 0 else cap) ::
+      (shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r) at present
+    rcases List.mem_cons.mp present with eq | below
+    · rw [eq] <;> exact le_rfl
+    · rcases List.mem_append.mp below with left | right
+      · exact (show frame ≤ 2 * frame by omega).trans
+          (shape_heap_rows_frame_ge l (2 * frame) row left)
+      · exact (show frame ≤ 2 * frame + 1 by omega).trans
+          (shape_heap_rows_frame_ge r (2 * frame + 1) row right)
+
+private theorem shape_heap_row_at_root (sh : Shape) {frame : ℕ} (nonroot : 1 < frame) :
+    ∃ m, (frame, m, sh.out) ∈ shapeHeapRows frame sh := by
+  cases sh with
+  | leaf width => exact ⟨0, by simp [shapeHeapRows, Shape.out]⟩
+  | join m n cap l r =>
+    exact ⟨m, by simp [shapeHeapRows, Shape.out, show frame ≠ 1 by omega]⟩
+
+private theorem shape_heap_root_row_cap (sh : Shape) {frame m cap : ℕ} (nonroot : 1 < frame)
+    (present : (frame, m, cap) ∈ shapeHeapRows frame sh) : cap = sh.out := by
+  cases sh with
+  | leaf width =>
+    have eq : (frame, m, cap) = (frame, 0, width) := List.mem_singleton.mp present
+    exact congrArg (fun row : ℕ × ℕ × ℕ => row.2.2) eq
+  | join modulus n out l r =>
+    change (frame, m, cap) ∈ (frame, modulus, if frame = 1 then 0 else out) ::
+      (shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r) at present
+    rcases List.mem_cons.mp present with eq | below
+    · simpa [Shape.out, show frame ≠ 1 by omega] using
+        congrArg (fun row : ℕ × ℕ × ℕ => row.2.2) eq
+    · rcases List.mem_append.mp below with left | right
+      · have bound := shape_heap_rows_frame_ge l (2 * frame) (frame, m, cap) left
+        change 2 * frame ≤ frame at bound
+        omega
+      · have bound := shape_heap_rows_frame_ge r (2 * frame + 1) (frame, m, cap) right
+        change 2 * frame + 1 ≤ frame at bound
+        omega
+
+private theorem child_widths_of_join {m n cap : ℕ} {l r : Shape}
+    (valid : stageChildWidths (.join m n cap l r) = true) :
+    l.out = n ∧ r.out = n ∧ stageChildWidths l = true ∧ stageChildWidths r = true := by
+  simpa only [stageChildWidths, Bool.and_eq_true, beq_iff_eq, and_assoc] using valid
+
+theorem treeSiteFrameRank_row :
+    ∀ (sh : Shape) (frame : ℕ) (site : TreeSite sh), 1 ≤ frame →
+      stageChildWidths sh = true →
+      let pair := treeSiteFrameRank frame sh site
+      frame < pair.1 ∧ ∃ m cap, (pair.1, m, cap) ∈ shapeHeapRows frame sh ∧ pair.2 < cap
+  | .leaf _, _, site, _, _ => site.elim
+  | .join m n cap l r, frame, site, positive, valid => by
+    obtain ⟨leftWidth, rightWidth, leftValid, rightValid⟩ := child_widths_of_join valid
+    rcases site with (k | k) | below | below
+    · obtain ⟨tag, row⟩ := shape_heap_row_at_root l (show 1 < 2 * frame by omega)
+      exact ⟨show frame < 2 * frame by omega, tag, l.out,
+        List.mem_cons_of_mem _ (List.mem_append_left _ row),
+        by simpa only [leftWidth] using k.isLt⟩
+    · obtain ⟨tag, row⟩ := shape_heap_row_at_root r (show 1 < 2 * frame + 1 by omega)
+      exact ⟨show frame < 2 * frame + 1 by omega, tag, r.out,
+        List.mem_cons_of_mem _ (List.mem_append_right _ row),
+        by simpa only [rightWidth] using k.isLt⟩
+    · obtain ⟨strict, tag, width, row, fits⟩ :=
+        treeSiteFrameRank_row l (2 * frame) below (by omega) leftValid
+      exact ⟨(show frame ≤ 2 * frame by omega).trans_lt strict, tag, width,
+        List.mem_cons_of_mem _ (List.mem_append_left _ row), fits⟩
+    · obtain ⟨strict, tag, width, row, fits⟩ :=
+        treeSiteFrameRank_row r (2 * frame + 1) below (by omega) rightValid
+      exact ⟨(show frame ≤ 2 * frame + 1 by omega).trans_lt strict, tag, width,
+        List.mem_cons_of_mem _ (List.mem_append_right _ row), fits⟩
+
+theorem treeSiteFrameRank_exists (sh : Shape) (frame : ℕ) (positive : 1 ≤ frame)
+    (valid : stageChildWidths sh = true) {j m cap k : ℕ} (below : frame < j)
+    (row : (j, m, cap) ∈ shapeHeapRows frame sh) (fits : k < cap) :
+    ∃ site, treeSiteFrameRank frame sh site = (j, k) := by
+  induction sh generalizing frame with
+  | leaf width =>
+    have eq : (j, m, cap) = (frame, 0, width) := List.mem_singleton.mp row
+    exact absurd (congrArg Prod.fst eq) (ne_of_gt below)
+  | join tag width out l r ihL ihR =>
+    obtain ⟨leftWidth, rightWidth, leftValid, rightValid⟩ := child_widths_of_join valid
+    change (j, m, cap) ∈ (frame, tag, if frame = 1 then 0 else out) ::
+      (shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r) at row
+    rcases List.mem_cons.mp row with eq | descendants
+    · exact absurd (congrArg Prod.fst eq) (ne_of_gt below)
+    rcases List.mem_append.mp descendants with left | right
+    · by_cases atChild : j = 2 * frame
+      · subst j
+        have own := shape_heap_root_row_cap l (by omega : 1 < 2 * frame) left
+        exact ⟨Sum.inl (Sum.inl ⟨k, by simpa only [own, leftWidth] using fits⟩), rfl⟩
+      · have ge := shape_heap_rows_frame_ge l (2 * frame) (j, m, cap) left
+        change 2 * frame ≤ j at ge
+        obtain ⟨site, eq⟩ : ∃ site, treeSiteFrameRank (2 * frame) l site = (j, k) := by
+          apply ihL (2 * frame) (by omega) leftValid (by omega) left <;> assumption
+        exact ⟨Sum.inr (Sum.inl site), eq⟩
+    · by_cases atChild : j = 2 * frame + 1
+      · subst j
+        have own := shape_heap_root_row_cap r (by omega : 1 < 2 * frame + 1) right
+        exact ⟨Sum.inl (Sum.inr ⟨k, by simpa only [own, rightWidth] using fits⟩), rfl⟩
+      · have ge := shape_heap_rows_frame_ge r (2 * frame + 1) (j, m, cap) right
+        change 2 * frame + 1 ≤ j at ge
+        obtain ⟨site, eq⟩ : ∃ site, treeSiteFrameRank (2 * frame + 1) r site = (j, k) := by
+          apply ihR (2 * frame + 1) (by omega) rightValid (by omega) right <;> assumption
+        exact ⟨Sum.inr (Sum.inr site), eq⟩
+
+/-- Every installed nonroot output frame rank is represented by a price-tree site. -/
+theorem installed_treeSiteFrameRank_exists (l : Layer) {j k : ℕ}
+    (nonroot : 2 ≤ j) (frame : j < count l) (rank : k < LogHeap.capacity l j) :
+    ∃ site, treeSiteFrameRank 1 (lowerStageShape l) site = (j, k) := by
+  have member : j ∈ List.range' 1 (count l - 1) := List.mem_range'_1.mpr ⟨by omega, by omega⟩
+  have row : (j, LogHeap.modulus l j, LogHeap.capacity l j) ∈ installedHeapRows l :=
+    List.mem_map.mpr ⟨j, member, rfl⟩
+  exact treeSiteFrameRank_exists (lowerStageShape l) 1 le_rfl (installed_stage_child_widths l)
+    (by omega) ((installed_stage_shape_rows_perm l).mem_iff.mpr row) rank
+
+private def separateTreeSides (A B C D : Type) : ((A ⊕ B) ⊕ C ⊕ D) ≃ (A ⊕ C) ⊕ (B ⊕ D) where
+  toFun
+    | .inl (.inl a) => .inl (.inl a)
+    | .inl (.inr b) => .inr (.inl b)
+    | .inr (.inl c) => .inl (.inr c)
+    | .inr (.inr d) => .inr (.inr d)
+  invFun
+    | .inl (.inl a) => .inl (.inl a)
+    | .inr (.inl b) => .inl (.inr b)
+    | .inl (.inr c) => .inr (.inl c)
+    | .inr (.inr d) => .inr (.inr d)
+  left_inv := by intro x; rcases x with (a | b) | c | d <;> rfl
+  right_inv := by intro x; rcases x with (a | c) | b | d <;> rfl
+
+private theorem child_rank_injective {A : Type} {width frame : ℕ} {f : A → ℕ × ℕ}
+    (inj : Function.Injective f) (below : ∀ a, frame < (f a).1) :
+    Function.Injective (Sum.elim (fun k : Fin width => (frame, k.val)) f) := by
+  rintro (k | a) (j | b) eq
+  · exact congrArg Sum.inl (Fin.ext (congrArg Prod.snd eq))
+  · exact False.elim ((ne_of_lt (below b)) (congrArg Prod.fst eq))
+  · exact False.elim ((ne_of_lt (below a)) (congrArg Prod.fst eq).symm)
+  · exact congrArg Sum.inr (inj eq)
+
+theorem treeSiteFrameRank_injective :
+    ∀ (sh : Shape) (frame : ℕ), 1 ≤ frame → stageChildWidths sh = true →
+      ((shapeHeapRows frame sh).map Prod.fst).Nodup →
+      Function.Injective (treeSiteFrameRank frame sh)
+  | .leaf _, _, _, _, _ => fun site _ _ => site.elim
+  | .join m n cap l r, frame, positive, valid, distinct => by
+    obtain ⟨_, _, leftValid, rightValid⟩ := child_widths_of_join valid
+    have both : (((shapeHeapRows (2 * frame) l).map Prod.fst) ++
+        ((shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup := by
+      simpa only [shapeHeapRows, List.map_cons, List.map_append, List.nodup_cons] using
+        (List.nodup_cons.mp (show (frame ::
+          ((shapeHeapRows (2 * frame) l ++ shapeHeapRows (2 * frame + 1) r).map Prod.fst)).Nodup
+          from distinct)).2
+    obtain ⟨leftDistinct, rightDistinct, separate⟩ := List.nodup_append.mp both
+    let leftRank := Sum.elim (fun k : Fin n => (2 * frame, k.val)) (treeSiteFrameRank (2 * frame) l)
+    let rightRank := Sum.elim (fun k : Fin n => (2 * frame + 1, k.val))
+      (treeSiteFrameRank (2 * frame + 1) r)
+    have leftInj : Function.Injective leftRank :=
+      child_rank_injective (treeSiteFrameRank_injective l (2 * frame) (by omega) leftValid leftDistinct)
+        (fun site => (treeSiteFrameRank_row l (2 * frame) site (by omega) leftValid).1)
+    have rightInj : Function.Injective rightRank :=
+      child_rank_injective
+        (treeSiteFrameRank_injective r (2 * frame + 1) (by omega) rightValid rightDistinct)
+        (fun site => (treeSiteFrameRank_row r (2 * frame + 1) site (by omega) rightValid).1)
+    have leftMem (slot : Fin n ⊕ TreeSite l) :
+        (leftRank slot).1 ∈ (shapeHeapRows (2 * frame) l).map Prod.fst := by
+      cases slot with
+      | inl k =>
+        obtain ⟨t, row⟩ := shape_heap_row_at_root l (by omega : 1 < 2 * frame)
+        exact List.mem_map.mpr ⟨(2 * frame, t, l.out), row, rfl⟩
+      | inr site =>
+        obtain ⟨_, t, width, row, _⟩ := treeSiteFrameRank_row l (2 * frame) site (by omega) leftValid
+        exact List.mem_map.mpr ⟨_, row, rfl⟩
+    have rightMem (slot : Fin n ⊕ TreeSite r) :
+        (rightRank slot).1 ∈ (shapeHeapRows (2 * frame + 1) r).map Prod.fst := by
+      cases slot with
+      | inl k =>
+        obtain ⟨t, row⟩ := shape_heap_row_at_root r (by omega : 1 < 2 * frame + 1)
+        exact List.mem_map.mpr ⟨(2 * frame + 1, t, r.out), row, rfl⟩
+      | inr site =>
+        obtain ⟨_, t, width, row, _⟩ :=
+          treeSiteFrameRank_row r (2 * frame + 1) site (by omega) rightValid
+        exact List.mem_map.mpr ⟨_, row, rfl⟩
+    let sides := separateTreeSides (Fin n) (Fin n) (TreeSite l) (TreeSite r)
+    have regroup : treeSiteFrameRank frame (.join m n cap l r) =
+        Sum.elim leftRank rightRank ∘ sides := by
+      funext site
+      rcases site with (a | b) | a | b <;> rfl
+    rw [regroup]
+    exact (leftInj.sumElim rightInj (fun a b eq =>
+      separate _ (leftMem a) _ (rightMem b) (congrArg Prod.fst eq))).comp sides.injective
+
+private theorem frame_range_nodup (frame n : ℕ) : (List.range' frame n).Nodup := by
+  induction n generalizing frame with
+  | zero => simp
+  | succ n ih =>
+    rw [List.range'_succ, List.nodup_cons]
+    exact ⟨fun bad => by have bounds := List.mem_range'_1.mp bad; omega, ih _⟩
+
+/-- The price sites embed into the installed output frame/rank pairs. -/
+theorem installed_treeSiteFrameRank_injective (l : Layer) :
+    Function.Injective (treeSiteFrameRank 1 (lowerStageShape l)) := by
+  apply treeSiteFrameRank_injective _ _ le_rfl (installed_stage_child_widths l)
+  apply ((installed_stage_shape_rows_perm l).map Prod.fst).nodup_iff.mpr
+  simpa [installedHeapRows, List.map_map, Function.comp_def] using frame_range_nodup 1 (count l - 1)
+
+/-- The installed output index, with scratch and offer slots kept separate. -/
+abbrev InstalledOutputRank (l : Layer) :=
+  {p : ℕ × ℕ // 2 ≤ p.1 ∧ p.1 < count l ∧ p.2 < LogHeap.capacity l p.1}
+
+private theorem installed_treeSiteFrameRank_bounds (l : Layer) (site : TreeSite (lowerStageShape l)) :
+    let p := treeSiteFrameRank 1 (lowerStageShape l) site
+    2 ≤ p.1 ∧ p.1 < count l ∧ p.2 < LogHeap.capacity l p.1 := by
+  intro p
+  obtain ⟨below, m, cap, row, rank⟩ :=
+    treeSiteFrameRank_row (lowerStageShape l) 1 site le_rfl (installed_stage_child_widths l)
+  have installed := (installed_stage_shape_rows_perm l).mem_iff.mp row
+  obtain ⟨j, frame, eq⟩ := List.mem_map.mp installed
+  have id : j = p.1 := congrArg Prod.fst eq
+  have capacity : LogHeap.capacity l j = cap := congrArg (fun t : ℕ × ℕ × ℕ => t.2.2) eq
+  have bounds := List.mem_range'_1.mp frame
+  exact ⟨by omega, by omega, by simpa only [← id, capacity] using rank⟩
+
+/-- The price-tree sites are exactly the installed nonroot output ranks. -/
+noncomputable def installedTreeSiteEquiv (l : Layer) : TreeSite (lowerStageShape l) ≃ InstalledOutputRank l :=
+  Equiv.ofBijective (fun site => ⟨treeSiteFrameRank 1 (lowerStageShape l) site,
+    installed_treeSiteFrameRank_bounds l site⟩)
+    ⟨fun _ _ eq => installed_treeSiteFrameRank_injective l (congrArg Subtype.val eq),
+      fun rank => by
+        obtain ⟨site, eq⟩ := installed_treeSiteFrameRank_exists l rank.property.1
+          rank.property.2.1 rank.property.2.2
+        exact ⟨site, Subtype.ext eq⟩⟩
+
+#print axioms installed_treeSiteFrameRank_injective
+#print axioms installedTreeSiteEquiv
+#print axioms treeSiteFrameRank_row
+#print axioms installed_treeSiteFrameRank_exists
+
 theorem installed_tip_parent_mod_one (l : Layer) {j : ℕ}
     (leaf : count l / 2 ≤ j) (bound : j < count l) : LogHeap.modulus l (j / 2) = 1 := by
   cases l <;> simp only [count, choose] at leaf bound <;>
