@@ -236,3 +236,87 @@ table to W. The fixture only checks equality with the earlier table.
 [Compact-window equality](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299251792)
 [9b6dcd1a data pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299295896)
 [HeavyFinal proof gap](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299260698).
+
+## Full-scope v13 venue forecast
+
+The estimated median is **40,084 s** on the venue's two CPUs. This is
+5,584 s over the 34,500 s planning target, 4,084 s over the 36,000 s
+venue limit, and 6,028 s above the leader's measured 34,056 s.
+The scenarios apply before the proposed closing-set cuts, which need
+their own timing.
+
+| Estimated venue wall s | Low | Median | High |
+|---|---:|---:|---:|
+| v13 control, two-slot kernel-on build | 3,053 | 10,933 | 38,047 |
+| v13 control, serial comparator replay | 9,098 | 25,286 | 60,730 |
+| Thin reader build and replay | 79 | 474 | 2,586 |
+| Remaining inputs and support build and replay | 255 | 2,290 | 16,670 |
+| Both exports and challenge overhead | 350 | 1,100 | 2,600 |
+| Total, rounded after summing | 12,836 | 40,084 | 120,633 |
+| Headroom to 34,500 s | 21,664 | −5,584 | −86,133 |
+
+The measured v13 control uses tree
+`a80c31406a1ac0cedaba417ca2b813b6d831dc0d`
+(#623 `f490388a89` and bundle `b3f589989c`) and packer
+`8d62cda3ff2124a9b26f7bf76a2dd6fb7d263c97`.
+The hash of sorted emitted SHA256 and relative-path lines is
+`85b48e3f79f417e5d7b100528797cd73524f506bacc54d8587d7abc0a2542d6d`.
+A recount measured 39,602,894 B and 575 Lean files. Reproducing the
+R4 shake measured 14,168 retained Lean modules and 53,021,680 B.
+The separate THIN route uses the earlier measured 260,540 B overlay
+increment carried forward as an estimate and an estimated 839,734 B
+reserve, for a total of 40,703,168 B. The matched empty WITH_LENGTH
+alternative is a separate size line.
+[Matched v13 artifacts](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8299129801)
+[Thin reader measurement](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8298303869)
+[Size scope and reserve](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296159457).
+
+The source comparison matches 2,542 R4 suppliers to the historical
+checked-donor blobs. The other 11,626 use the first, second or third
+quartiles in donor bins keyed by family, source size and explicit
+kernel markers. Sparse bins pool donors. The estimated macOS user
+work after removing original startup is 8,962 / 17,677 / 26,973 s
+for elaboration bodies and 10,246 / 20,409 / 31,208 s for kernel
+work. The estimates include the whole donor body when the packer
+retains only part. The source match leaves transitive wall times
+unverified.
+
+Of the 575 emitted Lean files, 574 carry `debug.skipKernelTC true`.
+For a kernel-on forecast, charge elaboration and kernel work in the
+build phase, one 1.66 s host launch/import allowance per emitted
+Lean file, and a fresh serial comparator kernel replay. Estimated
+two-slot utilization is 97% / 90% / 80%. The phase model has no
+measured packed critical path. Price the thin overlay at 1× / 2× /
+4× baseline body work per packed byte and the reserve at 1× / 3× /
+8×. The median reserve provides an estimated 344 s for
+ReachedEstimates, 665 s for ReaderInputs beyond THIN, 655 s for
+CertificateSources, 5 s for venue glue, and 621 s for the ten missing
+tables and support. The reserve figures are independent of the
+observed build and replay work.
+
+The same leader commit `a252721c5fdefe2be26a63fa883734f3ff8259b1`
+ran in 34,056 s on the venue. The arm64 reproduction on a
+contended host measured 9,541 s for the Solution build, 1,928 s
+for Solution export and at least 24,494 s in comparison and replay
+before the verifier's time limit stopped it. The measured sum
+of module durations was 5,700 s on the venue and 18,300 s on the
+VM. Use 0.31 / 0.50 / 0.85 as the build transfer sensitivities
+from that ratio. Use 0.80 / 1.05 / 1.39 for serial replay.
+The high replay factor rounds the leader's whole venue run
+divided by the VM's censored replay duration. It is a scenario
+input for this candidate. The macOS-to-VM phase factors are
+0.78 / 0.82 / 1.00 for elaboration and 1.11 / 1.18 / 1.40 for
+kernel work. The export sensitivities use the local phase timings
+as a reference. The result is a planning forecast.
+[Venue benchmark](https://github.com/Layr-Labs/shrincs.golf/actions/runs/53008042986)
+[Work and phase calculation](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299548314).
+
+The pinned verifier rejects the current oversized control before
+Lean starts. A separately labeled diagnostic with the frozen
+artifact, clean target outputs, two CPU affinities, 24 GiB and
+no swap can measure the candidate's build, export and conditional
+replay costs on the VM. The replay result depends on reaching that
+phase with a buildable conditional target. Transfer of the
+candidate's replay to the venue remains unmeasured. The complete
+certificate still needs its own acceptance run.
+[Pinned policy check](https://github.com/Layr-Labs/shrincs.golf/blob/19d1716df021e4cc2d7de82d2dd4c61ca6a3da9b/verifier/verify.py#L189-L226).
