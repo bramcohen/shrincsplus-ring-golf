@@ -275,6 +275,35 @@ theorem next_cut_calls_of_skip {D : Finset Query} (sk : SecretKey) (m : Message)
   have mem : q ∈ callsG sk m g (n + len) := (calls_execute_mono h image z le).subset hq
   rwa [eq, List.mem_append, List.mem_singleton] at mem
 
+/-- The skip classification of the live trace gives the corresponding transition gap. -/
+theorem stepAt_of_live_skip {D : Finset Query} (sk : SecretKey) (m : Message)
+    {α : Type} (top : OracleComp HashSpec α)
+    (tree0 : Message → (D → Option (BitVec 256)) → MachineState)
+    (mark0 : Message → (D → Option (BitVec 256)) → Mark)
+    (g : D → BitVec 256) {k : ℕ} {j : Level}
+    (live : liveAt sub sk (keyedView tree0 top) (keyedView mark0 top) k ((m, g) : Sample D) = some j)
+    (skip : kindAt sub sk (keyedView tree0 top) (keyedView mark0 top) k ((m, g) : Sample D) = .skip) :
+    StepAt sk top m tree0 mark0 g k := by
+  let x : Sample D := (m, g)
+  let tree := keyedView tree0 top
+  let mark := keyedView mark0 top
+  have hkind : physKind sub sk tree mark k x = .skip := by
+    change kindAt sub sk tree mark k x = .skip at skip
+    unfold kindAt at skip
+    cases h : physKind sub sk tree mark k x <;> simp [h] at skip ⊢
+  have selector := (SignerLog.History.kind_skip (mark x) (fsAt sub sk tree mark k x)
+    (scanReply sub sk k x)).mp hkind
+  intro n j₀ n' j' cut next q hq
+  have known := cutAt_of_live sk tree mark live
+  have eq := Prod.mk.inj (Option.some.inj (cut.symm.trans known))
+  have scan : LogCap.ScanAt (entryOf sub sk x) (tree x) (hashOf x) (mark x)
+      (fsAt sub sk tree mark k x) k j₀ (runState sub sk x n) := by
+    rw [eq.1, eq.2]
+    exact fsAt_scanAt sub sk tree mark live
+  rcases next_cut_calls_of_skip sk m top tree0 mark0 g cut next scan selector q hq with old | current
+  · exact Or.inl old
+  · exact Or.inr (Or.inr (Or.inr current))
+
 #print axioms live_scan
 #print axioms live_root_selected
 #print axioms seedSeen_on_live
@@ -282,6 +311,7 @@ theorem next_cut_calls_of_skip {D : Finset Query} (sk : SecretKey) (m : Message)
 #print axioms entryGap_installed
 #print axioms fixed_segment_trace
 #print axioms next_cut_calls_of_skip
+#print axioms stepAt_of_live_skip
 
 end
 end Alias29.U2752.LogCap.Price
