@@ -683,14 +683,14 @@ theorem sum_νA_accL (hn : 0 < n) :
 /-! ### Label symmetry at an unqueried point -/
 
 /-- Relabel the answer at `r` by the transposition `(ℓ ℓ')`. -/
-def relab (r : G) (ℓ ℓ' : Fin n) (a : G → Ans n) : G → Ans n :=
+def «relab» (r : G) (ℓ ℓ' : Fin n) (a : G → Ans n) : G → Ans n :=
   Function.update a r ((a r).1, Equiv.swap ℓ ℓ' (a r).2)
 
-theorem relab_invol (r : G) (ℓ ℓ' : Fin n) : Function.Involutive (relab r ℓ ℓ') := by
+theorem relab_invol (r : G) (ℓ ℓ' : Fin n) : Function.Involutive («relab» r ℓ ℓ') := by
   intro a; funext z
   by_cases hz : z = r
-  · subst hz; simp [relab]
-  · simp [relab, hz]
+  · subst hz; simp [«relab»]
+  · simp [«relab», hz]
 
 theorem label_symm (hn : 0 < n) {w : G → Ans n → ℝ} {r : G} (hr : w r = νA p n) (F : (G → Bool) → ℝ)
     (ℓ : Fin n) :
@@ -702,17 +702,17 @@ theorem label_symm (hn : 0 < n) {w : G → Ans n → ℝ} {r : G} (hr : w r = ν
     intro ℓ ℓ'
     refine Fintype.sum_equiv (relab_invol r ℓ ℓ').toPerm _ _ fun a => ?_
     simp only [Function.Involutive.coe_toPerm]
-    have hmu : mu w (relab r ℓ ℓ' a) = mu w a := by
+    have hmu : mu w («relab» r ℓ ℓ' a) = mu w a := by
       unfold mu
       refine prod_congr rfl fun z _ => ?_
       by_cases hz : z = r
-      · subst hz; simp [relab, hr, νA]
-      · simp [relab, hz]
-    have hF : (fun z => (relab r ℓ ℓ' a z).1) = fun z => (a z).1 := by
+      · subst hz; simp [«relab», hr, νA]
+      · simp [«relab», hz]
+    have hF : (fun z => («relab» r ℓ ℓ' a z).1) = fun z => (a z).1 := by
       funext z; by_cases hz : z = r
-      · subst hz; simp [relab]
-      · simp [relab, hz]
-    have hl : (relab r ℓ ℓ' a r).2 = Equiv.swap ℓ ℓ' (a r).2 := by simp [relab]
+      · subst hz; simp [«relab»]
+      · simp [«relab», hz]
+    have hl : («relab» r ℓ ℓ' a r).2 = Equiv.swap ℓ ℓ' (a r).2 := by simp [«relab»]
     simp only [hmu, hF, hl]
     congr 1
     by_cases h1 : (a r).2 = ℓ
