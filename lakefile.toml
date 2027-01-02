@@ -4291,6 +4291,7 @@ globs = [
   "ReadBufferWrite",
   "ReadOutputWrite",
   "ReaderFiniteClauses2752",
+  "ReaderFiniteCore2752",
   "ReaderGate2752",
   "ReaderGateDisj2752",
   "ReaderGateOff2752",
