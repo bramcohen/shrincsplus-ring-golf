@@ -182,6 +182,15 @@ that same set after erasing the new chosen label. This
 identifies the local exclusion sets on the two sides of a
 label edit. It leaves the cache, row reweighting, and
 request-preserving seed maps to the population proof.
+The hidden-prefix replay can reuse two historical proofs
+from `fea73fa26`. The list proof compares middle answers
+using paired candidate sources and equal words for the
+unskipped candidates. The public replay induction compares
+two runs with equal initial public state, equal releases
+and next states along the visited hidden prefix, and equal
+labels away from the changed coordinate. The installed
+paired-list and release premises must come from the same
+signed rows that supply the statistical coupling.
 For the low and upper terms use the analogous
 `StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
 the bundle does not obtain them simply by changing the
