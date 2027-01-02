@@ -11,7 +11,7 @@ that they no longer import `Uniform2754ChainLateProof` and with it `Uniform2754C
 work that needs only these definitions, such as the projected reduction against the census input,
 now builds without the Load Stage1 and ChainRepairRow modules that need more than 12 GiB each.
 
-No `sorry`.  No theorems.
+Complete definitions.  No theorems.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late
 open Finset Contacts Batch Reentry.Uniform2754.HighSource

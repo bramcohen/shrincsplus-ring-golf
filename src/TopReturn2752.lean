@@ -118,8 +118,12 @@ private theorem restore_regs (keep : RegsPreserved changed s t) :
   rw [restored, MachineState.getReg_setPC, MachineState.getReg_setReg_ne _ _ _ _ diff.symm]
   exact keep r hr
 
-shrincs_block loadPair := symRun {} ((exitCode.drop 2).take 6) 0x1000 6
-shrincs_block zeroPair := symRun {} ((exitCode.drop 8).take 5) 0x1000 5
+abbrev loadPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.c 1#64), r12 := (.ld (.reg .x17)), r13 := (.ld (.bin .add (.reg .x17) (.c 8#64))), r15 := (.ld (.reg .x18)), r16 := (.ld (.bin .add (.reg .x18) (.c 8#64))) }, [], [.valid ⟨(some (.reg .x18)), 8#64⟩ 8, .valid ⟨(some (.reg .x18)), 0#64⟩ 8, .valid ⟨(some (.reg .x17)), 8#64⟩ 8, .valid ⟨(some (.reg .x17)), 0#64⟩ 8]⟩, (.c 0x102c#64), .jump, 6, 6⟩
+theorem loadPair : (symRun {} ((exitCode.drop 2).take 6) 0x1000 6) = some loadPair.res := by rfl
+abbrev zeroPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.c 0#64), r12 := (.c 0#64), r13 := (.c 0#64), r15 := (.c 0#64), r16 := (.c 0#64) }, [], []⟩, (.c 0x1014#64), .fuel, 5, 5⟩
+theorem zeroPair : (symRun {} ((exitCode.drop 8).take 5) 0x1000 5) = some zeroPair.res := by rfl
 
 theorem Code.selected (c : Code im base) (pc : s.pc = base + 0x5c8) (saved : Saved s ra)
     (left : Fits (s.getReg .x17)) (right : Fits (s.getReg .x18)) :

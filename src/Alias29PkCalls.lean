@@ -140,8 +140,28 @@ theorem call (s : MachineState) (p : Node × Node) (j : Nat) (z : BitVec 256)
     exacts [hm.1,hm.2.1,hm.2.2.1,hm.2.2.2]
   · exact le_rfl
 
-shrincs_block p0 := symRun ⟨true⟩ (part 0 33) 0x1000#64 60
-shrincs_block p34 := symRun ⟨true⟩ (part 34 12) 0x1000#64 60
+abbrev p0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0x1058#64))
+  let e1 : E := (.ld (.c 0x1010#64))
+  let e2 : E := (.bin .srl e1 (.c 19#64))
+  let e3 : E := (.ld (.c 0x1020#64))
+  let e4 : E := (.bin .srl e3 (.c 19#64))
+  let e5 : E := (.bin .add e2 e4)
+  let e6 : E := (.ld (.c 0x1018#64))
+  let e7 : E := (.bin .remu e6 (.c 5#64))
+  let e8 : E := (.ld (.c 0x1028#64))
+  let e9 : E := (.bin .remu e8 (.c 5#64))
+  let e10 : E := (.bin .add e7 e9)
+  let e11 : E := (.bin .sll e10 (.c 1#64))
+  let e12 : E := (.bin .add e5 e11)
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x80003a00#64), r7 := e0, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64), r13 := e12, r14 := e11, r15 := e4, r16 := e9, r20 := (.bin .remu e12 (.c 5#64)), r21 := (.c 5#64) }, [(⟨none, 0x1028#64⟩, e0), (⟨none, 0x1020#64⟩, (.ld (.c 0x1050#64))), (⟨none, 0x1018#64⟩, (.ld (.c 0x1048#64))), (⟨none, 0x1010#64⟩, (.ld (.c 0x1040#64))), (⟨none, 0x1000#64⟩, (.c 0x80003a00#64)), (⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1008#64⟩, (.c 0#64))], []⟩, (.c 0x1084#64), .endOfCode, 33, 42⟩
+theorem p0 : (symRun ⟨true⟩ (part 0 33) 0x1000#64 60) = some p0.res := by rfl
+abbrev p34.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 0x200000000#64))
+  let e1 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e2 : E := (.ld e1)
+  ⟨⟨{ RegFile.init with r6 := e0, r7 := e2 }, [(⟨(some (.reg .x10)), 40#64⟩, e2), (⟨(some (.reg .x10)), 32#64⟩, (.ld (.bin .add (.reg .x12) (.c 16#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.bin .add (.reg .x12) (.c 8#64)))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.reg .x12))), (⟨(some (.reg .x10)), 0#64⟩, e0)], [.valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .ne ⟨(some (.reg .x12)), 0#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .valid ⟨(some (.reg .x12)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1030#64), .endOfCode, 12, 12⟩
+theorem p34 : (symRun ⟨true⟩ (part 34 12) 0x1000#64 60) = some p34.res := by rfl
 
 theorem first (hc : CodeAt im base CODE_pk_chain) (s : MachineState) (p : Node × Node)
     (z : BitVec 256) (hp : s.pc = pc base 0) (hi : RootInput s p)

@@ -1,5 +1,5 @@
 import SaltBlockSteps
-import Alias29RvTactic
+import Alias29RvPath
 import InputLayout2752
 
 /-! A worked example of the two HASH prefixes. The instructions here are
@@ -35,9 +35,16 @@ def scanCode : List (BitVec 32) :=
   [0x00001537, 0x04000593, 0x04050613, 0x012402b3, 0x00553423, 0x0082b2b3,
    0x005482b3, 0x02429293, 0x0242d293, 0x00553823, 0x00000293, 0x00000073]
 
-shrincs_block seedBlock := symRun {} seedCode 0x1000 20
-shrincs_block setupBlock := symRun {} setupCode 0x1050 8
-shrincs_block scanBlock := symRun {} scanCode 0x1070 12
+abbrev seedBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.ld (.c 72#64))), (⟨none, 0x1028#64⟩, (.ld (.c 64#64))), (⟨none, 0x1020#64⟩, (.ld (.c 56#64))), (⟨none, 0x1018#64⟩, (.ld (.c 48#64))), (⟨none, 0x1010#64⟩, (.ld (.c 8#64))), (⟨none, 0x1008#64⟩, (.ld (.c 0#64))), (⟨none, 0x1000#64⟩, (.c 2#64))], []⟩, (.c 0x104c#64), .ecall, 19, 19⟩
+theorem seedBlock : (symRun {} seedCode 0x1000 20) = some seedBlock.res := by rfl
+abbrev setupBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 3#64), r8 := (.ld (.c 0x1040#64)), r9 := (.bin .srl (.bin .sll (.ld (.c 0x1048#64)) (.c 36#64)) (.c 36#64)), r10 := (.c 0x1000#64), r18 := (.c 0#64) }, [(⟨none, 0x1000#64⟩, (.c 3#64))], []⟩, (.c 0x1070#64), .fuel, 8, 8⟩
+theorem setupBlock : (symRun {} setupCode 0x1050 8) = some setupBlock.res := by rfl
+abbrev scanBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.reg .x18))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1010#64⟩, (.bin .srl (.bin .sll (.bin .add (.reg .x9) (.bin .sltu e0 (.reg .x8))) (.c 36#64)) (.c 36#64))), (⟨none, 0x1008#64⟩, e0)], []⟩, (.c 0x109c#64), .ecall, 11, 11⟩
+theorem scanBlock : (symRun {} scanCode 0x1070 12) = some scanBlock.res := by rfl
 
 variable {im : Image} {entry s : MachineState} {h : Hash} {i : Nat}
 

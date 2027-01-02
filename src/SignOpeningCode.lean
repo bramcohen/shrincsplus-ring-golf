@@ -22,13 +22,39 @@ def saveQuarter : List (BitVec 32) :=
   [0x00070337, 0x04830313, 0x01893383, 0x00733023, 0x02093383, 0x00733423, 0x02893383, 0x00733823]
 def nonceCode : List (BitVec 32) := [0x00071337, 0xcf030313, 0x00733023]
 
-shrincs_block guard := symRun {} guardCode 0x73b4#64 3
-shrincs_block reject := symRun {} rejectCode 0x73c0#64 1
-shrincs_block chooseH := symRun {} halfCode 0x73c4#64 5
-shrincs_block chooseQ := symRun {} quarterCode 0x7400#64 5
-shrincs_block copyH := symRun {noAlias := true} saveHalf 0x73e0#64 8
-shrincs_block copyQ := symRun {noAlias := true} saveQuarter 0x741c#64 8
-shrincs_block putNonce := symRun {} nonceCode 0x7440#64 3
+abbrev guard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x70d80#64) }, [], []⟩, (.ite .eq (.reg .x22) (.c 0x70d80#64) (.c 0x73c4#64) (.c 0x73c0#64)), .branch, 3, 3⟩
+theorem guard : (symRun {} guardCode 0x73b4#64 3) = some guard.res := by rfl
+abbrev reject.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x136c#64), .jump, 1, 1⟩
+theorem reject : (symRun {} rejectCode 0x73c0#64 1) = some reject.res := by rfl
+abbrev chooseH.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffffb70#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.un (.ld .bu 4) e1)
+  let e3 : E := (.bin .sll e2 (.c 2#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x17) e3), r7 := (.bin .add (.reg .x17) (.bin .xor e3 (.c 4#64))) }, [], [.align8 (.reg .x2), .valid ⟨(some (.reg .x2)), 0xfffffffffffffb74#64⟩ 1]⟩, (.c 0x73d8#64), .fuel, 5, 5⟩
+theorem chooseH : (symRun {} halfCode 0x73c4#64 5) = some chooseH.res := by rfl
+abbrev chooseQ.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffffb78#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.un (.ld .bu 4) e1)
+  let e3 : E := (.bin .sll e2 (.c 2#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x17) e3), r7 := (.bin .add (.reg .x17) (.bin .xor e3 (.c 4#64))) }, [], [.align8 (.reg .x2), .valid ⟨(some (.reg .x2)), 0xfffffffffffffb7c#64⟩ 1]⟩, (.c 0x7414#64), .fuel, 5, 5⟩
+theorem chooseQ : (symRun {} quarterCode 0x7400#64 5) = some chooseQ.res := by rfl
+abbrev copyH.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x18) (.c 40#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r6 := (.c 0x70030#64), r7 := e1 }, [(⟨none, 0x70040#64⟩, e1), (⟨none, 0x70038#64⟩, (.ld (.bin .add (.reg .x18) (.c 32#64)))), (⟨none, 0x70030#64⟩, (.ld (.bin .add (.reg .x18) (.c 24#64))))], [.ne ⟨(some (.reg .x18)), 40#64⟩ ⟨none, 0x70030#64⟩, .ne ⟨(some (.reg .x18)), 40#64⟩ ⟨none, 0x70038#64⟩, .valid ⟨(some (.reg .x18)), 40#64⟩ 8, .ne ⟨(some (.reg .x18)), 32#64⟩ ⟨none, 0x70030#64⟩, .valid ⟨(some (.reg .x18)), 32#64⟩ 8, .valid ⟨(some (.reg .x18)), 24#64⟩ 8]⟩, (.c 0x7400#64), .fuel, 8, 8⟩
+theorem copyH : (symRun {noAlias := true} saveHalf 0x73e0#64 8) = some copyH.res := by rfl
+abbrev copyQ.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x18) (.c 40#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r6 := (.c 0x70048#64), r7 := e1 }, [(⟨none, 0x70058#64⟩, e1), (⟨none, 0x70050#64⟩, (.ld (.bin .add (.reg .x18) (.c 32#64)))), (⟨none, 0x70048#64⟩, (.ld (.bin .add (.reg .x18) (.c 24#64))))], [.ne ⟨(some (.reg .x18)), 40#64⟩ ⟨none, 0x70048#64⟩, .ne ⟨(some (.reg .x18)), 40#64⟩ ⟨none, 0x70050#64⟩, .valid ⟨(some (.reg .x18)), 40#64⟩ 8, .ne ⟨(some (.reg .x18)), 32#64⟩ ⟨none, 0x70048#64⟩, .valid ⟨(some (.reg .x18)), 32#64⟩ 8, .valid ⟨(some (.reg .x18)), 24#64⟩ 8]⟩, (.c 0x743c#64), .fuel, 8, 8⟩
+theorem copyQ : (symRun {noAlias := true} saveQuarter 0x741c#64 8) = some copyQ.res := by rfl
+abbrev putNonce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x70cf0#64) }, [(⟨none, 0x70cf0#64⟩, (.reg .x7))], []⟩, (.c 0x744c#64), .fuel, 3, 3⟩
+theorem putNonce : (symRun {} nonceCode 0x7440#64 3) = some putNonce.res := by rfl
 
 theorem code_at : CodeAt image 0x73b4
     (guardCode ++ rejectCode ++ halfCode ++ [0x01036883, 0x0103e903] ++ saveHalf ++

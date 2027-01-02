@@ -25,7 +25,7 @@ generators = (
 )
 
 # The individual generators resolve src/ relative to tools/. Give them a fresh
-# tree with only their two handwritten inputs, even when OUT is populated.
+# tree with only their alphabet and pool inputs, even when OUT is populated.
 with tempfile.TemporaryDirectory() as tmp:
     stage = Path(tmp) / "src"
     scripts = Path(tmp) / "tools"
@@ -33,6 +33,9 @@ with tempfile.TemporaryDirectory() as tmp:
     scripts.mkdir()
     for name in ("Alias29Alphabet.lean", "Alias29Pooled.lean"):
         shutil.copyfile(tools.parent / "src" / name, stage / name)
+    runs = tools.parent / "src" / "AlphabetRuns2752.lean"
+    if runs.is_file():
+        shutil.copyfile(runs, stage / runs.name)
     for name in generators:
         shutil.copyfile(tools / f"d1_{name}.py", scripts / f"d1_{name}.py")
     sys.path[:0] = [str(scripts), str(tools)]

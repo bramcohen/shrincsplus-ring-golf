@@ -73,21 +73,78 @@ theorem yes_at (l : Layer) : CodeAt image (maskPC l + 8) (endCode 1) := by
 theorem stop_at (l : Layer) : CodeAt image (refusePC l + 20) (endCode 4) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block begin1 := symRun {} (setupCode .one) (entryPC .one) 5
-shrincs_block begin2 := symRun {} (setupCode .two) (entryPC .two) 5
-shrincs_block begin3 := symRun {} (setupCode .three) (entryPC .three) 5
-shrincs_block turn1 := symRun {} (loopCode .one) (countPC .one) 6
-shrincs_block turn2 := symRun {} (loopCode .two) (countPC .two) 6
-shrincs_block turn3 := symRun {} (loopCode .three) (countPC .three) 9
-shrincs_block check1 := symRun {} (checkCode .one) (checkPC .one) 2
-shrincs_block check2 := symRun {} (checkCode .two) (checkPC .two) 2
-shrincs_block check3 := symRun {} (checkCode .three) (checkPC .three) 2
-shrincs_block mask1 := symRun {} (maskCode .one) (maskPC .one) 2
-shrincs_block mask2 := symRun {} (maskCode .two) (maskPC .two) 2
-shrincs_block mask3 := symRun {} (maskCode .three) (maskPC .three) 2
-shrincs_block refuse1 := symRun {} (refusalCode .one) (refusePC .one) 5
-shrincs_block refuse2 := symRun {} (refusalCode .two) (refusePC .two) 5
-shrincs_block refuse3 := symRun {} (refusalCode .three) (refusePC .three) 5
+abbrev begin1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.reg .x31), r13 := (.c 0x42000#64), r14 := (.c 0#64), r15 := (.c 42#64), r16 := (.c 22#64) }, [], []⟩, (.c 0x280c#64), .fuel, 5, 5⟩
+theorem begin1 : (symRun {} (setupCode .one) (entryPC .one) 5) = some begin1.res := by rfl
+abbrev begin2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.reg .x31), r13 := (.c 0x42000#64), r14 := (.c 0#64), r15 := (.c 53#64), r16 := (.c 21#64) }, [], []⟩, (.c 0x2dd4#64), .fuel, 5, 5⟩
+theorem begin2 : (symRun {} (setupCode .two) (entryPC .two) 5) = some begin2.res := by rfl
+abbrev begin3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.reg .x31), r13 := (.c 0x42000#64), r14 := (.c 0#64), r15 := (.c 42#64), r16 := (.c 22#64) }, [], []⟩, (.c 0x3338#64), .fuel, 5, 5⟩
+theorem begin3 : (symRun {} (setupCode .three) (entryPC .three) 5) = some begin3.res := by rfl
+abbrev turn1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x13))
+  let e1 : E := (.bin .sltu e0 (.reg .x15))
+  let e2 : E := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := (.bin .add (.reg .x14) e1), r16 := e2 }, [], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.ite .ne e2 (.c 0#64) (.c 0x280c#64) (.c 0x2824#64)), .branch, 6, 6⟩
+theorem turn1 : (symRun {} (loopCode .one) (countPC .one) 6) = some turn1.res := by rfl
+abbrev turn2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x13))
+  let e1 : E := (.bin .sltu e0 (.reg .x15))
+  let e2 : E := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e1, r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := (.bin .add (.reg .x14) e1), r16 := e2 }, [], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.ite .ne e2 (.c 0#64) (.c 0x2dd4#64) (.c 0x2dec#64)), .branch, 6, 6⟩
+theorem turn2 : (symRun {} (loopCode .two) (countPC .two) 6) = some turn2.res := by rfl
+abbrev turn3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x13))
+  let e1 : E := (.bin .add (.reg .x16) (.c 0xffffffffffffffea#64))
+  let e2 : E := (.bin .sltu e1 (.c 1#64))
+  let e3 : E := (.bin .add e0 e2)
+  let e4 : E := (.bin .sltu e3 (.reg .x15))
+  let e5 : E := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r6 := e4, r7 := e2, r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := (.bin .add (.reg .x14) e4), r16 := e5 }, [], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.ite .ne e5 (.c 0#64) (.c 0x3338#64) (.c 0x335c#64)), .branch, 9, 9⟩
+theorem turn3 : (symRun {} (loopCode .three) (countPC .three) 9) = some turn3.res := by rfl
+abbrev check1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x14) (.c 20#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x2bf4#64) (.c 0x282c#64)), .branch, 2, 2⟩
+theorem check1 : (symRun {} (checkCode .one) (checkPC .one) 2) = some check1.res := by rfl
+abbrev check2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x14) (.c 19#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x3150#64) (.c 0x2df4#64)), .branch, 2, 2⟩
+theorem check2 : (symRun {} (checkCode .two) (checkPC .two) 2) = some check2.res := by rfl
+abbrev check3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x14) (.c 20#64))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x372c#64) (.c 0x3364#64)), .branch, 2, 2⟩
+theorem check3 : (symRun {} (checkCode .three) (checkPC .three) 2) = some check3.res := by rfl
+abbrev mask1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x3ff#64) }, [], []⟩, (.ite .ne (.reg .x14) (.c 0x3ff#64) (.c 0x2bf4#64) (.c 0x2bec#64)), .branch, 2, 2⟩
+theorem mask1 : (symRun {} (maskCode .one) (maskPC .one) 2) = some mask1.res := by rfl
+abbrev mask2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x1ff#64) }, [], []⟩, (.ite .ne (.reg .x14) (.c 0x1ff#64) (.c 0x3150#64) (.c 0x3148#64)), .branch, 2, 2⟩
+theorem mask2 : (symRun {} (maskCode .two) (maskPC .two) 2) = some mask2.res := by rfl
+abbrev mask3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r7 := (.c 0x3ff#64) }, [], []⟩, (.ite .ne (.reg .x14) (.c 0x3ff#64) (.c 0x372c#64) (.c 0x3724#64)), .branch, 2, 2⟩
+theorem mask3 : (symRun {} (maskCode .three) (maskPC .three) 2) = some mask3.res := by rfl
+abbrev refuse1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 1#64))
+  let e3 : E := (.bin .sltu e2 (.c 14#64))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [(⟨(some (.reg .x2)), 40#64⟩, e2)], [.valid ⟨(some (.reg .x2)), 40#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0x2770#64) (.c 0x2c08#64)), .branch, 5, 5⟩
+theorem refuse1 : (symRun {} (refusalCode .one) (refusePC .one) 5) = some refuse1.res := by rfl
+abbrev refuse2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 1#64))
+  let e3 : E := (.bin .sltu e2 (.c 14#64))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [(⟨(some (.reg .x2)), 40#64⟩, e2)], [.valid ⟨(some (.reg .x2)), 40#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0x2d38#64) (.c 0x3164#64)), .branch, 5, 5⟩
+theorem refuse2 : (symRun {} (refusalCode .two) (refusePC .two) 5) = some refuse2.res := by rfl
+abbrev refuse3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.c 1#64))
+  let e3 : E := (.bin .sltu e2 (.c 14#64))
+  ⟨⟨{ RegFile.init with r7 := e3 }, [(⟨(some (.reg .x2)), 40#64⟩, e2)], [.valid ⟨(some (.reg .x2)), 40#64⟩ 8]⟩, (.ite .ne e3 (.c 0#64) (.c 0x3294#64) (.c 0x3740#64)), .branch, 5, 5⟩
+theorem refuse3 : (symRun {} (refusalCode .three) (refusePC .three) 5) = some refuse3.res := by rfl
 
 variable {s t : MachineState}
 

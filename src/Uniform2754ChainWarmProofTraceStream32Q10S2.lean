@@ -4,7 +4,8 @@ set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 
-def cached2 : Bank := warmStage 32 10 1 1201999048762951479613152 2 cached1
+def cached2Grid : Proposal.Grid := eval% Proposal.stageGrid 32 10 1 1201999048762951479613152 2 cached1Grid
+def cached2 : Bank := Proposal.retrieve cached2Grid
 def r2 := patch s.q (s.rank 2 w2) cached2
 def w3 := clip s.late r2
 def d3 := nextLoss s 2 w2 r2 d2

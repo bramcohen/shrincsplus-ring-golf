@@ -3,7 +3,7 @@ import Uniform2754ChainWarmProofTraceCube16B1
 import Uniform2754ChainWarmProofTraceCube32B1
 import Uniform2754ChainWarmProofTraceCube64B1
 import Uniform2754ChainWarmProofTraceCube16B7
-import Lean.Elab.Term
+import Mathlib.Tactic.Eval
 import Lean.Meta.AppBuilder
 
 /- These tables are proposals. Each nontrivial use is checked against the original
@@ -76,8 +76,10 @@ def literal (a : Grid) : MetaM Expr := do
     Meta.mkListLit s bs
   return mkApp (mkConst ``retrieve) (← Meta.mkListLit (listType s) rows)
 
-elab "warmCache " u:num q:num e:num t:num k:num : term => do
-  let f := if u.getNat = 16 then Cube16B1.data else
-    if u.getNat = 32 then Cube32B1.data else Cube64B1.data
-  let s : Setup := ⟨u.getNat,q.getNat,e.getNat,t.getNat,f,Cube16B7.data⟩
-  literal (display s.q (fromData s.q (build s k.getNat)))
+def cacheGrid (u q e t k : Nat) : Grid :=
+  let f := if u = 16 then Cube16B1.data else
+    if u = 32 then Cube32B1.data else Cube64B1.data
+  let s : Setup := ⟨u, q, e, t, f, Cube16B7.data⟩
+  display s.q (fromData s.q (build s k))
+
+end WarmCore.Intake.Light.Stream.Proposal

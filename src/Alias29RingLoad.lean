@@ -38,7 +38,7 @@ theorem getChildren {s : MachineState} {base i j : Nat} {x y : Node} (hp : s.pc 
   obtain ⟨a1,a2,a3⟩ := addrAcc a.1
   obtain ⟨d1,d2,d3⟩ := addrAcc d.1
   have g := run 125 11 loadPair (by decide) s hp (by
-    rp loadPair.res
+    simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, loadPair.res, and_true, true_and]
     simp only [show (5#64).toNat%64 = 5 from rfl,e,f,bv_ofNat_add,BitVec.add_zero,a1,a2,a3,d1,d2,d3,and_self])
   refine ⟨_,g,rfl,?_,?_,rfl,SymState.regsPreserved rfl _ _,rfl⟩
   · simp only [NodeRegs,Result.toState_getReg,loadPair.res,E.eval,RegFile.get,BinOp.eval,

@@ -6,7 +6,7 @@ set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
 
 def family := init book16_1_0 book16_1_2
-def v0 := warmRate 16 1 0 0 0
+def v0 := eval% Proposal.estimate 16 1 0 0 0
 def r0 : Row := fun _ => v0
 theorem p0 : rowOK family 0 0 r0 = true := flatRow a16 b16 0 0 v0 (by decide +kernel)
 def sheet : Sheet := (put 0 r0 (fun _ _ => 0))

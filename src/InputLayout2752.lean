@@ -4,7 +4,7 @@ import SignStartInvariant
 import VerifyStartInvariant
 import InitialStateZero
 
-/-! Section 3.0.5. The standard offsets admit a left inverse to the contest
+/-! Section 3.0.5. The standard offsets allow a left inverse to the contest
 loader on all three programs, including arbitrary verification inputs. Each
 theorem needs only the byte limit on the image being loaded. -/
 

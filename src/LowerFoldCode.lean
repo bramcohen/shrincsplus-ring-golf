@@ -82,13 +82,38 @@ theorem right_at (l : Layer) :
   all_goals exact part _ 43 7 (by decide)
 theorem pad_at : CodeAt image (site .ht1 53) padCode := part .ht1 53 2 (by decide)
 
-shrincs_block evenEarly := symRun {} firstEven 0x1000 5
-shrincs_block evenFlip := symRun {} flipEven 0x1000 4
-shrincs_block evenLast := symRun {} lastEven 0x1000 2
-shrincs_block evenRotate := symRun {} rotateEven 0x1000 12
-shrincs_block evenShift := symRun {} shiftEven 0x1000 2
-shrincs_block evenLeft := symRun { noAlias := true } (leftCode.take 10) 0x1000 10
-shrincs_block evenRight := symRun { noAlias := true } (rightCode.take 7) 0x1000 7
+abbrev evenEarly.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 0xfffffffffffffff4#64))
+  let e1 : E := (.bin .sltu e0 (.c 4#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sub (.c 52#64) (.reg .x29)), r22 := e1 }, [], []⟩, (.ite .ne e1 (.c 0#64) (.c 0x104c#64) (.c 0x1014#64)), .branch, 5, 5⟩
+theorem evenEarly : (symRun {} firstEven 0x1000 5) = some evenEarly.res := by rfl
+abbrev evenFlip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.bin .add (.bin .and (.bin .add (.reg .x21) (.reg .x20)) (.c 1#64)) (.c 6#64)) }, [], []⟩, (.c 0x1048#64), .jump, 4, 4⟩
+theorem evenFlip : (symRun {} flipEven 0x1000 4) = some evenFlip.res := by rfl
+abbrev evenLast.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.c 8#64) }, [], []⟩, (.c 0x1038#64), .jump, 2, 2⟩
+theorem evenLast : (symRun {} lastEven 0x1000 2) = some evenLast.res := by rfl
+abbrev evenRotate.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x20) (.c 2#64))
+  ⟨⟨{ RegFile.init with r20 := e0, r21 := (.bin .sll (.bin .remu (.bin .add (.reg .x21) (.bin .and (.bin .srl (.c 0x420415320#64) e0) (.c 15#64))) (.c 6#64)) (.c 1#64)), r22 := (.c 6#64) }, [], []⟩, (.c 0x1038#64), .jump, 12, 15⟩
+theorem evenRotate : (symRun {} rotateEven 0x1000 12) = some evenRotate.res := by rfl
+abbrev evenShift.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.bin .sll (.reg .x21) (.c 1#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+theorem evenShift : (symRun {} shiftEven 0x1000 2) = some evenShift.res := by rfl
+abbrev evenLeft.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.c 24#64) (.reg .x21))
+  let e1 : E := (.bin .add e0 (.reg .x28))
+  let e2 : E := (.bin .add e1 (.c 16#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.bin .sll e3 (.c 1#64))
+  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e4), r20 := e4, r22 := e1 }, [(⟨(some (.reg .x10)), 40#64⟩, (.ld (.bin .add e1 (.c 8#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.ld e1))], [.ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e1), 16#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some e1), 8#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 13⟩
+theorem evenLeft : (symRun { noAlias := true } (leftCode.take 10) 0x1000 10) = some evenLeft.res := by rfl
+abbrev evenRight.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x22) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll e1 (.c 2#64))
+  ⟨⟨{ RegFile.init with r15 := (.bin .or (.reg .x15) e2), r20 := e2 }, [(⟨(some (.reg .x10)), 56#64⟩, (.ld (.bin .add (.reg .x22) (.c 32#64)))), (⟨(some (.reg .x10)), 48#64⟩, (.ld (.bin .add (.reg .x22) (.c 24#64))))], [.ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .ne ⟨(some (.reg .x22)), 40#64⟩ ⟨(some (.reg .x10)), 56#64⟩, .valid ⟨(some (.reg .x22)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 56#64⟩ 8, .ne ⟨(some (.reg .x22)), 32#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .valid ⟨(some (.reg .x22)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x22)), 24#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+theorem evenRight : (symRun { noAlias := true } (rightCode.take 7) 0x1000 7) = some evenRight.res := by rfl
 
 #print axioms at_code
 end Alias29.U2752.LowerFold

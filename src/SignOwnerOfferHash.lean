@@ -21,7 +21,12 @@ def packetCode : List (BitVec 32) :=
 private theorem packet_at : CodeAt image 0x20ec packetCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block pack := symRun {noAlias := true} packetCode 0x20ec#64 18
+abbrev pack.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 9#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r10 := (.c 0x4000#64), r11 := (.c 64#64), r12 := (.c 0x4040#64) }, [(⟨none, 0x4038#64⟩, (.c 0#64)), (⟨none, 0x4030#64⟩, (.c 0#64)), (⟨none, 0x4028#64⟩, (.reg .x16)), (⟨none, 0x4020#64⟩, (.reg .x15)), (⟨none, 0x4018#64⟩, (.reg .x13)), (⟨none, 0x4010#64⟩, (.reg .x12)), (⟨none, 0x4008#64⟩, e2), (⟨none, 0x4000#64⟩, (.bin .or (.bin .sll (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff818#64))) (.c 12#64)) (.c 4#64)))], [.ne ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ ⟨none, 0x4000#64⟩, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff818#64⟩ 8]⟩, (.c 0x2130#64), .ecall, 17, 17⟩
+theorem pack : (symRun {noAlias := true} packetCode 0x20ec#64 18) = some pack.res := by rfl
 
 def words (s : MachineState) : Nat → Word
   | 0 => (s.getMem 4328 <<< (12 : Nat)) ||| 4

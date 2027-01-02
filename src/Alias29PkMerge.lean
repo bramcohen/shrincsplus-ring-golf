@@ -8,7 +8,13 @@ set_option maxHeartbeats 215000
 set_option linter.unusedSimpArgs false
 
 def mergeCode := unpack 32 20 Sections.CODE_hash_merge_m
-shrincs_block m0 := symRun {} (mergeCode.take 18) 4096#64 20
+abbrev m0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x17) (.c 1#64))
+  let e1 : E := (.bin .or e0 (.reg .x14))
+  let e2 : E := (.bin .sll e1 (.c 40#64))
+  let e3 : E := (.bin .or (.reg .x10) e2)
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x1000#64), r7 := e3, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x16)), (⟨none, 0x1020#64⟩, (.reg .x15)), (⟨none, 0x1018#64⟩, (.reg .x13)), (⟨none, 0x1010#64⟩, (.reg .x12)), (⟨none, 0x1008#64⟩, (.reg .x11)), (⟨none, 0x1000#64⟩, e3)], []⟩, (.c 0x1048#64), .endOfCode, 18, 18⟩
+theorem m0 : (symRun {} (mergeCode.take 18) 4096#64 20) = some m0.res := by rfl
 def mergeState (s : MachineState) (b : Word) := m0.res.st.toState s (pc b 18)
 def request (s : MachineState) (p : Node × Node) :=
   s.getReg .x10 = 0x80003200#64 ∧ s.getReg .x11 = 0#64 ∧

@@ -8,7 +8,8 @@ set_option exponentiation.threshold 1400000
 set_option linter.unusedVariables false
 set_option Elab.async false
 
-def data : List Tree := suggestTables 16 12
+open Suggest in
+def data : List Tree := eval% Suggest.eval 16 12 (12 < 7)
 def a0 := stopAt 12
 theorem A0 : a0 = phase 16 12 0 := rfl
 def b0 := fun k => uniform 16 12 0 k

@@ -19,7 +19,7 @@ product event.  Then:
 * `pattern_weight`: the same with the census weight, the cost being `costOf` of the pattern's
   release data.
 
-So the chain can live on patterns, and regions enter only here, at the kill date.  No `sorry`.
+So the chain can live on patterns, and regions enter only here, at the kill date.  Complete proof.
 -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full
 open Contacts Batch Finset Return.OrbitBill

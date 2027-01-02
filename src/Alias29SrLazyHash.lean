@@ -35,13 +35,33 @@ open Alias29.Images.FieldTree (call_step)
 
 set_option maxRecDepth 8000
 
-shrincs_block hS := symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1
-shrincs_block hJ := symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10
-shrincs_block hR := symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1
-shrincs_block hT' := symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10
-shrincs_block hU := symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5
-shrincs_block hV := symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4
-shrincs_block hW := symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1
+abbrev hS.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 120#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem hS : (symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1) = some hS.res := by rfl
+abbrev hJ.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 48#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := e1, r10 := (.bin .add (.bin .sll (.reg .x8) (.c 16#64)) e1), r11 := (.reg .x18), r12 := (.ld (.reg .x10)), r13 := (.ld (.bin .add (.reg .x10) (.c 8#64))), r14 := (.c 0#64), r15 := (.ld (.reg .x11)), r16 := (.ld (.bin .add (.reg .x11) (.c 8#64))), r17 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x9)), 48#64⟩ 8, .valid ⟨(some (.reg .x11)), 8#64⟩ 8, .valid ⟨(some (.reg .x11)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 10⟩
+theorem hJ : (symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10) = some hJ.res := by rfl
+abbrev hR.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (.bin .add (.reg .x2) (.c 120#64))) }, [], [.valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem hR : (symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1) = some hR.res := by rfl
+abbrev hT'.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x8) (.c 6#64))
+  let e1 : E := (.bin .add (.reg .x19) e0)
+  ⟨⟨{ RegFile.init with r6 := e1, r10 := (.ld (.bin .add (.reg .x9) (.c 48#64))), r12 := (.ld e1), r13 := (.ld (.bin .add e1 (.c 8#64))), r14 := (.ld (.bin .add e1 (.c 16#64))), r15 := (.ld (.bin .add e1 (.c 32#64))), r16 := (.ld (.bin .add e1 (.c 40#64))), r17 := (.ld (.bin .add e1 (.c 48#64))) }, [], [.valid ⟨(some (.reg .x9)), 48#64⟩ 8, .valid ⟨(some e1), 48#64⟩ 8, .valid ⟨(some e1), 40#64⟩ 8, .valid ⟨(some e1), 32#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .ne (.reg .x23) (.c 0#64) (.c 0x103c#64) (.c 0x1028#64)), .branch, 10, 10⟩
+theorem hT' : (symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10) = some hT'.res := by rfl
+abbrev hU.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.bin .sll (.bin .add (.bin .sll (.reg .x25) (.c 17#64)) (.reg .x8)) (.c 16#64)), r11 := (.reg .x18) }, [], []⟩, (.c 0x1024#64), .jump, 5, 5⟩
+theorem hU : (symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5) = some hU.res := by rfl
+abbrev hV.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.reg .x8) (.reg .x20))
+  let e1 : E := (.bin .sll e0 (.c 48#64))
+  ⟨⟨{ RegFile.init with r6 := (.bin .sll (.reg .x25) (.c 16#64)), r7 := e1, r11 := (.bin .or (.reg .x18) e1) }, [], []⟩, (.c 0x1010#64), .fuel, 4, 4⟩
+theorem hV : (symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4) = some hV.res := by rfl
+abbrev hW.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.bin .add (.reg .x10) (.reg .x6)) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem hW : (symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1) = some hW.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab}
 

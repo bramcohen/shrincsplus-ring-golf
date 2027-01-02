@@ -15,7 +15,12 @@ def CODE_hout_nodem := unpack 32 13 Sections.CODE_hout_nodem
 def houtNodeC1Clob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12]
 def HoutAt (s : MachineState) (ans : BitVec 256) : Prop := ∀ i < 4, s.getMem (ADDR_HOUT + BitVec.ofNat 64 (8 * i)) = ans.extractLsb' (64 * i) 64
 private def hnmBlk : List (BitVec 32) := CODE_hout_nodem.take 12
-shrincs_block hnmSym := symRun {} hnmBlk 0x1000#64 20
+abbrev hnmSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0x1050#64))
+  let e1 : E := (.bin .remu e0 (.c 131#64))
+  let e2 : E := (.bin .sll e1 (.c 56#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0x1040#64), r6 := e2, r7 := (.c 131#64), r10 := (.ld (.c 0x1040#64)), r11 := (.bin .or (.bin .srl (.bin .sll (.ld (.c 0x1048#64)) (.c 8#64)) (.c 8#64)) e2), r12 := (.c 0#64) }, [], []⟩, (.c 0x1030#64), .endOfCode, 12, 15⟩
+theorem hnmSym : (symRun {} hnmBlk 0x1000#64 20) = some hnmSym.res := by rfl
 private theorem hnmIndep : allPcIndep hnmBlk = true := rfl
 private theorem hnmPres : regFilePreserved houtNodeC1Clob hnmSym.res.st.regs = true := rfl
 private theorem hnmMemNil : hnmSym.res.st.mem = [] := rfl

@@ -25,7 +25,7 @@ theorem mainSetup {s : MachineState} {j : Nat} {x : Word} (hj : j < 46) (hp : s.
       t.getReg .x22 = 0#64 ∧ t.getReg .x24 = capW x ∧ t.getReg .x27 = baseW j ∧
       t.getReg .x29 = wantW j x ∧ t.getReg .x31 = 0#64 ∧ RegsPreserved cfg s t ∧ t.mem = s.mem := by
   have e := run 70 14 configure (by decide) s hp (by
-    rp configure.res
+    simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, configure.res, and_true, true_and]
     simp only [u,aligned j hj,true_and,and_true]
     repeat' first | apply And.intro | exact valid j hj _ _ (by decide) (by decide))
   refine ⟨_,e,?_,rfl,?_,?_,?_,rfl,SymState.regsPreserved rfl _ _,rfl⟩
@@ -44,7 +44,7 @@ theorem guardSetup {s : MachineState} {x q : Word} (hp : s.pc = pc 84)
     ∃ t, Steps Sign.image s 7 7 t ∧ t.pc = pc 91 ∧ t.getReg .x31 = guardW 45 x q ∧
       RegsPreserved [.x6,.x26,.x31] s t ∧ t.mem = s.mem := by
   have e := run 84 7 lastRow (by decide) s hp (by
-    rp lastRow.res
+    simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, lastRow.res, and_true, true_and]
     rw [u,v];decide)
   refine ⟨_,e,rfl,?_,SymState.regsPreserved rfl _ _,rfl⟩
   simp only [Result.toState_getReg,lastRow.res,RegFile.get,E.eval,UnOp.eval,BinOp.eval,LoadKind.fromWord,u,v,d,z,

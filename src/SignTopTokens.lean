@@ -101,9 +101,20 @@ private theorem body_at : CodeAt image 0x107c (startCode ++ nextCode ++ endCode)
 theorem divide_at : CodeAt image 0x151c Startup.CODE_divmod_128_64 :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block start := symRun {} startCode 0x107c 9
-shrincs_block middle := symRun { noAlias := true } nextCode 0x10a0 14
-shrincs_block lastPart := symRun {} endCode 0x10d8 5
+abbrev start.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x3) (.c 72#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r1 := (.c 0x10a0#64), r10 := (.bin .or (.bin .srl (.ld (.bin .add (.reg .x3) (.c 64#64))) (.c 19#64)) (.bin .sll e1 (.c 45#64))), r11 := (.bin .srl e1 (.c 19#64)), r12 := (.c 0x5c6f7#64) }, [], [.valid ⟨(some (.reg .x3)), 72#64⟩ 8, .valid ⟨(some (.reg .x3)), 64#64⟩ 8]⟩, (.c 0x151c#64), .jump, 9, 9⟩
+theorem start : (symRun {} startCode 0x107c 9) = some start.res := by rfl
+abbrev middle.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x3) (.c 104#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r1 := (.c 0x10d8#64), r6 := (.c 5#64), r10 := (.bin .or (.bin .srl (.ld (.bin .add (.reg .x3) (.c 96#64))) (.c 19#64)) (.bin .sll e1 (.c 45#64))), r11 := (.bin .srl e1 (.c 19#64)), r12 := (.c 0x5c6f7#64) }, [(⟨(some (.reg .x2)), 0xfffffffffffffac8#64⟩, (.reg .x11)), (⟨(some (.reg .x2)), 0xfffffffffffffac0#64⟩, (.reg .x10)), (⟨(some (.reg .x2)), 0xfffffffffffffab0#64⟩, (.bin .divu (.reg .x12) (.c 5#64)))], [.ne ⟨(some (.reg .x3)), 104#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffab0#64⟩, .ne ⟨(some (.reg .x3)), 104#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffac0#64⟩, .ne ⟨(some (.reg .x3)), 104#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffac8#64⟩, .valid ⟨(some (.reg .x3)), 104#64⟩ 8, .ne ⟨(some (.reg .x3)), 96#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffab0#64⟩, .ne ⟨(some (.reg .x3)), 96#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffac0#64⟩, .ne ⟨(some (.reg .x3)), 96#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffac8#64⟩, .valid ⟨(some (.reg .x3)), 96#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffac8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffac0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffab0#64⟩ 8]⟩, (.c 0x151c#64), .jump, 14, 17⟩
+theorem middle : (symRun { noAlias := true } nextCode 0x10a0 14) = some middle.res := by rfl
+abbrev lastPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .divu (.reg .x12) (.c 5#64))
+  ⟨⟨{ RegFile.init with r6 := (.c 5#64), r12 := e0 }, [(⟨(some (.reg .x2)), 0xfffffffffffffad8#64⟩, (.reg .x11)), (⟨(some (.reg .x2)), 0xfffffffffffffad0#64⟩, (.reg .x10)), (⟨(some (.reg .x2)), 0xfffffffffffffab8#64⟩, e0)], [.valid ⟨(some (.reg .x2)), 0xfffffffffffffad8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffad0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffab8#64⟩ 8]⟩, (.c 0x10ec#64), .fuel, 5, 8⟩
+theorem lastPart : (symRun {} endCode 0x10d8 5) = some lastPart.res := by rfl
 
 private theorem rejoin (n : Nat) (bound : n < 2^128) :
     n % 2^64 + (BitVec.ofNat 64 (n / 2^64)).toNat * 2^64 = n := by

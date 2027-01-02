@@ -28,12 +28,28 @@ theorem code_at : CodeAt image 0x1b48 code :=
 
 def part (i n : Nat) := (code.drop i).take n
 
-shrincs_block setup := symRun {} (part 0 8) 0x1b48 8
-shrincs_block shorten := symRun {} (part 8 2) 0x1b68 2
-shrincs_block init := symRun {} (part 10 3) 0x1b70 3
-shrincs_block choose := symRun {} (part 13 2) 0x1b7c 2
-shrincs_block swap := symRun {} (part 15 3) 0x1b84 3
-shrincs_block read := symRun {} (part 18 4) 0x1b90 4
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff830#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := (.c 0x138#64), r17 := (.c 0x50040#64), r18 := (.c 0x50060#64), r19 := e1, r20 := (.c 0x100#64) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff830#64⟩ 8]⟩, (.ite .ltu e1 (.c 0x138#64) (.c 0x1b70#64) (.c 0x1b68#64)), .branch, 8, 8⟩
+theorem setup : (symRun {} (part 0 8) 0x1b48 8) = some setup.res := by rfl
+abbrev shorten.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.bin .add (.reg .x19) (.c 0xffffffffffffff64#64)), r20 := (.bin .srl (.reg .x20) (.c 1#64)) }, [], []⟩, (.c 0x1b70#64), .fuel, 2, 2⟩
+theorem shorten : (symRun {} (part 8 2) 0x1b68 2) = some shorten.res := by rfl
+abbrev init.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.c 0xffb360#64), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))) }, [], [.valid ⟨(some (.reg .x2)), 56#64⟩ 8]⟩, (.c 0x1b7c#64), .fuel, 3, 3⟩
+theorem init : (symRun {} (part 10 3) 0x1b70 3) = some init.res := by rfl
+abbrev choose.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .and (.reg .x19) (.reg .x20))
+  ⟨⟨{ RegFile.init with r7 := e0 }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0x1b90#64) (.c 0x1b84#64)), .branch, 2, 2⟩
+theorem choose : (symRun {} (part 13 2) 0x1b7c 2) = some choose.res := by rfl
+abbrev swap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r8 := (.reg .x17), r17 := (.reg .x18), r18 := (.reg .x17) }, [], []⟩, (.c 0x1b90#64), .fuel, 3, 3⟩
+theorem swap : (symRun {} (part 15 3) 0x1b84 3) = some swap.res := by rfl
+abbrev read.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x20) (.c 1#64))
+  ⟨⟨{ RegFile.init with r10 := (.ld (.reg .x18)), r11 := (.ld (.bin .add (.reg .x18) (.c 8#64))), r20 := e0 }, [], [.valid ⟨(some (.reg .x18)), 8#64⟩ 8, .valid ⟨(some (.reg .x18)), 0#64⟩ 8]⟩, (.ite .eq e0 (.c 0#64) (.c 0x1c44#64) (.c 0x1ba0#64)), .branch, 4, 4⟩
+theorem read : (symRun {} (part 18 4) 0x1b90 4) = some read.res := by rfl
 
 def word (n : Nat) : Word := BitVec.ofNat 64 n
 def ptr (i : Nat) := word (0x50000 + 32*i)

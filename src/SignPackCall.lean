@@ -93,7 +93,7 @@ theorem cost_le (w p : Nat) : cost w p ≤ 38 := by
   unfold cost splitCost Insert.cost
   split_ifs <;> decide
 
-/-- A control and price contract for schedules that also admit malformed
+/-- A control and price contract for schedules that also allow malformed
 fields, an out-of-range digit or a full accumulator. -/
 theorem checkedCall (s : MachineState) (pc : s.pc = 0x68e4)
     (start : 0x70000 ≤ (s.getReg .x3).toNat) (last : (s.getReg .x3).toNat ≤ 0x710c8)
