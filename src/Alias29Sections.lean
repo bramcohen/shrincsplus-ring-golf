@@ -95,7 +95,7 @@ def CODE_vf_root : Nat := eval% (slice packedVerify 1720 3)
 def CODE_vf_packed : Nat := eval% (slice packedVerify 1723 83)
 def CODE_vf_join : Nat := eval% (slice packedVerify 1806 37)
 theorem keygenCode : Keygen.image.code = unpack 32 1357 packedKeygen := by
-  simp only [Keygen.image,Keygen.code,packedKeygen]
+  exact congrArg (unpack 32 1357) (show Alias29.Streams.fields.getD 3 0 = packedKeygen from rfl)
 theorem keygen_CODE_kg_start_at : CodeAt Keygen.image Keygen.PC_CODE_kg_start (unpack 32 34 CODE_kg_start) :=
   sectionAt Keygen.image Keygen.PC_CODE_kg_start packedKeygen 1357 0 34 CODE_kg_start
     keygenCode rfl (by decide) (by decide) (by decide +kernel)
@@ -190,7 +190,7 @@ theorem keygen_CODE_kg_root_at : CodeAt Keygen.image Keygen.PC_CODE_kg_root (unp
   sectionAt Keygen.image Keygen.PC_CODE_kg_root packedKeygen 1357 1273 84 CODE_kg_root
     keygenCode rfl (by decide) (by decide) (by decide +kernel)
 theorem signCode : Sign.image.code = unpack 32 3322 packedSign := by
-  simp only [Sign.image,Sign.code,packedSign]
+  exact congrArg (unpack 32 3322) (show Alias29.Streams.fields.getD 4 0 = packedSign from rfl)
 theorem sign_CODE_sg_start_at : CodeAt Sign.image Sign.PC_CODE_sg_start (unpack 32 284 CODE_sg_start) :=
   sectionAt Sign.image Sign.PC_CODE_sg_start packedSign 3322 0 284 CODE_sg_start
     signCode rfl (by decide) (by decide) (by decide +kernel)
@@ -366,7 +366,7 @@ theorem sign_CODE_SG_dbl_at : CodeAt Sign.image Sign.PC_CODE_SG_dbl (unpack 32 4
   sectionAt Sign.image Sign.PC_CODE_SG_dbl packedSign 3322 3279 43 CODE_SG_dbl
     signCode rfl (by decide) (by decide) (by decide +kernel)
 theorem verifyCode : Verify.image.code = unpack 32 1843 packedVerify := by
-  simp only [Verify.image,Verify.code,packedVerify]
+  exact congrArg (unpack 32 1843) (show Alias29.Streams.fields.getD 5 0 = packedVerify from rfl)
 theorem verify_CODE_vf_start_at : CodeAt Verify.image Verify.PC_CODE_vf_start (unpack 32 100 CODE_vf_start) :=
   sectionAt Verify.image Verify.PC_CODE_vf_start packedVerify 1843 0 100 CODE_vf_start
     verifyCode rfl (by decide) (by decide) (by decide +kernel)

@@ -71,7 +71,7 @@ private theorem summ_shift_one (f : Nat → Nat) (n : Nat) :
   induction n with
   | zero => simp [summ]
   | succ n ih =>
-    simp only [summ, ih]
+    rw [summ, ih, summ]
     simp
 
 private theorem total3_congr {f g : Nat → Triple} {n : Nat} (h : ∀ i < n, f i = g i) :
