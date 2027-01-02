@@ -91,3 +91,30 @@ from R3. The complete packed certificate build remains a gap.
 On the same pin, tools/build.py also completed RecodeStreams2752.
 Measured by counting generated evaluation commands, 165 stream
 comparisons ran without length or byte mismatches.
+
+## Whole-tree measurement
+
+On the original RT-01 source revision, rebuilding the staged tree with
+the recoded modules and the same packer and flags measured the following
+UTF-8 byte counts. Each column is a full stage. Savings cannot be summed
+across stages.
+
+| Stage | Original | Re-encoded | Reduction |
+|---|---:|---:|---:|
+| R4 | 66,986,445 | 66,476,650 | 509,795 |
+| R3 | 64,709,047 | 64,600,167 | 108,880 |
+| R1 | 56,641,935 | 56,523,531 | 118,404 |
+| S2 output | 54,094,981 | 53,976,006 | 118,975 |
+
+The measured S2 SHA-256 was
+`3ad95402b9e0e41194a19b9c02a57e083292b7de23e3db4772456eb2f755975f`.
+The pinned submission checker measured 682 entries and failed only
+the size test, **20,421,574 B over**. The largest file measured
+2,087,317 B. This is a diagnostic pack on an older root. Savings
+on a combined newer root remain unverified.
+
+The transformed source checkout passed tools/build.py for all 22
+LateDirectFrames modules, a measured closure of 53 local modules.
+The bins and S1b loads have 60 and 3,929 local modules respectively
+by --check-imports, both with zero unresolved and zero excluded imports.
+Their full integration and the kernel-on packed certificate remain open.
