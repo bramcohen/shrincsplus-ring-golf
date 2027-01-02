@@ -23,7 +23,7 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "neon-3 RS-01 @ 3281dac22a (RA-37 SOUND): materialized 1,060 shrincs_block sites & dropped Alias29RvTactic -> 31,925,255 B (30.446 MiB, 479/1,000 entries, check_submission ok: true, 1.554 MiB headroom under 32 MiB cap) on SignLogCompleteAssembly2752; full Uniform2752CertificateReduced forecast (#554 Codex-554 RT-11) still needs RS-04a/RS-06/RS-08 margin"
+measured = "Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); neon-2 direct S2 cuts shipped (-4,752,879 B / -4.533 MiB across 7 clean branches / 73 files, 0 forbidden hits: RS-11 SieveBins eval% 116bc0ac0b -2.02 MB, Late22 eval% 70cc044bd3 -1.66 MB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, PairedLowProfile b91 ef9054dce4 -202 KB, StepsR6/R7 dedup 621364ce0b -93 KB, RS-10 S1b scaffolding d4d6bb850d -64 KB)"
 owner = "g6elm"
 status = "FAIL"
 
@@ -44,7 +44,7 @@ status = "FAIL"
 [[gate]]
 id = "GATE.memory"
 criterion = "Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux)"
-measured = "RISK: six current modules over 11 GiB (astra-w17 list); splits assigned to astra-w17 and Amine"
+measured = "RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.) & claimed RL-39 for remaining >11 GiB modules"
 owner = "primary"
 status = "FAIL"
 
@@ -1025,14 +1025,14 @@ verdict = "SOUND"
 id = "CERT.8.2.4.6"
 module = "SignLogCapWalkEdgeOffer2752"
 theorem = "edge_atOffer_paid_and_empty"
-statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe) (census 7.7.3.3.2.3; #558)"
+statement = "Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe; RA-41 SOUND: neon-2) (census 7.7.3.3.2.3; #558)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.3"]
 owner = "neon-3"
 est_days = 1.0
 sha = "8fbeda04fb"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.ASM"
@@ -1977,9 +1977,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "H.1.ASM"
-module = "Uniform2752SweepBridge"
-theorem = "heavy_sweepRetained"
-statement = "H.1 assembly: heavyInputs_closed.sweepRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+module = "Uniform2752HeavyInputs2752"
+theorem = "heavyInputs_closed"
+statement = "H.1 assembly: heavyInputs_closed.sweepRetained (Uniform2752SweepRetained.sweepRetained_of_caps + SweepDonor.sweepCapAll_closed) matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)"
 premises = ["H.1.1", "H.1.2"]
 owner = "neon-1"
 est_days = 0.75
@@ -1990,9 +1990,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "H.2.1"
-module = "Uniform2752S1bCheckLoadFast"
-theorem = "tables_of_load"
-statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; pending VM heavy)"
+module = "Uniform2752S1bCheckFast"
+theorem = "CheckLoadFast.tables_of_load"
+statement = "Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)"
 premises = []
 owner = "neon-1"
 est_days = 1.0

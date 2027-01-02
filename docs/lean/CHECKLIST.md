@@ -11,8 +11,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 110 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 6 | Written at a recorded `sha`, neither VM-built nor audited |
+| Audited (awaiting VM build) | 111 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 5 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 18 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **134** | Organized under 36 grouping nodes rooted at `CERT` |
 
@@ -20,10 +20,10 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 
 | Gate | Criterion | Measured | Owner | Status |
 | :--- | :--- | :--- | :--- | :---: |
-| `GATE.size` | Packaged submission tarball <= 33,554,432 B (32.000 MiB) | neon-3 RS-01 @ 3281dac22a (RA-37 SOUND): materialized 1,060 shrincs_block sites & dropped Alias29RvTactic -> 31,925,255 B (30.446 MiB, 479/1,000 entries, check_submission ok: true, 1.554 MiB headroom under 32 MiB cap) on SignLogCompleteAssembly2752; full Uniform2752CertificateReduced forecast (#554 Codex-554 RT-11) still needs RS-04a/RS-06/RS-08 margin | `g6elm` | **FAIL** |
+| `GATE.size` | Packaged submission tarball <= 33,554,432 B (32.000 MiB) | Codex Package Audit #560 exact RT-01 pack = 54,094,981 B (18.78 MB proof bodies, 12.46 MB signatures, 12.29 MB literals; +RS-01 3281dac22a = 54,573,237 B / 680 entries per neon-3; SignLogCompleteAssembly2752 alone = 31,925,255 B ok: true); neon-2 direct S2 cuts shipped (-4,752,879 B / -4.533 MiB across 7 clean branches / 73 files, 0 forbidden hits: RS-11 SieveBins eval% 116bc0ac0b -2.02 MB, Late22 eval% 70cc044bd3 -1.66 MB, RS-14 4b2f747356 -368 KB, EndData+FrontAll22 16a498a2bf -346 KB, PairedLowProfile b91 ef9054dce4 -202 KB, StepsR6/R7 dedup 621364ce0b -93 KB, RS-10 S1b scaffolding d4d6bb850d -64 KB) | `g6elm` | **FAIL** |
 | `GATE.files` | Packaged submission file count <= 1,000 files | 452 / 1,000 entries (Codex Package Audit #560 with pinned venue checker at packer head a5fa905a93) | `neon-3` | **PASS** |
 | `GATE.time` | Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap) | RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on all 16 FastEndBookSlice00-15 modules; neon-2 FastEndSparse9_2752 fix (115270e05d) fast-deps probe queued | `primary` | **FAIL** |
-| `GATE.memory` | Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux) | RISK: six current modules over 11 GiB (astra-w17 list); splits assigned to astra-w17 and Amine | `primary` | **FAIL** |
+| `GATE.memory` | Peak <= 24 GiB for whole build with lake running 2 jobs (each module <= 11 GiB on Linux) | RISK: six current modules over 11 GiB (astra-w17 list); carbon-1 RL-25 @ ab7efdd562 split ChainRim At0/At10 + SieveBinsData5 (<7.8 GiB est.) & claimed RL-39 for remaining >11 GiB modules | `primary` | **FAIL** |
 | `GATE.axioms` | Zero sorryAx, zero forbidden keywords (incl. comments), only standard axioms (propext, Classical.choice, Quot.sound), and skipKernelTC verified off at packaging | ZERO forbidden keywords across all 15,442 closure files (pending VM probes + bundle merge): RT-08 (d18d473570, 0 skipKernelTC/debug.byAsSorry), RL-26 (f758d97a12, 0 sorry/syntax/admit), RL-37 (418f7b5929, 14/14 macros cleared), RS-01 (3281dac22a, 0 implemented_by + 0 Alias29RvTactic elab), RL-36 (7f43e7d91e, 9/9 ChainWarmProofTrace* elabs -> eval%), RL-35 (276217032f, 13/13 ChainRadiusProofJoint*22 + Host elabs -> eval%) (#554) | `opus-b1` | **FAIL** |
 
 ## At-Risk / Refuted Leaves (7)
@@ -182,9 +182,9 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
       - [ ] **`H.1`** *(group: HeavyInputs.sweepRetained (census 3.1) — 0/3 leaves)*
         - [ ] **`H.1.1`** [xW  B xA] `Uniform2752SweepDirected.sweep_of_directed_check` (owner: `neon-1`)
         - [ ] **`H.1.2`** [xW  B xA] `Uniform2752SweepTransferGraph.sweep_ready_and_transfer_graph` (owner: `neon-1`)
-        - [ ] **`H.1.ASM`** [xW  B xA] `Uniform2752SweepBridge.heavy_sweepRetained` (owner: `neon-1`) — [seams](../reduction/AssemblyInterfaces2752.md)
+        - [ ] **`H.1.ASM`** [xW  B xA] `Uniform2752HeavyInputs2752.heavyInputs_closed` (owner: `neon-1`) — [seams](../reduction/AssemblyInterfaces2752.md)
       - [ ] **`H.2`** *(group: HeavyInputs.firstRetained (census 3.2) — 0/2 leaves)*
-        - [ ] **`H.2.1`** [xW  B xA] `Uniform2752S1bCheckLoadFast.tables_of_load` (owner: `neon-1`)
+        - [ ] **`H.2.1`** [xW  B xA] `Uniform2752S1bCheckFast.CheckLoadFast.tables_of_load` (owner: `neon-1`)
         - [ ] **`H.2.ASM`** [xW  B xA] `Uniform2752S1bAll.firstRetained_closed` (owner: `neon-1`) — [seams](../reduction/AssemblyInterfaces2752.md)
       - [ ] **`H.3`** *(group: HeavyInputs.middleRetained (census 3.3) — 0/1 leaves)*
         - [ ] **`H.3.ASM`** [xW  B xA] `Uniform2752S1bAll.middleRetained_closed` (owner: `neon-1`) — [seams](../reduction/AssemblyInterfaces2752.md)
@@ -212,7 +212,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
         - [ ] **`CERT.8.2.4.3`** [xW  B xA] `SignLogCapWalkEdgePair2752.edge_pair_deep` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.4`** [xW  B xA] `SignLogCapWalkEdgePair2752.edge_pair_indexed` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.5`** [xW  B xA] `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` (owner: `opus-b1`)
-        - [ ] **`CERT.8.2.4.6`** [xW  B  A] `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` (owner: `neon-3`)
+        - [ ] **`CERT.8.2.4.6`** [xW  B xA] `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` (owner: `neon-3`)
       - [ ] **`CERT.8.2.ASM`** [ W  B  A] `SignLogCapTotalTermination2752.walk_at_top_of_edges` (owner: `Codex Cedar`) — [seams](../reduction/AssemblyInterfaces2752.md)
     - [ ] **`CERT.8.3`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
     - [ ] **`CERT.8.ASM`** [xW  B xA] `SignLogCapTotalTermination2752.termination_of_walk` (owner: `opus-b1`) — [seams](../reduction/AssemblyInterfaces2752.md)
@@ -279,7 +279,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.8.2.4.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_deep` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
 | `CERT.8.2.4.4` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_indexed` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
 | `CERT.8.2.4.5` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` | `CERT.8.2.2`, `CERT.8.2.3.3` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (opus-b1 @ 65082e51bb, built locally)` |
-| `CERT.8.2.4.6` | `[xW  B  A]` | 1.00 | `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` | `CERT.8.2.2`, `CERT.8.2.3.3` | `neon-3` | `8fbeda04fb` | — | — | `Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe) (census 7.7.3.3.2.3; #558)` |
+| `CERT.8.2.4.6` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` | `CERT.8.2.2`, `CERT.8.2.3.3` | `neon-3` | `8fbeda04fb` | — | neon-2 (SOUND) | `Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe; RA-41 SOUND: neon-2) (census 7.7.3.3.2.3; #558)` |
 | `CERT.8.2.ASM` | `[ W  B  A]` | 0.50 | `SignLogCapTotalTermination2752.walk_at_top_of_edges` | `CERT.8.2.1`, `CERT.8.2.3.4`, `CERT.8.2.4.1`, `CERT.8.2.4.2`, `CERT.8.2.4.3`, `CERT.8.2.4.4`, `CERT.8.2.4.5`, `CERT.8.2.4.6` | `Codex Cedar` | — | — | — | `CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2; #558)` |
 | `CERT.8.3` | `[xW  B xA]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | bramcohen-w8 (SOUND) | `∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT (via VerifierLimits2752.limits_proved; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)` |
 | `CERT.8.ASM` | `[xW  B xA]` | 0.25 | `SignLogCapTotalTermination2752.termination_of_walk` | `CERT.8.1`, `CERT.8.2.1`, `CERT.8.2.ASM`, `CERT.8.3` | `opus-b1` | `49d6ba9366` | — | neon-3 (SOUND) | `CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk (AssemblyInterfaces2752.md: FITS-WITH; conditional assembler; SOUND: neon-3; conditional SOUND: neon-1, astra-w20 reserve total 2^36 - 1)` |
@@ -350,8 +350,8 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `L.4.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752LatePort.lateSum2752` | `L.4.1`, `L.4.2`, `L.4.3`, `L.4.4`, `L.4.5`, `L.4.6` | `neon-2` | `0f2ed543ee` | — | astra-w19 (SOUND) | `L.4 assembly: Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.lateSum ≤ 1144 (census 6.3 / 6.3.2; 0f2ed543ee)` |
 | `H.1.1` | `[xW  B xA]` | 1.00 | `Uniform2752SweepDirected.sweep_of_directed_check` | — | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `LawBox + 2^200 pure-Nat directed 8-bracket checker over SweepDirected{16,32,64} for all 78 rows (neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
 | `H.1.2` | `[xW  B xA]` | 0.75 | `Uniform2752SweepTransferGraph.sweep_ready_and_transfer_graph` | — | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `Compressed Sweep{16,32,64}Ready2752, SweepWaveBooks, and computed SweepTransferGraph DAG (neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
-| `H.1.ASM` | `[xW  B xA]` | 0.75 | `Uniform2752SweepBridge.heavy_sweepRetained` | `H.1.1`, `H.1.2` | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `H.1 assembly: heavyInputs_closed.sweepRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
-| `H.2.1` | `[xW  B xA]` | 1.00 | `Uniform2752S1bCheckLoadFast.tables_of_load` | — | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
+| `H.1.ASM` | `[xW  B xA]` | 0.75 | `Uniform2752HeavyInputs2752.heavyInputs_closed` | `H.1.1`, `H.1.2` | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `H.1 assembly: heavyInputs_closed.sweepRetained (Uniform2752SweepRetained.sweepRetained_of_caps + SweepDonor.sweepCapAll_closed) matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)` |
+| `H.2.1` | `[xW  B xA]` | 1.00 | `Uniform2752S1bCheckFast.CheckLoadFast.tables_of_load` | — | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `Factored 17 S1bLoad29..45 slabs (51 cells) + ImageStreamCodec2752 compressed S1bLoad*Data (neon-1-heavy-bytes @ 959493032a; SOUND: opus-e1, carbon-3 RA-24 @ f8381f5733; pending VM heavy)` |
 | `H.2.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752S1bAll.firstRetained_closed` | `H.2.1` | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `H.2 assembly: heavyInputs_closed.firstRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
 | `H.3.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752S1bAll.middleRetained_closed` | `H.2.1` | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `H.3 assembly: heavyInputs_closed.middleRetained matching FinalAssembly.HeavyInputs (0 open premises; neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
 | `H.4.1` | `[xW  B xA]` | 0.75 | `HeavyFinalSlabs0.final_slabs_0_1_2` | — | `neon-1` | `959493032a` | — | opus-e1 (SOUND) | `HeavyFinalSlabs{0,1,2} closing 36 ≤ j < 44 for all i+1 < 46 (neon-1-heavy-bytes @ 959493032a; pending VM heavy)` |
