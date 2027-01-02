@@ -26,13 +26,8 @@ theorem packHdr0_or_pair_hiN (kind layer idx1 idx2 step : Nat) (l r : Node) :
   exact packHdr0_or_hiMask kind layer idx1 idx2 step (hiMaskOf [l, r]) (by rw [hiMaskOf_pair]; omega)
 
 private def hmmBlk : List (BitVec 32) := CODE_hash_merge_m.take 18
-abbrev hmmSym.res : Result :=
-  let e0 := (zL (zR .x17) (zC 1))
-  let e1 := (zO e0 (zR .x14))
-  let e2 := (zL e1 (zC 40))
-  let e3 := (zO (zR .x10) e2)
-  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := (zC 0x1000), r7 := e3, r10 := (zC 0x1000), r11 := (zC 64), r12 := (zC 0x1040) }, [((zZ 0x1038), (zC 0)), ((zZ 0x1030), (zC 0)), ((zZ 0x1028), (zR .x16)), ((zZ 0x1020), (zR .x15)), ((zZ 0x1018), (zR .x13)), ((zZ 0x1010), (zR .x12)), ((zZ 0x1008), (zR .x11)), ((zZ 0x1000), e3)], []⟩, (zC 0x1048), .endOfCode, 18, 18⟩
-theorem hmmSym : (symRun {} hmmBlk 0x1000#64 24) = some hmmSym.res := by rfl
+abbrev hmmSym.res := eval% srRes {} hmmBlk 24
+theorem hmmSym : symRun {} hmmBlk 0x1000#64 24 = some hmmSym.res := rfl
 private theorem hmmIndep : allPcIndep hmmBlk = true := rfl
 private theorem hmmPres : regFilePreserved hashMergeMClob hmmSym.res.st.regs = true := rfl
 
@@ -71,7 +66,7 @@ theorem hashMergePacket {image : Image} {base : Word}
         c = ⟨20, 19 + ORACLE_QUERY_RISCV_CYCLES, 1, 1⟩) := by
   intro q
   have hsub : CodeAt image base hmmBlk := by
-    simpa [hmmBlk] using CodeAt.sub hcode 0 18 (by decide)
+    simpa [hmmBlk] using subAt hcode 0 18
   have hobl : hmmSym.res.obligs s := by simp [Result.obligs, hmmSym.res, Oblig.all]
   have hst1 := symRun_reloc hmmSym hmmIndep hsub s hpc hobl
   set u := hmmSym.res.st.toState s (hmmSym.res.pc.eval s + (base - 0x1000#64)) with hu

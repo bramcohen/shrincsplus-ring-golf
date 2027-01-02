@@ -21,38 +21,16 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word} {T : Tab}
 
-abbrev rd1.res : Result :=
-  ⟨⟨RegFile.init, [((zM .x2 112), (zR .x10)), ((zM .x2 136), (zR .x1))], [zV .x2 112, zV .x2 136]⟩, (zC 0x1008), .fuel, 2, 2⟩
-theorem rd1 : (symRun { noAlias := true } (CODE_ms_read.take 2) 0x1000#64 2) = some rd1.res := by rfl
-abbrev rd2.res : Result :=
-  ⟨⟨{ RegFile.init with r31 := (zR .x23) }, [], []⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x100c) (zC 0x1008)), .branch, 2, 2⟩
-theorem rd2 : (symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2) = some rd2.res := by rfl
-abbrev rd3.res : Result :=
-  ⟨⟨{ RegFile.init with r31 := (.ld (zA (zR .x9) (zC 24))) }, [], [zV .x9 24]⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem rd3 : (symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1) = some rd3.res := by rfl
-abbrev rd4.res : Result :=
-  ⟨⟨{ RegFile.init with r14 := (zC 32), r15 := (.ld (zA (zR .x9) (zC 32))) }, [], [zV .x9 32]⟩, (zC 0x1008), .fuel, 2, 2⟩
-theorem rd4 : (symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2) = some rd4.res := by rfl
-abbrev rd5.res : Result :=
-  let e0 := (zX (zR .x8) (zC 1))
-  let e1 := (zA (zR .x9) (zC 40))
-  let e2 := (.ld e1)
-  let e3 := (zL e0 e2)
-  let e4 := (zA e3 (zR .x15))
-  let e5 := (zA e4 (zR .x30))
-  let e6 := (.ld e5)
-  let e7 := (zL e6 (zC 32))
-  let e8 := (zG e7 (zC 32))
-  let e9 := (zG (zR .x8) (zC 1))
-  let e10 := (zL e9 (zC 5))
-  let e11 := (zA (zR .x22) e10)
-  let e12 := (zA e11 (zC 8))
-  let e13 := (.ld e12)
-  let e14 := (zA e13 (zC 1))
-  let e15 := (zA (zR .x2) (zC 112))
-  let e16 := (.ld e15)
-  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 136))), r5 := e8, r6 := e14, r7 := e16, r8 := e9, r9 := (zA (zR .x9) (zC 0xffffffffffffffc0)), r24 := e11, r25 := (.ld e11) }, [(⟨(some e11), 24#64⟩, e8), (⟨(some e11), 16#64⟩, e16), (⟨(some e11), 8#64⟩, e14)], [.ne (zM .x2 136) ⟨(some e11), 8#64⟩, .ne (zM .x2 136) ⟨(some e11), 16#64⟩, .ne (zM .x2 136) ⟨(some e11), 24#64⟩, zV .x2 136, .valid ⟨(some e11), 0#64⟩ 8, .valid ⟨(some e11), 24#64⟩ 8, .valid ⟨(some e11), 16#64⟩ 8, .valid ⟨(some e11), 8#64⟩ 8, zV .x2 112, .valid ⟨(some e5), 0#64⟩ 8, zV .x9 40]⟩, (zC 0x1050), .fuel, 20, 20⟩
-theorem rd5 : (symRun { noAlias := true } ((CODE_ms_read.drop 9).take 20) 0x1000#64 20) = some rd5.res := by rfl
+abbrev rd1.res := eval% srRes {noAlias:=true} (CODE_ms_read.take 2) 2
+theorem rd1 : symRun {noAlias:=true} (CODE_ms_read.take 2) 0x1000#64 2 = some rd1.res := rfl
+abbrev rd2.res := eval% srRes {} ((CODE_ms_read.drop 3).take 2) 2
+theorem rd2 : symRun {} ((CODE_ms_read.drop 3).take 2) 0x1000#64 2 = some rd2.res := rfl
+abbrev rd3.res := eval% srRes {} ((CODE_ms_read.drop 5).take 1) 1
+theorem rd3 : symRun {} ((CODE_ms_read.drop 5).take 1) 0x1000#64 1 = some rd3.res := rfl
+abbrev rd4.res := eval% srRes {} ((CODE_ms_read.drop 6).take 2) 2
+theorem rd4 : symRun {} ((CODE_ms_read.drop 6).take 2) 0x1000#64 2 = some rd4.res := rfl
+abbrev rd5.res := eval% srRes {noAlias:=true} ((CODE_ms_read.drop 9).take 20) 20
+theorem rd5 : symRun {noAlias:=true} ((CODE_ms_read.drop 9).take 20) 0x1000#64 20 = some rd5.res := rfl
 
 theorem NodeK.congr {s t : MachineState} {i rd : Nat} {es : List PEnt} (h : NodeK T s i rd es) (h0 : t.getMem (BitVec.ofNat 64 (Tab.sa i)) = s.getMem (BitVec.ofNat 64 (Tab.sa i)))
     (h1 : Eqr s t (T.eb i) (T.eb i + 24 * es.length)) (h2 : Eqr s t (T.lb i) (T.lb i + 8 * 2 ^ T.bt i)) : NodeK T t i rd es :=
@@ -99,9 +77,8 @@ theorem read5 (hc : SrAt image b) {s : MachineState} {F S B : Word} (hpc : s.pc 
       t.getReg .x9 = s.getReg .x9 + 18446744073709551552#64 ∧ t.getReg .x24 = S ∧ t.getReg .x25 = s.getMem S ∧
       ∀ a, t.getMem a = if a = S + 24#64 then (s.getMem B <<< 32) >>> 32 else if a = S + 16#64 then s.getMem (F + 112#64) else if a = S + 8#64 then s.getMem (S + 8#64) + 1#64 else s.getMem a := by
   subst hF hS hB
-  refine ⟨_, ⟨symRun_reloc rd5 rfl (CodeAt.sub hc.read 9 20 (by decide)) s hpc (by
-      simp only [Result.obligs, rd5.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨n1, n2, n3, v4, v5, v8, v7, v6, v3, v2, v1⟩),
-    by rw [SymState.toState_pc]; dsimp only [rd5.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl, SymState.regsPreserved rfl s _⟩, rfl, rfl, rfl, rfl, rfl, fun a => ?_⟩
+  refine ⟨_, mkStp rd5 (subAt hc.read 9 20) hpc (by
+      simp only [Result.obligs, rd5.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨n1, n2, n3, v4, v5, v8, v7, v6, v3, v2, v1⟩), rfl, rfl, rfl, rfl, rfl, fun a => ?_⟩
   simp only [SymState.toState_getMem, rd5.res, memEval, Addr.eval, E.eval, BinOp.eval, BitVec.add_zero, show (1#64 : Word).toNat % 64 = 1 from rfl, show (5#64 : Word).toNat % 64 = 5 from rfl,
     show (32#64 : Word).toNat % 64 = 32 from rfl]
 
@@ -135,7 +112,7 @@ theorem read_specB (hc : SrAt image b) (h : TabOK T) : ReadSpecB image b T := by
   obtain ⟨s1, t1, m1⟩ : ∃ u, Stp image (ad b 601) 2 2 [] s u ∧ ∀ a, u.getMem a = if a = BitVec.ofNat 64 (T.F + 112) then BitVec.ofNat 64 j else if a = BitVec.ofNat 64 (T.F + 136) then s.getReg .x1 else s.getMem a := by
     have v1 : Ok (s.getReg .x2 + 112#64) := by rw [hE.sp, ad8]; exact ok (by omega) (by omega)
     have v2 : Ok (s.getReg .x2 + 136#64) := by rw [hE.sp, ad8]; exact ok (by omega) (by omega)
-    refine ⟨_, ⟨symRun_reloc rd1 rfl (CodeAt.sub hc.read 0 2 (by decide)) s (codeA hpc hc.read)
+    refine ⟨_, ⟨symRun_reloc rd1 rfl (subAt hc.read 0 2) s (codeA hpc hc.read)
       (by simp only [Result.obligs, rd1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; exact ⟨v1, v2⟩), by rw [SymState.toState_pc]; dsimp only [rd1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl,
       SymState.regsPreserved rfl s _⟩, fun a => ?_⟩
     rw [← r10, ← ad8 T.F 112, ← ad8 T.F 136, ← hE.sp]
@@ -166,7 +143,7 @@ theorem read_specB (hc : SrAt image b) (h : TabOK T) : ReadSpecB image b T := by
   -- mask, field, bucket base
   obtain ⟨s4, n4, hn4, t4, x31, M4⟩ : ∃ u n, n ≤ 3 ∧ Stp image (ad b 601) n 6 [.x31] s3 u ∧ u.getReg .x31 = BitVec.ofNat 64 (2 ^ T.bt c - 1) ∧ ∀ a, u.getMem a = s1.getMem a := by
     obtain ⟨u, hu, u31, mu⟩ : ∃ u, Stp image (ad b 601) 2 (if (s3.getReg .x8).toNat < (s3.getReg .x20).toNat then 5 else 6) [.x31] s3 u ∧ u.getReg .x31 = s3.getReg .x23 ∧ ∀ a, u.getMem a = s3.getMem a :=
-      ⟨_, ⟨symRun_reloc rd2 rfl (CodeAt.sub hc.read 3 2 (by decide)) s3 q3 (by trivial), by rw [SymState.toState_pc]; dsimp only [rd2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl,
+      ⟨_, ⟨symRun_reloc rd2 rfl (subAt hc.read 3 2) s3 q3 (by trivial), by rw [SymState.toState_pc]; dsimp only [rd2.res, E.eval]; exact pcF (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl,
         SymState.regsPreserved rfl s3 _⟩, rfl, fun a => rfl⟩
     rw [k3 _ (by decide), k3 _ (by decide), hA.1, hE.s4, tn (by omega), tn (by omega)] at hu
     have hb := (h.bt c n1).2.2
@@ -177,7 +154,7 @@ theorem read_specB (hc : SrAt image b) (h : TabOK T) : ReadSpecB image b T := by
       have w3 := tab1 3 (by omega)
       rw [← ad8 _ (8 * 3), ← y9] at v3 w3
       obtain ⟨w, hw, w31, mw⟩ : ∃ w, Stp image (ad b 601) 1 6 [.x31] u w ∧ w.getReg .x31 = u.getMem (u.getReg .x9 + 24#64) ∧ ∀ a, w.getMem a = u.getMem a :=
-        ⟨_, ⟨symRun_reloc rd3 rfl (CodeAt.sub hc.read 5 1 (by decide)) u hu.pc (by simp only [Result.obligs, rd3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; exact v3),
+        ⟨_, ⟨symRun_reloc rd3 rfl (subAt hc.read 5 1) u hu.pc (by simp only [Result.obligs, rd3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; exact v3),
           by rw [SymState.toState_pc]; dsimp only [rd3.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl, SymState.regsPreserved rfl u _⟩, rfl, fun a => rfl⟩
       exact ⟨w, 3, le_rfl, hu.trans hw [.x31], by rw [w31, mu, M3, ← hb]; exact w3, fun a => (mw a).trans ((mu a).trans (M3 a))⟩
     · rw [if_neg q] at hu hb
@@ -187,7 +164,7 @@ theorem read_specB (hc : SrAt image b) (h : TabOK T) : ReadSpecB image b T := by
     have v4 := rowOk h n1 (k := 4) (by omega)
     have w4 := tab1 4 (by omega)
     rw [← ad8 _ (8 * 4), ← y9] at v4 w4
-    exact ⟨_, ⟨symRun_reloc rd4 rfl (CodeAt.sub hc.read 6 2 (by decide)) s4 t4.pc (by simp only [Result.obligs, rd4.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; exact v4),
+    exact ⟨_, ⟨symRun_reloc rd4 rfl (subAt hc.read 6 2) s4 t4.pc (by simp only [Result.obligs, rd4.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; exact v4),
       by rw [SymState.toState_pc]; dsimp only [rd4.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl, SymState.regsPreserved rfl s4 _⟩, rfl, (M4 _).trans w4, M4⟩
   -- ms_link
   obtain ⟨s6, t6, q6, ra6, g6, m6⟩ := callS (i := 8) hc.read rfl rfl s5 t5.pc

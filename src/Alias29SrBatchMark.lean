@@ -40,13 +40,10 @@ theorem unmark_loop (F : List PEnt) (x y : Nat) : (withL F x).foldl (fun (m : Na
   · rfl
   · exact mark_zero fun j hj e => h ⟨j, hj, e⟩
 
-abbrev mk0.res : Result :=
-  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem mk0 : (symRun {} (bm 0 1) 0x1000#64 1) = some mk0.res := by rfl
-abbrev mk1.res : Result :=
-  let e0 := (zL (zR .x27) (zC 3))
-  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))), r5 := (.ld (zA e0 (zC 0x117ff8))), r6 := e0, r14 := (zS (zC 0) (zR .x14)), r31 := (zC 0x124000) }, [], [.valid ⟨(some e0), 0x117ff8#64⟩ 8, zV .x2 120]⟩, (zC 0x101c), .fuel, 7, 7⟩
-theorem mk1 : (symRun {} (bm 2 7) 0x1000#64 7) = some mk1.res := by rfl
+abbrev mk0.res := eval% srRes {} (bm 0 1) 1
+theorem mk0 : symRun {} (bm 0 1) 0x1000#64 1 = some mk0.res := rfl
+abbrev mk1.res := eval% srRes {} (bm 2 7) 7
+theorem mk1 : symRun {} (bm 2 7) 0x1000#64 7 = some mk1.res := rfl
 
 /-- `ms_mark` for a list `l` of entries. -/
 theorem mark_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i x ny : Nat} {F : List PEnt} (e : Env T s) (hi : T.Nd i) (hA : AtN T s i) (hpc : s.pc = ad b 467)
@@ -62,7 +59,7 @@ theorem mark_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
   obtain ⟨F8, F0, F1⟩ := h.F
   obtain ⟨-, e8, e0, e1⟩ := h.eb i hi
   -- save ra
-  have r0 := symRun_reloc mk0 rfl (CodeAt.sub hc.mark 0 1 (by decide)) s (hpc.trans (BitVec.add_zero _).symm)
+  have r0 := symRun_reloc mk0 rfl (subAt hc.mark 0 1) s (hpc.trans (BitVec.add_zero _).symm)
     (by simp only [Result.obligs, mk0.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; rw [e.sp]; exact (ad8 T.F 120).symm ▸ ok (by omega) (by omega))
   have p0 : mk0.res.pc.eval s + (ad b 467 + BitVec.ofNat 64 (4 * 0) - 0x1000#64) = ad (ad b 467) 1 := by dsimp only [mk0.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p0] at r0
@@ -95,9 +92,9 @@ theorem mark_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
   -- head of the list
   have a5 : s2.getReg .x27 <<< 3 + 0x117ff8#64 = BitVec.ofNat 64 (aHL + 8 * x) := by
     rw [k2 _ (by decide), r27, bv_shl_ofNat_eq _ 3 (by omega) (by omega), show (0x117ff8#64 : Word) = BitVec.ofNat 64 0x117ff8 from rfl, ad8]; congr 1; omega
-  have r3 := symRun_reloc mk1 rfl (CodeAt.sub hc.mark 2 7 (by decide)) s2 q2
+  have r3 := symRun_reloc mk1 rfl (subAt hc.mark 2 7) s2 q2
     (by
-      simp only [Result.obligs, mk1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, evL _ 3 (by decide)]; rw [a5, k2 .x2 (by decide), e.sp]
+      simp only [Result.obligs, mk1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, eL3]; rw [a5, k2 .x2 (by decide), e.sp]
       exact ⟨ok (by omega) (by omega), (ad8 T.F 120).symm ▸ ok (by omega) (by omega)⟩)
   have p3 : mk1.res.pc.eval s2 + (ad b 467 + BitVec.ofNat 64 (4 * 2) - 0x1000#64) = ad (ad b 467) 9 := by dsimp only [mk1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p3] at r3
@@ -169,15 +166,10 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word}
 
-abbrev fu0.res : Result :=
-  let e0 := (zL (zR .x8) (zC 6))
-  let e1 := (zA (zR .x22) e0)
-  ⟨⟨{ RegFile.init with r5 := (zA (zL (.ld e1) (zC 3)) (zC 0x118000)), r6 := (zC 0x118000) }, [((zM .x24 8), (zR .x25))], [.ne ⟨(some e1), 0#64⟩ (zM .x24 8), .valid ⟨(some e1), 0#64⟩ 8, zV .x24 8]⟩, (zC 0x101c), .fuel, 7, 7⟩
-theorem fu0 : (symRun { noAlias := true } (bs 168 7) 0x1000#64 7) = some fu0.res := by rfl
-abbrev fu1.res : Result :=
-  let e0 := (zL (zR .x25) (zC 3))
-  ⟨⟨{ RegFile.init with r5 := (zR .x25), r6 := (zA (zR .x13) (zL (zA (zL (zR .x25) (zC 1)) (zR .x25)) (zC 3))), r7 := e0, r30 := (zA e0 (zC 0x172000)), r31 := (zC 0x118000) }, [], []⟩, (zC 0x1024), .fuel, 9, 9⟩
-theorem fu1 : (symRun {} (bs 179 9) 0x1000#64 9) = some fu1.res := by rfl
+abbrev fu0.res := eval% srRes {noAlias:=true} (bs 168 7) 7
+theorem fu0 : symRun {noAlias:=true} (bs 168 7) 0x1000#64 7 = some fu0.res := rfl
+abbrev fu1.res := eval% srRes {} (bs 179 9) 9
+theorem fu1 : symRun {} (bs 179 9) 0x1000#64 9 = some fu1.res := rfl
 
 /-- Memory that `m2_full` writes. -/
 abbrev fuR (i n : Nat) : List (Nat × Nat) := [(Tab.sa i + 8, Tab.sa i + 16), (aHL, aHL + 8 * 6144), (aHN, aHN + 8 * n)]
@@ -201,9 +193,9 @@ theorem full_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
     rw [e.s6, hN.1, bv_shl_ofNat_eq _ 6 (by omega) (by omega), ad8, sai2]; congr 2; ring
   have b2 : s.getReg .x24 + 8#64 = BitVec.ofNat 64 (Tab.sa i + 8) := by rw [r24]; exact ad8 _ 8
   -- the length, and the bound of `m2_zhl`
-  have r0 := symRun_reloc fu0 rfl (CodeAt.sub hc.search 168 7 (by decide)) s hpc
+  have r0 := symRun_reloc fu0 rfl (subAt hc.search 168 7) s hpc
     (by
-      simp only [Result.obligs, fu0.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, evA, evL _ 6 (by decide), BitVec.add_zero]; rw [b1, b2]
+      simp only [Result.obligs, fu0.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, evA, eL6, BitVec.add_zero]; rw [b1, b2]
       exact ⟨ne' (by omega) (by omega) (by omega), ok (by omega) (by omega), ok (by omega) (by omega)⟩)
   have p0 : fu0.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 168) - 0x1000#64) = ad b 175 := by dsimp only [fu0.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p0] at r0
@@ -245,7 +237,7 @@ theorem full_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
     simp only [List.mem_cons, List.not_mem_nil, or_false, not_or] at hr
     rw [g3 r (by simp [hr]), k2 r (by simp [hr])]
   -- registers of `m2_hl`
-  have r4 := symRun_reloc fu1 rfl (CodeAt.sub hc.search 179 9 (by decide)) s3 p3 (by trivial)
+  have r4 := symRun_reloc fu1 rfl (subAt hc.search 179 9) s3 p3 (by trivial)
   have p4 : fu1.res.pc.eval s3 + (b + BitVec.ofNat 64 (4 * 179) - 0x1000#64) = ad b 188 := by dsimp only [fu1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p4] at r4
   have g4 : RegsPreserved [.x5, .x6, .x7, .x30, .x31] s3 (fu1.res.st.toState s3 (ad b 188)) := SymState.regsPreserved rfl s3 _

@@ -20,9 +20,8 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-abbrev l6.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 1) }, [], []⟩, (.ite .eq (zR .x8) (zC 1) (zC 0x1028) (zC 0x1008)), .branch, 2, 2⟩
-theorem l6 : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9) = some l6.res := by rfl
+abbrev l6.res := eval% srRes {} ((CODE_ms_search.drop 57).take 2) 9
+theorem l6 : symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9 = some l6.res := rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}
 
@@ -67,7 +66,7 @@ theorem found_blk (hb : SrAt image b) (hT : TabOK T) (hPs : PairSpec image b T) 
     exact ⟨e, ps, w0, (M1 _).trans w1, (M1 _).trans w2, Chain.frameZ (n := ps.sum + 1) (fun j _ => M1 _) ps (fun j hj => Nat.lt_succ_of_le (List.single_le_sum (by simp) j hj)) w3⟩)
   obtain ⟨m, k, hm, hk, a2⟩ := R2
   have x8 : t2.getReg .x8 = 1#64 := (K2 _ (by decide)).trans ((k1 _ (by decide)).trans hA.1.1)
-  have a3 := symRun_reloc l6 rfl (CodeAt.sub hb.search 57 2 (by decide)) t2 (by rw [p2, r1]; exact adad b 56 1) trivial
+  have a3 := symRun_reloc l6 rfl (subAt hb.search 57 2) t2 (by rw [p2, r1]; exact adad b 56 1) trivial
   have r := SymState.regsPreserved (st := l6.res.st) (clob := [.x6]) rfl t2 (l6.res.pc.eval t2 + (b + BitVec.ofNat 64 (4 * 57) - 0x1000#64))
   have M3 := SymState.memEq_of_nil (st := l6.res.st) rfl t2 (l6.res.pc.eval t2 + (b + BitVec.ofNat 64 (4 * 57) - 0x1000#64))
   have K : RegsPreserved [.x1, .x5, .x6, .x10, .x11] s (l6.res.st.toState t2 (l6.res.pc.eval t2 + (b + BitVec.ofNat 64 (4 * 57) - 0x1000#64))) :=

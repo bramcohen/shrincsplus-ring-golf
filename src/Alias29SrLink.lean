@@ -155,44 +155,12 @@ theorem Lnk.spec {f B eb bt j : Nat} {es : List PEnt} {L : List Nat} {s t : Mach
 
 /-! ### `ms_link` -/
 
-abbrev lk1.res : Result :=
-  let e0 := (zL (zR .x10) (zC 1))
-  let e1 := (zA e0 (zR .x10))
-  let e2 := (zL e1 (zC 3))
-  let e3 := (zA (zR .x13) e2)
-  let e4 := (zA (zR .x9) (zC 40))
-  let e5 := (.ld e4)
-  let e6 := (zL (zR .x8) e5)
-  let e7 := (zA e6 (zR .x15))
-  let e8 := (.ld e3)
-  let e9 := (zN e8 (zR .x31))
-  let e10 := (zL e9 (zC 3))
-  let e11 := (zA e7 e10)
-  let e12 := (.ld e11)
-  let e13 := (zA (zR .x10) (zC 1))
-  ⟨⟨{ RegFile.init with r5 := e3, r6 := e11, r7 := e12, r10 := e13, r29 := (zL e13 (zC 32)), r30 := e10 }, [], [.valid ⟨(some e11), 0#64⟩ 8, zV .x9 40, .valid ⟨(some e3), 0#64⟩ 8]⟩, (.ite .ne e12 (zC 0) (zC 0x1048) (zC 0x103c)), .branch, 15, 15⟩
-theorem lk1 : (symRun {} (CODE_ms_link.take 15) 0x1000#64 15) = some lk1.res := by rfl
-abbrev lk2.res : Result :=
-  let e0 := (zO (zR .x29) (zR .x10))
-  ⟨⟨{ RegFile.init with r7 := e0 }, [((zM .x6 0), e0)], [zV .x6 0]⟩, (zC 0x1008), .fuel, 2, 2⟩
-theorem lk2 : (symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2) = some lk2.res := by rfl
-abbrev lk3.res : Result :=
-  let e0 := (zG (zR .x7) (zC 32))
-  let e1 := (zA e0 (zC 0xffffffffffffffff))
-  let e2 := (zL e1 (zC 1))
-  let e3 := (zA e2 e0)
-  let e4 := (zA e3 (zC 0xffffffffffffffff))
-  let e5 := (zL e4 (zC 3))
-  let e6 := (zA (zR .x13) e5)
-  let e7 := (zL (zR .x7) (zC 32))
-  let e8 := (zG e7 (zC 32))
-  let e9 := (zO e8 (zR .x29))
-  let e10 := (zL (zR .x10) (zR .x14))
-  let e11 := (zA e6 (zC 16))
-  let e12 := (.ld e11)
-  let e13 := (zO e12 e10)
-  ⟨⟨{ RegFile.init with r5 := e6, r7 := e9, r10 := e10, r28 := e13 }, [((zM .x6 0), e9), (⟨(some e6), 16#64⟩, e13)], [zV .x6 0, .valid ⟨(some e6), 16#64⟩ 8]⟩, (zC 0x1038), .fuel, 14, 14⟩
-theorem lk3 : (symRun { noAlias := true } ((CODE_ms_link.drop 18).take 14) 0x1000#64 14) = some lk3.res := by rfl
+abbrev lk1.res := eval% srRes {} (CODE_ms_link.take 15) 15
+theorem lk1 : symRun {} (CODE_ms_link.take 15) 0x1000#64 15 = some lk1.res := rfl
+abbrev lk2.res := eval% srRes {} ((CODE_ms_link.drop 15).take 2) 2
+theorem lk2 : symRun {} ((CODE_ms_link.drop 15).take 2) 0x1000#64 2 = some lk2.res := rfl
+abbrev lk3.res := eval% srRes {noAlias:=true} ((CODE_ms_link.drop 18).take 14) 14
+theorem lk3 : symRun {noAlias:=true} ((CODE_ms_link.drop 18).take 14) 0x1000#64 14 = some lk3.res := rfl
 
 theorem lo0_toNat (v : Node) : (nodeLo0 v).toNat = v.toNat % 2 ^ 64 := by unfold nodeLo0; rw [BitVec.extractLsb'_toNat]; simp
 
@@ -248,7 +216,7 @@ theorem link_core (hc : SrAt image b) (h : TabOK T) {s : MachineState} {i j f B 
       u.getReg .x7 = BitVec.ofNat 64 (hd1 l + 2 ^ 32 * hd1 l.reverse) ∧ ∀ a, u.getMem a = s.getMem a := by
     have o1 : Ok (s.getReg .x13 + (s.getReg .x10 <<< 1 + s.getReg .x10) <<< 3) := by rw [a1]; exact ok (by omega) (by omega)
     have o3 := (congrArg (fun a => accessValid a 8) a3).trans (ok (x := B + 8 * x) (by omega) (by omega))
-    refine ⟨_, ⟨symRun_reloc lk1 rfl (CodeAt.sub hc.link 0 15 (by decide)) s (codeA hpc hc.link)
+    refine ⟨_, ⟨symRun_reloc lk1 rfl (subAt hc.link 0 15) s (codeA hpc hc.link)
       (by simp only [Result.obligs, lk1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨o3, v5, o1⟩), ?_, SymState.regsPreserved rfl s _⟩, ?_, a2, a3, ?_, ?_, fun a => rfl⟩
     · rw [SymState.toState_pc]; dsimp only [lk1.res, E.eval]
       refine pcF (c := CmpOp.ne.eval _ _) ?_ rfl rfl
@@ -277,7 +245,7 @@ theorem link_core (hc : SrAt image b) (h : TabOK T) {s : MachineState} {i j f B 
   · -- an empty bucket
     rw [if_pos (by rfl)] at hu
     obtain ⟨w, hw, mw⟩ : ∃ w, Stp image (ad b 434) 2 17 [.x7] u w ∧ ∀ a, w.getMem a = if a = BitVec.ofNat 64 (B + 8 * x) then BitVec.ofNat 64 (j + 1 + 2 ^ 32 * (j + 1)) else s.getMem a := by
-      refine ⟨_, ⟨symRun_reloc lk2 rfl (CodeAt.sub hc.link 15 2 (by decide)) u hu.pc (by simp only [Result.obligs, lk2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact vB),
+      refine ⟨_, ⟨symRun_reloc lk2 rfl (subAt hc.link 15 2) u hu.pc (by simp only [Result.obligs, lk2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact vB),
         by rw [SymState.toState_pc]; dsimp only [lk2.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl, SymState.regsPreserved rfl u _⟩, fun a => ?_⟩
       rw [← two_halves (by omega) (by omega), BitVec.or_comm, ← u29, ← u10, ← u6, ← mu a]
       simp only [SymState.toState_getMem, lk2.res, memEval, Addr.eval, E.eval, BinOp.eval, BitVec.add_zero]
@@ -311,7 +279,7 @@ theorem link_core (hc : SrAt image b) (h : TabOK T) {s : MachineState} {i j f B 
     obtain ⟨w, hw, mw⟩ : ∃ w, Stp image (ad b 434) 14 32 [.x5, .x7, .x10, .x28] u w ∧ ∀ a, w.getMem a = if a = BitVec.ofNat 64 (B + 8 * x) then BitVec.ofNat 64 (hd1 (l' ++ [z]) + 2 ^ 32 * (j + 1)) else
         if a = BitVec.ofNat 64 (T.eb i + 24 * z + 16) then s.getMem (BitVec.ofNat 64 (T.eb i + 24 * z + 16)) ||| BitVec.ofNat 64 (j + 1) <<< f else s.getMem a := by
       have vZ := (congrArg (fun a => accessValid (a + 16#64) 8) z2).trans ((congrArg (fun a => accessValid a 8) (ad8 _ 16)).trans (ok (x := T.eb i + 24 * z + 16) (by omega) (by omega)))
-      refine ⟨_, ⟨symRun_reloc lk3 rfl (CodeAt.sub hc.link 18 14 (by decide)) u hu.pc (by simp only [Result.obligs, lk3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨vB, vZ⟩),
+      refine ⟨_, ⟨symRun_reloc lk3 rfl (subAt hc.link 18 14) u hu.pc (by simp only [Result.obligs, lk3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨vB, vZ⟩),
         by rw [SymState.toState_pc]; dsimp only [lk3.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl, SymState.regsPreserved rfl u _⟩, fun a => ?_⟩
       rw [← two_halves d1 (by omega), ← lowHalf d1 d2, ← u29, ← u7, ← wz, ← ad8 (T.eb i + 24 * z) 16, ← z2, ← u10, ← u6, ← mu a]
       conv_rhs => rw [← f64, ← u14]

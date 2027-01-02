@@ -210,30 +210,16 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-abbrev l1.res : Result :=
-  let e0 := (zL (zR .x8) (zC 5))
-  let e1 := (zA (zR .x22) e0)
-  ⟨⟨{ RegFile.init with r5 := e0, r24 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x104c) (zC 0x1010)), .branch, 4, 4⟩
-theorem l1 : (symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9) = some l1.res := by rfl
-abbrev l2.res : Result :=
-  let e0 := (zA (zR .x9) (zC 16))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r6 := e1 }, [], [zV .x9 16]⟩, (.ite .geu (zR .x25) e1 (zC 0x1118) (zC 0x1008)), .branch, 2, 2⟩
-theorem l2 : (symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9) = some l2.res := by rfl
-abbrev l3.res : Result :=
-  let e0 := (zA (zR .x24) (zC 24))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r7 := e1 }, [], [zV .x24 24]⟩, (.ite .ne e1 (zC 0) (zC 0x1020) (zC 0x1008)), .branch, 2, 2⟩
-theorem l3 : (symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9) = some l3.res := by rfl
-abbrev l4.res : Result :=
-  let e0 := (zA (zR .x24) (zC 8))
-  let e1 := (.ld e0)
-  let e2 := (zN e1 (zC 1))
-  ⟨⟨{ RegFile.init with r5 := e2, r8 := (zA (zL (zR .x8) (zC 1)) e2), r9 := (zA (zR .x9) (zC 64)) }, [], [zV .x24 8]⟩, (zC 0xfe0), .jump, 6, 6⟩
-theorem l4 : (symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9) = some l4.res := by rfl
-abbrev l5.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x25) (zR .x21) (zC 0x10dc) (zC 0x1004)), .branch, 1, 1⟩
-theorem l5 : (symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9) = some l5.res := by rfl
+abbrev l1.res := eval% srRes {} ((CODE_ms_search.drop 42).take 4) 9
+theorem l1 : symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9 = some l1.res := rfl
+abbrev l2.res := eval% srRes {} ((CODE_ms_search.drop 46).take 2) 9
+theorem l2 : symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9 = some l2.res := rfl
+abbrev l3.res := eval% srRes {} ((CODE_ms_search.drop 48).take 2) 9
+theorem l3 : symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9 = some l3.res := rfl
+abbrev l4.res := eval% srRes {} ((CODE_ms_search.drop 50).take 6) 9
+theorem l4 : symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9 = some l4.res := rfl
+abbrev l5.res := eval% srRes {} ((CODE_ms_search.drop 61).take 1) 9
+theorem l5 : symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9 = some l5.res := rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx} {s : MachineState}
 
@@ -253,7 +239,7 @@ theorem ask_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 42) (hE : 
     rw [hE.s6, hA.1]
     change _ + BitVec.ofNat 64 i <<< (5 : Nat) = _
     rw [bv_shl_ofNat_eq i 5 (by decide) (by omega), bv_ofNat_add]; unfold Tab.sa; congr 1; omega
-  have a := symRun_reloc l1 rfl (CodeAt.sub hb.search 42 4 (by decide)) s hpc (by
+  have a := symRun_reloc l1 rfl (subAt hb.search 42 4) s hpc (by
     simp only [Result.obligs, l1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, e5, BitVec.add_zero]
     exact ok (by unfold Tab.sa; omega) (by unfold Tab.sa MEMORY_BYTES; omega))
   have r := SymState.regsPreserved (st := l1.res.st) (clob := [.x5, .x24, .x25]) rfl s (l1.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 42) - 0x1000#64))
@@ -272,7 +258,7 @@ theorem cap_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 46) (hE : 
   have e2 : s.getReg .x9 + 16#64 = BitVec.ofNat 64 (T.row i + 8 * 2) := by rw [hA.1.2]; exact bv_ofNat_add _ _
   obtain ⟨w2, _, w2''⟩ := hT.cap i hi
   have w := (rowW hT hE hi (k := 2) (by omega)).trans w2
-  have a := symRun_reloc l2 rfl (CodeAt.sub hb.search 46 2 (by decide)) s hpc (by
+  have a := symRun_reloc l2 rfl (subAt hb.search 46 2) s hpc (by
     simp only [Result.obligs, l2.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, e2]
     exact rowOk hT hi (by omega))
   have r := SymState.regsPreserved (st := l2.res.st) (clob := [.x6]) rfl s (l2.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 46) - 0x1000#64))
@@ -288,7 +274,7 @@ theorem cap_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 46) (hE : 
 theorem tip_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 61) (hE : Env T s) {i n : Nat} (hA : AtS T s i n) (hn : n ≤ T.R) :
     ∃ t, Steps image s 1 1 t ∧ t.pc = ad b (if T.R ≤ n then 116 else 62) ∧ Env T t ∧ AtS T t i n ∧ RegsPreserved allClob s t ∧ ∀ a, t.getMem a = s.getMem a := by
   have hR := hT.R
-  have a := symRun_reloc l5 rfl (CodeAt.sub hb.search 61 1 (by decide)) s hpc trivial
+  have a := symRun_reloc l5 rfl (subAt hb.search 61 1) s hpc trivial
   have r := SymState.regsPreserved (st := l5.res.st) (clob := []) rfl s (l5.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 61) - 0x1000#64))
   have m := SymState.memEq_of_nil (st := l5.res.st) rfl s (l5.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 61) - 0x1000#64))
   refine ⟨_, a, ?_, Env.keepZ hE (r.mono (by decide)) m, ⟨⟨(r _ (by decide)).trans hA.1.1, (r _ (by decide)).trans hA.1.2⟩, (r _ (by decide)).trans hA.2.1, (r _ (by decide)).trans hA.2.2⟩, r.mono (by decide), m⟩
@@ -303,7 +289,7 @@ theorem look_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 48) (hE :
     ∃ t, Steps image s 2 2 t ∧ t.pc = ad b (if h = 0 then 50 else 56) ∧ Env T t ∧ AtS T t i n ∧ RegsPreserved allClob s t ∧ ∀ a, t.getMem a = s.getMem a := by
   have h0 := hT.tip0
   have e2 : s.getReg .x24 + 24#64 = BitVec.ofNat 64 (Tab.sa i + 24) := by rw [hA.2.1]; exact bv_ofNat_add _ _
-  have a := symRun_reloc l3 rfl (CodeAt.sub hb.search 48 2 (by decide)) s hpc (by
+  have a := symRun_reloc l3 rfl (subAt hb.search 48 2) s hpc (by
     simp only [Result.obligs, l3.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, e2]
     exact ok (by unfold Tab.sa; omega) (by unfold Tab.sa MEMORY_BYTES; omega))
   have r := SymState.regsPreserved (st := l3.res.st) (clob := [.x7]) rfl s (l3.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 48) - 0x1000#64))
@@ -320,7 +306,7 @@ theorem down_blk (hb : SrAt image b) (hT : TabOK T) (hpc : s.pc = ad b 50) (hE :
     ∃ t, Steps image s 6 6 t ∧ t.pc = ad b 42 ∧ Env T t ∧ AtN T t (2 * i + st % 2) ∧ RegsPreserved allClob s t ∧ ∀ a, t.getMem a = s.getMem a := by
   have h0 := hT.tip0
   have e2 : s.getReg .x24 + 8#64 = BitVec.ofNat 64 (Tab.sa i + 8) := by rw [hA.2.1]; exact bv_ofNat_add _ _
-  have a := symRun_reloc l4 rfl (CodeAt.sub hb.search 50 6 (by decide)) s hpc (by
+  have a := symRun_reloc l4 rfl (subAt hb.search 50 6) s hpc (by
     simp only [Result.obligs, l4.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, e2]
     exact ok (by unfold Tab.sa; omega) (by unfold Tab.sa MEMORY_BYTES; omega))
   have r := SymState.regsPreserved (st := l4.res.st) (clob := [.x5, .x8, .x9]) rfl s (l4.res.pc.eval s + (b + BitVec.ofNat 64 (4 * 50) - 0x1000#64))

@@ -36,33 +36,23 @@ open Alias29.Images.FieldTree (call_step)
 
 set_option maxRecDepth 8000
 
-abbrev hS.res : Result :=
-  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem hS : (symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1) = some hS.res := by rfl
-abbrev hJ.res : Result :=
-  let e0 := (zA (zR .x9) (zC 48))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r5 := e1, r10 := (zA (zL (zR .x8) (zC 16)) e1), r11 := (zR .x18), r12 := (.ld (zR .x10)), r13 := (.ld (zA (zR .x10) (zC 8))), r14 := (zC 0), r15 := (.ld (zR .x11)), r16 := (.ld (zA (zR .x11) (zC 8))), r17 := (zC 0) }, [], [zV .x9 48, zV .x11 8, zV .x11 0, zV .x10 8, zV .x10 0]⟩, (zC 0x1028), .fuel, 10, 10⟩
-theorem hJ : (symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10) = some hJ.res := by rfl
-abbrev hR.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))) }, [], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem hR : (symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1) = some hR.res := by rfl
+abbrev hS.res := eval% srRes {} ((CODE_ms_hjoin.drop 0).take 1) 1
+theorem hS : symRun {} ((CODE_ms_hjoin.drop 0).take 1) 0x1000#64 1 = some hS.res := rfl
+abbrev hJ.res := eval% srRes {} ((CODE_ms_hjoin.drop 1).take 10) 10
+theorem hJ : symRun {} ((CODE_ms_hjoin.drop 1).take 10) 0x1000#64 10 = some hJ.res := rfl
+abbrev hR.res := eval% srRes {} ((CODE_ms_hjoin.drop 13).take 1) 1
+theorem hR : symRun {} ((CODE_ms_hjoin.drop 13).take 1) 0x1000#64 1 = some hR.res := rfl
 abbrev hT'.res : Result :=
   let e0 := (zL (zR .x8) (zC 6))
   let e1 := (zA (zR .x19) e0)
   ⟨⟨{ RegFile.init with r6 := e1, r10 := (.ld (zA (zR .x9) (zC 48))), r12 := (.ld e1), r13 := (.ld (zA e1 (zC 8))), r14 := (.ld (zA e1 (zC 16))), r15 := (.ld (zA e1 (zC 32))), r16 := (.ld (zA e1 (zC 40))), r17 := (.ld (zA e1 (zC 48))) }, [], [zV .x9 48, .valid ⟨(some e1), 48#64⟩ 8, .valid ⟨(some e1), 40#64⟩ 8, .valid ⟨(some e1), 32#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .ne (zR .x23) (zC 0) (zC 0x103c) (zC 0x1028)), .branch, 10, 10⟩
 theorem hT' : (symRun {} ((CODE_ms_htip.drop 1).take 10) 0x1000#64 10) = some hT'.res := by rfl
-abbrev hU.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zL (zA (zL (zR .x25) (zC 17)) (zR .x8)) (zC 16)), r11 := (zR .x18) }, [], []⟩, (zC 0x1024), .jump, 5, 5⟩
-theorem hU : (symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5) = some hU.res := by rfl
-abbrev hV.res : Result :=
-  let e0 := (zS (zR .x8) (zR .x20))
-  let e1 := (zL e0 (zC 48))
-  ⟨⟨{ RegFile.init with r6 := (zL (zR .x25) (zC 16)), r7 := e1, r11 := (zO (zR .x18) e1) }, [], []⟩, (zC 0x1010), .fuel, 4, 4⟩
-theorem hV : (symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4) = some hV.res := by rfl
-abbrev hW.res : Result :=
-  ⟨⟨{ RegFile.init with r10 := (zA (zR .x10) (zR .x6)) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem hW : (symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1) = some hW.res := by rfl
+abbrev hU.res := eval% srRes {} ((CODE_ms_htip.drop 11).take 5) 5
+theorem hU : symRun {} ((CODE_ms_htip.drop 11).take 5) 0x1000#64 5 = some hU.res := rfl
+abbrev hV.res := eval% srRes {} ((CODE_ms_htip.drop 16).take 4) 4
+theorem hV : symRun {} ((CODE_ms_htip.drop 16).take 4) 0x1000#64 4 = some hV.res := rfl
+abbrev hW.res := eval% srRes {} ((CODE_ms_htip.drop 20).take 1) 1
+theorem hW : symRun {} ((CODE_ms_htip.drop 20).take 1) 0x1000#64 1 = some hW.res := rfl
 
 variable {image : Image} {b : Word} {T : Tab}
 
@@ -116,7 +106,7 @@ theorem tail_spec (hb : SrAt image b) (hT : TabOK T) {p : Nat} (c1 : CallAt imag
     rw [M4 _ (by intro r hr; rw [List.mem_singleton.mp hr, bv_ofNat_toNat_of_lt (by unfold MEMORY_BYTES at Fhi; omega)]; dsimp only; omega), hra]
   have e120 : BitVec.ofNat 64 T.F + 120#64 = BitVec.ofNat 64 (T.F + 120) := ofN
   have hc1 : CodeAt image (ad b (p + 2)) ((CODE_ms_hjoin.drop 13).take 1) := by
-    have := CodeAt.sub hc 0 1 (by decide)
+    have := subAt hc 0 1
     rwa [Nat.mul_zero, BitVec.add_zero, List.drop_zero, List.take_take] at this
   have a5 := symRun_reloc hR rfl hc1 t4 (by rw [p4, r3]; exact adad b (p + 1) 1) (by
     simp only [Result.obligs, hR.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, sp4, e120]
@@ -240,7 +230,7 @@ theorem hjoin_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : 
   obtain ⟨t8, thi⟩ := hT.tb
   have Fhi' := Fhi
   unfold MEMORY_BYTES at Fhi'
-  obtain ⟨t1, a1, p1, k1, v1, m1⟩ := save_spec hT (by simpa using CodeAt.sub hb.hjoin 0 1 (by decide)) s hpc hE.sp
+  obtain ⟨t1, a1, p1, k1, v1, m1⟩ := save_spec hT (by simpa using subAt hb.hjoin 0 1) s hpc hE.sp
   have far : ∀ z, z + 8 ≤ T.F + 120 → t1.getMem (BitVec.ofNat 64 z) = s.getMem (BitVec.ofNat 64 z) := fun z hz => m1 _ (by
     intro r hr; rw [List.mem_singleton.mp hr, bv_ofNat_toNat_of_lt (by omega)]; dsimp only; omega)
   have tabw : t1.getMem (BitVec.ofNat 64 (T.row i + 48)) = T.w i.log2 6 := by
@@ -255,7 +245,7 @@ theorem hjoin_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : 
   have x9 := (k1 .x9).trans hat.2
   have x8 := (k1 .x8).trans hat.1
   have x18 := (k1 .x18).trans hE.s2
-  have a2 := symRun_reloc hJ rfl (CodeAt.sub hb.hjoin 1 10 (by decide)) t1 (by rw [p1, adad]) (by
+  have a2 := symRun_reloc hJ rfl (subAt hb.hjoin 1 10) t1 (by rw [p1, adad]) (by
     simp only [Result.obligs, hJ.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, x10, x11, x9, e1]
     refine ⟨?_, ?_, ?_, ?_, ?_⟩ <;> refine accessValid_of_align8 ?_ ?_ <;> (try unfold Tab.row) <;> omega)
   generalize hz : hJ.res.pc.eval t1 + _ = z at a2
@@ -263,7 +253,7 @@ theorem hjoin_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : 
   have k2 : RegsPreserved hCl t1 (hJ.res.st.toState t1 z) := SymState.regsPreserved (st := hJ.res.st) rfl t1 z
   have m2 := SymState.memEq_of_nil (st := hJ.res.st) rfl t1 z
   have H := tail_spec hb hT (p := 392) (callAt hb.hjoin 11 656 0x420000ef#32 _ rfl rfl (by decide) (by decide)) (callAt hb.hjoin 12 643 0x3e8000ef#32 _ rfl rfl (by decide) (by decide))
-    (by have := CodeAt.sub hb.hjoin 13 2 (by decide); rwa [adad] at this) (hJ.res.st.toState t1 z) p2 ((k2 _ (by decide)).trans ((k1 _).trans hE.sp)) ((m2 _).trans v1)
+    (by have := subAt hb.hjoin 13 2; rwa [adad] at this) (hJ.res.st.toState t1 z) p2 ((k2 _ (by decide)).trans ((k1 _).trans hE.sp)) ((m2 _).trans v1)
     (q := q) (x := x) (y := y) (by
       simp only [SymState.toState_getReg, hJ.res, RegFile.get, E.eval, BinOp.eval, x8, x9, x18, e1, tabw, BitVec.add_zero]
       exact hq) (by
@@ -288,7 +278,7 @@ theorem htip_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : s
   have Fhi' := Fhi
   unfold MEMORY_BYTES at Fhi'
   obtain ⟨t1, a1, p1, k1, v1, m1⟩ := save_spec hT (by
-    have := CodeAt.sub hb.htip 0 1 (by decide)
+    have := subAt hb.htip 0 1
     rwa [Nat.mul_zero, BitVec.add_zero, show (CODE_ms_htip.drop 0).take 1 = (CODE_ms_hjoin.drop 0).take 1 from rfl] at this) s hpc hE.sp
   have far : ∀ z, z + 8 ≤ T.F + 120 → t1.getMem (BitVec.ofNat 64 z) = s.getMem (BitVec.ofNat 64 z) := fun z hz => m1 _ (by
     intro r hr; rw [List.mem_singleton.mp hr, bv_ofNat_toNat_of_lt (by omega)]; dsimp only; omega)
@@ -312,7 +302,7 @@ theorem htip_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : s
   rw [show (16#64 : Word) = BitVec.ofNat 64 16 from rfl, ofN, ← far _ (by omega)] at l2 r2
   rw [← far _ (by omega)] at l0 r0
   simp only [Nat.add_assoc, Nat.reduceAdd] at l0 l1 l2 r0 r1 r2
-  have a2 := symRun_reloc hT' rfl (CodeAt.sub hb.htip 1 10 (by decide)) t1 (by rw [p1, adad]) (by
+  have a2 := symRun_reloc hT' rfl (subAt hb.htip 1 10) t1 (by rw [p1, adad]) (by
     simp only [Result.obligs, hT'.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, x8, x9, x19, e1]
     have e6' : BitVec.ofNat 64 i <<< ((6#64 : Word).toNat % 64) = BitVec.ofNat 64 (64 * i) := e6
     simp only [e6', e1]
@@ -355,21 +345,21 @@ theorem htip_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : s
     unfold Tab.w1T
     cases hf : T.few
     · rw [hf] at P2
-      refine ⟨_, 5, symRun_reloc hU rfl (CodeAt.sub hb.htip 11 5 (by decide)) t2 (by rw [pc2, P2, adad]; rfl) trivial, le_rfl, ?_,
+      refine ⟨_, 5, symRun_reloc hU rfl (subAt hb.htip 11 5) t2 (by rw [pc2, P2, adad]; rfl) trivial, le_rfl, ?_,
         SymState.regsPreserved (st := hU.res.st) rfl t2 _, SymState.memEq_of_nil (st := hU.res.st) rfl t2 _, ?_, ?_, ?_⟩
       · exact (bv_reloc_off (ad b 396) _ 0x1024#64 80#64 rfl).trans (adad b 396 20)
       · simp only [SymState.toState_getReg, hU.res, RegFile.get, E.eval, BinOp.eval, y8, y25]; rfl
       · exact (SymState.regsPreserved (st := hU.res.st) (clob := [.x6, .x7, .x11]) rfl t2 _ .x10 (by decide)).trans V
       · simp only [SymState.toState_getReg, hU.res, RegFile.get, E.eval, BinOp.eval, y18, BitVec.add_zero]; rfl
     · rw [hf] at P2
-      refine ⟨_, 4, symRun_reloc hV rfl (CodeAt.sub hb.htip 16 4 (by decide)) t2 (by rw [pc2, P2, adad]; rfl) trivial, by decide, ?_,
+      refine ⟨_, 4, symRun_reloc hV rfl (subAt hb.htip 16 4) t2 (by rw [pc2, P2, adad]; rfl) trivial, by decide, ?_,
         SymState.regsPreserved (st := hV.res.st) rfl t2 _, SymState.memEq_of_nil (st := hV.res.st) rfl t2 _, ?_, ?_, ?_⟩
       · exact (bv_reloc_off (ad b 396) _ 0x1010#64 80#64 rfl).trans (adad b 396 20)
       · simp only [SymState.toState_getReg, hV.res, RegFile.get, E.eval, BinOp.eval, y25]; rfl
       · exact (SymState.regsPreserved (st := hV.res.st) (clob := [.x6, .x7, .x11]) rfl t2 _ .x10 (by decide)).trans V
       · simp only [SymState.toState_getReg, hV.res, RegFile.get, E.eval, BinOp.eval, y8, y18, y20]; rfl
   -- the header
-  have a4 := symRun_reloc hW rfl (CodeAt.sub hb.htip 20 1 (by decide)) t3 (by rw [p3, adad]) trivial
+  have a4 := symRun_reloc hW rfl (subAt hb.htip 20 1) t3 (by rw [p3, adad]) trivial
   change Steps image t3 1 1 _ at a4
   have p4 : (hW.res.st.toState t3 (hW.res.pc.eval t3 + (ad b 396 + BitVec.ofNat 64 (4 * 20) - 0x1000#64))).pc = ad b 417 :=
     (bv_reloc_off (ad b 396) _ 0x1004#64 84#64 rfl).trans (adad b 396 21)
@@ -388,7 +378,7 @@ theorem htip_spec (hb : SrAt image b) (hT : TabOK T) (s : MachineState) (hpc : s
   have gg : ∀ r, r ∉ [Reg.x6, .x7, .x10, .x11] → t4.getReg r = t2.getReg r := fun r hr =>
     (g4 r (fun h => hr (by simp [h]))).trans (g3 r (fun h => hr (by simp_all)))
   have H := tail2_spec hb hT (p := 417) (callAt hb.htip 21 656 0x3bc000ef#32 _ rfl rfl (by decide) (by decide))
-    (by have := CodeAt.sub hb.htip 22 1 (by decide); rwa [adad, show (CODE_ms_htip.drop 22).take 1 = (CODE_ms_hjoin.drop 13).take 1 from rfl] at this)
+    (by have := subAt hb.htip 22 1; rwa [adad, show (CODE_ms_htip.drop 22).take 1 = (CODE_ms_hjoin.drop 13).take 1 from rfl] at this)
     (jmpAt hb.htip 23 643 0x3800006f#32 _ rfl rfl (by decide) (by decide)) t4 p4
     ((gg _ (by decide)).trans ((k2 _ (by decide)).trans ((k1 _).trans hE.sp))) ((m4 _).trans ((m3 _).trans ((m2 _).trans v1))) (q := q)
     (by rw [h10', g4 _ (by decide), h11]; exact hq)

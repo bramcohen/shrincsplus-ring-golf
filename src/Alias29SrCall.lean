@@ -61,13 +61,8 @@ theorem rowOk {T : Tab} (h : TabOK T) {i k : Nat} (hi : T.Nd i) (hk : k < 8) : O
   have h2 := h.tb
   exact ok (by unfold Tab.row; omega) (by unfold Tab.row; omega)
 
-abbrev baS.res : Result :=
-  let e0 := (zA (zR .x9) (zC 8))
-  let e1 := (.ld e0)
-  let e2 := (zU e1 (zR .x8))
-  let e3 := (.ld (zR .x9))
-  ⟨⟨{ RegFile.init with r5 := e2, r6 := e3, r13 := (zA e2 e3) }, [], [zV .x9 0, zV .x9 8]⟩, (zC 0x1010), .fuel, 4, 7⟩
-theorem baS : (symRun {} (CODE_ms_base.take 4) 0x1000#64 4) = some baS.res := by rfl
+abbrev baS.res := eval% srRes {} (CODE_ms_base.take 4) 4
+theorem baS : symRun {} (CODE_ms_base.take 4) 0x1000#64 4 = some baS.res := rfl
 
 /-- `ms_base`, from the two table words that it reads. -/
 theorem base_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState} {i : Nat} (hi : T.Nd i) (w0 : s.getMem (BitVec.ofNat 64 (T.row i + 8 * 0)) = T.w i.log2 0)
@@ -78,7 +73,7 @@ theorem base_core (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
   rw [Nat.mul_zero, Nat.add_zero] at v0 w0
   rw [Nat.mul_one, ← ad8] at v1 w1
   rw [← hA.2] at v0 w0 v1 w1
-  have r := symRun_reloc baS rfl (CodeAt.sub hc.base 0 4 (by decide)) s (hpc.trans (BitVec.add_zero _).symm)
+  have r := symRun_reloc baS rfl (subAt hc.base 0 4) s (hpc.trans (BitVec.add_zero _).symm)
     (by simp only [Result.obligs, baS.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact ⟨v0, v1⟩)
   have p : baS.res.pc.eval s + (ad b 361 + BitVec.ofNat 64 (4 * 0) - 0x1000#64) = ad (ad b 361) 4 := by dsimp only [baS.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   refine ⟨_, r.trans (Steps.of_ret hc.base 4 rfl _ p), ?_, rfl, SymState.regsPreserved (clob := [.x5, .x6, .x13]) rfl s _, fun a => rfl⟩
@@ -91,12 +86,10 @@ theorem base_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState}
 
 /-! ### `ms_twins` -/
 
-abbrev tw0.res : Result :=
-  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
-theorem tw0 : (symRun {} (CODE_ms_twins.take 1) 0x1000#64 1) = some tw0.res := by rfl
-abbrev tw1.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))), r10 := (zC 0x146000), r11 := (zC 0x58c000), r17 := (zC 0) }, [], [zV .x2 120]⟩, (zC 0x1010), .fuel, 4, 4⟩
-theorem tw1 : (symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4) = some tw1.res := by rfl
+abbrev tw0.res := eval% srRes {} (CODE_ms_twins.take 1) 1
+theorem tw0 : symRun {} (CODE_ms_twins.take 1) 0x1000#64 1 = some tw0.res := rfl
+abbrev tw1.res := eval% srRes {} ((CODE_ms_twins.drop 2).take 4) 4
+theorem tw1 : symRun {} ((CODE_ms_twins.drop 2).take 4) 0x1000#64 4 = some tw1.res := rfl
 
 theorem code_twins : CODE_ms_twins.drop 6 = CODE_sort := by decide +kernel
 
@@ -129,7 +122,7 @@ theorem twins_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState
   obtain ⟨F8, F0, F1⟩ := h.F
   obtain ⟨-, e8, e0, e1⟩ := h.eb i hi
   -- save ra
-  have r0 := symRun_reloc tw0 rfl (CodeAt.sub hc.twins 0 1 (by decide)) s (hpc.trans (BitVec.add_zero _).symm)
+  have r0 := symRun_reloc tw0 rfl (subAt hc.twins 0 1) s (hpc.trans (BitVec.add_zero _).symm)
     (by simp only [Result.obligs, tw0.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; rw [e.sp]; exact (ad8 T.F 120).symm ▸ ok (by omega) (by omega))
   have p0 : tw0.res.pc.eval s + (ad b 495 + BitVec.ofNat 64 (4 * 0) - 0x1000#64) = ad (ad b 495) 1 := by dsimp only [tw0.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p0] at r0
@@ -160,7 +153,7 @@ theorem twins_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState
   have o2 : MemEqOutside [(T.F + 120, T.F + 128)] s s2 := fun a ha => (m2 a).trans (o1 a ha)
   have l2 : s2.getMem (s2.getReg .x2 + 120#64) = s.getReg .x1 := by rw [k2 _ (by decide), e.sp]; exact (congrArg s2.getMem (ad8 T.F 120)).trans (by rw [m2, m1, m0, if_pos rfl])
   -- restore ra, set the registers of the sort
-  have r3 := symRun_reloc tw1 rfl (CodeAt.sub hc.twins 2 4 (by decide)) s2 q2
+  have r3 := symRun_reloc tw1 rfl (subAt hc.twins 2 4) s2 q2
     (by simp only [Result.obligs, tw1.res, Oblig.all, Oblig.holds, Addr.eval, E.eval]; rw [k2 _ (by decide), e.sp]; exact (ad8 T.F 120).symm ▸ ok (by omega) (by omega))
   have p3 : tw1.res.pc.eval s2 + (ad b 495 + BitVec.ofNat 64 (4 * 2) - 0x1000#64) = ad (ad b 495) 6 := by dsimp only [tw1.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
   rw [p3] at r3
@@ -174,7 +167,7 @@ theorem twins_spec (hc : SrAt image b) {T : Tab} (h : TabOK T) {s : MachineState
   generalize tw1.res.st.toState s2 (ad (ad b 495) 6) = s3 at *
   have o3 : MemEqOutside [(T.F + 120, T.F + 128)] s s3 := fun a ha => (m3 a).trans (o2 a ha)
   have cs : CodeAt image (ad (ad b 495) 6) CODE_sort := by
-    have := CodeAt.sub hc.twins 6 72 (by decide)
+    have := subAt hc.twins 6 72
     rwa [show (CODE_ms_twins.drop 6).take 72 = CODE_sort by rw [code_twins]; rfl] at this
   have hE : ∀ y, T.eb i ≤ y → y < T.eb i + 24 * m → s3.getMem (BitVec.ofNat 64 y) = s.getMem (BitVec.ofNat 64 y) := fun y h1 h2 =>
     o3 _ (fun r hr => by rw [List.mem_singleton.mp hr, tn (by omega)]; dsimp only; omega)
