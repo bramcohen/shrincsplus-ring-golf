@@ -39,6 +39,13 @@ theorem heapMiss {P : MachineState → Prop} (h : Hash) (p : Place) (left : Miss
     .inr ⟨49,49,retryOfBack back,retryOfBack other,sp,f.stable.region.lower,
       f.stable.quiet.tables,f.stable.kept,ml,mr⟩⟩
 
+theorem MissSite.blockRun {P : MachineState → Prop} (left : MissSite l s)
+    (h : Hash) (p : Place) : OwnerBlockRun P h p s 0 := by
+  obtain ⟨u,dry,back,sp,mem⟩ := left.dry h
+  have f : HeapOnly s u := fun q _ => congrFun mem q
+  exact ⟨u,3,0,GoodBlocks.dry dry.1 dry.2,le_rfl,
+    .inr ⟨49,retryOfBack back,sp,f.stable.region.lower,f.stable.quiet.tables,f.stable.kept⟩⟩
+
 theorem Paid.missPC (x : Paid) : (height x.p).miss = x.caller.pc 55 := by
   unfold height Paid.caller PathWire.owner PathWire.profile Stores.profileNumber
   by_cases a : x.p.2.1.val < 960 <;> by_cases b : x.p.2.2.2.val < 312 <;>

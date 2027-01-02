@@ -22,6 +22,30 @@ def pairBudgetFor (P : MachineState → Prop) (h : Hash) (p : Place) (s t : Mach
 
 abbrev pairBudget := pairBudgetFor Typed
 
+/-- An upper bound on the actual physical tape through the Owner exit. -/
+def OwnerBlockRun (P : MachineState → Prop) (h : Hash) (p : Place)
+    (s : MachineState) (B : ℕ) : Prop :=
+  ∃ t steps blocks, GoodBlocks h ownerStop (.leaf p) s t steps blocks ∧ blocks ≤ B ∧
+    (P t ∨ ∃ k, RetryCut t .owner k ∧ t.getReg .x2 = 0x18d0 ∧
+      LowerFrame s t ∧ countFrame s t ∧ Kept s t)
+
+theorem OwnerBlockRun.weaken {P : MachineState → Prop} {h : Hash} {p : Place}
+    {s : MachineState} {B C : ℕ} (run : OwnerBlockRun P h p s B) (le : B ≤ C) :
+    OwnerBlockRun P h p s C := by
+  obtain ⟨t,steps,blocks,trace,cost,out⟩ := run
+  exact ⟨t,steps,blocks,trace,cost.trans le,out⟩
+
+theorem OwnerBlockRun.prepend {P : MachineState → Prop} {h : Hash} {p : Place}
+    {s u : MachineState} {i b B : ℕ} (tail : OwnerBlockRun P h p u B)
+    (path : GoodBlocks h ownerStop (.leaf p) s u i b)
+    (frame : LowerFrame s u) (counts : countFrame s u) (kept : Kept s u) :
+    OwnerBlockRun P h p s (b+B) := by
+  obtain ⟨t,j,c,trace,cost,out⟩ := tail
+  refine ⟨t,i+j,b+c,path.trans trace,Nat.add_le_add_left cost b,?_⟩
+  rcases out with ok|⟨k,cut,sp,f,g,kp⟩
+  · exact .inl ok
+  · exact .inr ⟨k,cut,sp,frame.trans f,countTrans _ _ _ counts g,kept.trans kp⟩
+
 theorem pairBudgetFor.prepend {P : MachineState → Prop} {h : Hash} {p : Place} {s t a b : MachineState}
     {i j L R M N : ℕ} (tail : pairBudgetFor P h p a b L R)
     (left : good h ownerStop (.leaf p) s a i) (fr : LowerFrame s a) (cf : countFrame s a) (kept : Kept s a)

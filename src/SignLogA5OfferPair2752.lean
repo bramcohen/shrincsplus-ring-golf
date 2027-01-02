@@ -101,6 +101,35 @@ theorem Front.offerPair {P : MachineState → Prop} {L R : ℕ} (f : Front x d w
     · rw [back'.pos,back.pos,k.lp,k.rp,f.initial.position]
     · omega
 
+theorem Front.offerPairBlocks {P : MachineState → Prop} {B : ℕ} (f : Front x d w y u z a b)
+    (launch : Launch x d w) (init : nextBank .ht0 x.v)
+    (k : Held a b s t) (p : Roots h c s t)
+    (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
+    (select : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
+      i.getReg .x10 = 1 → j.getReg .x10 = 1 →
+      (OfferReads x s ∧ OfferReads x t) ∧ (Issue.Opening.Typed i → P i))
+    (again : ∀ i j, Done x.caller s i (x.h (query s)) → Done x.caller t j (x.h (query t)) →
+      Resume x.caller s i → Resume x.caller t j → Held a b i j →
+      slots i + 1 = slots s → OwnerBlockRun P x.h x.p i (B+slots i)) :
+    OwnerBlockRun P x.h x.p s (B+slots s) := by
+  obtain ⟨ls,rs,agree⟩ := p.agree f.pair.offer k
+  have left : Ready x.caller s :=
+    ⟨l.pc,l.ctrl,l.link,l.stack,more,ls,fun m hm n hn => k.ltables.1 m hm n hn⟩
+  have right : Ready x.caller t :=
+    ⟨r.pc,r.ctrl,r.link,r.stack,by rw [k.number]; exact more,rs,
+      fun m hm n hn => k.rtables.1 m hm n hn⟩
+  apply agree.stepBlocks left right (f.offers.1.move k.left) (f.offers.2.move k.right) k.small
+  · intro i j dn dn' hit hit'
+    obtain ⟨⟨v,v'⟩,cert⟩ := select i j dn dn' hit hit'
+    have both := f.typed (t := i) (v := j) launch init k.left k.right k.lh k.rh
+      ⟨ls,v.links,v.menu,v.small,v.bounds,dn,hit⟩ ⟨rs,v'.links,v'.menu,v'.small,v'.bounds,dn',hit'⟩
+    exact cert both.1
+  · intro i j dn dn' back back' dec lim num pads
+    exact again i j dn dn' back back'
+      (k.move (.callback dn.frame) (.callback dn'.frame) num pads lim) dec
+
+#print axioms Front.offerPairBlocks
+
 #print axioms Roots.agree
 #print axioms Front.offerPair
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
