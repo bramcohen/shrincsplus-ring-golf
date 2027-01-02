@@ -70,3 +70,37 @@ off-window obstruction in `ReaderOffWindowFrameObstruction2752`
 still applies to unrestricted snapshots. A consumer must supply
 reachability for its own selected places or restrict its use of
 frame equality.
+
+## Which consumer needs reachability?
+
+Consider the placed row with only its acceptance predicate replaced by
+A. Require agreement with the measured decoder on every salt and
+message at a live snapshot with equal normalized marks. Also require
+A to admit each winner and reject each selection earlier than the
+winning index on a reached run. This is the installed PrefixMask
+contract. The approach is to test it directly on shiftedKeep.
+
+The estimated extra cost in the execution is zero queries. This is a
+choice of predicate in the proof. The measured index bound in Before
+is i < 2^25, and its earlier witness has k < i. Hence k also satisfies
+the bound for fitted_pickAt_eq. Only one frame per such witness is
+needed, at the source salt of k and the same message.
+
+For a fixed A, compare the two options at that frame. Each is either
+empty or carries the observed word. The marked pick is common, so
+equality is equivalent to agreement of A and shiftedKeep on the pick.
+By fitted_pickAt_eq and placed_frame_word the earlier witness picks
+exactly the earlier place there. Thus every earlier place must be
+outside shiftedKeep if any such A exists. Conversely all winners are
+already in shiftedKeep by the placed forward theorem. If all earlier
+places are excluded, take A equal to shiftedKeep everywhere. This
+gives both the prefix contract and equality for all frames.
+
+In particular, if no place wins, there is no reached run, since its
+output place would win. No earlier place then exists either. The keep
+predicate works in this case even when individual accepted frames
+cannot be reached. This separates the two consumers. The Wins row
+requires reachability of every observed kept pick. The prefix contract
+requires exclusion of earlier kept picks. For general snapshots that
+exclusion is still a gap. An inverse-table mask for a different
+decoder does not by itself identify the measured keep predicate.
