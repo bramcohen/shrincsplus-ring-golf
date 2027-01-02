@@ -34969,6 +34969,7 @@ globs = [
   "ReaderFocusedFoot2752",
   "ReaderFocusedPrepared2752",
   "ReaderForwardLeaves2752",
+  "ReaderFullPayment2752",
   "ReaderGate2752",
   "ReaderGateDisj2752",
   "ReaderGateOff2752",
