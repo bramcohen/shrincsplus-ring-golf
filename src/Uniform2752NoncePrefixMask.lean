@@ -44,12 +44,37 @@ theorem prefixMask_iff :
     exact off p early (on p win)
   · exact fun h => ⟨s.Wins D,fun _ w => w,fun p b w => h p w b⟩
 
+theorem prefixMask_agrees_iff (Seen B : P → Prop) :
+    (∃ A, s.PrefixMask D A ∧ ∀ p, Seen p → (A p ↔ B p)) ↔
+      (∀ p, s.Wins D p → ¬ s.Before D p) ∧
+      (∀ p, Seen p → s.Wins D p → B p) ∧
+      (∀ p, Seen p → s.Before D p → ¬ B p) := by
+  constructor
+  · rintro ⟨A,mask,agrees⟩
+    exact ⟨fun p win before => mask.2 p before (mask.1 p win),
+      fun p seen win => (agrees p seen).mp (mask.1 p win),
+      fun p seen before yes => mask.2 p before ((agrees p seen).mpr yes)⟩
+  · rintro ⟨disjoint,winning,earlier⟩
+    let A (p : P) := s.Wins D p ∨ (Seen p ∧ B p)
+    refine ⟨A,⟨fun _ win => Or.inl win, ?_⟩, ?_⟩
+    · intro p before yes
+      rcases yes with win | ⟨seen,verdict⟩
+      · exact disjoint p win before
+      · exact earlier p seen before verdict
+    · intro p seen
+      constructor
+      · rintro (win | ⟨_,verdict⟩)
+        · exact winning p seen win
+        · exact verdict
+      · exact fun verdict => Or.inr ⟨seen,verdict⟩
+
 theorem wins_active (p : P) (win : s.Wins D p) : s.menu.active p := by
   obtain ⟨w,m,y,reach,rfl⟩ := win
   rw [← reach.fit.2.1]
   exact reach.kept
 
 #print axioms prefixMask_iff
+#print axioms prefixMask_agrees_iff
 #print axioms wins_active
 
 variable {s D} {Ω : Type} {N : ℕ} {B : Draw Ω Empty V N D}
