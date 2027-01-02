@@ -23,6 +23,10 @@ def fusedValid (s p D y γ w : Nat) :=
   combine 1 s p D y γ < base ∧
     fusedAt s p D y γ * 2^320 ≤ w * (2^500*(2^42)^44*den*2048^88)
 
+abbrev panelCheck (s p D : Nat) (xs : List Nat) :=
+  ∀ y : Fin (p+1), ∀ γ : Fin (9-p-D),
+    fusedValid s p D y.val γ.val xs[y.val*(9-p-D)+γ.val]!
+
 def quoteList (s p D : Nat) :=
   let unit := 2^500*(2^42)^44*den*2048^88
   let b := base

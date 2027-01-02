@@ -5,144 +5,116 @@ set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 1500000
 
 def mixed11x0x2 := eval% rapidQuotes 11 0 2
-theorem mixed11x0x2_ok : ∀ y : Fin 1, ∀ γ : Fin 7,
-    fusedValid 11 0 2 y.val γ.val mixed11x0x2[y.val*7+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x2_ok : panelCheck 11 0 2 mixed11x0x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x3 := eval% rapidQuotes 11 0 3
-theorem mixed11x0x3_ok : ∀ y : Fin 1, ∀ γ : Fin 6,
-    fusedValid 11 0 3 y.val γ.val mixed11x0x3[y.val*6+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x3_ok : panelCheck 11 0 3 mixed11x0x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x4 := eval% rapidQuotes 11 0 4
-theorem mixed11x0x4_ok : ∀ y : Fin 1, ∀ γ : Fin 5,
-    fusedValid 11 0 4 y.val γ.val mixed11x0x4[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x4_ok : panelCheck 11 0 4 mixed11x0x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x5 := eval% rapidQuotes 11 0 5
-theorem mixed11x0x5_ok : ∀ y : Fin 1, ∀ γ : Fin 4,
-    fusedValid 11 0 5 y.val γ.val mixed11x0x5[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x5_ok : panelCheck 11 0 5 mixed11x0x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x6 := eval% rapidQuotes 11 0 6
-theorem mixed11x0x6_ok : ∀ y : Fin 1, ∀ γ : Fin 3,
-    fusedValid 11 0 6 y.val γ.val mixed11x0x6[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x6_ok : panelCheck 11 0 6 mixed11x0x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x7 := eval% rapidQuotes 11 0 7
-theorem mixed11x0x7_ok : ∀ y : Fin 1, ∀ γ : Fin 2,
-    fusedValid 11 0 7 y.val γ.val mixed11x0x7[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x7_ok : panelCheck 11 0 7 mixed11x0x7 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x0x8 := eval% rapidQuotes 11 0 8
-theorem mixed11x0x8_ok : ∀ y : Fin 1, ∀ γ : Fin 1,
-    fusedValid 11 0 8 y.val γ.val mixed11x0x8[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x0x8_ok : panelCheck 11 0 8 mixed11x0x8 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x2 := eval% rapidQuotes 11 1 2
-theorem mixed11x1x2_ok : ∀ y : Fin 2, ∀ γ : Fin 6,
-    fusedValid 11 1 2 y.val γ.val mixed11x1x2[y.val*6+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x2_ok : panelCheck 11 1 2 mixed11x1x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x3 := eval% rapidQuotes 11 1 3
-theorem mixed11x1x3_ok : ∀ y : Fin 2, ∀ γ : Fin 5,
-    fusedValid 11 1 3 y.val γ.val mixed11x1x3[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x3_ok : panelCheck 11 1 3 mixed11x1x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x4 := eval% rapidQuotes 11 1 4
-theorem mixed11x1x4_ok : ∀ y : Fin 2, ∀ γ : Fin 4,
-    fusedValid 11 1 4 y.val γ.val mixed11x1x4[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x4_ok : panelCheck 11 1 4 mixed11x1x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x5 := eval% rapidQuotes 11 1 5
-theorem mixed11x1x5_ok : ∀ y : Fin 2, ∀ γ : Fin 3,
-    fusedValid 11 1 5 y.val γ.val mixed11x1x5[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x5_ok : panelCheck 11 1 5 mixed11x1x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x6 := eval% rapidQuotes 11 1 6
-theorem mixed11x1x6_ok : ∀ y : Fin 2, ∀ γ : Fin 2,
-    fusedValid 11 1 6 y.val γ.val mixed11x1x6[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x6_ok : panelCheck 11 1 6 mixed11x1x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x1x7 := eval% rapidQuotes 11 1 7
-theorem mixed11x1x7_ok : ∀ y : Fin 2, ∀ γ : Fin 1,
-    fusedValid 11 1 7 y.val γ.val mixed11x1x7[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x1x7_ok : panelCheck 11 1 7 mixed11x1x7 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x2x2 := eval% rapidQuotes 11 2 2
-theorem mixed11x2x2_ok : ∀ y : Fin 3, ∀ γ : Fin 5,
-    fusedValid 11 2 2 y.val γ.val mixed11x2x2[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x2x2_ok : panelCheck 11 2 2 mixed11x2x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x2x3 := eval% rapidQuotes 11 2 3
-theorem mixed11x2x3_ok : ∀ y : Fin 3, ∀ γ : Fin 4,
-    fusedValid 11 2 3 y.val γ.val mixed11x2x3[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x2x3_ok : panelCheck 11 2 3 mixed11x2x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x2x4 := eval% rapidQuotes 11 2 4
-theorem mixed11x2x4_ok : ∀ y : Fin 3, ∀ γ : Fin 3,
-    fusedValid 11 2 4 y.val γ.val mixed11x2x4[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x2x4_ok : panelCheck 11 2 4 mixed11x2x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x2x5 := eval% rapidQuotes 11 2 5
-theorem mixed11x2x5_ok : ∀ y : Fin 3, ∀ γ : Fin 2,
-    fusedValid 11 2 5 y.val γ.val mixed11x2x5[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x2x5_ok : panelCheck 11 2 5 mixed11x2x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x2x6 := eval% rapidQuotes 11 2 6
-theorem mixed11x2x6_ok : ∀ y : Fin 3, ∀ γ : Fin 1,
-    fusedValid 11 2 6 y.val γ.val mixed11x2x6[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x2x6_ok : panelCheck 11 2 6 mixed11x2x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x3x2 := eval% rapidQuotes 11 3 2
-theorem mixed11x3x2_ok : ∀ y : Fin 4, ∀ γ : Fin 4,
-    fusedValid 11 3 2 y.val γ.val mixed11x3x2[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x3x2_ok : panelCheck 11 3 2 mixed11x3x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x3x3 := eval% rapidQuotes 11 3 3
-theorem mixed11x3x3_ok : ∀ y : Fin 4, ∀ γ : Fin 3,
-    fusedValid 11 3 3 y.val γ.val mixed11x3x3[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x3x3_ok : panelCheck 11 3 3 mixed11x3x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x3x4 := eval% rapidQuotes 11 3 4
-theorem mixed11x3x4_ok : ∀ y : Fin 4, ∀ γ : Fin 2,
-    fusedValid 11 3 4 y.val γ.val mixed11x3x4[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x3x4_ok : panelCheck 11 3 4 mixed11x3x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x3x5 := eval% rapidQuotes 11 3 5
-theorem mixed11x3x5_ok : ∀ y : Fin 4, ∀ γ : Fin 1,
-    fusedValid 11 3 5 y.val γ.val mixed11x3x5[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x3x5_ok : panelCheck 11 3 5 mixed11x3x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x4x2 := eval% rapidQuotes 11 4 2
-theorem mixed11x4x2_ok : ∀ y : Fin 5, ∀ γ : Fin 3,
-    fusedValid 11 4 2 y.val γ.val mixed11x4x2[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x4x2_ok : panelCheck 11 4 2 mixed11x4x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x4x3 := eval% rapidQuotes 11 4 3
-theorem mixed11x4x3_ok : ∀ y : Fin 5, ∀ γ : Fin 2,
-    fusedValid 11 4 3 y.val γ.val mixed11x4x3[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x4x3_ok : panelCheck 11 4 3 mixed11x4x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x4x4 := eval% rapidQuotes 11 4 4
-theorem mixed11x4x4_ok : ∀ y : Fin 5, ∀ γ : Fin 1,
-    fusedValid 11 4 4 y.val γ.val mixed11x4x4[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x4x4_ok : panelCheck 11 4 4 mixed11x4x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x5x2 := eval% rapidQuotes 11 5 2
-theorem mixed11x5x2_ok : ∀ y : Fin 6, ∀ γ : Fin 2,
-    fusedValid 11 5 2 y.val γ.val mixed11x5x2[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x5x2_ok : panelCheck 11 5 2 mixed11x5x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x5x3 := eval% rapidQuotes 11 5 3
-theorem mixed11x5x3_ok : ∀ y : Fin 6, ∀ γ : Fin 1,
-    fusedValid 11 5 3 y.val γ.val mixed11x5x3[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x5x3_ok : panelCheck 11 5 3 mixed11x5x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed11x6x2 := eval% rapidQuotes 11 6 2
-theorem mixed11x6x2_ok : ∀ y : Fin 7, ∀ γ : Fin 1,
-    fusedValid 11 6 2 y.val γ.val mixed11x6x2[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed11x6x2_ok : panelCheck 11 6 2 mixed11x6x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def panel11 : Nat → Nat → List Nat
   | 0, 2 => mixed11x0x2

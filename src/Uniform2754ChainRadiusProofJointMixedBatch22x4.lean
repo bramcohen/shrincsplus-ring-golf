@@ -5,144 +5,116 @@ set_option maxHeartbeats 300000000
 set_option exponentiation.threshold 1500000
 
 def mixed4x0x2 := eval% quoteList 4 0 2
-theorem mixed4x0x2_ok : ∀ y : Fin 1, ∀ γ : Fin 7,
-    fusedValid 4 0 2 y.val γ.val mixed4x0x2[y.val*7+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x2_ok : panelCheck 4 0 2 mixed4x0x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x3 := eval% quoteList 4 0 3
-theorem mixed4x0x3_ok : ∀ y : Fin 1, ∀ γ : Fin 6,
-    fusedValid 4 0 3 y.val γ.val mixed4x0x3[y.val*6+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x3_ok : panelCheck 4 0 3 mixed4x0x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x4 := eval% quoteList 4 0 4
-theorem mixed4x0x4_ok : ∀ y : Fin 1, ∀ γ : Fin 5,
-    fusedValid 4 0 4 y.val γ.val mixed4x0x4[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x4_ok : panelCheck 4 0 4 mixed4x0x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x5 := eval% quoteList 4 0 5
-theorem mixed4x0x5_ok : ∀ y : Fin 1, ∀ γ : Fin 4,
-    fusedValid 4 0 5 y.val γ.val mixed4x0x5[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x5_ok : panelCheck 4 0 5 mixed4x0x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x6 := eval% quoteList 4 0 6
-theorem mixed4x0x6_ok : ∀ y : Fin 1, ∀ γ : Fin 3,
-    fusedValid 4 0 6 y.val γ.val mixed4x0x6[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x6_ok : panelCheck 4 0 6 mixed4x0x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x7 := eval% quoteList 4 0 7
-theorem mixed4x0x7_ok : ∀ y : Fin 1, ∀ γ : Fin 2,
-    fusedValid 4 0 7 y.val γ.val mixed4x0x7[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x7_ok : panelCheck 4 0 7 mixed4x0x7 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x0x8 := eval% quoteList 4 0 8
-theorem mixed4x0x8_ok : ∀ y : Fin 1, ∀ γ : Fin 1,
-    fusedValid 4 0 8 y.val γ.val mixed4x0x8[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x0x8_ok : panelCheck 4 0 8 mixed4x0x8 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x2 := eval% quoteList 4 1 2
-theorem mixed4x1x2_ok : ∀ y : Fin 2, ∀ γ : Fin 6,
-    fusedValid 4 1 2 y.val γ.val mixed4x1x2[y.val*6+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x2_ok : panelCheck 4 1 2 mixed4x1x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x3 := eval% quoteList 4 1 3
-theorem mixed4x1x3_ok : ∀ y : Fin 2, ∀ γ : Fin 5,
-    fusedValid 4 1 3 y.val γ.val mixed4x1x3[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x3_ok : panelCheck 4 1 3 mixed4x1x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x4 := eval% quoteList 4 1 4
-theorem mixed4x1x4_ok : ∀ y : Fin 2, ∀ γ : Fin 4,
-    fusedValid 4 1 4 y.val γ.val mixed4x1x4[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x4_ok : panelCheck 4 1 4 mixed4x1x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x5 := eval% quoteList 4 1 5
-theorem mixed4x1x5_ok : ∀ y : Fin 2, ∀ γ : Fin 3,
-    fusedValid 4 1 5 y.val γ.val mixed4x1x5[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x5_ok : panelCheck 4 1 5 mixed4x1x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x6 := eval% quoteList 4 1 6
-theorem mixed4x1x6_ok : ∀ y : Fin 2, ∀ γ : Fin 2,
-    fusedValid 4 1 6 y.val γ.val mixed4x1x6[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x6_ok : panelCheck 4 1 6 mixed4x1x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x1x7 := eval% quoteList 4 1 7
-theorem mixed4x1x7_ok : ∀ y : Fin 2, ∀ γ : Fin 1,
-    fusedValid 4 1 7 y.val γ.val mixed4x1x7[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x1x7_ok : panelCheck 4 1 7 mixed4x1x7 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x2x2 := eval% quoteList 4 2 2
-theorem mixed4x2x2_ok : ∀ y : Fin 3, ∀ γ : Fin 5,
-    fusedValid 4 2 2 y.val γ.val mixed4x2x2[y.val*5+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x2x2_ok : panelCheck 4 2 2 mixed4x2x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x2x3 := eval% quoteList 4 2 3
-theorem mixed4x2x3_ok : ∀ y : Fin 3, ∀ γ : Fin 4,
-    fusedValid 4 2 3 y.val γ.val mixed4x2x3[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x2x3_ok : panelCheck 4 2 3 mixed4x2x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x2x4 := eval% quoteList 4 2 4
-theorem mixed4x2x4_ok : ∀ y : Fin 3, ∀ γ : Fin 3,
-    fusedValid 4 2 4 y.val γ.val mixed4x2x4[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x2x4_ok : panelCheck 4 2 4 mixed4x2x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x2x5 := eval% quoteList 4 2 5
-theorem mixed4x2x5_ok : ∀ y : Fin 3, ∀ γ : Fin 2,
-    fusedValid 4 2 5 y.val γ.val mixed4x2x5[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x2x5_ok : panelCheck 4 2 5 mixed4x2x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x2x6 := eval% quoteList 4 2 6
-theorem mixed4x2x6_ok : ∀ y : Fin 3, ∀ γ : Fin 1,
-    fusedValid 4 2 6 y.val γ.val mixed4x2x6[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x2x6_ok : panelCheck 4 2 6 mixed4x2x6 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x3x2 := eval% quoteList 4 3 2
-theorem mixed4x3x2_ok : ∀ y : Fin 4, ∀ γ : Fin 4,
-    fusedValid 4 3 2 y.val γ.val mixed4x3x2[y.val*4+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x3x2_ok : panelCheck 4 3 2 mixed4x3x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x3x3 := eval% quoteList 4 3 3
-theorem mixed4x3x3_ok : ∀ y : Fin 4, ∀ γ : Fin 3,
-    fusedValid 4 3 3 y.val γ.val mixed4x3x3[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x3x3_ok : panelCheck 4 3 3 mixed4x3x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x3x4 := eval% quoteList 4 3 4
-theorem mixed4x3x4_ok : ∀ y : Fin 4, ∀ γ : Fin 2,
-    fusedValid 4 3 4 y.val γ.val mixed4x3x4[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x3x4_ok : panelCheck 4 3 4 mixed4x3x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x3x5 := eval% quoteList 4 3 5
-theorem mixed4x3x5_ok : ∀ y : Fin 4, ∀ γ : Fin 1,
-    fusedValid 4 3 5 y.val γ.val mixed4x3x5[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x3x5_ok : panelCheck 4 3 5 mixed4x3x5 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x4x2 := eval% quoteList 4 4 2
-theorem mixed4x4x2_ok : ∀ y : Fin 5, ∀ γ : Fin 3,
-    fusedValid 4 4 2 y.val γ.val mixed4x4x2[y.val*3+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x4x2_ok : panelCheck 4 4 2 mixed4x4x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x4x3 := eval% quoteList 4 4 3
-theorem mixed4x4x3_ok : ∀ y : Fin 5, ∀ γ : Fin 2,
-    fusedValid 4 4 3 y.val γ.val mixed4x4x3[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x4x3_ok : panelCheck 4 4 3 mixed4x4x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x4x4 := eval% quoteList 4 4 4
-theorem mixed4x4x4_ok : ∀ y : Fin 5, ∀ γ : Fin 1,
-    fusedValid 4 4 4 y.val γ.val mixed4x4x4[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x4x4_ok : panelCheck 4 4 4 mixed4x4x4 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x5x2 := eval% quoteList 4 5 2
-theorem mixed4x5x2_ok : ∀ y : Fin 6, ∀ γ : Fin 2,
-    fusedValid 4 5 2 y.val γ.val mixed4x5x2[y.val*2+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x5x2_ok : panelCheck 4 5 2 mixed4x5x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x5x3 := eval% quoteList 4 5 3
-theorem mixed4x5x3_ok : ∀ y : Fin 6, ∀ γ : Fin 1,
-    fusedValid 4 5 3 y.val γ.val mixed4x5x3[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x5x3_ok : panelCheck 4 5 3 mixed4x5x3 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def mixed4x6x2 := eval% quoteList 4 6 2
-theorem mixed4x6x2_ok : ∀ y : Fin 7, ∀ γ : Fin 1,
-    fusedValid 4 6 2 y.val γ.val mixed4x6x2[y.val*1+γ.val]! := by
-  unfold fusedValid
+theorem mixed4x6x2_ok : panelCheck 4 6 2 mixed4x6x2 := by
+  unfold panelCheck fusedValid
   decide +kernel
 def panel4 : Nat → Nat → List Nat
   | 0, 2 => mixed4x0x2
