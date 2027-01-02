@@ -3,15 +3,15 @@
 > Auto-generated from `docs/lean/checklist.toml` (`stage-ii-v3`) via `python3 -B tools/checklist.py --render`.
 > Progress series: [PROGRESS.md](PROGRESS.md) | Active auditors: `opus-b1`, `opus-g1`, `opus-e1`, `neon-3`, `astra-w19`, `bramcohen-w8`, `astra-w22`, `astra-w20`, `neon-1`, `astra-w17`, `carbon-1`, `carbon-2`, `carbon-3`, `neon-2`, `Codex Cedar`, `Codex-Gates`, `g6r7`.
 
-## Headline: **0 / 244 leaves checked**
+## Headline: **1 / 244 leaves checked**
 
 Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each). Groups are for tree organization only and are checked automatically when all their descendant leaves are checked.
 
 | Leaf Bucket | Count | Meaning |
 | :--- | ---: | :--- |
-| **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
+| **Checked** | **1** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 220 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 219 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 4 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 20 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
@@ -46,7 +46,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 
 ## Tree View (Groups & Leaves)
 
-- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 0/244 leaves)*
+- [ ] **`CERT`** *(group: ShrincsGolf.Certificate Alias29.U2752.images2752 (8 fields + assembly) — 1/244 leaves)*
   - [ ] **`CERT.1`** [xW  B xA] `Images2752.images2752_admission` (owner: `main`)
   - [ ] **`CERT.2`** *(group: Certificate.completeness (installed capped path) — 0/6 leaves)*
     - [ ] **`CERT.2.1`** [xW  B xA] `Top2752KeygenTieBudget.keygen_tie_and_budget` (owner: `astra-w20`)
@@ -194,7 +194,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
             - [ ] **`R.13.6.2.u6`** [xW  B xA] `ReaderInstalledHalf2752.LiveFees.half_count` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u7`** [xW  B xA] `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` (owner: `g6m42`)
             - [ ] **`R.13.6.2.u8`** [xW  B xA] `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` (owner: `g6m42`)
-            - [ ] **`R.13.6.2.u9`** [xW  B xA] `ReaderInstalledRequestFibres2752.LiveFees.installed_of_request_counts` (owner: `g6m42`)
+            - [ ] **`R.13.6.2.u9`** [xW  B xA] `ReaderInstalledUpperEdits2752.LiveFees.installed_of_edits` (owner: `g6m42`)
         - [ ] **`R.13.7`** *(group: Installed population bounds hI_pop, hKb, hL_pop (astra-w23 UNITS #629 comment 8302232885 + DONE 8302308855) — 0/26 leaves)*
           - [ ] **`R.13.7.u1`** [xW  B xA] `ReaderPopulationUndo2752.inverseRankEvidence` (owner: `astra-w23`)
           - [ ] **`R.13.7.u2`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
@@ -328,7 +328,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
         - [ ] **`CERT.8.2.ASM.u4`** [xW  B xA] `Uniform2752CertificateOwnerWalk.walk_at_top_of_edges` (owner: `Codex Cedar`)
     - [ ] **`CERT.8.3`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
     - [ ] **`CERT.8.ASM`** [xW  B xA] `SignLogCapTotalTermination2752.termination_of_walk` (owner: `opus-b1`) — [seams](../reduction/AssemblyInterfaces2752.md)
-  - [ ] **`CERT.ASM`** *(group: CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C (g6m42 UNITS #629 comment 8300055127) — 0/16 leaves)*
+  - [ ] **`CERT.ASM`** *(group: CERT assembly: ∃ C, ShrincsGolf.Certificate Alias29.U2752.images2752 C (g6m42 UNITS #629 comment 8300055127) — 1/16 leaves)*
     - [ ] **`CERT.ASM.u1`** [xW  B xA] `Uniform2752Certificate2752.images2752_certificate` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u2`** [xW  B xA] `Uniform2752CertificateLow.certificate_of_final_rows` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u3`** [xW  B xA] `Uniform2752CertificateJoint.certificate_joint` (owner: `g6m42`)
@@ -337,7 +337,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
     - [ ] **`CERT.ASM.u6`** [xW  B xA] `SignLogCapMomentCertificateGaps2752.certificate_gaps_of_calls` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u7`** [xW  B xA] `SignLogCapMomentCertificateClasses2752.width_of_occupied` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u8`** [xW  B xA] `Uniform2752CertificateReached.reached_of_classes` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u9`** [xW  B xA] `ReaderScalarGrid2752.scalar_grid_count_mean_paths` (owner: `g6m42`)
+    - [x] **`CERT.ASM.u9`** [xW xB xA] `ReaderScalarGrid2752.scalar_grid_count_mean_paths` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u10`** [xW  B xA] `Uniform2752ReaderScalarGrid.paidBounds` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u11`** [xW  B xA] `Uniform2752ReaderEmptyRows.empty_and_allUsable` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u12`** [xW  B xA] `Uniform2752ReaderEmptyInputs.Empty.ofPanel` (owner: `g6m42`)
@@ -358,7 +358,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.ASM.u6` | `[xW  B xA]` | 0.25 | `SignLogCapMomentCertificateGaps2752.certificate_gaps_of_calls` | `CERT.3.2.6.0.u1`, `CERT.3.2.6.0.u2`, `CERT.3.2.6.0.u3`, `CERT.3.2.6.0.u4`, `CERT.3.2.7.0.u1`, `CERT.3.2.7.0.u2`, `CERT.3.2.7.0.u3`, `CERT.3.2.7.0.u4`, `CERT.3.2.7.0.u5`, `CERT.3.2.7.0.u6`, `CERT.3.2.7.0.u7`, `CERT.3.2.7.0.u8`, `CERT.3.2.7.0.u9`, `CERT.3.2.7.U.u1`, `CERT.3.2.7.U.u2`, `CERT.3.2.7.U.u3`, `CERT.3.2.7.U.u4`, `CERT.3.2.7.U.u5`, `CERT.3.2.7.U.u6` | `g6m42` | `96b24084f0` | — | neon-2 (SOUND) | `Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain` |
 | `CERT.ASM.u7` | `[xW  B xA]` | 0.25 | `SignLogCapMomentCertificateClasses2752.width_of_occupied` | `CERT.3.2.ASM` | `g6m42` | `96b24084f0` | — | neon-2 (SOUND) | `Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth` |
 | `CERT.ASM.u8` | `[xW  B xA]` | 0.25 | `Uniform2752CertificateReached.reached_of_classes` | `CERT.3.2.ASM` | `g6m42` | `96b24084f0` | — | neon-2 (SOUND) | `Bind ReachedInputs for shared stops in ReachedEstimates.reached and assemble the per-key record` |
-| `CERT.ASM.u9` | `[xW  B xA]` | 0.05 | `ReaderScalarGrid2752.scalar_grid_count_mean_paths` | `CERT.7.ASM` | `g6m42` | `0130fa58c0` | — | neon-2 (SOUND) | `Prove the scalar grid count, mean and paths` |
+| `CERT.ASM.u9` | `[xW xB xA]` | 0.05 | `ReaderScalarGrid2752.scalar_grid_count_mean_paths` | — | `g6m42` | `83565c01fa` | `20270102T090022-g6m42-scalar-u9` | neon-2 (SOUND) | `Prove the scalar grid count, mean and paths` |
 | `CERT.ASM.u10` | `[xW  B xA]` | 0.12 | `Uniform2752ReaderScalarGrid.paidBounds` | `CERT.ASM.u9` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Specialize the grid and lost-mass bound to the constant fee in paidBounds` |
 | `CERT.ASM.u11` | `[xW  B xA]` | 0.12 | `Uniform2752ReaderEmptyRows.empty_and_allUsable` | `CERT.ASM.u10` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Supply empty failure rows and usable masks` |
 | `CERT.ASM.u12` | `[xW  B xA]` | 0.25 | `Uniform2752ReaderEmptyInputs.Empty.ofPanel` | `CERT.ASM.u11` | `g6m42` | `83565c01fa` | — | neon-2 (SOUND) | `Package the singleton draw, physical records and tag law as ReaderInputs under panel payment` |
@@ -512,7 +512,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.6.2.u6` | `[xW  B xA]` | 0.60 | `ReaderInstalledHalf2752.LiveFees.half_count` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `9dd92c1b93` | — | neon-2 (SOUND) | `Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw.` |
 | `R.13.6.2.u7` | `[xW  B xA]` | 0.50 | `ReaderInstalledUpperCount2752.LiveFees.eA_of_upper_groups` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `b87f20c620` | — | neon-2 (SOUND) | `Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees.` |
 | `R.13.6.2.u8` | `[xW  B xA]` | 0.50 | `ReaderInstalledOpportunityBudget2752.installed_grid_actual_budget` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `7f84fd33fd` | — | neon-2 (SOUND) | `Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows.` |
-| `R.13.6.2.u9` | `[xW  B xA]` | 0.20 | `ReaderInstalledRequestFibres2752.LiveFees.installed_of_request_counts` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `9872ec218d` | — | neon-2 (SOUND) | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
+| `R.13.6.2.u9` | `[xW  B xA]` | 0.20 | `ReaderInstalledUpperEdits2752.LiveFees.installed_of_edits` | `R.13.6.1.u1`, `R.14.2` | `g6m42` | `4361a10303` | — | neon-2 (SOUND) | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
 | `R.13.7.u1` | `[xW  B xA]` | 0.12 | `ReaderPopulationUndo2752.inverseRankEvidence` | `R.13.1`, `R.13.4.3`, `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.14.2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Direct agreement, upper basis and rank evidence for inverse-keep rows` |
 | `R.13.7.u2` | `[xW  B xA]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u1` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Issue and per-row charge bounds on one installed grid` |
 | `R.13.7.u3` | `[xW  B xA]` | 0.12 | `ReaderLinkChronology2752.Schedule.backward` | `R.13.7.u2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Predictable first reads and prescribed-word hits` |

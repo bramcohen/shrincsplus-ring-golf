@@ -376,12 +376,12 @@ id = "CERT.ASM.u9"
 module = "ReaderScalarGrid2752"
 theorem = "scalar_grid_count_mean_paths"
 statement = "Prove the scalar grid count, mean and paths"
-premises = ["CERT.7.ASM"]
+premises = []
 owner = "g6m42"
 est_days = 0.05
 note = "stage: built; ref: #663 0130fa58c; est: 0 h; from UNITS post #629 comment 8300055127"
-sha = "0130fa58c0"
-job = ""
+sha = "83565c01fa"
+job = "20270102T090022-g6m42-scalar-u9"
 auditor = "neon-2"
 verdict = "SOUND"
 
@@ -2560,14 +2560,14 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u9"
-module = "ReaderInstalledRequestFibres2752"
-theorem = "LiveFees.installed_of_request_counts"
+module = "ReaderInstalledUpperEdits2752"
+theorem = "LiveFees.installed_of_edits"
 statement = "Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together."
 premises = ["R.13.6.1.u1", "R.14.2"]
 owner = "g6m42"
 est_days = 0.2
 note = "stage: paper for the conditional assembly; ref: W2ReaderBounds2752.md; current e*_of_fibre_hits lemmas; est: est 2 hours once inputs are built; from UNITS post #629 comment 8300069143"
-sha = "9872ec218d"
+sha = "4361a10303"
 job = ""
 auditor = "neon-2"
 verdict = "SOUND"
