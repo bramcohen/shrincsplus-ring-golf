@@ -16,10 +16,11 @@ theorem pick_spec (i : X) :
     match pick clause i with
     | none => ¬ ∃ y, clause i y
     | some y => clause i y := by
-  unfold pick
-  split
-  next h => exact h.choose_spec
-  next h => exact h
+  by_cases h : ∃ y, clause i y
+  · rw [pick, dif_pos h]
+    exact h.choose_spec
+  · rw [pick, dif_neg h]
+    exact h
 
 def retained (keep : Y → Prop) : Option Y → Prop
   | none => False
