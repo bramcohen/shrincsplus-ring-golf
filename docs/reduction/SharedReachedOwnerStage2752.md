@@ -270,6 +270,17 @@ proof that *every* `.ht0` `StageEnd` between the keyed cut and `b0`
 has the canonical `Paid`/`Launch` provenance would also suffice and
 would avoid comparing times.
 
+The generic first-stop calculation is short and can be checked
+independently. Let `a ≤ b`, suppose `Stop b (run x b)`, and suppose
+`¬ Stop t (run x t)` for every `a ≤ t < b`. Write
+`n = Chain.firstAfter run Stop a x`. The witness at `b` makes the
+`Nat.find` branch active, and `Nat.find_min'` gives `n ≤ b`.
+`Chain.firstAfter_spec` gives `Stop n (run x n)` and
+`Chain.le_firstAfter` gives `a ≤ n`. If `n < b`, the no-earlier
+premise contradicts that stop. Hence `b ≤ n`, so `n=b`.
+The native first-ring and cut facts above are exactly what must
+instantiate the no-earlier premise at the scheduled Owner stage.
+
 There is a narrower native route to the first-ring lemma than a
 whole-program PC analysis. `SignPathDispatch.revealSteps .ht0 = 358`
 and `afterReveal .ht0 = 0x20ac`.
