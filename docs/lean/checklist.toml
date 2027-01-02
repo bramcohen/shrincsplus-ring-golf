@@ -3033,25 +3033,25 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u7"
-module = "ReaderPopulation2752"
-theorem = "TBD-u7"
+module = "ReaderInstalledTaggedSuffix2752"
+theorem = "taggedSuffixFee"
 statement = "Tagged suffix fee and signal: construct the h_suffix_fee and h_suffix_hit obligations on the same selected tag, proposal, and installed walk."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.5
 note = "stage: approach; ref: PhysicalTag.covers and ConcreteDirectSpec; est: est 3–4 hours; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "a8f5545192"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u8"
-module = "ReaderPopulation2752"
-theorem = "TBD-u8"
+module = "ReaderInstalledSeededBounds2752"
+theorem = "seededGridBounds"
 statement = "Closed GridBounds application: build ConcreteDirectSpec with the supplied opportunity transfers and law/replay evidence, then apply remainingReaderHypotheses_of_spec and BoundsOpenHypotheses.bounds."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.4
 note = "stage: paper for conditional assembly; ref: W2ReaderBounds2752.md and existing bundle wrappers; est: est 2–3 hours after suppliers; from UNITS post #629 comment 8300069579"
 sha = ""
