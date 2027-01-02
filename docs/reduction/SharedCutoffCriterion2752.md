@@ -189,3 +189,44 @@ that the structured `AnsTree` coordinates at the join are these same
 ranked `outSlot` answers and that `Catalog` uses the resulting `xs`
 and `ys` as its child lists. `installed_model_word_at` gives numerical
 slot coverage but does not by itself prove those dynamic identities.
+
+## The required site-to-slot injection
+
+`TreeSite` places the current join's two `Fin C` blocks before its
+recursive child sites. The installed `TreeModel.joinNode` schedules
+the two whole child models first and its own output block last:
+`T = left.T + right.T + newCap`. Thus a flat numerical identification
+between a `TreeSite` coordinate and an installed slot index is false
+at a nested join. The block permutation in
+`installed_model_blocks_perm` proves counts and labels of blocks, not
+the answer value at a coordinate.
+
+For example, let a width-one left child itself join two width-one
+tips. Its physical slots are tip-left at `0`, tip-right at `1`, and
+its output at `2`. At the parent, the first left-rank site is that
+child output, hence physical slot `2`, while the child's two
+descendant sites account for physical slots `0` and `1`. This already
+rules out a preorder, identity-on-index site map.
+
+The needed map is recursive. Assume the join shape has child width
+`C`, the corresponding child models have `oldCap = C`, and each
+child's `outSlot : Fin newCap ↪ Fin T` is installed. Write `eL` and
+`eR` for the two child embeddings into the parent slot domain, as in
+`TreeModel.joinNode`. Map the current site's left rank `r : Fin C`
+to `eL (left.outSlot r)` and its right rank to
+`eR (right.outSlot r)`, using `C ≤ newCap` to cast `r`. Map every site
+inside the left or right subtree by composing its recursive map with
+`eL` or `eR`. The root output block is separate: rank `r` maps to
+`embAddRight (left.T + right.T) newCap r`.
+
+This map is injective by disjoint child slot ranges and, within each
+child, separation of that child's output block from its descendant
+site slots. At a `doubleTip`, the extra first-query scratch slot is
+outside `TreeSite`; it needs the separate `LeafScratchSite` summand
+already counted in `SignLogCapMomentCoupling2752.lean`. Enlarged
+output ranks beyond old `C` also stay outside the old `TreeSite` map.
+The `slot_entry` and `labelDec_shadeFin` bridge above applies to this
+injection. An equality between `modelWordAt` and frame/rank metadata
+can then be proved by structural induction over the installed model,
+including the HT1 ragged branch. Cardinality and block permutation
+alone cannot replace that induction.
