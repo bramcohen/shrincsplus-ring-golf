@@ -4,7 +4,7 @@ open RadiusMini.Card
 set_option maxHeartbeats 350000000
 set_option maxRecDepth 40000
 set_option exponentiation.threshold 1500000
-def full13 : List Nat := terminalLongWords 13
+def full13 : List Nat := eval% longWords 13
 
 theorem exact13 : ∀ i : Fin 8,
     fold22 22 (2^1440) true (slots22 13) (15+i.val) =
