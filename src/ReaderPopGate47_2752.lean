@@ -31,7 +31,7 @@ Separate census rows supplying the remaining premises of `gridBounds_of_installe
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
 open ShrincsGolf Finset OracleComp
 open Uniform2754.Compiler
-open Uniform2754.Compiler.Tape.Channel (Raw real)
+open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed

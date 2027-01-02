@@ -35,7 +35,7 @@ open _root_.Uniform2752.Reader.Prep
 open _root_.Uniform2752.Reuse.Mask
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Compiler.Tape.Channel (Raw real follow walk_step)
+open Uniform2754.Compiler (Raw real follow walk_step)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign Diff
    IGen ILaunch StepsOff HitDQ HitMid HitUp J states readerGamma readerGamma'

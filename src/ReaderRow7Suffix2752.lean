@@ -53,7 +53,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
-open Uniform2754.Compiler.Tape.Channel (real)
+open Uniform2754.Compiler (real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (GridData gridServiceP gridDestP gridIEP key Run IGen StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)

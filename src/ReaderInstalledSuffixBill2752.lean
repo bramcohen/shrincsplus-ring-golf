@@ -59,7 +59,7 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp LiveKind liveJ liveH0 liveZ liveHu liveStar rowFee ind readerGamma readerGamma' Mid
     h2_2752 h3_2752)
-open Uniform2754.Compiler.Tape.Channel (real)
+open Uniform2754.Compiler (real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (GridData gridServiceP gridDestP gridIEP key Run IGen StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
