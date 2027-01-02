@@ -180,9 +180,21 @@ last-fuel case. The existing reload at 0x1220 is essential.
 Use [FailureAt](../../src/SignHistoryRetry.lean) unchanged on
 third and second. On first and owner require respectively PC
 0x8cd8 and 0x8ce8 and (t.getMem 4320).toNat = pos p.
-Prove that equality from Decoded and preservation through the
-failed tree, including menu callbacks. It was unnecessary at
-the old direct retry join. Let Region' be Bitmap.Region or
+
+[Keys.decoded_position](../../src/SignLogStoredPosition2752.lean)
+proves this saved-value condition for first and owner failures.
+It needs `Stores.Decoded` and agreement with the decoder at
+`mem[4320]` alone. `Keys.ht2_position` establishes the equality at
+the HT2 call using the checked HT3 walk. Preservation through
+the rest of the failed tree, including menu callbacks, remains
+to be proved.
+
+For x2 = 0x18d0 the append handlers load this word at x2 − 2032.
+Given the preserved word and a valid log with a free slot,
+`Keys.decoded_branch` and `Keys.decoded_owner` identify the key
+written to that slot and prove the updated log invariant.
+
+Let Region' be Bitmap.Region or
 membership in the 27 addresses L i.
 
 ```lean

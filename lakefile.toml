@@ -6061,6 +6061,7 @@ globs = [
   "SignLogStoppedRefusal2752",
   "SignLogStoppedZero2752",
   "SignLogStoreSite2752",
+  "SignLogStoredPosition2752",
   "SignLogTarget2752",
   "SignLogTargetDomain2752",
   "SignLogTargetMatch2752",
