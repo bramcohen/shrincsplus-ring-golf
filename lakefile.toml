@@ -36794,6 +36794,7 @@ globs = [
   "SignLogCapMomentSharedHTReached2752",
   "SignLogCapMomentPaidNoReady2752",
   "SignLogCapMomentPaidOfferTrace2752",
+  "SignLogCapMomentPaidHTBodyTrace2752",
   "ReaderColumnMaskOnly2752",
   "SignLogCapWalkEdgePair2752",
   "SignLogCapWalkEdgeSeekTip2752",
