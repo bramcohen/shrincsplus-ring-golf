@@ -462,6 +462,30 @@ theorem opportunity_star_le (hΔ : GD.Δ = B.layer) (ω : {ω : Ω // B.usable �
   apply opportunity_of_star B GD ω hi
   split_ifs at at_star <;> first | assumption | contradiction
 
+/-- Extend the opportunity schedule by zero on the unusable rows. -/
+def opportunityAt (ω : Ω) (i : ℕ) : Option LiveKind :=
+  if hu : B.usable ω then opportunityKind B GD ⟨ω, hu⟩ i else none
+
+theorem opportunity_budget_on_grid (hΔ : GD.Δ = B.layer) (ω : Ω) (a' s' : Half)
+    (fee : ℚ) (nonneg : 0 ≤ fee)
+    (paid : ∀ hu : B.usable ω, rowFee (opportunityRow B GD ⟨ω, hu⟩) (Q - 6) ≤ fee) :
+    let kind := opportunityAt B GD ω
+    floorQ * liveJ kind (Q - 6) + liveH0 kind (Q - 6) +
+      readerGamma' * liveZ kind (Q - 6) + liveHu kind (Q - 6) +
+      floorQ * drawStars B ω a' s' ≤ fee := by
+  dsimp only
+  by_cases hu : B.usable ω
+  · have kinds : opportunityAt B GD ω = opportunityKind B GD ⟨ω, hu⟩ := by
+      funext i
+      simp only [opportunityAt, dif_pos hu]
+    rw [kinds]
+    have hfloor : 0 ≤ floorQ := by unfold floorQ; positivity
+    apply le_trans (add_le_add_left (mul_le_mul_of_nonneg_left
+      (opportunity_star_le B GD hΔ ⟨ω, hu⟩ a' s') hfloor) _)
+    exact (opportunity_budget B GD ⟨ω, hu⟩).trans (paid hu)
+  · simpa [opportunityAt, hu, liveJ, liveH0, liveZ, liveHu, kindCount, drawStars, ind]
+      using nonneg
+
 theorem installed_hD0 (ω : {ω : Ω // B.usable ω}) (a' s' : Half) :
     ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
       (GD.Q ω) (GD.zavail ω) i) ≤ installedD0 B GD ω.1 a' s' := by
@@ -678,6 +702,7 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms installed_upper_byte
 #print axioms opportunity_hJ
 #print axioms opportunity_star_le
+#print axioms opportunity_budget_on_grid
 #print axioms not_form_starQuery
 #print axioms not_first_of_star
 #print axioms installed_hJ
