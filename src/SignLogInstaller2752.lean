@@ -27,6 +27,22 @@ theorem ports_prefix (h : Hash) (pc : s.pc = resumePC l) :
 
 def setupCost (l : Layer) := 403 + 74 * length l + (13 + (18 * joins l + 6))
 
+theorem setup_prefix_avoiding {cut : MachineState → Prop} (h : Hash) (port : Ports l s t)
+    (init : ∀ v : MachineState, (LowerFrames.start l).toNat ≤ v.pc.toNat →
+      v.pc.toNat < (LowerFrames.start l).toNat + 4 * (LogHeap.words l).length → ¬ cut v)
+    (seek : ∀ v : MachineState, (seekPC l).toNat ≤ v.pc.toNat →
+      v.pc.toNat < (seekPC l).toNat + 4 * (LogHeap.Seek.words l).length → ¬ cut v)
+    (clear : ∀ v : MachineState, 0x3be8 ≤ v.pc.toNat → v.pc.toNat < 0x3c18 → ¬ cut v) :
+    ∃ u k c, Steps image t k c u ∧ k ≤ c ∧ c ≤ setupCost l ∧
+      Prefix image h cut t u k ∧ TracePrefix h cut t u k [] ∧ LogHeap.First l s u := by
+  obtain ⟨r,k,c,run,q,kc,cc,exit⟩ :=
+    LogHeap.install (LogHeap.installed l) LogHeads.clearSite port.pc init clear
+  obtain ⟨u,walk,y,first,mem⟩ := LogHeap.first_run (LogHeap.Seek.installed l) seek port exit
+  obtain ⟨a,d⟩ := q.sound h
+  obtain ⟨f,g⟩ := y.sound h
+  exact ⟨u,_,_,run.trans walk,Nat.add_le_add_right kc _,Nat.add_le_add_right cc _,
+    a.trans f,d.trans g,first⟩
+
 theorem setup_prefix (h : Hash) (port : Ports l s t) :
     ∃ u k c, Steps image t k c u ∧ k ≤ c ∧ c ≤ setupCost l ∧
       Prefix image h (stop l) t u k ∧ TracePrefix h (stop l) t u k [] ∧
@@ -46,12 +62,8 @@ theorem setup_prefix (h : Hash) (port : Ports l s t) :
     intro v lo hi
     have band := And.intro lo hi
     rintro (e|e|e) <;> rw [e] at band <;> cases l <;> exact absurd band (by decide)
-  obtain ⟨r,k,c,run,q,kc,cc,exit⟩ :=
-    LogHeap.install (LogHeap.installed l) LogHeads.clearSite port.pc one free
-  obtain ⟨u,walk,y,first,mem⟩ := LogHeap.first_run (LogHeap.Seek.installed l) two port exit
-  obtain ⟨a,d⟩ := q.sound h
-  obtain ⟨f,g⟩ := y.sound h
-  exact ⟨u,_,_,run.trans walk,Nat.add_le_add_right kc _,Nat.add_le_add_right cc _,
-    a.trans f,d.trans g,first⟩
+  exact setup_prefix_avoiding h port one two free
+
+#print axioms setup_prefix_avoiding
 
 end Alias29.U2752.SignerLog.Scan.PathWindow

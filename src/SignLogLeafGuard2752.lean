@@ -29,7 +29,7 @@ def lowerPhaseGuard (l : Layer) (u : MachineState) : Prop :=
 theorem lowerPhaseGuard_excludes (l : Layer) : ExcludesWindow l (lowerPhaseGuard l) := by
   intro u low high hit
   cases l <;> rcases hit with pc | pc <;> rw [pc] at low high <;>
-    first | exact (of_decide_eq_false (by rfl)) low | exact (of_decide_eq_false (by rfl)) high
+    first | exact absurd low (by decide) | exact absurd high (by decide)
 
 private theorem Inside.excludes (here : Inside l s) (outside : ExcludesWindow l guard)
     (r : Word) : ¬ guard (relink r s) := by

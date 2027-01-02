@@ -24,7 +24,7 @@ private theorem launch_excludes (l : Layer) (u : MachineState)
     ¬ lowerPhaseGuard l u := by
   intro hit
   cases l <;> rcases hit with pc | pc <;> rw [pc] at lo hi <;>
-    first | exact (of_decide_eq_false (by rfl)) lo | exact (of_decide_eq_false (by rfl)) hi
+    first | exact absurd lo (by decide) | exact absurd hi (by decide)
 
 theorem built_guarded {old decoded s : MachineState} {n k : ℕ} {l : Layer}
     {A : Word → Prop} {p : Place} (req : Request A old decoded p n k l s) (h : Hash) :
