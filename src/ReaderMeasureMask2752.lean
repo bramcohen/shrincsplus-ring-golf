@@ -21,6 +21,43 @@ def decisions (x : D → Ans) : Failures :=
   ⟨leafField L W x,field L.branch.F W.branch x,field L.suffix.F W.suffix x,
     field L.top.F W.top x⟩
 
+theorem mem_keep_decisions_iff (x : D → Ans) (p : P) :
+    p ∈ Short2755.Primary.RootGame.Alias29.Census.keep
+      (decisions hb C x).leaf (decisions hb C x).branch
+      (decisions hb C x).suffix (decisions hb C x).top ↔
+    clearAt hb C p x ∧
+      C.ownerExitOne p (ownerCarry hb C p x)
+        (fun j => x ((layoutDeep D).leaf.block p j)) := by
+  have leaf : p ∈ (decisions hb C x).leaf ↔
+      clearAt hb C p x ∧ (Uo₀ hb C).W p x :=
+    mem_leafField (layoutDeep D) (Ut₀ hb C) (Us₀ hb C) (Ub₀ hb C) (Uo₀ hb C) x p
+  have branch : p.2 ∈ (decisions hb C x).branch ↔ (Ub₀ hb C).W p.2 x := by
+    simp only [decisions, wfull, mem_field_branch]
+  have suffix : p.2.2 ∈ (decisions hb C x).suffix ↔ (Us₀ hb C).W p.2.2 x := by
+    simp only [decisions, wfull, mem_field_suffix]
+  have top : p.2.2.2 ∈ (decisions hb C x).top ↔ (Ut₀ hb C).W p.2.2.2 x := by
+    simp only [decisions, wfull, mem_field_top]
+  have owner : (Uo₀ hb C).W p x ↔
+      ¬ C.ownerExitOne p (ownerCarry hb C p x)
+        (fun j => x ((layoutDeep D).leaf.block p j)) := by
+    change (¬ (p = p ∧ C.ownerExitOne p (ownerCarry hb C p x)
+      (fun j => x ((layoutDeep D).leaf.block p j)))) ↔ _
+    simp
+  simp only [Short2755.Primary.RootGame.Alias29.Census.keep,
+    Finset.mem_filter, Finset.mem_univ, true_and, leaf, branch, suffix, top, owner]
+  unfold clearAt
+  tauto
+
+theorem mem_keep_of_rec0_owner (x : D → Ans) (p : P) {o : Opp 0}
+    (h : rec0 hb C p.2 x = some o)
+    (one : C.ownerExitOne p (outCarry 0 (by decide) o p.1)
+      (fun j => x ((layoutDeep D).leaf.block p j))) :
+    p ∈ Short2755.Primary.RootGame.Alias29.Census.keep
+      (decisions hb C x).leaf (decisions hb C x).branch
+      (decisions hb C x).suffix (decisions hb C x).top := by
+  obtain ⟨clear, carry⟩ := clear_ownerCarry_of_rec0 hb C x p h
+  exact (mem_keep_decisions_iff hb C x p).mpr ⟨clear,carry.symm ▸ one⟩
+
 def failure := productFail (L2752 D)
   (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
     (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
@@ -64,6 +101,8 @@ theorem same_failure (a b : RawTable) (sk tk : SecretKey) :
 #print axioms mask_eq
 #print axioms same_failure
 end Replacement
+#print axioms mem_keep_decisions_iff
+#print axioms mem_keep_of_rec0_owner
 #print axioms at_key
 end
 end Uniform2752.Reuse.Mask.LogRows

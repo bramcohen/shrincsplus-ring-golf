@@ -7,7 +7,7 @@ open Finset ShrincsGolf
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)

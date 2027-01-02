@@ -36,7 +36,6 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
 open _root_.Alias29.U2754.Images (Bank RawTable request)
 open _root_.Alias29.U2752 (images2752)
-open _root_.Alias29.U2752.LogCap (saltWire)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false

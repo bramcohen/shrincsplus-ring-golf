@@ -30,7 +30,7 @@ theorem mixedReads {x : Paid} {y : ℕ} {g : Hash} {L : Finset (Slot (height x.p
   refine ⟨data.high,data.degrees,?_,?_⟩
   · intro c d u w H j' n l r tag key left right
     have base : MixedData (height x.p) a b s v :=
-      ⟨copyLabels _ hist.copy,data.right,data.high,data.degrees⟩
+      ⟨copyLabels (height x.p) hist.copy,data.right,data.high,data.degrees⟩
     have eq := key.symm.trans (commonNonce l.tableHigh k.isLt j'.isLt)
     rcases show j' = 0 ∨ j' = 1 by omega with rfl|rfl
     · exact (mixedArm rows start tag same (base.move l r) own ht ix false n

@@ -6,13 +6,15 @@ import SignLogRetainedSaved2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.Images.FieldTree (Node joinAns)
+open Alias29.Images.FieldTree (Node joinAns startOf chainNodeOf)
 open Alias29.Images.Tree (htN seed128)
 open Alias29.U2754.Images (RawTable)
 open Alias29.U2752.LogHeap.Logical (leaves source)
 open LowerLeaf (ResultLeaf Dispatched chains rounds slot mark_nat slot_lt buf_range
   difference chosen digits seedWords leaf_entry)
-open Uniform2752.Reader.PlaceLayers (treesL leafL chainsL)
+open Uniform2752.Reader.PlaceLayers
+  (treesL leafL chainsL chainL stepL cls cls_step idxL allTrees)
+open Uniform2752.Reader.Program (queryList)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (Listed mixed Scheduled CoeffAt refCo leafListed physicalCoefficients)
 noncomputable section
@@ -28,6 +30,89 @@ def reference (r : RawTable) (H : Hash) (l : Layer) (tree : Word) (f : ℕ) :=
   let x := mixed r H
   let co := refCo x (LowerLeaf.layer l) tree.toNat f
   evalWithAnswerFn x (block l tree f co 0 [])
+
+private theorem marks_last_packet (x : Hash)
+    (ht : tree.toNat < treesL (LowerLeaf.layer l)) (hf : f < htN (LowerLeaf.layer l))
+    (hd : d < chains l) (es : List Node) (m k : ℕ) (X : Node)
+    (steps : rounds l - k = m+1) (listed : Listed x (run l tree f d es k X)) :
+    ∃ q, q ∈ queryList x (allTrees 0) ∧
+      cls q = some (idxL (LowerLeaf.layer l) tree.toNat f d (rounds l - 1)) ∧
+      (marks x l tree f d es k X).getLastD 0 = chainNodeOf (x q) := by
+  induction m using Nat.strong_induction_on generalizing k X with
+  | h m ih =>
+    have hk : k < rounds l := by omega
+    let q := stepL (LowerLeaf.layer l) tree.toNat f d k es X
+    let Y := chainNodeOf (x q)
+    have trace := listed
+    unfold run at trace
+    rw [steps, chainL] at trace
+    obtain ⟨first,rest⟩ := trace.parts
+    have seen : q ∈ queryList x (allTrees 0) := first q (by change q ∈ [q]; simp)
+    have remaining : rounds l - (k+1) = m := by omega
+    have tail : Listed x (run l tree f d es (k+1) Y) := by
+      unfold run
+      rw [remaining]
+      exact rest.parts.1
+    have last : (marks x l tree f d es k X).getLastD 0 =
+        (marks x l tree f d es (k+1) Y).getLastD 0 := by
+      obtain ⟨xs,eq⟩ := starts x l tree f d es (k+1) Y
+      rw [more hk]
+      change (X :: marks x l tree f d es (k+1) Y).getLastD 0 = _
+      rw [eq] <;> rfl
+    by_cases done : m = 0
+    · have hc : d < chainsL (LowerLeaf.layer l) := by
+        unfold chainsL
+        rw [builderPlain]
+        exact hd
+      have valid : k+1 < Uniform2752.Reader.PlaceLayers.widthL (LowerLeaf.layer l) d := by
+        rw [builderWidth]
+        omega
+      have tag := cls_step (LowerLeaf.layer l) tree.toNat f d k es X
+        (by cases l <;> decide) ht hf hc valid
+      have terminal : k = rounds l - 1 := by omega
+      refine ⟨q,seen,?_,?_⟩
+      · exact tag.trans (congrArg some
+          (congrArg (idxL (LowerLeaf.layer l) tree.toNat f d) terminal))
+      · rw [last, marks, run, remaining, done] <;> rfl
+    · have next : rounds l - (k+1) = (m-1)+1 := by omega
+      obtain ⟨q',mem,tag,reply⟩ := ih (m-1) (by omega) (k := k+1) (X := Y) next tail
+      exact ⟨q',mem,tag,last.trans reply⟩
+
+private theorem block_last_packet (x : Hash) (co : List ℕ)
+    (ht : tree.toNat < treesL (LowerLeaf.layer l)) (hf : f < htN (LowerLeaf.layer l))
+    (d gap : ℕ) (es : List Node) (valid : d+gap < chains l)
+    (listed : Listed x (block l tree f co d es)) :
+    ∃ q, q ∈ queryList x (allTrees 0) ∧
+      cls q = some (idxL (LowerLeaf.layer l) tree.toNat f (d+gap) (rounds l - 1)) ∧
+      ((evalWithAnswerFn x (block l tree f co d es)).getD gap []).getLastD 0 = chainNodeOf (x q) := by
+  induction gap generalizing d es with
+  | zero =>
+    have hd : d < chains l := by omega
+    obtain ⟨runListed,_,eq⟩ := blockStep listed hd
+    rw [eq, List.getD_cons_zero, Nat.add_zero]
+    have steps : rounds l - 0 = (rounds l - 1)+1 := by
+      have positive : 0 < rounds l := by cases l <;> decide
+      omega
+    exact marks_last_packet x ht hf hd es (rounds l - 1) 0 (startOf co f d) steps runListed
+  | succ gap ih =>
+    have hd : d < chains l := by omega
+    obtain ⟨_,tail,eq⟩ := blockStep listed hd
+    rw [eq, List.getD_cons_succ, show d+(gap+1) = d+1+gap by omega]
+    exact ih (d+1) _ (by omega) tail
+
+theorem reference_last_packet (r : RawTable) (H : Hash)
+    (ht : tree.toNat < treesL (LowerLeaf.layer l)) (hf : f < leaves l) (hd : d < chains l) :
+    ∃ q, q ∈ queryList (mixed r H) (allTrees 0) ∧
+      cls q = some (idxL (LowerLeaf.layer l) tree.toNat f d (rounds l - 1)) ∧
+      ((reference r H l tree f).getD d []).getLastD 0 = chainNodeOf (mixed r H q) := by
+  have limit : f < htN (LowerLeaf.layer l) := by
+    rw [show htN (LowerLeaf.layer l) = leaves l by cases l <;> rfl]
+    exact hf
+  have listed := leafListed (mixed r H) (by cases l <;> decide : LowerLeaf.layer l < 4) ht limit
+  unfold leafL chainsL at listed
+  rw [builderPlain] at listed
+  simpa only [Nat.zero_add] using block_last_packet (mixed r H) _ ht limit 0 d [] (by omega)
+    (by simpa only [block, Nat.sub_zero] using listed)
 
 theorem leafFacts (co : CoeffAt sk r h) (sched : Scheduled r H h)
     (ht : tree.toNat < treesL (LowerLeaf.layer l)) (hf : f < leaves l)
@@ -135,6 +220,7 @@ theorem Builder.referenceMark {qs : List Query} (b : Builder h l s t qs)
     omega
 
 #print axioms BuilderReplay.reference
+#print axioms BuilderReplay.reference_last_packet
 #print axioms BuilderReplay.leafFacts
 #print axioms builderAcross
 #print axioms Builder.referenceMark

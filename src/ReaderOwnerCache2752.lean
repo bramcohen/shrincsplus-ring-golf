@@ -1,4 +1,5 @@
 import SignLogA5HalfLinks2752
+import SignLogRingTwinSearch2752
 
 /-! See ReaderOwnerCache2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
@@ -17,6 +18,12 @@ set_option maxHeartbeats 2400000
 
 variable {h : Height} {L M N : Finset (Slot h)} {s t u v a : MachineState}
   {q : Hash} {p : Place} {x : Slot h}
+
+theorem copyLabels (d : Height) (cp : KeptCopy s t) : SameLabels d.value.toNat s t := by
+  have eq : SameLabels d.value.toNat s s := fun _ _ _ _ => rfl
+  exact eq.move (by cases d <;> decide) ⟨fun _ _ => rfl,fun _ _ _ => rfl⟩ cp
+
+#print axioms copyLabels
 
 theorem copies (e : KeptCopy s t) (f : KeptCopy t u) : KeptCopy s u :=
   ⟨e.inputs.trans f.inputs,fun z lo hi => (f.labels z lo hi).trans (e.labels z lo hi)⟩
