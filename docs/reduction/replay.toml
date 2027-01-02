@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3AdaptiveBankExactKernelReplay2752]
+note = "Carbon3AdaptiveBankExactKernelReplay2752.md"
+lines = [
+    "tables fine=37897 pool=114278 max_a=4095 max_e=337/541 level_cells=50508 max_sig=65532 gt1024=44635 sat=0",
+    "replay loads=6 dotsA=425963 dotsB=349731 max_m=1024 max_ma=4193280 spread_de=269/269 min_margin=5/5",
+]
