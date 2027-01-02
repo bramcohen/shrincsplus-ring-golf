@@ -10,6 +10,7 @@ open Uniform2752.SignSheet15
   (stageLoss stageBucketQ stageVetoQ stageBadQ stageFailQ stageHitQ stageLimit)
 open Finset
 open scoped BigOperators
+open Classical
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 3500000

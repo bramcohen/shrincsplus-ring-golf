@@ -11,6 +11,7 @@ open Uniform2752.CountScreen.Draw (accept layer)
 open Uniform2754.Calls (Width Tape needed shape)
 open Finset
 open scoped BigOperators
+open Classical
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 3500000

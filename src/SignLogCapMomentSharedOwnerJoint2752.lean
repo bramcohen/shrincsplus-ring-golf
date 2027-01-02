@@ -11,6 +11,7 @@ open Uniform2752.SignSheet15 (widthBlocks priceQ stageBadQ stageFailQ)
 open Uniform2754.Calls (Width)
 open Finset
 open scoped BigOperators
+open Classical
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
