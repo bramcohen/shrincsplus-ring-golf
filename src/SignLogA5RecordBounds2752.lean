@@ -6,27 +6,27 @@ namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
+open Signer.Scan (HT3 Lower)
 open Signer.Scan.Attached (Layer lower)
-open Signer.Scan.Attached.Route (row depth HeadTrail)
+open Signer.Scan.Attached.Route (row depth HeadTrail LowerCall row_bound)
 open SignerLog.Scan.TargetStages.Retry.A5 (wireIndex)
 open LowerFrames (w count)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 
 variable {l : Layer} {I : Inputs} {H G : Heap} {s t : MachineState} {j : ℕ}
 
 def RecordOK (l : Layer) (j : ℕ) (r : Rec) : Prop :=
-  Signer.Scan.HT3.value r.lo r.hi < 131 * 2^120 ∧
+  HT3.value r.lo r.hi < 131 * 2^120 ∧
     (count l / 2 ≤ j → r.left.toNat < Wire.leafNonceR (wireIndex l) ∧
-      Signer.Scan.HT3.value r.lo r.hi < 131 * 2^HeadTrail.width (wireIndex l))
+      HT3.value r.lo r.hi < 131 * 2^HeadTrail.width (wireIndex l))
 
 def RecordsOK (l : Layer) (H : Heap) : Prop :=
   ∀ j, ∀ r ∈ (H.frame j).recs, RecordOK l j r
 
 theorem packed_bound (a x y : Word) (d : ℕ) (hd : d = 55 ∨ d = 56) :
-    Signer.Scan.HT3.value a ((rv64_remu y 131 <<< d) ||| ((x <<< (64-d)) >>> (64-d))) <
+    HT3.value a ((rv64_remu y 131 <<< d) ||| ((x <<< (64-d)) >>> (64-d))) <
       131 * 2^(64+d) := by
   have md : ((x <<< (64-d)) >>> (64-d)).toNat < 2^d := by
     rw [bv_shl_shr_toNat x (64-d) (by omega), show 64 - (64-d) = d by omega]
@@ -36,7 +36,7 @@ theorem packed_bound (a x y : Word) (d : ℕ) (hd : d = 55 ∨ d = 56) :
     rw [dg, Nat.shiftLeft_eq]
     rcases hd with rfl | rfl <;> omega
   have low : a.toNat < 2^64 := a.isLt
-  rw [Signer.Scan.HT3.value, BitVec.or_comm, BitVec.toNat_or, BitVec.toNat_shiftLeft,
+  rw [HT3.value, BitVec.or_comm, BitVec.toNat_or, BitVec.toNat_shiftLeft,
     Nat.mod_eq_of_lt small, nat_lor_eq_add_of_shift md, dg]
   rcases hd with rfl | rfl <;> omega
 
@@ -55,10 +55,10 @@ theorem tip_payload (a : TipAt l I H s) (v : BitVec 256) (lab flag : BitVec 32) 
       Nat.mod_eq_of_lt (by omega : H.top.recs.length < 2^64),
       Nat.mod_eq_of_lt (by omega : H.top.recs.length < 2^32)]
     exact room
-  have d : Signer.Scan.Attached.Route.LowerCall.Tip.bits l = 55 ∨ Signer.Scan.Attached.Route.LowerCall.Tip.bits l = 56 := by cases l <;> decide
+  have d : LowerCall.Tip.bits l = 55 ∨ LowerCall.Tip.bits l = 56 := by cases l <;> decide
   have labBound := packed_bound (v.extractLsb' 0 64) (v.extractLsb' 64 64)
-    (v.extractLsb' 128 64) (Signer.Scan.Attached.Route.LowerCall.Tip.bits l) d
-  have eq : HeadTrail.width (wireIndex l) = 64 + Signer.Scan.Attached.Route.LowerCall.Tip.bits l := by cases l <;> rfl
+    (v.extractLsb' 128 64) (LowerCall.Tip.bits l) d
+  have eq : HeadTrail.width (wireIndex l) = 64 + LowerCall.Tip.bits l := by cases l <;> rfl
   refine ⟨lt_of_lt_of_le labBound ?_, fun _ => ⟨nonce, ?_⟩⟩
   · exact Nat.mul_le_mul_left _ (Nat.pow_le_pow_right (by decide) (by omega))
   · rw [eq]
@@ -89,51 +89,33 @@ theorem edit_payload {rs : List Rec} {f : Rec → Rec} (keep : ∀ r, RecordOK l
     · rw [List.set_eq_of_length_le (by omega)] at m
       exact old r m
 
-theorem RecordsOK.tipped (ok : RecordsOK l H) (a : TipAt l I H s)
-    (v : BitVec 256) (tw : Option ℕ) : RecordsOK l (H.tipped l v tw) := by
+private theorem RecordsOK.onActive {fr : Frame} {f : Rec → Rec} {x : Rec}
+    (ok : RecordsOK l H) (o : Option ℕ) (hf : G.frame = Function.update H.frame H.active fr)
+    (hr : fr.recs = (match o with | none => H.top.recs | some i => H.top.recs.set i (f (H.top.recs.getD i ⟨0,0,0,0,0,0⟩))) ++ [x])
+    (keep : ∀ r, RecordOK l H.active r → RecordOK l H.active (f r))
+    (hx : RecordOK l H.active x) : RecordsOK l G := by
   intro j r mem
-  change r ∈ ((Function.update H.frame H.active (tipFrame l H v tw)) j).recs at mem
+  change r ∈ (G.frame j).recs at mem
+  rw [hf] at mem
   by_cases e : j = H.active
-  · subst j
-    rw [Function.update_self] at mem
-    unfold tipFrame at mem
-    rcases List.mem_append.mp mem with m | m
-    · exact edit_payload (f := Rec.flagged) (fun _ h => h) (ok H.active) tw r m
-    · rw [List.mem_singleton.mp m]
-      exact tip_payload a v _ _
-  · rw [Function.update_of_ne e] at mem
-    exact ok _ _ mem
+  · subst j; rw [Function.update_self, hr] at mem
+    exact (List.mem_append.mp mem).elim (edit_payload keep (ok H.active) o r)
+      fun m => by rwa [List.mem_singleton.mp m]
+  · rw [Function.update_of_ne e] at mem; exact ok _ _ mem
+
+theorem RecordsOK.tipped (ok : RecordsOK l H) (a : TipAt l I H s)
+    (v : BitVec 256) (tw : Option ℕ) : RecordsOK l (H.tipped l v tw) :=
+  ok.onActive tw rfl rfl (f := Rec.flagged) (fun _ h => h) (tip_payload a v _ _)
 
 theorem RecordsOK.matched (ok : RecordsOK l H) (join : H.active < count l / 2)
-    (li ri : ℕ) (v : BitVec 256) (tw : Option ℕ) : RecordsOK l (H.matched l li ri v tw) := by
-  intro j r mem
-  change r ∈ ((Function.update H.frame H.active (matchedFrame l H li ri v tw)) j).recs at mem
-  by_cases e : j = H.active
-  · subst j
-    rw [Function.update_self] at mem
-    unfold matchedFrame at mem
-    rcases List.mem_append.mp mem with m | m
-    · exact edit_payload (f := Rec.flagged) (fun _ h => h) (ok H.active) tw r m
-    · rw [List.mem_singleton.mp m]
-      exact pair_payload join li ri v _ _
-  · rw [Function.update_of_ne e] at mem
-    exact ok _ _ mem
+    (li ri : ℕ) (v : BitVec 256) (tw : Option ℕ) : RecordsOK l (H.matched l li ri v tw) :=
+  ok.onActive tw rfl rfl (f := Rec.flagged) (fun _ h => h) (pair_payload join li ri v _ _)
 
 theorem RecordsOK.appended (ok : RecordsOK l H) (join : H.active < count l / 2)
-    (li ri : ℕ) (v : BitVec 256) : RecordsOK l (H.appended l li ri v) := by
-  intro j r mem
-  change r ∈ ((Function.update H.frame H.active (appendedFrame l H li ri v)) j).recs at mem
-  by_cases e : j = H.active
-  · subst j
-    rw [Function.update_self] at mem
-    unfold appendedFrame at mem
-    rcases List.mem_append.mp mem with m | m
-    · exact edit_payload (f := fun a => a.linked (recAddr l H.active H.top.recs.length))
-        (fun _ h => h) (ok H.active) (tagIdx H.top (H.label l v)).getLast? r m
-    · rw [List.mem_singleton.mp m]
-      exact pair_payload join li ri v _ _
-  · rw [Function.update_of_ne e] at mem
-    exact ok _ _ mem
+    (li ri : ℕ) (v : BitVec 256) : RecordsOK l (H.appended l li ri v) :=
+  ok.onActive (tagIdx H.top (H.label l v)).getLast? rfl rfl
+    (f := fun a => a.linked (recAddr l H.active H.top.recs.length))
+    (fun _ h => h) (pair_payload join li ri v _ _)
 
 theorem RecordsOK.restate (ok : RecordsOK l H) (st : ℕ) (cu : BitVec 32) :
     RecordsOK l (H.restate st cu) := by
@@ -193,16 +175,16 @@ theorem Produced.records (made : Produced l I G) : RecordsOK l G := by
 /-- Read the same slot through the selected return, including its +16 word. -/
 theorem read_payload (ok : RecordsOK l H) (hit : RootHit l I H s) (vt : View s t)
     {a : Word} (slot : Slot l H j a) :
-    Signer.Scan.HT3.value (t.getMem a) (t.getMem (a+8)) < 131 * 2^120 ∧
-      (count l / 2 ≤ j → (Signer.Scan.Lower.nonce t a).toNat < Wire.leafNonceR (wireIndex l) ∧
-        Signer.Scan.HT3.value (t.getMem a) (t.getMem (a+8)) <
+    HT3.value (t.getMem a) (t.getMem (a+8)) < 131 * 2^120 ∧
+      (count l / 2 ≤ j → (Lower.nonce t a).toNat < Wire.leafNonceR (wireIndex l) ∧
+        HT3.value (t.getMem a) (t.getMem (a+8)) <
           131 * 2^HeadTrail.width (wireIndex l)) := by
   obtain ⟨q, mem, atq, al, fit⟩ := slot.rec hit.real
   obtain ⟨lo, hi, child⟩ := view_words hit.real vt slot
-  have nonce : Signer.Scan.Lower.nonce s a = q.left.zeroExtend 64 :=
+  have nonce : Lower.nonce s a = q.left.zeroExtend 64 :=
     congrArg Prod.fst (rec_children al fit atq)
-  have same : Signer.Scan.Lower.nonce t a = Signer.Scan.Lower.nonce s a := by
-    rw [Signer.Scan.Lower.nonce, Signer.Scan.Lower.nonce, child]
+  have same : Lower.nonce t a = Lower.nonce s a := by
+    rw [Lower.nonce, Lower.nonce, child]
   rw [lo, hi, atq.lo, atq.hi, same, nonce, BitVec.zeroExtend_eq_setWidth,
     BitVec.toNat_setWidth_of_le (by decide)]
   exact ok j q mem
@@ -210,23 +192,19 @@ theorem read_payload (ok : RecordsOK l H) (hit : RootHit l I H s) (vt : View s t
 /-- At the bottom both children are tips. This includes short HT1. -/
 theorem bottom_slots (hit : RootHit l I H s) (lk : Links l H) (p : Place) :
     (∃ i, count l / 2 ≤ i ∧ Slot l H i
-      (Signer.Scan.Lower.chosen (lower l) (row p l) 0 (pairsOf l p s))) ∧
+      (Lower.chosen (lower l) (row p l) 0 (pairsOf l p s))) ∧
     (∃ i, count l / 2 ≤ i ∧ Slot l H i
-      (Signer.Scan.Lower.sibling (lower l) (row p l) 0 (pairsOf l p s))) := by
-  have hr : row p l < leaves l := by
-    rw [leaves_limit]
-    exact Signer.Scan.Attached.Route.row_bound p l
+      (Lower.sibling (lower l) (row p l) 0 (pairsOf l p s))) := by
+  have hr : row p l < leaves l := by rw [leaves_limit]; exact row_bound p l
   have tip := (walk_tip l hr).1
   have even : count l / 2 % 2 = 0 := by cases l <;> decide
   have ws := walk_succ l (row p l) 0
   have low : count l / 2 ≤ 2 * walk l (row p l) 1 := by omega
   have cs := chain_slots hit lk p (depth p l) le_rfl
   rw [show depth p l + 1 - depth p l = 1 by omega] at cs
-  have one : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).1 :=
-    ⟨_, low, cs.1⟩
-  have two : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).2 :=
-    ⟨_, Nat.le_trans low (Nat.le_succ _), cs.2⟩
-  unfold Signer.Scan.Lower.chosen Signer.Scan.Lower.sibling
+  have one : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).1 := ⟨_, low, cs.1⟩
+  have two : ∃ i, count l / 2 ≤ i ∧ Slot l H i (pairsOf l p s 0).2 := ⟨_, Nat.le_trans low (Nat.le_succ _), cs.2⟩
+  unfold Lower.chosen Lower.sibling
   split_ifs
   · exact ⟨one,two⟩
   · exact ⟨two,one⟩
@@ -255,7 +233,6 @@ open Attached.Route (row depth)
 open Alias29.U2752.LogHeap.Logical (pairsOf trail_pairs trail_move view_words sibling_slot chosen_slot)
 open Alias29.U2752.LogHeap.Logical.Traverse (read_payload bottom_slots)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2600000
 

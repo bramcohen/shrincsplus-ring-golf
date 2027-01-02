@@ -15,7 +15,6 @@ open Scan.TargetStages (common common_mk top_header qall_leaves_common)
 open Scan.TargetStages.Issue (Prefix TracePrefix)
 open Signer.HT3Marks.Ordered (builderCalls exactCalls readout)
 open HT3.FirstEntry (words)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2000000
 

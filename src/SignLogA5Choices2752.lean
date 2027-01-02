@@ -8,7 +8,6 @@ open Alias29.U2752.Signer.Scan
 open OwnerCodec (tip)
 open OwnerFinish (bank)
 open Reveal (lowerValue)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 
 variable {s t : MachineState} {x : Paid} {d w u a b : MachineState} {y : ℕ}

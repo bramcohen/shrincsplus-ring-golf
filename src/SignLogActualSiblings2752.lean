@@ -9,7 +9,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Uniform2752.Digest (Place)
 open HT3 (value)
 open Alias29.Contest.SaltWire (Salt)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

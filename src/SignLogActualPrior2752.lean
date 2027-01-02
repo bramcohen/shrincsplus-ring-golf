@@ -3,11 +3,10 @@ import SignLogTraceReplay2752
 
 /-! Recover all three sibling bounds on one prior. See SignLogActualSiblings2752. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Attached.Route (HeadTrail)
 open Issue (Prefix ownerStop)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

@@ -8,7 +8,6 @@ namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open RowWindow (Charge)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 variable {s t u : MachineState} {h : Hash} {n m : ℕ}
 
 structure Quiet (h : Hash) (s t : MachineState) (n : ℕ) : Prop where
@@ -37,7 +36,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

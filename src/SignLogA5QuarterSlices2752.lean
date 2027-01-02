@@ -3,12 +3,11 @@ import SignLogA5CacheReads2752
 /-! Strengthen the old quarter slices with exact store frames and launch operands.
 See SignLogA5Quarter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.WordMem
 open Signer.MenuMiss
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
@@ -172,7 +171,6 @@ theorem launchQuarter (r : Quarter o i k j n hdr s) (hp : s.pc = pc (21+26*j))
     all_goals rfl
   · obtain rfl | rfl : j=0 ∨ j=1 := by omega
     all_goals rfl
-
 
 theorem indexFrame (r : Live o i k hdr s) (hj : j < 2)
     (z : Word) (ne : z ≠ links o i k) : ((update j).toState s).getMem z = s.getMem z := by

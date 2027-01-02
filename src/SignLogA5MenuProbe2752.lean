@@ -10,7 +10,6 @@ open Alias29.U2752.Signer.Scan
 open Stores.Cached
 open Uniform2752.Digest (Place)
 open Alias29.U2752.LogCap.OwnerPass (ownerRegion)
-set_option autoImplicit false
 set_option maxRecDepth 28000
 set_option maxHeartbeats 3000000
 

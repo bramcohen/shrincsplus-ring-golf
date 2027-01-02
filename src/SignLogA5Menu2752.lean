@@ -3,11 +3,9 @@ import SignLogA5Copy2752
 /-! The fixed menu clear writes flags without issuing queries.
 See SignLogA5Rows2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open RowWindow (Charge)
 open Issue (Prefix ownerStop)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2000000
 
@@ -41,13 +39,11 @@ theorem quietJump (h : Hash) (run : Steps Signer.image s 1 1 t) (pc : s.pc = 0x6
 end Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow
 
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogMenu
-open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge)
 open Alias29.U2752.SignerLog.Scan.TargetStages.MenuWindow (quietThree quietJump)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Quiet)
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 1700000
 

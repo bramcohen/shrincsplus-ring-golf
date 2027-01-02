@@ -13,7 +13,6 @@ open SignerLog.Scan.TargetStages.Retry.A5 (ScanB selected)
 open Uniform2752.GiveUp.Phys (jobPhys)
 open Uniform2752.GiveUp.Phys.LogCapPrefix (capDriver gaveUpCap gaveUpCap_iff_stopped)
 open SignLogCapPotential (stopped)
-set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 22000
 

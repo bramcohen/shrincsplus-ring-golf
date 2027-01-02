@@ -9,7 +9,6 @@ open Alias29.U2752.Signer.Scan
 open Stores.Cached
 open Attached.Route (height)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
