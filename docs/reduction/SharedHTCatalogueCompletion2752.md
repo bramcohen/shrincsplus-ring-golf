@@ -152,3 +152,13 @@ native site decoder. The reached-stage `Place` alignment and these
 memory equalities are still open physical obligations; distinctness
 of offers alone does not imply them. No run-time or probability
 estimate is asserted by this decomposition.
+
+There is a shorter existence route when only a packet site is needed.
+Apply the inverse `payload.symm` to the physical words 2 through 5
+to obtain an `Index`. The equivalence law makes `payload` of that
+index exactly those four words. Thus the physical offer query equals
+`completedOfferPacket` at this index as soon as header words 0 and 1
+agree with the completed header. This removes the child-value
+comparison from packet *existence*. It does not identify that index
+with the ordered offer rank, which the price and answer coupling still
+require. The two header equalities and rank identity remain gaps.
