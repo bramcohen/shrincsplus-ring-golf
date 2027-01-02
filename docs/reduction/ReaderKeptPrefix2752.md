@@ -191,3 +191,33 @@ returns none at the selected coordinate and the decoder succeeds.
 Thus liveness alone cannot give unrestricted readback on all tables,
 even when the two original pairs agree. This does not rule out an
 argument restricted to reached observations or the separate keep mask.
+
+## Which marks are required over all message tables?
+
+For one fixed live snapshot, compare the placed keep service against
+the reference decoder after replacing just the message coordinates.
+The estimate is zero extra signing queries. For this universal comparison,
+equality of the two opposite-child marks is necessary as well as sufficient.
+
+Each side of the split contains a surviving place. To see this, add
+the other side to the top exclusion set. The measured cardinalities
+from the leaf type and the split at 256 are 256 and 156. Thus the new
+exclusion set has size at most 261, including the original five.
+The measured lower bound from Alias29.loss by integer substitution is
+
+    29*2826625351680 - (614407+512*145)*(29*36)
+      - (12+512*261)*(512*(29*4992*6)) = 22536281504628.
+
+So even this restricted sum has a nonzero term. Apply this once to
+each side. The tighter usability bound is only used for the original
+frame. The artificially restricted mask need not be usable.
+
+For either surviving place take the word given by exists_picked for
+the placed pair. Use it at every message coordinate. The splice leaves
+both normalized pairs, row decisions and liveness unchanged. Universal
+agreement implies the reference token equals the placed token at that
+place. The two witnesses cover every possible packet because markFor
+only tests which side contains the final index. Conversely equal marks
+transfer every pick, so the placed keep service agrees on every splice.
+The argument does not assume that a splice is in a particular conditional
+distribution's support. That support restriction remains a separate gap.
