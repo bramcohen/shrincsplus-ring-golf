@@ -143,3 +143,27 @@ the first predicate just proved. This gives ¬ Uo₀.W at p.
 The positive observation and carry equality are the only
 remaining hypotheses of this local step. Prior owner failures
 require a different direction of comparison.
+
+## Extension fields for the shared draw
+
+The shared-draw adapter uses the stronger three word fields
+of PaidOwnerWords_of_extension. The preceding owner calculation
+already proves each field before applying Owner.on_row. At a
+public or low owner query, the extension of Y is the quarter
+shift evaluated on its row coordinate. The quarter shift fixes
+that coordinate, yielding the extension of the ordinary table.
+At a canonical quarter, the same row identity followed by
+phiShift_at_zero yields the ordinary extension at the actual
+quarter. Both source and destination quarter coordinates belong
+to the domain through quarter_book. These three extension fields
+also give the exact vector identity used for earlier owner
+failures via PaidOwnerWords.vector.
+
+Use the same spliced Y for CanonicalUpperTable. The endpoint
+coordinates and the HT3 traversal block are in layoutDeep.fixed,
+so fixed_off_msg shows the splice leaves each such entry alone.
+A lower paid block coordinate is an actual row and row_off_msg
+gives the same conclusion. Thus the earlier normalized endpoint
+and Direct background block identities hold for spliced Y as
+stated. This aligns the table used by both tests with the one
+used to construct the enriched tag.
