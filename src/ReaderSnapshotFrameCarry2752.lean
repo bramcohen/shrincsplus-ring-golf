@@ -46,13 +46,13 @@ open Uniform2752.GiveUp.LogRows (addr)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap paidHit paid_record_with_rows)
 open Uniform2752.Reuse.Mask.LogRows
-  (Cylinders endpoint leaves project q_end stop storesTri tau threeWords)
+  (Cylinders endpoint leaves project q_end stop storesTri tau threeWords J_HT3 topPacket)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
 open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
 open Uniform2752.Reader.ConcreteKernel (cleanTab)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (Payload carryOfTop carryOfTop_eq_pair shift)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter treeKind)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (ringRowAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -505,6 +505,37 @@ theorem paidRow_direct {p : Place} {l : Layer} {q : Query}
         · have impossible := Option.some.inj row
           cases l <;> cases impossible
         · contradiction
+
+theorem topCell_direct {D : Finset Query} (j : J_HT3 D) :
+    DirectGate.Direct j.val.val := by
+  have kind := j.property
+  have tree : treeKind (classifyQuery j.val.val) := by
+    generalize e : classifyQuery j.val.val = k at kind ⊢
+    cases k <;> simp_all [topPacket, treeKind]
+  obtain ⟨mode,low⟩ := class_cell (.inr tree)
+  have noChain : cls j.val.val = none := cls_none _ (fun _ _ _ _ _ e => by
+    simp [e, treeKind] at tree)
+  exact ⟨mode,low.elim (fun h => .inl h.1) (fun h => .inr h.1),noChain⟩
+
+theorem shift_topCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    (j : J_HT3 (domain a Q)) :
+    shift a Q s u.posteriorOrdinary j.val = u.reference (bank a Q) j.val.val := by
+  have direct := topCell_direct j
+  have off : ¬ ∃ r, isQuarter r ∧ ringQuery r = j.val.val := by
+    rintro ⟨r,_,eq⟩
+    have low := direct.2.1
+    rw [← eq] at low
+    simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low
+    omega
+  change phiShift (domain a Q) (quarter_book (bank a Q)) s u.posteriorOrdinary j.val = _
+  rw [phiShift_off_quarter _ _ _ _ _ off]
+  symm
+  apply u.reference_off_requests (bank a Q) j.val
+  intro z eq
+  have low := direct.2.1
+  rw [← eq, request_low] at low
+  omega
 
 theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
