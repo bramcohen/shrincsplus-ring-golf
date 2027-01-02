@@ -89,19 +89,19 @@ private theorem low_off_quarter {p : P} {q : Query} (low : lowAt p q) :
   · have seven := quarter.2.2
     omega
 
-private theorem public_off_quarter {p : P} {q : Query} (public : publicAt p q) :
+private theorem public_off_quarter {p : P} {q : Query} (isPublic : publicAt p q) :
     ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
   rintro ⟨r, _, rfl⟩
   have word : (ringQuery r).2.toNat % 256 = 231 := by
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound]
     exact ring_low r
-  rcases public.1.2.1 with low | low <;> omega
+  rcases isPublic.1.2.1 with low | low <;> omega
 
 private theorem allowed_shape {p : P} (L : Width.Labels (width p) Alphabet)
     (x : Snapshot p) {q : Query} (on : allowed L x q) :
     publicAt p q ∨ lowAt p q ∨ ∃ j : Nonces p, q = ringQuery (packets p (canonical p) j) := by
-  rcases on with public | ⟨o, t, i, k, _, rfl⟩
-  · exact .inl public
+  rcases on with isPublic | ⟨o, t, i, k, _, rfl⟩
+  · exact .inl isPublic
   unfold dependency
   by_cases early : t.val < 2
   · rw [dif_pos early]
@@ -197,11 +197,11 @@ private theorem normalizedSpliced_nonquarter_word (raw : RawTable) (h : Tables (
 
 theorem normalizedSpliced_public_word (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) {p : P}
-    (q : Query) (public : publicAt p q) :
+    (q : Query) (isPublic : publicAt p q) :
     extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) q =
       extend (domain a Q) ∅ h q :=
-  normalizedSpliced_nonquarter_word a Q raw h s dummy q public.1.1 public.2
-    (public_off_quarter public)
+  normalizedSpliced_nonquarter_word a Q raw h s dummy q isPublic.1.1 isPublic.2
+    (public_off_quarter isPublic)
 
 theorem normalizedSpliced_low_word (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256) {p : P}
@@ -243,9 +243,9 @@ theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain
     let d : ↥(domain a Q) := ⟨u, mem⟩
     simpa [extend, mem, d] using paid_owner_at Y p d row kept
   change focused p (ordinaryZeros s H p) H q = G q
-  rcases allowed_shape L x on with public | low | ⟨j, rfl⟩
-  · rw [focusedSame _ _ (.inl public), atWord q public.1.1 public.2 (.inl (public_off_quarter public))]
-    exact (normalizedSpliced_public_word a Q raw h s dummy q public).symm
+  rcases allowed_shape L x on with isPublic | low | ⟨j, rfl⟩
+  · rw [focusedSame _ _ (.inl isPublic), atWord q isPublic.1.1 isPublic.2 (.inl (public_off_quarter isPublic))]
+    exact (normalizedSpliced_public_word a Q raw h s dummy q isPublic).symm
   · obtain ⟨r, pos, small, rfl⟩ := low
     have keep : lowAt p (ringQuery r) := ⟨r, pos, small, rfl⟩
     rw [focusedSame _ _ (.inr keep),
