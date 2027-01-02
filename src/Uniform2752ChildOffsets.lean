@@ -104,7 +104,7 @@ theorem Line.paidK {S : ℕ} (hS : 0 < S) {l : Uniform2752.Reuse.Line} (pos : 0 
 
 /-- `rowsOK` with the overhead `d r.ix` of the row's own line. -/
 def rowsOKd (S : ℕ) (ls : List Uniform2752.Reuse.Line) (m : ℕ) (d : ℕ → ℕ)
-    (extra n p y : ℕ) : List Uniform2752.Reuse.Row → Bool
+    (extra n p y : ℕ) : List Uniform2752.Reuse.PrefixRow → Bool
   | [] => p == n
   | r :: rs => decide (p < r.last ∧ y ≤ r.amount ∧ extra ≤ r.amount ∧
         r.amount ≤ amountCap ∧ r.ix < ls.length) &&
@@ -113,7 +113,7 @@ def rowsOKd (S : ℕ) (ls : List Uniform2752.Reuse.Line) (m : ℕ) (d : ℕ → 
 
 /-- Constant overhead recovers `rowsOK` (main).  Induction, simp only; not machine-checked. -/
 theorem rowsOKd_const (S : ℕ) (ls : List Uniform2752.Reuse.Line) (m d extra n : ℕ) :
-    ∀ (rs : List Uniform2752.Reuse.Row) (p y : ℕ),
+    ∀ (rs : List Uniform2752.Reuse.PrefixRow) (p y : ℕ),
       rowsOKd S ls m (fun _ => d) extra n p y rs = rowsOK S ls m d extra n p y rs := by
   intro rs
   induction rs with
@@ -129,7 +129,7 @@ theorem chargeD_const (S : ℕ) (ls : List Uniform2752.Reuse.Line) (m d extra t 
     ChargeD S ls m (fun _ => d) extra t y ↔ Charge S ls m d extra t y := Iff.rfl
 
 theorem coverD {S : ℕ} {ls : List Uniform2752.Reuse.Line} {m : ℕ} {d : ℕ → ℕ} {extra n p y : ℕ}
-    {rs : List Uniform2752.Reuse.Row}
+    {rs : List Uniform2752.Reuse.PrefixRow}
     (ok : rowsOKd S ls m d extra n p y rs = true) :
     Covers (ChargeD S ls m d extra) p y n (expand p rs) := by
   induction rs generalizing p y with
@@ -145,7 +145,7 @@ theorem coverD {S : ℕ} {ls : List Uniform2752.Reuse.Line} {m : ℕ} {d : ℕ �
       (Nat.add_le_add_right (Nat.mul_le_mul_right _ hi) _)) _) (Nat.le_of_ble_eq_true bill)
 
 theorem sheetD {S : ℕ} {ls : List Uniform2752.Reuse.Line} {m : ℕ} {d : ℕ → ℕ} {extra n : ℕ}
-    {rs : List Uniform2752.Reuse.Row}
+    {rs : List Uniform2752.Reuse.PrefixRow}
     (ok : rowsOKd S ls m d extra n 0 S rs = true) :
     Mon (S :: expand 0 rs) ∧ ∀ j, 0 < j → j ≤ n →
       ChargeD S ls m d extra j ((S :: expand 0 rs).getD j 0) := by
@@ -169,7 +169,7 @@ def OverheadOK (S : ℕ) (C m b : ℕ) (k : ℕ → ℕ) (H : ℕ) : Prop :=
 line-specific overheads. -/
 theorem linear {C m b : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
     (ls : List Uniform2752.Reuse.Line) (k : ℕ → ℕ) (k0 : ∀ i, i < 2 → k i = 0)
-    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List Uniform2752.Reuse.Row)
+    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List Uniform2752.Reuse.PrefixRow)
     (pos : ∀ i < ls.length, 0 < (pick ls i).scale)
     (line : ∀ i < ls.length, LineOK S (pick ls i) k m C c)
     (overOK : ∀ i < ls.length, OverheadOK S C m b k (d i))
@@ -186,7 +186,7 @@ theorem linear {C m b : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
 /-- Constant `d` and `k = 0`: the hypotheses of the shared-overhead statement of main. -/
 theorem linear_zero {C m b : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
     (ls : List Uniform2752.Reuse.Line) (c : ℕ → ℝ) (d extra n : ℕ)
-    (rs : List Uniform2752.Reuse.Row)
+    (rs : List Uniform2752.Reuse.PrefixRow)
     (pos : ∀ i < ls.length, 0 < (pick ls i).scale)
     (line : ∀ i < ls.length, ∀ s, 2 ≤ s → s ≤ C + C →
       c s ≤ Uniform2752.Reuse.Line.f S (pick ls i) (pairs s))

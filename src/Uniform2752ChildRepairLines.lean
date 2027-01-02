@@ -35,7 +35,7 @@ offset `ks i` and an overhead `d i` for each line `i`. -/
 theorem linearL {C m : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
     (ls : List Line) (ks : ℕ → ℕ → ℕ) (bs : ℕ → ℕ)
     (k0 : ∀ i < ls.length, ∀ s, s < 2 → ks i s = 0)
-    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List Row)
+    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List PrefixRow)
     (pos : ∀ i < ls.length, 0 < (pick ls i).scale)
     (line : ∀ i < ls.length, LineOK S (pick ls i) (ks i) m C c)
     (overOK : ∀ i < ls.length, OverheadOK S C m (bs i) (ks i) (d i))
@@ -52,7 +52,7 @@ theorem linearL {C m : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
 /-- The shared offset and base of `linear` is the constant case of `linearL`. -/
 theorem linear_of_linearL {C m b : ℕ} [NeZero m] (S : ℕ) (hS : 0 < S) (hc : 0 < C)
     (ls : List Line) (k : ℕ → ℕ) (k0 : ∀ i, i < 2 → k i = 0)
-    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List Row)
+    (c : ℕ → ℝ) (d : ℕ → ℕ) (extra n : ℕ) (rs : List PrefixRow)
     (pos : ∀ i < ls.length, 0 < (pick ls i).scale)
     (line : ∀ i < ls.length, LineOK S (pick ls i) k m C c)
     (overOK : ∀ i < ls.length, OverheadOK S C m b k (d i))
@@ -97,7 +97,7 @@ set_option maxRecDepth 6500
 
 /-- The node lemma with a base, an offset and an overhead per line. -/
 theorem linearL {z : ℝ} {zn wt C n m extra : ℕ} {l r : Uniform2752.Trees.Shape}
-    {A B : List ℕ} {ls : List Line} {rs : List Row}
+    {A B : List ℕ} {ls : List Line} {rs : List PrefixRow}
     (hz : 1 ≤ z) (hn : z * Alias29.SearchCost.S ≤ zn)
     (a : Table z wt l A) (c : Table z wt r B)
     (hc : 0 < C) (ha : C < A.length) (hb : C < B.length) (hm : 0 < m)
@@ -135,7 +135,7 @@ theorem linearL {z : ℝ} {zn wt C n m extra : ℕ} {l r : Uniform2752.Trees.Sha
 
 /-- `linearK` (one offset `k`, one base `b`) is the constant case of `linearL`. -/
 theorem linearK_of_linearL {z : ℝ} {zn wt C n m b extra : ℕ} {l r : Uniform2752.Trees.Shape}
-    {A B : List ℕ} {ls : List Line} {rs : List Row}
+    {A B : List ℕ} {ls : List Line} {rs : List PrefixRow}
     (hz : 1 ≤ z) (hn : z * Alias29.SearchCost.S ≤ zn)
     (a : Table z wt l A) (c : Table z wt r B)
     (hc : 0 < C) (ha : C < A.length) (hb : C < B.length) (hm : 0 < m)
@@ -166,7 +166,7 @@ def grpOf (gs : List Grp) (gx : List ℕ) (i : ℕ) : Grp := gs.getD (gx.getD i 
 inductive CertL where
   | tip (n : ℕ) (A : List ℕ)
   | classic (b C n : ℕ) (vs : List ℕ) (l r : CertL)
-  | lineG (m C n extra : ℕ) (gs : List Grp) (ls : List Line) (gx : List ℕ) (rs : List Row)
+  | lineG (m C n extra : ℕ) (gs : List Grp) (ls : List Line) (gx : List ℕ) (rs : List PrefixRow)
       (l r : CertL)
 
 namespace CertL
@@ -279,7 +279,7 @@ theorem sound {z : ℝ} {zn wt : ℕ} (hz : 1 ≤ z) (hn : z * Alias29.SearchCos
 /-- The data of a `Cert.linear` node laid out as a `lineG` node with one group per line. This is a
 definition only: no theorem relates `Cert.OK` to `CertL.OK`, and `CertL.check` has no `fits` fast
 path for empty offsets (zero-offset trees use `Cert`). -/
-def lin (m C n base extra : ℕ) (ks : List ℕ) (ls : List Line) (ds : List ℕ) (rs : List Row)
+def lin (m C n base extra : ℕ) (ks : List ℕ) (ls : List Line) (ds : List ℕ) (rs : List PrefixRow)
     (l r : CertL) : CertL :=
   lineG m C n extra ((List.range ls.length).map fun i => (base, ks, ds.getD i 0)) ls
     (List.range ls.length) rs l r

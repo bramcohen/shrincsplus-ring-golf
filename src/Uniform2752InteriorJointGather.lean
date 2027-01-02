@@ -86,7 +86,7 @@ theorem keys (den h : ℕ) (m : Bool) (xs : List Entry) (ks : List ℕ) (nd : ks
         simp [List.filterMap, noneHere, recost, fresh, empty]
       · simp [List.filterMap, noneHere, recost, eq]
     · by_cases eq : h = j
-      · subst j
+      · subst h
         simp [List.filterMap, here, fees, dest, price, recost, fresh, plusZero]
       · simp [List.filterMap, here, fees, dest, recost, eq]
 

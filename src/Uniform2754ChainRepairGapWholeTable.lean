@@ -11,7 +11,7 @@ set_option maxRecDepth 12000
 namespace Single
 variable {H : Type} [Fintype H] [DecidableEq H] {b u : ℕ}
 section
-  {g : H → Status} {r : H → Choice} {w : Window} {m : Mask}
+variable {g : H → Status} {r : H → Choice} {w : Window} {m : Mask}
 
 def trim (w : Window) : Window := { w with x:=min 4 w.x,y:=min 4 w.y,z:=min 4 w.z }
 
@@ -62,7 +62,7 @@ theorem deferral (g : H → Status) (m : Mask) {f : Bits 4} {l : Labeling m H}
 #print axioms deferral
 end
 
-  {g : H → Status} {w : Window} {m : Mask} {p : Pick H} {f : Bits 4}
+variable {g : H → Status} {w : Window} {m : Mask} {p : Pick H} {f : Bits 4}
 
 theorem wholeRead (d : Mask) (V : ℕ → ℚ) (h : Describes b g w)
     (v : weight g u b p ≠ 0) :
