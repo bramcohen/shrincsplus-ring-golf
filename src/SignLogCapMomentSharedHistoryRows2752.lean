@@ -13,7 +13,7 @@ open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
 open Uniform2752.PhysSelect (addrEq)
-open Signer.Scan (Bitmap)
+open Alias29.U2752.Signer.Scan
 open Uniform2752.GiveUp.Phys (selectPhys selectPhys_some)
 open Classical
 noncomputable section
@@ -99,11 +99,11 @@ def RecordedPermission (fs : History Place) (q : Query) : Prop :=
 /-- A recorded failure address is determined by the bitmap/log data.
 The original place of that failure may vary between two interpretations. -/
 theorem failure_address_in_common_memory {fs gs : History Place} {t : MachineState}
-    (from : Both fs t) (into : Both gs t) {f : Place × Stage} (mem : f ∈ fs) :
+    (source : Both fs t) (target : Both gs t) {f : Place × Stage} (mem : f ∈ fs) :
     ∃ g ∈ gs, g.2 = f.2 ∧ addrEq f.2 f.1 g.1 := by
   have key (k : ℕ) (h : k ∈ Keys.keys fs) : k ∈ Keys.keys gs := by
     have small := Keys.key_lt fs k h
-    exact (Keys.found gs t into.log k small).mp ((Keys.found fs t from.log k small).mpr h)
+    exact (Keys.found gs t target.log k small).mp ((Keys.found fs t source.log k small).mpr h)
   rcases f with ⟨p,f⟩
   cases f with
   | owner =>
@@ -116,17 +116,17 @@ theorem failure_address_in_common_memory {fs gs : History Place} {t : MachineSta
     exact (Keys.branch_mem gs p).mp (key _ branch)
   | second =>
     have found : Bitmap.second fs p := ⟨(p,.second),mem,rfl,rfl⟩
-    exact ((Bitmap.encoding.mp into.bitmap p).2).mp
-      (((Bitmap.encoding.mp from.bitmap p).2).mpr found)
+    exact ((Bitmap.encoding.mp target.bitmap p).2).mp
+      (((Bitmap.encoding.mp source.bitmap p).2).mpr found)
   | third =>
     have found : Bitmap.third fs p := ⟨(p,.third),mem,rfl,rfl⟩
-    have firstByte := (Bitmap.encoding.mp from.bitmap p).1
-    have secondByte := (Bitmap.encoding.mp into.bitmap p).1
+    have firstByte := (Bitmap.encoding.mp source.bitmap p).1
+    have secondByte := (Bitmap.encoding.mp target.bitmap p).1
     rw [if_pos found] at firstByte
     by_cases also : Bitmap.third gs p
     · exact also
     · rw [if_neg also,firstByte] at secondByte
-      exact (by decide : (1 : BitVec 8) ≠ 0) secondByte |>.elim
+      exact False.elim ((by decide : (1 : BitVec 8) ≠ 0) secondByte)
 
 theorem visited_addr_eq {p q : Place} {f : Stage} {l : ℕ}
     (same : addrEq f p q) (visited : failureRow f ≤ l) : addr l p = addr l q := by
@@ -135,10 +135,10 @@ theorem visited_addr_eq {p q : Place} {f : Stage} {l : ℕ}
     first | omega | simp [same]
 
 theorem recorded_permission_common_memory {fs gs : History Place} {t : MachineState}
-    (from : Both fs t) (into : Both gs t) {q : Query} :
+    (source : Both fs t) (target : Both gs t) {q : Query} :
     RecordedPermission fs q → RecordedPermission gs q := by
   rintro ⟨f,mem,l,visited,okay⟩
-  obtain ⟨g,old,stage,same⟩ := failure_address_in_common_memory from into mem
+  obtain ⟨g,old,stage,same⟩ := failure_address_in_common_memory source target mem
   refine ⟨g,old,l,by rw [stage]; exact visited,?_⟩
   rw [← visited_addr_eq same visited]
   exact okay
