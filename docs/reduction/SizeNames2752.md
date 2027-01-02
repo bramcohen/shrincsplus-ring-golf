@@ -36,3 +36,35 @@ cannot distinguish every local name, external reference or overloaded
 field. Equal statement bytes do not establish that elaboration resolves
 the same constants. This pass needs a kernel-on rebuild and the venue
 comparator before it can be used. It does not coalesce headers.
+
+## Baseline
+
+The repack measured 54,093,672 B, 681 venue entries, and SHA-256
+`77f999e73014f22530d7f140e109e5b237a8aa9973993fca0ddf652757e7ed34`.
+It explicitly names `Uniform2752Certificate2752.certificate_reduced`
+in the venue wrapper. The 10 B difference from the 54,093,662 B
+RS-09 reference matches the difference between that 46-byte
+name and the 36-byte packer default
+`Alias29.U2752.images2752_certificate`. This explains the size
+difference arithmetically. No identity claim about the other files
+in the two runs is needed for this paired experiment.
+
+## Measured name-only change
+
+The two token counts below are numbers of distinct names. Savings
+are measured in UTF-8 bytes by both the replacement counts and
+a full filesystem sum.
+
+| Class | Names | Bytes removed |
+|---|---:|---:|
+| Namespace components | 212 | 285,748 |
+| Theorem and lemma names | 2,413 | 184,961 |
+| Total | 2,625 | 470,709 |
+
+The resulting tree measures **53,622,963 B**, still **20,068,531 B**
+above the 33,554,432 B limit. The two 827-byte root statements compare
+byte-for-byte equal with SHA-256
+`86ee9a40a811ed2a0a458ca71abfb70936fbf44eb8510300791019524d2f3eca`.
+Separate cmp checks confirm identical Solution.lean and claim.json.
+The pinned source checker reported 681 entries and only the size
+error on both trees. That result does not check proof elaboration.
