@@ -13,7 +13,133 @@ def cacheData1 : Nat := eval% decZ6 "e&wEK?q'hU;O$pEiNb$q&hY@?q5i_Cq5$hcb$q)hY_r
 
 theorem cacheValid1 :
     verify (evalKey 1) 10 535 cacheData1 = true := by
-  refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> decide +kernel
+  refine verifyJoin (n := 535) (by decide) ?_ ?_
+  refine verifyJoin (n := 267) (by decide) ?_ ?_
+  refine verifyJoin (n := 133) (by decide) ?_ ?_
+  refine verifyJoin (n := 66) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 134) (by decide) ?_ ?_
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 268) (by decide) ?_ ?_
+  refine verifyJoin (n := 134) (by decide) ?_ ?_
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 134) (by decide) ?_ ?_
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 67) (by decide) ?_ ?_
+  refine verifyJoin (n := 33) (by decide) ?_ ?_
+  refine verifyJoin (n := 16) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 34) (by decide) ?_ ?_
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
+  refine verifyJoin (n := 17) (by decide) ?_ ?_
+  decide +kernel
+  decide +kernel
 
 def cacheValue1 (key : Nat) := query (evalKey 1) key 10 535 cacheData1
 
