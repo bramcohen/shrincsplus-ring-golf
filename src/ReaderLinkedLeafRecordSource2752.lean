@@ -314,6 +314,33 @@ def paidLeafNode (layer tree leaf : ℕ) : Option (BitVec 129) :=
     else none
   else none
 
+theorem stored_node_top (d : Fin 412) (t : Tri 2) (c : Fin (newCT 3))
+    (r : PaidCell D (0,0,0,d) .ht2 → Option Ans) (b : Opp 2)
+    (tag : (top hb (paidBase hb input)).tag hb d y = some (d,t,c))
+    {i : Fin (leaves 2)} {node : BitVec 129}
+    (terminal : PaidTerminalNode (0,0,0,d) .ht2 t c r b i node)
+    (matchR : Cylinders.matchesBlock r (fun j => y j.val)) :
+    paidLeafNode hb input y 2 d.val i.val = some node := by
+  simp only [paidLeafNode,if_true,dif_pos d.isLt,tag,Option.bind_some]
+  exact nodeAt_of_terminal _ terminal matchR
+
+theorem stored_node_suffix (s : Tail) (t : Tri 1) (c : Fin (newCT 2))
+    (r : PaidCell D (0,0,s) .ht1 → Option Ans) (b : Opp 1)
+    (tag : (suffix hb (paidBase hb input)).tag hb s y = some (s,t,c))
+    {i : Fin (leaves 1)} {node : BitVec 129}
+    (terminal : PaidTerminalNode (0,0,s) .ht1 t c r b i node)
+    (matchR : Cylinders.matchesBlock r (fun j => y j.val)) :
+    paidLeafNode hb input y 1 (s.1.val + 512*s.2.val) i.val = some node := by
+  have small : s.1.val + 512*s.2.val < 512*412 := by omega
+  have inverse : suffixAt _ small = s := by
+    apply Prod.ext <;> apply Fin.ext <;> simp only [suffixAt] <;> omega
+  simp only [paidLeafNode,show (1 : ℕ) ≠ 2 by decide,if_false,if_true,dif_pos small,inverse,
+    tag,Option.bind_some]
+  exact nodeAt_of_terminal _ terminal matchR
+
+#print axioms stored_node_top
+#print axioms stored_node_suffix
+
 theorem leaf_node_of_low (l : Fin 4) (w : BitVec 256) (value : Fin (2 ^ 128))
     (low : (LeafAnswer.node l w).toNat % 2 ^ 128 = value.val) :
     BitVec.ofNat 129 value.val = LeafAnswer.node l w := by
