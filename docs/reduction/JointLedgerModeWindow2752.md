@@ -418,3 +418,38 @@ after this addition, its closure is 751/1,000 entries and
 2,715,480/33,554,432 bytes. This is a source measurement; the new
 lemma still needs a kernel check, and it does not discharge the
 zero-count or finite aggregation gaps.
+
+### VM prerequisite proof repairs
+
+Measured on the shared VM at queued SHA
+`be451ba62ca9ba93bfb82f2e60496f1617d43a28`, job
+`20270102T155016-Codex-Cedar-l32-tail-feecore` built 741 modules,
+failed 13, and peaked at 6,609 MiB. The direct failures are in the
+preexisting `Uniform2752InteriorJointWordTable` and
+`Uniform2752InteriorJointGather` proofs, before `FeeCore` or
+`TailCountsFit` compiled. This is not a verdict on either target theorem.
+
+Approach for `WordTable`: replace three dotted proof projections that
+the pinned elaborator rejects. The quotient bound is
+`Nat.le_trans (Nat.div_mul_le_self _ _) (Nat.sub_le _ _)`.
+The conservation equality gives a weak inequality with
+`Nat.le_of_eq`, then transitivity with the exit-mass bound.
+The final rounded estimate uses `Nat.le_trans` explicitly. All three
+replace the same chained inequalities, without changing a statement.
+
+Approach for `Gather`: in the positive `keys` branch, `subst j`
+consumes the `dest : e.h = j` hypothesis, yet the following `simp`
+still names `dest`. Keep `j` and simplify with the two equalities
+`h = j` and `e.h = j` explicitly. The original `pickSpec` and
+`plusZero` argument is unchanged. Estimated edit size is under ten
+proof lines across the two files; the rerun cost is unmeasured.
+The worked arguments are the quotient/divisor inequality and the
+single-key fee decomposition above; no new mathematical premise is
+introduced. The two repairs and downstream module builds remain gaps
+until a new shared VM run passes.
+
+Measured after writing the repairs with `python3 tools/build.py
+--source-size`: `WordTable` has 11/1,000 entries and 50,287 bytes,
+`Gather` has 9/1,000 and 44,683 bytes, and `TailCountsFit` remains
+768/1,000 and 2,775,398/33,554,432 bytes. These are static source
+plans, not kernel results.

@@ -27,7 +27,7 @@ private theorem cdiv_mul_le (x d : Nat) :
     d * Uniform2752InteriorBandValue.cdiv x d ≤ x + d := by
   unfold Uniform2752InteriorBandValue.cdiv
   rw [Nat.mul_comm d]
-  exact (Nat.div_mul_le_self _ _).trans (Nat.sub_le _ _)
+  exact Nat.le_trans (Nat.div_mul_le_self _ _) (Nat.sub_le _ _)
 
 private theorem sumCdiv_mul_le (xs : List Nat) (L d : Nat) :
     d * (xs.map fun x => Uniform2752InteriorBandValue.cdiv (x * L) d).sum ≤
@@ -55,14 +55,15 @@ theorem priceWeightBound (K : Consts) (M : MaskIn) (c i h : Nat) (xs : List Atom
     d * (price K M c i (tab (mass (counts h xs) 15))).2 ≤ weight xs * M.law + 16 * d := by
   intro d
   let fs := tab (mass (counts h xs) 15)
-  have hsum : fs.sum ≤ weight xs := (conserve (counts h xs)).le.trans (exitMass_le_weight xs h)
+  have hsum : fs.sum ≤ weight xs :=
+    Nat.le_trans (Nat.le_of_eq (conserve (counts h xs))) (exitMass_le_weight xs h)
   have hlen : fs.length = 16 := by simp [fs, tab]
   have scaled := sumCdiv_mul_le fs M.law d
   rw [hlen] at scaled
   have rounded :
       d * (price K M c i fs).2 ≤ fs.sum * M.law + 16 * d := by
     simpa only [price, ← List.sum_eq_foldl_nat] using scaled
-  exact rounded.trans (Nat.add_le_add_right (Nat.mul_le_mul_right _ hsum) _)
+  exact Nat.le_trans rounded (Nat.add_le_add_right (Nat.mul_le_mul_right _ hsum) _)
 
 #print axioms priceWeightBound
 
