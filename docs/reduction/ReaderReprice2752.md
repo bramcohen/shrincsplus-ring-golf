@@ -102,3 +102,33 @@ or require an estimate of a transfer against a count of successful
 hits. It leaves the fee and opportunity estimates to their supplier.
 The converse above concerns the rational comparison. No cancellation
 of a possibly truncated ENNReal expression is needed.
+
+## Fixed desk, with no pricing assumption
+
+There is also a maximal choice directly on a fixed projection. For
+each present grid point take the selected tag b, fallback b, original
+gameAt and gridObs. Set the fee to rateSum and η to marked. At absent
+points set both to zero (false for η). This satisfies idle, hfee and
+hη without any bid constraints. Each suffix tick has nonnegative fee
+by ExtPolicy.valid and ActionRate.Valid. Thus castQ commutes with the
+finite sum, so hfee holds with equality. The change of fallback is
+definitional at present points.
+
+Assume every usable point has a tag, as follows from the fresh-row
+condition. Any solution on this projection can be changed to the above
+one while retaining every nonsuffix datum other than the fee and η.
+Indeed, monotonicity and reflection of ofReal against a nonnegative
+right side show the old fee is at most rateSum, even for a negative
+old fee. On absent points idle bounds it by zero. Hence budget holds.
+On usable points old η implies marked by hη. This suffices for signal.
+For so, absence of the new event implies absence of the old event, so
+use the original StepsOff with that last premise. Neither so nor signal
+ranges over unusable points. All other fields are independent of the
+two replacements. The forward construction with fixed values does not
+require the tag-presence assumption.
+
+This is a reduction of the outer existence problem for a given desk.
+In particular one still needs budget and the event-dependent so and
+signal. No pointwise comparison to the old hit-dependent classifier
+or coverage by an independently postulated assignment is needed when
+working with this choice.
