@@ -260,9 +260,7 @@ theorem edge_down {step : Nat}
     have : 2 ^ (depth + 1) < 2 ^ H := by omega
     exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp this
   have usg : usage h a t' = usage h a u := by simp only [usage, cnt', pad']
-  have pay := spend_plain ok (y := usage h a t') (r' := reserve H (depth + 1 + 1) .seek) (n := 18)
-    (by rw [usg]) (by rw [usg]) (by rw [usg])
-    (by rw [usg]; unfold phi reserve; omega)
+  have pay := spend_same ok (y := usage h a t') (r' := reserve H (depth + 1 + 1) .seek) (n := 18) usg (by unfold reserve; omega)
   exact edge_of_leg (tag := .plain) (Leg.steps q run') pay
     (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
     ⟨a, .seek (supplier r step) (depth + 1), phys', ret', regs.of_kept keep',
@@ -311,9 +309,7 @@ theorem edge_seek
       have rowsT : AllRows h a t := fun x xlo xhi =>
         (allRows x xlo xhi).move (by unfold MachineState.getMem; rw [keep.mem]) (fun _ _ => rfl) rfl
       have usg : usage h a t = usage h a u := by simp only [usage, cnt', pad']
-      have pay := spend_plain ok (y := usage h a t) (r' := reserve H (depth+1) .tip) (n := 6)
-        (by rw [usg]) (by rw [usg]) (by rw [usg])
-        (by rw [usg]; unfold phi reserve; omega)
+      have pay := spend_same ok (y := usage h a t) (r' := reserve H (depth+1) .tip) (n := 6) usg (by unfold reserve; omega)
       exact edge_of_leg (tag := .plain) (Leg.steps q run) pay
         (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
         ⟨a, .tip r depth, phys', ret', regs.of_kept keep,
@@ -361,9 +357,7 @@ theorem edge_seek
           have : 2 ^ (depth + 1) < 2 ^ H := by omega
           exact (Nat.pow_lt_pow_iff_right (by decide : 1 < 2)).mp this
         have usg : usage h a t' = usage h a u := by simp only [usage, cnt', pad']
-        have pay := spend_plain ok (y := usage h a t') (r' := reserve H (depth + 1 + 1) .seek) (n := 18)
-          (by rw [usg]) (by rw [usg]) (by rw [usg])
-          (by rw [usg]; unfold phi reserve; omega)
+        have pay := spend_same ok (y := usage h a t') (r' := reserve H (depth + 1 + 1) .seek) (n := 18) usg (by unfold reserve; omega)
         exact edge_of_leg (tag := .plain) (Leg.steps q run') pay
           (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
           ⟨a, .seek (supplier r step) (depth + 1), phys', ret', regs.of_kept keep',
@@ -426,9 +420,7 @@ theorem edge_seek
           rw [ownerTree_siteHeight p, ← ownerTree_seek p] at this
           exact this
         have usg : usage h a t' = usage h a u := by simp only [usage, cnt', pad']
-        have pay := spend_plain ok (y := usage h a t') (r' := reserve H (depth+1) .scan) (n := 15)
-          (by rw [usg]) (by rw [usg]) (by rw [usg])
-          (by rw [usg]; unfold phi reserve; omega)
+        have pay := spend_same ok (y := usage h a t') (r' := reserve H (depth+1) .scan) (n := 15) usg (by unfold reserve; omega)
         exact edge_of_leg (tag := .plain) (Leg.steps q run') pay
           (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
           ⟨a, .scan r depth step off (partnerWord h r step off), phys', ret', regs.of_kept keep',

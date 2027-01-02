@@ -231,9 +231,8 @@ theorem root_tail {b : Budget} {R k : Nat} {xs : List Word} {d : Word}
     have cut' : At (height p) (ownerTree p) (ownerTop p) a t (.rootFresh (step+1)) :=
       ⟨rows', tpc, fresh, len.next⟩
     have same := ow.sums (by decide) (height p) a
-    have pay := spend_plain (n := k+n) (y := usage (height p) a t)
-      (r' := reserve (height p).value.toNat 0 .rootFresh) ok (by rw [same]) (by rw [same])
-      (by rw [same]) (by rw [same]; simp only [phi, reserve]; omega)
+    have pay := spend_same (n := k+n) (y := usage (height p) a t)
+      (r' := reserve (height p).value.toNat 0 .rootFresh) ok same (by unfold reserve; omega)
     refine Edge.step .plain (k+n) _ pay (by simp only [Ticket.fee, Budget.fuel]; omega)
       (.steps (o := 0) (pre.trans run) (.next (.inr ?_)))
     refine ⟨a, .rootFresh (step+1), phys', ret', ?_, cut', ok_least _ _ _⟩
@@ -271,9 +270,8 @@ theorem root_tail {b : Budget} {R k : Nat} {xs : List Word} {d : Word}
     have cut' : At (height p) (ownerTree p) (ownerTop p) a t (.atOffer step ys d) :=
       ⟨rows', tpc, st', len, held, deps.1, deps.2⟩
     have same := ow.sums (by decide) (height p) a
-    have pay := spend_plain (n := k+n) (y := usage (height p) a t)
-      (r' := reserve (height p).value.toNat 0 .atOffer) ok (by rw [same]) (by rw [same])
-      (by rw [same]) (by rw [same]; simp only [phi, reserve]; omega)
+    have pay := spend_same (n := k+n) (y := usage (height p) a t)
+      (r' := reserve (height p).value.toNat 0 .atOffer) ok same (by unfold reserve; omega)
     refine Edge.step .plain (k+n) _ pay (by simp only [Ticket.fee, Budget.fuel]; omega)
       (.steps (o := 0) (pre.trans run) (.next (.inr ?_)))
     refine ⟨a, .atOffer step ys d, phys', ret', ?_, cut', ok_least _ _ _⟩
@@ -413,9 +411,8 @@ theorem edge_fresh {b : Budget}
     ⟨Stack.push Stack.root wait, rows', tpc.trans (RootSweep.seek_eq _),
       x4.trans (draw_frame step)⟩
   have same := ow.sums (by decide) (height p) a
-  have pay := spend_plain (n := 13) (y := usage (height p) a t)
-    (r' := reserve (height p).value.toNat 1 .seek) ok (by rw [same]) (by rw [same])
-    (by rw [same]) (by rw [same]; simp only [phi, reserve]; omega)
+  have pay := spend_same (n := 13) (y := usage (height p) a t)
+    (r' := reserve (height p).value.toNat 1 .seek) ok same (by unfold reserve; omega)
   refine Edge.step .plain 13 _ pay (by simp [Ticket.fee, Budget.fuel])
     (.steps (o := 0) run (.next (.inr ?_)))
   refine ⟨a, .seek (supplier 1 step) 0, phys', ret', ?_, cut', ok_least _ _ _⟩

@@ -84,9 +84,8 @@ theorem edge_back_deep (deep : 2 ≤ r) (phys : Physical (height p) q t₀ a u)
       by rw [at'.pc, Lazy.siteHeight_seek], deep, hi, room,
       ⟨ctrl.move (congrFun kept.mem _), len, sw, Nat.zero_le _⟩, u, row, at'⟩
   have same := ow.sums (by decide) (height p) a
-  have pay := spend_plain (n := 6) (y := usage (height p) a t)
-    (r' := reserve (height p).value.toNat (d+1) .scan) ok (by rw [same]) (by rw [same])
-    (by rw [same]) (by rw [same]; simp only [phi, reserve]; omega)
+  have pay := spend_same (n := 6) (y := usage (height p) a t)
+    (r' := reserve (height p).value.toNat (d+1) .scan) ok same (by unfold reserve; omega)
   refine Edge.step .plain 6 _ pay (by simp [Ticket.fee, Budget.fuel])
     (.steps (o := 0) run (.next (.inr ?_)))
   refine ⟨a, .scan r d step 0 0, phys', ret', ?_, cut', ok_least _ _ _⟩

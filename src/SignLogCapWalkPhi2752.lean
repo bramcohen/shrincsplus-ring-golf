@@ -76,6 +76,11 @@ theorem spend_plain (ok : OK H x r b) (int : y.int = x.int) (tip : y.tip = x.tip
   obtain ⟨hp, hm, ho, hw⟩ := ok
   constructor <;> simp only [Ticket.fee, least] <;> omega
 
+theorem spend_same (ok : OK H x r b) (same : y = x) (pay : n + r' ≤ r) :
+    Spend b (Ticket.plain.fee n) (least H y r') := by
+  subst y
+  exact spend_plain ok rfl rfl rfl (by unfold phi; omega)
+
 /-- A pair window: one internal production. -/
 theorem spend_pair (ok : OK H x r b) (int : y.int = x.int + 1)
     (room : y.int ≤ slotsF H - tipsL H) (tip : y.tip = x.tip)
