@@ -232,6 +232,37 @@ theorem terminal_placed (sk : SecretKey) (l n : ℕ)
   terminal_placed_of_zero_occurs sk l n hl hn i j y q
     (endpoint_zero_occurs sk l n hl hn i j) seen tag
 
+theorem trueReply_eq_iff_retained_eq {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total)
+    (d : ↥D) (address : d.val = (allSched 0).tp k (u.placed hb)) :
+    u.reference hb d.val = u.placed hb d.val ↔
+      (u.retained d).getD 0 = u.reference hb ((allSched 0).d0 k) := by
+  have tag : cls d.val = some k := by
+    rw [address,← allSched_cls]
+    exact (allSched 0).htp k bound (u.placed hb)
+  have reference : u.reference hb d.val = u.posteriorOrdinary d := by
+    apply u.reference_off_requests hb d
+    intro b equal
+    have off : cls (request (seed128 0) b) = none :=
+      cls_prfL false b.1.1.val b.1.2.1.val b.1.2.2.val b.2.val (seed128 0)
+    rw [equal,tag] at off
+    cases off
+  have physical : u.placed hb d.val = u.reference hb ((allSched 0).d0 k) := by
+    rw [address]
+    exact all_placed 0 (u.reference hb) k bound
+  rw [reference,physical]
+  rfl
+
+theorem trueReply_ne_of_omitted {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total)
+    (d : ↥D) (address : d.val = (allSched 0).tp k (u.placed hb))
+    (omitted : u.retained d = none)
+    (nonzero : u.reference hb ((allSched 0).d0 k) ≠ 0) :
+    u.reference hb d.val ≠ u.placed hb d.val := by
+  intro same
+  have word := (trueReply_eq_iff_retained_eq u hb k bound d address).mp same
+  exact nonzero (by simpa only [omitted,Option.getD_none] using word.symm)
+
 theorem placed_mixed_walk_of_trueReplies {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
     (words : ∀ k < total, H ((allSched 0).tp k (u.placed hb)) =
@@ -830,6 +861,8 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms terminal_placed
 #print axioms placed_eq_reference_of_direct
 #print axioms placed_eq_reference_of_other_byte
+#print axioms trueReply_eq_iff_retained_eq
+#print axioms trueReply_ne_of_omitted
 #print axioms packet_eq_undo_of_trueReplies
 #print axioms undo_trueReplies_endpoint
 #print axioms undo_placed_endpoint
