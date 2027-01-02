@@ -57,3 +57,22 @@ bound on the combined counts is exactly
 This caps both colors together for each term of `rawTailStep`.
 The term-by-term rational normalization and its aggregation into the
 canonical `tailTotal` remain separate steps.
+
+## Denominator of one tail occurrence
+
+Let `e = c_in + m_arr + f`, where `f` is the indicator of a
+nonzero forced day. The raw tail denominator is
+`n * (16*n)^e * (2*b_core*u_core)^m_arr * m_arr! * (2^88)^4`.
+Multiplying by the integer entering scale `16^(c_in - T.k)` gives
+`n^(e+1) * tailDiv coreK T c_in m_arr f * (2^88)^4` by distributing
+the power of the product. These are exact identities of natural
+numbers, and the entering scale uses truncated subtraction.
+
+Inside the canonical outer range, the entering count is at most 28
+and at most `T.before`. In the inner range `m_arr + f ≤ 14`,
+including the singleton zero-arrival branch without support.
+The cases on the actual block imply the shape required by
+`Exact.tailDivides`. Hence the actual occurrence denominator
+`tailDiv` divides the installed mass, an exact requirement of the
+integer tail cell. The separate factor `n^(e+1)` counts the rank
+tickets and belongs to the raw transition scaling.
