@@ -58,7 +58,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized mixed scan scanTags treeList Scheduled CoeffAt)
+  (normalized keptScan mixed scan scanTags treeList Scheduled CoeffAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -231,6 +231,43 @@ theorem terminal_placed (sk : SecretKey) (l n : ℕ)
     (allSched sk).placeUpTo (allSched sk).n y q = y (q_end l n i j) :=
   terminal_placed_of_zero_occurs sk l n hl hn i j y q
     (endpoint_zero_occurs sk l n hl hn i j) seen tag
+
+theorem undo_placed_read_off_coefficients {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) (q : ↥D) (off : ∀ a, request (seed128 0) a ≠ q.val) :
+    (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb q.val = H q.val := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  change u.placed hb q.val = H q.val
+  cases tag : cls q.val with
+  | none =>
+    rw [placed_eq_reference_of_unclassified u hb tag,reference_off_requests u hb q off]
+    change (some (H (Uniform2752.Reader.PM.UpperWalk.unmove raw H q.val))).getD 0 = H q.val
+    simp only [Uniform2752.Reader.PM.UpperWalk.unmove,tag,Option.getD_some]
+  | some k => exact Uniform2752.Reader.PM.UpperWalk.undoPlaced raw H hb q.val k tag
+
+theorem undo_placed_mixed_eq {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) :
+    mixed raw ((Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb) = mixed raw H := by
+  funext q
+  cases tag : cls q with
+  | none => simp [mixed,Uniform2752.Reader.PM.UpperWalk.mix,tag]
+  | some k =>
+    simpa [mixed,Uniform2752.Reader.PM.UpperWalk.mix,tag] using
+      Uniform2752.Reader.PM.UpperWalk.undoPlaced raw H hb q k tag
+
+theorem undo_placed_normalized_top {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) :
+    let placed := (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb
+    normalized raw placed = normalized raw H ∧ keptScan raw placed = keptScan raw H := by
+  intro placed
+  refine extra_scan_fixed (r := raw) (h := placed) (g := H)
+    (fun q _ => congrFun (undo_placed_mixed_eq raw H hb) q) ?_
+  intro q seen
+  have tree := (treeList (scan raw placed) placed (Top.scan_queries scanTags _) q seen).1
+  have inside := hb (Bank.included (class_cell (Or.inr tree)).1)
+  refine undo_placed_read_off_coefficients raw H hb ⟨q,inside⟩ ?_
+  intro b eq
+  rw [← eq,request_kind] at tree
+  simp [treeKind] at tree
 
 theorem trueReply_eq_iff_retained_eq {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total)
@@ -860,6 +897,9 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms terminal_placed
 #print axioms placed_eq_reference_of_direct
 #print axioms placed_eq_reference_of_other_byte
+#print axioms undo_placed_read_off_coefficients
+#print axioms undo_placed_mixed_eq
+#print axioms undo_placed_normalized_top
 #print axioms trueReply_eq_iff_retained_eq
 #print axioms trueReply_ne_of_omitted
 #print axioms packet_eq_undo_of_trueReplies
