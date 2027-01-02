@@ -31,8 +31,9 @@ theorem massChange (u : I → ℝ) (hu : ∀ i, 0 ≤ u i)
   have ha : 0 ≤ (if a j = y then u j else 0) := by split <;> simp [hu]
   have hb : 0 ≤ (if b j = y then u j else 0) := by split <;> simp [hu]
   rw [abs_le]
-  simp only [min_def]
-  split <;> split <;> constructor <;> linarith
+  by_cases haCap : cap ≤ mass u a y <;> by_cases hbCap : cap ≤ mass u b y <;>
+    simp only [min_def, haCap, hbCap, if_true, if_false] <;>
+    constructor <;> linarith
 
 theorem clipChange (u w : I → ℝ) (hu : ∀ i, 0 ≤ u i) (hw : ∀ i, 0 ≤ w i)
     (a b : I → Y) (j : I) (same : ∀ i, i ≠ j → a i = b i) :
