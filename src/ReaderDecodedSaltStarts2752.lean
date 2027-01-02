@@ -12,7 +12,6 @@ open Alias29.U2754.Images (RawTable Address install request)
 open Uniform2752.Reuse.Mask (runDomain2752)
 open Uniform2752.Reader.QuarterShift (phiShiftEquiv)
 open Uniform2752.Reader.PM (quarter_book replaceAt)
-open Uniform2752.Reader.ConcreteKernel (Marginal)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded flat)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (saltQuery starts)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -61,7 +60,7 @@ theorem decoded_seed_word_mean (raw : RawTable) (h : Tables (domain a Q))
       G x.1 x.2.1) =
       𝔼 seed : SeedWords, 𝔼 w : SaltWords, G seed w := by
   let dk := decoded a Q input
-  let e := Marginal.slots dk (flat a Q input) raw h
+  let e := _root_.Uniform2752.Reader.ConcreteKernel.Marginal.slots dk (flat a Q input) raw h
   letI : Nonempty (Fin (dk.N / (Fintype.card SeedWords * Fintype.card SaltWords))) :=
     ⟨(e ⟨0, dk.hN⟩).2⟩
   refine (Fintype.expect_equiv e _ (fun c => G c.1.1 c.1.2) (fun _ => rfl)).trans ?_
