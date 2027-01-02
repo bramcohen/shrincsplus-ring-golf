@@ -73,11 +73,16 @@ theorem step (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
           by rw [fixed .x18 (by decide),query.right]; exact v.fields.right j live⟩
       have tags : SameLabels t := by
         have equal := query.equal
-        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,
-          BitVec.add_zero,TopBatch.word_read] at equal
+        have atZero (q : Nat) : TopCombine.read s (w q + 0) = w (TopBatch.read s q) :=
+          (congrArg (TopCombine.read s) (show w q + 0 = w q from BitVec.add_zero (w q))).trans
+            (TopBatch.word_read s q)
+        unfold TopCombine.label TopCombine.pointed at equal
+        rw [v.cur.left,v.cur.right,atZero (g.row i),atZero (g.col j)] at equal
+        have memEq : t.mem = s.mem := same.trans query.mem
+        have reread (p : Word) : TopCombine.read t p = TopCombine.read s p := by
+          simp only [TopCombine.read,MachineState.getWord32,MachineState.getMem,memEq]
         rw [SameLabels,fixed .x17 (by decide),fixed .x18 (by decide),query.left,query.right]
-        have memEq := same.trans query.mem
-        simpa only [TopCombine.read,MachineState.getWord32,MachineState.getMem,memEq] using equal
+        simpa only [reread] using equal
       exact ⟨t,xs,_,all,by omega,.issue live query none,kept,ordinary frame,
         .request exit pair state live tags⟩
     · subst k
