@@ -53,7 +53,32 @@ The optional ordinary reply is unchanged because the schema and
 its view at the common state are unchanged. The annotated history
 uses the same posterior head and opening.
 
-This supplies the two ordinary experiments at words zero and one
-on the full grid. The desk-side fallback identification for the
-matched copy and the cross-copy consistency tests still use the
-installed response alignment.
+## Identify the desk fallback on the joined tape
+
+The pointwise tape equality for a matched atom has this type in
+`Uniform2752.Reader.SourceObservation`.
+
+```lean
+theorem panel_suffix_joinTape_apply (Q : ℕ)
+    (pre : Tp (min 4 (Q - 2))) (suf : Tp (Q - 6))
+    (i : Fin ((Q - 2) - 4)) :
+    ReaderService.Panel.suffix (joinTape Q pre suf) i =
+      suf ⟨i.val, by omega⟩
+```
+
+The index `i` gives `6 < Q`. Hence `min 4 (Q - 2) = 4`.
+Unfold `Panel.suffix`, align `i.val + 4` with `4 + i.val`
+by `Fin.ext`, and use `joinTape_tail` at `i`. The conversion
+`BitVec.ofFin` reverses the conversion to the tape's `Fin`
+word, as in the left inverse of `tapeSplitEquiv`.
+
+At a live suffix read `j`, use `tapeAt` and the history-length
+equality to apply the result at `i.val = j.val`. For the
+channel's enlarged history the same equality follows from
+`Panel.current_at`. Thus the desk and paid copy both use the
+new word when the desk observation is the atom
+`paidAtom Q xs pre` of the updated copy. This proves the
+fallback equality for that atom including the four reserved
+launches. The application to the concrete reader still needs to
+identify its selected observation with that atom and prove the
+cross-copy consistency predicates.
