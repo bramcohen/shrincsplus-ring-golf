@@ -143,6 +143,65 @@ theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
     exact congrArg some (cell_inj (h.choose_spec.2.2.trans (encode_eq c).symm))
   · next h => exact (h ⟨c,ok,rfl,encode_eq c⟩).elim
 
+/-- Move each prescribed word to its packet under the changed label assignment. -/
+def refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) : Hash :=
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  fun q =>
+    if q = packet want l then word else
+      match deepAt (base S h) q with
+      | none => h q
+      | some c => h (Equiv.swap (packet (U S h) c.1) (packet want c.1) q)
+
+theorem refillDeep_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (r : Loc) (valid : form r ≠ .out) :
+    let want := Function.update (U S h) l (deepOperand l word.toFin)
+    refillDeep S h l word (packet want r) = if r = l then word else h (packet (U S h) r) := by
+  intro want
+  change (if packet want r = packet want l then word else
+    match deepAt (base S h) (packet want r) with
+    | none => h (packet want r)
+    | some c => h (Equiv.swap (packet (U S h) c.1) (packet want c.1) (packet want r))) = _
+  by_cases same : r = l
+  · subst r
+    simp
+  · have packet_ne : packet want r ≠ packet want l := by
+      intro eq
+      exact same (congrArg Prod.fst (deepQuery_inj eq))
+    have decoded : deepAt (base S h) (packet want r) = some (r, operands want r) :=
+      decode (base S h) _ valid
+    rw [if_neg packet_ne, if_neg same, decoded]
+    simp only [Equiv.swap_apply_right]
+
+/-- Relocation preserves every other retained deep label. -/
+theorem labels_refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) :
+    U S (refillDeep S h l word) = Function.update (U S h) l (deepOperand l word.toFin) := by
+  let moved := refillDeep S h l word
+  let want := Function.update (U S h) l (deepOperand l word.toFin)
+  change U S moved = want
+  funext r
+  refine (measure height).wf.induction r ?_
+  intro r prior
+  by_cases isSeed : form r = .seed
+  · have other : r ≠ l := fun same => seed (same ▸ isSeed)
+    change U S moved r = Function.update (U S h) l (deepOperand l word.toFin) r
+    rw [Function.update_of_ne other, unfoldU S moved r, unfoldU S h r] <;> simp [reply, isSeed]
+  by_cases isOut : form r = .out
+  · have other : r ≠ l := fun same => out (same ▸ isOut)
+    change U S moved r = Function.update (U S h) l (deepOperand l word.toFin) r
+    rw [Function.update_of_ne other, unfoldU S moved r, unfoldU S h r] <;> simp [reply, isSeed, isOut]
+  have read := refillDeep_at_packet S h l word r isOut
+  change moved (packet want r) = if r = l then word else h (packet (U S h) r) at read
+  rw [unfoldU S moved r, reply_eq S moved (l := r) prior]
+  simp only [reply, if_neg isSeed, if_neg isOut, read]
+  change deepOperand r (if r = l then word else h (packet (U S h) r)).toFin =
+    Function.update (U S h) l (deepOperand l word.toFin) r
+  by_cases same : r = l
+  · subst r
+    simp
+  · rw [if_neg same, Function.update_of_ne same, unfoldU S h r]
+    simp only [reply, if_neg isSeed, if_neg isOut]
+
 def seedCell (sk : SecretKey) (l : Loc) : DCell :=
   (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
 
@@ -181,6 +240,8 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms label_update_in_table
 #print axioms word_law_of_packet_refills
 #print axioms decode
+#print axioms refillDeep_at_packet
+#print axioms labels_refillDeep
 #print axioms seed_indices
 #print axioms seed_gen
 end
