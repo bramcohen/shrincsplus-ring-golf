@@ -75,3 +75,41 @@ old totals at HT1 and HT2. These totals exclude embedding
 spares and are counts of target ranks. They do not establish
 the schedule, distinctness of the associated physical queries,
 or the covered failure exits.
+
+## Transfer on a stopped-cylinder partition
+
+Let the physical event E have disjoint coordinate cylinders
+`Cyl (S a) (v a)`. Use a common finite inhabited auxiliary
+space Y on this event. For any real integrand F on physical
+tables times Y, the exact mean of its restriction to E is
+
+    ∑ a, (𝔼 (z,y), F (mergeCyl (S a) (v a) z,y)) *
+      (𝔼 g, if Cyl (S a) (v a) g then 1 else 0).
+
+Apply ex_prod to the physical table and auxiliary variable.
+For a fixed table, E is constant through the inner mean, so
+move its indicator outside. Apply expect_of_disjoint_cyl_partition
+to the resulting function of the physical table. Apply
+expect_cyl_factor in each summand and combine the two remaining
+means by ex_prod. This gives the joint comparison on exactly
+the same physical cylinders as before.
+
+Within a cylinder take Y to be an ordinal array times an
+embedding spare, and Q to be the unread queries. On triples
+(z, words, spare), apply ordinalCoupleEquiv to the first two
+coordinates and keep spare fixed. This is a bijection by the
+product congruence of equivalences. If a joint integrand F is
+pointwise bounded by H evaluated at the exchanged words and
+the same spare, compare the means by expect_le_expect and
+reindex the latter mean by that equivalence. The remaining
+expression is independent of z and its mean is the plain
+mean of H on words times spare. In this form F can test
+goodness using the auxiliary input and can test failure using
+the same coupled array. This is the joint-input extension of
+expect_ordinal_coupled_le.
+
+Apply each such comparison inside its cylinder before summing
+the nonnegative cylinder weights. The physical replays still
+need to supply the partition and the pointwise domination
+whose arguments are the actual installed entries, queries
+and callbacks.
