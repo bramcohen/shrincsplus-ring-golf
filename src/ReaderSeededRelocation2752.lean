@@ -6,25 +6,27 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752.SignerLog.CapIssue (packetKey)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_row)
-open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible rowBase)
 open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
 open _root_.Uniform2752.Reader.PM (mask quarter_book)
 open _root_.Uniform2752.Reader.QuarterShift
   (realignAfterDeep realignAfterDeep_off_quarter realignAfterDeep_restore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (DCell Tp deepAt deepQuery ringQuery ring_shape shape_disj)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
+  (DCell Lab Tp deepAt deepQuery ringQuery ring_shape shape_disj)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter)
 open Uniform2754.Menu.Transport.QueueSite (Loc)
-open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
+open Uniform2754.Compiler.Tape.ReaderService.Account (UniformOn deepOperand)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (U available available_congr_of_issued_salts base extend_refillDeepTable form grantHide grantHideEq
+    key_eq_of_upper_reads
     labels_eq labels_refillDeep labels_refillDeepSeed msg_low operands ordinaryZeros packet proto refillDeep
-    refillDeep_off_deep refillDeep_restore refillDeepSeed refillDeepTable relocateDeepQuery
-    relocateDeepQuery_involutive)
+    refillDeep_at_packet refillDeep_off_deep refillDeep_restore refillDeepSeed refillDeepTable relocateDeepQuery
+    relocateDeepQuery_involutive treeAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count
   (vectorAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count.Ordered
@@ -32,7 +34,9 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (EligiblePaid offerCarryOf)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (DirectData OwnerInputs jointOwnerStartAt orderedCache orderedTable ordinaryHash ordinaryVector pinnedOffers)
+  (DirectData OwnerInputs compiled directRows jointOwnerStartAt memberScan orderedCache orderedTable ordinaryHash
+    ordinaryVector pinnedOffers)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (normalized)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -70,6 +74,18 @@ theorem movedRow_memberOfFreshRow (e : SeededRows a Q input) (prefix : Tp (min 4
   unfold movedRow _root_.Uniform2752.Reader.ConcreteKernel.freshAtMember
   rw [liftedPerm2752_row]
   simp only [memberOfFreshRow, Equiv.apply_symm_apply]
+
+theorem movedRow_base (u : SeededMember a Q input) :
+    (movedRow a Q input u).2.1 = u.val.2.1 ∧ (movedRow a Q input u).2.2.2.1 = u.val.2.2.2.1 := by
+  let T := seededTags a Q input
+  let D := domain a Q
+  let R := Fin (decoded a Q input).N
+  let e := (stripPrefix T a D Q R u.val).1
+  have baseEq := (matchedPerm2752_spec (F a Q input) T a D R
+    (rowFresh a Q input) (seededSame a Q input) e).1
+  unfold movedRow _root_.Uniform2752.Reader.ConcreteKernel.freshAtMember
+  rw [liftedPerm2752_row]
+  exact Prod.mk.inj (show rowBase T a D R _ = rowBase T a D R e from baseEq)
 
 /-- A relocated ticket gives a fresh row with the same observation head and reserved prefix. -/
 theorem member_realign (u : SeededMember a Q input) (S' : SeedWords)
@@ -191,6 +207,107 @@ theorem member_refillDeepSeed (u : SeededMember a Q input) (l : Loc) (word : Bit
     member_realign_of_hash a Q input u S' moved preserved
   exact ⟨v, raw, coin, payload, tape, head, table, labels.trans (labels_refillDeepSeed x.1 H l word seed)⟩
 
+private theorem relocate_off_quarter (old new : Loc → Lab) {q : Query}
+    (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q) :
+    ¬ ∃ r, isQuarter r ∧ ringQuery r = relocateDeepQuery old new q := by
+  rintro ⟨r, quarter, address⟩
+  have fixed : relocateDeepQuery old new (ringQuery r) = ringQuery r := by
+    rw [relocateDeepQuery, (shape_disj (proto old) (ring_shape r)).1]
+  have same := (relocateDeepQuery_involutive old new).injective (fixed.trans address)
+  exact off ⟨r, quarter, same⟩
+
+/-- Restoring the old nonseed reply inverts both the deep relocation and the quarter alignment. -/
+theorem refillTable_realign_restore (S : SeedWords) (before : Tables (domain a Q))
+    (l : Loc) (word : BitVec 256) (nonseed : form l ≠ .seed) (out : form l ≠ .out) :
+    let D := domain a Q
+    let book := quarter_book (bank a Q)
+    let H := extend D ∅ before
+    let after := refillDeepTable S before l word
+    let aligned := realignAfterDeep D book S S before after
+    let restored := refillDeepTable S aligned l (H (packet (U S H) l))
+    realignAfterDeep D book S S aligned restored = before := by
+  intro D book H after aligned restored
+  let oldWord := H (packet (U S H) l)
+  let A := extend D ∅ aligned
+  let A₀ := extend D ∅ after
+  have afterHash : A₀ = refillDeep S H l word :=
+    extend_refillDeepTable (fun c => bank a Q (Bank.included rfl)) S before l word out
+  have labels : U S A = U S A₀ := realignDeepLabels (bank a Q) S S before after
+  have offSame (q : Query) (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q) : A q = A₀ q := by
+    by_cases inD : q ∈ D
+    · simpa only [A, A₀, extend, dif_pos inD] using
+        realignAfterDeep_off_quarter D book S S before after ⟨q, inD⟩ off
+    · simp only [A, A₀, extend, dif_neg inD]
+  have restoreSame (q : Query) (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q) :
+      refillDeep S A l oldWord q = refillDeep S A₀ l oldWord q := by
+    simp only [refillDeep, labels]
+    split
+    · rfl
+    · exact offSame _ (relocate_off_quarter _ _ off)
+  have recover : refillDeep S A₀ l oldWord = H := by
+    rw [afterHash]
+    exact refillDeep_restore S H l word nonseed out
+  have quarterOff (K : Hash) {q : Query} (quarter : ∃ r, isQuarter r ∧ ringQuery r = q) :
+      deepAt (base S K) q = none := by
+    obtain ⟨r, _, rfl⟩ := quarter
+    exact (shape_disj (base S K) (ring_shape r)).1
+  apply realignAfterDeep_restore D book S S before after restored
+  · intro q quarter
+    have kept := refillDeep_off_deep S H l word out q.val (quarterOff H quarter)
+    simpa only [after, refillDeepTable, H, extend, dif_pos q.property] using kept
+  · intro q off
+    change refillDeep S A l oldWord q.val = before q
+    rw [restoreSame q.val off, recover]
+    simp only [H, extend, dif_pos q.property]
+  · intro q quarter
+    have kept := refillDeep_off_deep S A l oldWord out q.val (quarterOff A quarter)
+    simpa only [restored, refillDeepTable, A, extend, dif_pos q.property] using kept
+
+def refillAligned (S : SeedWords) (before : Tables (domain a Q)) (l : Loc) (word : BitVec 256) :=
+  realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S before (refillDeepTable S before l word)
+
+private theorem refillAligned_word (S : SeedWords) (before : Tables (domain a Q))
+    (l : Loc) (word : BitVec 256) (nonseed : form l ≠ .seed) (out : form l ≠ .out) :
+    let D := domain a Q
+    let A := extend D ∅ (refillAligned a Q S before l word)
+    A (packet (U S A) l) = word := by
+  intro D A
+  let H := extend D ∅ before
+  let after := refillDeepTable S before l word
+  let A₀ := extend D ∅ after
+  have labels : U S A = U S A₀ := realignDeepLabels (bank a Q) S S before after
+  have hash : A₀ = refillDeep S H l word :=
+    extend_refillDeepTable (fun c => bank a Q (Bank.included rfl)) S before l word out
+  rw [labels]
+  have read : A (packet (U S A₀) l) = A₀ (packet (U S A₀) l) :=
+    realignDeepWord (bank a Q) S S before after (l, operands (U S A₀) l)
+  rw [read, hash, labels_refillDeep S H l word nonseed out]
+  simpa only [if_pos rfl] using refillDeep_at_packet S H l word l out
+
+/-- A class invariant under aligned nonseed refill has an exactly uniform selected word. -/
+theorem word_law_of_realign_refill (S : SeedWords) (l : Loc) (nonseed : form l ≠ .seed)
+    (out : form l ≠ .out) (s : Finset (Tables (domain a Q)))
+    (closed : ∀ t ∈ s, ∀ w, refillAligned a Q S t l w ∈ s) :
+    UniformOn s (fun t =>
+      let H := extend (domain a Q) ∅ t
+      (H (packet (U S H) l)).toFin) := by
+  let obs := fun t : Tables (domain a Q) =>
+    let H := extend (domain a Q) ∅ t
+    (H (packet (U S H) l)).toFin
+  change UniformOn s obs
+  apply UniformOn.of_moves s obs (fun (_ y : Uniform2754.Menu.Answer) t =>
+    refillAligned a Q S t l (BitVec.ofFin y))
+  · intro x y t mem _
+    refine ⟨closed t mem _, ?_⟩
+    have hit := congrArg BitVec.toFin (refillAligned_word a Q S t l (BitVec.ofFin y) nonseed out)
+    exact hit
+  · intro x y t _ seen
+    have oldWord : BitVec.ofFin x = extend (domain a Q) ∅ t
+        (packet (U S (extend (domain a Q) ∅ t)) l) := by
+      rw [← seen] <;> rfl
+    rw [oldWord]
+    exact refillTable_realign_restore a Q S t l (BitVec.ofFin y) nonseed out
+
 /-- The actual pinned ordered cache agrees on a pair of members related by quarter realignment. -/
 theorem pinnedCache_realign (d : DirectData (SeededMember a Q input))
     (f : OwnerInputs (SeededMember a Q input)) (u v : SeededMember a Q input)
@@ -202,6 +319,7 @@ theorem pinnedCache_realign (d : DirectData (SeededMember a Q input))
     MemberTab.tab v = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after →
     orderedCache d (pinnedOffers input f) u = orderedCache d (pinnedOffers input f) v := by
   intro inst S S' agree table
+  letI := seededMemberTab a Q input
   let H := ordinaryHash u
   let H' := ordinaryHash v
   have phys : H' = extend (domain a Q) ∅
@@ -231,6 +349,7 @@ theorem ordinaryGrant_realign (u v : SeededMember a Q input) (S S' : SeedWords)
     available point2752 (ordinaryHash u) profile cap = available point2752 (ordinaryHash v) profile cap ∧
       grantHide profile cap (ordinaryHash u) = grantHide profile cap (ordinaryHash v) := by
   intro inst agree table
+  letI := seededMemberTab a Q input
   have physical (q : Query) (low : q.2.toNat % 256 ≠ 231) : ordinaryHash u q = ordinaryHash v q := by
     change extend (domain a Q) ∅ (MemberTab.tab u) q = extend (domain a Q) ∅ (MemberTab.tab v) q
     rw [table]
@@ -246,13 +365,47 @@ theorem ordinaryGrant_realign (u v : SeededMember a Q input) (S S' : SeedWords)
     intro r m
     exact physical _ (fun bad => (by decide : 3 ≠ 231) ((msg_low m r).symm.trans bad))
 
+/-- The compiled walk tree depends on the same ordinary upper reads and private coins. -/
+theorem compiledTree_realign (d : DirectData (SeededMember a Q input))
+    (u v : SeededMember a Q input) (S S' : SeedWords) (after : Tables (domain a Q))
+    (raw : u.val.2.1.1 = v.val.2.1.1) (coin : u.val.2.2.2.1 = v.val.2.2.2.1) :
+    letI := seededMemberTab a Q input
+    (∀ q : ↥(domain a Q), deepAt (base S (ordinaryHash u)) q.val = none → after q = MemberTab.tab u q) →
+    MemberTab.tab v = realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after →
+    (compiled (directRows d (bank a Q)) Q u).tree = (compiled (directRows d (bank a Q)) Q v).tree := by
+  intro inst agree table
+  letI := seededMemberTab a Q input
+  let H := ordinaryHash u
+  let G := ordinaryHash v
+  have hash : G = extend (domain a Q) ∅
+      (realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S' (MemberTab.tab u) after) :=
+    congrArg (extend (domain a Q) ∅) table
+  have same := (key_eq_of_upper_reads u.val.2.1.1 H G (fun q upper => by
+    have low : q.2.toNat % 256 ≠ 231 := by
+      rcases (class_cell upper).2 with ⟨tag, _, _⟩ | ⟨tag, _⟩ <;> omega
+    rw [hash]
+    exact realignHash_eq_of_low a Q (MemberTab.tab u) after S S' agree q low)).2
+  have keyEq : packetKey H ((memberScan u).getD (0,0)) = packetKey G ((memberScan v).getD (0,0)) := by
+    change packetKey H ((normalized u.val.2.1.1 H).getD (0,0)) =
+      packetKey G ((normalized v.val.2.1.1 G).getD (0,0))
+    rw [← raw]
+    exact same
+  change treeAt a Q (coinAt _ a _ _ u.val) (packetKey H ((memberScan u).getD (0,0))) =
+    treeAt a Q (coinAt _ a _ _ v.val) (packetKey G ((memberScan v).getD (0,0)))
+  rw [keyEq]
+  simp only [coinAt, privateTape, coin]
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
+#print axioms movedRow_base
 #print axioms member_realign
 #print axioms member_realign_of_hash
 #print axioms member_refillDeep
 #print axioms member_refillDeepSeed
+#print axioms refillTable_realign_restore
+#print axioms word_law_of_realign_refill
 #print axioms pinnedCache_realign
 #print axioms ordinaryGrant_realign
+#print axioms compiledTree_realign
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

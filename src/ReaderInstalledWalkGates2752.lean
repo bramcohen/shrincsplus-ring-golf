@@ -280,6 +280,33 @@ def installedTf
     (a' s' : Half) : Query → BitVec 256 :=
   ((SignedRow.installedDraw rows Q sites back).gate ω a' s').T
 
+/-- Replace the installed member through the actual inverse link, retaining the other draw coordinates. -/
+def installedWithMember
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (v : Member F T a D R) :
+    {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω} :=
+  let link := (SignedRow.plan (SignedRow.compiled rows Q) sites).link (Q - 6)
+  let old := link.symm ω
+  link (v, old.2.1, old.2.2.1, old.2.2.2)
+
+theorem installedWithMember_coordinates
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (v : Member F T a D R) :
+    let B := SignedRow.installedDraw rows Q sites back
+    let ω' := installedWithMember rows Q sites back ω v
+    SignedRow.indexAt rows Q sites back ω' = v ∧ B.suffix ω' = B.suffix ω ∧
+      ((SignedRow.compiled rows Q v).tree =
+          (SignedRow.compiled rows Q (SignedRow.indexAt rows Q sites back ω)).tree → B.tree ω' = B.tree ω) := by
+  intro B ω'
+  let link := (SignedRow.plan (SignedRow.compiled rows Q) sites).link (Q - 6)
+  have coords : link.symm ω' = (v, (link.symm ω).2.1, (link.symm ω).2.2.1, (link.symm ω).2.2.2) :=
+    link.symm_apply_apply _
+  refine ⟨congrArg Prod.fst coords, congrArg (fun t => t.2.2.2) coords, ?_⟩
+  intro ready
+  change (SignedRow.compiled rows Q (link.symm ω').1).tree = (SignedRow.compiled rows Q (link.symm ω).1).tree
+  rw [coords]
+  exact ready
+
 /-- The word at a deep input in the same inverse-link member that supplies the walk. -/
 def installedDeepWord
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
@@ -618,6 +645,7 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 
 #print axioms placeT_of_place
 #print axioms requests_eq_of_release
+#print axioms installedWithMember_coordinates
 #print axioms readerGateP_ofPlaced_self
 #print axioms deep_rule_eq_of_label_change
 #print axioms deep_rule_eq_of_refill
