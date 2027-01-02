@@ -177,7 +177,10 @@ theorem Ready.markSteps (h : Ready s (n+1)) (block : CodeAt im base code) (pc : 
 
 theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) := by
-  have run := symRun_reloc older rfl (CodeAt.sub block 9 2 (by decide)) s pc trivial
+  have window := CodeAt.sub (code := code.take 11) block 9 2 (by decide)
+  rw [List.drop_take, List.take_take] at window
+  change CodeAt im (base + 36) ((code.drop 9).take 2) at window
+  have run := symRun_reloc older rfl window s pc trivial
   rw [bv_reloc_off _ _ _ 0#64 (by simp [older.res, E.eval]), BitVec.add_zero] at run
   exact run
 
@@ -188,4 +191,5 @@ theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
 #print axioms keygen
 #print axioms signer
 #print axioms Ready.markSteps
+#print axioms olderSteps_shared
 end Alias29.U2752.TopTwins
