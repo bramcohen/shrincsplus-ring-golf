@@ -36697,6 +36697,7 @@ globs = [
   "SignLogCapMomentReplayPrice2752",
   "SignLogCapMomentSharedTables2752",
   "SignLogCapMomentSharedSheet2752",
+  "SignLogCapMomentSharedContinuation2752",
   "SignLogCapMomentSharedTail2752",
   "SignLogCapMomentSkipTables2752",
   "SignLogCapMomentReplayKeys2752",
