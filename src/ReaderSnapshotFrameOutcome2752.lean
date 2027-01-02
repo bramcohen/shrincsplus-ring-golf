@@ -1,5 +1,6 @@
 import ReaderSnapshotFrameCarry2752
 import ReaderPosteriorFrameSplice2752
+import ReaderFocusedOwnerPublic2752
 
 /-! Reduce actual frame readback to the two outcome guards at that frame. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -11,6 +12,7 @@ open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
 open Alias29.U2754.Images (request untouched)
 open Uniform2752.Digest (pick)
+open Uniform2752.Reader.PlaceLayers (allSched total)
 open Uniform2752.Digest.Payment (held)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reuse.Mask (layoutDeep)
@@ -319,6 +321,55 @@ theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a
   rw [digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree rule k on]
   simp only [rowDecisions, FrameDigest.keep, mem_keep_decisions_iff]
 
+theorem digest_live_frame_eq_of_success {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
+    (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
+      u.placed (bank a Q) ((allSched 0).tp i (u.placed (bank a Q)))) :
+    let r := posteriorRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    (r.signing.digest r.menu (u.reference (bank a Q)) k).isSome = true →
+    r.signing.digest r.menu (u.reference (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w := by
+  intro r w hit
+  let f := rowDecisions a Q input u.posteriorOrdinary x.1
+  have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+    simpa only [frameLive,decide_eq_true_eq] using on
+  obtain ⟨p,pickP,accepted⟩ :=
+    (FrameDigest.signing_isSome_iff_pick r.signing r.menu (u.reference (bank a Q)) k).1 hit
+  have kept : p ∈ FrameDigest.keep f :=
+    posteriorWins_mem_shiftedKeep_of_trueReplies a Q input u x owner menu p words accepted
+  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
+      u.raw u.posteriorOrdinary = pairCarry r.signing.pair :=
+    source_pair_carry a Q input u x owner menu
+  have decoder : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true := by
+    rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
+    exact ⟨p,by simpa only [reference_frame a Q u k] using pickP,
+      (FrameDigest.allowed_iff_usable_keep f _ p).2 ⟨usable,kept⟩⟩
+  exact (digest_frame_iff a Q input u r.signing r.menu x.1 k).2 (hit.trans decoder.symm)
+
+theorem digest_live_frame_iff_reverse_reach {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
+    (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
+      u.placed (bank a Q) ((allSched 0).tp i (u.placed (bank a Q)))) :
+    let r := posteriorRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    r.signing.digest r.menu (u.reference (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p → p ∈ FrameDigest.keep f → r.signing.accepted p := by
+  intro r w f
+  rw [digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree rule k on]
+  exact ⟨fun eq p pickP => (eq p pickP).2,fun back p pickP =>
+    ⟨posteriorWins_mem_shiftedKeep_of_trueReplies a Q input u x owner menu p words,back p pickP⟩⟩
+
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -348,6 +399,8 @@ theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
 
 #print axioms digest_frame_iff
 #print axioms digest_live_frame_iff_paid_success
+#print axioms digest_live_frame_eq_of_success
+#print axioms digest_live_frame_iff_reverse_reach
 #print axioms service_candidate_frame
 
 end
