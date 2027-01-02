@@ -123,8 +123,24 @@ discovery condition.
 The Lean supplier still needs to identify each model join with the
 appropriate fixed site and prove that its completed words use the same
 embedded answer slots as that site's shortage certificate. It also
-needs successful child evaluation and the initial root demand bound.
+needs a derivation of successful child evaluation and the initial
+root demand bound.
 These are separate from the deterministic cutoff equivalence above.
+
+For the **concrete installed tree**, successful child evaluation can
+be derived from root goodness rather than supplied independently.
+`RootModel.rootSlot` is `rootFromRaw` of `rawSlot`. If `rawSlot` were
+`none`, both root lists would be empty and `Root.Good` would require
+the positive offer count to be at most zero. Hence root goodness
+forces `rawSlot = some (L,R)`, which in turn forces both root child
+`evalSlot` calls to return `some`. At every `TreeModel.joinNode`,
+the definition of `evalSlot` returns `some` only after both child
+`evalSlot` calls returned `some`; `square` and `charged` build exactly
+these join nodes, while `upgrade` changes only the fit proof. Induct
+down the installed construction. This implication is specific to
+the installed combinators and is not a field of an arbitrary
+`TreeModel`. It removes the separate success assumption in the
+conditional shortage route once `Root.Good` is established.
 
 ## Root square from `Root.Good`
 
