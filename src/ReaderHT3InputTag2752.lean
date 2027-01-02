@@ -6,6 +6,7 @@ import Uniform2752NonceReplayVisits
 import Uniform2752NonceObservedOffer
 import Uniform2752NonceOwnerActive
 import ReaderWriterReceipt2752
+import InstructionCyclesPositive
 
 /-! Recover the physical HT3 input list from the exact fitted endpoint replies. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -428,6 +429,36 @@ section ExecutePrefix
 
 open Alias29.U2752.KeygenPath (selfRunUntil selfRunUntil_sim)
 open ShrincsGolfCandidate.S2795.Machine.Base (ExecSim)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps execute_hash)
+open Alias29.U2752.Signer.Scan (atHash reply)
+open Alias29.U2752.SignerLog.Scan.TargetStages (startup)
+open Alias29.U2752.Issued (QueryAt)
+
+def executeTerminal (image : Image) (h : Hash) (fuel : ℕ) (s : MachineState) :=
+  let run := evalWithAnswerFn h (Riscv.execute image fuel s)
+  (run.exit, run.state)
+
+private theorem ordinary_steps_le_cycles {image : Image} {s t : MachineState} {n c : ℕ}
+    (path : Steps image s n c t) : n ≤ c := by
+  induction path with
+  | refl => exact Nat.le_refl _
+  | @step s t u i k c fetch next rest ih =>
+    have positive := instructionCycles_pos i
+    omega
+
+theorem executeTerminal_steps {image : Image} {h : Hash} {s t : MachineState} {n c : ℕ}
+    (path : Steps image s n c t) (fuel : ℕ) :
+    executeTerminal image h (fuel + n) s = executeTerminal image h fuel t := by
+  unfold executeTerminal
+  rw [path.execute fuel, evalWithAnswerFn_map] <;> rfl
+
+theorem executeTerminal_hash {image : Image} {h : Hash} {s : MachineState} {q : Query}
+    (call : QueryAt image q s) (fuel : ℕ) :
+    executeTerminal image h (fuel + 1) s =
+      executeTerminal image h fuel (writeHash s (h q)) := by
+  unfold executeTerminal
+  rw [execute_hash fuel call.op call.mode call.valid, evalWithAnswerFn_bind,
+    evalWithAnswerFn_map, call.input] <;> rfl
 
 private theorem execSim_same_terminal (run : OracleComp HashSpec Execution) :
     ExecSim (fun e b _ _ => (e.exit, e.state) = (b.exit, b.state)) run run := by
@@ -474,6 +505,42 @@ theorem execute_through_prefix {image : Image} {h : Hash} {stop : MachineState �
     (whole.exit, whole.state) = (rest.exit, rest.state) at terminal
   simpa only [endpoint.1, endpoint.2, Nat.add_zero, Nat.add_sub_cancel] using terminal
 
+theorem execute_at_first_paid {x : Paid} (origin : x.old = x.v)
+    (dispatch : ∃ n c, Steps im (reply x.old x.a) n c x.t ∧ c ≤ 413) :
+    ∃ spent ≤ 4416150426,
+      executeTerminal im x.h CYCLE_LIMIT x.entry =
+        executeTerminal im x.h (CYCLE_LIMIT - spent) x.t := by
+  obtain ⟨n,c,run,price⟩ := dispatch
+  have dispatchSteps := ordinary_steps_le_cycles run
+  let front := LogCap.frontSteps x.sk x.m x.h
+  have frontRoom : front ≤ 4416150000 := x.frontSteps_le
+  have frontEq : x.old =
+      (evalWithAnswerFn x.h (selfRunUntil im LogCap.scanStop CYCLE_LIMIT x.entry)).1 := by
+    rw [origin]
+    unfold Paid.v startup
+    rw [evalWithAnswerFn_bind, evalWithAnswerFn_pure] <;> rfl
+  have start : executeTerminal im x.h CYCLE_LIMIT x.entry =
+      executeTerminal im x.h (CYCLE_LIMIT - front) x.old := by
+    rw [frontEq]
+    exact execute_through_stopped_run (stop := LogCap.scanStop) (k := CYCLE_LIMIT) le_rfl
+  let remaining := CYCLE_LIMIT - (front + 13 + n)
+  have ceiling : front + 13 + n ≤ 4416150426 := by omega
+  have room : front + 13 + n ≤ CYCLE_LIMIT :=
+    ceiling.trans (show 4416150426 ≤ CYCLE_LIMIT by decide +kernel)
+  have budget : CYCLE_LIMIT - front = ((remaining + n) + 1) + 12 := by
+    dsimp only [remaining]
+    omega
+  have call := LogCap.call x.scan
+  have prep := executeTerminal_steps (h := x.h) call.prep ((remaining+n)+1)
+  have hash := executeTerminal_hash (h := x.h) call.atHash (remaining+n)
+  change executeTerminal im x.h ((remaining+n)+1) (atHash x.old) =
+    executeTerminal im x.h (remaining+n) (reply x.old x.a) at hash
+  exact ⟨front+13+n,ceiling,(start.trans (by rw [budget]; exact prep)).trans
+    (hash.trans (executeTerminal_steps run remaining))⟩
+
+#print axioms executeTerminal_steps
+#print axioms executeTerminal_hash
+#print axioms execute_at_first_paid
 #print axioms execute_through_stopped_run
 #print axioms execute_through_prefix
 
