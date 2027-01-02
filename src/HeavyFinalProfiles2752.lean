@@ -41,9 +41,15 @@ theorem bounds {r : Row} {s : State} {p : Profile} (h : fits r s p) :
     simp only [slot, if_pos b]
     cases ht : s.flags.testBit 0 <;> simp [ht] at h <;> omega
   · have e : r.last ≠ r.block := by unfold Row.block; omega
-    simp [compatible,b,e] at h
-    simp only [slot,if_neg b,floorHigh]
-    cases ht : s.flags.testBit 1 <;> simp [ht] at h <;> omega
+    have stop : (r.last % 4 == 0 && s.flags.testBit 0).toNat = 0 := by simp [b]
+    simp only [compatible, stop, Bool.and_eq_true, decide_eq_true_eq, beq_iff_eq,
+      if_neg e, Nat.add_zero] at h
+    obtain ⟨⟨⟨recent, lower⟩, upper⟩, mid⟩ := h
+    rw [recent] at lower upper
+    have zero : p.mid ≤ 0 := mid.trans (min_le_left _ _)
+    have bit := Bool.toNat_le (s.flags.testBit 1)
+    simp only [slot, if_neg b, floorHigh]
+    exact ⟨hc, recent, by omega, by omega, lower⟩
 
 theorem two (r : Row) (s : State) (grid : Finset Profile) :
     (grid.filter (fits r s)).card ≤ 2 := by
