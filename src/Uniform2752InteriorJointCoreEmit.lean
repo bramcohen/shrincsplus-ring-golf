@@ -59,6 +59,39 @@ theorem coreSuccess (K : Consts) (C : CoreIn) (out : List CoreRow) :
   exact eq_comm
 #print axioms coreSuccess
 
+private theorem coreOut_row_bounds (K : Consts) (C : CoreIn) (c h : Nat)
+    (r : CoreRow) (hr : r ∈ coreOut K C c h) :
+    r.1 = c ∧ r.2.1 = h ∧ r.2.2.1 ≤ 1 := by
+  unfold coreOut at hr
+  simp only [List.mem_append] at hr
+  rcases hr with first | second
+  · split_ifs at first <;> simp_all
+  · split_ifs at second <;> simp_all
+
+/-- Every row returned by the guarded core fold has an in-range entering
+count and exit count, and one of its two tags. A failed fold defaults to `[]`. -/
+theorem core_row_bounds (K : Consts) (C : CoreIn) (r : CoreRow)
+    (hr : r ∈ (core K C).getD []) :
+    r.1 < C.k ∧ r.2.1 ≤ C.after ∧ r.2.2.1 ≤ 1 := by
+  cases hc : core K C with
+  | none => simp [hc] at hr
+  | some out =>
+    have rows := ((coreSuccess K C out).mp hc).2
+    simp only [hc, Option.getD_some] at hr
+    rw [rows] at hr
+    obtain ⟨c, hc', hcr⟩ := List.mem_flatMap.mp hr
+    obtain ⟨h, hh, hrow⟩ := List.mem_flatMap.mp hcr
+    obtain ⟨ha, hz, ht⟩ := coreOut_row_bounds K C c h r hrow
+    have ca : c < C.k := List.mem_range.mp hc'
+    have zh : h ≤ C.after := by
+      unfold exitRange at hh
+      have bound := List.mem_range.mp hh
+      omega
+    simpa only [ha, hz] using
+      (show c < C.k ∧ h ≤ C.after ∧ r.2.2.1 ≤ 1 from ⟨ca, zh, ht⟩)
+
+#print axioms core_row_bounds
+
 theorem coreVectors (K : Consts) (C : CoreIn) (out : List CoreRow)
     (R : List Raw) (eq : C.tabs = stored K.field R) (ok : core K C = some out)
     (c h : Nat) (hc : c ∈ List.range C.k) (hh : h ∈ exitRange K C c) :
