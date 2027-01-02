@@ -396,6 +396,18 @@ debit and the physical charge is needed.
 
 ## 5. Cuts and resampling supplied to the budget writer
 
+From the initialized root, [RootPath.first_hash](../../src/SignLogRootPath2752.lean)
+reaches the first lower HASH on `SignerLog.image` in 193 ordinary
+instructions on HT0 and HT2, or 211 on HT1. The [seek proof](../../src/SignLogRootSeek2752.lean)
+checks both layouts against the installed [capped windows](../../src/SignLogHeapSeek2752.lean).
+The first descent branches before the call at instruction 38.
+The [packet proof](../../src/SignLogPacket2752.lean) uses the saved
+tree index and all nine limbs of the first three records to identify
+the exact eight input words. It also checks which memory locations
+remain unchanged during packet preparation and the reply. This result
+assumes room, links, inactive cursors and the packet data at root
+entry. It stops before the HASH itself.
+
 The first cut below is needed on both images. For the old one
 it supplies the exact lower count in [Owner order](FSOwnerOrder2752.md).
 For the new one it supplies the setup component of feePaid.
