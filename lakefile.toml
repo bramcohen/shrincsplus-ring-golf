@@ -10936,6 +10936,7 @@ globs = [
   "Uniform2752InteriorJointScalar",
   "Uniform2752InteriorJointSchedule",
   "Uniform2752InteriorJointSievePrice",
+  "Uniform2752InteriorJointSiteCapPilot",
   "Uniform2752InteriorJointSliceImage",
   "Uniform2752InteriorJointSlot",
   "Uniform2752InteriorJointSlotDiscount",

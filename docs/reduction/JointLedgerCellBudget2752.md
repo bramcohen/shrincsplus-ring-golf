@@ -143,3 +143,13 @@ pair, or a common analytical supplier. A single selected-case check
 is the first kernel cost probe. Estimated remaining time is 2–4 worker
 hours to measure and shard the finite checks, plus queue and kernel
 time. No rate cap or full-closure timing is claimed by these adapters.
+
+The first pilot uses width index 2, load 4, ordinary class, first
+date 1 and exit cap 4. The selected menu digit is zero for this pair,
+so its only cap is the load itself. Membership follows from the
+ordinary date interval `[1, 28)` and that cap list. The pilot
+is scoped to one rate object and its 176 arrival entries.
+The count follows from the four installed flag views and 44 sites
+per view. Kernel validation and its resource measurement are pending. The
+`Uniform2754` Lake globs were regenerated with the repository tool.
+This also reconciles the stale entries on the bundle base.

@@ -706,7 +706,7 @@ def buildMatInCached (k : Fin 3) (c : Case) (prev : ℕ)
 theorem buildMatInCached_eq (k : Fin 3) (c : Case) (prev : ℕ)
     (R : Uniform2752InteriorBandRates.Rates) (b f force free : ℕ) :
     buildMatInCached k c prev R b f force free = buildMatIn k c prev R b f force free := by
-  unfold buildMatInCached buildMatIn
+  unfold buildMatInCached buildMatIn buildCoreIn buildMaskTabs
   simp only [lookupMaskTab_eq]
 
 def sieveCache (q : ℕ) : List (List (List ℕ)) :=
