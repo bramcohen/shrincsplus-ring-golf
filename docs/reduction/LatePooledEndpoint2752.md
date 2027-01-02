@@ -216,3 +216,39 @@ larger row. This proof never assumes equal packed radices
 for two different loads. The statement is an intended
 Lean transcription boundary, pending the normal build and
 proof audit.
+
+## Combining endpoint pools with other comparisons
+
+I recomputed the origin vectors using the four pooled intervals and
+then re-priced the published-cap origin profiles from
+`LateLoadScaledPages2752.md` at dyadic scale `2^13).
+The 54 adjusted row fees recovered exactly the prior four-interval
+calculation, and the 12 load 7–10 vectors still use the original
+model. These are exact minima over contiguous profile blocks for
+the selected pooled intervals. They do not count the four pool
+templates as opening profiles.
+
+| Allocation | Low blocks | Direct opening profiles | Direct ticks | Balance slack |
+| :--- | ---: | ---: | ---: | ---: |
+| Published Joint | 17 | 13 | 736,101,188 | 1.502293 μG |
+| Tight Joint | 6 | 5 | 847,246,474 | 29.897179 μG |
+| Tight Joint and old direct cap | 4 | 18 | 723,084,800 | 35.248018 μG |
+
+The old direct cap requires 18 opening profiles in this model.
+The best 17-profile direct total is 725,045,628 ticks. Without
+the pooled sharing approximation the earlier screen needed only
+eight profiles at the old direct cap. The new storage cut thus
+has a concrete tariff tradeoff. With tighter Joint and adjustable
+direct caps, eleven low plus direct blocks are sufficient, with
+the best ten-block option exceeding the balance by 13.847779 μG.
+
+The normalized tail inequality also permits substituting the
+endpoint high-tail grade in the fine rule. I tested this on load
+24 in the last interval, pages 2–9, while keeping the previous
+shared pool and exact local fine low terms. For that load the
+three width costs become 87,193,719, 29,678,546 and 272,622
+ticks. With the load-specific fine tails the costs are 31,768,133,
+10,363,949 and 94,078. The increase of 74,918,727 ticks at
+load 24 alone exceeds the four-interval route's 17,219,124
+old-cap margin. In the old-cap schedule, share the pooled
+values and keep the load-specific fine tail coefficients.
