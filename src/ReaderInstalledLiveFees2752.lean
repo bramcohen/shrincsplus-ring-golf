@@ -64,7 +64,7 @@ theorem deepInputKind_charge {sz : Sizes} {K : Type} (Δ : Deep sz K)
   simp only [deepInputKind, deepPrice, low, guard]
   split_ifs <;> rfl
 
-private def upperInputKind (q : Query) : LiveKind :=
+def upperInputKind (q : Query) : LiveKind :=
   match _root_.Alias29.U2752.PacketClassifier.classifyQuery q with
   | .wotsChain _ _ _ _ step => if step = 0 then .upperS else .upperI
   | _ => .upperI
@@ -294,6 +294,32 @@ theorem opportunity_of_quarter (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i
   unfold opportunityKind
   rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, decoded, request]
 
+theorem opportunity_of_upper (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (upper_byte : ∀ q ∈ (GD.U ω).cells, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4)
+    (hit : HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.U ω) i) :
+    ∃ q, opportunityKind B GD ω i = some (upperInputKind q) := by
+  obtain ⟨q, k, es, rel, run, fresh, mem, upper⟩ := hit
+  have byte := upper_byte q mem
+  have ordinary : q ≠ starQuery := by
+    intro eq
+    rw [eq, padQ_low] at byte
+    omega
+  have plain : frame q = none := by
+    apply Alias29.Shortage.Replay.plain
+    rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536)]
+    omega
+  obtain ⟨no_deep, no_form⟩ := shape_disj (GD.Δ ω) (GD.us ω q mem)
+  have no_ring : q.2.toNat % 256 ≠ 231 := by omega
+  have no_quarter := qdecode_none (GD.Q ω) no_ring
+  have no_middle := mdecode_none (GD.M ω) no_ring
+  have request := ((GD.U ω).hit_iff_request es q).mp upper
+  have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some ((Raw.ask q k, es), rel) := congrArg some run
+  refine ⟨q, ?_⟩
+  unfold opportunityKind
+  rw [dif_pos hi, snap] <;>
+    simp [ordinary, plain, fresh, no_form, no_deep, no_quarter, no_middle, mem, request]
+
 theorem installed_quarter_middle_separate {J Z : Type} [Fintype Z] [DecidableEq J]
     {F : J → Failures} {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
     [MemberTab (Member F T a D R) D]
@@ -310,6 +336,22 @@ theorem installed_quarter_middle_separate {J Z : Type} [Fintype Z] [DecidableEq 
   change (r.menu.Q r.seed h).decode q = none ∨ (r.menu.M h).decode q = none
   exact Physical.separate r.menu.active (r.menu.Q r.seed h) r.menu.visits.dummy
     (r.menu.visits.raw r.menu.active) q
+
+theorem installed_upper_byte {J Z : Type} [Fintype Z] [DecidableEq J]
+    {F : J → Failures} {T : Tags J Z} {a : Adversary size} {R : Type} {D : Finset Query}
+    [MemberTab (Member F T a D R) D]
+    (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
+    (ω : {w : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable w}) :
+    let GD := WalkGates.installedGridData rows Q sites back
+    ∀ q ∈ (GD.U ω).cells, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 := by
+  intro q mem
+  let t := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) t
+  let h := _root_.Alias29.Contest.extend D ∅ (MemberTab.tab t)
+  change q ∈ (Physical.upperData (Physical.actualUpper r.menu.keep) (r.menu.rawUpper h)).cells at mem
+  exact Physical.upper_low _ _ q mem
 
 def installedD0 (ω : Ω) (_a' _s' : Half) : ℚ :=
   if hu : B.usable ω then
@@ -631,7 +673,9 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_of_middle
 #print axioms opportunity_of_deep
 #print axioms opportunity_of_quarter
+#print axioms opportunity_of_upper
 #print axioms installed_quarter_middle_separate
+#print axioms installed_upper_byte
 #print axioms opportunity_hJ
 #print axioms opportunity_star_le
 #print axioms not_form_starQuery
