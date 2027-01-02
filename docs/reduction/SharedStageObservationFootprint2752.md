@@ -17,9 +17,10 @@ one message scan plus requests permitted at row numbers strictly above
 `r`.
 
 If a higher row misses, finish its actual failure write and slot/resume
-path. A live successor is a `Cut` at level `j+1`. A physical reject
-can be extended through its ordinary rejection to a terminal fuel,
-with no extra queries. Set all remaining lower bounds `bᵣ` to this
+path. A live successor is a `Cut` at level `j+1`. A physical reject certifies the inactive case of the same `Cut`,
+as the native writer chooses rejection precisely on an inactive
+successor. The bound may use that point directly. It may also extend
+through the ordinary rejection to a terminal fuel with no extra queries. Set all remaining lower bounds `bᵣ` to this
 same endpoint. Their prefix still contains only rows strictly above
 `r`. Both a successor cut and a terminal fuel are candidates for
 every remaining stop. This case does not require assuming subsequent
