@@ -286,3 +286,22 @@ counts, so the existing rank transport permutes ranks preserving the
 decoded payload. This is a statement about the placed kernel across
 freezing. Identification with the old kernel is unnecessary here.
 The remaining installed service and cost transfer are still gaps.
+
+## Installing the kept row
+
+Take the coin to be the seed, salt and rank of the placed decoder.
+Use extra cells indexed by seed and salt only. Thus changing rank
+preserves the retained ordinary table by definition. For each raw
+draw, label and ordinary table, choose the rank permutation above at
+the zero rank. Applying it to the rank component alone is a bijection
+with the same weight by uniformity. Independence of retention from
+rank identifies the resulting frozen decode with the original decode.
+
+Use the placed source at this payload and update just the acceptance
+field to membership in keep. The menu depends only on the row input,
+so this update preserves the menu exactly. Pass the resulting row and
+the placed hash to fromInstalledRow. Its options field is definitionally
+the previously proved service digest. Thus on a live slot the prefix
+mask and selector readback hold for this installed record. No additional
+randomness is used (estimated additional random bits, zero). Agreement
+of the entire service with the required game and its cost is still a gap.
