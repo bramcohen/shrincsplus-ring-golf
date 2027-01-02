@@ -569,6 +569,9 @@ The checker counted entries in the emitted directory.
 | 1775d3c2a0 invoice | 52,938,174 | 44,596,566 | 39,509,929 | 583 | 5,955,497 |
 | 13fc94fdb7 older Warm | 52,938,102 | 44,596,494 | 39,509,929 | 583 | 5,955,497 |
 | 105c9621bd supplied deck | 52,933,429 | 44,592,983 | 39,505,974 | 582 | 5,951,542 |
+| 78a223ddf7 generic owner | 52,928,245 | 44,588,670 | 39,503,982 | 582 | 5,949,550 |
+| 57c116f118 forward price | 52,929,597 | 44,589,830 | 39,503,740 | 582 | 5,949,308 |
+| d10bd99adc lane identities | 52,928,058 | 44,588,291 | 39,503,773 | 582 | 5,949,341 |
 | 0d45856518 owner sum, exactly 9016e1756c | 52,536,351 | 44,260,755 | 39,216,859 | 581 | 5,662,427 |
 | 6b701cfe52 Warm values | 52,537,661 | 44,261,969 | 39,216,876 | 581 | 5,662,444 |
 | 9e222c91ca low consumers | 52,536,412 | 44,261,540 | 39,215,816 | 581 | 5,661,384 |
@@ -636,3 +639,126 @@ against the repaired control with these roots, RP-1 saves
 two measurements cover the same changes. With the same provision
 the estimated total at this pin is 40,142,218 B before further
 cuts. No single-panel adapter has been added to either tree.
+
+#### Updating both integration pins
+
+To separate recent bundle changes from the RP-1 effect, repeat
+the empty WITH_LENGTH pair with the same packer, roots and guards.
+Merge c68442e8883acfc59ad7fcb84a725bef353e7abf and
+67b2aa14f06284452d3ff3cbed9b126e04490182 with
+`git merge-tree --write-tree`. The measured result is
+bd5f91e2b0c5046ed45d3d3c87da43afba9f50a9. Applying the
+single proof correction as above gives the control
+fc45b0d90f88aff44321809ad2af8e2931f97794.
+
+For the other side, start from the uncorrected merge. Apply
+the RP-1 source changes, which include the proof correction.
+The following commands use a temporary index.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  export GIT_INDEX_FILE="$scratch/index"
+  git read-tree bd5f91e2b0c5046ed45d3d3c87da43afba9f50a9
+  git diff --binary f490388a8905af3ce8f8badea8637b0502dc5871 \
+    9e222c91ca42e6ec69a8d804cfa31f3c4dae6bbd -- src >"$scratch/changes"
+  git apply --cached --whitespace=nowarn "$scratch/changes"
+  git write-tree
+  rm "$GIT_INDEX_FILE" "$scratch/changes"
+  rmdir "$scratch"
+)
+```
+
+The measured tree is 46fec9056e0834579d92b8142b489c411188596e.
+Compared with `cmp`, the output of `git diff --binary` on src
+between each pair of control and treatment trees is identical
+across the two baselines. Each pair changes 55 source files.
+
+This control reached 52,915,618 B at R4 and 44,575,230 B at R1
+before ReaderPack41.profile failed at `end Single` in
+Uniform2754ChainRepairSingle. Both are measured intermediate
+totals. There is no packed size for that run. In c78f8f14f the
+section boundary at line 10 interrupts the multiline variable
+command and line 61 starts with a binder after an end command.
+The earlier version has a single variable command spanning
+both lines. A similar problem in Uniform2754ChainRepairLaneAdd
+interrupts a multiline open command. Of the 27 changed hosts,
+13 have an indented continuation after a section boundary.
+This count is measured from the source, not an elaboration test.
+
+#### Diagnostic control after the bundle reverts
+
+Use the same empty WITH_LENGTH command. The bundle at
+1aac672a7dab871296b68ac87e17e75f8b93ef83 conflicts with
+67b2aa14f06284452d3ff3cbed9b126e04490182 on just
+Uniform2754IncompleteD1RankPriceData2. Use the certificate
+branch's copy to keep its generated family together. The
+D1 files then match that branch byte for byte. Reverse only
+the source changes from the RS-83 fold and retain the same
+Rim correction. This is a diagnostic tree, with no build
+or generator validation implied.
+
+```sh
+(
+  set -eu
+  scratch=$(mktemp -d)
+  export GIT_INDEX_FILE="$scratch/index"
+  cert=67b2aa14f06284452d3ff3cbed9b126e04490182
+  bundle=1aac672a7dab871296b68ac87e17e75f8b93ef83
+  fold=c78f8f14fb185c70784e235bc5a136d583a4848b
+  git merge-tree --write-tree "$bundle" "$cert" >"$scratch/result" || test "$?" = 1
+  git read-tree "$(head -1 "$scratch/result")"
+  d=src/Uniform2754IncompleteD1RankPriceData2.lean
+  git update-index --cacheinfo "100644,$(git rev-parse "$cert:$d"),$d"
+  git diff --binary "$fold" "$fold^" -- src >"$scratch/reverse"
+  git apply --cached --whitespace=nowarn "$scratch/reverse"
+  r=src/Uniform2754ChainRimAccepted.lean
+  git update-index --cacheinfo "100644,$(git rev-parse "9016e1756c:$r"),$r"
+  git write-tree
+  git diff --binary 715f0b2b30e97dc42e880c7bfdf0726c3c4ca8a6 \
+    ad181c27d3b435ba3c8e85222e50e2f5650b1e16 -- src >"$scratch/treatment"
+  git apply --cached --whitespace=nowarn "$scratch/treatment"
+  git write-tree
+  rm "$GIT_INDEX_FILE" "$scratch/result" "$scratch/reverse" "$scratch/treatment"
+  rmdir "$scratch"
+)
+```
+
+The first output, 1d01df67c197c159c0535d205c40a4d0b5690ee5,
+is the control. The second, 1a85147e7290e24831826b183890c0e15991d675,
+includes RP-1 through 9e222c91ca. Both measured packages failed
+only the size check.
+
+| Source | R4 B | R1 B | Packed B | Entries | Over 32 MiB, B |
+|---|---:|---:|---:|---:|---:|
+| Newer control | 52,981,515 | 44,635,196 | 39,702,654 | 585 | 6,148,222 |
+| Newer control plus RP-1 | 52,163,153 | 43,925,956 | 39,071,956 | 579 | 5,517,524 |
+
+The control shrinks by 246,877 B from the preceding repaired
+Reader control. The same RP-1 changes now save 630,698 B,
+which is 16,349 B less than the earlier saving. Using the
+two measurements together, the later package with RP-1 is
+230,528 B smaller than the earlier package with RP-1.
+
+#### Independent build of the bank proof
+
+The above measurements do not change the scale bank theorem.
+On the standalone b8c762111 bundle with the price reference
+and the existing FieldSimp import restored, the build stopped
+in Uniform2754RimArithmeticScaleBanksClosed2752. Lean reported
+a deterministic whnf timeout for unique_bank at the default
+200,000 heartbeats. The stored equality in Bank identifies its
+function with rows. Eliminating the equality before applying
+reflexivity preserves the statement and avoids the timeout.
+
+The [bundle fix](https://github.com/bramcohen/shrincsplus-ring-golf/commit/2d6e5be4b39e4cd247e2d87de75efb9eec6133f6)
+on 1aac672a7 was checked separately with pinned Lean 4.33.1.
+The following builds passed, with measured closure sizes of
+9 and 38 modules respectively. The printed dependencies of
+unique_bank and jobs_initial contain only propext.
+
+```sh
+python3 -IB tools/build.py Uniform2754RimArithmeticScaleBanksClosed2752
+python3 -IB tools/build.py Uniform2754RimArithmeticScaleJobsClosed2752
+```
