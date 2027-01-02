@@ -86,6 +86,37 @@ and therefore never selected as a fresh request. Neither statement is
 proved here. The root offer tape is likewise outside this model
 inverse. These are named gaps for the full unit-5 ordinal match.
 
+The installed `UpperModel.model` has atom queries, not physical
+`Query` values. For fixed completed words, map each `M.ask j words`
+through the injective `Atom.query (load I) k p` packet encoding.
+If the mapped physical packet is equal at two slots, injectivity of
+the encoding makes their underlying atoms equal, and
+`RootModel.ask_unique_slot` makes the slots equal. Choose the unique
+slot of a physical query when it lies in this mapped schedule. This
+gives a static `Query → Option (Fin M.T)` inverse directly usable by
+the installed nondraw model. The atom packet equation at each actual
+native tip or join remains the physical ordinal gap; the map alone
+does not assert it.
+
+Instantiate the mapped inverse with the actual installed data:
+`M := UpperModel.model (layerNumber l) (number (layerNumber l))`
+and `packet := Atom.query (load I) (layerNumber l) p`. The existing
+`Atom.query_inj` supplies the embedding proof. The resulting
+`upperPacketSlot` has type `Query → Option (Fin M.T)` and returns the
+slot of any query proved equal to the encoded `M.ask` at that slot.
+Its returned slot determines the query uniquely. This gives the
+static nondraw site function in the exact installed types, while
+the native query-to-`M.ask` equality remains open.
+
+The installed decoder adapter fixes `upperPacketSlot` for the
+completed word array. Reached-table agreement plus finite call
+coverage excludes packets outside the domain, and
+`upperPacketSlot_unique` supplies static-site injectivity. Its only
+remaining packet premise is that each next unread nondraw call equals
+the encoded `UpperModel.model.ask` at some slot under those same
+completed words. A physical tip or join proof must establish this
+premise; the adapter names it rather than assuming the certificate.
+
 In a replay under the completed catalogue, the physical tip
 header supplies the installed rank. For a double tip the earlier
 read already identified the scratch word, so the second packet
