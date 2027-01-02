@@ -1000,3 +1000,33 @@ including 7,963 B on lines of at least 20 B. This screen
 does not measure the cost of naming or invoking shared proofs.
 It gives no packed-size credit for line sharing. The stopped
 signer and replacement providers still need proofs.
+
+#### Which RS-66, RS-67 and RS-73 files survive?
+
+The RS-66/67/73 rows extend the previous traversal. Each cell
+reports measured reachable modules and raw source bytes.
+The joint columns apply the stopped signer and all five
+provider omissions. Front refers to the actual source patch
+from the replay, conditional on the rest of that plan.
+
+| Prefix | Full before front | Joint before front | Joint after front |
+|---|---:|---:|---:|
+| Uniform2752S1b excluding Load | 9 / 174,745 | 7 / 138,865 | 0 / 0 |
+| Uniform2752Total | 7 / 61,075 | 7 / 61,075 | 7 / 61,075 |
+| Uniform2753 | 26 / 168,495 | 5 / 29,282 | 5 / 29,282 |
+| Wire | 7 / 60,649 | 6 / 57,318 | 6 / 57,318 |
+| Uniform2752FinalPProductRankBridge | 10 / 319,817 | 0 / 0 | 0 / 0 |
+| Uniform2752FinalPProductStepsR | 11 / 317,526 | 0 / 0 | 0 / 0 |
+
+For RS-73, omitting K alone after the signer change already
+drops both groups. Omitting C alone leaves both intact.
+After the combined cuts and front, RS-66 retains 61,075 raw B
+and RS-67 retains 86,600 raw B. Each is below the 150 KB
+raw-family threshold. The replay prints the surviving names.
+
+Cross-referencing these names with the R1 control before the
+cuts gives measured file totals of 3,188 B for Total, 19,491 B
+for Uniform2753 and 32,766 B for Wire. Total1DMath and
+Total1DTight have no emitted files in that control. These
+intersections are diagnostics. They give no additional packed
+savings without a matched repack of the actual replacements.

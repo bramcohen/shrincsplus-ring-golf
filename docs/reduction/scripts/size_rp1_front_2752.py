@@ -177,14 +177,27 @@ def compare(base, front, proc):
         assert all(group and group <= full.keys() for group in families)
         keep = set(CONTROL) | set(ALT) | set(KEEP) | {PRICE}
         assert keep <= blobs.keys() and FIRST in read(blobs[WITNESS])[1]
+        other = [
+            {m for m in full if m.startswith("Uniform2752S1b") and "Load" not in m},
+            *({m for m in full if m.startswith(prefix)} for prefix in (
+                "Uniform2752Total", "Uniform2753", "Wire",
+                "Uniform2752FinalPProductRankBridge", "Uniform2752FinalPProductStepsR")),
+        ]
+
+        def counts(groups, graph):
+            for group in groups:
+                live = group & graph.keys()
+                yield f"{len(live)}/{sum(graph[m] for m in live)}"
+
         for mask in ("", "K", "C", "KC", "HLBKC"):
             blocked = {m for letter in mask for m in PROVIDERS[letter]}
             stopped = reach(blobs, keep, blocked | {OWNER, WALK}, detach=True)
-            print("RS-38/59", mask or "none", "stopped",
-                  *(f"{len(group & stopped.keys())}/{sum(stopped.get(m, 0) for m in group)}"
-                    for group in families))
-        print("RS-38/59 full", *(f"{len(group)}/{sum(full[m] for m in group)}"
-                                  for group in families))
+            print("RS-38/59", mask or "none", "stopped", *counts(families, stopped))
+            print("RS-66/67/73", mask or "none", "stopped", *counts(other, stopped))
+            if mask == "HLBKC":
+                print("survivors", *sorted(set.union(*other) & stopped.keys()))
+        print("RS-38/59 full", *counts(families, full))
+        print("RS-66/67/73 full", *counts(other, full))
         return full, evaluator, heavy, cuts
 
     a, x, h, c = measure(base)
