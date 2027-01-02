@@ -1076,6 +1076,113 @@ theorem wins_of_active_capped_winner {V : Type} {src : ReturnChoice.Source V}
     exact active
   exact (src.wins_iff_fitted_signature D p).2 ⟨trial,m,sig,fit,out,kept,place⟩
 
+open Alias29.U2752.SignLogCapPotential (Active stopped stopped_of_active)
+open Alias29.U2752.SignerLog.Scan.TargetStages (tailLoaded)
+open Uniform2752.GiveUp.Phys (selectPhys_some)
+open Uniform2752.GiveUp.Phys.LogCapPrefix
+  (active_i_lt capDriver gaveUpCap_iff_stopped remFuel remFuel_add_one remFuel_lt)
+open Uniform2752.Loop (History)
+open Uniform2752.PhysSelect (addrEq)
+open Uniform2754.Calls.Digest (Stage)
+open BankHistory (Blocked Past)
+
+inductive CappedVisitPrefix (trial : Trial Empty) (m : Message) (pair : Node × Node) :
+    ℕ → ℕ → History Place → Prop where
+  | start : CappedVisitPrefix trial m pair 0 0 []
+  | skip {i j : ℕ} {fs : History Place} (pre : CappedVisitPrefix trial m pair i j fs)
+      (live : Active i j)
+      (miss : selectPhys (mark pair) fs (answer (tailEntry trial.sk m) trial.h i) = none) :
+      CappedVisitPrefix trial m pair (i+1) j fs
+  | fail {i j : ℕ} {fs : History Place} {p : Place} (pre : CappedVisitPrefix trial m pair i j fs)
+      (live : Active i j)
+      (selected : selectPhys (mark pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p)
+      (stage : Stage)
+      (failed : evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+        (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inl stage)
+      (blocked : ∀ q, addrEq stage q p → Blocked trial m pair q) :
+      CappedVisitPrefix trial m pair (i+1) (j+1) ((p,stage)::fs)
+
+private theorem capped_visit_step_eq (trial : Trial Empty) (m : Message) (pair : Node × Node)
+    {i j : ℕ} (fs : History Place) (active : Active i j) :
+    capDriver (jobPhys (mark pair) (visit trial.sk m)) m
+        (tailEntry trial.sk m) i j fs trial.h =
+      match selectPhys (mark pair) fs (answer (tailEntry trial.sk m) trial.h i) with
+      | none => .skip fs
+      | some p =>
+        match evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+            (answer (tailEntry trial.sk m) trial.h i) p) with
+        | .inl stage => .retry ((p,stage)::fs)
+        | .inr _ => .issue := by
+  have indexBound := active_i_lt active
+  change Uniform2752.Loop.step (jobPhys (mark pair) (visit trial.sk m)) m
+    (Uniform2752.Loop.baseOf (tailEntry trial.sk m) trial.h) (2^25) trial.h (remFuel i) fs = _
+  rw [Uniform2752.Loop.step,
+    Uniform2752.Loop.nonce_index (tailLoaded trial.sk m) (by decide) trial.h _ (remFuel_lt indexBound),
+    show 2^25 - (remFuel i + 1) = i by rw [remFuel_add_one indexBound]; omega]
+  simp only [jobPhys,answer,saltAt]
+  cases selectPhys (mark pair) fs (trial.h (index (tailEntry trial.sk m) trial.h i)) with
+  | none => rfl
+  | some p =>
+    dsimp only
+    cases evalWithAnswerFn trial.h (visit trial.sk m
+      (Uniform2752.Loop.nonce (Uniform2752.Loop.baseOf (tailEntry trial.sk m) trial.h) (2^25)
+        (remFuel i)) (trial.h (index (tailEntry trial.sk m) trial.h i)) p) <;> rfl
+
+theorem CappedVisitPrefix.bankHistory {trial : Trial Empty} {m : Message} {pair : Node × Node}
+    {i j : ℕ} {fs : History Place} (pre : CappedVisitPrefix trial m pair i j fs) :
+    Past trial m pair i fs := by
+  induction pre with
+  | start => exact BankHistory.start
+  | skip _ _ miss ih => exact ih.skip miss
+  | fail _ _ selected stage _ blocked ih => exact ih.fail selected stage blocked
+
+theorem CappedVisitPrefix.stopped_eq {trial : Trial Empty} {m : Message} {pair : Node × Node}
+    {i j : ℕ} {fs : History Place} (pre : CappedVisitPrefix trial m pair i j fs) :
+    let driver := capDriver (jobPhys (mark pair) (visit trial.sk m)) m (tailEntry trial.sk m)
+    stopped driver 0 0 [] trial.h = stopped driver i j fs trial.h := by
+  intro driver
+  induction pre with
+  | start => rfl
+  | skip _ live miss ih =>
+    rw [ih,stopped_of_active driver _ _ live]
+    simp only [driver,capped_visit_step_eq trial m pair _ live,miss]
+  | fail _ live selected stage failed _ ih =>
+    rw [ih,stopped_of_active driver _ _ live]
+    simp only [driver,capped_visit_step_eq trial m pair _ live,selected,failed]
+
+theorem CappedVisitPrefix.issues {trial : Trial Empty} {m : Message} {pair : Node × Node}
+    {i j : ℕ} {fs : History Place} {p : Place}
+    (pre : CappedVisitPrefix trial m pair i j fs) (active : Active i j)
+    (selected : selectPhys (mark pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p)
+    (win : evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+      (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr ()) :
+    gaveUpCap (jobPhys (mark pair) (visit trial.sk m)) m (tailEntry trial.sk m) trial.h = false := by
+  let driver := capDriver (jobPhys (mark pair) (visit trial.sk m)) m (tailEntry trial.sk m)
+  have zero : stopped driver i j fs trial.h = 0 := by
+    rw [stopped_of_active driver _ _ active]
+    simp only [driver,capped_visit_step_eq trial m pair _ active,selected,win]
+  apply Bool.eq_false_iff.mpr
+  intro gaveUp
+  have one := (gaveUpCap_iff_stopped _ _ _ _).mp gaveUp
+  change stopped driver 0 0 [] trial.h = 1 at one
+  rw [pre.stopped_eq,zero] at one
+  norm_num at one
+
+theorem wins_at_capped_visit {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial)
+    {m : Message} {i j : ℕ} {fs : History Place} {p : Place}
+    (pre : CappedVisitPrefix trial m src.pair i j fs) (active : Active i j)
+    (selected : selectPhys (mark src.pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p)
+    (win : evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+      (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr ())
+    (owner : src.menu.active p) : src.Wins D p :=
+  wins_of_active_capped_winner fit m i p (pre.issues active selected win) pre.bankHistory.past
+    (selectPhys_some selected).1 win owner
+
+#print axioms CappedVisitPrefix.bankHistory
+#print axioms CappedVisitPrefix.stopped_eq
+#print axioms CappedVisitPrefix.issues
+#print axioms wins_at_capped_visit
 #print axioms fitted_saltAt_eq
 #print axioms signature_of_capped_winner
 #print axioms wins_of_active_capped_winner
