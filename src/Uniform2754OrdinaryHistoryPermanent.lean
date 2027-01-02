@@ -1,9 +1,190 @@
-import Uniform2754OrdinaryHistoryMenuPoint
+import Uniform2754OrdinaryHistoryPoint
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset
 noncomputable section
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 14000
+
+section
+open scoped Classical
+set_option maxHeartbeats 1800000
+set_option maxRecDepth 12000
+section
+set_option maxHeartbeats 1500000
+def choices (a c d : ℕ) : List Column :=
+  match a,c,d with
+  | 0,1,9 => [(1,0,4),(4,0,0),(1,1,2),(2,4,0),(0,0,8)]
+  | 0,1,10 => [(1,0,4),(1,1,2),(2,4,0),(0,0,8)]
+  | 0,1,11 => [(1,0,4),(1,2,0),(1,1,2)]
+  | 0,1,12 => [(1,1,2)]
+  | 0,1,13 => [(1,1,1)]
+  | 1,0,9 => [(2,0,2),(0,4,4),(1,1,1),(8,0,0)]
+  | 1,0,10 => [(2,0,2),(0,4,4),(4,0,0),(1,1,1)]
+  | 1,0,11 => [(2,0,2),(0,2,2),(1,1,1)]
+  | 1,0,12 => [(1,1,1)]
+  | 1,0,13 => [(1,1,1)]
+  | 1,1,9 => [(0,4,0),(1,1,2),(2,0,4),(0,0,8),(8,0,0)]
+  | 1,1,10 => [(0,4,0),(4,0,0),(1,1,2),(2,0,4),(0,0,8)]
+  | 1,1,11 => [(0,2,0),(1,1,2),(2,0,4)]
+  | 1,1,12 => [(1,1,2)]
+  | 1,1,13 => [(1,1,1)]
+  | _,_,_ => []
+
+theorem withHead {v w : Column} {L : List Column} :
+    under v (w::L) ↔ below v w ∨ under v L := by
+  simp only [under,List.mem_cons]
+  constructor
+  · rintro ⟨x,h|h,e⟩
+    · exact Or.inl (h ▸ e)
+    exact Or.inr ⟨x,h,e⟩
+  rintro (h|⟨x,h,e⟩)
+  · exact ⟨w,Or.inl rfl,h⟩
+  exact ⟨x,Or.inr h,e⟩
+
+theorem zero {v : Column} : ¬under v [] := by simp [under]
+
+theorem fee0110 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 0 1 10 bit y) (choices 0 1 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee0111 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 0 1 11 bit y) (choices 0 1 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1010 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 0 10 bit y) (choices 1 0 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1011 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 0 11 bit y) (choices 1 0 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1110 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 1 10 bit y) (choices 1 1 10) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem fee1111 (bit y : ℕ) (hb : bit ≤ 1) (hy : y < 2049) :
+    under (profile 1 1 11 bit y) (choices 1 1 11) := by
+  rcases show bit=0 ∨ bit=1 by omega with rfl|rfl <;>
+    simp only [choices,withHead,zero,or_false,profile,below,price] <;>
+    norm_num <;> split_ifs <;> first | omega | norm_num
+
+theorem jointEarly {a c d bit y : ℕ} (shape : valid a c) (t : d=10 ∨ d=11)
+    (hb : bit ≤ 1) (hy : y < 2049) : under (profile a c d bit y) (choices a c d) := by
+  have e : (a=0 ∧ c=1) ∨ (a=1 ∧ c=0) ∨ (a=1 ∧ c=1) := by unfold valid at shape;omega
+  rcases e with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩ <;> rcases t with rfl|rfl
+  · exact fee0110 _ _ hb hy
+  · exact fee0111 _ _ hb hy
+  · exact fee1010 _ _ hb hy
+  · exact fee1011 _ _ hb hy
+  · exact fee1110 _ _ hb hy
+  · exact fee1111 _ _ hb hy
+end
+
+section
+set_option maxHeartbeats 2200000
+/-- Actual continuation or its alternate interval, before modular wrap. -/
+def window (d y : ℕ) :=
+  (2^d ≤ y ∧ y < 2^(d+1)) ∨ (1024+2^d ≤ y ∧ y ≤ 1024+2^(d+1))
+
+theorem noFar {a d y : ℕ} (ha : a ≤ 1) (lo : 2 ≤ d) (hi : d ≤ 8) (w : window d y) :
+    price 1024 (d-a) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  rcases show a=0 ∨ a=1 by omega with rfl|rfl <;> interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem noMiddle {d y : ℕ} (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    price 1025 (d-1) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem noNear {c d y : ℕ} (hc : c ≤ 1) (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    price ((1024+2^c)*2+0) (d-c-1) y = 0 := by
+  unfold window at w
+  unfold price
+  apply if_neg
+  rcases show c=0 ∨ c=1 by omega with rfl|rfl <;> interval_cases d <;> norm_num at w ⊢ <;> omega
+
+theorem calendar {a c d y : ℕ} (h : valid a c) (lo : 2 ≤ d) (hi : d ≤ 9) (w : window d y) :
+    below (profile a c d 0 y) (if d=9 then (4*2^a,0,0) else (0,0,0)) := by
+  unfold profile
+  rw [noMiddle lo hi w,noNear h.2.1 lo hi w]
+  split
+  · rename_i e
+    subst d
+    rcases show a=0 ∨ a=1 by have := h.1; omega with rfl|rfl <;>
+      unfold below price <;> split <;> norm_num
+  rw [noFar h.1 lo (by omega) w]
+  simp [below]
+end
+
+def dominates (v w : Column) := decide (v.1 ≤ w.1 ∧ v.2.1 ≤ w.2.1 ∧ v.2.2 ≤ w.2.2)
+def accepts (v : Column) (L : List Column) := L.any (dominates v)
+
+theorem menuChecks : ∀ a c : Fin 2,1 ≤ a.val+c.val →
+    (accepts (4*2^a.val,0,0) (choices a.val c.val 9) = true ∧
+    accepts (terminal c.val) (choices a.val c.val 12) = true ∧
+    accepts (1,1,1) (choices a.val c.val 13) = true ∧
+    ∀ i j : Fin 5,i.val ≤ j.val →
+      (choices a.val c.val (j.val+9)).all
+        (fun v => accepts v (choices a.val c.val (i.val+9))) = true) := by decide +kernel
+
+theorem extend {v w : Column} {L : List Column} (h : below v w) (e : accepts w L = true) :
+    under v L := by
+  obtain ⟨x,hx,p⟩ := List.any_eq_true.mp e
+  have q := of_decide_eq_true p
+  exact ⟨x,hx,h.1.trans q.1,h.2.1.trans q.2.1,h.2.2.trans q.2.2⟩
+
+def clip (d : ℕ) := max 9 (min 13 d)
+
+theorem earlier {a c i j : ℕ} {v : Column} (h : valid a c) (t : i ≤ j)
+    (e : under v (choices a c (clip j))) : under v (choices a c (clip i)) := by
+  obtain ⟨w,hw,p⟩ := e
+  have s := (menuChecks ⟨a,by have := h.1;omega⟩ ⟨c,by have := h.2.1;omega⟩ h.2.2).2.2.2
+    ⟨clip i-9,by unfold clip;omega⟩ ⟨clip j-9,by unfold clip;omega⟩
+    (by dsimp;unfold clip;omega)
+  simp only [show clip i-9+9=clip i by unfold clip;omega,
+    show clip j-9+9=clip j by unfold clip;omega] at s
+  exact extend p (List.all_eq_true.mp s _ hw)
+
+def legal (d bit y : ℕ) :=
+  2 ≤ d ∧ bit ≤ 1 ∧ y < 2049 ∧ (d ≤ 9 → bit=0 ∧ window d y)
+
+theorem menuPoint {a c d bit y age : ℕ} (h : valid a c) (lo : age ≤ d) (l : legal d bit y) :
+    under (profile a c d bit y) (choices a c (clip age)) := by
+  have p := menuChecks ⟨a,by have := h.1;omega⟩ ⟨c,by have := h.2.1;omega⟩ h.2.2
+  apply earlier h lo
+  by_cases q : d ≤ 9
+  · rw [show clip d = 9 by unfold clip;omega]
+    obtain ⟨rfl,v⟩ := l.2.2.2 q
+    apply extend _ p.1
+    have k := calendar h l.1 q v
+    split at k
+    · exact k
+    unfold below at k ⊢
+    exact ⟨k.1.trans (Nat.zero_le _),k.2.1,k.2.2⟩
+  by_cases r : d ≤ 11
+  · rw [show clip d = d by unfold clip;omega]
+    exact jointEarly h (by omega) l.2.1 l.2.2.1
+  by_cases s : d=12
+  · rw [show clip d = 12 by unfold clip;omega]
+    exact extend (late h s.ge _ _) p.2.1
+  rw [show clip d = 13 by unfold clip;omega]
+  exact extend (mature h (by omega) _ _) p.2.2.1
+end
 
 def peak (L : List Column) (f : Column → ℕ) := (L.map f).foldr max 0
 
@@ -71,9 +252,5 @@ def calendarSlots (lag i j k : ℕ) :=
 def coefficient (a c lag i j k : ℕ) : ℚ :=
   (top a c (calendarSlots lag i j k) : ℚ) /
     (2048^(i+j+k) * i.factorial * j.factorial * k.factorial)
-
-#print axioms fee1
-#print axioms fee2
-#print axioms fee3
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
