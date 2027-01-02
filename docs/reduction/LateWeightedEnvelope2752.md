@@ -12,11 +12,10 @@ division. The checker shows p ≤ b/f since
 `quick_eq` identifies the candidate price with
 `rankPrice` from the original definition. Hence
 p·f ≤ (b/f)·f ≤ b, by monotonicity of
-multiplication and `Nat.div_mul_le_self).
+multiplication and `Nat.div_mul_le_self`.
 The rounded-down number here is the existing
-budget expressed in price units. It is the
-checked upper bound on the price, as opposed to
-rounding down the candidate price itself.
+budget expressed in price units. The checker compares the exact candidate price
+with this integer budget.
 
 Use the current `walks` and `arranged` traversal
 and replace its price-test callback. The equivalence

@@ -1,6 +1,6 @@
 import Uniform2754LateWeightedSound
 import Mathlib.Tactic.IntervalCases
-import Uniform2754LateWeightedChecks0
+import Uniform2754LateWeightedEnvelope0
 import Uniform2754LateWeightedChecks1
 import Uniform2754LateWeightedChecks2
 import Uniform2754LateWeightedChecks8
@@ -11,20 +11,16 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Late
 namespace Rank
 
 theorem date_0 : Date 0 :=
-  date_of_test (t := 0) (close := costs0_4) checked0 moments0_ok costs0_0_ok
-    (by intro e; omega) checkedDate0
+  date_of_envelope checked0 moments0_ok checkedEnvelopeDate0
 
 theorem date_1 : Date 1 :=
-  date_of_test (t := 1) (close := costs0_4) checked0 moments0_ok costs0_1_ok
-    (by intro e; omega) checkedDate1
+  date_of_envelope checked0 moments0_ok checkedEnvelopeDate1
 
 theorem date_2 : Date 2 :=
-  date_of_test (t := 2) (close := costs0_4) checked0 moments0_ok costs0_2_ok
-    (by intro e; omega) checkedDate2
+  date_of_envelope checked0 moments0_ok checkedEnvelopeDate2
 
 theorem date_3 : Date 3 :=
-  date_of_test (t := 3) (close := costs0_4) checked0 moments0_ok costs0_3_ok
-    (fun _ => costs0_4_ok) checkedDate3
+  date_of_envelope checked0 moments0_ok checkedEnvelopeDate3
 
 theorem date_4 : Date 4 :=
   date_of_test (t := 4) (close := costs1_4) checked1 moments1_ok costs1_0_ok
