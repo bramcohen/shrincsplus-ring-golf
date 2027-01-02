@@ -242,3 +242,70 @@ analytic envelopes q=28 has about 4.45 times the slots and
 10.71 times the grouped low terms of q=6. The slot and term
 ratios are not kernel-time ratios. Compute the coefficient
 and large-integer costs at both loads before projecting time.
+
+## Using the established full PageBelow theorem
+
+There is a second way to connect the closed family to the
+existing `result_le_shared`. Define total pages backward.
+At a shaped coordinate in page b, return the checked code
+times the unit. Outside that shape, return the value of
+`advance (sharedWidth u b) b n (A b) (I b)` on the already
+defined total page b+1. Use zero at page 11. At each out-of-shape
+coordinate the required full-page inequality is equality by
+definition of this extension.
+
+At a shaped coordinate, apply the positive-sum locality
+argument above. For every supported successor the recursive
+page equals the stored code, by closure. Replacing each
+supported successor by its code gives the checked left-hand
+side. At b=10 the continuation is absent. The two branches
+prove `SharedUpper` itself, so the existing full-page induction
+and width transport apply. The checker and root sum use
+only the shaped codes. The off-shape extension belongs in
+the proof and never needs to be evaluated by the executable
+certificate. If using the computable upper invoice, first
+establish `SharedUpper` there and then use
+`advance_mono_invoice` to transport the result to the original
+invoice provider.
+[Full-page extension idea](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296359095)
+
+## Merging terminal invoice coordinates
+
+For `Low.spanInvPage` at b=10, every checked value is just
+`roundUp n (I(s) + 12)`. The invoice for a fine state uses
+the pooled value at the triple `(i,k,x+y+z)` except when
+`Numeric.eligible age w` is true. In the ineligible case,
+equal triples give equal terminal values regardless of the
+remaining window fields. The checker can therefore use a
+terminal key with three alternatives:
+
+- pool (i,k);
+- ineligible fine (i,k,x+y+z);
+- eligible fine (i,age,w), keeping the full window.
+
+Every shaped successor still has a defined code. The
+already-proved base check is evaluated at one representative
+of each key, and the equality above transports it to
+the other fine states. In the eligible alternative keep the
+full tagged window since the invoice uses `Twin.pack w`.
+
+At n=28, the pool has at most 58 keys. Fine states have
+k ≤ 10, and the count invariant gives x+y+z ≤ 28-k,
+so the ineligible keys number at most
+`2 * sum(k=0..10, 29-k) = 528`. Eligible states have
+age three, k ≤ 3 and k+x+y+z ≤ 8. Within the shaped envelope
+let j=k+x, where j≤5. The additional x≤5 condition follows.
+The number of eligible keys is at most
+
+```text
+8 * sum(j=0..5, (min(3,j)+1) *
+                 sum(y=0..8-j, 1+2*(8-j-y))) = 5312.
+```
+
+This bounds the shared terminal page by 5,898 assessed keys,
+saving at least 11,432 slots from the prior shaped upper
+directory's terminal bound. The full three-width ceiling
+becomes 147,901 keys. The worst-case nonterminal grouped
+term count is unchanged. This refinement applies to the
+specified invoice representation and requires no equality
+for the original physical invoice below it.
