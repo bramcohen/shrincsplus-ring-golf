@@ -2,6 +2,7 @@ import Uniform2752NonceFreshSplit
 import Uniform2752NoncePoolScope
 import Uniform2752NoncePaidBase
 import ReaderPosteriorTables2752
+import ReaderFocusedFoot2752
 import Uniform2752ReaderPanels
 
 /-! See `docs/reduction/NonceSlotMarginal2752.md`. -/
@@ -9,6 +10,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
 open _root_.Alias29.Contest (extend)
+open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Uniform2752.Reader.PM (quarter_book)
@@ -17,8 +19,12 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized)
+  (normalized mixed keptScan)
+open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
+open _root_.Uniform2752.Reader.PlaceLayers (layerLeaves)
+open _root_.Uniform2752.Reader.Program (queryList)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754.Physical (decoderP)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quietScan)
@@ -38,12 +44,23 @@ abbrev Payload := SeedWords × SaltWords × SecretKey × (↥msgCoordinates → 
 
 variable {D : Finset Query}
 
-private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
-  let pair := (normalized raw (extend D ∅ table)).getD (0,0)
+private def carryPair (pair : Node × Node) : Carry point2752 :=
   fun s _ _ _ _ => ⟨Top.markFor pair s.2.2.2.val, Top.token_lt _⟩
+
+private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
+  carryPair ((normalized raw (extend D ∅ table)).getD (0,0))
 
 /-- The token of the normalized top pair on the cleaned table, at the given HT3 place. -/
 def carryOfTop (raw : RawTable) (h : Tables D) : Carry point2752 := carryAt raw (cleanTab h)
+
+theorem carry_on_queries (raw : RawTable) (h g : Tables D) :
+    let H := extend D ∅ (cleanTab h)
+    let G := extend D ∅ (cleanTab g)
+    (∀ q ∈ queryList (mixed raw H) (layerLeaves 0 3 0), mixed raw H q = mixed raw G q) →
+    (∀ q, keptScan raw H q → H q = G q) →
+    carryOfTop raw h = carryOfTop raw g := by
+  intro H G leaves keep
+  exact congrArg (fun pair => carryPair (pair.getD (0,0))) (extra_scan_fixed leaves keep).1
 
 theorem carry_splice (raw : RawTable) (h : Tables D) (dummy : ↥msgCoordinates → BitVec 256) :
     carryOfTop raw (spliceMsg h dummy) = carryOfTop raw h :=
@@ -66,6 +83,15 @@ def rowDecisions (h : Tables (domain a Q)) (s : SeedWords) :=
 def observedWords (h : Tables (domain a Q)) (rm : Salt × Message) : BitVec 256 :=
   h ⟨msg rm.1 rm.2, messages a Q rm.1 rm.2⟩
 
+theorem observedWords_eq {h g : Tables (domain a Q)}
+    (agree : ∀ q ∈ domain a Q, q.2.toNat % 256 = 3 →
+      extend (domain a Q) ∅ h q = extend (domain a Q) ∅ g q) :
+    observedWords a Q h = observedWords a Q g := by
+  funext rm
+  have mem := messages a Q rm.1 rm.2
+  have same := agree (msg rm.1 rm.2) mem (msg_low rm.2 rm.1)
+  simpa only [observedWords, extend, dif_pos mem] using same
+
 /-- The posterior for the paid base, normalized top carry, and observed message replies. -/
 def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
   posteriorKernel
@@ -77,9 +103,8 @@ def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
 /-- Preservation of the three observable inputs suffices for equality of the weight. -/
 theorem kernel_congr (raw : RawTable) {h g : Tables (domain a Q)} (x : Payload)
     (decisionsEq : rowDecisions a Q input h x.1 = rowDecisions a Q input g x.1)
-    (cleanEq : cleanTab h = cleanTab g) (wordsEq : observedWords a Q h = observedWords a Q g) :
+    (carryEq : carryOfTop raw h = carryOfTop raw g) (wordsEq : observedWords a Q h = observedWords a Q g) :
     kernel a Q input raw h x = kernel a Q input raw g x := by
-  have carryEq : carryOfTop raw h = carryOfTop raw g := congrArg (carryAt raw) cleanEq
   simp only [kernel, posteriorKernel, posteriorProductWt, carry_shift,
     decisionsEq, carryEq, wordsEq]
 
@@ -99,8 +124,10 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
   Marginal.seed_fibre_mass (decoded a Q input) (flat a Q input) raw h s
 
 #print axioms carryOfTop
+#print axioms carry_on_queries
 #print axioms carry_shift
 #print axioms carry_splice
+#print axioms observedWords_eq
 #print axioms kernel_congr
 #print axioms decoded
 #print axioms flat

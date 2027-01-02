@@ -68,11 +68,13 @@ Quarter shifting and message splicing preserve `cleanTab` by
 itself. These equalities use identical normalized scan inputs. They do
 not identify the actual installed scan on an arbitrary overlay with that
 cleaned scan. For a fixed output seed, equality of the shifted decisions,
-the cleaned tables and the observed message words gives equality of the
-kernel weights. The first equality identifies usability and the decoder's
-failure input. The second identifies the carry. The third identifies the
-observed posterior factors. Establishing these equalities under the
-actual overlay remains part of the population proof. Normalization and
-both marginals are inherited from the posterior product. The installed
-scan scope and its alignment with the tag and opening, and the matching
-ordered population remain gaps.
+the carries and the observed message words gives equality of the kernel
+weights. The first equality identifies usability and the decoder's
+failure input. `extra_scan_fixed` gives the second from agreement on the
+top-leaf and retained-scan reads of the cleaned hashes. The third follows
+from agreement on the message coordinates. Reusing these read-set
+lemmas has estimated cost of one specialization each. Establishing their
+premises under the actual overlay remains part of the population proof.
+Normalization and both marginals are inherited from the posterior product.
+The installed scan scope and alignment with the tag and opening, and the
+matching ordered population remain gaps.
