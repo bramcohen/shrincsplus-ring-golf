@@ -270,6 +270,34 @@ proof that *every* `.ht0` `StageEnd` between the keyed cut and `b0`
 has the canonical `Paid`/`Launch` provenance would also suffice and
 would avoid comparing times.
 
+There is a narrower native route to the first-ring lemma than a
+whole-program PC analysis. `SignPathDispatch.revealSteps .ht0 = 358`
+and `afterReveal .ht0 = 0x20ac`.
+`Reveal.Lower.run .one` starts at `0x2054` and reaches `0x20ac`
+after `6 + 16·22 = 358` steps. Then
+`SignPathAdvance.advanceCost .ht0 = 1`; its `toRing` symbolic
+execution is the single jump from `0x20ac` to `0x69cc`.
+Consequently, the `359`-step handoff from its `nextReady` state can
+be shown first-ring by proving a PC invariant only for the concrete
+358-step `Reveal.Lower.run .one` trace. Its program counter stays
+in the lower reveal routine until the endpoint at `0x20ac`, so the
+final jump is the first Ring PC on this handoff. This property is
+not exposed by the current `Steps` conclusion of `Reveal.Lower.run`;
+it requires an enhanced trace invariant or a control-flow scan of
+that one routine.
+
+The full physical candidate from the `.ht0` `Entry` starts *before*
+this handoff. The earlier lower-row body must separately exclude
+Ring PC until it reaches `0x2054`. Its path is covered by the
+`PathWindow.windows` lower-code ranges, whose last interval ends
+at `0x2054`; a specialized confinement certificate can use those
+ranges and permit `0x2054` as the terminal PC. Only after both
+segments are sealed does the candidate from `Entry` to `b0` have
+the no-earlier-ring property required above. The existing broad
+`revealWindows` validation includes the Ring window because it
+also transports later execution, so it cannot alone supply this
+specialized exclusion.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
