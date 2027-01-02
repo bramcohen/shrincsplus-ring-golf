@@ -644,13 +644,17 @@ def unaryStep [DecidableEq V] (child : TreeModel Q V)
         exact ⟨hnd, hold_le, hnew_le⟩
     slot_entry := by
       intro ω ys k hk he
-      have he' := he; dsimp only at he'
-      cases hch : child.evalSlot (ω ∘ eL) with
-      | none => rw [hch] at he'; cases he'
-      | some xs =>
-        rw [hch] at he'; dsimp only at he'; split_ifs at he'
-        exact slotRead_entry_of_eq eR dec ω (child.slot_spec _ xs hch).2.2
-          (Option.some.inj he') k hk _
+      have ⟨len, hlen, heq⟩ : ∃ len, len ≤ child.newCap ∧ slotRead eR dec ω len = ys := by
+        have he' := he
+        dsimp only at he'
+        cases hch : child.evalSlot (ω ∘ eL) with
+        | none => rw [hch] at he'; cases he'
+        | some xs =>
+          rw [hch] at he'
+          dsimp only at he'
+          split_ifs at he' with hnd
+          exact ⟨xs.length, (child.slot_spec (ω ∘ eL) xs hch).2.2, Option.some.inj he'⟩
+      exact slotRead_entry_of_eq eR dec ω hlen heq k hk _
     oldShort := fun ω => child.oldShort (ω ∘ eL)
     repPairs := mapPairs eL child.repPairs ∪ orderedSlotPairs eR
     rep_sep := union_sep (mapPairs_sep eL child.rep_sep) (orderedSlotPairs_sep eR)
@@ -870,16 +874,21 @@ def joinNode [DecidableEq V] (agree : V → V → Bool)
           exact ⟨hcond.1, hcond.2, by rw [slotRead_length eS dec ω hps_le]; exact hps_le⟩
     slot_entry := by
       intro ω zs k hk he
-      have he' := he; dsimp only at he'
-      cases hL : left.evalSlot (ω ∘ eL) with
-      | none => rw [hL] at he'; cases he'
-      | some xs =>
-        cases hR : right.evalSlot (ω ∘ eR) with
-        | none => rw [hL, hR] at he'; cases he'
-        | some ys =>
-          rw [hL, hR] at he'; dsimp only at he'; split_ifs at he'
-          exact slotRead_entry_of_eq eS dec ω (List.length_take_le _ _)
-            (Option.some.inj he') k hk _
+      have ⟨len, hlen, heq⟩ : ∃ len, len ≤ newCap ∧ slotRead eS dec ω len = zs := by
+        have he' := he
+        dsimp only at he'
+        cases hL : left.evalSlot (ω ∘ eL) with
+        | none => rw [hL] at he'; cases he'
+        | some xs =>
+          cases hR : right.evalSlot (ω ∘ eR) with
+          | none => rw [hL, hR] at he'; cases he'
+          | some ys =>
+            rw [hL, hR] at he'
+            dsimp only at he'
+            split_ifs at he' with hcond
+            exact ⟨((disc agree xs ys (stopStep xs ys)).take newCap).length,
+              List.length_take_le _ _, Option.some.inj he'⟩
+      exact slotRead_entry_of_eq eS dec ω hlen heq k hk _
     oldShort := fun ω =>
       (∃ xs ys, left.evalSlot (ω ∘ eL) = some xs ∧ right.evalSlot (ω ∘ eR) = some ys ∧
         ((disc agree xs ys (stopStep xs ys)).take newCap).length < oldCap) ∨
@@ -1619,9 +1628,10 @@ theorem capEvents_owner [Fintype Q] [DecidableEq Q]
     exact Owner.node (fun _ h => h)
       (rootJoin (m := 12250) (n := 1150000)
         (by rw [M.left_new]; decide) (by rw [M.right_new]; decide)) oL_ext oR_ext
-  exact owner_coupled_capEvents M.causal hu hold_owner
-    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
-    hextra_owner M.childSlots
+  have hrep : RepeatsCap 40
+      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
+    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
+  exact owner_coupled_capEvents M.causal hu hold_owner hrep hextra_owner M.childSlots
     M.old_transfer M.ovf_transfer (fun z ω hfr hex => M.extra_transfer z ω hfr hex)
 
 /-- Concrete `CapEvents 1 M.rootOf M.ovfOf` for HT0. -/
@@ -1634,22 +1644,40 @@ theorem capEvents_ht0 [Fintype Q] [DecidableEq Q]
     (oR_ext : Owner 11800 extraHT
       (fun ω => ∃ ys, M.right.evalSlot (ω ∘ M.eR) = some ys ∧ ys.length < 11800)) :
     CapEvents 1 M.rootOf M.ovfOf := by
-  refine ht0_coupled_capEvents M.causal hold_upper
-    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
-    M.newSlots_disjoint (by rw [card_map, card_fin]; decide) (by rw [card_map, card_fin]; decide)
-    (slot_miss124 (univ.map M.newLeftSlots) (univ.map M.newRightSlots) ?_)
-    oL_ext oR_ext M.childSlots
+  have hrep : RepeatsCap 34
+      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
+    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
+  let here_slot : (Fin M.T → Ans) → Prop := fun ω =>
+    ∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧ M.right.evalSlot (ω ∘ M.eR) = some ys ∧
+      width (1 : Fin 4).val ≤ xs.length ∧ width (1 : Fin 4).val ≤ ys.length ∧
+      (disc (rootAgree 1) (xs.map M.toLabel) (ys.map M.toLabel) (2 * width (1 : Fin 4).val)).length <
+        Ncap 1
+  have htop : Projected here_slot
+      (miss124 (N := 2 ^ 120) (univ.map M.newLeftSlots) (univ.map M.newRightSlots)) := by
+    refine slot_miss124 (univ.map M.newLeftSlots) (univ.map M.newRightSlots) ?_
+    rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
+    have hagree124 : ∀ a b : Ans,
+        rootAgree 1 (M.toLabel (M.left.outDec a)) (M.toLabel (M.right.outDec b)) =
+          decide ((lowBits 120 a).val % 124 = (lowBits 120 b).val % 124) := by
+      intro a b
+      unfold rootAgree
+      rw [M.label_mod_left a, M.label_mod_right b]
+      rfl
+    have hcnt := disc_length_eq_cntS (rootAgree 1) (fun a => (lowBits 120 a).val % 124)
+      (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
+      hagree124 M.newLeftSlots M.newRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
+      (by simpa using hxs_len) (by simpa using hys_len)
+      (fun k hk => by
+        rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
+      (fun k hk => by
+        rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
+    rw [hcnt] at hlt
+    simpa only [miss124, cntS, Ncap] using hlt
+  exact ht0_coupled_capEvents M.causal hold_upper hrep
+    M.newSlots_disjoint (by rw [card_map, card_fin]; decide)
+    (by rw [card_map, card_fin]; decide)
+    htop oL_ext oR_ext M.childSlots
     M.old_transfer M.ovf_transfer (fun z ω hfr hex => M.extra_transfer z ω hfr hex)
-  rintro ω ⟨xs, ys, hL, hR, hxs_len, hys_len, hlt⟩
-  have hcnt := disc_length_eq_cntS (rootAgree 1) (fun a => (lowBits 120 a).val % 124)
-    (fun a => M.toLabel (M.left.outDec a)) (fun b => M.toLabel (M.right.outDec b))
-    (fun a b => by unfold rootAgree; rw [M.label_mod_left a, M.label_mod_right b]; rfl)
-    M.newLeftSlots M.newRightSlots ω (xs.map M.toLabel) (ys.map M.toLabel)
-    (by simpa using hxs_len) (by simpa using hys_len)
-    (fun k hk => by rw [List.getElem_map, M.left.slot_entry _ xs k (lt_of_lt_of_le hk hxs_len) hL]; rfl)
-    (fun k hk => by rw [List.getElem_map, M.right.slot_entry _ ys k (lt_of_lt_of_le hk hys_len) hR]; rfl)
-  rw [hcnt] at hlt
-  simpa only [miss124, cntS, Ncap] using hlt
 
 /-- Concrete `CapEvents` for unchanged upper rows HT1 (`k = 0`, `i = 2`) and HT2 (`k = 1`, `i = 3`). -/
 theorem capEvents_ht12 [Fintype Q] [DecidableEq Q]
@@ -1657,10 +1685,12 @@ theorem capEvents_ht12 [Fintype Q] [DecidableEq Q]
     (M : RootModel Q V ⟨k.val + 2, by omega⟩)
     (hrep_card : #M.allRepPairs ≤ 2 ^ 33)
     (hold_upper : Upper ⟨k.val + 1, by omega⟩ M.rootOldShortSlot) :
-    CapEvents ⟨k.val + 2, by omega⟩ M.rootOf M.ovfOf :=
-  upper_unchanged_coupled_capEvents k M.causal hold_upper
-    (slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h))
-    M.childSlots M.old_transfer M.ovf_transfer
+    CapEvents ⟨k.val + 2, by omega⟩ M.rootOf M.ovfOf := by
+  have hrep : RepeatsCap 33
+      (fun ω : Fin M.T → Ans => ∃ p ∈ M.allRepPairs, lowBits 119 (ω p.2) = lowBits 119 (ω p.1)) :=
+    slot_repeatsCap M.allRepPairs hrep_card M.allRepPairs_sep (fun _ h => h)
+  exact upper_unchanged_coupled_capEvents k M.causal hold_upper hrep M.childSlots
+    M.old_transfer M.ovf_transfer
 
 end RootModel
 end
