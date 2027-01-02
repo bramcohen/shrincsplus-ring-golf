@@ -3,6 +3,7 @@ import Uniform2752InteriorBandMixShape
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxRecDepth 8000
 
 /-! A fresh dummy bit allows a fixed history to use a uniform
 45-turn tape and an independent complete terminal column. -/
@@ -42,7 +43,8 @@ theorem tape_early (x : NonVector k) (d used : Bool) (i : Fin 44) :
 theorem tape_last (x : NonVector k) (d used : Bool) :
     (helperTape k used (x,d)).1 (Fin.last 44) = if used then x.2.1.1 else d := by
   change Fin.snoc (α := fun _ => Bool) x.1.2 (toggle used (d,x.2.1.1)).1 (Fin.last 44) = _
-  cases used <;> simp [toggle]
+  rw [Fin.snoc_last]
+  cases used <;> rfl
 
 theorem column_first (x : NonVector k) (d used : Bool) :
     (helperTape k used (x,d)).2.2.1.1 = if used then d else x.2.1.1 := by
@@ -82,7 +84,7 @@ theorem fixed_read (x : NonVector k) (d used : Bool) (j : Fin 45)
   · intro h
     rw [tape_last,if_pos (h rfl)]
     change _ = Fin.snoc (α := fun _ => Bool) x.1.2 x.2.1.1 (Fin.last 44)
-    simp
+    rw [Fin.snoc_last]
   · intro _
     rw [tape_early]
     change _ = Fin.snoc (α := fun _ => Bool) x.1.2 x.2.1.1 i.castSucc
@@ -91,6 +93,10 @@ theorem fixed_read (x : NonVector k) (d used : Bool) (j : Fin 45)
 /-- A fixed set computed solely from the interval specification. -/
 def readsLast {I : Type} (D : Intervals I (Fin q) 45) (l : Fin q) : Bool :=
   decide (∃ i, D.label i = l ∧ ∃ j : Fin (D.len i), D.start i + j.val = 44)
+
+private theorem avg_instance {X : Type} {a b : Fintype X} {f : X → ℚ} :
+    @avg X a f = @avg X b f := by
+  rw [Subsingleton.elim a b]
 
 variable {I : Type} [Fintype I]
 
@@ -126,7 +132,7 @@ theorem original_cover (D : Intervals I (Fin q) 45)
     refine prod_congr rfl fun i _ => congrArg (w _ i) ?_
     funext j
     exact (fixed_read (o.1 (D.label i)) (d (D.label i)) (readsLast D (D.label i))
-      (D.slot ⟨i,j⟩).2 (by intro h; unfold readsLast; exact decide_eq_true ⟨i,rfl,j,h⟩)).symm
+      (D.slot ⟨i,j⟩).2 (by intro h; unfold readsLast; exact @decide_eq_true _ (Classical.propDecidable _) ⟨i,rfl,j,h⟩)).symm
   rw [← avg_fst (Y := Bits q) rest]
   refine (avg_mono (fun p : Outside k q × Bits q => step p.1 p.2)).trans_eq ?_
   refine (avg_transport E (Function.uncurry F)).trans ?_
@@ -134,7 +140,9 @@ theorem original_cover (D : Intervals I (Fin q) 45)
   refine congrArg avg (funext fun r => ?_)
   dsimp only [Function.uncurry,F,afterWords]
   rw [avg_times]
-  exact congrArg (· * C (visible (readsLast D) r)) (D.factors (w (visible (readsLast D) r)))
+  refine congrArg (· * C (visible (readsLast D) r)) ?_
+  have factor := D.factors (w (visible (readsLast D) r))
+  exact avg_instance.trans factor
 
 abbrev Columns (k : Fin 3) (q : ℕ) :=
   (Fin q → Column × Event.Other k) × NonVector k
@@ -164,7 +172,9 @@ theorem owner_product (g : GuardData k q → ℚ)
   let A := fun x : Fin q → Fin (Event.width k) => ∏ l, h l (x l)
   refine (avg_mono bound).trans_eq ?_
   refine (avg_transport (splitOwners k q) (fun z => A z.1 * K z.2)).trans ?_
-  exact (avg_rectangle A K).trans (congrArg (· * avg K) (avg_factors h))
+  refine (avg_rectangle A K).trans (congrArg (· * avg K) ?_)
+  have factor := avg_factors (B := fun _ : Fin q => Fin (Event.width k)) h
+  exact avg_instance.trans factor
 
 #print axioms owner_product
 #print axioms visible_eq
@@ -225,8 +235,14 @@ set_option maxHeartbeats 800000
 def oriented (b : Bool) (n : ℕ) : Bits n ≃ Bits n where
   toFun w i := decide (w i = b)
   invFun w i := decide (w i = b)
-  left_inv w := by funext i; cases b <;> cases w i <;> rfl
-  right_inv w := by funext i; cases b <;> cases w i <;> rfl
+  left_inv w := by
+    funext i
+    change decide (decide (w i = b) = b) = w i
+    cases b <;> cases w i <;> rfl
+  right_inv w := by
+    funext i
+    change decide (decide (w i = b) = b) = w i
+    cases b <;> cases w i <;> rfl
 
 def seen (i : ℕ) : Bits (i+1) := fun j => decide (j.val = i)
 
@@ -236,11 +252,15 @@ def free {z i : ℕ} (h : i ≤ z) (w : Bits (z+1)) :=
 theorem free_probability {z i : ℕ} (h : i ≤ z) (b : Bool) :
     avg (fun w => if free h (oriented b (z+1) w) then (1 : ℚ) else 0) = 1 / 2^(i+1) := by
   let f := Fin.castLE (Nat.succ_le_succ h)
-  have inj : Function.Injective f := fun x y e => Fin.ext (congrArg Fin.val e)
-  exact (avg_transport (oriented b (z+1))
-    (fun w => if free h w then (1 : ℚ) else 0)).trans
-    ((avg_restrict f inj (fun w => if w = seen i then (1 : ℚ) else 0)).trans
-      (avg_prescribed (seen i)))
+  have inj : Function.Injective f := by
+    intro x y e
+    have same := congrArg Fin.val e
+    exact Fin.ext same
+  refine (avg_transport (oriented b (z+1))
+    (fun w => if free h w then (1 : ℚ) else 0)).trans ?_
+  have restrict := avg_restrict f inj (fun w => if w = seen i then (1 : ℚ) else 0)
+  refine (avg_instance.trans restrict).trans ?_
+  exact avg_instance.trans (avg_prescribed (seen i))
 
 theorem endpoint_probability (z : ℕ) (b helper : Bool) :
     avg (fun p : Bits (z+1) × Bool =>
