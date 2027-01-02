@@ -72,6 +72,49 @@ uses the same polynomial. Ambient degree only affects
 which grade and destination are used, subject to the
 earlier normalized schedule proof.
 
+## Small integer grade coefficients and exact scaling
+
+Take `W = den u b` and let a and b denote the corresponding
+raw integer pair coordinates. Compute integer coefficients
+of `∏(1 + a E + b T)` with the same recurrence. At total
+grade d every term uses exactly d raw coordinates, so
+dividing the coefficient by `W^d` gives the normalized
+coefficient. Identity factors contribute no denominator.
+This keeps unused positions out of the integer scale.
+
+If every raw coordinate is at most P and there are L
+positions, then the coefficient of `E^e*T^(d−e)` is at
+most `choose(L,d) * choose(d,e) * P^d`. Choose the d
+nonidentity positions, then which e use E. Each of the
+resulting monomials contributes at most `P^d`. With
+L ≤ 28 and d ≤ 10, the installed rate cases give these
+uniform bit bounds for the low schedule inputs before
+their deck multiplication.
+
+| Block and width | P | Maximum bit length |
+| --- | ---: | ---: |
+| 1, width 16 | 120 | 101 |
+| 1, width 32 | 248 | 112 |
+| 1, width 64 | 504 | 122 |
+| 2, shared width 16 | 120 | 101 |
+| 3, shared width 16 | 240 | 111 |
+| 4, shared width 16 | 3,840 | 151 |
+| 5–9, shared width 16 | 8 | 62 |
+
+These follow by maximizing the binomial upper bound at
+each d over e and then over d. Opening root rates are
+handled separately. A packed second contraction can
+use these bounds together with a checked bound on T.
+
+Let `R = 16 * radix b` and `C_d` be the integer result of
+the second contraction. Its normalized grade value is
+`C_d / (4*R^(k+1)*(W*R)^d)`. Hence summing all grades
+through a common maximum D uses the numerator
+`Σ_d C_d*(W*R)^(D−d)` and denominator
+`4*R^(k+1)*(W*R)^D`. This is an identity in the exact
+positive normalization. It provides a scale for the
+grade sum before combining the invoice and pool terms.
+
 ## Structural comparison on the tighter quotient directory
 
 Use the same tighter representative enumeration as
