@@ -17,7 +17,8 @@ open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
 open Alias29.U2752.Signer.Scan.Attached.Route (Picked row cursor depth)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (parent parentDigit)
+open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (parent)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (parentDigit)
 open Alias29.U2752.SignerLog (image)
 open Alias29.U2752.SignerLog.Scan.TargetStages
   (stop successPC missPC readTarget rowIndex)
@@ -57,6 +58,19 @@ abbrev PaidCell (D : Finset Query) (p : Place) (l : Layer) :=
 def seenMap (D : Finset Query) (p : Place) (l : Layer)
     (h : Hash) (qs : List Query) (j : PaidCell D p l) : Option Ans :=
   if j.val.val ∈ qs then some (h j.val.val) else none
+
+theorem matches_seenMap {D : Finset Query} {p : Place} {l : Layer}
+    (h : Hash) (qs : List Query) (v : PaidCell D p l → Ans) :
+    Cylinders.matchesBlock (seenMap D p l h qs) v ↔
+      ∀ j : PaidCell D p l, j.val.val ∈ qs → v j = h j.val.val := by
+  constructor
+  · intro matches j hj
+    exact matches j _ (by simp [seenMap,hj])
+  · intro agrees j a present
+    by_cases hj : j.val.val ∈ qs
+    · rw [seenMap, if_pos hj] at present
+      exact (agrees j hj).trans (Option.some.inj present)
+    · simp [seenMap,hj] at present
 
 def showsOpp (l : Layer) (z : MachineState) (b : Opp (layerNumber l).val) : Prop :=
   ∀ (y : Place) (i : Fin (leaves (layerNumber l).val)),
@@ -427,6 +441,28 @@ theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
     · subst hz1; subst hz2
       exact showsOpp_unique runG₁.result.1 runG₂.result.1 opp₁ opp₂
 
+theorem paidHit.reply_paidRow {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (record : paidHit p l t c r b) {j : PaidCell D p l} {v : Ans}
+    (reply : r j = some v) : ∃ q : Place, PaidRow q l j.val.val := by
+  obtain ⟨h,a,G,qs,z,start,run,_,rfl,_⟩ := record
+  have mem : j.val.val ∈ qs := by
+    by_contra absent
+    simp [seenMap,absent] at reply
+  obtain ⟨x,d,w,u,o,v₀,y,bs,launch,entry,rfl,same,carry,tag,build,shared,ready⟩ := start
+  have start' : startsPaid p l t c x.h a :=
+    ⟨x,d,w,u,o,v₀,y,bs,launch,entry,rfl,same,carry,tag,build,shared,ready⟩
+  obtain ⟨caller,_⟩ := ready.caller shared entry.req.pad
+  have tree : (taggedInputs (layerNumber l) p t).tree.toNat = treeNumber x.p l :=
+    (taggedInputs_tree p l t).trans (treeNumber_eq_of_same same).symm
+  have permit : Alias29.U2752.LogHeap.Logical.Traverse.PaidOffersAt x.p l a :=
+    fun _ fr => entry_callbackPaid entry (ready.frame.trans fr)
+  obtain ⟨_,rs,_,_,next,reads,_⟩ :=
+    togetherPaid x.h tree ready.seek caller permit (shape_zero l) rfl (links_zero l) .empty zeroArchive
+  obtain ⟨_,trace,_⟩ := replayed_hit p l t c start' run next (fun _ _ => rfl)
+  exact ⟨x.p,reads j.val.val (trace ▸ mem)⟩
+
 theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
     (v : PaidCell D p l → Ans) (r : PaidCell D p l → Option Ans)
@@ -487,16 +523,15 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     have heq := (full.result hroom).1
     exact bad₂ ((congrArg MachineState.pc heq).trans treeCut.pc)
 
-theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y u o)
     (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
     (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
-    (hit : (treeRun x.h u l).1.pc = successPC l)
-    (v : PaidCell D p l → Ans) (all : fullBlock v x.h) :
-    ∃ r b, paidHit (D := D) p l t c r b ∧ Cylinders.matchesBlock r v ∧
+    (hit : (treeRun x.h u l).1.pc = successPC l) :
+    ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -543,28 +578,76 @@ theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
       fun q hq => paidCell_of_paidRow hb same (paidQs q hq)
     have hst : startsPaid p l t c x.h a :=
       ⟨x, d, w, u, o, v₀, y, bs, launch, entry, rfl, same, carry, tag, build, sh, ready⟩
-    refine ⟨seenMap D p l x.h qs, b, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_, ?_⟩
-    · intro j val hval
-      unfold seenMap at hval
-      split_ifs at hval with hj
-      · cases hval
-        exact all j
-      · cases hval
-    · intro i hi
-      obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
-      obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
-        SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
-      have full : TreePath x.h l u zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
-        ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
-      have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
-        have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-        unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
-        omega
-      have heq := (full.result hroom).1
-      rw [heq, SignerLog.Scan.TargetStages.path_target out, hi,
-        ← hshows x.p i hi pairs pick]
-      have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
-      rw [hdiv]
+    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_⟩
+    intro i hi
+    obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
+    obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
+      SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
+    have full : TreePath x.h l u zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
+      ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
+    have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
+      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
+      unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
+      omega
+    have heq := (full.result hroom).1
+    rw [heq, SignerLog.Scan.TargetStages.path_target out, hi,
+      ← hshows x.p i hi pairs pick]
+    have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
+    rw [hdiv]
+
+theorem paidHit.entry_success_of_match {D : Finset Query} (hb : Bank.book ⊆ D)
+    {p : Place} {l : Layer} {t : Tri (layerNumber l).val}
+    {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (record : paidHit p l t c r b)
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (matches : Cylinders.matchesBlock r (fun j => x.h j.val.val)) :
+    (treeRun x.h u l).1.pc = successPC l ∧
+    ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+      readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  let block : PaidCell D p l → Ans := fun j => x.h j.val.val
+  have win : (treeRun x.h u l).1.pc = successPC l := by
+    by_contra miss
+    exact paid_separate p l t c block r b record matches
+      ⟨x,d,w,u,o,y,launch,entry,(fun _ => rfl),same,carry,tag,miss⟩
+  obtain ⟨qs,b',_,physical,next⟩ := paid_record_with_rows hb p l t c launch entry same carry tag win
+  have physicalMatch : Cylinders.matchesBlock (seenMap D p l x.h qs) block :=
+    (matches_seenMap x.h qs block).2 (fun _ _ => rfl)
+  have words : b = b' := (paid_common p l t c r _ b b' record physical
+    (fun j a b ha hb => (matches j a ha).symm.trans (physicalMatch j b hb))).2
+  exact ⟨win,by simpa only [words] using next⟩
+
+theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l) :
+    ∃ qs b, paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨qs,b,_,record,target⟩ := paid_record_with_rows hb p l t c launch entry same carry tag hit
+  exact ⟨qs,b,record,target⟩
+
+theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l)
+    (v : PaidCell D p l → Ans) (all : fullBlock v x.h) :
+    ∃ r b, paidHit (D := D) p l t c r b ∧ Cylinders.matchesBlock r v ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨qs,b,record,target⟩ := paid_record hb p l t c launch entry same carry tag hit
+  exact ⟨seenMap D p l x.h qs,b,record,(matches_seenMap x.h qs v).mpr (fun j _ => all j),target⟩
 
 /-! ### 5. Unified `Calls D` (`paidFocusedCalls`) and unconditional `Reader.{ft, fs, fb, fo}` -/
 
@@ -630,7 +713,11 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
 
 #print axioms replayed_hit
 #print axioms paid_common
+#print axioms paidHit.reply_paidRow
 #print axioms paid_separate
+#print axioms paidHit.entry_success_of_match
+#print axioms paid_record_with_rows
+#print axioms paid_record
 #print axioms paid_covers
 #print axioms paidFocusedCalls_visits
 #print axioms reader_ft

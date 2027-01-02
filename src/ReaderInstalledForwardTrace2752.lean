@@ -30,7 +30,8 @@ private structure ForwardRecordedBoth (h : Hash) (s t u v : MachineState) (seria
 
 private theorem forward_seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 94) (y : t.pc = pc 94)
     (eq : Common s t) (base : t.getReg .x4 = s.getReg .x4) :
-    ∃ u v, ForwardRecordedBoth h s t u v (s.getReg .x4 + w (256*35)) 24 ∧ SeedRead h s u ∧ SerialBound 45 35 u := by
+    ∃ u v, ForwardRecordedBoth h s t u v (s.getReg .x4 + w (256*35)) 24 ∧ SeedRead h s u ∧ SerialBound 45 35 u ∧
+      regs u = seedRegs h s := by
   obtain ⟨_,b,c⟩ := seed_exact x l h
   have a := Stamped.seedRun x l h
   obtain ⟨_,e,f⟩ := seed_exact y r h
@@ -40,7 +41,7 @@ private theorem forward_seedsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.p
   have ans := reply (s := seed.res.toState s) (t := seed.res.toState t) h
     ⟨l.mode,l.input,l.len,l.output⟩ ⟨r.mode,r.input,r.len,r.output⟩ same
   exact ⟨_,_,⟨a,d,b,e,c,f,eq.move b.mem e.mem,ans.seed_value⟩,
-    seedRead h l,seedBound _⟩
+    seedRead h l,seedBound _,rfl⟩
 
 private theorem forward_pairsTrace (h : Hash) (l : Port s) (r : Port t) (x : s.pc = pc 136) (y : t.pc = pc 136)
     (eq : Common s t) (serial : t.getReg .x28 = s.getReg .x28) (first : Value s t)
@@ -175,12 +176,12 @@ private theorem forward_launchTrace (h : Hash) (l : Site d j i n s) (r : Site d 
       eq.current l r ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),
       (first.trans (kept mu.mem mv.mem)).trans call.kept⟩,
       ⟨⟨fun a ha => (call.frame a ha).trans (congrFun mu.mem a),
-        fun _ => rad.trans mu.radix,fun no => (no zero).elim,fun _ => ⟨u,mu,tag,read⟩⟩,fun no => (no zero).elim⟩,
+        fun _ => rad.trans mu.radix,fun no => (no zero).elim,fun no => (no zero).elim,fun _ => ⟨u,mu,tag,read⟩⟩,fun no => (no zero).elim⟩,
       Preserves.frame (fun a ha _ => (call.frame a (by omega)).trans (congrFun mu.mem a)),
       fun cond => pairRad j n (mu.radix.trans (cond.pair zero))⟩
     rw [call.r.base,bv,other,call.l.base,bu,base]
   next nz =>
-    obtain ⟨u,v,call,rad,seedRad⟩ := forward_seedsTrace h (f.port l.port) (g.port r.port)
+    obtain ⟨u,v,call,rad,seedRad,seedOut⟩ := forward_seedsTrace h (f.port l.port) (g.port r.port)
       (p.trans (if_neg nz)) (q.trans (if_neg nz)) (eq.common.move f.mem g.mem)
       (other.trans base.symm)
     have ll := f.trans call.l.toHold
@@ -188,7 +189,8 @@ private theorem forward_launchTrace (h : Hash) (l : Site d j i n s) (r : Site d 
     refine ⟨_,_,⟨(a.trans call.left).weaken (by decide),(c.trans call.right).weaken (by decide),
       ll,rr,call.l.next,call.r.next,call.l.base.trans base,?_,
       eq.current l r ll rr call.value ?_ (call.r.tag.trans call.l.tag.symm),first.trans call.kept⟩,
-      ⟨⟨call.frame,fun e => (nz e).elim,fun _ => rad.1,fun e => (nz e).elim⟩,
+      ⟨⟨call.frame,fun e => (nz e).elim,fun _ => rad.1,
+        fun _ => ⟨m,⟨f.port l.port,base,f.mem⟩,seedOut⟩,fun e => (nz e).elim⟩,
         fun _ => ⟨rad,base⟩⟩,
       Preserves.frame (fun a ha _ => call.frame a (by omega)),?_⟩
     · rw [call.l.tag,base,w_add,choice]

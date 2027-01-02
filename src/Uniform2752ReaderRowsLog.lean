@@ -13,6 +13,43 @@ set_option maxRecDepth 40000
 set_option maxHeartbeats 1600000
 attribute [local irreducible] layoutDeep
 
+namespace Step
+variable {D : Finset Query} {A : Type} {l : ℕ} {R : RowLayout D A} {H : Set D}
+
+theorem next_some_clear (hb : Bank.book ⊆ D) (s : Step R H l)
+    (paid : ∀ a, Paid (R.J a) l) (zeroEq : s.zero = fun a => (paid a).zero)
+    {a : A} {x : D → Ans} {o : Opp l}
+    (h : s.next hb (fun a t c => ((paid a).successes t c).select) a x = some o) :
+    (s.prev a x).isSome = true ∧ ¬ (s.row hb).W a x := by
+  cases prev : s.prev a x with
+  | none => simp [Step.next, Step.tag, prev] at h
+  | some prevOut =>
+    let t := tau hb l (s.tree a) x
+    let c := outCarry _ s.pos prevOut (s.index a)
+    have tagEq : s.tag hb a x = some (a,t,c) := by
+      simp [Step.tag, prev, t, c]
+    let v : R.J a → Ans := fun j => x (R.block a j)
+    have hit : ((paid a).successes t c).select v = some o := by
+      simpa only [Step.next, tagEq, Option.bind_some] using h
+    have nz : ¬ (paid a).zero t c v := by
+      unfold Cylinders.select at hit
+      split at hit
+      · rename_i ex
+        obtain ⟨o',r,success,matches⟩ := ex
+        exact (paid a).separate t c v r o' success matches
+      · contradiction
+    refine ⟨by simp [prev], ?_⟩
+    rintro ⟨_,t',c',same,zero⟩
+    change s.tag hb a x = some (a,t',c') at same
+    rw [tagEq] at same
+    have eq := Option.some.inj same
+    simp only [Prod.mk.injEq, eq_self, true_and] at eq
+    change s.zero a t' c' v at zero
+    rw [zeroEq, ← eq.1, ← eq.2] at zero
+    exact nz zero
+
+end Step
+
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D)
 
 def rec3 (y : D → Ans) : Option (Opp 3) :=
@@ -79,6 +116,8 @@ theorem nb_install (p : P) (y : D → Ans) (v : (layoutDeep D).leaf.J p → Ans)
       (⟨p,v⟩ : Σ p, (layoutDeep D).leaf.J p → Ans) :=
   congrArg (Sigma.mk p) (funext fun j => ((layoutDeep D).leaf.place p).fresh y v j)
 
+
+#print axioms Step.next_some_clear
 
 end
 end Uniform2752.Reuse.Mask.LogRows
