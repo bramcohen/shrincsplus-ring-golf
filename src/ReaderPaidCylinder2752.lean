@@ -13,7 +13,7 @@ namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
 open Alias29.U2754.Images (Bank)
-open Alias29.U2752 (legacy2752)
+open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
 open Alias29.U2752.Signer.Scan.Attached.Route (Picked row cursor depth)
@@ -300,9 +300,9 @@ private theorem paidCell_of_paidRow {D : Finset Query} (hb : Bank.book ⊆ D)
 /-! ### 3. `replayed_hit` (3B.1) -/
 
 private theorem build_inputs_of_won {p : Place} {l : Layer} {t : Tri (layerNumber l).val}
-    {c : Fin (newCT (layerNumber l).succ.val)} {h g : Hash} {a z : MachineState}
+    {h : Hash} {a z : MachineState}
     {G : Heap} {qs : List Query}
-    {x : Paid} {d w u o v : MachineState} {y : ℕ} {bs : List Query}
+    {x : Paid} {d w u o v : MachineState} {y : ℕ}
     (entry : Entry x d w l y u o)
     (ready : SeekEntry l (taggedInputs (layerNumber l) p t) o v a)
     (run : FinishRun l (taggedInputs (layerNumber l) p t) h H₀ a (some G) qs z) :
@@ -339,13 +339,6 @@ theorem replayed_hit (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     obtain ⟨pc0, zero0, _⟩ := next.result
     obtain ⟨zMiss, preMiss, miss⟩ := extend_zero preG pc0 zero0
     have end2 : Endpoint image (stop l) zMiss := Or.inl (Or.inr (Or.inl miss))
-    have htrEnd : TracePrefix g (stop l) a zEnd (n + j) qs := by
-      -- Only need Prefix uniqueness via `finish`:
-      have f1 := (pre1.trans tree1.path).finish end1 (le_max_left (n + j) (m + 4))
-      have f2 := preMiss.finish end2 (le_max_right (n + j) (m + 4))
-      have heq := congrArg Prod.fst (f1.symm.trans f2)
-      have hpc := tree1.pc.symm.trans ((congrArg MachineState.pc heq).trans miss)
-      cases l <;> exact absurd hpc (by decide)
     exact (by
       have f1 := (pre1.trans tree1.path).finish end1 (le_max_left (n + j) (m + 4))
       have f2 := preMiss.finish end2 (le_max_right (n + j) (m + 4))
@@ -597,7 +590,7 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     exact ⟨hsrc.1, hsrc.2, fun _ hf _ hk => taggedInputs_bit hf hk⟩
   obtain ⟨a₂, jSetup, preSetup, _, capSetup, ready₂⟩ := build₂.setupSeek sh₂ entry₂.counts
   obtain ⟨cs₁, _⟩ := ready₁.caller sh₁ entry₁.req.pad
-  obtain ⟨cs₂, _⟩ := ready₂.caller sh₂ entry₂.req.pad
+  obtain ⟨cs₂, searchRoom⟩ := ready₂.caller sh₂ entry₂.req.pad
   have hside : Alias29.U2752.LogHeap.Logical.Traverse.Side l a₁ a₂ :=
     (callSide_of_same entry₁ entry₂ same₁ same₂ carry₁ carry₂).atSeek ready₁ ready₂
   have htree : (taggedInputs (layerNumber l) p t).tree.toNat = treeNumber x₁.p l :=
@@ -626,18 +619,18 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     obtain ⟨kPre, preEntry, roomEntry⟩ := entry₂.pre
     obtain ⟨kBuild, preBuild, _, capBuild⟩ := build₂.path
     obtain ⟨kRun, preRun, _, capRun⟩ := runG₂.path
-    have full : TreePath x₂.h l u₂ zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
+    have full : TreePath x₂.h l u₂ zEnd (kPre + (4 + kBuild) + jSetup + kRun + jCut) :=
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
-    have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
+    have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x₂.p l
       have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
-      unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
+      unfold depth at hreq
       omega
     have heq := (full.result hroom).1
     exact bad₂ ((congrArg MachineState.pc heq).trans treeCut.pc)
 
-theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -646,6 +639,8 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
     (hit : (treeRun x.h u l).1.pc = successPC l) :
     ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+      (∃ a z n m, Prefix image x.h (stop l) u a n ∧ TracePrefix x.h (stop l) a z m qs ∧
+        n + m ≤ SignerLog.Scan.TargetStages.Retry.allowance l) ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -656,7 +651,7 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
       stored
     exact ⟨hsrc.1, hsrc.2, fun _ hf _ hk => taggedInputs_bit hf hk⟩
   obtain ⟨a, jSetup, preSetup, _, capSetup, ready⟩ := build.setupSeek sh entry.counts
-  obtain ⟨cs, _⟩ := ready.caller sh entry.req.pad
+  obtain ⟨cs, searchRoom⟩ := ready.caller sh entry.req.pad
   have htree : (taggedInputs (layerNumber l) p t).tree.toNat = treeNumber x.p l :=
     (taggedInputs_tree p l t).trans (treeNumber_eq_of_same same).symm
   have hperm : Alias29.U2752.LogHeap.Logical.Traverse.PaidOffersAt x.p l a :=
@@ -665,7 +660,7 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     togetherPaid x.h htree ready.seek cs hperm (shape_zero l) rfl (links_zero l) .empty zeroArchive
   obtain ⟨kPre, preEntry, roomEntry⟩ := entry.pre
   obtain ⟨kBuild, preBuild, _, capBuild⟩ := build.path
-  obtain ⟨kRun, preRun, _, capRun⟩ := run.path
+  obtain ⟨kRun, preRun, trRun, capRun⟩ := run.path
   cases htag : tagRes with
   | none =>
     subst htag
@@ -673,9 +668,11 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     obtain ⟨zMiss, preMiss, miss⟩ := extend_zero preRun pc0 zero0
     have fullMiss := ((preEntry.trans preBuild).trans preSetup).trans preMiss
     have endMiss : Endpoint image (stop l) zMiss := Or.inl (Or.inr (Or.inl miss))
-    have hroom : kPre + kBuild + jSetup + (kRun + 4) ≤ CYCLE_LIMIT := by
+    have hroom : kPre + (4 + kBuild) + jSetup + (kRun + 4) ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
+      have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
+        cases l <;> decide
+      unfold depth at hreq
       omega
     have heq := fullMiss.finish endMiss hroom
     have hpc : (treeRun x.h u l).1.pc = missPC l := by
@@ -692,22 +689,42 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
       fun q hq => paidCell_of_paidRow hb same (paidQs q hq)
     have hst : startsPaid p l t c x.h a :=
       ⟨x, d, w, u, o, v₀, y, bs, launch, entry, rfl, same, carry, tag, build, sh, ready⟩
-    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_⟩
+    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_, ?_⟩
+    · refine ⟨a,z,_,_,(preEntry.trans preBuild).trans preSetup,trRun,?_⟩
+      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
+      omega
     intro i hi
     obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
     obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
       SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
-    have full : TreePath x.h l u zEnd (kPre + kBuild + jSetup + kRun + jCut) :=
+    have full : TreePath x.h l u zEnd (kPre + (4 + kBuild) + jSetup + kRun + jCut) :=
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
-    have hroom : kPre + kBuild + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
+    have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
       have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      unfold SignerLog.Scan.TargetStages.Retry.allowance at hreq
+      have hall : SignerLog.Scan.TargetStages.Retry.allowance l ≤ CYCLE_LIMIT := by
+        cases l <;> decide
+      unfold depth at hreq
       omega
     have heq := (full.result hroom).1
     rw [heq, SignerLog.Scan.TargetStages.path_target out, hi,
       ← hshows x.p i hi pairs pick]
     have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
     rw [hdiv]
+
+theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l) :
+    ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨qs,b,paid,ok,_,target⟩ :=
+    paid_record_with_trace hb p l t c launch entry same carry tag hit
+  exact ⟨qs,b,paid,ok,target⟩
 
 theorem paidHit.entry_success_of_match {D : Finset Query} (hb : Bank.book ⊆ D)
     {p : Place} {l : Layer} {t : Tri (layerNumber l).val}
@@ -831,6 +848,7 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
 #print axioms paidHit.reply_paidRow
 #print axioms paid_separate
 #print axioms paidHit.entry_success_of_match
+#print axioms paid_record_with_trace
 #print axioms paid_record_with_rows
 #print axioms paid_record
 #print axioms paid_covers
