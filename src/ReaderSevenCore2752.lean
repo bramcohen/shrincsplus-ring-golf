@@ -175,6 +175,46 @@ theorem seven_core_bound :
   rw [if_neg yes]
   exact le_of_not_gt fun pos => yes (inside i pos hit)
 
+theorem seven_core_budget_iff (s : Finset I) (sub : s ⊆ activeSet) (ext : extendsAt s)
+    (budget : ℚ) :
+    (countAt chosen : ℚ) ≤ budget ↔
+      ∃ drop : Finset I, drop ⊆ s ∧ (∑ i ∈ drop, mass i) ≤ budget ∧
+        ∃ U, Admissible seven U ∧ ∀ i ∈ s, i ∉ drop → coveredBy U i := by
+  rw [seven_exception_iff]
+  constructor
+  · rintro ⟨drop,cap,alloc⟩
+    unfold allocationOutside at alloc
+    obtain ⟨U,valid,hits⟩ := (allocation_iff _ _).mp alloc
+    refine ⟨drop.filter (fun i => i ∈ s),fun _ h => (mem_filter.mp h).2,?_,U,valid,?_⟩
+    · refine le_trans (sum_le_sum_of_subset_of_nonneg (filter_subset _ _) ?_) cap
+      intro i _ _
+      unfold launchWeight
+      positivity
+    · intro i hi keep
+      have active : 0 < mass i ∧ ¬ termAt i := (mem_filter.mp (sub hi)).2
+      have outside : i ∉ drop := fun h => keep (mem_filter.mpr ⟨h,hi⟩)
+      obtain ⟨k,w,edge,yes⟩ := hits ⟨i,outside,active⟩
+      have tag : (family i).tag = k.1 := edge.1
+      refine .inr ⟨k.2,w,edge.2,?_⟩
+      rw [tag]
+      exact yes
+  · rintro ⟨drop,_,cap,U,valid,hits⟩
+    obtain ⟨V,fit,keep⟩ := ext U valid
+    refine ⟨drop,cap,?_⟩
+    unfold allocationOutside
+    apply (allocation_iff _ _).mpr
+    refine ⟨V,fit,?_⟩
+    intro i
+    have live : i.val ∈ activeSet := mem_filter.mpr ⟨mem_univ _,i.property.2⟩
+    have hit : coveredBy V i.val := by
+      apply keep i.val live
+      by_cases inside : i.val ∈ s
+      · exact .inr (hits i.val inside i.property.1)
+      · exact .inl inside
+    rcases hit with signalHit | ⟨k,w,edge,yes⟩
+    · exact (i.property.2.2 signalHit).elim
+    · exact ⟨((family i.val).tag,k),w,⟨rfl,edge⟩,yes⟩
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 
 theorem seven_population_of_light_key
@@ -196,6 +236,7 @@ theorem seven_population_of_light_key
   unfold FitsRow at fits
   exact (not_lt_of_ge fits) (core.2 k w edge)
 
+#print axioms seven_core_budget_iff
 #print axioms seven_population_of_light_key
 #print axioms seven_remove_key
 #print axioms seven_core_exists
