@@ -173,3 +173,18 @@ physical offer state with `FieldsAt state p` emits some
 needs existence. Establishing `FieldsAt` at each reached first read,
 and relating the recovered index to the priced ordinal rank, remain
 the physical gaps.
+
+For the priced A5 tape, a stronger existing proof is present inside
+`Entry.catalogue_reads_root`. Its `Entry` supplies the decoded
+request fields, `Preserved` transfers them to a root hit, and
+`root_limbs` identifies the two physical child records. Before
+applying `congrArg h`, `OfferWire.lower_at` gives the exact query
+equality with the key `Orders.pack (rootPair H j)`. Export that
+pre-hash equality as a separate lemma. `RootHit.partner` supplies
+the tagged record pointer and its saved cursor; `tagged_mem`
+therefore supplies the rank `j` and the cursor link. Every retained
+offer whose frame is preserved from the same `Entry` then has a
+`completedOfferPacket` witness. This reaches packet *existence* for
+that tape without assuming a `FieldsAt` predicate separately. It
+still does not show which abstract priced order position the key
+occupies, or cover builder/refused and other stage reads.

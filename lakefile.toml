@@ -36904,6 +36904,7 @@ globs = [
   "SignLogCapMomentPaidTimedPrefix2752",
   "SignLogCapMomentPendingRecordBudgets2752",
   "SignLogCapMomentPrefix2752",
+  "SignLogCapMomentPricedOfferPacket2752",
   "SignLogCapMomentReach2752",
   "SignLogCapMomentReachedStops2752",
   "SignLogCapMomentReplay2752",
