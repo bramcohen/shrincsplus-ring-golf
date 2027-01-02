@@ -1,9 +1,31 @@
-import Uniform2754ChainWarmProofTraceStream32Q15S4
+import Uniform2754ChainWarmProofTraceStream32Q15S2
 import Uniform2754ChainWarmProofTraceStreamDebt
 namespace WarmCore.Intake.Light.Stream.Stream32Q15
+set_option exponentiation.threshold 65536
 set_option maxHeartbeats 40000000
 set_option maxRecDepth 35000
-set_option exponentiation.threshold 65536
+section
+section
+def cached3Grid : Proposal.Grid := eval% Proposal.stageGrid 32 15 1 2690730259613383279218683 3 cached2Grid
+private def c3 := Proposal.retrieve cached3Grid
+def w4 := nextW s 3 w3 c3
+private def k3 : List Nat := eval% b90List "$X[5&C{kTWguv;hV*uxFgkXv<~6u(lz*8R%'VDP{*FAU#77w.F~XKk/3&jiGCn8y%P,|pcj6nk~CC{XH7Z$]N@]quOa].Ov0k~,98awUY:fT{K3M,:b5H0j~$`}$(pe4e,bDxVXIuy5|~6Bhqnc|svIY[OA^R^P~$[#P;BW6`L{}0&OcY~,BPshJ`q*dd|Y1{~@.(}Xd}bNM:;/~~~~~~"
+private def l3 : List Nat := eval% b90List "+_UJhx}r?<Q2A=~+R{_e>gAOYQ'DC~*D&2*=un/F#N(M~+@e^thOSmGaH=B~(aS+ar@yCB2bY2~(%D&`Z)?hr3uyq~%z3{fn#SU]{nS:~$OInS7q@U.:;x{~;LR5Tw:Y]a$Po~%koO>[DO2:St~~~~~~"
+private def z4 : List Nat := eval% b90List "$&**}0id3Hw)IRFo(S~<6o[tB}M^J/`8;y[/~$J_(^K3s.oCKv3Cg_~)u2Hk4TtSq8[=th3~vG:'c1p+0eUtwYw~.]O/WAC9I/#DeI)~$$z<9,wH7:t1JpE~*4#,DkKv9PG*{L~Q)|8pki'G9{3I~VoX4W^F;Z=RE~Q:$<RLY]>51~%E1{2A61)x~*xHdF)VU~6%d,=4~<x/E~3s"
+def d4 := nextD s 3 w3 c3 d3 k3 l3 z4
+theorem h4 : Saved s 4 w4 d4 := mkH s 3 w3 c3 d3 k3 l3 z4 h3
+end
+
+def cached4Grid : Proposal.Grid := eval% Proposal.stageGrid 32 15 1 2690730259613383279218683 4 cached3Grid
+private def c4 := Proposal.retrieve cached4Grid
+def w5 := nextW s 4 w4 c4
+private def k4 : List Nat := eval% b90List "0<CTjA$`iqIiNU4(uhR&0`K~$]rfZiHaY_HE{T1.,i9Ubvu~'S{PMIoC(PKt1Fs7^`r>x$~%_1''1rus*g%qs76Qby`W~hmAw8XmsV{/WZ<>{y3t~/zk.cVz.?dM<y;N[Cn~$JX;oldfdQQeSqW|*~.wn;`.6cNU&N6Gc~J+0{y*h>($Y*R~~~~~~~"
+private def l4 : List Nat := eval% b90List "+P|pp+JV,r.z*0~+T4g(f.A=X/M.q~,]`Z4^@_Dlp{;]~)]m,]IO1w2QTsF~'{dPWUMy7;y<N:~&#H9xwEbn+0Dvj~$gm'@j^V^e)I_l~/1&HZ00Ver>nE~(L&2C($8o&+k~:+^`#X3PFz~~~~~~"
+private def z5 : List Nat := eval% b90List ":&l'Cs>mf32hmxjf~'j#IX]5/d^+I?lQ'~8mmD?9[1jXMVR9o~kgX7}:o{_9)dFo~0&fQB1Ujew16lN~&v@33l4WONWGVw~$oD{[O+pP),'oa~/]VuG$WZV#Fbl~*?MRf<On+O{'~'Ej4}mLxCbe~&tE(G+_Wz4~60qK))Q5~a^,QEY~$T[%f~%00~&"
+def d5 := nextD s 4 w4 c4 d4 k4 l4 z5
+theorem h5 : Saved s 5 w5 d5 := mkH s 4 w4 c4 d4 k4 l4 z5 h4
+end
+
 def cached5Grid : Proposal.Grid := eval% Proposal.stageGrid 32 15 1 2690730259613383279218683 5 cached4Grid
 private def c5 := Proposal.retrieve cached5Grid
 def w6 := nextW s 5 w5 c5

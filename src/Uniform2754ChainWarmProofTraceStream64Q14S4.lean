@@ -1,14 +1,1 @@
-import Uniform2754ChainWarmProofTraceStream64Q14S3
-import Uniform2754ChainWarmProofTraceStreamDebt
-namespace WarmCore.Intake.Light.Stream.Stream64Q14
-set_option maxHeartbeats 40000000
-set_option maxRecDepth 35000
-set_option exponentiation.threshold 65536
-def cached4Grid : Proposal.Grid := eval% Proposal.stageGrid 64 14 1 62889912767650867644102414 4 cached3Grid
-private def c4 := Proposal.retrieve cached4Grid
-def w5 := nextW s 4 w4 c4
-private def k4 : List Nat := eval% b90List "%H}W6_`R]tB^2_sp5emfwcY~?w3:Tpbyo/j2*D]Y(m_=^@~ph&LlRna$wH%vIfMXx'em~M?m#nSp]53Id8k3#MGIb~.x)]K|]Fc+|r@>r?il*~$hZAGa11Pq3lEqD'R'~4wIg_m5fXJIDHQ6]~$7|tjuF'e[KuS4P~~~~~~~"
-private def l4 : List Nat := eval% b90List "%&,w9p^&YKl<o^$~%BkhEOR<EeH?$$3~%7i]fjDKokB*_jj~$6rZu``@cu)Hs&r~z*ZH{TB}sc:{_s~T|fM'Y+AG/TVJr~+kiw.SgD/DLPqY~,p3T,'KL^z1;U~TdQDILO5Rc6~$vfB`]wi7;~~~~~"
-private def z5 : List Nat := eval% b90List "%'.)L*f5BNVF;(JR~L#ejBq6/e<,'yrV~'$c9;{Wt{yC^eIP~$<4W1L;0UjxS0W]~z]eN=]L6]EZOxU~U'w32>kFBW;RkP~+lC0I3I@ypE[y@~,sO(@2s/w}:ju~b<^8wP0n;tk~Ak'En*V49E~>++2lJ>t>~$,#mTsbM~%j>k9=~'8Lb~%z"
-def d5 := nextD s 4 w4 c4 d4 k4 l4 z5
-theorem h5 : Saved s 5 w5 d5 := mkH s 4 w4 c4 d4 k4 l4 z5 h4
+import Uniform2754ChainWarmProofTraceStream64Q14S5
