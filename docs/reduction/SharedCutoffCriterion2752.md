@@ -552,6 +552,36 @@ with enough enlarged output. The combined construction retains the
 actual node-to-site association and may reuse `Cover` without
 changing its statements.
 
+A minimal implementation should add a **companion certificate** to
+each concrete `UpperModel.Kit.build`, leaving `Fits` and its existing
+`Tracked` field intact. For a built tree `M` at charged depth `n`, the
+companion carries a predicate `squareBad : (Fin M.T → Ans) → Prop`
+and the stronger cover
+
+```lean
+∀ {T : ℕ} (e : Fin M.T ↪ Fin T),
+  Cover k T n (fun ω => M.oldShort (ω ∘ e) ∨ squareBad (ω ∘ e))
+```
+
+It also records the deterministic implication that, when a join's
+children evaluate successfully and `squareBad` is absent, the full
+old square has at least that join's old output capacity. At `single`
+and `double`, `squareBad` is false and `Cover.empty` applies. At
+`square`, its children are `full` kits with false square-failure
+predicates, and successful children plus `n ≤ c*c` make the
+modulus-one old square sufficient; its predicate remains false.
+`upgrade` changes
+the shape bound but keeps the same built tree, so it transports the
+companion unchanged. At `charged`/`fixedStep`, the local old-square
+clause uses the new `joinNode_fixed_short_of_old_square`, the local
+`oldShort` clause uses `joinNode_fixed_short`, and recursive clauses
+use child companions. All local clauses point to the same
+`joinNodeFixedSite`; `Cover.node` combines them without adding a
+second fixed site. This induction follows the actual `htZero`,
+`htOne` (including its ragged right branch), and `htTwo` expressions,
+which is necessary because `Kit.build` is opaque as a structure
+field.
+
 On the complement of `SquareBad`, root goodness first gives
 successful evaluation at every installed node. The absence of the
 local charged clause then gives at least `oldCap_j` discoveries in
