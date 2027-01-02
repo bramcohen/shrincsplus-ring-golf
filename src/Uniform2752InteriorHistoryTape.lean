@@ -4,6 +4,7 @@ import Mathlib
 
 open scoped Classical
 set_option autoImplicit false
+set_option maxRecDepth 8000
 
 /-! Independent turn intervals. Restrict a uniform tape along an
 injection, discard its unused bits, and split the selected bits
@@ -19,7 +20,7 @@ theorem avg_transport (e : X ≃ Y) (g : Y → ℚ) :
     avg (fun x => g (e x)) = avg g := by
   simpa only [Equiv.apply_symm_apply] using avg_equiv e (fun x => g (e x))
 
-theorem avg_restrict {V : Type} [Fintype V] [Nonempty V]
+private theorem avg_restrict_with [eqX : DecidableEq X] [eqY : DecidableEq Y] {V : Type} [Fintype V] [Nonempty V]
     (f : X → Y) (inj : Function.Injective f) (g : (X → V) → ℚ) :
     avg (fun b : Y → V => g (fun x => b (f x))) = avg g := by
   let P := fun y => y ∈ Set.range f
@@ -30,12 +31,24 @@ theorem avg_restrict {V : Type} [Fintype V] [Nonempty V]
     (e.symm.arrowCongr (Equiv.refl V)).trans (Equiv.sumArrowEquivProdArrow _ _ _)
   exact (avg_transport splitTape (fun z => g z.1)).trans (avg_fst g)
 
+theorem avg_restrict {V : Type} [Fintype V] [Nonempty V]
+    (f : X → Y) (inj : Function.Injective f) (g : (X → V) → ℚ) :
+    avg (fun b : Y → V => g (fun x => b (f x))) = avg g :=
+  avg_restrict_with (X := X) (Y := Y)
+    (eqX := fun a b => Classical.propDecidable (a = b))
+    (eqY := fun a b => Classical.propDecidable (a = b)) f inj g
+
 variable {I : Type} [Fintype I] {B : I → Type} [∀ i, Fintype (B i)]
 
-theorem avg_factors (w : ∀ i, B i → ℚ) :
+private theorem avg_factors_with [eqI : DecidableEq I] (w : ∀ i, B i → ℚ) :
     avg (fun x : ∀ i, B i => ∏ i, w i (x i)) = ∏ i, avg (w i) := by
   unfold avg
-  rw [← Fintype.prod_sum,Fintype.card_pi,Nat.cast_prod,prod_div_distrib]
+  rw [← Fintype.prod_sum (κ := B) w, Fintype.card_pi (α := B),
+    Nat.cast_prod, prod_div_distrib]
+
+theorem avg_factors (w : ∀ i, B i → ℚ) :
+    avg (fun x : ∀ i, B i => ∏ i, w i (x i)) = ∏ i, avg (w i) :=
+  avg_factors_with (I := I) (eqI := fun a b => Classical.propDecidable (a = b)) w
 
 def wordsEquiv (n : I → ℕ) : ((Σ i, Fin (n i)) → Bool) ≃ (∀ i, Bits (n i)) where
   toFun b i j := b ⟨i,j⟩
@@ -43,16 +56,22 @@ def wordsEquiv (n : I → ℕ) : ((Σ i, Fin (n i)) → Bool) ≃ (∀ i, Bits (
   left_inv _ := rfl
   right_inv _ := rfl
 
-theorem avg_intervals (n : I → ℕ) (site : (Σ i, Fin (n i)) → Y)
+private theorem avg_intervals_with [eqY : DecidableEq Y] (n : I → ℕ) (site : (Σ i, Fin (n i)) → Y)
     (inj : Function.Injective site) (w : ∀ i, Bits (n i) → ℚ) :
     avg (fun b : Y → Bool => ∏ i, w i (fun j => b (site ⟨i,j⟩))) = ∏ i, avg (w i) := by
   let g := fun x : ∀ i, Bits (n i) => ∏ i, w i (x i)
-  exact (avg_restrict site inj (fun b => g (wordsEquiv n b))).trans
+  exact (avg_restrict_with site inj (fun b => g (wordsEquiv n b))).trans
     ((avg_transport (wordsEquiv n) g).trans (avg_factors w))
+
+theorem avg_intervals (n : I → ℕ) (site : (Σ i, Fin (n i)) → Y)
+    (inj : Function.Injective site) (w : ∀ i, Bits (n i) → ℚ) :
+    avg (fun b : Y → Bool => ∏ i, w i (fun j => b (site ⟨i,j⟩))) = ∏ i, avg (w i) :=
+  avg_intervals_with (Y := Y) (eqY := fun a b => Classical.propDecidable (a = b))
+    n site inj w
 
 theorem avg_prescribed {n : ℕ} (b : Bits n) :
     avg (fun w => if w = b then (1 : ℚ) else 0) = 1 / 2^n := by
-  simp [avg,bitCount]
+  simp [avg]
 
 theorem avg_endpoint (x n y : ℕ) :
     avg (fun w => if endpoint x n w = y then (1 : ℚ) else 0) =
@@ -107,7 +126,7 @@ theorem factors (w : ∀ i, Bits (D.len i) → ℚ) :
   let e : (Λ → Bits T) ≃ (Λ × Fin T → Bool) :=
     ⟨Function.uncurry, Function.curry, fun _ => rfl, fun _ => rfl⟩
   exact (avg_transport e (fun b => ∏ i, w i (fun j => b (D.slot ⟨i,j⟩)))).trans
-    (avg_intervals D.len D.slot D.injective w)
+    (avg_intervals_with D.len D.slot D.injective w)
 
 #print axioms injective
 #print axioms factors
@@ -139,12 +158,12 @@ theorem vector_law (label : ∀ i, T i → Fin q) (inj : ∀ i, Function.Injecti
   let f := fun (i : Fin 11) (u : Fin q → Digit i) => g i (fun x => u (label i x))
   have per (a : Fin q → Vector11) : avg (fun r : Vector11 =>
       ∏ i, test i (r i) (fun x => a (label i x) i)) = ∏ i, f i (byBlock q a i) :=
-    avg_factors (B := Digit) (fun i t => test i t (fun x => a (label i x) i))
+    avg_factors_with (B := Digit) (fun i t => test i t (fun x => a (label i x) i))
   simp_rw [per]
-  refine (avg_transport (byBlock q) (fun z => ∏ i, f i (z i))).trans ((avg_factors f).trans ?_)
+  refine (avg_transport (byBlock q) (fun z => ∏ i, f i (z i))).trans ((avg_factors_with (B := fun i => Fin q → Digit i) f).trans ?_)
   refine prod_congr rfl fun i _ => ?_
   haveI : Nonempty (Digit i) := ⟨⟨0,(Paths.limits i.val).1⟩⟩
-  exact avg_restrict (label i) (inj i) (g i)
+  exact avg_restrict_with (label i) (inj i) (g i)
 
 #print axioms vector_law
 end

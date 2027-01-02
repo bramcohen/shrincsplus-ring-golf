@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignGateCode
 
 /-! The signer's scan reads the counter from x25, overwrites the two
@@ -26,9 +25,9 @@ structure Ready (entry : MachineState) (h : Hash) (i : Nat) (s : MachineState) :
   limit : s.getReg .x26 = 2^25
 
 def copied (s : MachineState) := execInstrBr s (.ADDI .x18 .x25 0)
-abbrev prepare.res : Result :=
-  let e0 := (bA (eR .x8) (eR .x18))
-  ⟨⟨{ RegFile.init with r5 := (eC 0), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [(⟨none, 0x1010#64⟩, (bR (bL (bA (eR .x9) (.bin .sltu e0 (eR .x8))) (eC 36)) (eC 36))), (⟨none, 0x1008#64⟩, e0)], []⟩, (eC 0x1268), .ecall, 11, 11⟩
+abbrev prepare.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.reg .x18))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1010#64⟩, (.bin .srl (.bin .sll (.bin .add (.reg .x9) (.bin .sltu e0 (.reg .x8))) (.c 36#64)) (.c 36#64))), (⟨none, 0x1008#64⟩, e0)], []⟩, (.c 0x1268#64), .ecall, 11, 11⟩
 theorem prepare : (symRun {} scanCode 0x123c 12) = some prepare.res := by rfl
 def atHash (s : MachineState) := prepare.res.toState (copied s)
 def reply (s : MachineState) (a : BitVec 256) := writeHash (atHash s) a

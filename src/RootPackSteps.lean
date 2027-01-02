@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import RootPackWords
 
 /-! A relocatable RV64 public-key packer, following the word order and
@@ -39,45 +38,45 @@ set_option maxHeartbeats 1800000
 set_option maxRecDepth 8000
 
 def part (i n : Nat) := (code.drop i).take n
-abbrev sumBlock.res : Result :=
-  let e0 := (.ld (eR .x12))
-  let e1 := (bA (eR .x12) (eC 16))
-  let e2 := (.ld e1)
-  let e3 := (bA e0 e2)
-  let e4 := (.bin .sltu e3 e2)
-  let e5 := (bA (eR .x12) (eC 8))
-  let e6 := (.ld e5)
-  let e7 := (bA (eR .x12) (eC 24))
-  let e8 := (.ld e7)
-  let e9 := (bA e6 e8)
-  let e10 := (bA e9 e4)
-  let e11 := (.bin .sltu e10 e4)
-  ⟨⟨{ RegFile.init with r6 := e4, r7 := e11, r13 := e3, r14 := e10, r15 := (bA (.bin .sltu e9 e8) e11), r16 := e2, r17 := e8 }, [], [.valid (mA .x12 24) 8, .valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 11⟩
+abbrev sumBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x12))
+  let e1 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .add e0 e2)
+  let e4 : E := (.bin .sltu e3 e2)
+  let e5 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e6 : E := (.ld e5)
+  let e7 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e8 : E := (.ld e7)
+  let e9 : E := (.bin .add e6 e8)
+  let e10 : E := (.bin .add e9 e4)
+  let e11 : E := (.bin .sltu e10 e4)
+  ⟨⟨{ RegFile.init with r6 := e4, r7 := e11, r13 := e3, r14 := e10, r15 := (.bin .add (.bin .sltu e9 e8) e11), r16 := e2, r17 := e8 }, [], [.valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 11⟩
 theorem sumBlock : (symRun ⟨true⟩ (part 0 11) 4096#64 12) = some sumBlock.res := by rfl
-abbrev mulBlock.res : Result :=
-  let e0 := (bM (eR .x14) (eR .x21))
-  let e1 := (.bin .mulhu (eR .x13) (eR .x21))
-  let e2 := (bA e0 e1)
-  let e3 := (.bin .sltu e2 e1)
-  let e4 := (.bin .mulhu (eR .x14) (eR .x21))
-  ⟨⟨{ RegFile.init with r6 := e3, r7 := e4, r13 := (bM (eR .x13) (eR .x21)), r14 := e2, r15 := (bA (bA (bM (eR .x15) (eR .x21)) e4) e3) }, [], []⟩, (eC 0x1024), .endOfCode, 9, 24⟩
+abbrev mulBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x14) (.reg .x21))
+  let e1 : E := (.bin .mulhu (.reg .x13) (.reg .x21))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 e1)
+  let e4 : E := (.bin .mulhu (.reg .x14) (.reg .x21))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := e4, r13 := (.bin .mul (.reg .x13) (.reg .x21)), r14 := e2, r15 := (.bin .add (.bin .add (.bin .mul (.reg .x15) (.reg .x21)) e4) e3) }, [], []⟩, (.c 0x1024#64), .endOfCode, 9, 24⟩
 theorem mulBlock : (symRun ⟨true⟩ (part 11 9) 4096#64 10) = some mulBlock.res := by rfl
-abbrev carryBlock.res : Result :=
-  let e0 := (bA (eR .x13) (eR .x15))
-  let e1 := (.bin .sltu e0 (eR .x15))
-  let e2 := (bA (eR .x14) e1)
-  let e3 := (.bin .sltu e2 e1)
-  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (bA e0 e3), r14 := e2 }, [], []⟩, (eC 0x1014), .endOfCode, 5, 5⟩
+abbrev carryBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.reg .x15))
+  let e1 : E := (.bin .sltu e0 (.reg .x15))
+  let e2 : E := (.bin .add (.reg .x14) e1)
+  let e3 : E := (.bin .sltu e2 e1)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e3, r13 := (.bin .add e0 e3), r14 := e2 }, [], []⟩, (.c 0x1014#64), .endOfCode, 5, 5⟩
 theorem carryBlock : (symRun ⟨true⟩ (part 20 5) 4096#64 6) = some carryBlock.res := by rfl
-abbrev storeBlock.res : Result :=
-  let e0 := (bN (eR .x13) (eR .x14))
-  let e1 := (bA e0 (eC 1))
-  let e2 := (.bin .sltu e1 (eC 1))
-  let e3 := (bA e2 (eR .x20))
-  let e4 := (bA (eR .x13) e3)
-  let e5 := (.bin .sltu e4 e3)
-  let e6 := (bA (eR .x14) e5)
-  ⟨⟨{ RegFile.init with r6 := e5, r13 := e4, r14 := e6 }, [((mA .x12 8), e6), ((mA .x12 0), e4)], [.valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1024), .endOfCode, 9, 9⟩
+abbrev storeBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .and (.reg .x13) (.reg .x14))
+  let e1 : E := (.bin .add e0 (.c 1#64))
+  let e2 : E := (.bin .sltu e1 (.c 1#64))
+  let e3 : E := (.bin .add e2 (.reg .x20))
+  let e4 : E := (.bin .add (.reg .x13) e3)
+  let e5 : E := (.bin .sltu e4 e3)
+  let e6 : E := (.bin .add (.reg .x14) e5)
+  ⟨⟨{ RegFile.init with r6 := e5, r13 := e4, r14 := e6 }, [(⟨(some (.reg .x12)), 8#64⟩, e6), (⟨(some (.reg .x12)), 0#64⟩, e4)], [.valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1024#64), .endOfCode, 9, 9⟩
 theorem storeBlock : (symRun ⟨true⟩ (part 25 9) 4096#64 10) = some storeBlock.res := by rfl
 
 variable {im : Image} {base : Word}

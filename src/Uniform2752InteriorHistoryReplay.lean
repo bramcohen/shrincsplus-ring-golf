@@ -70,7 +70,11 @@ theorem forced {y : ι} {f : ι → Λ} (l : Λ) (one : cost y = 1)
     (unit : ∀ x, agrees S rank y f (label x) → need x y ≤ 1) :
     ∃ w, Budget S rank cost label need y f w := by
   refine ⟨fun a => if a = l then 1 else 0,?_,Or.inl ⟨l,?_,?_⟩,?_⟩
-  · intro a; split <;> norm_num
+  · intro a
+    change (0 : ℚ) ≤ if a = l then 1 else 0
+    split
+    · exact zero_le_one
+    · exact le_rfl
   · simp [one]
   · intro a ha; exact if_neg ha
   · intro x hx; simpa [same x hx] using unit x hx
@@ -104,8 +108,9 @@ theorem latest_agrees (pre : agrees S rank y f g) (l : Λ) :
     simp only [past,mem_filter]
     exact ⟨fun ⟨hx,lt,e⟩ => ⟨hx,lt,(pre x hx lt).symm.trans e⟩,
       fun ⟨hx,lt,e⟩ => ⟨hx,lt,(pre x hx lt).trans e⟩⟩
-  unfold latest
-  rw [eq]
+  exact congrArg (fun t : Finset ι =>
+    if h : t.Nonempty then some (Classical.choose (exists_max_image t rank h))
+    else none) eq
 
 theorem latest_spec {l : Λ} {x : ι} (h : latest S rank y f l = some x) :
     x ∈ S ∧ rank x < rank y ∧ f x = l ∧

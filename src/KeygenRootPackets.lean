@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import Alias29PkQueries
 import Alias29StartBase
 import Keygen2752
@@ -56,21 +55,21 @@ def code : List (BitVec 32) := [
   0x04050613,  -- addi x12, x10, 64
   0x00000073]  -- HASH repeat 1
 
-abbrev init.res : Result :=
-  let e0 := (.bin .remu (eR .x13) (eC 5))
-  let e1 := (.bin .remu (eR .x16) (eC 5))
-  let e2 := (bA e0 e1)
-  let e3 := (bL e2 (eC 1))
-  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eC 0x80003200), r7 := e3, r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1010), r20 := (.bin .remu (bA (bA (bR (eR .x12) (eC 19)) (bR (eR .x15) (eC 19))) e3) (eC 5)), r21 := (eC 5) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eR .x16)), (⟨none, 0x1020#64⟩, (eR .x15)), (⟨none, 0x1018#64⟩, (eR .x13)), (⟨none, 0x1010#64⟩, (eR .x12)), (⟨none, 0x1008#64⟩, (eC 0)), (⟨none, 0x1000#64⟩, (eC 0x80003200))], []⟩, (eC 0x1064), .fuel, 25, 34⟩
+abbrev init.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .remu (.reg .x13) (.c 5#64))
+  let e1 : E := (.bin .remu (.reg .x16) (.c 5#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sll e2 (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x80003200#64), r7 := e3, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1010#64), r20 := (.bin .remu (.bin .add (.bin .add (.bin .srl (.reg .x12) (.c 19#64)) (.bin .srl (.reg .x15) (.c 19#64))) e3) (.c 5#64)), r21 := (.c 5#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x16)), (⟨none, 0x1020#64⟩, (.reg .x15)), (⟨none, 0x1018#64⟩, (.reg .x13)), (⟨none, 0x1010#64⟩, (.reg .x12)), (⟨none, 0x1008#64⟩, (.c 0#64)), (⟨none, 0x1000#64⟩, (.c 0x80003200#64))], []⟩, (.c 0x1064#64), .fuel, 25, 34⟩
 theorem init : (symRun {} (code.take 25) 4096#64 25) = some init.res := by rfl
-abbrev next0.res : Result :=
-  let e0 := (bA (eR .x6) (eC 0x800))
-  ⟨⟨{ RegFile.init with r6 := e0 }, [((mA .x10 0), e0)], [.valid (mA .x10 0) 8]⟩, (eC 0x100c), .fuel, 3, 3⟩
+abbrev next0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 0x800#64))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [(⟨(some (.reg .x10)), 0#64⟩, e0)], [.valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x100c#64), .fuel, 3, 3⟩
 theorem next0 : (symRun {} ((code.drop 26).take 3) 4096#64 3) = some next0.res := by rfl
-abbrev next1.res : Result :=
-  let e0 := (bL (eR .x10) (eC 21))
-  let e1 := (bA (eR .x6) e0)
-  ⟨⟨{ RegFile.init with r6 := e1, r7 := e0, r12 := (bA (eR .x10) (eC 64)) }, [((mA .x10 0), e1)], [.valid (mA .x10 0) 8]⟩, (eC 0x1010), .fuel, 4, 4⟩
+abbrev next1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x10) (.c 21#64))
+  let e1 : E := (.bin .add (.reg .x6) e0)
+  ⟨⟨{ RegFile.init with r6 := e1, r7 := e0, r12 := (.bin .add (.reg .x10) (.c 64#64)) }, [(⟨(some (.reg .x10)), 0#64⟩, e1)], [.valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1010#64), .fuel, 4, 4⟩
 theorem next1 : (symRun {} ((code.drop 30).take 4) 4096#64 4) = some next1.res := by rfl
 
 abbrev Pair := Node × Node

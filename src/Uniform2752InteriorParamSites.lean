@@ -110,7 +110,7 @@ theorem noArrival (start : site k x t = site k r t) {s : ℕ}
   obtain ⟨b,i,j,hi',hj,hx,hr⟩ := translated start (s-t)
   rw [Nat.add_sub_of_le lo] at hx hr
   have cap : 2^(s-t) ≤ (1024 : ℕ) :=
-    Nat.pow_le_pow_right (by decide : 0 < 2) (Nat.sub_le_iff_le_add.mpr (by rw [Nat.add_comm]; exact hi))
+    Nat.pow_le_pow_right (by decide : 0 < 2) (show s - t ≤ 10 by omega)
   intro arrive
   have eq := arrive.1
   unfold arrivalSite at eq

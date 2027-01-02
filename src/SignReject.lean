@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignGatePaid
 
 /-! Return from coordinates and the shared rejection path in the signer.
@@ -64,8 +63,8 @@ theorem advanceMarked_steps (pc : s.pc = 0x137c) (ix : s.getReg .x25 = BitVec.of
     split <;> rfl
   exact .step plus rfl (.step op step (.refl _))
 
-abbrev restore.res : Result :=
-  ⟨⟨{ RegFile.init with r28 := (eC 0xa48800), r29 := (eC 0xd4ce200), r30 := (eC 0xae9c000) }, [], []⟩, (eC 0x1368), .jump, 6, 6⟩
+abbrev restore.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r28 := (.c 0xa48800#64), r29 := (.c 0xd4ce200#64), r30 := (.c 0xae9c000#64) }, [], []⟩, (.c 0x1368#64), .jump, 6, 6⟩
 theorem restore : (symRun {} restoreCode 0x1220 6) = some restore.res := by rfl
 
 def restored (s : MachineState) := restore.res.toState s

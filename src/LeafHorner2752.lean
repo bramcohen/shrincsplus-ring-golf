@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import LeafPolyCall2752
 
 /-! Reverse traversal of the coefficient words in both HT3 images. -/
@@ -22,9 +21,9 @@ def polyPC (sign : Bool) := chain sign + 36
 variable {sign : Bool} {site : Site} {s t : MachineState} {i : Nat}
 
 private def readCode := ((chainCode false).drop 9).take 4
-abbrev readPart.res : Result :=
-  let e0 := (bA (eR .x30) (eC 0xffffffffffffffe8))
-  ⟨⟨{ RegFile.init with r16 := (.ld e0), r17 := (.ld (bA (eR .x30) (eC 0xfffffffffffffff0))), r18 := (.ld (bA (eR .x30) (eC 0xfffffffffffffff8))), r30 := e0 }, [], [.valid (mA .x30 0xfffffffffffffff8) 8, .valid (mA .x30 0xfffffffffffffff0) 8, .valid (mA .x30 0xffffffffffffffe8) 8]⟩, (eC 0x1010), .fuel, 4, 4⟩
+abbrev readPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x30) (.c 0xffffffffffffffe8#64))
+  ⟨⟨{ RegFile.init with r16 := (.ld e0), r17 := (.ld (.bin .add (.reg .x30) (.c 0xfffffffffffffff0#64))), r18 := (.ld (.bin .add (.reg .x30) (.c 0xfffffffffffffff8#64))), r30 := e0 }, [], [.valid ⟨(some (.reg .x30)), 0xfffffffffffffff8#64⟩ 8, .valid ⟨(some (.reg .x30)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x30)), 0xffffffffffffffe8#64⟩ 8]⟩, (.c 0x1010#64), .fuel, 4, 4⟩
 theorem readPart : (symRun {} readCode 0x1000 4) = some readPart.res := by rfl
 
 namespace Site

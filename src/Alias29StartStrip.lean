@@ -6,7 +6,6 @@ namespace Alias29.Images.Startup
 open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
 def callerClob : List Reg :=
@@ -27,7 +26,7 @@ abbrev PC_SG_strip := 17356#64
 def CODE_SG_strip := window Hot.packed 3315 7
 theorem codeAt_SG_strip : CodeAt Sign.image PC_SG_strip CODE_SG_strip :=
   codeWindow Sign.image PC_SG_strip Hot.packed 3322 3315 7
-    (by simp only [Sign.image, Sign.code, Hot.packed]) rfl (by decide) (by decide)
+    Hot.hotWords rfl (by decide) (by decide)
 /-- A node without its 19 low bits, in two registers. -/
 theorem shr19 {nd : Node} : nodeLo0 nd >>> 19 ||| nodeLo1 nd <<< 45 = BitVec.ofNat 64 (nd.toNat / 2 ^ 19) ∧
     nodeLo1 nd >>> 19 = BitVec.ofNat 64 (nd.toNat / 2 ^ 19 / 2 ^ 64) := by
@@ -41,11 +40,11 @@ theorem shr19 {nd : Node} : nodeLo0 nd >>> 19 ||| nodeLo1 nd <<< 45 = BitVec.ofN
     omega
   · rw [BitVec.toNat_ushiftRight, e1, Nat.shiftRight_eq_div_pow, BitVec.toNat_ofNat]; omega
 
-abbrev stripIn.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (zC 0x43dc), r5 := (zC 5), r12 := (zU (zR .x12) (zC 5)), r17 := (zR .x1) }, [], []⟩, (zC 0x2644), .jump, 4, 7⟩
+abbrev stripIn.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x43dc#64), r5 := (.c 5#64), r12 := (.bin .mul (.reg .x12) (.c 5#64)), r17 := (.reg .x1) }, [], []⟩, (.c 0x2644#64), .jump, 4, 7⟩
 theorem stripIn : (symRun {} ((CODE_SG_strip.drop 0).take 4) (PC_SG_strip + BitVec.ofNat 64 (4*0)) 60) = some stripIn.res := by rfl
-abbrev stripOut.res : Result :=
-  ⟨⟨{ RegFile.init with r5 := (zC 5), r12 := (.bin .divu (zR .x12) (zC 5)) }, [], []⟩, (zN (zR .x17) (zC 0xfffffffffffffffe)), .jump, 3, 6⟩
+abbrev stripOut.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 5#64), r12 := (.bin .divu (.reg .x12) (.c 5#64)) }, [], []⟩, (.bin .and (.reg .x17) (.c 0xfffffffffffffffe#64)), .jump, 3, 6⟩
 theorem stripOut : (symRun {} ((CODE_SG_strip.drop 4).take 3) (PC_SG_strip + BitVec.ofNat 64 (4*4)) 60) = some stripOut.res := by rfl
 
 /-- The wrapper keeps the caller's return address in x17 across divmod. -/

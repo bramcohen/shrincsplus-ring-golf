@@ -34,6 +34,7 @@ theorem combine_digit {B : ℕ} (pos : 0 < B) (x y z : ℕ)
     (small : ∀ i, m.combine (digit B x i) (digit B y i) (digit B z i) < B) (i : ℕ) :
     digit B (m.combine x y z) i =
       m.combine (digit B x i) (digit B y i) (digit B z i) := by
+  unfold digit at small
   have q (n : ℕ) : m.combine x y z / B^n = m.combine (x/B^n) (y/B^n) (z/B^n) := by
     induction n with
     | zero => simp

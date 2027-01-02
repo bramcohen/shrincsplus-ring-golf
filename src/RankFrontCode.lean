@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import RankFrontData
 import RankProductScan
 
@@ -27,9 +26,9 @@ def setup : List (BitVec 32) := [
   0x00004a37, 0x00b00a93,             -- li x20,0x4000 and li x21,11
   0x001bfb13, 0x00ab0b13]             -- x22 = 10 + (x23 & 1)
 
-abbrev setupRun.res : Result :=
-  let e0 := (bL (eR .x23) (eC 5))
-  ⟨⟨{ RegFile.init with r6 := (.ld (bA e0 (eC 0xfeb300))), r8 := (.ld (bA e0 (eC 0xfeb308))), r9 := (.ld (bA e0 (eC 0xfeb310))), r10 := (eR .x5), r11 := (eR .x6), r12 := e0, r19 := (.ld (bA e0 (eC 0xfeb318))), r20 := (eC 0x4000), r21 := (eC 11), r22 := (bA (bN (eR .x23) (eC 1)) (eC 10)) }, [], [.valid ⟨(some e0), 0xfeb318#64⟩ 8, .valid ⟨(some e0), 0xfeb310#64⟩ 8, .valid ⟨(some e0), 0xfeb308#64⟩ 8, .valid ⟨(some e0), 0xfeb300#64⟩ 8]⟩, (eC 0x1038), .endOfCode, 14, 14⟩
+abbrev setupRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x23) (.c 5#64))
+  ⟨⟨{ RegFile.init with r6 := (.ld (.bin .add e0 (.c 0xfeb300#64))), r8 := (.ld (.bin .add e0 (.c 0xfeb308#64))), r9 := (.ld (.bin .add e0 (.c 0xfeb310#64))), r10 := (.reg .x5), r11 := (.reg .x6), r12 := e0, r19 := (.ld (.bin .add e0 (.c 0xfeb318#64))), r20 := (.c 0x4000#64), r21 := (.c 11#64), r22 := (.bin .add (.bin .and (.reg .x23) (.c 1#64)) (.c 10#64)) }, [], [.valid ⟨(some e0), 0xfeb318#64⟩ 8, .valid ⟨(some e0), 0xfeb310#64⟩ 8, .valid ⟨(some e0), 0xfeb308#64⟩ 8, .valid ⟨(some e0), 0xfeb300#64⟩ 8]⟩, (.c 0x1038#64), .endOfCode, 14, 14⟩
 theorem setupRun : (symRun {} setup 0x1000#64 15) = some setupRun.res := by rfl
 
 def wordAt (layer : Word) (j : Nat) := (layer <<< (5 : Nat)) + BitVec.ofNat 64 (start+8*j)

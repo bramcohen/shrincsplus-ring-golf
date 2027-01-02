@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import FoldRoundChain
 
 /-! §3.4. Turn the remaining count into a descending halfword cursor
@@ -15,8 +14,8 @@ set_option maxRecDepth 6000
 /-- SLLI x16,x16,1 and ADD x16,x8,x16. -/
 def init : List (BitVec 32) := [0x00181813, 0x01040833]
 
-abbrev first.res : Result :=
-  ⟨⟨{ RegFile.init with r16 := (bA (eR .x8) (bL (eR .x16) (eC 1))) }, [], []⟩, (eC 0x1008), .endOfCode, 2, 2⟩
+abbrev first.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r16 := (.bin .add (.reg .x8) (.bin .sll (.reg .x16) (.c 1#64))) }, [], []⟩, (.c 0x1008#64), .endOfCode, 2, 2⟩
 theorem first : (symRun {} init 0x1000#64 3) = some first.res := by rfl
 
 def started (s : MachineState) := first.res.st.toState s (s.pc + 8#64)

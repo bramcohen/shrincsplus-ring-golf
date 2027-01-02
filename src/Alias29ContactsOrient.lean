@@ -7,575 +7,777 @@ set_option linter.unusedSimpArgs false
 
 def orient (x : Site) (u v : Bool) (w : GuardWord) : End := ⟨x,u,v,w⟩
 
-section
-attribute [local simp] countBoth sectionCount capT capR capS freeR touches pick targetAt orient
-  End.sib End.mid End.leaf End.opp step boxCap Nat.add_assoc Nat.add_left_comm Nat.add_comm
-
 theorem t000 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 0 false false b) =
       g0 a.a a.b a.c b.a b.b b.c := by
-  simp [g0]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g0,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t001 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 0 false true b) =
       g1 a.a a.b a.c b.a b.b b.c := by
-  simp [g1]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g1,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t002 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 0 true false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t003 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 0 true true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t010 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 0 false false b) =
       g1 a.a a.b a.c b.a b.b b.c := by
-  simp [g1]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g1,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t011 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 0 false true b) =
       g0 a.a a.b a.c b.a b.b b.c := by
-  simp [g0]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g0,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t012 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 0 true false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t013 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 0 true true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t020 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 0 false false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t021 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 0 false true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t022 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 0 true false b) =
       g0 a.a a.b a.c b.a b.b b.c := by
-  simp [g0]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g0,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t023 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 0 true true b) =
       g1 a.a a.b a.c b.a b.b b.c := by
-  simp [g1]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g1,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t030 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 0 false false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t031 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 0 false true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t032 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 0 true false b) =
       g1 a.a a.b a.c b.a b.b b.c := by
-  simp [g1]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g1,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t033 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 0 true true b) =
       g0 a.a a.b a.c b.a b.b b.c := by
-  simp [g0]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g0,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t100 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1536 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t101 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1536 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t102 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1536 true false b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t103 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1536 true true b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t110 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1536 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t111 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1536 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t112 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1536 true false b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t113 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1536 true true b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t120 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1536 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t121 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1536 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t122 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1536 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t123 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1536 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t130 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1536 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t131 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1536 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t132 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1536 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t133 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1536 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t200 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1024 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t201 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1024 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t202 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1024 true false b) =
       g8 a.a a.b a.c b.a b.b b.c := by
-  simp [g8]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g8,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t203 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1024 true true b) =
       g9 a.a a.b a.c b.a b.b b.c := by
-  simp [g9]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g9,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t210 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1024 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t211 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1024 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t212 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1024 true false b) =
       g9 a.a a.b a.c b.a b.b b.c := by
-  simp [g9]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g9,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t213 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1024 true true b) =
       g8 a.a a.b a.c b.a b.b b.c := by
-  simp [g8]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g8,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t220 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1024 false false b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t221 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1024 false true b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t222 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1024 true false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t223 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1024 true true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t230 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1024 false false b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t231 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1024 false true b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t232 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1024 true false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t233 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1024 true true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t300 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 512 false false b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t301 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 512 false true b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t302 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 512 true false b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t303 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 512 true true b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t310 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 512 false false b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t311 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 512 false true b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t312 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 512 true false b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t313 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 512 true true b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t320 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 512 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t321 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 512 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t322 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 512 true false b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t323 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 512 true true b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t330 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 512 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t331 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 512 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t332 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 512 true false b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t333 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 512 true true b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t400 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1537 false false b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t401 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1537 false true b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t402 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1537 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t403 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1537 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t410 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1537 false false b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t411 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1537 false true b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t412 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1537 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t413 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1537 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t420 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1537 false false b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t421 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1537 false true b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t422 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1537 true false b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t423 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1537 true true b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t430 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1537 false false b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t431 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1537 false true b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t432 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1537 true false b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t433 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1537 true true b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t500 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1025 false false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t501 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1025 false true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t502 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1025 true false b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t503 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 1025 true true b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t510 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1025 false false b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t511 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1025 false true b) =
       g2 a.a a.b a.c b.a b.b b.c := by
-  simp [g2]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g2,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t512 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1025 true false b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t513 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 1025 true true b) =
       g10 a.a a.b a.c b.a b.b b.c := by
-  simp [g10]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g10,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t520 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1025 false false b) =
       g8 a.a a.b a.c b.a b.b b.c := by
-  simp [g8]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g8,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t521 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1025 false true b) =
       g9 a.a a.b a.c b.a b.b b.c := by
-  simp [g9]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g9,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t522 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1025 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t523 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 1025 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t530 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1025 false false b) =
       g9 a.a a.b a.c b.a b.b b.c := by
-  simp [g9]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g9,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t531 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1025 false true b) =
       g8 a.a a.b a.c b.a b.b b.c := by
-  simp [g8]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g8,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t532 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1025 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t533 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 1025 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t600 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 513 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t601 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 513 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t602 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 513 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t603 (a b : GuardWord) :
     countBoth (orient 0 false false a) (orient 513 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t610 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 513 false false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t611 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 513 false true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t612 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 513 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t613 (a b : GuardWord) :
     countBoth (orient 0 false true a) (orient 513 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t620 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 513 false false b) =
       g7 a.a a.b a.c b.a b.b b.c := by
-  simp [g7]
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g7,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t621 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 513 false true b) =
       g6 a.a a.b a.c b.a b.b b.c := by
-  simp [g6]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g6,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t622 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 513 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t623 (a b : GuardWord) :
     countBoth (orient 0 true false a) (orient 513 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t630 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 513 false false b) =
       g5 a.a a.b a.c b.a b.b b.c := by
-  simp [g5]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g5,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t631 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 513 false true b) =
       g4 a.a a.b a.c b.a b.b b.c := by
-  simp [g4]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g4,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t632 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 513 true false b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 theorem t633 (a b : GuardWord) :
     countBoth (orient 0 true true a) (orient 513 true true b) =
       g3 a.a a.b a.c b.a b.b b.c := by
-  simp [g3]; all_goals split_ifs <;> simp_all
+  simp [countBoth,sectionCount,capT,capR,capS,freeR,touches,pick,targetAt,orient,
+    End.sib,End.mid,End.leaf,End.opp,step,g3,boxCap,Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
+  all_goals split_ifs <;> simp_all [Nat.add_assoc,Nat.add_left_comm,Nat.add_comm]
 
 def directional (x : Site) (a b : GuardWord) : Nat :=
   ∑ u : Bool, ∑ v : Bool, ∑ y : Bool, ∑ z : Bool,
     rebate (countBoth (orient 0 u v a) (orient x y z b))
-
-end
 
 theorem subtotal0 (a b : GuardWord) :
     directional 0 a b = 4 * rebate (g0 a.a a.b a.c b.a b.b b.c) + 4 * rebate (g1 a.a a.b a.c b.a b.b b.c) + 8 * rebate (g2 a.a a.b a.c b.a b.b b.c) := by

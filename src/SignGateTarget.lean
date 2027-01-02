@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignGateCode
 import Alias29HotIndex
 
@@ -23,25 +22,25 @@ open DigestGate (v z combine)
 
 def lookCode := targetCode.take 5
 def lastCode := targetCode.drop 6
-abbrev look.res : Result :=
-  ⟨⟨{ RegFile.init with r13 := (bM (.bin .remu (eR .x15) (eR .x27)) (eR .x28)), r14 := (bA (bL (.bin .remu (eR .x7) (eR .x4)) (eC 2)) (eR .x3)) }, [], []⟩, (eC 0x1310), .fuel, 5, 14⟩
+abbrev look.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.bin .mul (.bin .remu (.reg .x15) (.reg .x27)) (.reg .x28)), r14 := (.bin .add (.bin .sll (.bin .remu (.reg .x7) (.reg .x4)) (.c 2#64)) (.reg .x3)) }, [], []⟩, (.c 0x1310#64), .fuel, 5, 14⟩
 theorem look : (symRun {} lookCode 0x12fc#64 5) = some look.res := by rfl
-abbrev lastPart.res : Result :=
-  let e0 := (bA (eR .x13) (eR .x14))
-  let e1 := (bR (eR .x6) (eC 18))
-  let e2 := (bN e1 (eC 127))
-  let e3 := (bA e0 e2)
-  let e4 := (bR e1 (eC 7))
-  let e5 := (bN e4 (eC 15))
-  let e6 := (bM e5 (eC 0x1380))
-  let e7 := (bA e3 e6)
-  let e8 := (bS e7 (eR .x29))
-  let e9 := (.bin .sltu e8 (eR .x31))
-  let e10 := (.bin .sltu e7 (eR .x30))
-  let e11 := (bO e9 e10)
-  let e12 := (bL e11 (eC 3))
-  let e13 := (bA e12 (eR .x2))
-  ⟨⟨{ RegFile.init with r13 := e7, r14 := e13, r15 := e10, r24 := (.ld (bA e13 (eC 0xfffffffffffffab0))) }, [], [.valid ⟨(some e13), 0xfffffffffffffab0#64⟩ 8]⟩, (eC 0x1358), .fuel, 17, 20⟩
+abbrev lastPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x13) (.reg .x14))
+  let e1 : E := (.bin .srl (.reg .x6) (.c 18#64))
+  let e2 : E := (.bin .and e1 (.c 127#64))
+  let e3 : E := (.bin .add e0 e2)
+  let e4 : E := (.bin .srl e1 (.c 7#64))
+  let e5 : E := (.bin .and e4 (.c 15#64))
+  let e6 : E := (.bin .mul e5 (.c 0x1380#64))
+  let e7 : E := (.bin .add e3 e6)
+  let e8 : E := (.bin .sub e7 (.reg .x29))
+  let e9 : E := (.bin .sltu e8 (.reg .x31))
+  let e10 : E := (.bin .sltu e7 (.reg .x30))
+  let e11 : E := (.bin .or e9 e10)
+  let e12 : E := (.bin .sll e11 (.c 3#64))
+  let e13 : E := (.bin .add e12 (.reg .x2))
+  ⟨⟨{ RegFile.init with r13 := e7, r14 := e13, r15 := e10, r24 := (.ld (.bin .add e13 (.c 0xfffffffffffffab0#64))) }, [], [.valid ⟨(some e13), 0xfffffffffffffab0#64⟩ 8]⟩, (.c 0x1358#64), .fuel, 17, 20⟩
 theorem lastPart : (symRun {} lastCode 0x1314#64 17) = some lastPart.res := by rfl
 
 private def slot (i base offset first second : Word) : Word :=

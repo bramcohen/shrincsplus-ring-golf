@@ -47,8 +47,8 @@ theorem foldKeys (xs T : Terms) (f : Term → Term) :
   induction xs generalizing T with
   | nil => rfl
   | cons x xs ih =>
-    rw [List.foldl_cons,ih,List.map_cons,List.reverse_cons,List.append_assoc]
-    <;> rfl
+    simp only [List.foldl_cons, ih, List.map_cons, List.reverse_cons, List.append_assoc,
+      List.singleton_append, Function.comp_apply]
 
 theorem leafKeys (K : Consts) (q : ℕ) (T : Terms) (ks : List ℕ) (left : ℕ)
     (ok : Below T (number ks)) :
@@ -74,7 +74,7 @@ theorem leafKeys (K : Consts) (q : ℕ) (T : Terms) (ks : List ℕ) (left : ℕ)
     <;> rfl
   unfold Below
   rw [keys]
-  refine ⟨List.nodup_append.mpr ⟨(nd.map inj).reverse,ok.1,?_⟩,?_⟩
+  refine ⟨List.nodup_append.mpr ⟨List.nodup_reverse.mpr (nd.map inj),ok.1,?_⟩,?_⟩
   · intro x hx y hy e
     exact (not_lt_of_ge (bounds x hx).1) (e.symm ▸ ok.2 y hy)
   · intro x hx

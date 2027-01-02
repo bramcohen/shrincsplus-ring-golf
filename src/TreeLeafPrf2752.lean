@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import TreeLeafSetup2752
 
 /-! The HT3 group PRF loop. Each request is one 64-byte packet.
@@ -15,9 +14,9 @@ set_option maxRecDepth 7200
 set_option maxHeartbeats 650000
 
 private def tailCode := (code.drop 34).take 4
-abbrev tailBlock.res : Result :=
-  let e0 := (bA (eR .x22) (eC 0xffffffffffffffff))
-  ⟨⟨{ RegFile.init with r12 := (bA (eR .x12) (eC 32)), r20 := (bA (eR .x20) (eR .x21)), r22 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0xff8) (eC 0x1010)), .branch, 4, 4⟩
+abbrev tailBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x22) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r12 := (.bin .add (.reg .x12) (.c 32#64)), r20 := (.bin .add (.reg .x20) (.reg .x21)), r22 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0xff8#64) (.c 0x1010#64)), .branch, 4, 4⟩
 theorem tailBlock : (symRun {} tailCode 4096#64 4) = some tailBlock.res := by rfl
 
 variable {im : Image} {p : Word} {s t : MachineState} {seed : BitVec 128} {g j n : Nat}
@@ -204,8 +203,8 @@ private theorem collect (hc : CodeAt im p code) (c : Before p s seed g j n) (hj 
 
 
 private def initCode := (code.drop 38).take 8
-abbrev initBlock.res : Result :=
-  ⟨⟨{ RegFile.init with r8 := (eC 0x5000), r17 := (eC 0), r18 := (eC 0), r19 := (eC 0x100000000), r29 := (eC 0x4000), r30 := (bA (bL (eR .x7) (eC 1)) (eC 1)) }, [], []⟩, (eC 0x1020), .fuel, 8, 8⟩
+abbrev initBlock.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r8 := (.c 0x5000#64), r17 := (.c 0#64), r18 := (.c 0#64), r19 := (.c 0x100000000#64), r29 := (.c 0x4000#64), r30 := (.bin .add (.bin .sll (.reg .x7) (.c 1#64)) (.c 1#64)) }, [], []⟩, (.c 0x1020#64), .fuel, 8, 8⟩
 theorem initBlock : (symRun {} initCode 4096#64 8) = some initBlock.res := by rfl
 
 def calls (g : Nat) := size g + 1

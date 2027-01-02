@@ -11,7 +11,7 @@ open Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Forest
 namespace Single
 variable {n c u : ℕ} {b : Fin 11} {f : Bits 4} {g : Fin n → Status}
 section
-    {m : Mask} {l : Labeling m (Fin n)}
+variable {m : Mask} {l : Labeling m (Fin n)}
 
 theorem viaBand (c : ℕ) (V : ℕ → ℚ) (x : Choices g u b.val f (role l)) :
     maskFee b c u g (picked x) * V (activeChoices (picked x)).card =
@@ -55,7 +55,7 @@ theorem bandCount {p : Pick (Fin n)} (h : weight g u b.val p ≠ 0)
 #print axioms bandCount
 end
 
-    {m : Mask} {l : Labeling m (Fin n)}
+variable {m : Mask} {l : Labeling m (Fin n)}
 
 theorem branchFactor (b : Fin 11) (c u : ℕ) (f : Bits 4) (g : Fin n → Status)
     (m : Mask) (V : ℕ → ℚ) (X : Choice → ℚ) (h : Restrict b.val g) :

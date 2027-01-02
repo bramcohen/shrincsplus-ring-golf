@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignPackInsert
 
 /-! Split one 192-bit field on the 2,752-byte signer. Count the checks
@@ -45,31 +44,31 @@ def narrowCode : List (BitVec 32) :=
 def checkWide : List (BitVec 32) := [0x0066d833, 0xfa0816e3]
 def wideCode : List (BitVec 32) := [0x00665733, 0x00f69833, 0x01076733, 0x00f61633, 0x00f65633]
 
-abbrev readField.res : Result :=
-  let e0 := (.bin .sltu (eR .x6) (eC 64))
-  ⟨⟨{ RegFile.init with r3 := (bA (eR .x3) (eC 0xffffffffffffffe8)), r11 := (.ld (eR .x3)), r12 := (.ld (bA (eR .x3) (eC 8))), r13 := (.ld (bA (eR .x3) (eC 16))), r15 := (bS (eC 0) (eR .x6)), r16 := e0 }, [], [.valid (mA .x3 16) 8, .valid (mA .x3 8) 8, .valid (mA .x3 0) 8]⟩, (.ite .eq e0 (eC 0) (eC 0x692c) (eC 0x6900)), .branch, 7, 7⟩
+abbrev readField.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x6) (.c 64#64))
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 0xffffffffffffffe8#64)), r11 := (.ld (.reg .x3)), r12 := (.ld (.bin .add (.reg .x3) (.c 8#64))), r13 := (.ld (.bin .add (.reg .x3) (.c 16#64))), r15 := (.bin .sub (.c 0#64) (.reg .x6)), r16 := e0 }, [], [.valid ⟨(some (.reg .x3)), 16#64⟩ 8, .valid ⟨(some (.reg .x3)), 8#64⟩ 8, .valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.ite .eq e0 (.c 0#64) (.c 0x692c#64) (.c 0x6900#64)), .branch, 7, 7⟩
 theorem readField : (symRun {} fetchCode 0x68e4#64 7) = some readField.res := by rfl
 abbrev testTop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x13) (.c 0#64) (.c 0x68dc#64) (.c 0x6904#64)), .branch, 1, 1⟩
 theorem testTop : (symRun {} checkTop 0x6900#64 1) = some testTop.res := by rfl
-abbrev testMid.res : Result :=
-  let e0 := (bR (eR .x12) (eR .x6))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x68dc) (eC 0x690c)), .branch, 2, 2⟩
+abbrev testMid.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x12) (.reg .x6))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x68dc#64) (.c 0x690c#64)), .branch, 2, 2⟩
 theorem testMid : (symRun {} checkMid 0x6904#64 2) = some testMid.res := by rfl
-abbrev route.res : Result :=
-  ⟨⟨{ RegFile.init with r14 := (bR (eR .x11) (eR .x6)) }, [], []⟩, (.ite .eq (eR .x6) (eC 0) (eC 0x6998) (eC 0x6914)), .branch, 2, 2⟩
+abbrev route.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r14 := (.bin .srl (.reg .x11) (.reg .x6)) }, [], []⟩, (.ite .eq (.reg .x6) (.c 0#64) (.c 0x6998#64) (.c 0x6914#64)), .branch, 2, 2⟩
 theorem route : (symRun {} routeCode 0x690c#64 2) = some route.res := by rfl
-abbrev narrow.res : Result :=
-  let e0 := (bL (eR .x12) (eR .x15))
-  ⟨⟨{ RegFile.init with r11 := (bR (bL (eR .x11) (eR .x15)) (eR .x15)), r12 := (eC 0), r14 := (bO (eR .x14) e0), r16 := e0 }, [], []⟩, (eC 0x6948), .jump, 6, 6⟩
+abbrev narrow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x12) (.reg .x15))
+  ⟨⟨{ RegFile.init with r11 := (.bin .srl (.bin .sll (.reg .x11) (.reg .x15)) (.reg .x15)), r12 := (.c 0#64), r14 := (.bin .or (.reg .x14) e0), r16 := e0 }, [], []⟩, (.c 0x6948#64), .jump, 6, 6⟩
 theorem narrow : (symRun {} narrowCode 0x6914#64 6) = some narrow.res := by rfl
-abbrev testWide.res : Result :=
-  let e0 := (bR (eR .x13) (eR .x6))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x68dc) (eC 0x6934)), .branch, 2, 2⟩
+abbrev testWide.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x13) (.reg .x6))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x68dc#64) (.c 0x6934#64)), .branch, 2, 2⟩
 theorem testWide : (symRun {} checkWide 0x692c#64 2) = some testWide.res := by rfl
-abbrev wide.res : Result :=
-  let e0 := (bL (eR .x13) (eR .x15))
-  ⟨⟨{ RegFile.init with r12 := (bR (bL (eR .x12) (eR .x15)) (eR .x15)), r14 := (bO (bR (eR .x12) (eR .x6)) e0), r16 := e0 }, [], []⟩, (eC 0x6948), .fuel, 5, 5⟩
+abbrev wide.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.reg .x15))
+  ⟨⟨{ RegFile.init with r12 := (.bin .srl (.bin .sll (.reg .x12) (.reg .x15)) (.reg .x15)), r14 := (.bin .or (.bin .srl (.reg .x12) (.reg .x6)) e0), r16 := e0 }, [], []⟩, (.c 0x6948#64), .fuel, 5, 5⟩
 theorem wide : (symRun {} wideCode 0x6934#64 5) = some wide.res := by rfl
 
 private theorem code_at : CodeAt image 0x68e4

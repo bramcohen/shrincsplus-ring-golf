@@ -4,7 +4,6 @@ import Alias29PkMath
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -54,48 +53,48 @@ private def mmA : List (BitVec 32) := mulmodC.take 16
 private def mmB : List (BitVec 32) := (mulmodC.drop 16).take 7
 private def mmC : List (BitVec 32) := (mulmodC.drop 23).take 11
 private def mmD : List (BitVec 32) := (mulmodC.drop 34).take 15
-abbrev mmSymA.res : Result :=
-  let e0 := (zU (zR .x10) (zR .x13))
-  let e1 := (zA e0 (zR .x14))
-  let e2 := (.bin .mulhu (zR .x10) (zR .x13))
-  let e3 := (zT e1 (zR .x14))
-  let e4 := (zA e2 e3)
-  let e5 := (zU (zR .x11) (zR .x13))
-  let e6 := (zA e4 e5)
-  let e7 := (zA e6 (zR .x15))
-  let e8 := (zU (zR .x12) (zR .x13))
-  let e9 := (zT e6 e5)
-  let e10 := (zT e7 (zR .x15))
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := e7, r7 := e5, r28 := (zA (zA (zA (zA (.bin .mulhu (zR .x11) (zR .x13)) e8) e9) e10) (zR .x16)), r29 := e8, r30 := e9, r31 := e10 }, [], []⟩, (zC 0x1040), .endOfCode, 16, 31⟩
+abbrev mmSymA.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x10) (.reg .x13))
+  let e1 : E := (.bin .add e0 (.reg .x14))
+  let e2 : E := (.bin .mulhu (.reg .x10) (.reg .x13))
+  let e3 : E := (.bin .sltu e1 (.reg .x14))
+  let e4 : E := (.bin .add e2 e3)
+  let e5 : E := (.bin .mul (.reg .x11) (.reg .x13))
+  let e6 : E := (.bin .add e4 e5)
+  let e7 : E := (.bin .add e6 (.reg .x15))
+  let e8 : E := (.bin .mul (.reg .x12) (.reg .x13))
+  let e9 : E := (.bin .sltu e6 e5)
+  let e10 : E := (.bin .sltu e7 (.reg .x15))
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e7, r7 := e5, r28 := (.bin .add (.bin .add (.bin .add (.bin .add (.bin .mulhu (.reg .x11) (.reg .x13)) e8) e9) e10) (.reg .x16)), r29 := e8, r30 := e9, r31 := e10 }, [], []⟩, (.c 0x1040#64), .endOfCode, 16, 31⟩
 theorem mmSymA : (symRun {} mmA 0x1000#64 30) = some mmSymA.res := by rfl
-abbrev mmSymB.res : Result :=
-  let e0 := (zL (zR .x28) (zC 7))
-  let e1 := (zG (zR .x6) (zC 57))
-  let e2 := (zO e0 e1)
-  ⟨⟨{ RegFile.init with r17 := (zA (.bin .divu e2 (zC 131)) (zC 1)), r28 := (.bin .remu e2 (zC 131)), r29 := e1, r30 := (zC 131) }, [], []⟩, (zC 0x101c), .endOfCode, 7, 13⟩
+abbrev mmSymB.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x28) (.c 7#64))
+  let e1 : E := (.bin .srl (.reg .x6) (.c 57#64))
+  let e2 : E := (.bin .or e0 e1)
+  ⟨⟨{ RegFile.init with r17 := (.bin .add (.bin .divu e2 (.c 131#64)) (.c 1#64)), r28 := (.bin .remu e2 (.c 131#64)), r29 := e1, r30 := (.c 131#64) }, [], []⟩, (.c 0x101c#64), .endOfCode, 7, 13⟩
 theorem mmSymB : (symRun {} mmB 0x1000#64 30) = some mmSymB.res := by rfl
-abbrev mmSymC.res : Result :=
-  let e0 := (zU (zR .x17) (zC 33))
-  let e1 := (zA (zR .x5) e0)
-  let e2 := (zL (zR .x6) (zC 7))
-  let e3 := (zG e2 (zC 7))
-  let e4 := (zT e1 e0)
-  let e5 := (zA e3 e4)
-  let e6 := (zG e5 (zC 57))
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := (zG (zL e5 (zC 7)) (zC 7)), r28 := (zA (zR .x28) e6), r31 := e6 }, [], []⟩, (zC 0x102c), .endOfCode, 11, 14⟩
+abbrev mmSymC.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x17) (.c 33#64))
+  let e1 : E := (.bin .add (.reg .x5) e0)
+  let e2 : E := (.bin .sll (.reg .x6) (.c 7#64))
+  let e3 : E := (.bin .srl e2 (.c 7#64))
+  let e4 : E := (.bin .sltu e1 e0)
+  let e5 : E := (.bin .add e3 e4)
+  let e6 : E := (.bin .srl e5 (.c 57#64))
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := (.bin .srl (.bin .sll e5 (.c 7#64)) (.c 7#64)), r28 := (.bin .add (.reg .x28) e6), r31 := e6 }, [], []⟩, (.c 0x102c#64), .endOfCode, 11, 14⟩
 theorem mmSymC : (symRun {} mmC 0x1000#64 30) = some mmSymC.res := by rfl
-abbrev mmSymD.res : Result :=
-  let e0 := (zT (zR .x28) (zR .x30))
-  let e1 := (zA e0 (zC 0xffffffffffffffff))
-  let e2 := (zN e1 (zR .x30))
-  let e3 := (zS (zR .x28) e2)
-  let e4 := (zL e3 (zC 57))
-  let e5 := (zO (zR .x6) e4)
-  let e6 := (zS (zC 0) e0)
-  let e7 := (zN e6 (zC 33))
-  let e8 := (zT (zR .x5) e7)
-  let e9 := (zT e5 e8)
-  ⟨⟨{ RegFile.init with r6 := e5, r10 := (zS (zR .x5) e7), r11 := (zS e5 e8), r12 := (zS (zG e3 (zC 7)) e9), r17 := (zS (zR .x17) e0), r28 := e3, r29 := e2, r30 := e8, r31 := e9 }, [], []⟩, (zC 0x103c), .endOfCode, 15, 15⟩
+abbrev mmSymD.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x28) (.reg .x30))
+  let e1 : E := (.bin .add e0 (.c 0xffffffffffffffff#64))
+  let e2 : E := (.bin .and e1 (.reg .x30))
+  let e3 : E := (.bin .sub (.reg .x28) e2)
+  let e4 : E := (.bin .sll e3 (.c 57#64))
+  let e5 : E := (.bin .or (.reg .x6) e4)
+  let e6 : E := (.bin .sub (.c 0#64) e0)
+  let e7 : E := (.bin .and e6 (.c 33#64))
+  let e8 : E := (.bin .sltu (.reg .x5) e7)
+  let e9 : E := (.bin .sltu e5 e8)
+  ⟨⟨{ RegFile.init with r6 := e5, r10 := (.bin .sub (.reg .x5) e7), r11 := (.bin .sub e5 e8), r12 := (.bin .sub (.bin .srl e3 (.c 7#64)) e9), r17 := (.bin .sub (.reg .x17) e0), r28 := e3, r29 := e2, r30 := e8, r31 := e9 }, [], []⟩, (.c 0x103c#64), .endOfCode, 15, 15⟩
 theorem mmSymD : (symRun {} mmD 0x1000#64 30) = some mmSymD.res := by rfl
 
 def mulmodClob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12, .x17, .x28, .x29, .x30, .x31]

@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import VerifierOrderRead
 
 /-! The two handoffs into the verifier's layer loop. The owner enters
@@ -22,12 +21,12 @@ private theorem endAt : CodeAt image 11984 (layers.drop 952) :=
 theorem drawAt : CodeAt image 8188 draw :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-abbrev initial.res : Result :=
-  ⟨⟨{ RegFile.init with r4 := (eC 0xfe8700), r23 := (eC 0) }, [], []⟩, (eC 0x1ffc), .fuel, 3, 3⟩
+abbrev initial.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0xfe8700#64), r23 := (.c 0#64) }, [], []⟩, (.c 0x1ffc#64), .fuel, 3, 3⟩
 theorem initial : (symRun {} (layers.take 3) 8176 3) = some initial.res := by rfl
-abbrev back.res : Result :=
-  let e0 := (bA (eR .x23) (eC 1))
-  ⟨⟨{ RegFile.init with r3 := (eC 4), r4 := (bA (eR .x4) (eC 0x110)), r23 := e0 }, [], []⟩, (.ite .ltu e0 (eC 4) (eC 0x1ffc) (eC 0x2ee0)), .branch, 4, 4⟩
+abbrev back.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x23) (.c 1#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 4#64), r4 := (.bin .add (.reg .x4) (.c 0x110#64)), r23 := e0 }, [], []⟩, (.ite .ltu e0 (.c 4#64) (.c 0x1ffc#64) (.c 0x2ee0#64)), .branch, 4, 4⟩
 theorem back : (symRun {} (layers.drop 952) 11984 4) = some back.res := by rfl
 
 def row (l : ℕ) := BitVec.ofNat 64 (rows + 272*l)

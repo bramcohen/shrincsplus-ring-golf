@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import Alias29StartBase
 import Uniform2752UnrankSplit
 
@@ -120,14 +119,14 @@ def code : List (BitVec 32) := [0x04000893] ++ body ++ [0xfc089ce3]
 
 def clobber : List Reg := [.x10, .x11, .x15, .x16, .x17]
 
-abbrev bodyRun.res : Result :=
-  let e0 := (bA (eR .x11) (eR .x11))
-  let e1 := (bR (eR .x10) (eC 63))
-  let e2 := (bA e0 e1)
-  let e3 := (.bin .sltu e2 (eR .x12))
-  let e4 := (bA e3 (eC 0xffffffffffffffff))
-  let e5 := (bN e4 (eR .x12))
-  ⟨⟨{ RegFile.init with r10 := (bS (bA (eR .x10) (eR .x10)) e4), r11 := (bS e2 e5), r15 := e4, r16 := e5, r17 := (bA (eR .x17) (eC 0xffffffffffffffff)) }, [], []⟩, (eC 0x1028), .endOfCode, 10, 10⟩
+abbrev bodyRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x11) (.reg .x11))
+  let e1 : E := (.bin .srl (.reg .x10) (.c 63#64))
+  let e2 : E := (.bin .add e0 e1)
+  let e3 : E := (.bin .sltu e2 (.reg .x12))
+  let e4 : E := (.bin .add e3 (.c 0xffffffffffffffff#64))
+  let e5 : E := (.bin .and e4 (.reg .x12))
+  ⟨⟨{ RegFile.init with r10 := (.bin .sub (.bin .add (.reg .x10) (.reg .x10)) e4), r11 := (.bin .sub e2 e5), r15 := e4, r16 := e5, r17 := (.bin .add (.reg .x17) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x1028#64), .endOfCode, 10, 10⟩
 theorem bodyRun : (symRun {} body 0x1000#64 11) = some bodyRun.res := by rfl
 
 private def updated (s : MachineState) (base : Word) :=

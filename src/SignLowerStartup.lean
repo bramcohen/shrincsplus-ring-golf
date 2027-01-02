@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignLowerRead
 
 /-! The tree prologue calls the leaf builder. From its return PC the
@@ -27,8 +26,8 @@ private def entryCode (l : Layer) : List (BitVec 32) :=
 private theorem entry_at (l : Layer) : CodeAt image (treePC l) (entryCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev enter0.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (eC 0x3758), r3 := (eC 0xb2000) }, [(⟨none, 0xb2008#64⟩, (eR .x11)), (⟨none, 0xb2000#64⟩, (eR .x1))], []⟩, (eC 0x3e08), .jump, 4, 4⟩
+abbrev enter0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x3758#64), r3 := (.c 0xb2000#64) }, [(⟨none, 0xb2008#64⟩, (.reg .x11)), (⟨none, 0xb2000#64⟩, (.reg .x1))], []⟩, (.c 0x3e08#64), .jump, 4, 4⟩
 theorem enter0 : (symRun {} (entryCode .ht0) (treePC .ht0) 4) = some enter0.res := by rfl
 
 def enter (l : Layer) : Result :=
@@ -76,17 +75,17 @@ private def portCode (l : Layer) : List (BitVec 32) :=
 private theorem port_at (l : Layer) : CodeAt image (resumePC l) (portCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev ports0.res : Result :=
-  let e0 := (.ld (eC 0xb2008))
-  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000), r5 := (eC 0), r8 := e0, r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (eC 0xb2010)) (eC 0xdb5d8)))], []⟩, (eC 0x3780), .fuel, 10, 10⟩
+abbrev ports0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0xb2008#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 0xb2000#64), r5 := (.c 0#64), r8 := e0, r10 := (.c 0x2000#64), r11 := (.c 64#64), r12 := (.c 0x2040#64) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (.c 0xb2010#64)) (.c 0xdb5d8#64)))], []⟩, (.c 0x3780#64), .fuel, 10, 10⟩
 theorem ports0 : (symRun {} (portCode .ht0) (resumePC .ht0) 10) = some ports0.res := by rfl
-abbrev ports1.res : Result :=
-  let e0 := (.ld (eC 0xb2008))
-  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000), r5 := (eC 0), r8 := e0, r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (eC 0xb2010)) (eC 0x10a1f9)))], []⟩, (eC 0x4224), .fuel, 10, 10⟩
+abbrev ports1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0xb2008#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 0xb2000#64), r5 := (.c 0#64), r8 := e0, r10 := (.c 0x2000#64), r11 := (.c 64#64), r12 := (.c 0x2040#64) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (.c 0xb2010#64)) (.c 0x10a1f9#64)))], []⟩, (.c 0x4224#64), .fuel, 10, 10⟩
 theorem ports1 : (symRun {} (portCode .ht1) (resumePC .ht1) 10) = some ports1.res := by rfl
-abbrev ports2.res : Result :=
-  let e0 := (.ld (eC 0xb2008))
-  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000), r5 := (eC 0), r8 := e0, r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (eC 0xb2010)) (eC 0x144447)))], []⟩, (eC 0x4d50), .fuel, 10, 10⟩
+abbrev ports2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.c 0xb2008#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 0xb2000#64), r5 := (.c 0#64), r8 := e0, r10 := (.c 0x2000#64), r11 := (.c 64#64), r12 := (.c 0x2040#64) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (.c 0xb2010#64)) (.c 0x144447#64)))], []⟩, (.c 0x4d50#64), .fuel, 10, 10⟩
 theorem ports2 : (symRun {} (portCode .ht2) (resumePC .ht2) 10) = some ports2.res := by rfl
 
 def ports (l : Layer) := choose l ports0.res ports1.res ports2.res

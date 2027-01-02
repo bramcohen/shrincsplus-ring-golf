@@ -22,7 +22,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.S2795 ShrincsGolfCandidate.S2795.Wire
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.FieldTree
@@ -210,29 +209,29 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-abbrev l1.res : Result :=
-  let e0 := (zL (zR .x8) (zC 5))
-  let e1 := (zA (zR .x22) e0)
-  ⟨⟨{ RegFile.init with r5 := e0, r24 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x104c) (zC 0x1010)), .branch, 4, 4⟩
+abbrev l1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x8) (.c 5#64))
+  let e1 : E := (.bin .add (.reg .x22) e0)
+  ⟨⟨{ RegFile.init with r5 := e0, r24 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (.ite .geu (.reg .x8) (.reg .x20) (.c 0x104c#64) (.c 0x1010#64)), .branch, 4, 4⟩
 theorem l1 : (symRun {} ((CODE_ms_search.drop 42).take 4) 0x1000#64 9) = some l1.res := by rfl
-abbrev l2.res : Result :=
-  let e0 := (zA (zR .x9) (zC 16))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r6 := e1 }, [], [zV .x9 16]⟩, (.ite .geu (zR .x25) e1 (zC 0x1118) (zC 0x1008)), .branch, 2, 2⟩
+abbrev l2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 16#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r6 := e1 }, [], [.valid ⟨(some (.reg .x9)), 16#64⟩ 8]⟩, (.ite .geu (.reg .x25) e1 (.c 0x1118#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem l2 : (symRun {} ((CODE_ms_search.drop 46).take 2) 0x1000#64 9) = some l2.res := by rfl
-abbrev l3.res : Result :=
-  let e0 := (zA (zR .x24) (zC 24))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r7 := e1 }, [], [zV .x24 24]⟩, (.ite .ne e1 (zC 0) (zC 0x1020) (zC 0x1008)), .branch, 2, 2⟩
+abbrev l3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x24) (.c 24#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r7 := e1 }, [], [.valid ⟨(some (.reg .x24)), 24#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x1020#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem l3 : (symRun {} ((CODE_ms_search.drop 48).take 2) 0x1000#64 9) = some l3.res := by rfl
-abbrev l4.res : Result :=
-  let e0 := (zA (zR .x24) (zC 8))
-  let e1 := (.ld e0)
-  let e2 := (zN e1 (zC 1))
-  ⟨⟨{ RegFile.init with r5 := e2, r8 := (zA (zL (zR .x8) (zC 1)) e2), r9 := (zA (zR .x9) (zC 64)) }, [], [zV .x24 8]⟩, (zC 0xfe0), .jump, 6, 6⟩
+abbrev l4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x24) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .and e1 (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := e2, r8 := (.bin .add (.bin .sll (.reg .x8) (.c 1#64)) e2), r9 := (.bin .add (.reg .x9) (.c 64#64)) }, [], [.valid ⟨(some (.reg .x24)), 8#64⟩ 8]⟩, (.c 0xfe0#64), .jump, 6, 6⟩
 theorem l4 : (symRun {} ((CODE_ms_search.drop 50).take 6) 0x1000#64 9) = some l4.res := by rfl
-abbrev l5.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x25) (zR .x21) (zC 0x10dc) (zC 0x1004)), .branch, 1, 1⟩
+abbrev l5.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (.reg .x25) (.reg .x21) (.c 0x10dc#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem l5 : (symRun {} ((CODE_ms_search.drop 61).take 1) 0x1000#64 9) = some l5.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx} {s : MachineState}

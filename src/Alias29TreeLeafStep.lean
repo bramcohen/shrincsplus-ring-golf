@@ -3,7 +3,6 @@ import Alias29TreeLeafBase
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -15,27 +14,27 @@ def lfB : List (BitVec 32) := (CODE_ht_leaf_s1.drop 0).take 6
 def lfC : List (BitVec 32) := (CODE_ht_leaf_s1.drop 6).take 12
 def lfE : List (BitVec 32) := (CODE_ht_leaf_s3.drop 0).take 1
 def lfG : List (BitVec 32) := (CODE_ht_leaf_s3.drop 1).take 4
-abbrev lfBSym.res : Result :=
-  let e0 := (zL (zR .x27) (zC 28))
-  ⟨⟨{ RegFile.init with r5 := e0, r13 := (zO (zO (zL (zR .x8) (zC 12)) (zL (zR .x18) (zC 16))) e0) }, [], []⟩, (.ite .eq (zR .x19) (zC 0) (zC 0x107c) (zC 0x1018)), .branch, 6, 6⟩
+abbrev lfBSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x27) (.c 28#64))
+  ⟨⟨{ RegFile.init with r5 := e0, r13 := (.bin .or (.bin .or (.bin .sll (.reg .x8) (.c 12#64)) (.bin .sll (.reg .x18) (.c 16#64))) e0) }, [], []⟩, (.ite .eq (.reg .x19) (.c 0#64) (.c 0x107c#64) (.c 0x1018#64)), .branch, 6, 6⟩
 theorem lfBSym : (symRun {} lfB 0x1000#64 30) = some lfBSym.res := by rfl
-abbrev lfCSym.res : Result :=
-  let e0 := (zL (zR .x27) (zC 3))
-  let e1 := (zA e0 (zC 0x1260))
-  let e2 := (.ld e1)
-  let e3 := (zS (zR .x21) e2)
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := e0, r7 := e2, r14 := (zR .x9), r15 := (zC 0), r16 := e3, r17 := (zC 0) }, [((zM .x2 120), e3), ((zM .x2 112), e2), ((zM .x2 104), (zR .x13))], [zV .x2 120, zV .x2 112, .ne ⟨(some e0), 0x1260#64⟩ (zM .x2 104), .valid ⟨(some e0), 0x1260#64⟩ 8, zV .x2 104]⟩, (zC 0x1030), .endOfCode, 12, 12⟩
+abbrev lfCSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x27) (.c 3#64))
+  let e1 : E := (.bin .add e0 (.c 0x1260#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .sub (.reg .x21) e2)
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e0, r7 := e2, r14 := (.reg .x9), r15 := (.c 0#64), r16 := e3, r17 := (.c 0#64) }, [(⟨(some (.reg .x2)), 120#64⟩, e3), (⟨(some (.reg .x2)), 112#64⟩, e2), (⟨(some (.reg .x2)), 104#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x2)), 120#64⟩ 8, .valid ⟨(some (.reg .x2)), 112#64⟩ 8, .ne ⟨(some e0), 0x1260#64⟩ ⟨(some (.reg .x2)), 104#64⟩, .valid ⟨(some e0), 0x1260#64⟩ 8, .valid ⟨(some (.reg .x2)), 104#64⟩ 8]⟩, (.c 0x1030#64), .endOfCode, 12, 12⟩
 theorem lfCSym : (symRun { noAlias := true } lfC 0x1000#64 30) = some lfCSym.res := by rfl
-abbrev lfDSym.res : Result :=
-  let e0 := (zL (zR .x27) (zC 5))
-  let e1 := (zA (zR .x19) e0)
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := e0, r13 := (.ld (zA (zR .x2) (zC 104))), r14 := (zR .x9), r15 := (.ld (zA (zR .x2) (zC 120))), r16 := (.ld (zA (zR .x2) (zC 112))), r17 := (zC 0) }, [(⟨(some e1), 16#64⟩, (zR .x12)), (⟨(some e1), 8#64⟩, (zR .x11)), (⟨(some e1), 0#64⟩, (zR .x10))], [.ne (zM .x2 112) ⟨(some e1), 0#64⟩, .ne (zM .x2 112) ⟨(some e1), 8#64⟩, .ne (zM .x2 112) ⟨(some e1), 16#64⟩, zV .x2 112, .ne (zM .x2 120) ⟨(some e1), 0#64⟩, .ne (zM .x2 120) ⟨(some e1), 8#64⟩, .ne (zM .x2 120) ⟨(some e1), 16#64⟩, zV .x2 120, .ne (zM .x2 104) ⟨(some e1), 0#64⟩, .ne (zM .x2 104) ⟨(some e1), 8#64⟩, .ne (zM .x2 104) ⟨(some e1), 16#64⟩, zV .x2 104, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (zC 0x1028), .endOfCode, 10, 10⟩
+abbrev lfDSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x27) (.c 5#64))
+  let e1 : E := (.bin .add (.reg .x19) e0)
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e0, r13 := (.ld (.bin .add (.reg .x2) (.c 104#64))), r14 := (.reg .x9), r15 := (.ld (.bin .add (.reg .x2) (.c 120#64))), r16 := (.ld (.bin .add (.reg .x2) (.c 112#64))), r17 := (.c 0#64) }, [(⟨(some e1), 16#64⟩, (.reg .x12)), (⟨(some e1), 8#64⟩, (.reg .x11)), (⟨(some e1), 0#64⟩, (.reg .x10))], [.ne ⟨(some (.reg .x2)), 112#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some (.reg .x2)), 112#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some (.reg .x2)), 112#64⟩ ⟨(some e1), 16#64⟩, .valid ⟨(some (.reg .x2)), 112#64⟩ 8, .ne ⟨(some (.reg .x2)), 120#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some (.reg .x2)), 120#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some (.reg .x2)), 120#64⟩ ⟨(some e1), 16#64⟩, .valid ⟨(some (.reg .x2)), 120#64⟩ 8, .ne ⟨(some (.reg .x2)), 104#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some (.reg .x2)), 104#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some (.reg .x2)), 104#64⟩ ⟨(some e1), 16#64⟩, .valid ⟨(some (.reg .x2)), 104#64⟩ 8, .valid ⟨(some e1), 16#64⟩ 8, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x1028#64), .endOfCode, 10, 10⟩
 theorem lfDSym : (symRun { noAlias := true } CODE_ht_leaf_s2 0x1000#64 30) = some lfDSym.res := by rfl
-abbrev lfESym.res : Result :=
-  ⟨⟨RegFile.init, [], []⟩, (zC 0x1018), .jump, 1, 1⟩
+abbrev lfESym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.c 0x1018#64), .jump, 1, 1⟩
 theorem lfESym : (symRun {} lfE 0x1000#64 30) = some lfESym.res := by rfl
-abbrev lfGSym.res : Result :=
-  ⟨⟨{ RegFile.init with r14 := (zR .x9), r15 := (zC 0), r16 := (zR .x21), r17 := (zC 0) }, [], []⟩, (zC 0x1010), .endOfCode, 4, 4⟩
+abbrev lfGSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r14 := (.reg .x9), r15 := (.c 0#64), r16 := (.reg .x21), r17 := (.c 0#64) }, [], []⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
 theorem lfGSym : (symRun {} lfG 0x1000#64 30) = some lfGSym.res := by rfl
 structure LeafRegs (t : MachineState) (F l tree lf sv : Nat) (cb : Word) (c : Nat) : Prop where
   r2 : t.getReg .x2 = BitVec.ofNat 64 F
@@ -55,14 +54,14 @@ theorem LeafRegs.keep {s t : MachineState} {F l tree lf sv : Nat} {cb : Word} {c
     (hr _ (by decide)).trans h.r27⟩
 
 def lfArg : List (BitVec 32) := (CODE_ht_leaf.drop 26).take 7
-abbrev lfArgSym.res : Result :=
-  ⟨⟨{ RegFile.init with r5 := (zC 22), r10 := (zA (zA (zU (.bin .remu (zR .x18) (zC 12)) (zC 22)) (zR .x27)) (zC 1)), r11 := (zR .x22) }, [], []⟩, (zC 0x101c), .endOfCode, 7, 13⟩
+abbrev lfArgSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 22#64), r10 := (.bin .add (.bin .add (.bin .mul (.bin .remu (.reg .x18) (.c 12#64)) (.c 22#64)) (.reg .x27)) (.c 1#64)), r11 := (.reg .x22) }, [], []⟩, (.c 0x101c#64), .endOfCode, 7, 13⟩
 theorem lfArgSym : (symRun {} lfArg 0x1000#64 30) = some lfArgSym.res := by rfl
-abbrev lfNextSym.res : Result :=
-  let e0 := (zL (zR .x12) (zR .x27))
-  let e1 := (zL (zR .x27) (zC 4))
-  let e2 := (zA (zR .x27) (zC 1))
-  ⟨⟨{ RegFile.init with r5 := e0, r6 := (zA e1 (zC 0x1610)), r24 := (zO (zR .x24) e0), r27 := e2 }, [(⟨(some e1), 0x1618#64⟩, (zR .x11)), (⟨(some e1), 0x1610#64⟩, (zR .x10))], [.valid ⟨(some e1), 0x1618#64⟩ 8, .valid ⟨(some e1), 0x1610#64⟩ 8]⟩, (.ite .ltu e2 (zR .x20) (zC 0xf50) (zC 0x1028)), .branch, 10, 10⟩
+abbrev lfNextSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x12) (.reg .x27))
+  let e1 : E := (.bin .sll (.reg .x27) (.c 4#64))
+  let e2 : E := (.bin .add (.reg .x27) (.c 1#64))
+  ⟨⟨{ RegFile.init with r5 := e0, r6 := (.bin .add e1 (.c 0x1610#64)), r24 := (.bin .or (.reg .x24) e0), r27 := e2 }, [(⟨(some e1), 0x1618#64⟩, (.reg .x11)), (⟨(some e1), 0x1610#64⟩, (.reg .x10))], [.valid ⟨(some e1), 0x1618#64⟩ 8, .valid ⟨(some e1), 0x1610#64⟩ 8]⟩, (.ite .ltu e2 (.reg .x20) (.c 0xf50#64) (.c 0x1028#64)), .branch, 10, 10⟩
 theorem lfNextSym : (symRun {} (leafC4.take 10) 0x1000#64 30) = some lfNextSym.res := by rfl
 
 section

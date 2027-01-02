@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import Images2752
 import WordMem
 
@@ -24,28 +23,28 @@ theorem signer : CodeAt (images2752.image .sign) 0x5c74 code :=
 abbrev test.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x16) (.reg .x8) (.c 0x102c#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem test : (symRun {} (code.take 1) 4096 1) = some test.res := by rfl
-abbrev low.res : Result :=
-  let e0 := (.ld (eR .x16))
-  ⟨⟨{ RegFile.init with r19 := e0 }, [], [.valid (mA .x16 0) 8]⟩, (.ite .ne e0 (eR .x13) (eC 0x1020) (eC 0x1008)), .branch, 2, 2⟩
+abbrev low.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x16))
+  ⟨⟨{ RegFile.init with r19 := e0 }, [], [.valid ⟨(some (.reg .x16)), 0#64⟩ 8]⟩, (.ite .ne e0 (.reg .x13) (.c 0x1020#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem low : (symRun {} ((code.drop 1).take 2) 4096 2) = some low.res := by rfl
-abbrev high.res : Result :=
-  let e0 := (bA (eR .x16) (eC 8))
-  let e1 := (.ld e0)
-  ⟨⟨{ RegFile.init with r19 := e1 }, [], [.valid (mA .x16 8) 8]⟩, (.ite .ne e1 (eR .x15) (eC 0x1018) (eC 0x1008)), .branch, 2, 2⟩
+abbrev high.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x16) (.c 8#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r19 := e1 }, [], [.valid ⟨(some (.reg .x16)), 8#64⟩ 8]⟩, (.ite .ne e1 (.reg .x15) (.c 0x1018#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem high : (symRun {} ((code.drop 3).take 2) 4096 2) = some high.res := by rfl
-abbrev mark.res : Result :=
-  ⟨⟨{ RegFile.init with r26 := (eC 1) }, [((mA .x8 24), (.bin (.st .w 4) (.ld (bA (eR .x8) (eC 24))) (eC 1))), ((mA .x16 24), (.bin (.st .w 4) (.ld (bA (eR .x16) (eC 24))) (eC 1)))], [.ne (mA .x8 24) (mA .x16 24), .align8 (eR .x8), .valid (mA .x8 28) 4, .align8 (eR .x16), .valid (mA .x16 28) 4]⟩, (eC 0x1018), .jump, 4, 4⟩
+abbrev mark.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r26 := (.c 1#64) }, [(⟨(some (.reg .x8)), 24#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x8) (.c 24#64))) (.c 1#64))), (⟨(some (.reg .x16)), 24#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x16) (.c 24#64))) (.c 1#64)))], [.ne ⟨(some (.reg .x8)), 24#64⟩ ⟨(some (.reg .x16)), 24#64⟩, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 28#64⟩ 4, .align8 (.reg .x16), .valid ⟨(some (.reg .x16)), 28#64⟩ 4]⟩, (.c 0x1018#64), .jump, 4, 4⟩
 theorem mark : (symRun {noAlias := true} ((code.drop 5).take 4) 4096 4) = some mark.res := by rfl
-abbrev older.res : Result :=
-  ⟨⟨{ RegFile.init with r16 := (bA (eR .x16) (eC 32)) }, [], []⟩, (eC 0xfdc), .jump, 2, 2⟩
+abbrev older.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r16 := (.bin .add (.reg .x16) (.c 32#64)) }, [], []⟩, (.c 0xfdc#64), .jump, 2, 2⟩
 theorem older : (symRun {} ((code.drop 9).take 2) 4096 2) = some older.res := by rfl
-abbrev save.res : Result :=
-  let e0 := (bA (eR .x8) (eC 32))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [((mA .x4 0), (.bin (.st .w 4) (.ld (eR .x4)) e0))], [.align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (.ite .eq (eR .x7) (eC 0) (eC 0xde4) (eC 0x100c)), .branch, 3, 3⟩
+abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x8) (.c 32#64))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [(⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.ld (.reg .x4)) e0))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.ite .eq (.reg .x7) (.c 0#64) (.c 0xde4#64) (.c 0x100c#64)), .branch, 3, 3⟩
 theorem save : (symRun {} ((code.drop 11).take 3) 4096 3) = some save.res := by rfl
-abbrev again.res : Result :=
-  let e0 := (bA (eR .x7) (eC 0xffffffffffffffff))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0xd90) (eC 0x1008)), .branch, 2, 2⟩
+abbrev again.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x7) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0xd90#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem again : (symRun {} ((code.drop 14).take 2) 4096 2) = some again.res := by rfl
 abbrev jump.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.c 0x10ac#64), .jump, 1, 1⟩
@@ -107,7 +106,7 @@ theorem testSteps_shared (block : ScanAt im base) (pc : s.pc = base) :
   have run := symRun_reloc test rfl (CodeAt.sub block 0 1 (by decide)) s
     (pc.trans (BitVec.add_zero _).symm) trivial
   have tgt : test.res.pc.eval s = if s.getReg .x16 = s.getReg .x8 then 4140 else 4100 := by
-    simp only [test.res, E.eval, CmpOp.eval, beq_iff_eq]
+    simp only [E.eval, CmpOp.eval, beq_iff_eq]
     rfl
   rw [tgt] at run
   by_cases e : s.getReg .x16 = s.getReg .x8
@@ -128,7 +127,7 @@ theorem Ready.lowSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.p
       (base + if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 36 else 12)) := by
   have run := symRun_reloc low rfl (CodeAt.sub block 1 2 (by decide)) s pc h.validLow
   have tgt : low.res.pc.eval s = if s.getMem (s.getReg .x16) ≠ s.getReg .x13 then 4128 else 4104 := by
-    simp only [low.res, E.eval, CmpOp.eval, bne_iff_ne]
+    simp only [E.eval, CmpOp.eval, bne_iff_ne]
     rfl
   rw [tgt] at run
   by_cases e : s.getMem (s.getReg .x16) ≠ s.getReg .x13
@@ -150,7 +149,7 @@ theorem Ready.highSteps_shared (h : Ready s n) (block : ScanAt im base) (pc : s.
   have run := symRun_reloc high rfl (CodeAt.sub block 3 2 (by decide)) s pc h.validHigh
   have tgt : high.res.pc.eval s =
       if s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15 then 4120 else 4104 := by
-    simp only [high.res, E.eval, CmpOp.eval, bne_iff_ne]
+    simp only [E.eval, CmpOp.eval, bne_iff_ne]
     rfl
   rw [tgt] at run
   by_cases e : s.getMem (s.getReg .x16 + 8) ≠ s.getReg .x15
@@ -169,23 +168,44 @@ theorem Ready.highSteps (h : Ready s n) (block : CodeAt im base code) (pc : s.pc
 theorem Ready.markSteps_shared (h : Ready s (n+1)) (block : ScanAt im base) (pc : s.pc = base+20) :
     Steps im s 4 4 (mark.res.st.toState s (base+44)) := by
   have run := symRun_reloc mark rfl (CodeAt.sub block 5 4 (by decide)) s pc h.validMark
-  rw [bv_reloc_off _ _ _ 44 (by simp [mark.res, E.eval])] at run
+  rw [bv_reloc_off _ _ _ 44 (by simp [E.eval])] at run
   exact run
 
 theorem Ready.markSteps (h : Ready s (n+1)) (block : CodeAt im base code) (pc : s.pc = base+20) :
     Steps im s 4 4 (mark.res.st.toState s (base+44)) :=
   h.markSteps_shared (scanAt block) pc
 
+private theorem olderAt (block : ScanAt im base) :
+    CodeAt im (base + 36) ((code.drop 9).take 2) := by
+  have sub := CodeAt.sub block 9 2 (by decide)
+  rw [List.drop_take, List.take_take] at sub
+  exact sub
+
+private theorem olderIndependent : allPcIndep ((code.drop 9).take 2) = true := rfl
+
+private theorem evalConst (s : MachineState) (v : Word) :
+    E.eval s (.c v) = v := by simp only [E.eval]
+
+private theorem olderOffset (base : Word) :
+    0xfdc#64 + ((base + 36) - 0x1000#64) = base :=
+  (bv_reloc_off base 36 0xfdc#64 0#64 (by rfl)).trans (BitVec.add_zero base)
+
+private theorem olderTarget (s : MachineState) (base : Word) :
+    older.res.pc.eval s + ((base + 36) - 0x1000#64) = base :=
+  (congrArg (fun x : Word => x + ((base + 36) - 0x1000#64))
+    (evalConst s 0xfdc#64)).trans (olderOffset base)
+
 theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) := by
-  have run := symRun_reloc older rfl (CodeAt.sub block 9 2 (by decide)) s pc trivial
-  rw [bv_reloc_off _ _ _ 0#64 (by simp [older.res, E.eval]), BitVec.add_zero] at run
-  exact run
+  have run := symRun_reloc older olderIndependent (olderAt block) s pc trivial
+  exact Eq.mp (congrArg (fun dest => Steps im s 2 2 (older.res.st.toState s dest))
+    (olderTarget s base)) run
 
 theorem olderSteps (block : CodeAt im base code) (pc : s.pc = base+36) :
     Steps im s 2 2 (older.res.st.toState s base) :=
   olderSteps_shared (scanAt block) pc
 
+#print axioms olderSteps_shared
 #print axioms keygen
 #print axioms signer
 #print axioms Ready.markSteps

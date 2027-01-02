@@ -11,7 +11,6 @@ namespace Alias29.Images.FieldTree.Sr.Z
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree
@@ -20,8 +19,8 @@ open Alias29.Images.Pk (allClob)
 
 set_option maxRecDepth 8000
 
-abbrev l6.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (zC 1) }, [], []⟩, (.ite .eq (zR .x8) (zC 1) (zC 0x1028) (zC 0x1008)), .branch, 2, 2⟩
+abbrev l6.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 1#64) }, [], []⟩, (.ite .eq (.reg .x8) (.c 1#64) (.c 0x1028#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem l6 : (symRun {} ((CODE_ms_search.drop 57).take 2) 0x1000#64 9) = some l6.res := by rfl
 
 variable {image : Image} {b : Word} {T : Tab} {c : Ctx}

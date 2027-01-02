@@ -4,6 +4,8 @@ namespace WarmCore.Slice32B1Q22
 set_option maxHeartbeats 20000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 32768
-private def r := eval% Proposal.estimateFlat 32 1 22
-def sheet := flatSheet r
-theorem bounds := flatLayerOK a32 b32 22 r
+def vs : List Nat := eval% Proposal.estimateFlat 32 1 22
+def sheet : Sheet := flatSheet vs
+theorem bounds : layerOK (init book32_1_0 book32_1_2) 22 sheet :=
+  flatLayer a32 b32 22 vs rfl (by decide +kernel)
+#print axioms bounds
