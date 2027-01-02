@@ -17,7 +17,7 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3200000
 
-theorem launchVisitFromParts {x : Paid} {d w : MachineState}
+theorem launchVisitThroughOwner {x : Paid} {d w : MachineState}
     (lower : ∀ (l : Layer) (y : ℕ) (u : MachineState), incoming x d w l y u →
       finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
       Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
@@ -31,8 +31,13 @@ theorem launchVisitFromParts {x : Paid} {d w : MachineState}
         Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
         HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1)) :
     let T := (program x.v).S x.r x.a
-    Reached x.h T x.p ∧ ComparedVisit x.h w T x.p 2794000000 ∧
-      ∀ f, T.outcome x.h x.p = .inl f → BankFrom x.old (runPrefix x.h w f).1 := by
+    (Reached x.h T x.p ∧ ComparedVisit x.h w T x.p 2794000000 ∧
+      ∀ f, T.outcome x.h x.p = .inl f → BankFrom x.old (runPrefix x.h w f).1) ∧
+    (let u := (treeRun x.h w .ht2).1
+     let v := (treeRun x.h u .ht1).1
+     let z := (treeRun x.h v .ht0).1
+     ∀ (_ : (T.r3 x.h x.p).2.1 = true) (_ : (T.r2 x.h x.p).2.1 = true)
+       (_ : (T.r1 x.h x.p).2.1 = true), nextReady x d w .ht0 (T.r1 x.h x.p).2.2 z) := by
   intro T
   let u := (treeRun x.h w .ht2).1
   let v := (treeRun x.h u .ht1).1
@@ -93,7 +98,26 @@ theorem launchVisitFromParts {x : Paid} {d w : MachineState}
     · exact fun h3 h2 _ => (first h3 h2).2.2
     · intro h3 h2 h1 no
       exact ((ownerProof (T.r1 x.h x.p).2.2 z (near h3 h2 h1)).2.2 no).2
-  exact ⟨clean,⟨both.1,both.2,fun f e => (kept f e).1⟩,fun f e => (kept f e).2⟩
+  exact ⟨⟨clean,⟨both.1,both.2,fun f e => (kept f e).1⟩,fun f e => (kept f e).2⟩,near⟩
 
+theorem launchVisitFromParts {x : Paid} {d w : MachineState}
+    (lower : ∀ (l : Layer) (y : ℕ) (u : MachineState), incoming x d w l y u →
+      finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
+      Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
+        (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
+      BankFrom x.old (treeRun x.h u l).1)
+    (ownerProof : ∀ (y : ℕ) (u : MachineState), nextReady x d w .ht0 y u →
+      finished x.h ownerStop (.leaf x.p) (ownerStart x.v x.r x.a x.p y) ∧
+      ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = some () →
+        Succeeds image x.h u (700000359+1)) ∧
+      ((evalWithAnswerFn x.h (owner x.v x.r x.a x.p y)).2 = none →
+        Miss u (haltRun x.h u).1 .owner (haltRun x.h u).2.steps 700000359 ∧
+        HasCounts (haltRun x.h u).1 ∧ BankFrom x.old (haltRun x.h u).1)) :
+    let T := (program x.v).S x.r x.a
+    Reached x.h T x.p ∧ ComparedVisit x.h w T x.p 2794000000 ∧
+      ∀ f, T.outcome x.h x.p = .inl f → BankFrom x.old (runPrefix x.h w f).1 :=
+  (launchVisitThroughOwner (x := x) (d := d) (w := w) lower ownerProof).1
+
+#print axioms launchVisitThroughOwner
 #print axioms launchVisitFromParts
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
