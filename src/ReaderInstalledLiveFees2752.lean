@@ -45,7 +45,7 @@ set_option exponentiation.threshold 10000
 
 namespace LiveFees
 open Uniform2754.Compiler.Tape.ReaderService.Account
-  (hiddenRequest hiddenRequest_hit miss_position deepOperand deep_law input_count UniformOn)
+  (hiddenRequest hiddenRequest_hit miss_position deepOperand deep_law InputLaw input_count UniformOn)
 open Uniform2754.Compiler.Tape.ReaderService.SitePlan (deepPrice)
 
 def deepInputKind (location : Loc) : LiveKind :=
@@ -284,6 +284,20 @@ theorem opportunity_of_deep (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < 
   obtain ⟨q, k, es, rel, c, l, run, fresh, decoded, missing⟩ := hit
   exact ⟨l, opportunity_of_deep_request B GD ω hi ⟨k, rel, run⟩ fresh decoded missing⟩
 
+private theorem same_ask (ω : {ω : Ω // B.usable ω}) {i : ℕ}
+    {q q' : Query} {es es' : History images2752.sizes}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (ask' : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q' es') :
+    q' = q ∧ es' = es := by
+  obtain ⟨_, _, run⟩ := ask
+  obtain ⟨_, _, run'⟩ := ask'
+  have same := run'.symm.trans run
+  refine ⟨?_, congrArg (fun r => r.1.2) same⟩
+  have eq := congrArg (fun r => match r.1.1 with
+    | Raw.ask p _ => some p
+    | _ => none) same
+  exact Option.some.inj eq
+
 /-- The first missing input and the guessed label determine the deep hit on a fixed request. -/
 theorem deep_event_iff_of_request (ω : {ω : Ω // B.usable ω}) {i : ℕ}
     {q : Query} {es : History images2752.sizes} {c : DCell} {l : Loc} {y : Lab}
@@ -294,13 +308,7 @@ theorem deep_event_iff_of_request (ω : {ω : Ω // B.usable ω}) {i : ℕ}
   obtain ⟨k, rel, run⟩ := ask
   constructor
   · rintro ⟨q', k', es', rel', c', l', run', _, decoded', missing'⟩
-    have same := run'.symm.trans run
-    have query : q' = q := by
-      have eq := congrArg (fun r => match r.1.1 with
-        | Raw.ask p _ => some p
-        | _ => none) same
-      exact Option.some.inj eq
-    have history : es' = es := congrArg (fun r => r.1.2) same
+    obtain ⟨query, history⟩ := same_ask B GD ω ⟨k, rel, run⟩ ⟨k', rel', run'⟩
     subst q'
     subst es'
     have cell : c' = c := Option.some.inj (decoded'.symm.trans decoded)
@@ -313,6 +321,22 @@ theorem deep_event_iff_of_request (ω : {ω : Ω // B.usable ω}) {i : ℕ}
     rw [hit]
     exact missing
 
+private theorem dq_hit_iff_of_deep_request (ω : {ω : Ω // B.usable ω}) {i : ℕ}
+    {q : Query} {es : History images2752.sizes} {c : DCell}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (decoded : deepAt (GD.Δ ω) q = some c) :
+    HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.Q ω) (GD.zavail ω) i ↔
+      DeepEvent (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) i := by
+  constructor
+  · rintro (deep | ⟨q', k', es', rel', r, run', _, quarter, _⟩)
+    · exact deep
+    · obtain ⟨same, _⟩ := same_ask B GD ω ask ⟨k', rel', run'⟩
+      subst q'
+      have shape : Shape q := by rw [(GD.Q ω).dec_enc q r quarter]; exact ring_shape r
+      rw [(shape_disj (GD.Δ ω) shape).1] at decoded
+      contradiction
+  · exact Or.inl
+
 /-- Count deep hits in a group of installed draws sharing the first missing request. -/
 theorem deep_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     {q : Query} {es : History images2752.sizes} {c : DCell} {l : Loc} {y : Lab}
@@ -323,8 +347,8 @@ theorem deep_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (h
     (word : {ω : Ω // B.usable ω} → Uniform2754.Menu.Answer) (law : UniformOn s word)
     (operand : ∀ ω ∈ s, deepOperand l (word ω) = (GD.Δ ω).U l) :
     (∀ ω ∈ s, opportunityKind B GD ω i = some (deepInputKind l)) ∧
-    ((s.filter (fun ω => DeepEvent (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) i)).card : ℚ) ≤
-      s.card * (deepInputKind l).charge := by
+    ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * (deepInputKind l).charge := by
   constructor
   · intro ω hω
     obtain ⟨ask, decoded, missing⟩ := context ω hω
@@ -336,14 +360,16 @@ theorem deep_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (h
     refine input_count s _ _ (deep_law (GD.Δ w) s _ (context w hw).2.2 word law ?_)
     intro ω hω event
     obtain ⟨ask, decoded, missing⟩ := context ω hω
-    exact (operand ω hω).trans ((deep_event_iff_of_request B GD ω ask fresh decoded missing).mp event)
+    have deep := (dq_hit_iff_of_deep_request B GD ω ask decoded).mp event
+    exact (operand ω hω).trans ((deep_event_iff_of_request B GD ω ask fresh decoded missing).mp deep)
 
-theorem opportunity_of_quarter (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
-    {q k es rel r}
-    (run : Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i = ((Raw.ask q k, es), rel))
+theorem opportunity_of_quarter_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q es r l y}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
     (fresh : cached q es = none) (decoded : (GD.Q ω).decode q = some r)
-    (hit : (GD.Q ω).Hit (GD.zavail ω) es r) :
+    (request : (GD.Q ω).request (GD.zavail ω) es r = some (l, y)) :
     opportunityKind B GD ω i = some .deep := by
+  obtain ⟨k, rel, run⟩ := ask
   have enc := (GD.Q ω).dec_enc q r decoded
   have shape : Shape q := by rw [enc]; exact ring_shape r
   obtain ⟨no_deep, no_form⟩ := shape_disj (GD.Δ ω) shape
@@ -351,11 +377,70 @@ theorem opportunity_of_quarter (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i
     rw [enc]
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low]
   obtain ⟨ordinary, plain⟩ := eligible_of_byte byte
-  obtain ⟨l, request⟩ := ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mp hit
   have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
       some ((Raw.ask q k, es), rel) := congrArg some run
   unfold opportunityKind
   rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, decoded, request]
+
+theorem opportunity_of_quarter (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q k es rel r}
+    (run : Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i = ((Raw.ask q k, es), rel))
+    (fresh : cached q es = none) (decoded : (GD.Q ω).decode q = some r)
+    (hit : (GD.Q ω).Hit (GD.zavail ω) es r) : opportunityKind B GD ω i = some .deep := by
+  obtain ⟨l, request⟩ := ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mp hit
+  exact opportunity_of_quarter_request B GD ω hi ⟨k, rel, run⟩ fresh decoded request
+
+/-- On a quarter request `HitDQ` tests only the operand of the first unavailable side. -/
+theorem dq_hit_iff_of_quarter_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} {q es r l y}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (fresh : cached q es = none) (decoded : (GD.Q ω).decode q = some r)
+    (request : (GD.Q ω).request (GD.zavail ω) es r = some (l, y)) :
+    HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.Q ω) (GD.zavail ω) i ↔
+      (GD.Q ω).Z l = y := by
+  have shape : Shape q := by rw [(GD.Q ω).dec_enc q r decoded]; exact ring_shape r
+  have no_deep := (shape_disj (GD.Δ ω) shape).1
+  constructor
+  · rintro (⟨q', k', es', rel', c', l', run', _, deep', _⟩ |
+      ⟨q', k', es', rel', r', run', _, decoded', hit⟩)
+    · obtain ⟨same, _⟩ := same_ask B GD ω ask ⟨k', rel', run'⟩
+      rw [same, no_deep] at deep'
+      contradiction
+    · obtain ⟨sameQ, sameEs⟩ := same_ask B GD ω ask ⟨k', rel', run'⟩
+      subst q'
+      subst es'
+      have ring : r' = r := Option.some.inj (decoded'.symm.trans decoded)
+      subst r'
+      obtain ⟨l', hitRequest⟩ := ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mp hit
+      have pair := Option.some.inj (hitRequest.symm.trans request)
+      have loc : l' = l := congrArg Prod.fst pair
+      simpa only [loc] using congrArg Prod.snd pair
+  · intro eq
+    obtain ⟨k, rel, run⟩ := ask
+    refine .inr ⟨q, k, es, rel, r, run, fresh, decoded, ?_⟩
+    apply ((GD.Q ω).hit_iff_request (GD.zavail ω) es r).mpr
+    exact ⟨l, by rw [eq]; exact request⟩
+
+/-- Count `HitDQ` on a group that shares a quarter request and its selected input. -/
+theorem quarter_count_of_request (s : Finset {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    {q es r l y} (fresh : cached q es = none)
+    (context : ∀ ω ∈ s,
+      Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es ∧
+      (GD.Q ω).decode q = some r ∧ (GD.Q ω).request (GD.zavail ω) es r = some (l, y))
+    (word : {ω : Ω // B.usable ω} → Uniform2754.Menu.Answer) (law : UniformOn s word)
+    (operand : ∀ ω ∈ s,
+      Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label (word ω)) = (GD.Q ω).Z l) :
+    (∀ ω ∈ s, opportunityKind B GD ω i = some .deep) ∧
+    ((s.filter (fun ω => HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+      (GD.Q ω) (GD.zavail ω) i)).card : ℚ) ≤ s.card * LiveKind.charge .deep := by
+  constructor
+  · intro ω hω
+    obtain ⟨ask, decoded, request⟩ := context ω hω
+    exact opportunity_of_quarter_request B GD ω hi ask fresh decoded request
+  · refine input_count s _ _ (InputLaw.word (.ordinary y.val) word law ?_)
+    intro ω hω event
+    obtain ⟨ask, decoded, request⟩ := context ω hω
+    have eq := (dq_hit_iff_of_quarter_request B GD ω ask fresh decoded request).mp event
+    exact congrArg Fin.val ((operand ω hω).trans eq)
 
 theorem opportunity_of_upper (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     (upper_byte : ∀ q ∈ (GD.U ω).cells, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4)
@@ -761,8 +846,12 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_of_deep_request
 #print axioms opportunity_of_deep
 #print axioms deep_event_iff_of_request
+#print axioms dq_hit_iff_of_deep_request
 #print axioms deep_count_of_request
+#print axioms opportunity_of_quarter_request
 #print axioms opportunity_of_quarter
+#print axioms dq_hit_iff_of_quarter_request
+#print axioms quarter_count_of_request
 #print axioms opportunity_of_upper
 #print axioms installed_quarter_middle_separate
 #print axioms installed_upper_byte
