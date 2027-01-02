@@ -320,3 +320,30 @@ phase with a buildable conditional target. Transfer of the
 candidate's replay to the venue remains unmeasured. The complete
 certificate still needs its own acceptance run.
 [Pinned policy check](https://github.com/Layr-Labs/shrincs.golf/blob/19d1716df021e4cc2d7de82d2dd4c61ca6a3da9b/verifier/verify.py#L189-L226).
+
+### Required RP-1 supplier restored
+
+On the same source tree, restoring the finalPrice reference to
+Fusion.completed34_by_rows is required for the proof. An in-memory
+R4 rerun measured 14,235 modules and 53,375,232 B, an increase of 67
+modules and 353,552 B. The matching guarded v13 control measured
+39,862,790 packed B, 259,896 B above the preceding control. With the
+same THIN transfer and reserve, the corrected size scenario is
+40,963,064 B. The empty WITH_LENGTH overlay has its own scenario.
+
+| Estimated venue wall s after the repair | Low | Median | High |
+|---|---:|---:|---:|
+| Corrected control build | 3,056 | 10,956 | 38,351 |
+| Corrected control replay | 9,102 | 25,332 | 61,210 |
+| Thin reader | 79 | 471 | 2,589 |
+| Remaining input reserve | 254 | 2,279 | 16,692 |
+| Both exports and challenge overhead | 350 | 1,100 | 2,600 |
+| Total, rounded after summing | 12,841 | 40,140 | 121,442 |
+| Headroom to 34,500 s | 21,659 | −5,640 | −86,942 |
+
+The same donor model estimates 4 / 32 / 213 more host elaboration
+CPU seconds and 4 / 37 / 246 more host replay proxy seconds. These
+differences price the needed repair alone. The RP-1 route changes
+still need matched timings before changing the forecast.
+[Matched corrected control](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8299512287)
+[Corrected phase calculation](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299620781).
