@@ -59,3 +59,15 @@ Thus D itself is a valid global deletion. Applying this to the
 minimal S proves an equivalence even when some keys remain
 overfull. This avoids requiring that the entire residual be
 cheap. The required allocation and its budget are still a gap.
+
+## Connecting the finite proof
+
+Use the finite extension theorem from ReaderFiniteCore2752,
+specialized to the exact row 7 capacity. On active copies the
+signal alternative is impossible. An installed answer witness
+therefore gives a finite edge by pairing its key with the tag of
+the copy. Conversely, the first component of the finite edge
+is the tag equality needed to transport the retained answer.
+This equivalence converts extension in both directions without
+changing the active set, keys, costs or deletions. The estimate
+is two interface lemmas replacing the local minimization proof.

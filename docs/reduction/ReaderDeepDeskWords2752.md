@@ -91,9 +91,9 @@ require release to factor through the raw table and coins.
 ## Source replay
 
 Run reader_desk_2752.py with commit
-`4e4493206319d963e0d785d0fa5d940499eb9230` available from
-`g6elm/reached-tickets`. The measured source counts are fourteen
-registered modules and thirty-four selected theorem declarations with
+`6cb3bdc7214110d43adfaf96a6d36da89fe08a83` available from
+`g6elm/reader-green`. The measured source counts are seventeen
+registered modules and forty-three selected theorem declarations with
 axiom commands, including the weighted result described in
 ReaderWeightedClauseTail2752.md. The replay checks source text.
 Compilation and the resulting axiom lists require the shared build.

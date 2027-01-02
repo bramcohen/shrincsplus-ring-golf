@@ -4,7 +4,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
-REV = "4e4493206319d963e0d785d0fa5d940499eb9230"
+REV = "6cb3bdc7214110d43adfaf96a6d36da89fe08a83"
 
 
 def read(path):
@@ -26,11 +26,15 @@ exports = {
                       "exact_seven_bids", "exact_seven_paths", "exact_seven_result"],
     "InstalledSeven": ["installed_seven_reader", "installed_seven_from_rows"],
     "SevenSaturation": ["seven_no_extension", "seven_missed_overfull", "seven_overfull_bound"],
-    "SevenCore": ["seven_remove_key", "seven_core_exists", "seven_core_bound",
+    "SevenCore": ["seven_active_hit_iff", "seven_extends_iff",
+                  "seven_remove_key", "seven_core_exists", "seven_core_bound",
                   "seven_core_budget_iff", "seven_population_of_light_key"],
     "SevenSlack": ["seven_slack_iff", "seven_split_covers", "seven_split_candidate"],
     "WeightedExceptions": ["seven_exception_iff", "seven_population_allocation_iff"],
-    "WeightedClauseTail": ["bound", "weighted_clause_tail"],
+    "WeightedGridClauses": ["weighted_full_grid_misses"],
+    "FiniteClauses": ["pick_spec", "retained_hit", "bound", "split_grid_card"],
+    "FiniteCore": ["remove_key", "exists_core", "cover_iff"],
+    "WeightedClauseTail": ["weighted_clause_tail"],
 }
 for stem, names in exports.items():
     module = f"Reader{stem}2752"
