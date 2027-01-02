@@ -23,139 +23,178 @@ private def decPGo : List String → List Params
 private def decP (s : String) : List Params :=
   if s == "" then [] else decPGo (s.splitOn ",")
 
+private def b0 : List Params := eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
+private def b1 : List Params := eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
+private def b2 : List Params := eval% decP ")UnR,.a~S,)e?=,1n|@,*4)',)e?=,)mGZ,)ZPM,+R0/,0qma,1n|@,)63|,)eeT,)ymX,)U.],0jq|,0qma,*_7i,)_Kf,)o'1,)sV9,0`sk,0jq|,*<of,)&=d,)hG=,)idI,/0N<,0`sk,*?Jn,+JT+,)0p{,)bdS,.zEk,/0N<,*8ME,+D~t,+X&v,).QM,;>2},.zEk,)HI<,+Ow9,+PF3,+Rk_,;S{%,;>2},+V4}"
+private def b3 : List Params := eval% decP ")Q`t,.hD',)ft`,1eM~,*5`K,)ft`,)mi7,)V4s,+Hrv,0m&Q,1eM~,)T@A,)e7j,)wl3,)QaX,0zoN,0m&Q,*bp*,)at%,)pq2,)sYI,0lO2,0zoN,*@ft,)Dd>,)m~z,)jc_,04L|,0lO2,*?*T,+;Fj,)P5%,)i)O,+Gox,04L|,*=#Y,*VZX,+Hy:,)Llq,9xC[,+Gox,)yVT,*[^l,*`1[,+F?&,9<Of,9xC[,(zS$"
+private def b4 : List Params := eval% decP ")T7@,.a~S,)e?=,1?>W,*4)',)e?=,)hjA,)X^i,+QD>,0NUm,1?>W,)5j3,)b3.,)tOL,)Sq/,0GFN,0NUm,*Yy+,)]kc,)k<*,)np~,0<Q1,0GFN,*9~5,)&Y|,)fM5,)fIz,/&gB,0<Q1,*7i`,+a[6,)0}D,)aVh,.eNB,/&gB,*0da,+Yc_,+ogj,).O>,:Au?,.eNB,)H1P,+e{2,+g27,+i(a,:QyX,:Au?,+C:E"
+private def b5 : List Params := eval% decP ")PG&,.hD',)ft`,1.sP,*5`K,)ft`,)iH),)T^7,+9tm,0Ca9,1.sP,)HmB,)b^q,)sUr,)Pb.,0R+x,0Ca9,*Wyo,)a:7,)m3H,)nxF,0Lse,0R+x,*6eW,)Bz(,)m.y,)g^Q,0%VR,0Lse,*6dr,+Qi?,)O;u,)hMA,+>#H,0%VR,*6BD,*q'l,+a+f,)KsZ,91Bf,+>#H,)uCi,*uKu,*ysf,+^F?,8TXD,91Bf,(zS$"
+private def b6 : List Params := eval% decP ")RZQ,.a~S,)e?=,0lRo,*4)',)e?=,)d55,)VlX,+PXS,0+H|,0lRo,)5EG,)^]V,)o6H,)RXr,0$%x,0+H|,*Ubo,)[1(,)gQ1,)j3|,/tAo,0$%x,*73i,)&w<,)dS`,)c2*,.{)?,/tAo,*05W,+xC5,)1/g,)`J4,.P'n,.{)?,*''?,+o{_,.+.d,).M/,9I>u,.P'n,)Gse,+{Y>,+}V0,+~ys,9T'q,9I>u,+0jc"
+private def b7 : List Params := eval% decP ")O.M,.hD',)ft`,0Tns,*5`K,)ft`,)e(h,)S*w,+)7H,/vq0,0Tns,)=SZ,)`)v,)oC2,)Obk,0)rI,/vq0,*N6?,)`ZM,)iQ],)j?R,0/3b,0)rI,**q},)A6A,)l9&,)dYg,/tow,0/3b,*.Kn,+inS,)NBu,)gp9,+4@F,/tow,*/f;,+1Nf,+x}',)JzO,8F{),+4@F,)q3T,+51j,+:XE,+v44,7p#s,8F{),(zS$"
+private def b8 : List Params := eval% decP ")Q#*,.a~S,)e?=,0@X.,*4)',)e?=,)_^2,)Tzv,+Omo,/gBx,0@X.,)4{],)Z.t,)i{I,)QAp,/_l%,/gBx,*QMx,)YPp,)ci>,)eT3,/RA5,/_l%,*4DK,)'9X,)bZa,)_um,.sO.,/RA5,*&dJ,.5gj,)1<1,)_=k,.<05,.sO.,){P2,.)o>,.E4Q,).Jz,8T6h,.<05,)GZ{,.7o*,.:ZS,.;Kj,8Z/3,8T6h,*xiw"
+private def b9 : List Params := eval% decP ")Mp.,.hD',)ft`,/~5M,*5`K,)ft`,)`j5,)QU},*vo3,/PRs,/~5M,)2Ng,)]Sz,)k3%,)NcZ,/a&},/PRs,*DYA,)_{i,)ern,)edl,/lAh,/a&},)}1u,)?M),)kC;,)aWC,/h=#,/lAh,*$=<,.%X<,)MJ$,)g85,+(ge,/h=#,*'59,+Lt[,.7Z6,)J%Q,7`.q,+(ge,)m#r,+OlF,+V>k,.4d_,72cj,7`.q,(zS$"
+private def b10 : List Params := eval% decP ")Mq],.a~S,)e?=,/}_l,*4)',)e?=,)]:i,)Qft,+NIx,/KJ;,/}_l,)4*3,)XUS,)gKe,)NUt,/FQL,/KJ;,*Gz1,)YZV,)a^M,)cA},/>+W,/FQL,*.B`,)(aO,)avM,)^1%,._K2,/>+W,)~1K,.B@},)2br,)^[c,..xW,._K2,)vk+,.9D:,.QqJ,)/q?,82{[,..xW,)F2f,.E6S,.GDz,.I_S,84Dj,82{[,*lGk"
+private def b11 : List Params := eval% decP ")KrW,.hD',)ft`,/i]Q,*5`K,)ft`,)[x9,)O99,*v}P,/94k,/i]Q,)2_e,)Yc$,)fs>,)LY),/Ieq,/94k,*;Ts,)[sR,)b^o,)b5v,/Uh~,/Ieq,)xuc,)@;m,)gn{,)^Zc,/O(g,/Uh~,)|Y5,.633,)Ls.,)c{#,+$V[,/O(g,*$SB,+[Ax,.EgT,)IS},7QVT,+$V[,)kH[,+_@2,+f=F,.C5P,6~6d,7QVT,(zS$"
+private def b12 : List Params := eval% decP ")Jec,.a~S,)e?=,/aVN,*4)',)e?=,)Ys7,)NSK,+M%;,/1<(,/aVN,)36o,)V}S,)dw{,)Kl.,/.p;,/1<(,*>WJ,)Ye>,)_S>,)a0R,/(@r,/.p;,*&Ey,)*.f,)a7@,)[Fe,.Jpu,/(@r,)y[I,.O*H,)4.x,)]z`,+{yi,.Jpu,)r.:,.G.D,._eP,)1<{,7lE&,+{yi,)Ddo,.RlE,.T@|,.X..,7iJ0,7lE&,*`9z"
+private def b13 : List Params := eval% decP ")Iu],.hD',)ft`,/TQ$,*5`K,)ft`,)X.Q,)Lw?,*w1m,.|J^,/TQ$,)2oc,)Vr@,)b[=,)JP8,/3wO,.|J^,*2[W,)Xld,)_KG,)^cs,/@aE,/3wO,)tb*,)A(_,)dAQ,)Z`D,/7N~,/@aE,)xx&,.E#[,)LA:,)`eH,*|Hc,/7N~,)}sK,+k&x,.T/X,)I%Q,7D/*,*|Hc,)ilh,+n+j,+uV8,.Qx4,6op7,7D/*,(zS$"
+private def b14 : List Params := eval% decP ")GZ=,.a~S,)e?=,/E<|,*4)',)e?=,)WQS,)KBX,+K^m,.qpP,/E<|,)2A[,)UJv,)bJ2,)I&S,.qk%,.qpP,*5A[,)Yo$,)]Il,)^yj,.p{7,.qk%,)|N8,)+V@,)`R9,)Y]s,.7dI,.p{7,)u/@,.]'>,)5U@,)]>c,+o3M,.7dI,)mNU,.U*|,.lj|,)2c{,7KFz,+o3M,)C<;,.aZ{,.bNu,.gmt,7D=`,7KFz,*S?*"
+private def b15 : List Params := eval% decP ")Gy>,.hD',)ft`,/@l4,*5`K,)ft`,)T@{,)J[6,*w@1,.f:.,/@l4,)3#a,)T&m,)^Fz,)HH',.x]h,.f:.,*'n:,)UgB,)[:P,)Z8`,/*'t,.x]h,)pP&,)AsZ,)`pr,)WfB,.zOH,/*'t,)u=o,.T0',)KjK,)]PE,*x<w,.zOH,){9U,+z'+,.che,)HT(,76kG,*x<w,)h6<,+}4e,.)0o,.ax/,6aZ5,76kG,(zS$"
+private def b16 : List Params := eval% decP ")DQF,.a~S,)e?=,/(j=,*4)',)e?=,)U1b,)H3?,+J;Y,.X0`,/(j=,)1LT,)Ss`,)_x<,)F@.,.Z@H,.X0`,**7S,)Yxh,)Z@{,)[ih,.^$n,.Z@H,)v[M,)/#:,)_n9,)WtP,+~~m,.^$n,)p`0,.j7x,)6}&,)[]l,+bYE,+~~m,)hr},.d@J,.z&1,)40?,7*$=,+bYE,)Ao#,.o_[,.oo{,.vj;,6zwn,7*$=,*GVq"
+private def b17 : List Params := eval% decP ")E}T,.hD',)ft`,/+Q7,*5`K,)ft`,)PU],)H@w,*wNN,.OZy,/+Q7,)35`,)Q:S,)Y5?,)F@W,.cpY,.OZy,){0g,)RcF,)X)/,)Vj<,.qv[,.cpY,)lAU,)Bb_,)]G$,)TmZ,.d([,.qv[,)q`S,.dRu,)K8`,)Y=u,*t3=,.d([,)xZ_,./Bv,.r^@,)H%`,7'VG,*t3=,)fZ3,.2UM,.;$f,.q5h,6RPS,7'VG,(zS$"
+private def b18 : List Params := eval% decP ")C<y,.a~S,)e?=,.swn,*4)',)e?=,)R(1,)FIn,+Ha>,.D7K,.swn,)0G[,)QWq,)[&_,)DoH,.J9d,.D7K,*('v,)WF2,)XC7,)X9S,.NWi,.J9d,)n}:,)0S_,)^.?,)Up?,+qI@,.NWi,)m${,.s%x,)8pe,)Z+t,+YVE,+qI@,)eTy,.kym,/&T?,)5tE,7+1&,+YVE,)?4y,.x;7,.x%G,.~ZD,6{2D,7+1&,*B|U"
+private def b19 : List Params := eval% decP ")D*#,.hD',)ft`,.tJ%,*5`K,)ft`,)O#S,)FRs,*t%A,.@/=,.tJ%,)1$A,)P4n,)W's,)D_w,.Qog,.@/=,)yAJ,)Rg=,)W6s,)TwV,.^8T,.Qog,)hf;,)Adk,)[p{,)T1c,.RCQ,.^8T,)n&~,.nb+,)JHV,)Xe],*m5+,.RCQ,)pp8,.6nl,.}U:,)G&7,7(l;,*m5+,)bK),.=^z,.BpV,.{E0,6WFK,7(l;,(zS$"
+private def b20 : List Params := eval% decP ")B&f,.a~S,)e?=,.cGV,*4)',)e?=,)N~(,)Dam,+G*>,.0ha,.cGV,)/Bs,)O=s,)W5@,)CD&,.:Mx,.0ha,*%vy,)ToW,)VF&,)Tf4,.@EH,.:Mx,)gLM,)2'J,)[Hl,)Slh,+d'B,.@EH,)iIf,.{yu,):dz,)XX@,+QZm,+d'B,)b9S,.s_5,/1.e,)7^x,7.;r,+QZm,)<U|,/$yA,/$?_,/*Q`,6{Fv,7.;r,*>J*"
+private def b21 : List Params := eval% decP ")B5&,.hD',)ft`,.agv,*5`K,)ft`,)MNl,)DfA,*pZb,.0vw,.agv,).qh,)O/>,)Ty1,)B~c,.A2f,.0vw,)wRX,)Rk5,)VBg,)S)E,.I|k,.A2f,)e1s,)@g),)[?z,)SOr,.Az9,.I|k,)jMF,.xzx,)IXV,)X2H,*f=+,.Az9,)i3Q,.>Eo,/.Y:,)F&w,7*%7,*f=+,)^>V,.Htu,.Jf},/)`&,6]=e,7*%7,(zS$"
+private def b22 : List Params := eval% decP ")@nj,.a~S,)e?=,.R3|,*4)',)e?=,)KyK,)By=,+EQX,+whH,.R3|,).>A,)L~c,)SD7,)At$,.(}W,+whH,*#j],)R>{,)TIN,)Q9d,.2HD,.(}W,)`##,)3XY,)Ydg,)Qio,+UwS,.2HD,)eoH,/(yv,)<Xh,)W(+,+IgZ,+UwS,)^yh,.{I],/9jN,)9H},7/Fi,+IgZ,)9y/,//e',/._l,/4O6,6{[M,7/Fi,*9uM"
+private def b23 : List Params := eval% decP ")@>^,.hD',)ft`,.NN*,*5`K,)ft`,)KyK,)By=,*m6S,+{}I,.NN*,)*cy,)N'y,)Ro*,)ACu,.0m|,+{}I,)ue7,)Ro*,)UNe,)Q9d,.73P,.0m|,)aYG,)?iR,)Zi},)Ro*,.1s8,.73P,)ft`,/'DS,)Hia,)WY9,*_K8,.1s8,)aYG,.E~',/9jN,)E'k,7+<:,*_K8,)Y4[,.T>O,.Rd+,/6(X,6b6D,7+<:,(zS$"
+private def b24 : List Params := eval% decP ")@p4,.a~S,)e?=,.V|M,*4)',)e?=,)JLL,)Aw),+I.#,+xaA,.V|M,)0h|,)K_X,)QB_,)@Vt,+{K:,+xaA,*%I@,)Q}B,)S9q,)NGH,.+_),+{K:,)cMu,)6E9,)Y(1,)PdP,+UP5,.+_),)co%,/3`N,)>1c,)V6Y,+PB*,+UP5,)]/E,/*Cc,/B|K,):V%,6d0m,+PB*,):;n,/9AN,/8Lk,/=^T,6Uii,6d0m,*>W9"
+private def b25 : List Params := eval% decP ")>}T,.hD',)ft`,.SRN,*5`K,)ft`,)J@8,)AQ$,*p[u,+|C4,.SRN,).||,)I{:,)Q>},)?Uo,.+5X,+|C4,)vZu,)S36,)QDt,)OK;,.+q(,.+5X,)ar(,)>4_,)Zv#,)N}*,.184,.+q(,)j.c,/4/4,)G.u,)WB],*]w/,.184,)`8C,.R?F,/Dqs,)C^+,6guU,*]w/,)Z^o,.a%$,.`A3,/@k{,6Baa,6guU,(zS$"
+private def b26 : List Params := eval% decP ")@qY,.a~S,)e?=,.[mF,*4)',)e?=,)Hzl,)@u',+Le},+yYC,.[mF,)39],)J?h,)OAd,)?;#,+q}},+yYC,*''E,)Qaf,)R(M,)KVB,.&w=,+q}},)fyY,)93/,)XI[,)O_A,+U'r,.&w=,)ao;,/<MW,)?e%,)UC6,+V|f,+U'r,)Z?O,/7Ih,/L<b,);d=,6>hK,+V|f,):XT,/C&#,/BD<,/Fu0,61ia,6>hK,*C=&"
+private def b27 : List Params := eval% decP ")=bd,.hD',)ft`,.XYU,*5`K,)ft`,)HbJ,)@(+,*t'i,+|cz,.XYU,)1<s,)Eu2,)Oj:,)=i=,.'X^,+|cz,)wQb,)SQB,)M=^,)M^@,+~^),.'X^,)b/h,)<Z5,)[&$,)K3C,.0W3,+~^),)mD<,/?#C,)ENU,)W*&,*[HA,.0W3,)^qW,._ks,/P)>,)B7f,6H18,*[HA,)].F,.lx#,.m/|,/K^],5~gc,6H18,(zS$"
+private def b28 : List Params := eval% decP ")@s#,.a~S,)e?=,.a`g,*4)',)e?=,)GNP,)?s5,+PDR,+zRM,.a`g,)5f=,)H{7,)MAF,)=yI,+h`a,+zRM,*(cn,)QE1,)Pu<,)HgR,+~7x,+h`a,)jL*,);|=,)Wj1,)NYB,+T]W,+~7x,)_p),/EC>,)A=i,)TOw,+^bX,+T]W,)XP*,/B[|,/U`=,)<qh,5u6s,+^bX,):v<,/Lqk,/LEC,/P:(,5hYL,5u6s,*H#t"
+private def b29 : List Params := eval% decP ")<G0,.hD',)ft`,.^dB,*5`K,)ft`,)G(&,)>]P,*wR1,+}'h,.^dB,)3W],)Aq^,)N:s,);|9,.#~/,+}'h,)xHY,)SpP,)I8z,)Kpr,+uSJ,.#~/,)bGM,);%/,)[4&,)GEr,./w7,+uSJ,)p[H,/J%4,)Co],)VoM,*Yto,./w7,)]P*,.lMi,/[Jq,)@la,6'}8,*Yto,)^X;,.x}_,.z/j,/V[e,5aGI,6'}8,(zS$"
+private def b30 : List Params := eval% decP ")@;V,.a~S,)e?=,.c#$,*4)',)e?=,)E|u,)@*{,+PE/,+y;z,.c#$,)5go,)G|<,)L.$,)>^W,+c`^,+y;z,*'qA,)P%S,)OQ*,)G/i,+wva,+c`^,)hF7,);OR,)VK5,)LqB,+O4I,+wva,)_xF,/Qn/,)AJU,)RgE,+Z72,+O4I,)Y|.,/IP@,/_O=,)=Xq,5bq4,+Z72,):rZ,/Sj3,/Sad,/WP@,5WNj,5bq4,*E&q"
+private def b31 : List Params := eval% decP ")=cY,.hD',)ft`,._41,*5`K,)ft`,)Fl),)?[#,*x|8,+{*@,._41,)4`4,)E7I,)N<u,)<~U,+tdO,+{*@,)yJd,)S'D,)Jrk,)L*{,+u)T,+tdO,)bW.,);xJ,)YZ/,)Hq*,.%&;,+u)T,)kY(,/Z#},)D_y,)Uh/,*U<w,.%&;,)Z76,.v^E,/k%W,)A_h,5ke4,*U<w,)]Q7,/'B@,/(}9,/cqF,5Hl4,5ke4,(zS$"
+private def b32 : List Params := eval% decP ")?_2,.a~S,)e?=,.dCO,*4)',)e?=,)DP_,)@@h,+PEg,+x#],.dCO,)5iG,)F}O,)Jtt,)?Bm,+^cM,+x#],*&~y,)Nd4,)N.8,)ERI,+q_q,+^cM,)f@z,):}l,)U+Q,)K.l,+Iih,+q_q,)`$c,/_L{,)AWB,)P~?,+Vh/,+Iih,)[MM,/PI8,/hF_,)>A&,5OeK,+Vh/,):ny,/Zg0,/[&4,/_lX,5GS[,5OeK,*B+$"
+private def b33 : List Params := eval% decP ")?#A,.hD',)ft`,._^{,*5`K,)ft`,)FS/,)@Yb,*zKX,+y/@,._^{,)5gw,)HX|,)N>x,)>%&,+iW~,+y/@,)zL|,)R<A,)LR%,)LC*,+t]a,+iW~,)bgi,)<or,)X%V,)JA_,+x;y,+t]a,)fZJ,/k=A,)EOD,)T`z,*Pbo,+x;y,)Wy*,/$xT,/yrG,)BQz,5Roa,*Pbo,)[JC,/3lg,/5|U,/p:8,51WD,5Roa,(zS$"
+private def b34 : List Params := eval% decP ")?%n,.a~S,)e?=,.ec0,*4)',)e?=,)C#h,)@TU,+PFC,+viN,.ec0,)5jy,)E~q,)Ia},)@&/,+Xi/,+viN,*&2_,)MF.,)Le^,)CvN,+kLI,+Xi/,)d<B,):Q/,)Sj*,)IFg,+DGT,+kLI,)`/#,/l<#,)Ae/,)O;b,+S?O,+DGT,)]z1,/WFf,/qEN,)?'A,5=mH,+S?O,):k=,/bhd,/cMm,/g2u,57hn,5=mH,*?2F"
+private def b35 : List Params := eval% decP ")@AA,.hD',)ft`,.`.m,*5`K,)ft`,)F;4,)AXQ,*{v7,+w2h,.`.m,)6oq,)K}A,)N@{,)?'c,+^ZL,+w2h,){OH,)QOF,)N2c,)LY7,+t4p,+^ZL,)bwJ,)=gJ,)VNF,)KmV,+oX4,+t4p,)a`L,/{n],)F?s,)SX|,*L0S,+oX4,)Uai,/1CI,0.w[,)CE<,5;B1,*L0S,)ZC`,/>G),/A+s,/|lJ,4teI,5;B1,(zS$"
+private def b36 : List Params := eval% decP ")>JU,.a~S,)e?=,.g%|,*4)',)e?=,)AT6,)@iC,+PFz,+uRO,.g%|,)5lP,)E$E,)HN@,)@gQ,+SqZ,+uRO,*%@M,)L'@,)KBE,)B?x,+e>A,+SqZ,)b8B,):#O,)RKz,)G`0,+?'h,+e>A,)`7A,/y:N,)Aqv,)MSU,+Os9,+?'h,)_L3,/_Hs,/zKl,)?kc,5*.o,+Os9,):g[,/inw,/jy],/nX@,5&25,5*.o,*<8v"
+private def b37 : List Params := eval% decP ")A^Z,.hD',)ft`,.`Xb,*5`K,)ft`,)E}9,)BWO,*}F+,+u6[,.`Xb,)7w},)OHO,)NB},)@*R,+Rk^,+u6[,)|Q{,)PcT,)Omk,)LpC,+sg$,+Rk^,)c+*,)>_/,)TvW,)M>m,+f}q,+sg$,)[i+,02_@,)G0Q,)RR3,*GZ},+f}q,)SJ8,/;t.,0>7V,)D8c,4~7',*GZ},)Y=1,/I+K,/LEC,0/R3,4^8n,4~7',(zS$"
+
 def banks (n u c : Nat) : List Params := match n, u, c with
-  | 7, 16, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 7, 16, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 7, 32, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 7, 32, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 7, 64, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 7, 64, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 8, 16, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 8, 16, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 8, 32, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 8, 32, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 8, 64, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 8, 64, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 9, 16, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 9, 16, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 9, 32, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 9, 32, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 9, 64, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 9, 64, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 10, 16, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 10, 16, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 10, 32, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 10, 32, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 10, 64, 0 => eval% decP ")WK/,.a~S,)e?=,2E_>,*4)',)e?=,)r'',)]Cb,+Rv%,1;7r,2E_>,)6Wn,)i>r,*#4o,)VFF,14Qs,1;7r,*cRp,)a+5,)rr?,)x?g,1)QT,14Qs,*?bF,)%{K,)jAx,)m#O,/8<2,1)QT,*G5.,+5*9,)0dX,)cqQ,/5k8,/8<2,*@?O,+0rz,+B#F,).S],<>;Y,/5k8,)Hb(,+;L+,+;7J,+>*D,<Z?c,<>;Y,+jZZ"
-  | 10, 64, 1 => eval% decP ")Ry|,.hD',)ft`,2Ce_,*5`K,)ft`,)r21,)Wfu,+X2;,1=%M,2Ce_,)a&~,)glc,)|(),)Ra7,1J+3,1=%M,*ls;,)bRv,)tUv,)x>],11~H,1J+3,*Jv/,)FM~,)nu*,)mj5,0ARS,11~H,*GW{,+#a/,)Q.?,)icb,+Ql/,0ARS,*Ci$,*>){,+2Nb,)Mf9,:h*t,+Ql/,)}lt,*CeZ,*FCr,+/vP,:$mg,:h*t,(zS$"
-  | 11, 16, 0 => eval% decP ")UnR,.a~S,)e?=,1n|@,*4)',)e?=,)mGZ,)ZPM,+R0/,0qma,1n|@,)63|,)eeT,)ymX,)U.],0jq|,0qma,*_7i,)_Kf,)o'1,)sV9,0`sk,0jq|,*<of,)&=d,)hG=,)idI,/0N<,0`sk,*?Jn,+JT+,)0p{,)bdS,.zEk,/0N<,*8ME,+D~t,+X&v,).QM,;>2},.zEk,)HI<,+Ow9,+PF3,+Rk_,;S{%,;>2},+V4}"
-  | 11, 16, 1 => eval% decP ")Q`t,.hD',)ft`,1eM~,*5`K,)ft`,)mi7,)V4s,+Hrv,0m&Q,1eM~,)T@A,)e7j,)wl3,)QaX,0zoN,0m&Q,*bp*,)at%,)pq2,)sYI,0lO2,0zoN,*@ft,)Dd>,)m~z,)jc_,04L|,0lO2,*?*T,+;Fj,)P5%,)i)O,+Gox,04L|,*=#Y,*VZX,+Hy:,)Llq,9xC[,+Gox,)yVT,*[^l,*`1[,+F?&,9<Of,9xC[,(zS$"
-  | 11, 32, 0 => eval% decP ")UnR,.a~S,)e?=,1n|@,*4)',)e?=,)mGZ,)ZPM,+R0/,0qma,1n|@,)63|,)eeT,)ymX,)U.],0jq|,0qma,*_7i,)_Kf,)o'1,)sV9,0`sk,0jq|,*<of,)&=d,)hG=,)idI,/0N<,0`sk,*?Jn,+JT+,)0p{,)bdS,.zEk,/0N<,*8ME,+D~t,+X&v,).QM,;>2},.zEk,)HI<,+Ow9,+PF3,+Rk_,;S{%,;>2},+V4}"
-  | 11, 32, 1 => eval% decP ")Q`t,.hD',)ft`,1eM~,*5`K,)ft`,)mi7,)V4s,+Hrv,0m&Q,1eM~,)T@A,)e7j,)wl3,)QaX,0zoN,0m&Q,*bp*,)at%,)pq2,)sYI,0lO2,0zoN,*@ft,)Dd>,)m~z,)jc_,04L|,0lO2,*?*T,+;Fj,)P5%,)i)O,+Gox,04L|,*=#Y,*VZX,+Hy:,)Llq,9xC[,+Gox,)yVT,*[^l,*`1[,+F?&,9<Of,9xC[,(zS$"
-  | 11, 64, 0 => eval% decP ")UnR,.a~S,)e?=,1n|@,*4)',)e?=,)mGZ,)ZPM,+R0/,0qma,1n|@,)63|,)eeT,)ymX,)U.],0jq|,0qma,*_7i,)_Kf,)o'1,)sV9,0`sk,0jq|,*<of,)&=d,)hG=,)idI,/0N<,0`sk,*?Jn,+JT+,)0p{,)bdS,.zEk,/0N<,*8ME,+D~t,+X&v,).QM,;>2},.zEk,)HI<,+Ow9,+PF3,+Rk_,;S{%,;>2},+V4}"
-  | 11, 64, 1 => eval% decP ")Q`t,.hD',)ft`,1eM~,*5`K,)ft`,)mi7,)V4s,+Hrv,0m&Q,1eM~,)T@A,)e7j,)wl3,)QaX,0zoN,0m&Q,*bp*,)at%,)pq2,)sYI,0lO2,0zoN,*@ft,)Dd>,)m~z,)jc_,04L|,0lO2,*?*T,+;Fj,)P5%,)i)O,+Gox,04L|,*=#Y,*VZX,+Hy:,)Llq,9xC[,+Gox,)yVT,*[^l,*`1[,+F?&,9<Of,9xC[,(zS$"
-  | 12, 16, 0 => eval% decP ")T7@,.a~S,)e?=,1?>W,*4)',)e?=,)hjA,)X^i,+QD>,0NUm,1?>W,)5j3,)b3.,)tOL,)Sq/,0GFN,0NUm,*Yy+,)]kc,)k<*,)np~,0<Q1,0GFN,*9~5,)&Y|,)fM5,)fIz,/&gB,0<Q1,*7i`,+a[6,)0}D,)aVh,.eNB,/&gB,*0da,+Yc_,+ogj,).O>,:Au?,.eNB,)H1P,+e{2,+g27,+i(a,:QyX,:Au?,+C:E"
-  | 12, 16, 1 => eval% decP ")PG&,.hD',)ft`,1.sP,*5`K,)ft`,)iH),)T^7,+9tm,0Ca9,1.sP,)HmB,)b^q,)sUr,)Pb.,0R+x,0Ca9,*Wyo,)a:7,)m3H,)nxF,0Lse,0R+x,*6eW,)Bz(,)m.y,)g^Q,0%VR,0Lse,*6dr,+Qi?,)O;u,)hMA,+>#H,0%VR,*6BD,*q'l,+a+f,)KsZ,91Bf,+>#H,)uCi,*uKu,*ysf,+^F?,8TXD,91Bf,(zS$"
-  | 12, 32, 0 => eval% decP ")T7@,.a~S,)e?=,1?>W,*4)',)e?=,)hjA,)X^i,+QD>,0NUm,1?>W,)5j3,)b3.,)tOL,)Sq/,0GFN,0NUm,*Yy+,)]kc,)k<*,)np~,0<Q1,0GFN,*9~5,)&Y|,)fM5,)fIz,/&gB,0<Q1,*7i`,+a[6,)0}D,)aVh,.eNB,/&gB,*0da,+Yc_,+ogj,).O>,:Au?,.eNB,)H1P,+e{2,+g27,+i(a,:QyX,:Au?,+C:E"
-  | 12, 32, 1 => eval% decP ")PG&,.hD',)ft`,1.sP,*5`K,)ft`,)iH),)T^7,+9tm,0Ca9,1.sP,)HmB,)b^q,)sUr,)Pb.,0R+x,0Ca9,*Wyo,)a:7,)m3H,)nxF,0Lse,0R+x,*6eW,)Bz(,)m.y,)g^Q,0%VR,0Lse,*6dr,+Qi?,)O;u,)hMA,+>#H,0%VR,*6BD,*q'l,+a+f,)KsZ,91Bf,+>#H,)uCi,*uKu,*ysf,+^F?,8TXD,91Bf,(zS$"
-  | 12, 64, 0 => eval% decP ")T7@,.a~S,)e?=,1?>W,*4)',)e?=,)hjA,)X^i,+QD>,0NUm,1?>W,)5j3,)b3.,)tOL,)Sq/,0GFN,0NUm,*Yy+,)]kc,)k<*,)np~,0<Q1,0GFN,*9~5,)&Y|,)fM5,)fIz,/&gB,0<Q1,*7i`,+a[6,)0}D,)aVh,.eNB,/&gB,*0da,+Yc_,+ogj,).O>,:Au?,.eNB,)H1P,+e{2,+g27,+i(a,:QyX,:Au?,+C:E"
-  | 12, 64, 1 => eval% decP ")PG&,.hD',)ft`,1.sP,*5`K,)ft`,)iH),)T^7,+9tm,0Ca9,1.sP,)HmB,)b^q,)sUr,)Pb.,0R+x,0Ca9,*Wyo,)a:7,)m3H,)nxF,0Lse,0R+x,*6eW,)Bz(,)m.y,)g^Q,0%VR,0Lse,*6dr,+Qi?,)O;u,)hMA,+>#H,0%VR,*6BD,*q'l,+a+f,)KsZ,91Bf,+>#H,)uCi,*uKu,*ysf,+^F?,8TXD,91Bf,(zS$"
-  | 13, 16, 0 => eval% decP ")RZQ,.a~S,)e?=,0lRo,*4)',)e?=,)d55,)VlX,+PXS,0+H|,0lRo,)5EG,)^]V,)o6H,)RXr,0$%x,0+H|,*Ubo,)[1(,)gQ1,)j3|,/tAo,0$%x,*73i,)&w<,)dS`,)c2*,.{)?,/tAo,*05W,+xC5,)1/g,)`J4,.P'n,.{)?,*''?,+o{_,.+.d,).M/,9I>u,.P'n,)Gse,+{Y>,+}V0,+~ys,9T'q,9I>u,+0jc"
-  | 13, 16, 1 => eval% decP ")O.M,.hD',)ft`,0Tns,*5`K,)ft`,)e(h,)S*w,+)7H,/vq0,0Tns,)=SZ,)`)v,)oC2,)Obk,0)rI,/vq0,*N6?,)`ZM,)iQ],)j?R,0/3b,0)rI,**q},)A6A,)l9&,)dYg,/tow,0/3b,*.Kn,+inS,)NBu,)gp9,+4@F,/tow,*/f;,+1Nf,+x}',)JzO,8F{),+4@F,)q3T,+51j,+:XE,+v44,7p#s,8F{),(zS$"
-  | 13, 32, 0 => eval% decP ")RZQ,.a~S,)e?=,0lRo,*4)',)e?=,)d55,)VlX,+PXS,0+H|,0lRo,)5EG,)^]V,)o6H,)RXr,0$%x,0+H|,*Ubo,)[1(,)gQ1,)j3|,/tAo,0$%x,*73i,)&w<,)dS`,)c2*,.{)?,/tAo,*05W,+xC5,)1/g,)`J4,.P'n,.{)?,*''?,+o{_,.+.d,).M/,9I>u,.P'n,)Gse,+{Y>,+}V0,+~ys,9T'q,9I>u,+0jc"
-  | 13, 32, 1 => eval% decP ")O.M,.hD',)ft`,0Tns,*5`K,)ft`,)e(h,)S*w,+)7H,/vq0,0Tns,)=SZ,)`)v,)oC2,)Obk,0)rI,/vq0,*N6?,)`ZM,)iQ],)j?R,0/3b,0)rI,**q},)A6A,)l9&,)dYg,/tow,0/3b,*.Kn,+inS,)NBu,)gp9,+4@F,/tow,*/f;,+1Nf,+x}',)JzO,8F{),+4@F,)q3T,+51j,+:XE,+v44,7p#s,8F{),(zS$"
-  | 13, 64, 0 => eval% decP ")RZQ,.a~S,)e?=,0lRo,*4)',)e?=,)d55,)VlX,+PXS,0+H|,0lRo,)5EG,)^]V,)o6H,)RXr,0$%x,0+H|,*Ubo,)[1(,)gQ1,)j3|,/tAo,0$%x,*73i,)&w<,)dS`,)c2*,.{)?,/tAo,*05W,+xC5,)1/g,)`J4,.P'n,.{)?,*''?,+o{_,.+.d,).M/,9I>u,.P'n,)Gse,+{Y>,+}V0,+~ys,9T'q,9I>u,+0jc"
-  | 13, 64, 1 => eval% decP ")O.M,.hD',)ft`,0Tns,*5`K,)ft`,)e(h,)S*w,+)7H,/vq0,0Tns,)=SZ,)`)v,)oC2,)Obk,0)rI,/vq0,*N6?,)`ZM,)iQ],)j?R,0/3b,0)rI,**q},)A6A,)l9&,)dYg,/tow,0/3b,*.Kn,+inS,)NBu,)gp9,+4@F,/tow,*/f;,+1Nf,+x}',)JzO,8F{),+4@F,)q3T,+51j,+:XE,+v44,7p#s,8F{),(zS$"
-  | 14, 16, 0 => eval% decP ")Q#*,.a~S,)e?=,0@X.,*4)',)e?=,)_^2,)Tzv,+Omo,/gBx,0@X.,)4{],)Z.t,)i{I,)QAp,/_l%,/gBx,*QMx,)YPp,)ci>,)eT3,/RA5,/_l%,*4DK,)'9X,)bZa,)_um,.sO.,/RA5,*&dJ,.5gj,)1<1,)_=k,.<05,.sO.,){P2,.)o>,.E4Q,).Jz,8T6h,.<05,)GZ{,.7o*,.:ZS,.;Kj,8Z/3,8T6h,*xiw"
-  | 14, 16, 1 => eval% decP ")Mp.,.hD',)ft`,/~5M,*5`K,)ft`,)`j5,)QU},*vo3,/PRs,/~5M,)2Ng,)]Sz,)k3%,)NcZ,/a&},/PRs,*DYA,)_{i,)ern,)edl,/lAh,/a&},)}1u,)?M),)kC;,)aWC,/h=#,/lAh,*$=<,.%X<,)MJ$,)g85,+(ge,/h=#,*'59,+Lt[,.7Z6,)J%Q,7`.q,+(ge,)m#r,+OlF,+V>k,.4d_,72cj,7`.q,(zS$"
-  | 14, 32, 0 => eval% decP ")Q#*,.a~S,)e?=,0@X.,*4)',)e?=,)_^2,)Tzv,+Omo,/gBx,0@X.,)4{],)Z.t,)i{I,)QAp,/_l%,/gBx,*QMx,)YPp,)ci>,)eT3,/RA5,/_l%,*4DK,)'9X,)bZa,)_um,.sO.,/RA5,*&dJ,.5gj,)1<1,)_=k,.<05,.sO.,){P2,.)o>,.E4Q,).Jz,8T6h,.<05,)GZ{,.7o*,.:ZS,.;Kj,8Z/3,8T6h,*xiw"
-  | 14, 32, 1 => eval% decP ")Mp.,.hD',)ft`,/~5M,*5`K,)ft`,)`j5,)QU},*vo3,/PRs,/~5M,)2Ng,)]Sz,)k3%,)NcZ,/a&},/PRs,*DYA,)_{i,)ern,)edl,/lAh,/a&},)}1u,)?M),)kC;,)aWC,/h=#,/lAh,*$=<,.%X<,)MJ$,)g85,+(ge,/h=#,*'59,+Lt[,.7Z6,)J%Q,7`.q,+(ge,)m#r,+OlF,+V>k,.4d_,72cj,7`.q,(zS$"
-  | 14, 64, 0 => eval% decP ")Q#*,.a~S,)e?=,0@X.,*4)',)e?=,)_^2,)Tzv,+Omo,/gBx,0@X.,)4{],)Z.t,)i{I,)QAp,/_l%,/gBx,*QMx,)YPp,)ci>,)eT3,/RA5,/_l%,*4DK,)'9X,)bZa,)_um,.sO.,/RA5,*&dJ,.5gj,)1<1,)_=k,.<05,.sO.,){P2,.)o>,.E4Q,).Jz,8T6h,.<05,)GZ{,.7o*,.:ZS,.;Kj,8Z/3,8T6h,*xiw"
-  | 14, 64, 1 => eval% decP ")Mp.,.hD',)ft`,/~5M,*5`K,)ft`,)`j5,)QU},*vo3,/PRs,/~5M,)2Ng,)]Sz,)k3%,)NcZ,/a&},/PRs,*DYA,)_{i,)ern,)edl,/lAh,/a&},)}1u,)?M),)kC;,)aWC,/h=#,/lAh,*$=<,.%X<,)MJ$,)g85,+(ge,/h=#,*'59,+Lt[,.7Z6,)J%Q,7`.q,+(ge,)m#r,+OlF,+V>k,.4d_,72cj,7`.q,(zS$"
-  | 15, 16, 0 => eval% decP ")Mq],.a~S,)e?=,/}_l,*4)',)e?=,)]:i,)Qft,+NIx,/KJ;,/}_l,)4*3,)XUS,)gKe,)NUt,/FQL,/KJ;,*Gz1,)YZV,)a^M,)cA},/>+W,/FQL,*.B`,)(aO,)avM,)^1%,._K2,/>+W,)~1K,.B@},)2br,)^[c,..xW,._K2,)vk+,.9D:,.QqJ,)/q?,82{[,..xW,)F2f,.E6S,.GDz,.I_S,84Dj,82{[,*lGk"
-  | 15, 16, 1 => eval% decP ")KrW,.hD',)ft`,/i]Q,*5`K,)ft`,)[x9,)O99,*v}P,/94k,/i]Q,)2_e,)Yc$,)fs>,)LY),/Ieq,/94k,*;Ts,)[sR,)b^o,)b5v,/Uh~,/Ieq,)xuc,)@;m,)gn{,)^Zc,/O(g,/Uh~,)|Y5,.633,)Ls.,)c{#,+$V[,/O(g,*$SB,+[Ax,.EgT,)IS},7QVT,+$V[,)kH[,+_@2,+f=F,.C5P,6~6d,7QVT,(zS$"
-  | 15, 32, 0 => eval% decP ")Mq],.a~S,)e?=,/}_l,*4)',)e?=,)]:i,)Qft,+NIx,/KJ;,/}_l,)4*3,)XUS,)gKe,)NUt,/FQL,/KJ;,*Gz1,)YZV,)a^M,)cA},/>+W,/FQL,*.B`,)(aO,)avM,)^1%,._K2,/>+W,)~1K,.B@},)2br,)^[c,..xW,._K2,)vk+,.9D:,.QqJ,)/q?,82{[,..xW,)F2f,.E6S,.GDz,.I_S,84Dj,82{[,*lGk"
-  | 15, 32, 1 => eval% decP ")KrW,.hD',)ft`,/i]Q,*5`K,)ft`,)[x9,)O99,*v}P,/94k,/i]Q,)2_e,)Yc$,)fs>,)LY),/Ieq,/94k,*;Ts,)[sR,)b^o,)b5v,/Uh~,/Ieq,)xuc,)@;m,)gn{,)^Zc,/O(g,/Uh~,)|Y5,.633,)Ls.,)c{#,+$V[,/O(g,*$SB,+[Ax,.EgT,)IS},7QVT,+$V[,)kH[,+_@2,+f=F,.C5P,6~6d,7QVT,(zS$"
-  | 15, 64, 0 => eval% decP ")Mq],.a~S,)e?=,/}_l,*4)',)e?=,)]:i,)Qft,+NIx,/KJ;,/}_l,)4*3,)XUS,)gKe,)NUt,/FQL,/KJ;,*Gz1,)YZV,)a^M,)cA},/>+W,/FQL,*.B`,)(aO,)avM,)^1%,._K2,/>+W,)~1K,.B@},)2br,)^[c,..xW,._K2,)vk+,.9D:,.QqJ,)/q?,82{[,..xW,)F2f,.E6S,.GDz,.I_S,84Dj,82{[,*lGk"
-  | 15, 64, 1 => eval% decP ")KrW,.hD',)ft`,/i]Q,*5`K,)ft`,)[x9,)O99,*v}P,/94k,/i]Q,)2_e,)Yc$,)fs>,)LY),/Ieq,/94k,*;Ts,)[sR,)b^o,)b5v,/Uh~,/Ieq,)xuc,)@;m,)gn{,)^Zc,/O(g,/Uh~,)|Y5,.633,)Ls.,)c{#,+$V[,/O(g,*$SB,+[Ax,.EgT,)IS},7QVT,+$V[,)kH[,+_@2,+f=F,.C5P,6~6d,7QVT,(zS$"
-  | 16, 16, 0 => eval% decP ")Jec,.a~S,)e?=,/aVN,*4)',)e?=,)Ys7,)NSK,+M%;,/1<(,/aVN,)36o,)V}S,)dw{,)Kl.,/.p;,/1<(,*>WJ,)Ye>,)_S>,)a0R,/(@r,/.p;,*&Ey,)*.f,)a7@,)[Fe,.Jpu,/(@r,)y[I,.O*H,)4.x,)]z`,+{yi,.Jpu,)r.:,.G.D,._eP,)1<{,7lE&,+{yi,)Ddo,.RlE,.T@|,.X..,7iJ0,7lE&,*`9z"
-  | 16, 16, 1 => eval% decP ")Iu],.hD',)ft`,/TQ$,*5`K,)ft`,)X.Q,)Lw?,*w1m,.|J^,/TQ$,)2oc,)Vr@,)b[=,)JP8,/3wO,.|J^,*2[W,)Xld,)_KG,)^cs,/@aE,/3wO,)tb*,)A(_,)dAQ,)Z`D,/7N~,/@aE,)xx&,.E#[,)LA:,)`eH,*|Hc,/7N~,)}sK,+k&x,.T/X,)I%Q,7D/*,*|Hc,)ilh,+n+j,+uV8,.Qx4,6op7,7D/*,(zS$"
-  | 16, 32, 0 => eval% decP ")Jec,.a~S,)e?=,/aVN,*4)',)e?=,)Ys7,)NSK,+M%;,/1<(,/aVN,)36o,)V}S,)dw{,)Kl.,/.p;,/1<(,*>WJ,)Ye>,)_S>,)a0R,/(@r,/.p;,*&Ey,)*.f,)a7@,)[Fe,.Jpu,/(@r,)y[I,.O*H,)4.x,)]z`,+{yi,.Jpu,)r.:,.G.D,._eP,)1<{,7lE&,+{yi,)Ddo,.RlE,.T@|,.X..,7iJ0,7lE&,*`9z"
-  | 16, 32, 1 => eval% decP ")Iu],.hD',)ft`,/TQ$,*5`K,)ft`,)X.Q,)Lw?,*w1m,.|J^,/TQ$,)2oc,)Vr@,)b[=,)JP8,/3wO,.|J^,*2[W,)Xld,)_KG,)^cs,/@aE,/3wO,)tb*,)A(_,)dAQ,)Z`D,/7N~,/@aE,)xx&,.E#[,)LA:,)`eH,*|Hc,/7N~,)}sK,+k&x,.T/X,)I%Q,7D/*,*|Hc,)ilh,+n+j,+uV8,.Qx4,6op7,7D/*,(zS$"
-  | 16, 64, 0 => eval% decP ")Jec,.a~S,)e?=,/aVN,*4)',)e?=,)Ys7,)NSK,+M%;,/1<(,/aVN,)36o,)V}S,)dw{,)Kl.,/.p;,/1<(,*>WJ,)Ye>,)_S>,)a0R,/(@r,/.p;,*&Ey,)*.f,)a7@,)[Fe,.Jpu,/(@r,)y[I,.O*H,)4.x,)]z`,+{yi,.Jpu,)r.:,.G.D,._eP,)1<{,7lE&,+{yi,)Ddo,.RlE,.T@|,.X..,7iJ0,7lE&,*`9z"
-  | 16, 64, 1 => eval% decP ")Iu],.hD',)ft`,/TQ$,*5`K,)ft`,)X.Q,)Lw?,*w1m,.|J^,/TQ$,)2oc,)Vr@,)b[=,)JP8,/3wO,.|J^,*2[W,)Xld,)_KG,)^cs,/@aE,/3wO,)tb*,)A(_,)dAQ,)Z`D,/7N~,/@aE,)xx&,.E#[,)LA:,)`eH,*|Hc,/7N~,)}sK,+k&x,.T/X,)I%Q,7D/*,*|Hc,)ilh,+n+j,+uV8,.Qx4,6op7,7D/*,(zS$"
-  | 17, 16, 0 => eval% decP ")GZ=,.a~S,)e?=,/E<|,*4)',)e?=,)WQS,)KBX,+K^m,.qpP,/E<|,)2A[,)UJv,)bJ2,)I&S,.qk%,.qpP,*5A[,)Yo$,)]Il,)^yj,.p{7,.qk%,)|N8,)+V@,)`R9,)Y]s,.7dI,.p{7,)u/@,.]'>,)5U@,)]>c,+o3M,.7dI,)mNU,.U*|,.lj|,)2c{,7KFz,+o3M,)C<;,.aZ{,.bNu,.gmt,7D=`,7KFz,*S?*"
-  | 17, 16, 1 => eval% decP ")Gy>,.hD',)ft`,/@l4,*5`K,)ft`,)T@{,)J[6,*w@1,.f:.,/@l4,)3#a,)T&m,)^Fz,)HH',.x]h,.f:.,*'n:,)UgB,)[:P,)Z8`,/*'t,.x]h,)pP&,)AsZ,)`pr,)WfB,.zOH,/*'t,)u=o,.T0',)KjK,)]PE,*x<w,.zOH,){9U,+z'+,.che,)HT(,76kG,*x<w,)h6<,+}4e,.)0o,.ax/,6aZ5,76kG,(zS$"
-  | 17, 32, 0 => eval% decP ")GZ=,.a~S,)e?=,/E<|,*4)',)e?=,)WQS,)KBX,+K^m,.qpP,/E<|,)2A[,)UJv,)bJ2,)I&S,.qk%,.qpP,*5A[,)Yo$,)]Il,)^yj,.p{7,.qk%,)|N8,)+V@,)`R9,)Y]s,.7dI,.p{7,)u/@,.]'>,)5U@,)]>c,+o3M,.7dI,)mNU,.U*|,.lj|,)2c{,7KFz,+o3M,)C<;,.aZ{,.bNu,.gmt,7D=`,7KFz,*S?*"
-  | 17, 32, 1 => eval% decP ")Gy>,.hD',)ft`,/@l4,*5`K,)ft`,)T@{,)J[6,*w@1,.f:.,/@l4,)3#a,)T&m,)^Fz,)HH',.x]h,.f:.,*'n:,)UgB,)[:P,)Z8`,/*'t,.x]h,)pP&,)AsZ,)`pr,)WfB,.zOH,/*'t,)u=o,.T0',)KjK,)]PE,*x<w,.zOH,){9U,+z'+,.che,)HT(,76kG,*x<w,)h6<,+}4e,.)0o,.ax/,6aZ5,76kG,(zS$"
-  | 17, 64, 0 => eval% decP ")GZ=,.a~S,)e?=,/E<|,*4)',)e?=,)WQS,)KBX,+K^m,.qpP,/E<|,)2A[,)UJv,)bJ2,)I&S,.qk%,.qpP,*5A[,)Yo$,)]Il,)^yj,.p{7,.qk%,)|N8,)+V@,)`R9,)Y]s,.7dI,.p{7,)u/@,.]'>,)5U@,)]>c,+o3M,.7dI,)mNU,.U*|,.lj|,)2c{,7KFz,+o3M,)C<;,.aZ{,.bNu,.gmt,7D=`,7KFz,*S?*"
-  | 17, 64, 1 => eval% decP ")Gy>,.hD',)ft`,/@l4,*5`K,)ft`,)T@{,)J[6,*w@1,.f:.,/@l4,)3#a,)T&m,)^Fz,)HH',.x]h,.f:.,*'n:,)UgB,)[:P,)Z8`,/*'t,.x]h,)pP&,)AsZ,)`pr,)WfB,.zOH,/*'t,)u=o,.T0',)KjK,)]PE,*x<w,.zOH,){9U,+z'+,.che,)HT(,76kG,*x<w,)h6<,+}4e,.)0o,.ax/,6aZ5,76kG,(zS$"
-  | 18, 16, 0 => eval% decP ")DQF,.a~S,)e?=,/(j=,*4)',)e?=,)U1b,)H3?,+J;Y,.X0`,/(j=,)1LT,)Ss`,)_x<,)F@.,.Z@H,.X0`,**7S,)Yxh,)Z@{,)[ih,.^$n,.Z@H,)v[M,)/#:,)_n9,)WtP,+~~m,.^$n,)p`0,.j7x,)6}&,)[]l,+bYE,+~~m,)hr},.d@J,.z&1,)40?,7*$=,+bYE,)Ao#,.o_[,.oo{,.vj;,6zwn,7*$=,*GVq"
-  | 18, 16, 1 => eval% decP ")E}T,.hD',)ft`,/+Q7,*5`K,)ft`,)PU],)H@w,*wNN,.OZy,/+Q7,)35`,)Q:S,)Y5?,)F@W,.cpY,.OZy,){0g,)RcF,)X)/,)Vj<,.qv[,.cpY,)lAU,)Bb_,)]G$,)TmZ,.d([,.qv[,)q`S,.dRu,)K8`,)Y=u,*t3=,.d([,)xZ_,./Bv,.r^@,)H%`,7'VG,*t3=,)fZ3,.2UM,.;$f,.q5h,6RPS,7'VG,(zS$"
-  | 18, 32, 0 => eval% decP ")DQF,.a~S,)e?=,/(j=,*4)',)e?=,)U1b,)H3?,+J;Y,.X0`,/(j=,)1LT,)Ss`,)_x<,)F@.,.Z@H,.X0`,**7S,)Yxh,)Z@{,)[ih,.^$n,.Z@H,)v[M,)/#:,)_n9,)WtP,+~~m,.^$n,)p`0,.j7x,)6}&,)[]l,+bYE,+~~m,)hr},.d@J,.z&1,)40?,7*$=,+bYE,)Ao#,.o_[,.oo{,.vj;,6zwn,7*$=,*GVq"
-  | 18, 32, 1 => eval% decP ")E}T,.hD',)ft`,/+Q7,*5`K,)ft`,)PU],)H@w,*wNN,.OZy,/+Q7,)35`,)Q:S,)Y5?,)F@W,.cpY,.OZy,){0g,)RcF,)X)/,)Vj<,.qv[,.cpY,)lAU,)Bb_,)]G$,)TmZ,.d([,.qv[,)q`S,.dRu,)K8`,)Y=u,*t3=,.d([,)xZ_,./Bv,.r^@,)H%`,7'VG,*t3=,)fZ3,.2UM,.;$f,.q5h,6RPS,7'VG,(zS$"
-  | 18, 64, 0 => eval% decP ")DQF,.a~S,)e?=,/(j=,*4)',)e?=,)U1b,)H3?,+J;Y,.X0`,/(j=,)1LT,)Ss`,)_x<,)F@.,.Z@H,.X0`,**7S,)Yxh,)Z@{,)[ih,.^$n,.Z@H,)v[M,)/#:,)_n9,)WtP,+~~m,.^$n,)p`0,.j7x,)6}&,)[]l,+bYE,+~~m,)hr},.d@J,.z&1,)40?,7*$=,+bYE,)Ao#,.o_[,.oo{,.vj;,6zwn,7*$=,*GVq"
-  | 18, 64, 1 => eval% decP ")E}T,.hD',)ft`,/+Q7,*5`K,)ft`,)PU],)H@w,*wNN,.OZy,/+Q7,)35`,)Q:S,)Y5?,)F@W,.cpY,.OZy,){0g,)RcF,)X)/,)Vj<,.qv[,.cpY,)lAU,)Bb_,)]G$,)TmZ,.d([,.qv[,)q`S,.dRu,)K8`,)Y=u,*t3=,.d([,)xZ_,./Bv,.r^@,)H%`,7'VG,*t3=,)fZ3,.2UM,.;$f,.q5h,6RPS,7'VG,(zS$"
-  | 19, 16, 0 => eval% decP ")C<y,.a~S,)e?=,.swn,*4)',)e?=,)R(1,)FIn,+Ha>,.D7K,.swn,)0G[,)QWq,)[&_,)DoH,.J9d,.D7K,*('v,)WF2,)XC7,)X9S,.NWi,.J9d,)n}:,)0S_,)^.?,)Up?,+qI@,.NWi,)m${,.s%x,)8pe,)Z+t,+YVE,+qI@,)eTy,.kym,/&T?,)5tE,7+1&,+YVE,)?4y,.x;7,.x%G,.~ZD,6{2D,7+1&,*B|U"
-  | 19, 16, 1 => eval% decP ")D*#,.hD',)ft`,.tJ%,*5`K,)ft`,)O#S,)FRs,*t%A,.@/=,.tJ%,)1$A,)P4n,)W's,)D_w,.Qog,.@/=,)yAJ,)Rg=,)W6s,)TwV,.^8T,.Qog,)hf;,)Adk,)[p{,)T1c,.RCQ,.^8T,)n&~,.nb+,)JHV,)Xe],*m5+,.RCQ,)pp8,.6nl,.}U:,)G&7,7(l;,*m5+,)bK),.=^z,.BpV,.{E0,6WFK,7(l;,(zS$"
-  | 19, 32, 0 => eval% decP ")C<y,.a~S,)e?=,.swn,*4)',)e?=,)R(1,)FIn,+Ha>,.D7K,.swn,)0G[,)QWq,)[&_,)DoH,.J9d,.D7K,*('v,)WF2,)XC7,)X9S,.NWi,.J9d,)n}:,)0S_,)^.?,)Up?,+qI@,.NWi,)m${,.s%x,)8pe,)Z+t,+YVE,+qI@,)eTy,.kym,/&T?,)5tE,7+1&,+YVE,)?4y,.x;7,.x%G,.~ZD,6{2D,7+1&,*B|U"
-  | 19, 32, 1 => eval% decP ")D*#,.hD',)ft`,.tJ%,*5`K,)ft`,)O#S,)FRs,*t%A,.@/=,.tJ%,)1$A,)P4n,)W's,)D_w,.Qog,.@/=,)yAJ,)Rg=,)W6s,)TwV,.^8T,.Qog,)hf;,)Adk,)[p{,)T1c,.RCQ,.^8T,)n&~,.nb+,)JHV,)Xe],*m5+,.RCQ,)pp8,.6nl,.}U:,)G&7,7(l;,*m5+,)bK),.=^z,.BpV,.{E0,6WFK,7(l;,(zS$"
-  | 19, 64, 0 => eval% decP ")C<y,.a~S,)e?=,.swn,*4)',)e?=,)R(1,)FIn,+Ha>,.D7K,.swn,)0G[,)QWq,)[&_,)DoH,.J9d,.D7K,*('v,)WF2,)XC7,)X9S,.NWi,.J9d,)n}:,)0S_,)^.?,)Up?,+qI@,.NWi,)m${,.s%x,)8pe,)Z+t,+YVE,+qI@,)eTy,.kym,/&T?,)5tE,7+1&,+YVE,)?4y,.x;7,.x%G,.~ZD,6{2D,7+1&,*B|U"
-  | 19, 64, 1 => eval% decP ")D*#,.hD',)ft`,.tJ%,*5`K,)ft`,)O#S,)FRs,*t%A,.@/=,.tJ%,)1$A,)P4n,)W's,)D_w,.Qog,.@/=,)yAJ,)Rg=,)W6s,)TwV,.^8T,.Qog,)hf;,)Adk,)[p{,)T1c,.RCQ,.^8T,)n&~,.nb+,)JHV,)Xe],*m5+,.RCQ,)pp8,.6nl,.}U:,)G&7,7(l;,*m5+,)bK),.=^z,.BpV,.{E0,6WFK,7(l;,(zS$"
-  | 20, 16, 0 => eval% decP ")B&f,.a~S,)e?=,.cGV,*4)',)e?=,)N~(,)Dam,+G*>,.0ha,.cGV,)/Bs,)O=s,)W5@,)CD&,.:Mx,.0ha,*%vy,)ToW,)VF&,)Tf4,.@EH,.:Mx,)gLM,)2'J,)[Hl,)Slh,+d'B,.@EH,)iIf,.{yu,):dz,)XX@,+QZm,+d'B,)b9S,.s_5,/1.e,)7^x,7.;r,+QZm,)<U|,/$yA,/$?_,/*Q`,6{Fv,7.;r,*>J*"
-  | 20, 16, 1 => eval% decP ")B5&,.hD',)ft`,.agv,*5`K,)ft`,)MNl,)DfA,*pZb,.0vw,.agv,).qh,)O/>,)Ty1,)B~c,.A2f,.0vw,)wRX,)Rk5,)VBg,)S)E,.I|k,.A2f,)e1s,)@g),)[?z,)SOr,.Az9,.I|k,)jMF,.xzx,)IXV,)X2H,*f=+,.Az9,)i3Q,.>Eo,/.Y:,)F&w,7*%7,*f=+,)^>V,.Htu,.Jf},/)`&,6]=e,7*%7,(zS$"
-  | 20, 32, 0 => eval% decP ")B&f,.a~S,)e?=,.cGV,*4)',)e?=,)N~(,)Dam,+G*>,.0ha,.cGV,)/Bs,)O=s,)W5@,)CD&,.:Mx,.0ha,*%vy,)ToW,)VF&,)Tf4,.@EH,.:Mx,)gLM,)2'J,)[Hl,)Slh,+d'B,.@EH,)iIf,.{yu,):dz,)XX@,+QZm,+d'B,)b9S,.s_5,/1.e,)7^x,7.;r,+QZm,)<U|,/$yA,/$?_,/*Q`,6{Fv,7.;r,*>J*"
-  | 20, 32, 1 => eval% decP ")B5&,.hD',)ft`,.agv,*5`K,)ft`,)MNl,)DfA,*pZb,.0vw,.agv,).qh,)O/>,)Ty1,)B~c,.A2f,.0vw,)wRX,)Rk5,)VBg,)S)E,.I|k,.A2f,)e1s,)@g),)[?z,)SOr,.Az9,.I|k,)jMF,.xzx,)IXV,)X2H,*f=+,.Az9,)i3Q,.>Eo,/.Y:,)F&w,7*%7,*f=+,)^>V,.Htu,.Jf},/)`&,6]=e,7*%7,(zS$"
-  | 20, 64, 0 => eval% decP ")B&f,.a~S,)e?=,.cGV,*4)',)e?=,)N~(,)Dam,+G*>,.0ha,.cGV,)/Bs,)O=s,)W5@,)CD&,.:Mx,.0ha,*%vy,)ToW,)VF&,)Tf4,.@EH,.:Mx,)gLM,)2'J,)[Hl,)Slh,+d'B,.@EH,)iIf,.{yu,):dz,)XX@,+QZm,+d'B,)b9S,.s_5,/1.e,)7^x,7.;r,+QZm,)<U|,/$yA,/$?_,/*Q`,6{Fv,7.;r,*>J*"
-  | 20, 64, 1 => eval% decP ")B5&,.hD',)ft`,.agv,*5`K,)ft`,)MNl,)DfA,*pZb,.0vw,.agv,).qh,)O/>,)Ty1,)B~c,.A2f,.0vw,)wRX,)Rk5,)VBg,)S)E,.I|k,.A2f,)e1s,)@g),)[?z,)SOr,.Az9,.I|k,)jMF,.xzx,)IXV,)X2H,*f=+,.Az9,)i3Q,.>Eo,/.Y:,)F&w,7*%7,*f=+,)^>V,.Htu,.Jf},/)`&,6]=e,7*%7,(zS$"
-  | 21, 16, 0 => eval% decP ")@nj,.a~S,)e?=,.R3|,*4)',)e?=,)KyK,)By=,+EQX,+whH,.R3|,).>A,)L~c,)SD7,)At$,.(}W,+whH,*#j],)R>{,)TIN,)Q9d,.2HD,.(}W,)`##,)3XY,)Ydg,)Qio,+UwS,.2HD,)eoH,/(yv,)<Xh,)W(+,+IgZ,+UwS,)^yh,.{I],/9jN,)9H},7/Fi,+IgZ,)9y/,//e',/._l,/4O6,6{[M,7/Fi,*9uM"
-  | 21, 16, 1 => eval% decP ")@>^,.hD',)ft`,.NN*,*5`K,)ft`,)KyK,)By=,*m6S,+{}I,.NN*,)*cy,)N'y,)Ro*,)ACu,.0m|,+{}I,)ue7,)Ro*,)UNe,)Q9d,.73P,.0m|,)aYG,)?iR,)Zi},)Ro*,.1s8,.73P,)ft`,/'DS,)Hia,)WY9,*_K8,.1s8,)aYG,.E~',/9jN,)E'k,7+<:,*_K8,)Y4[,.T>O,.Rd+,/6(X,6b6D,7+<:,(zS$"
-  | 21, 32, 0 => eval% decP ")@nj,.a~S,)e?=,.R3|,*4)',)e?=,)KyK,)By=,+EQX,+whH,.R3|,).>A,)L~c,)SD7,)At$,.(}W,+whH,*#j],)R>{,)TIN,)Q9d,.2HD,.(}W,)`##,)3XY,)Ydg,)Qio,+UwS,.2HD,)eoH,/(yv,)<Xh,)W(+,+IgZ,+UwS,)^yh,.{I],/9jN,)9H},7/Fi,+IgZ,)9y/,//e',/._l,/4O6,6{[M,7/Fi,*9uM"
-  | 21, 32, 1 => eval% decP ")@>^,.hD',)ft`,.NN*,*5`K,)ft`,)KyK,)By=,*m6S,+{}I,.NN*,)*cy,)N'y,)Ro*,)ACu,.0m|,+{}I,)ue7,)Ro*,)UNe,)Q9d,.73P,.0m|,)aYG,)?iR,)Zi},)Ro*,.1s8,.73P,)ft`,/'DS,)Hia,)WY9,*_K8,.1s8,)aYG,.E~',/9jN,)E'k,7+<:,*_K8,)Y4[,.T>O,.Rd+,/6(X,6b6D,7+<:,(zS$"
-  | 21, 64, 0 => eval% decP ")@nj,.a~S,)e?=,.R3|,*4)',)e?=,)KyK,)By=,+EQX,+whH,.R3|,).>A,)L~c,)SD7,)At$,.(}W,+whH,*#j],)R>{,)TIN,)Q9d,.2HD,.(}W,)`##,)3XY,)Ydg,)Qio,+UwS,.2HD,)eoH,/(yv,)<Xh,)W(+,+IgZ,+UwS,)^yh,.{I],/9jN,)9H},7/Fi,+IgZ,)9y/,//e',/._l,/4O6,6{[M,7/Fi,*9uM"
-  | 21, 64, 1 => eval% decP ")@>^,.hD',)ft`,.NN*,*5`K,)ft`,)KyK,)By=,*m6S,+{}I,.NN*,)*cy,)N'y,)Ro*,)ACu,.0m|,+{}I,)ue7,)Ro*,)UNe,)Q9d,.73P,.0m|,)aYG,)?iR,)Zi},)Ro*,.1s8,.73P,)ft`,/'DS,)Hia,)WY9,*_K8,.1s8,)aYG,.E~',/9jN,)E'k,7+<:,*_K8,)Y4[,.T>O,.Rd+,/6(X,6b6D,7+<:,(zS$"
-  | 22, 16, 0 => eval% decP ")@p4,.a~S,)e?=,.V|M,*4)',)e?=,)JLL,)Aw),+I.#,+xaA,.V|M,)0h|,)K_X,)QB_,)@Vt,+{K:,+xaA,*%I@,)Q}B,)S9q,)NGH,.+_),+{K:,)cMu,)6E9,)Y(1,)PdP,+UP5,.+_),)co%,/3`N,)>1c,)V6Y,+PB*,+UP5,)]/E,/*Cc,/B|K,):V%,6d0m,+PB*,):;n,/9AN,/8Lk,/=^T,6Uii,6d0m,*>W9"
-  | 22, 16, 1 => eval% decP ")>}T,.hD',)ft`,.SRN,*5`K,)ft`,)J@8,)AQ$,*p[u,+|C4,.SRN,).||,)I{:,)Q>},)?Uo,.+5X,+|C4,)vZu,)S36,)QDt,)OK;,.+q(,.+5X,)ar(,)>4_,)Zv#,)N}*,.184,.+q(,)j.c,/4/4,)G.u,)WB],*]w/,.184,)`8C,.R?F,/Dqs,)C^+,6guU,*]w/,)Z^o,.a%$,.`A3,/@k{,6Baa,6guU,(zS$"
-  | 22, 32, 0 => eval% decP ")@p4,.a~S,)e?=,.V|M,*4)',)e?=,)JLL,)Aw),+I.#,+xaA,.V|M,)0h|,)K_X,)QB_,)@Vt,+{K:,+xaA,*%I@,)Q}B,)S9q,)NGH,.+_),+{K:,)cMu,)6E9,)Y(1,)PdP,+UP5,.+_),)co%,/3`N,)>1c,)V6Y,+PB*,+UP5,)]/E,/*Cc,/B|K,):V%,6d0m,+PB*,):;n,/9AN,/8Lk,/=^T,6Uii,6d0m,*>W9"
-  | 22, 32, 1 => eval% decP ")>}T,.hD',)ft`,.SRN,*5`K,)ft`,)J@8,)AQ$,*p[u,+|C4,.SRN,).||,)I{:,)Q>},)?Uo,.+5X,+|C4,)vZu,)S36,)QDt,)OK;,.+q(,.+5X,)ar(,)>4_,)Zv#,)N}*,.184,.+q(,)j.c,/4/4,)G.u,)WB],*]w/,.184,)`8C,.R?F,/Dqs,)C^+,6guU,*]w/,)Z^o,.a%$,.`A3,/@k{,6Baa,6guU,(zS$"
-  | 22, 64, 0 => eval% decP ")@p4,.a~S,)e?=,.V|M,*4)',)e?=,)JLL,)Aw),+I.#,+xaA,.V|M,)0h|,)K_X,)QB_,)@Vt,+{K:,+xaA,*%I@,)Q}B,)S9q,)NGH,.+_),+{K:,)cMu,)6E9,)Y(1,)PdP,+UP5,.+_),)co%,/3`N,)>1c,)V6Y,+PB*,+UP5,)]/E,/*Cc,/B|K,):V%,6d0m,+PB*,):;n,/9AN,/8Lk,/=^T,6Uii,6d0m,*>W9"
-  | 22, 64, 1 => eval% decP ")>}T,.hD',)ft`,.SRN,*5`K,)ft`,)J@8,)AQ$,*p[u,+|C4,.SRN,).||,)I{:,)Q>},)?Uo,.+5X,+|C4,)vZu,)S36,)QDt,)OK;,.+q(,.+5X,)ar(,)>4_,)Zv#,)N}*,.184,.+q(,)j.c,/4/4,)G.u,)WB],*]w/,.184,)`8C,.R?F,/Dqs,)C^+,6guU,*]w/,)Z^o,.a%$,.`A3,/@k{,6Baa,6guU,(zS$"
-  | 23, 16, 0 => eval% decP ")@qY,.a~S,)e?=,.[mF,*4)',)e?=,)Hzl,)@u',+Le},+yYC,.[mF,)39],)J?h,)OAd,)?;#,+q}},+yYC,*''E,)Qaf,)R(M,)KVB,.&w=,+q}},)fyY,)93/,)XI[,)O_A,+U'r,.&w=,)ao;,/<MW,)?e%,)UC6,+V|f,+U'r,)Z?O,/7Ih,/L<b,);d=,6>hK,+V|f,):XT,/C&#,/BD<,/Fu0,61ia,6>hK,*C=&"
-  | 23, 16, 1 => eval% decP ")=bd,.hD',)ft`,.XYU,*5`K,)ft`,)HbJ,)@(+,*t'i,+|cz,.XYU,)1<s,)Eu2,)Oj:,)=i=,.'X^,+|cz,)wQb,)SQB,)M=^,)M^@,+~^),.'X^,)b/h,)<Z5,)[&$,)K3C,.0W3,+~^),)mD<,/?#C,)ENU,)W*&,*[HA,.0W3,)^qW,._ks,/P)>,)B7f,6H18,*[HA,)].F,.lx#,.m/|,/K^],5~gc,6H18,(zS$"
-  | 23, 32, 0 => eval% decP ")@qY,.a~S,)e?=,.[mF,*4)',)e?=,)Hzl,)@u',+Le},+yYC,.[mF,)39],)J?h,)OAd,)?;#,+q}},+yYC,*''E,)Qaf,)R(M,)KVB,.&w=,+q}},)fyY,)93/,)XI[,)O_A,+U'r,.&w=,)ao;,/<MW,)?e%,)UC6,+V|f,+U'r,)Z?O,/7Ih,/L<b,);d=,6>hK,+V|f,):XT,/C&#,/BD<,/Fu0,61ia,6>hK,*C=&"
-  | 23, 32, 1 => eval% decP ")=bd,.hD',)ft`,.XYU,*5`K,)ft`,)HbJ,)@(+,*t'i,+|cz,.XYU,)1<s,)Eu2,)Oj:,)=i=,.'X^,+|cz,)wQb,)SQB,)M=^,)M^@,+~^),.'X^,)b/h,)<Z5,)[&$,)K3C,.0W3,+~^),)mD<,/?#C,)ENU,)W*&,*[HA,.0W3,)^qW,._ks,/P)>,)B7f,6H18,*[HA,)].F,.lx#,.m/|,/K^],5~gc,6H18,(zS$"
-  | 23, 64, 0 => eval% decP ")@qY,.a~S,)e?=,.[mF,*4)',)e?=,)Hzl,)@u',+Le},+yYC,.[mF,)39],)J?h,)OAd,)?;#,+q}},+yYC,*''E,)Qaf,)R(M,)KVB,.&w=,+q}},)fyY,)93/,)XI[,)O_A,+U'r,.&w=,)ao;,/<MW,)?e%,)UC6,+V|f,+U'r,)Z?O,/7Ih,/L<b,);d=,6>hK,+V|f,):XT,/C&#,/BD<,/Fu0,61ia,6>hK,*C=&"
-  | 23, 64, 1 => eval% decP ")=bd,.hD',)ft`,.XYU,*5`K,)ft`,)HbJ,)@(+,*t'i,+|cz,.XYU,)1<s,)Eu2,)Oj:,)=i=,.'X^,+|cz,)wQb,)SQB,)M=^,)M^@,+~^),.'X^,)b/h,)<Z5,)[&$,)K3C,.0W3,+~^),)mD<,/?#C,)ENU,)W*&,*[HA,.0W3,)^qW,._ks,/P)>,)B7f,6H18,*[HA,)].F,.lx#,.m/|,/K^],5~gc,6H18,(zS$"
-  | 24, 16, 0 => eval% decP ")@s#,.a~S,)e?=,.a`g,*4)',)e?=,)GNP,)?s5,+PDR,+zRM,.a`g,)5f=,)H{7,)MAF,)=yI,+h`a,+zRM,*(cn,)QE1,)Pu<,)HgR,+~7x,+h`a,)jL*,);|=,)Wj1,)NYB,+T]W,+~7x,)_p),/EC>,)A=i,)TOw,+^bX,+T]W,)XP*,/B[|,/U`=,)<qh,5u6s,+^bX,):v<,/Lqk,/LEC,/P:(,5hYL,5u6s,*H#t"
-  | 24, 16, 1 => eval% decP ")<G0,.hD',)ft`,.^dB,*5`K,)ft`,)G(&,)>]P,*wR1,+}'h,.^dB,)3W],)Aq^,)N:s,);|9,.#~/,+}'h,)xHY,)SpP,)I8z,)Kpr,+uSJ,.#~/,)bGM,);%/,)[4&,)GEr,./w7,+uSJ,)p[H,/J%4,)Co],)VoM,*Yto,./w7,)]P*,.lMi,/[Jq,)@la,6'}8,*Yto,)^X;,.x}_,.z/j,/V[e,5aGI,6'}8,(zS$"
-  | 24, 32, 0 => eval% decP ")@s#,.a~S,)e?=,.a`g,*4)',)e?=,)GNP,)?s5,+PDR,+zRM,.a`g,)5f=,)H{7,)MAF,)=yI,+h`a,+zRM,*(cn,)QE1,)Pu<,)HgR,+~7x,+h`a,)jL*,);|=,)Wj1,)NYB,+T]W,+~7x,)_p),/EC>,)A=i,)TOw,+^bX,+T]W,)XP*,/B[|,/U`=,)<qh,5u6s,+^bX,):v<,/Lqk,/LEC,/P:(,5hYL,5u6s,*H#t"
-  | 24, 32, 1 => eval% decP ")<G0,.hD',)ft`,.^dB,*5`K,)ft`,)G(&,)>]P,*wR1,+}'h,.^dB,)3W],)Aq^,)N:s,);|9,.#~/,+}'h,)xHY,)SpP,)I8z,)Kpr,+uSJ,.#~/,)bGM,);%/,)[4&,)GEr,./w7,+uSJ,)p[H,/J%4,)Co],)VoM,*Yto,./w7,)]P*,.lMi,/[Jq,)@la,6'}8,*Yto,)^X;,.x}_,.z/j,/V[e,5aGI,6'}8,(zS$"
-  | 24, 64, 0 => eval% decP ")@s#,.a~S,)e?=,.a`g,*4)',)e?=,)GNP,)?s5,+PDR,+zRM,.a`g,)5f=,)H{7,)MAF,)=yI,+h`a,+zRM,*(cn,)QE1,)Pu<,)HgR,+~7x,+h`a,)jL*,);|=,)Wj1,)NYB,+T]W,+~7x,)_p),/EC>,)A=i,)TOw,+^bX,+T]W,)XP*,/B[|,/U`=,)<qh,5u6s,+^bX,):v<,/Lqk,/LEC,/P:(,5hYL,5u6s,*H#t"
-  | 24, 64, 1 => eval% decP ")<G0,.hD',)ft`,.^dB,*5`K,)ft`,)G(&,)>]P,*wR1,+}'h,.^dB,)3W],)Aq^,)N:s,);|9,.#~/,+}'h,)xHY,)SpP,)I8z,)Kpr,+uSJ,.#~/,)bGM,);%/,)[4&,)GEr,./w7,+uSJ,)p[H,/J%4,)Co],)VoM,*Yto,./w7,)]P*,.lMi,/[Jq,)@la,6'}8,*Yto,)^X;,.x}_,.z/j,/V[e,5aGI,6'}8,(zS$"
-  | 25, 16, 0 => eval% decP ")@;V,.a~S,)e?=,.c#$,*4)',)e?=,)E|u,)@*{,+PE/,+y;z,.c#$,)5go,)G|<,)L.$,)>^W,+c`^,+y;z,*'qA,)P%S,)OQ*,)G/i,+wva,+c`^,)hF7,);OR,)VK5,)LqB,+O4I,+wva,)_xF,/Qn/,)AJU,)RgE,+Z72,+O4I,)Y|.,/IP@,/_O=,)=Xq,5bq4,+Z72,):rZ,/Sj3,/Sad,/WP@,5WNj,5bq4,*E&q"
-  | 25, 16, 1 => eval% decP ")=cY,.hD',)ft`,._41,*5`K,)ft`,)Fl),)?[#,*x|8,+{*@,._41,)4`4,)E7I,)N<u,)<~U,+tdO,+{*@,)yJd,)S'D,)Jrk,)L*{,+u)T,+tdO,)bW.,);xJ,)YZ/,)Hq*,.%&;,+u)T,)kY(,/Z#},)D_y,)Uh/,*U<w,.%&;,)Z76,.v^E,/k%W,)A_h,5ke4,*U<w,)]Q7,/'B@,/(}9,/cqF,5Hl4,5ke4,(zS$"
-  | 25, 32, 0 => eval% decP ")@;V,.a~S,)e?=,.c#$,*4)',)e?=,)E|u,)@*{,+PE/,+y;z,.c#$,)5go,)G|<,)L.$,)>^W,+c`^,+y;z,*'qA,)P%S,)OQ*,)G/i,+wva,+c`^,)hF7,);OR,)VK5,)LqB,+O4I,+wva,)_xF,/Qn/,)AJU,)RgE,+Z72,+O4I,)Y|.,/IP@,/_O=,)=Xq,5bq4,+Z72,):rZ,/Sj3,/Sad,/WP@,5WNj,5bq4,*E&q"
-  | 25, 32, 1 => eval% decP ")=cY,.hD',)ft`,._41,*5`K,)ft`,)Fl),)?[#,*x|8,+{*@,._41,)4`4,)E7I,)N<u,)<~U,+tdO,+{*@,)yJd,)S'D,)Jrk,)L*{,+u)T,+tdO,)bW.,);xJ,)YZ/,)Hq*,.%&;,+u)T,)kY(,/Z#},)D_y,)Uh/,*U<w,.%&;,)Z76,.v^E,/k%W,)A_h,5ke4,*U<w,)]Q7,/'B@,/(}9,/cqF,5Hl4,5ke4,(zS$"
-  | 25, 64, 0 => eval% decP ")@;V,.a~S,)e?=,.c#$,*4)',)e?=,)E|u,)@*{,+PE/,+y;z,.c#$,)5go,)G|<,)L.$,)>^W,+c`^,+y;z,*'qA,)P%S,)OQ*,)G/i,+wva,+c`^,)hF7,);OR,)VK5,)LqB,+O4I,+wva,)_xF,/Qn/,)AJU,)RgE,+Z72,+O4I,)Y|.,/IP@,/_O=,)=Xq,5bq4,+Z72,):rZ,/Sj3,/Sad,/WP@,5WNj,5bq4,*E&q"
-  | 25, 64, 1 => eval% decP ")=cY,.hD',)ft`,._41,*5`K,)ft`,)Fl),)?[#,*x|8,+{*@,._41,)4`4,)E7I,)N<u,)<~U,+tdO,+{*@,)yJd,)S'D,)Jrk,)L*{,+u)T,+tdO,)bW.,);xJ,)YZ/,)Hq*,.%&;,+u)T,)kY(,/Z#},)D_y,)Uh/,*U<w,.%&;,)Z76,.v^E,/k%W,)A_h,5ke4,*U<w,)]Q7,/'B@,/(}9,/cqF,5Hl4,5ke4,(zS$"
-  | 26, 16, 0 => eval% decP ")?_2,.a~S,)e?=,.dCO,*4)',)e?=,)DP_,)@@h,+PEg,+x#],.dCO,)5iG,)F}O,)Jtt,)?Bm,+^cM,+x#],*&~y,)Nd4,)N.8,)ERI,+q_q,+^cM,)f@z,):}l,)U+Q,)K.l,+Iih,+q_q,)`$c,/_L{,)AWB,)P~?,+Vh/,+Iih,)[MM,/PI8,/hF_,)>A&,5OeK,+Vh/,):ny,/Zg0,/[&4,/_lX,5GS[,5OeK,*B+$"
-  | 26, 16, 1 => eval% decP ")?#A,.hD',)ft`,._^{,*5`K,)ft`,)FS/,)@Yb,*zKX,+y/@,._^{,)5gw,)HX|,)N>x,)>%&,+iW~,+y/@,)zL|,)R<A,)LR%,)LC*,+t]a,+iW~,)bgi,)<or,)X%V,)JA_,+x;y,+t]a,)fZJ,/k=A,)EOD,)T`z,*Pbo,+x;y,)Wy*,/$xT,/yrG,)BQz,5Roa,*Pbo,)[JC,/3lg,/5|U,/p:8,51WD,5Roa,(zS$"
-  | 26, 32, 0 => eval% decP ")?_2,.a~S,)e?=,.dCO,*4)',)e?=,)DP_,)@@h,+PEg,+x#],.dCO,)5iG,)F}O,)Jtt,)?Bm,+^cM,+x#],*&~y,)Nd4,)N.8,)ERI,+q_q,+^cM,)f@z,):}l,)U+Q,)K.l,+Iih,+q_q,)`$c,/_L{,)AWB,)P~?,+Vh/,+Iih,)[MM,/PI8,/hF_,)>A&,5OeK,+Vh/,):ny,/Zg0,/[&4,/_lX,5GS[,5OeK,*B+$"
-  | 26, 32, 1 => eval% decP ")?#A,.hD',)ft`,._^{,*5`K,)ft`,)FS/,)@Yb,*zKX,+y/@,._^{,)5gw,)HX|,)N>x,)>%&,+iW~,+y/@,)zL|,)R<A,)LR%,)LC*,+t]a,+iW~,)bgi,)<or,)X%V,)JA_,+x;y,+t]a,)fZJ,/k=A,)EOD,)T`z,*Pbo,+x;y,)Wy*,/$xT,/yrG,)BQz,5Roa,*Pbo,)[JC,/3lg,/5|U,/p:8,51WD,5Roa,(zS$"
-  | 26, 64, 0 => eval% decP ")?_2,.a~S,)e?=,.dCO,*4)',)e?=,)DP_,)@@h,+PEg,+x#],.dCO,)5iG,)F}O,)Jtt,)?Bm,+^cM,+x#],*&~y,)Nd4,)N.8,)ERI,+q_q,+^cM,)f@z,):}l,)U+Q,)K.l,+Iih,+q_q,)`$c,/_L{,)AWB,)P~?,+Vh/,+Iih,)[MM,/PI8,/hF_,)>A&,5OeK,+Vh/,):ny,/Zg0,/[&4,/_lX,5GS[,5OeK,*B+$"
-  | 26, 64, 1 => eval% decP ")?#A,.hD',)ft`,._^{,*5`K,)ft`,)FS/,)@Yb,*zKX,+y/@,._^{,)5gw,)HX|,)N>x,)>%&,+iW~,+y/@,)zL|,)R<A,)LR%,)LC*,+t]a,+iW~,)bgi,)<or,)X%V,)JA_,+x;y,+t]a,)fZJ,/k=A,)EOD,)T`z,*Pbo,+x;y,)Wy*,/$xT,/yrG,)BQz,5Roa,*Pbo,)[JC,/3lg,/5|U,/p:8,51WD,5Roa,(zS$"
-  | 27, 16, 0 => eval% decP ")?%n,.a~S,)e?=,.ec0,*4)',)e?=,)C#h,)@TU,+PFC,+viN,.ec0,)5jy,)E~q,)Ia},)@&/,+Xi/,+viN,*&2_,)MF.,)Le^,)CvN,+kLI,+Xi/,)d<B,):Q/,)Sj*,)IFg,+DGT,+kLI,)`/#,/l<#,)Ae/,)O;b,+S?O,+DGT,)]z1,/WFf,/qEN,)?'A,5=mH,+S?O,):k=,/bhd,/cMm,/g2u,57hn,5=mH,*?2F"
-  | 27, 16, 1 => eval% decP ")@AA,.hD',)ft`,.`.m,*5`K,)ft`,)F;4,)AXQ,*{v7,+w2h,.`.m,)6oq,)K}A,)N@{,)?'c,+^ZL,+w2h,){OH,)QOF,)N2c,)LY7,+t4p,+^ZL,)bwJ,)=gJ,)VNF,)KmV,+oX4,+t4p,)a`L,/{n],)F?s,)SX|,*L0S,+oX4,)Uai,/1CI,0.w[,)CE<,5;B1,*L0S,)ZC`,/>G),/A+s,/|lJ,4teI,5;B1,(zS$"
-  | 27, 32, 0 => eval% decP ")?%n,.a~S,)e?=,.ec0,*4)',)e?=,)C#h,)@TU,+PFC,+viN,.ec0,)5jy,)E~q,)Ia},)@&/,+Xi/,+viN,*&2_,)MF.,)Le^,)CvN,+kLI,+Xi/,)d<B,):Q/,)Sj*,)IFg,+DGT,+kLI,)`/#,/l<#,)Ae/,)O;b,+S?O,+DGT,)]z1,/WFf,/qEN,)?'A,5=mH,+S?O,):k=,/bhd,/cMm,/g2u,57hn,5=mH,*?2F"
-  | 27, 32, 1 => eval% decP ")@AA,.hD',)ft`,.`.m,*5`K,)ft`,)F;4,)AXQ,*{v7,+w2h,.`.m,)6oq,)K}A,)N@{,)?'c,+^ZL,+w2h,){OH,)QOF,)N2c,)LY7,+t4p,+^ZL,)bwJ,)=gJ,)VNF,)KmV,+oX4,+t4p,)a`L,/{n],)F?s,)SX|,*L0S,+oX4,)Uai,/1CI,0.w[,)CE<,5;B1,*L0S,)ZC`,/>G),/A+s,/|lJ,4teI,5;B1,(zS$"
-  | 27, 64, 0 => eval% decP ")?%n,.a~S,)e?=,.ec0,*4)',)e?=,)C#h,)@TU,+PFC,+viN,.ec0,)5jy,)E~q,)Ia},)@&/,+Xi/,+viN,*&2_,)MF.,)Le^,)CvN,+kLI,+Xi/,)d<B,):Q/,)Sj*,)IFg,+DGT,+kLI,)`/#,/l<#,)Ae/,)O;b,+S?O,+DGT,)]z1,/WFf,/qEN,)?'A,5=mH,+S?O,):k=,/bhd,/cMm,/g2u,57hn,5=mH,*?2F"
-  | 27, 64, 1 => eval% decP ")@AA,.hD',)ft`,.`.m,*5`K,)ft`,)F;4,)AXQ,*{v7,+w2h,.`.m,)6oq,)K}A,)N@{,)?'c,+^ZL,+w2h,){OH,)QOF,)N2c,)LY7,+t4p,+^ZL,)bwJ,)=gJ,)VNF,)KmV,+oX4,+t4p,)a`L,/{n],)F?s,)SX|,*L0S,+oX4,)Uai,/1CI,0.w[,)CE<,5;B1,*L0S,)ZC`,/>G),/A+s,/|lJ,4teI,5;B1,(zS$"
-  | 28, 16, 0 => eval% decP ")>JU,.a~S,)e?=,.g%|,*4)',)e?=,)AT6,)@iC,+PFz,+uRO,.g%|,)5lP,)E$E,)HN@,)@gQ,+SqZ,+uRO,*%@M,)L'@,)KBE,)B?x,+e>A,+SqZ,)b8B,):#O,)RKz,)G`0,+?'h,+e>A,)`7A,/y:N,)Aqv,)MSU,+Os9,+?'h,)_L3,/_Hs,/zKl,)?kc,5*.o,+Os9,):g[,/inw,/jy],/nX@,5&25,5*.o,*<8v"
-  | 28, 16, 1 => eval% decP ")A^Z,.hD',)ft`,.`Xb,*5`K,)ft`,)E}9,)BWO,*}F+,+u6[,.`Xb,)7w},)OHO,)NB},)@*R,+Rk^,+u6[,)|Q{,)PcT,)Omk,)LpC,+sg$,+Rk^,)c+*,)>_/,)TvW,)M>m,+f}q,+sg$,)[i+,02_@,)G0Q,)RR3,*GZ},+f}q,)SJ8,/;t.,0>7V,)D8c,4~7',*GZ},)Y=1,/I+K,/LEC,0/R3,4^8n,4~7',(zS$"
-  | 28, 32, 0 => eval% decP ")>JU,.a~S,)e?=,.g%|,*4)',)e?=,)AT6,)@iC,+PFz,+uRO,.g%|,)5lP,)E$E,)HN@,)@gQ,+SqZ,+uRO,*%@M,)L'@,)KBE,)B?x,+e>A,+SqZ,)b8B,):#O,)RKz,)G`0,+?'h,+e>A,)`7A,/y:N,)Aqv,)MSU,+Os9,+?'h,)_L3,/_Hs,/zKl,)?kc,5*.o,+Os9,):g[,/inw,/jy],/nX@,5&25,5*.o,*<8v"
-  | 28, 32, 1 => eval% decP ")A^Z,.hD',)ft`,.`Xb,*5`K,)ft`,)E}9,)BWO,*}F+,+u6[,.`Xb,)7w},)OHO,)NB},)@*R,+Rk^,+u6[,)|Q{,)PcT,)Omk,)LpC,+sg$,+Rk^,)c+*,)>_/,)TvW,)M>m,+f}q,+sg$,)[i+,02_@,)G0Q,)RR3,*GZ},+f}q,)SJ8,/;t.,0>7V,)D8c,4~7',*GZ},)Y=1,/I+K,/LEC,0/R3,4^8n,4~7',(zS$"
-  | 28, 64, 0 => eval% decP ")>JU,.a~S,)e?=,.g%|,*4)',)e?=,)AT6,)@iC,+PFz,+uRO,.g%|,)5lP,)E$E,)HN@,)@gQ,+SqZ,+uRO,*%@M,)L'@,)KBE,)B?x,+e>A,+SqZ,)b8B,):#O,)RKz,)G`0,+?'h,+e>A,)`7A,/y:N,)Aqv,)MSU,+Os9,+?'h,)_L3,/_Hs,/zKl,)?kc,5*.o,+Os9,):g[,/inw,/jy],/nX@,5&25,5*.o,*<8v"
-  | 28, 64, 1 => eval% decP ")A^Z,.hD',)ft`,.`Xb,*5`K,)ft`,)E}9,)BWO,*}F+,+u6[,.`Xb,)7w},)OHO,)NB},)@*R,+Rk^,+u6[,)|Q{,)PcT,)Omk,)LpC,+sg$,+Rk^,)c+*,)>_/,)TvW,)M>m,+f}q,+sg$,)[i+,02_@,)G0Q,)RR3,*GZ},+f}q,)SJ8,/;t.,0>7V,)D8c,4~7',*GZ},)Y=1,/I+K,/LEC,0/R3,4^8n,4~7',(zS$"
+  | 7, 16, 0 => b0
+  | 7, 16, 1 => b1
+  | 7, 32, 0 => b0
+  | 7, 32, 1 => b1
+  | 7, 64, 0 => b0
+  | 7, 64, 1 => b1
+  | 8, 16, 0 => b0
+  | 8, 16, 1 => b1
+  | 8, 32, 0 => b0
+  | 8, 32, 1 => b1
+  | 8, 64, 0 => b0
+  | 8, 64, 1 => b1
+  | 9, 16, 0 => b0
+  | 9, 16, 1 => b1
+  | 9, 32, 0 => b0
+  | 9, 32, 1 => b1
+  | 9, 64, 0 => b0
+  | 9, 64, 1 => b1
+  | 10, 16, 0 => b0
+  | 10, 16, 1 => b1
+  | 10, 32, 0 => b0
+  | 10, 32, 1 => b1
+  | 10, 64, 0 => b0
+  | 10, 64, 1 => b1
+  | 11, 16, 0 => b2
+  | 11, 16, 1 => b3
+  | 11, 32, 0 => b2
+  | 11, 32, 1 => b3
+  | 11, 64, 0 => b2
+  | 11, 64, 1 => b3
+  | 12, 16, 0 => b4
+  | 12, 16, 1 => b5
+  | 12, 32, 0 => b4
+  | 12, 32, 1 => b5
+  | 12, 64, 0 => b4
+  | 12, 64, 1 => b5
+  | 13, 16, 0 => b6
+  | 13, 16, 1 => b7
+  | 13, 32, 0 => b6
+  | 13, 32, 1 => b7
+  | 13, 64, 0 => b6
+  | 13, 64, 1 => b7
+  | 14, 16, 0 => b8
+  | 14, 16, 1 => b9
+  | 14, 32, 0 => b8
+  | 14, 32, 1 => b9
+  | 14, 64, 0 => b8
+  | 14, 64, 1 => b9
+  | 15, 16, 0 => b10
+  | 15, 16, 1 => b11
+  | 15, 32, 0 => b10
+  | 15, 32, 1 => b11
+  | 15, 64, 0 => b10
+  | 15, 64, 1 => b11
+  | 16, 16, 0 => b12
+  | 16, 16, 1 => b13
+  | 16, 32, 0 => b12
+  | 16, 32, 1 => b13
+  | 16, 64, 0 => b12
+  | 16, 64, 1 => b13
+  | 17, 16, 0 => b14
+  | 17, 16, 1 => b15
+  | 17, 32, 0 => b14
+  | 17, 32, 1 => b15
+  | 17, 64, 0 => b14
+  | 17, 64, 1 => b15
+  | 18, 16, 0 => b16
+  | 18, 16, 1 => b17
+  | 18, 32, 0 => b16
+  | 18, 32, 1 => b17
+  | 18, 64, 0 => b16
+  | 18, 64, 1 => b17
+  | 19, 16, 0 => b18
+  | 19, 16, 1 => b19
+  | 19, 32, 0 => b18
+  | 19, 32, 1 => b19
+  | 19, 64, 0 => b18
+  | 19, 64, 1 => b19
+  | 20, 16, 0 => b20
+  | 20, 16, 1 => b21
+  | 20, 32, 0 => b20
+  | 20, 32, 1 => b21
+  | 20, 64, 0 => b20
+  | 20, 64, 1 => b21
+  | 21, 16, 0 => b22
+  | 21, 16, 1 => b23
+  | 21, 32, 0 => b22
+  | 21, 32, 1 => b23
+  | 21, 64, 0 => b22
+  | 21, 64, 1 => b23
+  | 22, 16, 0 => b24
+  | 22, 16, 1 => b25
+  | 22, 32, 0 => b24
+  | 22, 32, 1 => b25
+  | 22, 64, 0 => b24
+  | 22, 64, 1 => b25
+  | 23, 16, 0 => b26
+  | 23, 16, 1 => b27
+  | 23, 32, 0 => b26
+  | 23, 32, 1 => b27
+  | 23, 64, 0 => b26
+  | 23, 64, 1 => b27
+  | 24, 16, 0 => b28
+  | 24, 16, 1 => b29
+  | 24, 32, 0 => b28
+  | 24, 32, 1 => b29
+  | 24, 64, 0 => b28
+  | 24, 64, 1 => b29
+  | 25, 16, 0 => b30
+  | 25, 16, 1 => b31
+  | 25, 32, 0 => b30
+  | 25, 32, 1 => b31
+  | 25, 64, 0 => b30
+  | 25, 64, 1 => b31
+  | 26, 16, 0 => b32
+  | 26, 16, 1 => b33
+  | 26, 32, 0 => b32
+  | 26, 32, 1 => b33
+  | 26, 64, 0 => b32
+  | 26, 64, 1 => b33
+  | 27, 16, 0 => b34
+  | 27, 16, 1 => b35
+  | 27, 32, 0 => b34
+  | 27, 32, 1 => b35
+  | 27, 64, 0 => b34
+  | 27, 64, 1 => b35
+  | 28, 16, 0 => b36
+  | 28, 16, 1 => b37
+  | 28, 32, 0 => b36
+  | 28, 32, 1 => b37
+  | 28, 64, 0 => b36
+  | 28, 64, 1 => b37
   | _, _, _ => []
 
 def proposed (n u c b : Nat) : Params :=
