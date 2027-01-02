@@ -1,5 +1,5 @@
 import Uniform2754ChainRadiusProofJointEnvelope22Grid
-import Uniform2754ChainRadiusProofJointEmpty22
+import Uniform2754ChainRadiusProofJointJoined22
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex PhysicalRanks Paired

@@ -1,5 +1,5 @@
 import Uniform2752FinalPProductRankStep
-import Uniform2752FinalPProductEBank
+import Uniform2752FinalPProductEBankDefs
 import Uniform2752FinalPProductPairsV2
 import Uniform2752FinalPProductScalarV2
 import Uniform2752QuietCellBank

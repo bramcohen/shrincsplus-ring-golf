@@ -1,4 +1,6 @@
-import Uniform2752FinalPTop
+import Uniform2752FinalPJoin
+import Uniform2752FinalPWitness
+import Uniform2752FinalPInterval
 import Uniform2752FinalPWitnessOffsetAdd
 import Uniform2752FinalPFundedOffPoint
 /-!

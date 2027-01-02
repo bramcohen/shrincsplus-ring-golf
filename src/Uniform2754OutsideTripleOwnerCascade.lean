@@ -1,5 +1,6 @@
 import Uniform2754OutsideTripleOwnerWide
-import Uniform2754OutsideTripleOwnerMark
+import Uniform2754OutsideTripleOwnerSingle
+import Uniform2754OutsideTripleInteriorMark
 import Uniform2754OutsideTripleOwnerPins
 import Uniform2754OutsideTripleInteriorCascade
 import Uniform2754OutsideTripleOverlapPeel
