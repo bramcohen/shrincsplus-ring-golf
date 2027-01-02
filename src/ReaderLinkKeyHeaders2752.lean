@@ -49,15 +49,18 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0 permitted_of_s
 open _root_.Alias29.U2752.OfferClass (offerOf)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 
-theorem header_no_key {q : Query} (ok : w0 q % 4096 = 0 ∨ w0 q % 256 = 1) :
-    noKey q := by
-  unfold w0 at ok
-  have n : (unpackWord q.2 0).toNat ≠ 0x80003200 := by omega
-  have m : (unpackWord q.2 0).toNat % 2^33 ≠ 0x80003a00 := by omega
+theorem word_no_key {q : Query}
+    (n : (unpackWord q.2 0).toNat ≠ 0x80003200)
+    (m : (unpackWord q.2 0).toNat % 2^33 ≠ 0x80003a00) : noKey q := by
   unfold noKey classifyQuery
   split_ifs <;> try exact ⟨by simp,by simp,by simp⟩
   simp only [classifyWords,if_neg n,if_neg m]
   split_ifs <;> simp
+
+theorem header_no_key {q : Query} (ok : w0 q % 4096 = 0 ∨ w0 q % 256 = 1) :
+    noKey q := by
+  unfold w0 at ok
+  exact word_no_key (by omega) (by omega)
 
 theorem key_none {q : Query} (key : ¬ noKey q) : row2752 q = none := by
   apply hG
@@ -105,6 +108,7 @@ theorem builder_no_key {x : Paid} {d w u o v : MachineState} {l : Layer} {y : �
     ((Alias29.U2752.LowerLeaf.installedHeaders (.top 0) pc pc sp sp rfl rfl inner inner
       b.length b.length).2 q mem).2
 
+#print axioms word_no_key
 #print axioms header_no_key
 #print axioms key_none
 #print axioms paid_allowed

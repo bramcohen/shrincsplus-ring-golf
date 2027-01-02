@@ -79,6 +79,7 @@ theorem inverse_grid_of_ordered (d : DirectData S.LinkMember) (f : OwnerInputs S
     ResidualsAt a Q S.d S.back S.readout S.inverseL :=
   S.inverse_grid_population_residuals policy (S.orderedEvidence d f policy same) cap
 
+#print axioms LinkReadout.Exposure.inside
 #print axioms inverse_grid_population_residuals
 #print axioms inverse_grid_of_ordered
 end ConcretePopulationSpec

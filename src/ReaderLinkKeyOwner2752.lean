@@ -32,8 +32,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Quer
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.LinkReadout.Exposure
   (noKey)
-open Alias29.U2752.PacketClassifier (classifyQuery classifyWords)
-open Uniform2752.Reader.PaidCylinder (key_none)
+open Uniform2752.Reader.PaidCylinder (key_none word_no_key)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open Uniform2752.Reader.Program (queryList)
 open Alias29.U2752.Top (root scanFull)
@@ -43,13 +42,7 @@ open Alias29.Contest (machinePrograms)
 theorem owner_no_key {a : Addr} (ok : ownerChecked a q) : noKey q := by
   by_contra key
   obtain ⟨lo,hi⟩ := ok.2 (key_none key)
-  have n : (unpackWord q.2 0).toNat ≠ 0x80003200 := by omega
-  have m : (unpackWord q.2 0).toNat % 2^33 ≠ 0x80003a00 := by omega
-  apply key
-  unfold noKey classifyQuery
-  split_ifs <;> try exact ⟨by simp,by simp,by simp⟩
-  simp only [classifyWords,if_neg n,if_neg m]
-  split_ifs <;> simp
+  exact key (word_no_key (by omega) (by omega))
 
 theorem keyRing (launch : Launch x d w) (cut : RingCut x d w u)
     (key : ¬ noKey q)
@@ -86,10 +79,7 @@ theorem signer_no_key {sk : SecretKey} {m : Message} {h : Hash} {pair : Node × 
   by_contra key
   have plain : (unpackWord q.2 0).toNat ≠ 3 := by
     intro e
-    apply key
-    unfold noKey classifyQuery
-    rw [e]
-    split_ifs <;> exact ⟨by intro h; cases h,by intro h; cases h,by intro h; cases h⟩
+    exact key (word_no_key (by rw [e]; decide) (by rw [e]; decide))
   have last := QueryFuel.signer_key_payment top plain key seen
   obtain ⟨x,_,_,_,bank,_,read,no⟩ := last
   obtain ⟨d,w,n,c,steps,_,_,launch⟩ := LogCap.BootProof.physicalLaunchGoal x bank
