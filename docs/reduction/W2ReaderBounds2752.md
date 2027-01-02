@@ -383,6 +383,21 @@ link cover and the physical tag comparison concern the new
 gate on that population, since the tape policy can change
 the gate even when the placed columns agree.
 
+W23's `ConcretePopulationSpec.orderedEvidence` at `4af2dfd4e`
+now supplies the issued, direct agreement, upper, and rank
+fields when `S.d = inverseOrdered …`. Choose the W21
+`seededInstalledRows` and its `seededMemberTab`. Set `d₀` to
+`seededPinnedData` and `f₀` to `pinnedReads f`. Apply
+`roomWithTapePolicyAndAccepted` with `d := d₀`,
+`f := offerInputs input f₀`, and the `accepted` field of
+`undoData a Q input (withTapePolicy d₀ policy) f₀`.
+The old room premise is the seeded installed room, and the
+conclusion is room for `inverseOrdered a Q input d₀ f₀ policy`.
+Replace the installed rows' `d` and `orderedRoom` together
+before calling `installedPopulation`. On the resulting `S`
+the ordered-data equality is definitional, and
+`S.orderedEvidence` then applies to its own readout.
+
 The winner route is also viable. W21's `seeded_winner_fields`
 at `5589af2de` preserves the seeded row observations in
 `winnerSpec (pinnedReads f)`. W22's
@@ -397,6 +412,15 @@ installed schedule and verifier records agree on that suffix.
 This route preserves the winner type used by W22's suffix
 adapter. It still needs the actual classifier fee and mark,
 the population transfer, and the installed link cover.
+
+`ReaderLinkConcrete2752` at `7c690f684` gives a direct
+aggregate bound on `S.linkedL leaf` and an equivalence with
+the physical exception at each usable row and column. Thus
+the `hL_pop` field can use `S.linkedL_pop` on either route
+once `leaf` is supplied on the final `S.LinkMember`. The
+verifier release proof must use this same `L`, and the
+aggregate bound can enter `RemainingReaderHypotheses`
+without deriving the older fibre fields as intermediate data.
 
 ### What can be transported by a population mean
 
