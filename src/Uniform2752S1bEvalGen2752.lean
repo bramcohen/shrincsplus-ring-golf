@@ -756,4 +756,16 @@ def middleFrom (q : Nat) (cells : List CellBundle) (k : Fin 3) : List Retained.C
     ⟨endpointsList.getD (i / 20) 0, t / 2, decide (t % 2 = 1),
       ((pack >>> (64 * i)) % 2 ^ 64) <<< shift⟩
 
+theorem all_nil {p : Nat → Bool} : ([] : List Nat).all p = true := rfl
+theorem all_cons {p : Nat → Bool} {a : Nat} {l : List Nat}
+    (hl : l.all p = true) (ha : p a = true := by decide +kernel) : (a :: l).all p = true := by
+  simp [ha, hl]
+theorem all_c4 {p : Nat → Bool} {a b c d : Nat} {l : List Nat}
+    (hl : l.all p = true)
+    (ha : p a = true := by decide +kernel)
+    (hb : p b = true := by decide +kernel)
+    (hc : p c = true := by decide +kernel)
+    (hd : p d = true := by decide +kernel) : (a :: b :: c :: d :: l).all p = true := by
+  simp [ha, hb, hc, hd, hl]
+
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.EvalGen
