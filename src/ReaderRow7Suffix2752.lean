@@ -395,7 +395,7 @@ def remainingReaderHypotheses_of_row7_winner
     (upper_basis :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
-      Physical.UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
+      UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
     (h_upper_rows :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
@@ -483,12 +483,12 @@ def remainingReaderHypotheses_of_row7_winner
         (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
         (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
         (paidBase (bank a Q) input) sel).T
-      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
-    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
+      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) × (S.winnerSpec f ordered).P.spare → Prop)
+    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e, d)) → UsE e)
     (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
     (Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop)
     (PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
+    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e.val, d)) a' s' →
       (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d)
     (hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
       (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))

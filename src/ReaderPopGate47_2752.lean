@@ -31,13 +31,11 @@ Separate census rows supplying the remaining premises of `gridBounds_of_installe
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
 open ShrincsGolf Finset OracleComp
 open Uniform2754.Compiler
-open Uniform2754.Compiler.Tape.Channel (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Menu.Transport.QueueSite.Layout (Deep ReaderGateP)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -307,8 +305,8 @@ theorem gridBounds_of_installedDraw {V J Z R : Type} [Fintype Z] [DecidableEq J]
     (back : LocalPool (Rows Tg a D R) D (Q - 6) → Half → Half → Tables D)
     (X fee : PairValues (SignedRow.carrier rows Q sites))
     (η : SignedRow.carrier rows Q sites → Half → Half → Prop)
-    (source : Short2755.Windows.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
-      ∑ b, Short2755.Windows.castQ (Tg.w b) * restAt F Tg Q z hu b)
+    (source : Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
+      ∑ b, Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (Tg.w b) * restAt F Tg Q z hu b)
     (pg : Programs SignerLog.sub.sizes) (x1 : ∀ ω a s, X ω a s ≤ 1)
     (Keep I L : SignedRow.carrier rows Q sites → Half → Half → Prop)
     (P : _root_.Alias29.U2754.DigestP.Point) (y : _root_.Alias29.U2754.Digest.Answer)

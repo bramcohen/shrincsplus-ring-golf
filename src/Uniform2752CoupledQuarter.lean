@@ -72,6 +72,30 @@ def QData.Hit (es : History sz) (r : Ring) : Prop :=
   (zavail es (Q.zeros r).1 = false ∧ r.x = Q.Z (Q.zeros r).1) ∨
     (zavail es (Q.zeros r).1 = true ∧ zavail es (Q.zeros r).2 = false ∧ r.y = Q.Z (Q.zeros r).2)
 
+/-- Select the first missing quarter input and its submitted operand. -/
+def QData.request (es : History sz) (r : Ring) : Option (Loc × Lab) :=
+  if zavail es (Q.zeros r).1 = true then
+    if zavail es (Q.zeros r).2 = true then none else some ((Q.zeros r).2, r.y)
+  else some ((Q.zeros r).1, r.x)
+
+theorem QData.hit_iff_request (es : History sz) (r : Ring) :
+    Q.Hit zavail es r ↔ ∃ l, Q.request zavail es r = some (l, Q.Z l) := by
+  unfold QData.Hit
+  constructor
+  · rintro (⟨left, eq⟩ | ⟨left, right, eq⟩)
+    · exact ⟨(Q.zeros r).1, by simp [QData.request, left, eq]⟩
+    · exact ⟨(Q.zeros r).2, by simp [QData.request, left, right, eq]⟩
+  · rintro ⟨l, h⟩
+    by_cases left : zavail es (Q.zeros r).1 = true
+    · by_cases right : zavail es (Q.zeros r).2 = true
+      · simp [QData.request, left, right] at h
+      · rw [QData.request, if_pos left, if_neg right] at h
+        obtain ⟨rfl, eq⟩ := Prod.mk.inj (Option.some.inj h)
+        exact .inr ⟨left, Bool.eq_false_iff.mpr right, eq⟩
+    · rw [QData.request, if_neg left] at h
+      obtain ⟨rfl, eq⟩ := Prod.mk.inj (Option.some.inj h)
+      exact .inl ⟨Bool.eq_false_iff.mpr left, eq⟩
+
 def QData.decode (q : Query) : Option Ring :=
   @dite _ (∃ r : Ring, Q.isQ r ∧ q.1 = 0 ∧ r.packet = q.2.toNat) (Classical.propDecidable _)
     (fun h => some h.choose) (fun _ => none)
@@ -118,6 +142,7 @@ def quarter : Family sz K where
       · exact .inr ⟨l, by simpa using rr, hy⟩
     · exact .inl ⟨by simpa using l, hx⟩
 
+#print axioms QData.hit_iff_request
 #print axioms quarter
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed

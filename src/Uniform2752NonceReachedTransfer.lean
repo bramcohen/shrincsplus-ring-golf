@@ -33,7 +33,7 @@ namespace ReturnChoice.Source
 variable {V : Type} {D : Finset Query} {s : Source V} {l : Receipt}
   {w : Trial Empty} {m : Message} {z : Signature size} {q : TicketRow.Key}
 open Uniform2752.Reader.PlaceLayers (layerLeaves)
-open _root_.Alias29.U2752.Signer.Scan.Top.Mem.SignerHeap (topFields inputLeaves)
+open _root_.Alias29.U2752.Top.Mem.SignerHeap (topFields inputLeaves)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut Search)
 

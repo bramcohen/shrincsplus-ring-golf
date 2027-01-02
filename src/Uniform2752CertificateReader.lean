@@ -40,8 +40,8 @@ def certificate_bounds {input sel proj S} (spec : CertificateDirectInput a Q lo 
 
 #print axioms certificate_bounds
 
-open Short2755.Windows (biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
 
 /-- R.14.ASM for exactly the score used in certificate_bounds. -/
 theorem certificate_transfer_of_spec {input sel proj S} (_spec : ConcreteDirectSpec a Q lo hi input sel proj S) :
@@ -121,8 +121,8 @@ end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
