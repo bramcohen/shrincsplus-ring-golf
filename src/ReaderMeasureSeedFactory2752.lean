@@ -2,6 +2,7 @@ import ReaderMeasureSeedFootprint2752
 import ReaderMeasureSnapshotPosterior2752
 import ReaderMeasureMatch2752
 import ReaderMeasurePlaced2752
+import SignLogInstalledGridPool2752
 
 /-! A placed measured book with retention at the sampled posterior seed. -/
 namespace Uniform2752.Reader.Prep.Measure
@@ -339,6 +340,95 @@ theorem factory_address
   intro d
   simp
 
+section SourceMean
+
+open Finset
+open Alias29.U2754.Images (unpackCoefficients)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+  (Pool Tickets rawMass raw_nn raw_one tickets_mean tickets_pos prodMean ignoreMean)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (coinSample)
+open scoped BigOperators
+
+private theorem slot_mean (raw : RawTable) (h : Tables (domain a Q)) (H : Payload → ℚ) :
+    (𝔼 c : Index a Q input, H (decode a Q input raw h c)) =
+      𝔼 j : Fin (decoded a Q input).N, H ((decoded a Q input).dec raw h j) := by
+  let e := Marginal.slots (decoded a Q input) (flat a Q input) raw h
+  rw [Fintype.expect_eq_sum_div_card, Fintype.expect_eq_sum_div_card, ← Fintype.card_congr e]
+  exact congrArg (fun z : ℚ => z / Fintype.card (Fin (decoded a Q input).N))
+    (Equiv.sum_comp e.symm (fun j => H ((decoded a Q input).dec raw h j)))
+
+def originalMean (G : RawTable → Tables (domain a Q) → Payload → ℚ) : ℚ :=
+  ∑ raw : RawTable, rawMass unpackCoefficients raw *
+    (𝔼 h : Tables (domain a Q), 𝔼 j : Fin (decoded a Q input).N,
+      G raw h ((decoded a Q input).dec raw h j))
+
+theorem installed_pool_mean (G : RawTable → Tables (domain a Q) → Payload → ℚ) :
+    (𝔼 t : Pool a (domain a Q) (Fin (decoded a Q input).N),
+      G t.1.1 t.2.1 ((decoded a Q input).dec t.1.1 t.2.1 t.2.2.2)) =
+        originalMean a Q input G := by
+  let w := (coinSample a).law
+  letI : Nonempty (Tickets w.wt) :=
+    tickets_pos w.wt w.pos w.unit
+  haveI : Nonempty RawTable := ⟨0⟩
+  unfold originalMean
+  rw [prodMean, tickets_mean _ (raw_nn unpackCoefficients) (raw_one unpackCoefficients)]
+  refine sum_congr rfl fun raw _ => ?_
+  congr 1
+  rw [prodMean]
+  apply congrArg (fun H : Tables (domain a Q) → ℚ => univ.expect H)
+  funext h
+  rw [prodMean]
+  exact ignoreMean _
+
+private theorem early_slot_mean (G : RawTable → Tables (domain a Q) → Payload → ℚ) :
+    (∑ i : SourceIndex a Q input, (base _ (coin a Q input)).wt i *
+      G i.1.1 i.2.2 (decode a Q input i.1.1 i.2.2 i.2.1)) = originalMean a Q input G := by
+  rw [Fintype.sum_sigma]
+  change (∑ rs : RawTable × Unit, ∑ j : Σ _ : Index a Q input, Tables (domain a Q),
+    (Root.prior unpackCoefficients rs * (1 / Fintype.card (Index a Q input)) *
+      (1 / Fintype.card (Tables (domain a Q)))) *
+      G rs.1 j.2 (decode a Q input rs.1 j.2 j.1)) = _
+  simp only [Fintype.sum_sigma]
+  unfold originalMean
+  rw [Fintype.sum_prod_type]
+  simp only [Fintype.sum_unique]
+  refine sum_congr rfl fun raw _ => ?_
+  have prior : Root.prior unpackCoefficients (raw, ()) = rawMass unpackCoefficients raw := by
+    unfold Root.prior Root.layouts Root.fibre rawMass
+    simp only [Fintype.card_unit, Nat.cast_one, mul_one, div_eq_mul_inv, one_mul, mul_inv_rev]
+    ring
+  rw [prior, sum_comm]
+  calc
+    _ = rawMass unpackCoefficients raw *
+        (𝔼 h : Tables (domain a Q), 𝔼 c : Index a Q input,
+          G raw h (decode a Q input raw h c)) := by
+      simp only [Fintype.expect_eq_sum_div_card, div_eq_mul_inv, one_mul, sum_mul, mul_sum]
+      refine sum_congr rfl fun h _ => sum_congr rfl fun c _ => ?_
+      ring
+    _ = _ := by
+      congr 1
+      apply congrArg (fun H : Tables (domain a Q) → ℚ => univ.expect H)
+      funext h
+      exact slot_mean a Q input raw h (G raw h)
+
+theorem measured_source_mean (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (seed : ∀ c, f.seed c = c.1.1)
+    (independent : ∀ (i : SourceIndex a Q input) (r : Rank a Q input),
+      (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).posteriorOrdinary = (f.record i).posteriorOrdinary)
+    (G : RawTable → Tables (domain a Q) → Payload → ℚ) :
+    (∑ i : SourceIndex a Q input, (base _ (coin a Q input)).wt i *
+      G i.1.1 i.2.2 (decode a Q input i.1.1 (f.record i).posteriorOrdinary i.2.1)) =
+        originalMean a Q input G := by
+  rw [← early_slot_mean a Q input G, ← Equiv.sum_comp (realign a Q input f seed)]
+  refine sum_congr rfl fun i _ => ?_
+  rw [realign_weight]
+  exact congrArg (fun p => (base _ (coin a Q input)).wt i * G i.1.1 i.2.2 p)
+    (realign_decode a Q input f seed independent i)
+
+end SourceMean
+
+#print axioms installed_pool_mean
+#print axioms measured_source_mean
 #print axioms decode_label
 #print axioms rankTransport_decode
 #print axioms realign_weight
