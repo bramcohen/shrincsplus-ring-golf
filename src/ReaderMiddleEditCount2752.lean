@@ -7,6 +7,7 @@ open Uniform2754.Menu
 open scoped Classical BigOperators
 noncomputable section
 set_option autoImplicit false
+set_option maxRecDepth 12000
 set_option maxHeartbeats 1800000
 set_option exponentiation.threshold 10000
 
@@ -15,8 +16,13 @@ def allowedWords (E : Finset Label) : Finset Answer :=
 
 theorem allowedWords_mass (E : Finset Label) :
     ((allowedWords E).card : ℚ) / 2^256 = norm E := by
+  have maps : Set.MapsTo label (↑(allowedWords E) : Set Answer) (↑(univ \ E) : Set Label) := by
+    intro t ht
+    change t ∈ allowedWords E at ht
+    change label t ∈ univ \ E
+    exact mem_sdiff.mpr ⟨mem_univ _, (mem_filter.mp ht).2⟩
   have count := card_eq_sum_card_fiberwise (s := allowedWords E) (t := univ \ E)
-    (f := label) (fun _ h => mem_sdiff.mpr ⟨mem_univ _, (mem_filter.mp h).2⟩)
+    (f := label) maps
   rw [count, Nat.cast_sum, sum_div]
   unfold norm
   refine sum_congr rfl fun x hx => ?_
