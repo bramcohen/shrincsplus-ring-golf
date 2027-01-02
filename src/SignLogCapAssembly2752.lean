@@ -14,6 +14,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest Alias29.Images
 open Alias29.U2752.Signer.Scan (TFixed atHash reply restoreCode)
+open Alias29.U2752.Signer.Scan (Paying)
 open Alias29.U2752.SignerLog.History (im)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
@@ -22,10 +23,12 @@ attribute [local irreducible] SaltWire.index SaltWire.hide
 variable {s entry tree : MachineState} {i j : ℕ} {fs : History Place}
     {h : Hash} {mark : Mark}
 
-theorem ScanAt.tail (d : ScanAt entry tree h mark fs i j s)
+theorem ScanAt.tail_classified (d : ScanAt entry tree h mark fs i j s)
     (back : CodeAt im 0x1220 restoreCode) :
-    ∃ n c t, Steps im (reply s (h (SaltWire.index entry h i))) n c t ∧ c ≤ 413 ∧
-      (Cut (Ready entry tree h mark) (i+1) j t ∨ Pay entry tree h mark i j t) := by
+    let a := h (SaltWire.index entry h i)
+    ∃ n c t, Steps im (reply s a) n c t ∧ c ≤ 413 ∧
+      ((Uniform2752.GiveUp.Phys.selectPhys mark fs a = none ∧ Cut (Ready entry tree h mark) (i+1) j t) ∨
+       ∃ p, Uniform2752.GiveUp.Phys.selectPhys mark fs a = some p ∧ Paying s t i a p) := by
   let a := h (SaltWire.index entry h i)
   have small : DigestGate.ticks a ≤ 2 := by unfold DigestGate.ticks; split <;> decide
   obtain ⟨u,run,pc,f,mem⟩ := route d d.target a
@@ -35,20 +38,32 @@ theorem ScanAt.tail (d : ScanAt entry tree h mark fs i j s)
   | none =>
     have atSkip : u.pc = 0x1364 := by rw [pc,DigestGate.nextPC,pick]; rfl
     have sk := skip_steps SignerLog.Scan.exit_at' atSkip d.live ix bound
-    exact ⟨_,_,_,run.trans sk,by omega,.inl (d.direct f)⟩
+    have rejected : Uniform2752.GiveUp.Phys.selectPhys mark fs a = none := by
+      simp [Uniform2752.GiveUp.Phys.selectPhys, pick]
+    exact ⟨_,_,_,run.trans sk,by omega,.inl ⟨rejected,d.direct f⟩⟩
   | some p =>
     have atJump : u.pc = 0x1360 := by rw [pc,DigestGate.nextPC,pick]; rfl
     obtain ⟨_,_,v,check,_,cap,out⟩ :=
       history d d.both.bitmap d.carry.saved.limits d.both.log pick
         (t := u.setPC 0x1378) rfl (f.setPC _) (fun x => mem x)
     have path := (run.trans (SignerLog.Scan.jump' atJump)).trans check
-    rcases out with ⟨_,vp,adv⟩|⟨sel,pay⟩
+    rcases out with ⟨rejected,vp,adv⟩|⟨sel,pay⟩
     · have live := d.live
       have sk := restore_steps SignerLog.Scan.exit_at' back vp (i := i+1)
         (by unfold Active at live; omega) live.1 adv.counter
         ((adv.keep .x26 (by decide)).trans d.bound)
-      exact ⟨_,_,_,path.trans sk,by omega,.inl (d.marked adv)⟩
-    · exact ⟨_,_,v,path,by omega,.inr ⟨fs,s,p,d,sel,pay⟩⟩
+      exact ⟨_,_,_,path.trans sk,by omega,.inl ⟨rejected,d.marked adv⟩⟩
+    · exact ⟨_,_,v,path,by omega,.inr ⟨p,sel,pay⟩⟩
+
+theorem ScanAt.tail (d : ScanAt entry tree h mark fs i j s)
+    (back : CodeAt im 0x1220 restoreCode) :
+    ∃ n c t, Steps im (reply s (h (SaltWire.index entry h i))) n c t ∧ c ≤ 413 ∧
+      (Cut (Ready entry tree h mark) (i+1) j t ∨ Pay entry tree h mark i j t) := by
+  obtain ⟨n,c,t,run,fee,skip | ⟨p,sel,pay⟩⟩ := d.tail_classified back
+  · exact ⟨n,c,t,run,fee,.inl skip.2⟩
+  · exact ⟨n,c,t,run,fee,.inr ⟨fs,s,p,d,sel,pay⟩⟩
+
+#print axioms ScanAt.tail_classified
 
 theorem scan (back : CodeAt im 0x1220 restoreCode) (r : Ready entry tree h mark i j s) :
     FixedSegment im h (fun t => Cut (Ready entry tree h mark) (i+1) j t ∨
