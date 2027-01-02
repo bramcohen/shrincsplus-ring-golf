@@ -1025,3 +1025,80 @@ PacketFold still reaches NativeGroup in the product case.
 Those paths help explain why the isolated date saving cannot
 be applied to the whole proof. Kernel cost, namespace and
 instance closure and the direct replacement remain open.
+
+### Product proof after both changes
+
+Keep the last three LatePort suppliers after the smaller date
+lemma and pooled accounting change. The replay tests a further
+conditional split at four Uniform2753 modules. For this test
+only, omit the six imports listed below. Then add each one back
+on its own and measure the extra reachable R1 bodies.
+
+| Importing module | Import returned | Modules | R1 body B |
+|---|---|---:|---:|
+| PacketFold | OrderedProofNativeGroup | 192 | 702,756 |
+| PaidPacket | OrderedProofNative40 | 183 | 681,263 |
+| PaidPacket | OrderedProofNativeBits | 181 | 663,958 |
+| ProfilePage | OrderedProofNativeDominates | 201 | 766,721 |
+| ProfilePage | OrderedProofNativeTally | 193 | 709,139 |
+| TableStart | PrefixProofBeginning | 202 | 759,437 |
+
+The measured joint removal is 204 modules and 774,069 R1 body
+bytes, including 71,313 from L and 702,756 from the shared pool.
+Every single return restores a common 178 modules and 645,701
+bytes. Returning PrefixProofReceipt instead restores 757,430
+bytes. Rewind, NatGrid and Joint in the same prefix each restore
+zero. NativeRebid alone restores one module and 7,899 bytes.
+
+A candidate replacement would retain NativeRebid for the active
+bucket, rebidApply and coveredBill. The next dependencies to
+check are the following.
+
+* For PaidPacket keep activePath from Native40. Apply function
+  extensionality to the path compositions, restore both tickets,
+  then cancel the inverse in activeTicket. Keep anchor from
+  Native44 via activeTicket and patchCore. Returning all of
+  Native44 would cost 660,188 body bytes.
+* For PacketFold the distance of a released status is the
+  absolute value of the displacement. Other statuses use zero.
+  Keep that definition from NativeForm and the group, offer,
+  menu, feasible, charge and groups declarations from NativeGroup.
+  In feasible the pending and centered cases simplify directly.
+  In the released case the stage and price witnesses give menu
+  membership and positive credit. Returning NativeForm in full
+  would cost 682,746 body bytes.
+* For ProfilePage keep the count structure and its tally proof,
+  including the age and tag facts. Counts controls the bounds
+  for the three rate thresholds used by profileDominates.
+* For TableStart preserve beginning, beginningEq and rootCharge.
+  The starting value identity follows by expanding the sum,
+  casting the natural terms and distributing the division.
+  The client rewrites with this identity. It need not import
+  the separate compute proof just to perform that rewrite.
+
+The replay measures 23 candidate source spans totalling 11,619
+raw bytes. A span starts at the named declaration and ends at
+the next recognized header or end of file. This is a first list
+of declarations to extract. It includes intervening text and
+omits surrounding imports and binders. The 17 affected clients
+still require a complete name, instance and notation check.
+
+After returning NativeRebid, the conditional reduction is 766,170
+body bytes. Using the v11 ratio and an estimated 60,000 packed
+bytes for all extracted declarations and wrappers gives an
+estimated 614,886 bytes net. This estimate assumes the same
+inequalities (+0 μG) and reuse of the same proofs with no new
+numerical loops. The v11 name failure makes the ratio provisional.
+The saving applies only to a plan that previously retained these
+suppliers. It overlaps the five-provider projection. Proof closure,
+the completeness of the extraction and kernel cost remain gaps.
+
+Some apparent dependencies are namesakes. For example the term
+v.rateNN in Uniform2753PacketFold needs nonnegativity of v.unit
+in a product comparison. Population.rateNN in ChainLateProofEarlier
+has this conclusion, while rateNN in ChainOrderedProofSchedule
+bounds ratePer. Likewise, Uniform2753FromInitial supplies its own
+tariffPos and the rate structure used by LateProductFastDPProof
+has a plain field, unlike the four-field structure in
+ChainOrderedProofExpansion. A name search alone cannot certify
+the extracted import list.

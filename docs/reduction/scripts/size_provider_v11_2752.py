@@ -118,6 +118,84 @@ def price_returns(edges, bodies, name, reach, row, roots, full, core, no_front, 
                            "ChainOrderedProofNativeGroup"):
                 assert name(suffix) in live
 
+    # Conditional screen only. The six removed imports require extracted declarations.
+    product = base + port[3:]
+    blocked = split | warm
+    change = rewrite | small_dates
+    before = reach(product, blocked, change)
+    boundary = {
+        "Uniform2753PacketFold": ["ChainOrderedProofNativeGroup"],
+        "Uniform2753PaidPacket": ["ChainOrderedProofNative40", "ChainOrderedProofNativeBits"],
+        "Uniform2753ProfilePage": ["ChainOrderedProofNativeDominates", "ChainOrderedProofNativeTally"],
+        "Uniform2753TableStart": ["ChainPrefixProofBeginning"],
+    }
+    sources = {m: [name(s) for s in targets] for m, targets in boundary.items()}
+    limited = change.copy()
+    for m, targets in sources.items():
+        assert m in before and set(targets) <= set(edges[m])
+        limited[m] = [n for n in edges[m] if n not in targets]
+    core = reach(product, blocked, limited)
+    removed = before - core
+    assert core <= before and sources.keys() <= core
+    row("native-all", removed)
+    print("native-pools", *(size(removed & pool) for pool in pools))
+    common = removed.copy()
+    for m, targets in sources.items():
+        for n in targets:
+            back = reach(product+[n], blocked, limited) - core
+            assert back <= removed
+            row("native-return-" + n, back)
+            common &= back
+    row("native-common", common)
+    for suffix in ("OrderedProofNativeRebid", "OrderedProofNativeForm", "OrderedProofExpansion",
+                   "OrderedProofNative44", "OrderedProofNativeCompare", "PrefixProofRewind",
+                   "PrefixProofNatGrid", "PrefixProofJoint", "PrefixProofReceipt"):
+        row("native-keep-" + suffix, reach(product+[name("Chain"+suffix)], blocked, limited) - core)
+
+    users = set(sources)
+    while True:
+        expanded = users | {m for m in core if users.intersection(limited.get(m, edges[m]))}
+        if expanded == users:
+            break
+        users = expanded
+    row("native-users", users)
+
+    # Source spans include text up to the next declaration, without import headers.
+    from decl_shake import SourceLoader
+    import re
+    selected = {
+        "OrderedProofNativeForm": ["distance"],
+        "OrderedProofNativeGroup": "Group grouped Offer slots menuAt feasible charge groups".split(),
+        "OrderedProofNativeTally": "band bandEq centeredEq aged recentTag countAt Counts details tally".split(),
+        "OrderedProofNative40": ["activePath"],
+        "OrderedProofNative44": ["anchor"],
+        "PrefixProofBeginning": ["beginning", "beginningEq", "rootCharge"],
+    }
+    starts = re.compile(r"(?m)^(?:(?:private|protected|noncomputable) )*"
+                        r"(?:theorem|lemma|def|abbrev|structure|class|inductive) ([\w.']+)")
+    source = SourceLoader(SOURCE, None)
+    total = 0
+    try:
+        source.available_modules()
+        for suffix, chosen in selected.items():
+            m = name("Chain"+suffix)
+            assert m in removed
+            text = source.read(m)
+            headers = list(starts.finditer(text))
+            chunks = {}
+            for i, match in enumerate(headers):
+                decl = match.group(1).split(".")[-1]
+                if decl in chosen:
+                    assert decl not in chunks
+                    end = headers[i+1].start() if i+1 < len(headers) else len(text)
+                    chunks[decl] = len(text[match.start():end].encode())
+            assert chunks.keys() == set(chosen)
+            print("span-"+suffix, len(chunks), sum(chunks.values()))
+            total += sum(chunks.values())
+    finally:
+        source.close()
+    print("span-total", total)
+
 
 if __name__ == "__main__":
     inventory.main(PACKER, SOURCE, partial(alternatives, combined=True, price_returns=price_returns))
