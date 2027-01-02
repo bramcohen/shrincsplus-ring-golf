@@ -157,3 +157,122 @@ theorem paidRows (n : ℕ) :
 end SeedFactory
 end
 end Uniform2752.Reader.Prep.Measure
+
+namespace Uniform2752.Reader.Prep.Measure.SeedSaltBook
+
+open ShrincsGolf
+open Alias29.Shortage (Ans)
+open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2754.Images (RawTable)
+open Uniform2754.Compiler (Raw)
+open Uniform2754.Compiler.Tape.ReaderService (Bid Entry Panel)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+  (domain bank)
+open Uniform2752.Reader.ConcreteKernel
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded flat Payload)
+open Short2755.Primary.RootGame.Alias29.External (Game)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
+  (SeedWords SaltWords)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 3500000
+set_option maxRecDepth 28000
+
+variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : Input legacy2752.sizes .sign)
+
+abbrev Rank := Fin ((decoded a Q input).N / (Fintype.card SeedWords * Fintype.card SaltWords))
+
+abbrev Index := (SeedWords × SaltWords) × Rank a Q input
+
+def coin : Draw :=
+  let dk := decoded a Q input
+  let zero : Fin dk.N := ⟨0, dk.hN⟩
+  letI : Nonempty (Index a Q input) :=
+    ⟨Marginal.slots dk (flat a Q input) 0 (fun _ => 0) zero⟩
+  Draw.uniform (Index a Q input)
+
+def decode (raw : RawTable) (h : Tables (domain a Q)) (c : Index a Q input) : Payload :=
+  (decoded a Q input).dec raw h
+    ((Marginal.rank (decoded a Q input) (flat a Q input) raw h c.1).symm c.2).val
+
+theorem decode_label (raw : RawTable) (h : Tables (domain a Q)) (c : Index a Q input) :
+    Marginal.label (decode a Q input raw h c) = c.1 :=
+  ((Marginal.rank (decoded a Q input) (flat a Q input) raw h c.1).symm c.2).property
+
+/-- The old and new ranks decode the same payload at a fixed seed and salt. -/
+def rankTransport (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (i : (base (domain a Q) (coin a Q input)).I)
+    (seed : f.seed i.2.1 = i.2.1.1.1) : Equiv.Perm (Rank a Q input) :=
+  Marginal.seedSaltRankTransport (decoded a Q input) (flat a Q input)
+    i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2)
+    (fun d => (f.record i).reference (bank a Q) d.val) i.2.1.1
+    (fun j => (f.reference_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm)
+
+theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (i : (base (domain a Q) (coin a Q input)).I)
+    (seed : f.seed i.2.1 = i.2.1.1.1) (r : Rank a Q input) :
+    decode a Q input i.1.1 (fun d => (f.record i).reference (bank a Q) d.val)
+        (i.2.1.1, rankTransport a Q input f i seed r) =
+      decode a Q input i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2) (i.2.1.1, r) :=
+  Marginal.seedSaltRankTransport_dec (decoded a Q input) (flat a Q input)
+    i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2)
+    (fun d => (f.record i).reference (bank a Q) d.val) i.2.1.1
+    (fun j => (f.reference_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
+
+variable (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+
+def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
+  let payload := decode a Q input u.raw (fun d => u.reference (bank a Q) d.val) u.privateCoin
+  Snapshot.posteriorRowWith a Q input u payload owner baseMenu game shell tree rule
+
+def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
+    (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (complete : Snapshot (domain a Q) (coin a Q input) → Column →
+      Tables (domain a Q) → Tables (domain a Q)) :
+    SeedFactory a Q input (coin a Q input) Supplier.Var where
+  seed c := c.1.1
+  extra c := extra c.1
+  service u :=
+    ServiceRecord.fromInstalledRow
+      (row a Q input owner baseMenu game shell tree rule u) (u.reference (bank a Q))
+      ((u.moved (bank a Q)).symm.trans (target u)) (bid u) (complete u)
+
+theorem factory_reference_congr
+    (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
+    (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (complete : Snapshot (domain a Q) (coin a Q input) → Column →
+      Tables (domain a Q) → Tables (domain a Q))
+    (i : (base (domain a Q) (coin a Q input)).I) (r : Rank a Q input) :
+    let f := factory a Q input owner baseMenu game shell tree rule extra target bid complete
+    (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).reference (bank a Q) =
+      (f.record i).reference (bank a Q) := rfl
+
+theorem factory_address
+    (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
+    (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (complete : Snapshot (domain a Q) (coin a Q input) → Column →
+      Tables (domain a Q) → Tables (domain a Q))
+    (u : Snapshot (domain a Q) (coin a Q input)) :
+    (factory a Q input owner baseMenu game shell tree rule extra target bid complete).core.address u =
+      target u := by
+  change (u.moved (bank a Q)).trans ((u.moved (bank a Q)).symm.trans (target u)) = target u
+  apply Equiv.ext
+  intro d
+  simp
+
+#print axioms decode_label
+#print axioms rankTransport_decode
+#print axioms factory_reference_congr
+#print axioms factory_address
+
+end
+end Uniform2752.Reader.Prep.Measure.SeedSaltBook

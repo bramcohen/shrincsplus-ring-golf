@@ -170,10 +170,9 @@ theorem placed_chainPacket (u : Snapshot (domain a Q) (posteriorCoin a Q input))
   exact (Uniform2752.Reader.PM.UpperWalk.recover u (bank a Q) (u.placed (bank a Q))
     (fun _ _ _ _ => rfl)).symm
 
-def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
+def posteriorSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     ReturnChoice.Source Supplier.Var :=
-  let payload := posteriorPayload a Q input u
   let h := u.reference (bank a Q)
   let menu := SignedRow.AllRow.menu input (bank a Q) u.raw
     {owner with seed := payload.1} baseMenu h
@@ -184,13 +183,12 @@ def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     salt := payload.2.1
     pair := (normalized u.raw h).getD (0,0) }
 
-def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
+def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
     (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
-  let source := posteriorSource a Q input u owner baseMenu
-  let payload := posteriorPayload a Q input u
+  let source := posteriorSourceWith a Q input u payload owner baseMenu
   let shell := match payload.2.2.2.2 with
     | none => shell
     | some selector => {shell with selector := selector}
@@ -205,6 +203,19 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     input := source.menu
     seed := source.seed
     tree := tree }
+
+def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    ReturnChoice.Source Supplier.Var :=
+  posteriorSourceWith a Q input u (posteriorPayload a Q input u) owner baseMenu
+
+def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    SignedRow Supplier.Var :=
+  posteriorRowWith a Q input u (posteriorPayload a Q input u)
+    owner baseMenu game shell tree rule
 
 #print axioms posteriorPayload_transport
 #print axioms placed_chainPacket
