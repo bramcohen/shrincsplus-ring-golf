@@ -22,33 +22,42 @@ while preserving `LiveFees.installedFee` and `LiveFees.installed_budget` unchang
 -/
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
-open Short2755 Short2755.Primary Short2755.Primary.RootGame
-open Windows RateAudit Finset Counter92
-open OracleComp OracleSpec OracleComp.EvalDist
-open ShrincsGolf
+open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
+open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2754.Digest (Answer)
+open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752.Verifier.Reference (Decoded)
+open _root_.Alias29.Contest (machinePrograms)
+open _root_.Uniform2752.Reader.Prep (Draw Tags)
+open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
+open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
+open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
+open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow)
+open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
+open _root_.Uniform2752.Reader.ConcreteKernel (matchedPerm2752 matchedPerm2752_spec oldEligible)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Tape.ReaderService
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
-open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
-open Outer.Joint.ExtMeter Outer.Joint.ExtMeterB
-open Outer.Joint.ExtMeterB.Seed
-open Outer.Joint.ExtMeterB.Seed.Population
-open Outer.Joint.ExtMeterB.Seed.Population.Nonce
-open Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-open _root_.Alias29.U2754.Images (RawTable)
-open _root_.Alias29.U2754.Digest (Answer)
-open _root_.Alias29.U2752 (images2752)
-open _root_.Alias29.U2752.SignerLog (sub)
-open _root_.Alias29.Contest (machinePrograms)
-open _root_.Uniform2752.Reader.ConcretePopulation
-open _root_.Uniform2752.Reader.ConcreteKernel
-open _root_.Uniform2752.Reader.SourceObservation
-open _root_.Uniform2752.Reader.WinnerSpec
-open _root_.Uniform2752.Reader.LiveFees
-open _root_.Uniform2752.Reader.WalkGates
-open _root_.Uniform2752.Reader.Inputs
-open scoped ENNReal Classical
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+  (Tp LiveKind rowFee ind h2_2752 h3_2752 Form)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open scoped ENNReal Classical BigOperators
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 3200000
