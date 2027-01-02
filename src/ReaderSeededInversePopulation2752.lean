@@ -1,5 +1,6 @@
 import ReaderPopulationConcrete2752
 import ReaderSeededPopulation2752
+import Uniform2752NonceInstalledPopulation2752
 import Uniform2752NonceTapePolicy
 
 /-! Seed-refined source counts and inverse evidence on one installed population. -/
@@ -9,15 +10,19 @@ open Uniform2754.Menu.Transport.QueueSite
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
-open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (installedPopulation)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F installedPopulation)
+open Short2755.Windows (floorQ)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (lostMass)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (size)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank sites)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-open scoped Classical
+open scoped Classical BigOperators
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 4800000
@@ -51,8 +56,24 @@ theorem seededInverseEvidence :
   intro S
   exact S.orderedEvidence (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f) policy rfl
 
+theorem seededInverseResiduals :
+    let S := seededInversePopulation a Q input desks b₀ d f menu point policy complete
+    letI := S.memberTab
+    ∀ (L : S.P.space (Q - 6) → Half → Half → Prop),
+      (∑ ω, ∑ i, ∑ j, ind (L ω i j)) ≤
+        ((Fintype.card (S.P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) *
+          (6 * (Q - 6 : ℕ) * floorQ ^ 2) →
+      GridResiduals a Q input (seededPinnedData a Q input desks b₀ d menu)
+        (pinnedReads f) policy S.back S.readout L := by
+  intro S _ L link
+  letI := S.memberTab
+  exact grid_population_residuals a Q input (seededPinnedData a Q input desks b₀ d menu)
+    (pinnedReads f) policy S.back S.readout L link
+    (lostMass (F a Q input) (seededTags a Q input)) S.count
+
 #print axioms seededInversePopulation
 #print axioms seededInverseEvidence
+#print axioms seededInverseResiduals
 
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
