@@ -39,7 +39,7 @@ open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
 open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2752.SignerLog (sub)
-open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Images (Bank request)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease

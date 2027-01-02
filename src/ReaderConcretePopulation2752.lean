@@ -20,9 +20,11 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
@@ -429,7 +431,7 @@ def obsHead : Rows (tg a Q input sel).T a (domain a Q) (Fin S.dk.N) → Starts �
 
 /-- Discharged `idle_of_unusable` (`K2` `idle_of_perm`). -/
 theorem idle_of_unusable (i : PairGrid (S.P.space (Q - 6))) (hnu : ¬ S.B.usable i.1) :
-    gridTag (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
+    gridTag (F := F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none := by
   letI : Nonempty (Fin S.dk.N) := S.neFin
   exact idle_of_perm (F a Q input) (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N)
     S.fresh' S.same' S.P S.back S.tagRow_fresh S.hdead i hnu
