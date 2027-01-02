@@ -9,9 +9,9 @@ set_option exponentiation.threshold 120000
 def repack (xs : List (BitVec 32)) : Nat :=
   xs.foldr (fun x acc => x.toNat + (acc <<< 32)) 0
 
-def packedKeygen : Nat := eval% (repack Keygen.code)
-def packedSign : Nat := eval% (repack Sign.code)
-def packedVerify : Nat := eval% (repack Verify.code)
+def packedKeygen : Nat := Alias29.Streams.fields.getD 3 0
+def packedSign : Nat := Alias29.Streams.fields.getD 4 0
+def packedVerify : Nat := Alias29.Streams.fields.getD 5 0
 def CODE_kg_start : Nat := eval% (slice packedKeygen 0 34)
 def CODE_kg_patch_tail : Nat := eval% (slice packedKeygen 34 4)
 def CODE_ms_go : Nat := eval% (slice packedKeygen 38 16)
