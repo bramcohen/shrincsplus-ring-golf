@@ -1,5 +1,6 @@
 import SignLogCapLowerUntil2752
 import SignLogUntilPrefix2752
+import SignLogLinear2752
 
 /-! See docs/reduction/FreshMeterGuard2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
