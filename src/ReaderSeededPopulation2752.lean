@@ -68,13 +68,20 @@ theorem movedLabel_eq (u : SeededMember a Q input) :
       ((rowValue a Q input (movedRow a Q input u)).1,
         (rowValue a Q input (movedRow a Q input u)).2.1) := rfl
 
-variable (desks : (seededTags a Q input).B → ReaderService.Desk images2752.sizes)
+variable (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
   (b₀ : (seededTags a Q input).B)
 
 def seededGame (e : SeededRows a Q input) : Game Answer :=
   let tg := tg a Q input (seededSelector a Q input)
   let z := slots tg.T a Q (seededPanels a Q input desks) b₀
   gameAt (F a Q input) tg.T Q z tg.hu ((proposal a Q input e).getD b₀)
+
+theorem seededGame_of_proposal (e : SeededRows a Q input) (b : (seededTags a Q input).B)
+    (selected : proposal a Q input e = some b) :
+    let tg := tg a Q input (seededSelector a Q input)
+    let z := slots tg.T a Q (seededPanels a Q input desks) b₀
+    seededGame a Q input desks b₀ e = gameAt (F a Q input) tg.T Q z tg.hu b := by
+  simp only [seededGame, selected, Option.getD_some]
 
 variable (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
   (menu : Menu Supplier.Var)
@@ -129,6 +136,7 @@ theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
 #print axioms movedRow_fresh
 #print axioms movedRow_proposal
 #print axioms movedLabel_eq
+#print axioms seededGame_of_proposal
 #print axioms seeded_ordered_fields
 #print axioms seededInstalledRows
 #print axioms seeded_population_ordered
