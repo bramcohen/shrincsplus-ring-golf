@@ -4,6 +4,7 @@ import Uniform2752NonceNormalizedStart
 import Uniform2752NonceOwnerActive
 import ReaderInstalledRead2752
 import ReaderMeasureMask2752
+import ReaderMeasureSnapshotPosterior2752
 
 /-! Fit the exact public reads of the reached owner to the shifted focused hash. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -20,7 +21,7 @@ open Alias29.U2754.Images (Bank request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
-open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift rowDecisions)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift rowDecisions Payload)
 open Uniform2752.Reader.FocusedOwner (E focus)
 open Uniform2752.Reader.PM (quarter_book mask Nonces packets tupleCells packetRow)
 open Uniform2752.Reader.PaidCylinder (paidBase)
@@ -372,6 +373,31 @@ theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   exact (mem_keep_decisions_iff (bank a Q) C y (trial.place m z)).2
     ⟨clear,by simpa only [atQ.place] using owner⟩
 
+theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
+    (pack : u.packet (bank a Q) =
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).reference (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).reference (bank a Q) q = u.reference (bank a Q) q)
+    (win : (posteriorSourceWith a Q I u payload owner baseMenu).Wins (domain a Q) p) :
+    let d := rowDecisions a Q I u.posteriorOrdinary payload.1
+    p ∈ keep d.leaf d.branch d.suffix d.top := by
+  obtain ⟨trial,m,z,reached,place⟩ := win
+  rw [← place]
+  exact reached_mem_shiftedKeep a Q I u payload.1 reached rfl
+    (posteriorSourceWith_fixed a Q I u payload owner baseMenu) pack sameTop
+    (fun l i j => by simpa only [place] using sameLower l i j) (fun _ _ => rfl)
+    (posteriorSourceWith_reachedObservation a Q I u payload owner baseMenu pack)
+
 #print axioms focused_public_eq_of_fitted
 #print axioms shiftedZeros_eq_ordinary
 #print axioms shiftedOwner_dependency
@@ -379,6 +405,7 @@ theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms ownerExitOne_of_fitted_observed_offer
 #print axioms ownerExitOne_of_active_observation
 #print axioms reached_mem_shiftedKeep
+#print axioms posteriorWins_mem_shiftedKeep
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot

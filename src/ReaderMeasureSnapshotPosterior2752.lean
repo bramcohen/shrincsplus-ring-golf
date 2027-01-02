@@ -2,6 +2,7 @@ import ReaderMeasureInstalledService2752
 import Uniform2752NonceInstalledPosterior
 import Uniform2752NonceAllRowCompare
 import Uniform2752NoncePrefixMask
+import Uniform2752NonceOwnerActive
 
 /-! The paid posterior and row recipe over a measured snapshot. -/
 namespace Uniform2752.Reader.ConcreteKernel.DecodedKernel
@@ -121,6 +122,8 @@ open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (normalized)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded kernel Payload)
@@ -183,6 +186,50 @@ def posteriorSourceWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload 
     salt := payload.2.1
     pair := (normalized u.raw h).getD (0,0) }
 
+private theorem posteriorSourceWith_ownerFit {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    let h := u.reference (bank a Q)
+    let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
+    Y.Fits h (posteriorSourceWith a Q input u payload owner baseMenu).menu := by
+  intro h Y
+  have fit := SignedRow.AllRow.fits input (bank a Q) u.raw
+    {owner with seed := payload.1} baseMenu h
+  exact ⟨fit.fixed,fit.visits,fit.active,fit.record,fit.exam⟩
+
+theorem posteriorSourceWith_fixed {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    DirectGate.Fixed (posteriorSourceWith a Q input u payload owner baseMenu).menu :=
+  (posteriorSourceWith_ownerFit a Q input u payload owner baseMenu).fixed
+
+theorem posteriorSourceWith_reachedObservation {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (pack : u.packet (bank a Q) =
+      (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.reference (bank a Q))
+        (domain a Q)).packet (bank a Q)) :
+    (posteriorSourceWith a Q input u payload owner baseMenu).ReachedObservation (domain a Q) := by
+  let s := posteriorSourceWith a Q input u payload owner baseMenu
+  let h := u.reference (bank a Q)
+  let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
+  have fit : Y.Fits h s.menu := posteriorSourceWith_ownerFit a Q input u payload owner baseMenu
+  intro trial m sig reached q key r atQ calls paid active
+  have eligible := atQ.eligiblePaid reached (bank a Q) fit.fixed pack
+  have carry : (ReturnChoice.Source.offerCarryOf u.raw h r.x.p).val =
+      (result r.x .ht0).2.2 := by
+    let e : ∃ x : Paid, x.p = r.x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h x :=
+      ⟨r.x,rfl,eligible⟩
+    unfold ReturnChoice.Source.offerCarryOf
+    rw [dif_pos e]
+    exact e.choose_spec.2.carry eligible e.choose_spec.1
+  have live : (Y.requests h).active r.x.p := fit.active ▸ active
+  obtain ⟨e,yes⟩ := live.1
+  obtain ⟨seek,high,_⟩ :=
+    SignedRow.ownerStartAt_spec input r.x.p (ReturnChoice.Source.offerCarryOf u.raw h r.x.p)
+  rw [carry] at seek
+  exact ⟨Y.start r.x.p,input,Y.higher r.x.p,e,seek,high,yes,fit.examinedRank live yes⟩
+
 def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -219,6 +266,8 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 
 #print axioms posteriorPayload_transport
 #print axioms placed_chainPacket
+#print axioms posteriorSourceWith_fixed
+#print axioms posteriorSourceWith_reachedObservation
 #print axioms posteriorRow
 
 end
