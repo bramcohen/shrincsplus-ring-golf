@@ -30,7 +30,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
     key_eq_of_upper_reads
     labels_eq labels_refillDeep labels_refillDeepSeed msg_low operands ordinaryZeros packet proto refillDeep
     refillDeep_at_packet refillDeep_off_deep refillDeep_restore refillDeepSeed refillDeepTable relocateDeepQuery
-    relocateDeepQuery_involutive reply reply_refillDeep_of_other treeAt)
+    relocateDeepQuery_involutive reply reply_refillDeep_of_other tickets treeAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count
   (vectorAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count.Ordered
@@ -51,6 +51,15 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
+open Short2755.Primary.RootGame.Alias29.Event (Grant leafDeg mateDeg tapes)
+open Short2755.Primary.RootGame.Alias29 (step)
+open Uniform2754.Calls.Wire (widen)
+open _root_.Uniform2752.Digest (Accepted)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.RowRead (active other)
+open _root_.Alias29.U2752.Verifier (Forward)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
+  (ReadsLowSlot)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (packed)
 open DirectColumn (SeedWords)
 open scoped Classical
 noncomputable section
@@ -507,6 +516,41 @@ theorem installedNonseedRefill (d : DirectData (SeededMember a Q input))
   exact ⟨ω', (tree sameTree.symm).symm, tape.symm, avail, atLabels,
     (select []).1, (select []).2.2.1, fun es => ⟨(select es).2.1, (select es).2.2.2⟩⟩
 
+/-- A serialized lower slot is released by its issued ticket once the site and degree coincide. -/
+theorem issuedLowSlot_available (A : Accepted) (p : P) (H : Hash) (es : History size)
+    (profile : P → Fin 3) (cap : ℕ → ℕ) (i : ℕ) (l : Loc)
+    (range : i = 1 ∨ 4 ≤ i ∧ i < 48)
+    (t : ↥(tickets point2752 H es p))
+    (guard : i = 1 → active A 45 = ((tapes (profile p) (fun t : ↥(tickets point2752 H es p) => t.val)).pos t 46).val ∧
+      Forward.value A 46 + 13 = leafDeg (fun t : ↥(tickets point2752 H es p) => t.val) t)
+    (mate : i ≠ 1 → let path := tapes (profile p) (fun t : ↥(tickets point2752 H es p) => t.val)
+      other A (i - 2) = (step (path.pos t (i - 2)) (!(path.dir t (i - 2)))).val ∧
+        Forward.value A (i - 2) = mateDeg (fun t : ↥(tickets point2752 H es p) => t.val) t (i - 2))
+    (read : ReadsLowSlot A (widen (packed p)) i l) : available point2752 H profile cap es l = true := by
+  let ts := fun t : ↥(tickets point2752 H es p) => t.val
+  let path := tapes (profile p) ts
+  obtain ⟨pos, read⟩ := read
+  unfold available
+  apply decide_eq_true
+  refine ⟨p, pos, 1, ?_⟩
+  rw [Grant]
+  by_cases atGuard : i = 1
+  · rw [if_pos atGuard] at read
+    obtain ⟨row, site, deg⟩ := read
+    obtain ⟨guardSite, guardDeg⟩ := guard atGuard
+    exact .inr (.inr (.inl ⟨t, row, Fin.ext (site.trans guardSite), deg.trans guardDeg⟩))
+  · rw [if_neg atGuard] at read
+    obtain ⟨row, site, deg⟩ := read
+    obtain ⟨mateSite, mateDegEq⟩ := mate atGuard
+    have bound : l.2.1.val ≤ 45 := by omega
+    refine .inr (.inl ⟨t, bound, ?_, ?_⟩)
+    · change l.2.2.1 = step (path.pos t l.2.1.val) (!(path.dir t l.2.1.val))
+      rw [row]
+      exact Fin.ext (site.trans mateSite)
+    · change l.2.2.2.val = mateDeg ts t l.2.1.val
+      rw [row]
+      exact deg.trans mateDegEq
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
 #print axioms movedRow_base
@@ -522,5 +566,6 @@ theorem installedNonseedRefill (d : DirectData (SeededMember a Q input))
 #print axioms ordinaryGrant_realign
 #print axioms compiledTree_realign
 #print axioms installedNonseedRefill
+#print axioms issuedLowSlot_available
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

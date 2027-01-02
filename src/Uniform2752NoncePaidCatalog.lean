@@ -53,19 +53,28 @@ theorem Receipt.At.allLabels (al : l.At s w m q z) (fit : s.Fits D w) (hb : Bank
   · exact fun l seed => readSeed att keep cover l seed
   · exact fun l ok ns => (readDeep att keep cover l ok ns).symm
 
+theorem Receipt.At.lowWordsAcross_of_slots {t : Source V}
+    (al : l.At s w m q z) (ar : r.At t v n q y)
+    (left : s.Fits D w) (right : t.Fits D v) (hb : Bank.book ⊆ D)
+    (rl : OrdinaryRows l.x l.a) (rr : OrdinaryRows r.x r.a) (same : l.Shared r)
+    (i : ℕ) (range : i = 1 ∨ 4 ≤ i ∧ i < 48)
+    (slot : Count.lowSlot r.a (widen (packed r.x.p)) (U s.seed s.hash) i =
+      Count.lowSlot r.a (widen (packed r.x.p)) (U t.seed t.hash) i) : threeWords l.v r.v (addr i) := by
+  have a := Count.lowSaved l.r rl l.held.left i range
+  have b := Count.lowSaved r.r rr r.held.left i range
+  rw [al.allLabels left hb,same.place,same.accepted] at a
+  rw [ar.allLabels right hb] at b
+  have eq := a.trans (slot.trans b.symm)
+  exact ⟨congrArg Verifier.Unary.Node.lo eq,congrArg Verifier.Unary.Node.mid eq,
+    congrArg Verifier.Unary.Node.high eq⟩
+
 theorem Receipt.At.lowWordsAcross {t : Source V}
     (al : l.At s w m q z) (ar : r.At t v n q y)
     (left : s.Fits D w) (right : t.Fits D v) (hb : Bank.book ⊆ D)
     (labels : U s.seed s.hash = U t.seed t.hash)
     (rl : OrdinaryRows l.x l.a) (rr : OrdinaryRows r.x r.a) (same : l.Shared r)
-    (i : ℕ) (range : i = 1 ∨ 4 ≤ i ∧ i < 48) : threeWords l.v r.v (addr i) := by
-  have a := Count.lowSaved l.r rl l.held.left i range
-  have b := Count.lowSaved r.r rr r.held.left i range
-  rw [al.allLabels left hb,labels,same.place,same.accepted] at a
-  rw [ar.allLabels right hb] at b
-  have eq := a.trans b.symm
-  exact ⟨congrArg Verifier.Unary.Node.lo eq,congrArg Verifier.Unary.Node.mid eq,
-    congrArg Verifier.Unary.Node.high eq⟩
+    (i : ℕ) (range : i = 1 ∨ 4 ≤ i ∧ i < 48) : threeWords l.v r.v (addr i) :=
+  al.lowWordsAcross_of_slots ar left right hb rl rr same i range (by rw [labels])
 
 theorem Receipt.At.lowWords (al : l.At s w m q z) (ar : r.At s v n q y)
     (left : s.Fits D w) (right : s.Fits D v) (hb : Bank.book ⊆ D)
@@ -221,6 +230,7 @@ theorem Reached.paidCatalog (a : s.Reached D w m z)
 
 #print axioms Receipt.At.allLabels
 #print axioms Receipt.At.lowWordsAcross
+#print axioms Receipt.At.lowWordsAcross_of_slots
 #print axioms Receipt.At.lowWords
 #print axioms paidComparisons
 #print axioms Reached.paidCatalog

@@ -103,6 +103,19 @@ theorem shared_pack_at (A : B → P → Prop) (compare : SharedKeyBytes input d 
 end SignedRow
 
 namespace Signing
+/-- A signing reply compares only the packed row at the reached opening. -/
+theorem reply_eq_at_opening {V U : Type} {r s : Signing} {d : Menu V} {e : Menu U}
+    {h g : Hash} {m : Message} (off : r.selector = none) (off' : s.selector = none)
+    (same : opening (config r.game) (starts r.salt) (r.digest d h) m =
+      opening (config s.game) (starts s.salt) (s.digest e g) m)
+    (pack : ∀ q, opening (config r.game) (starts r.salt) (r.digest d h) m = some q →
+      (r.rows q).bind (fun row => row.pack q) = (s.rows q).bind (fun row => row.pack q)) :
+    r.reply d h m = s.reply e g m := by
+  simp only [reply, off, off', issue, ← same]
+  cases hit : opening (config r.game) (starts r.salt) (r.digest d h) m with
+  | none => rfl
+  | some q => exact pack q hit
+
 theorem reply_eq_of_opening {V U : Type} {r s : Signing} {d : Menu V} {e : Menu U}
     {h g : Hash} {m : Message} (off : r.selector = none) (off' : s.selector = none)
     (rows : r.rows = s.rows)
@@ -112,6 +125,7 @@ theorem reply_eq_of_opening {V U : Type} {r s : Signing} {d : Menu V} {e : Menu 
   simp only [reply, off, off', issue, rows, same]
 
 #print axioms reply_eq_of_opening
+#print axioms reply_eq_at_opening
 end Signing
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
