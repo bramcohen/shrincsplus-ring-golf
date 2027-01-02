@@ -16,8 +16,8 @@ open Short2755.Primary.RootGame.Alias29.External (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -43,10 +43,10 @@ noncomputable section
 
 namespace ConcretePopulationSpec
 open _root_.Uniform2752.Reader.ConcreteKernel
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 structure InstalledRows
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -61,7 +61,7 @@ structure InstalledRows
         (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
         (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
         (paidBase (bank a Q) input) sel).T.B →
-      PhysicalTag SignerLog.sub.sizes Empty) : Type 1 where
+      PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty) : Type 1 where
   d : DirectData (Member
     (F a Q input)
     (tg a Q input sel).T
@@ -152,9 +152,9 @@ structure InstalledRows
       Pr[= H | tab (fun _ : Salt × Message =>
         Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.optionsAt F tg.T Q
           (slots tg.T a Q panels b) b)]
-  complete : SignerLog.sub.Completeness
+  complete : _root_.Alias29.U2752.SignerLog.sub.Completeness
 
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -169,7 +169,7 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
 
 def installedPopulation (R : InstalledRows a Q input sel panels) :
     ConcretePopulationSpec a Q input sel panels where

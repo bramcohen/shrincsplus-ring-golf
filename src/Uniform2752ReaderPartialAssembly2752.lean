@@ -29,7 +29,7 @@ set_option autoImplicit false
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open _root_.Alias29.U2754.Images (RawTable)
-open _root_.Alias29.U2752 (images2752 SignerLog)
+open _root_.Alias29.U2752 (images2752)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep
 open _root_.Uniform2752.Reuse.Mask
@@ -142,7 +142,7 @@ theorem release_joint_bound {Ω : Type} [Fintype Ω] (Us : Ω → Prop)
 `hu`, `full` (#9), `panels_service` (1.1.1.12), `source_counts` (#7), and `lastWriter` from step
 agreement (#11) are wired inside `BoundsOpenHypotheses.bounds`. -/
 structure BoundsOpenHypotheses
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (D : Finset ShrincsGolf.Query)
     (Ut : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).top (upperHiTop (layoutDeep D)))
     (Us : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).suffix (upperHiSuffix (layoutDeep D)))
@@ -271,7 +271,7 @@ structure BoundsOpenHypotheses
 discharging #7 (`source_counts`), #9 (`hu`/`full`), #11 (`not_diff_of_agree_step`), and
 1.1.1.12 (`panels_service`). -/
 theorem BoundsOpenHypotheses.bounds
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {D : Finset ShrincsGolf.Query}
     {Ut : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).top (upperHiTop (layoutDeep D))}
     {Us : RawTable → ShrincsGolf.SecretKey → UpperRow (layoutDeep D).suffix (upperHiSuffix (layoutDeep D))}
