@@ -342,6 +342,7 @@ def _hoist_common_opens_and_noncomp(nodes):
                     ops_t, nc_t, rest_t = run[t]
                     rem_ops = [o for o in ops_t[plen:] if o not in abs_set]
                     inner_secs.append(build_sec(rem_ops, nc_t and not best_nc, rest_t))
+                inner_secs = _hoist_common_opens_and_noncomp(inner_secs)
                 wrapper_body = [('line', o, 'open') for o in (best_pref + best_abs)] + inner_secs
                 if best_nc:
                     out.append(('noncomp', None, wrapper_body))
@@ -439,8 +440,101 @@ def _render(nodes) -> str:
     return '\n'.join(lines) + '\n'
 
 
+def _has_omit_or_include(nodes) -> bool:
+    for n in nodes:
+        if n[0] == 'line':
+            if n[2] in ('omit', 'include'):
+                return True
+        elif n[0] != 'mutual':
+            if _has_omit_or_include(n[2]):
+                return True
+    return False
+
+
+def _split_leading_vars(children):
+    """Extract leading `variable ...` blocks (with any indented continuation lines)
+    from a section body that has no leading `open` lines."""
+    vars_blocks = []
+    idx = 0
+    while idx < len(children) and children[idx][0] == 'line' and children[idx][2] == 'variable':
+        ln = children[idx][1]
+        if ln.rstrip().endswith(' in') or ' in ' in ln:
+            break
+        blk = [children[idx]]
+        j = idx + 1
+        while j < len(children) and children[j][0] == 'line' and children[j][1][:1] in (' ', '\t'):
+            blk.append(children[j])
+            j += 1
+        if any(c[1].rstrip().endswith(' in') for c in blk):
+            break
+        vars_blocks.append(tuple(c[1] for c in blk))
+        idx = j
+    return vars_blocks, children[idx:]
+
+
+def _hoist_common_vars(nodes):
+    """Pass C2 (v9): hoist identical leading `variable` blocks across contiguous
+    sibling `section`s when no block in the run contains `omit` or `include`."""
+    rec = []
+    for n in nodes:
+        if n[0] in ('line', 'mutual'):
+            rec.append(n)
+        else:
+            rec.append((n[0], n[1], _hoist_common_vars(n[2])))
+    out = []
+    i = 0
+    while i < len(rec):
+        if rec[i][0] != 'section' or _has_omit_or_include(rec[i][2]):
+            out.append(rec[i])
+            i += 1
+            continue
+        v0, r0 = _split_leading_vars(rec[i][2])
+        if not v0:
+            out.append(rec[i])
+            i += 1
+            continue
+        # Find maximal run of sibling `section`s with common leading variable blocks
+        cur_v = list(v0)
+        run = [(v0, r0)]
+        best_save = 0
+        best_len = 1
+        best_v: list[tuple[str, ...]] = []
+        j = i + 1
+        while j < len(rec) and rec[j][0] == 'section' and not _has_omit_or_include(rec[j][2]):
+            vj, rj = _split_leading_vars(rec[j][2])
+            m = 0
+            while m < len(cur_v) and m < len(vj) and cur_v[m] == vj[m]:
+                m += 1
+            if m == 0:
+                break
+            cur_v = cur_v[:m]
+            run.append((vj, rj))
+            vb = sum(len(l) + 1 for blk in cur_v for l in blk)
+            sv = (len(run) - 1) * vb - 12
+            if sv > best_save:
+                best_save = sv
+                best_len = len(run)
+                best_v = list(cur_v)
+            j += 1
+        if best_save > 0:
+            vlen = len(best_v)
+            inner_secs = []
+            for t in range(best_len):
+                vt, rt = run[t]
+                rem_v = [('line', l, 'variable' if li == 0 else None) for blk in vt[vlen:] for li, l in enumerate(blk)]
+                inner_secs.append(('section', None, rem_v + rt))
+            inner_secs = _hoist_common_vars(inner_secs)
+            hoisted_lines = [('line', l, 'variable' if li == 0 else None) for blk in best_v for li, l in enumerate(blk)]
+            out.append(('section', None, hoisted_lines + inner_secs))
+            i += best_len
+        else:
+            out.append(rec[i])
+            i += 1
+    return out
+
+
 def coalesce(src: str) -> tuple[str, int]:
-    """Coalesce scopes and hoist common opens in a single pack file.
+    """Coalesce scopes and hoist common opens/variables in a single pack file.
     Returns (new_src, bytes_saved). Guaranteed never to increase size."""
     tree = _parse_pack(src)
     if tree is None:
@@ -449,6 +543,8 @@ def coalesce(src: str) -> tuple[str, int]:
     t = _merge_adjacent_ns(t)
     t = _unwrap_redundant_sections(t)
     t = _hoist_common_opens_and_noncomp(t)
+    t = _unwrap_redundant_sections(t)
+    t = _hoist_common_vars(t)
     t = _unwrap_redundant_sections(t)
     t = _unwrap_clean_sections(t)
     t = _fuse_ns(t)

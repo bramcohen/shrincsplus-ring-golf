@@ -512,7 +512,7 @@ def pilot_groups(plan):
 
 
 def entry(i):
-    return f'ReaderPack41E{i:03d}'
+    return f'P{i}'
 
 
 def select_entries(groups, imports, full, use_pilot_ids):

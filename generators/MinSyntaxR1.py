@@ -150,8 +150,11 @@ def tokenize_lean(src: str):
                 j += 1
             tokens.append(('ident', src[i:j]))
             i = j
-        elif src.startswith(':=', i):
-            tokens.append(('op', ':='))
+        elif src.startswith(('<<<', '>>>', '&&&', '|||'), i):
+            tokens.append(('op', src[i:i + 3]))
+            i += 3
+        elif src.startswith((':=', '=>', '&&', '||', '==', '++', '::'), i):
+            tokens.append(('op', src[i:i + 2]))
             i += 2
         else:
             tokens.append(('op', c))
@@ -313,13 +316,14 @@ def collect_rename_map(
 
 
 SAFE_BEFORE_ASSIGN = frozenset({'ident', 'num', 'qident', 'str', 'char'})
+UNICODE_ATOM = frozenset('ℕℚℝℤℂαβγδεζηθικλμνξοπρστυφχψωΓΔΘΛΞΠΣΦΨΩ')
 SAFE_CLOSE = frozenset({')', ']', '}', '⟩'})
 SAFE_OPEN = frozenset({'(', '[', '⟨'})
 NO_SPACE_BEFORE = frozenset({')', ']', '⟩', ',', ';'})
 NO_SPACE_AFTER = frozenset({'(', '[', '⟨', ','})
 SAFE_BINOP = frozenset({
-    '=', '≠', '≤', '≥', '∧', '∨', '↔', '→', '↦', '=>',
-    '+', '*', '&&', '||', '==', '!=', '++', '::', '<<<', '>>>', '&&&', '|||',
+    '=', '≠', '≤', '≥', '∧', '∨', '↔', '→', '↦', '=>', '∈', '⊆',
+    '+', '*', '&&', '||', '==', '++', '::', '<<<', '>>>', '&&&', '|||',
 })
 
 
@@ -387,21 +391,23 @@ def minify_source(
                         continue
                     if prev_k == 'op' and prev_t in NO_SPACE_AFTER:
                         continue
+                    if prev_k == 'op' and prev_t == ';' and (next_k in ('ident', 'num', 'qident') or next_t in SAFE_OPEN):
+                        continue
                     if next_k == 'op' and next_t in NO_SPACE_BEFORE:
                         continue
-                    if next_k == 'op' and next_t == ':=' and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE):
+                    if next_k == 'op' and next_t == ':=' and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
                         continue
-                    if prev_k == 'op' and prev_t == ':=' and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN):
+                    if prev_k == 'op' and prev_t == ':=' and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
                         continue
                     # R1+: drop spaces around unambiguous binary operators when adjacent to atom/bracket
-                    if next_k == 'op' and next_t in SAFE_BINOP and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE):
+                    if next_k == 'op' and next_t in SAFE_BINOP and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
                         continue
-                    if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN):
+                    if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
                         continue
-                    # R1 v7: drop spaces around single `:` (never adjacent to string literals or other ops)
-                    if next_k == 'op' and next_t == ':' and (prev_k in ('ident', 'num', 'qident', 'char') or prev_t in SAFE_CLOSE):
+                    # R1 v7/v9: drop spaces around single `:` (never adjacent to string literals or other ops)
+                    if next_k == 'op' and next_t == ':' and (prev_k in ('ident', 'num', 'qident', 'char') or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
                         continue
-                    if prev_k == 'op' and prev_t == ':' and (next_k in ('ident', 'num', 'qident', 'char') or next_t in SAFE_OPEN):
+                    if prev_k == 'op' and prev_t == ':' and (next_k in ('ident', 'num', 'qident', 'char') or next_t in SAFE_OPEN or next_t in UNICODE_ATOM or next_t == '∀'):
                         continue
                     tight.append((k, t))
                 else:
