@@ -8,7 +8,6 @@ open LogHeads.Bucket.Site
 open LogHeads.Bucket.Site.ChildInsert
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 1800000
 

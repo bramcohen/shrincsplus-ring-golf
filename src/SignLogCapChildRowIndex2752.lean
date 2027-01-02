@@ -4,13 +4,10 @@ import SignLogCapChildAtRow2752
 The row facts are those of SignOwnerLazyEntry, with the owner prefix
 on the installed image. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.Lazy
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
-open Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair (reloadParent enter selectChild)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 

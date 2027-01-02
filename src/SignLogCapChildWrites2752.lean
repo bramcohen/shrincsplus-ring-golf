@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Entry)
 open Signer.OwnerTip (w)
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 def ExtensionMemory (s t : MachineState) (slot : Word) : Prop :=

@@ -7,10 +7,9 @@ namespace Alias29.U2752.HT3.PendingRead
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopBatch (Items read w small survivors read_congr)
+open TopBatch (read w small read_congr)
 open TopCombine (loc)
 open Before (AtTwo Counts)
-set_option autoImplicit false
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1900000
 
@@ -168,10 +167,9 @@ namespace Alias29.U2752.HT3.PendingRead
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopBatch (Items read w small survivors read_congr)
+open TopBatch (read w small read_congr)
 open TopCombine (loc)
 open Before (AtTwo Counts)
-set_option autoImplicit false
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1900000
 
@@ -213,27 +211,8 @@ variable {m : Nat} {a : BitVec 256}
 theorem insertion_keeps (h : Matched.Table s n m) (out : Matched.Inserted b s t a n m)
     (q : Word) (pkt : q.toNat < 0x2000 ∨ 0x2060 ≤ q.toNat) (row : q ≠ s.getReg .x4)
     (away : q.toNat < (start s).toNat ∨ (slot s).toNat+32 ≤ q.toNat) :
-    t.getMem q = s.getMem q := by
-  obtain ⟨v,f,done⟩ := out.scan
-  obtain ⟨r,data,pos,e⟩ := f.saved
-  obtain ⟨y,result,_,mem⟩ := done.scan
-  have count := h.count
-  have upper := h.space.dest.hi
-  have small : MEMORY_BYTES < 2^64 := by decide
-  have diff (p : Word) (ge : (start s).toNat ≤ p.toNat) (le : p.toNat ≤ (slot s).toNat) :
-      q ≠ p + 24 := by
-    intro eq
-    have width : (24 : Word).toNat = 24 := rfl
-    rw [eq,BitVec.toNat_add_of_lt (by omega)] at away
-    omega
-  rw [mem _ (by rw [f.frame]; exact row)]
-  have orig : v.getMem q = s.getMem q := by
-    rw [e.mem _ (by rw [pos]; omega),data.mem _ pkt]
-  rcases result with ⟨_,_,same⟩ | ⟨k,lt,_,_,_,mark⟩
-  · rw [same,orig]
-  · have addr := f.layout.slot_bound lt
-    rw [f.cursor] at addr
-    rw [mark,f.record,if_neg (diff _ (by omega) le_rfl),if_neg (diff _ (by omega) (by omega)),orig]
+    t.getMem q = s.getMem q :=
+  Loop.ins_keep_mem h out q pkt row away
 
 theorem preservation (v : AtTwo s ra z n) (out : Matched.Inserted b s t a z.k 524288) :
     Mem s t ∧ read t 0x92084 = 0xc0000+32*(z.k+1) ∧

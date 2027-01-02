@@ -8,7 +8,6 @@ namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Attached.Route.LowerCall (Safe Preserved)
-set_option autoImplicit false
 
 def queryBlocks (qs : List Query) : ℕ := (qs.map (fun q => q.blocks)).sum
 
@@ -47,9 +46,6 @@ theorem SearchKeep.of_mem (m : t.mem = s.mem) : SearchKeep s t :=
 
 theorem SearchKeep.trans (a : SearchKeep s t) (b : SearchKeep t u) : SearchKeep s u :=
   ⟨a.1.trans b.1,fun x hx => (b.2 x hx).trans (a.2 x hx)⟩
-
-#print axioms SearchKeep.of_mem
-#print axioms SearchKeep.trans
 
 theorem StepFrame.of_run (head : HeadFrame s t) (keep : SearchMemory s t)
     (run : FixedSegment SignerLog.image h (Eq t) s (queryBlocks qs) d) :
@@ -110,15 +106,4 @@ theorem list_bank {l : Layer} {j : ℕ} (hj : j ≤ count l) :
   rw [lists_total]
   cases l <;> decide
 
-#print axioms StepFrame.of_run
-#print axioms SearchMemory.trans
-#print axioms lists_total
-#print axioms list_bank
-#print axioms searchMemory_one
-#print axioms queryBlocks_append
-#print axioms StepFrame.refl
-#print axioms StepFrame.weaken
-#print axioms StepFrame.trans
-#print axioms StepFrame.ordinary
-#print axioms StepFrame.noStores
 end Alias29.U2752.LogHeap.Logical.Traverse

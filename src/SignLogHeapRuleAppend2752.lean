@@ -33,10 +33,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc)
-open Uniform2752.JoinLabel (Fits divisor)
-set_option autoImplicit false
+open LowerFrames (w count addr)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -336,7 +333,7 @@ theorem Appended.rec_link (e : Appended l I H s u t li ri v d) {p : Word} {x : R
   · rw [← hd]; exact kw_same e.out
 
 theorem Appended.triple_keep (e : Appended l I H s u t li ri v d) {f k : ℕ}
-    (hf : f < Alias29.U2752.LogHeap.Logical.leaves l) (hk : k < 9) :
+    (hf : f < leaves l) (hk : k < 9) :
     t.getMem (Logical.source f k) = u.getMem (Logical.source f k) := by
   have lt := source_lt hf hk
   have L := e.lay
@@ -344,7 +341,7 @@ theorem Appended.triple_keep (e : Appended l I H s u t li ri v d) {f k : ℕ}
   have sn : (Logical.source f k).toNat = 0x80000 + 72 * f + 8 * k := by
     have := source_lt hf hk
     rw [Logical.source,w,BitVec.toNat_ofNat] at this ⊢
-    have lv : Alias29.U2752.LogHeap.Logical.leaves l ≤ 992 := by
+    have lv : leaves l ≤ 992 := by
       cases l <;> decide
     exact Nat.mod_eq_of_lt (by omega)
   exact e.kd' (by omega) (.inl (by omega))

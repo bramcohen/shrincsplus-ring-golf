@@ -12,7 +12,6 @@ open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep stopStep)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Signer.Scan.Lower (children)
 open Signer.Scan.Stores.OwnerOffer (Entry)
-set_option autoImplicit false
 
 def joinHeader (H d i : Nat) : Word :=
   BitVec.ofNat 64 (6*2^8 + (H-1-d)*2^28 + (i-2^d)*2^16)

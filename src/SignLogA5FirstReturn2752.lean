@@ -4,19 +4,17 @@ import SignLogIndexedBootReturned2752
 /-! The residual three model facts at the first HT3 return.
 See SignLogA5FirstReturn2752.md. -/
 namespace Alias29.U2752.LogCap.BootProof
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.KeygenPath (selfRunUntil)
 open Alias29.U2752.Top (root scanFull)
 open SignerLog (image sub)
 open SignerLog.HT3Clear (returnedPC dualTrace)
-open SignerLog.Scan.TargetStages (common visit root_common)
+open SignerLog.Scan.TargetStages (common visit)
 open Signer.Scan (chosenPair)
-open Uniform2752.Asked (calls calls_subset_footprint)
-open Uniform2752.KeyTreeSep (footprint_of_qall)
+open Uniform2752.Asked (calls)
 open Uniform2752.GiveUp.Phys.LogCapTail (CapActualCover)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

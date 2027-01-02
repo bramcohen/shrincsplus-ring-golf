@@ -11,7 +11,6 @@ open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open TopSeek
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
@@ -131,7 +130,6 @@ theorem reload (h : Hash) (pc : s.pc = z.seek) (rootEq : s.getReg .x4 = s.getReg
   · rw [row.frame,kids.frame,if_pos (by simp [active])]
   · rw [row.drawPtr,current,startAt,displacement,kids.drawn,kids.step]
     simp only [TopSeek.first,MachineState.getMem,kids.mem]
-
 
 def raised (s : MachineState) := s.setReg .x4 (TopSeek.field s 20)
 

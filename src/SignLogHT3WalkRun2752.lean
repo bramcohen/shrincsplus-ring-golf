@@ -1,27 +1,14 @@
 import SignLogHT3WalkLiveEvent2752
 
-/-!
-The HT3 first pass as one run (docs/reduction/HT3FirstPassWalk2752.md, "Lean plan").
-
-* `Exit b r M t` : the walk stops either at the batch entry (`loc 159`, `0x5cb8` in the
-  images) after the seek of a full frame, or at `loc 43` on the root after a matched root draw.
-  Each exit carries the invariant at the last control point and the state reached from it.
-* `Inv.seek_full` : the seek of a full frame reaches `loc 159` in 4 steps.
-* `Inv.run` : from `Inv` at any control point the walk reaches an exit within `beta c` HASH
-  blocks and `mu` ordinary cycles.
--/
-set_option autoImplicit false
-
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopSeek (loc label Span Kept word)
+open TopSeek (loc Kept word)
 
 variable {im : Image} {b : Word} {r s t : MachineState} {M : Nat → Nat} {c st : Nat → Nat}
   {cur : Nat → Word} {k : Nat}
 
-/-- The two ways the first pass ends. -/
 def Exit (b : Word) (r : MachineState) (M : Nat → Nat) (t : MachineState) : Prop :=
   (∃ k s c st cur, Inv b r M (.seek k) s c st cur ∧ 2 ≤ k ∧ c k = cap k ∧ Kept s t ∧
     t.pc = loc b 159 ∧ t.getReg .x4 = frame k) ∨
@@ -29,9 +16,18 @@ def Exit (b : Word) (r : MachineState) (M : Nat → Nat) (t : MachineState) : Pr
     t.pc = loc b 43 ∧ MatchAt r t 1 (st 1) (i+1) ∧ i < owed (st 1) ∧
     t.getReg .x13 = BitVec.ofNat 64 (st 1))
 
-theorem Inv.seek_full (inv : Inv b r M (.seek k) s c st cur) (code : CodeAt im b TopSeek.code)
+def ExitR (b : Word) (r : MachineState) (M : Nat → Nat) (t : MachineState) (e bb : Nat) : Prop :=
+  ∃ (p : Point) (s : MachineState) (c st : Nat → Nat) (cur : Nat → Word) (n : Nat),
+    Inv b r M p s c st cur ∧ bb = beta c ∧ mu r p c st cur ≤ e + n ∧
+    ((∃ k, p = .seek k ∧ 2 ≤ k ∧ c k = cap k ∧ Kept s t ∧ t.pc = loc b 159 ∧
+        t.getReg .x4 = frame k ∧ n = 4) ∨
+      (∃ k i, p = .resume k ∧ k / 2 = 1 ∧ Kept s t ∧ t.pc = loc b 43 ∧
+        MatchAt r t 1 (st 1) (i+1) ∧ i < owed (st 1) ∧ t.getReg .x13 = BitVec.ofNat 64 (st 1) ∧
+        n = 16 + 4 * (i + 1)))
+
+theorem Inv.seek_full_data (inv : Inv b r M (.seek k) s c st cur) (code : CodeAt im b TopSeek.code)
     (lo : 2 ≤ k) (full : c k = cap k) :
-    ∃ t, Steps im s 4 4 t ∧ Exit b r M t := by
+    ∃ t, Steps im s 4 4 t ∧ Kept s t ∧ t.pc = loc b 159 ∧ t.getReg .x4 = frame k := by
   have hk : k < 824 := inv.range.2.1
   have ptr : s.getReg .x4 = frame k := inv.ptr
   have x6 : s.getReg .x6 = frame 1 := (inv.regs .x6 (by decide)).trans inv.rootReg
@@ -51,7 +47,13 @@ theorem Inv.seek_full (inv : Inv b r M (.seek k) s c st cur) (code : CodeAt im b
   obtain ⟨t, run, tpc, x4, keep⟩ := TopSeek.seek code inv.pc (ptr.symm ▸ frame_span hk)
   simp only [TopSeek.seekPC, TopSeek.seekCost, rootF, fullT, Bool.false_eq_true, if_false,
     if_true] at run tpc
-  exact ⟨t, run, .inl ⟨k, s, c, st, cur, inv, lo, full, keep, tpc, by rw [x4, ptr]⟩⟩
+  exact ⟨t, run, keep, tpc, by rw [x4, ptr]⟩
+
+theorem Inv.seek_full (inv : Inv b r M (.seek k) s c st cur) (code : CodeAt im b TopSeek.code)
+    (lo : 2 ≤ k) (full : c k = cap k) :
+    ∃ t, Steps im s 4 4 t ∧ Exit b r M t := by
+  obtain ⟨t, run, keep, tpc, x4⟩ := inv.seek_full_data code lo full
+  exact ⟨t, run, .inl ⟨k, s, c, st, cur, inv, lo, full, keep, tpc, x4⟩⟩
 
 theorem stepLeft_ge {j x : Nat} (hx : x < stepCap j) : stepCost x ≤ stepLeft (stepCap j) x := by
   have m := stepSum_mono (Nat.succ_le_of_lt hx)
@@ -77,19 +79,21 @@ theorem step_small {j x : Nat} (hj : j < 412) (h : owed x ≤ cap (otherChild j 
   have := cap_small (2*j)
   unfold stepCap at xlt ⊢; omega
 
-theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
+theorem Inv.run_cont (seekCode : CodeAt im b TopSeek.code)
     (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
-    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code) (hash : Hash) :
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code) (hash : Hash)
+    (post : MachineState → Prop) (K B : Nat)
+    (cont : ∀ t e bb, ExitR b r M t e bb → FixedSegment im hash post t (B + bb) (K + e)) :
     ∀ n (p : Point) (s : MachineState) (c st : Nat → Nat) (cur : Nat → Word),
       mu r p c st cur ≤ n → Inv b r M p s c st cur →
-      FixedSegment im hash (Exit b r M) s (beta c) (mu r p c st cur) := by
+      FixedSegment im hash post s (beta c + B) (K + mu r p c st cur) := by
   intro n
   induction n using Nat.strong_induction_on with
   | _ n ih =>
   intro p s c st cur hmu inv
   have next : ∀ (p' : Point) (s' : MachineState) (c' st' : Nat → Nat) (cur' : Nat → Word),
       mu r p' c' st' cur' < mu r p c st cur → Inv b r M p' s' c' st' cur' →
-      FixedSegment im hash (Exit b r M) s' (beta c') (mu r p' c' st' cur') :=
+      FixedSegment im hash post s' (beta c' + B) (K + mu r p' c' st' cur') :=
     fun p' s' c' st' cur' h inv' => ih _ (lt_of_lt_of_le h hmu) p' s' c' st' cur' le_rfl inv'
   cases p with
   | seek k =>
@@ -106,8 +110,10 @@ theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
     have k2 : 2 ≤ k := by omega
     have bnd := inv.heap.bound k k2 hk
     by_cases full : c k = cap k
-    · obtain ⟨t, run, ex⟩ := inv.seek_full seekCode k2 full
-      exact (FixedSegment.steps run (.next ex)).weaken (Nat.zero_le _) (by omega)
+    · obtain ⟨t, run, keep, tpc, x4⟩ := inv.seek_full_data seekCode k2 full
+      have ex : ExitR b r M t (mu r (.seek k) c st cur - 4) (beta c) :=
+        ⟨.seek k, s, c, st, cur, 4, inv, rfl, by omega, .inl ⟨k, rfl, k2, full, keep, tpc, x4, rfl⟩⟩
+      exact (FixedSegment.steps run (cont t _ _ ex)).weaken (by omega) (by omega)
     have room : c k < cap k := by omega
     by_cases tip : 412 ≤ k
     · obtain ⟨v, o, seg, ho, inv', hmu', hbeta⟩ := inv.tip seekCode tips twins tip hk room hash
@@ -164,21 +170,38 @@ theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
         simp only [if_true, Nat.add_zero] at jc
         have ow : owed (st 1) ≤ st 1 / 2 + 1 := by unfold owed; omega
         have hi1 : i < owed (st 1) := by rw [← root]; omega
-        have ex : Exit b r M u := .inr ⟨k, s, c, st, cur, i, inv, root, keep0.trans keep, upc,
-          ⟨by rw [x4, at24.ptr, root], by rw [x14, at24.side, root],
-            by rw [x16, root, Nat.zero_add], by rw [x20, cur20, root]⟩, hi1,
-          by rw [x13, at24.step, root]⟩
-        refine (FixedSegment.steps run0 (FixedSegment.steps run (.next ex))).weaken
-          (Nat.zero_le _) ?_
-        unfold stepCost at jc
-        omega
+        have cost : 6 + n' ≤ mu r (.resume k) c st cur := by unfold stepCost at jc; omega
+        have ex : ExitR b r M u (mu r (.resume k) c st cur - (6 + n')) (beta c) :=
+          ⟨.resume k, s, c, st, cur, 6 + n', inv, rfl, by omega, .inr ⟨k, i, rfl, root,
+            keep0.trans keep, upc,
+            ⟨by rw [x4, at24.ptr, root], by rw [x14, at24.side, root],
+              by rw [x16, root, Nat.zero_add], by rw [x20, cur20, root]⟩, hi1,
+            by rw [x13, at24.step, root], by omega⟩⟩
+        exact (FixedSegment.steps run0 (FixedSegment.steps run (cont u _ _ ex))).weaken
+          (by omega) (by omega)
       · obtain ⟨v, o, seg, ho, inv', hmu', hbeta⟩ :=
           inv.resume_match seekCode tips twins hash (by omega) run0 keep0 at24 run keep upc x4
             x14 x20 cur20 (by omega) (by omega) x16
         have tail := next _ v _ st _ (by omega) inv'
         exact (seg.bind (fun t e => e ▸ tail)).weaken (by omega) (by omega)
 
-#print axioms Inv.seek_full
-#print axioms Inv.run
+theorem Inv.run (seekCode : CodeAt im b TopSeek.code)
+    (tips : CodeAt im (TopSeek.loc b 65) TopHash.code)
+    (twins : CodeAt im (TopSeek.loc b 65 + 308) TopTwins.code) (hash : Hash) :
+    ∀ n (p : Point) (s : MachineState) (c st : Nat → Nat) (cur : Nat → Word),
+      mu r p c st cur ≤ n → Inv b r M p s c st cur →
+      FixedSegment im hash (Exit b r M) s (beta c) (mu r p c st cur) := by
+  intro n p s c st cur hmu inv
+  have seg := Inv.run_cont seekCode tips twins hash (Exit b r M) 0 0 ?_ n p s c st cur hmu inv
+  · simpa only [Nat.add_zero, Nat.zero_add] using seg
+  · rintro t e bb ⟨_, s', c', st', cur', _, inv', _, _, hcases⟩
+    rcases hcases with ⟨k, rfl, k2, full, keep, tpc, x4, _⟩ |
+        ⟨k, i, rfl, root, keep, upc, at43, hi1, x13, _⟩
+    · exact (FixedSegment.next (.inl ⟨k, s', c', st', cur', inv', k2, full, keep, tpc, x4⟩)).weaken
+        (Nat.zero_le _) (Nat.zero_le _)
+    · exact (FixedSegment.next (.inr ⟨k, s', c', st', cur', i, inv', root, keep, upc, at43, hi1, x13⟩)).weaken
+        (Nat.zero_le _) (Nat.zero_le _)
 
+#print axioms Inv.run_cont
+#print axioms Inv.run
 end Alias29.U2752.SignerLog.HT3Walk

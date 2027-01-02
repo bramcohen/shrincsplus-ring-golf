@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2752InteriorFoldCaps
 import Uniform2754HighSourceOrbitFirstScreen
 
@@ -83,3 +84,20 @@ theorem coverageBook {q z u d : ℕ} (p : Tapes (Fin q)) (w : Path) (uu : Fin q 
 #print axioms coverageBook
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Cover
+
+namespace Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books
+
+def decB87 (s : String) : ℕ :=
+  s.toList.foldl (fun a c => a * 87 + (let n := c.toNat; if n < 44 then n - 35 else if n < 59 then n - 37 else if n < 92 then n - 38 else if n < 124 then n - 39 else n - 40)) 0
+
+def decList87 (s : String) : List ℕ :=
+  if s == "" then [] else (s.splitOn ",").map decB87
+
+def decXS (s : String) : List (List ℕ × List ℕ) :=
+  if s == "" then [] else
+    (s.splitOn ";").flatMap fun item =>
+      match item.splitOn "|" with
+      | [cnt, a, b] => List.replicate (decB87 cnt) (decList87 a, decList87 b)
+      | _ => []
+
+end Short2755.Primary.RootGame.Alias29.Contacts.Wave.Books

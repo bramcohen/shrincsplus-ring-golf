@@ -10,6 +10,7 @@ namespace Alias29.Images.FieldTree.Sr.Top
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.FieldTree Alias29.Images.Dp
@@ -19,151 +20,151 @@ set_option linter.unusedSimpArgs false
 
 abbrev bS (i n : Nat) : List (BitVec 32) := (CODE_ms_search.drop i).take n
 
-abbrev kE.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r2 := (.bin .add (.reg .x2) (.c 0xffffffffffffff70#64)), r9 := (.reg .x10), r18 := (.reg .x12), r19 := (.reg .x11) }, [(⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩, (.reg .x10)), (⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩, (.reg .x27)), (⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩, (.reg .x26)), (⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩, (.reg .x25)), (⟨(some (.reg .x2)), 0xffffffffffffffb8#64⟩, (.reg .x24)), (⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩, (.reg .x23)), (⟨(some (.reg .x2)), 0xffffffffffffffa8#64⟩, (.reg .x22)), (⟨(some (.reg .x2)), 0xffffffffffffffa0#64⟩, (.reg .x21)), (⟨(some (.reg .x2)), 0xffffffffffffff98#64⟩, (.reg .x20)), (⟨(some (.reg .x2)), 0xffffffffffffff90#64⟩, (.reg .x19)), (⟨(some (.reg .x2)), 0xffffffffffffff88#64⟩, (.reg .x18)), (⟨(some (.reg .x2)), 0xffffffffffffff80#64⟩, (.reg .x9)), (⟨(some (.reg .x2)), 0xffffffffffffff78#64⟩, (.reg .x8)), (⟨(some (.reg .x2)), 0xffffffffffffff70#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffb8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffa8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffa0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff98#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff90#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff88#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff80#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff78#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffff70#64⟩ 8]⟩, (.c 0x1048#64), .fuel, 18, 18⟩
+abbrev kE.res : Result :=
+  ⟨⟨{ RegFile.init with r2 := (zA (zR .x2) (zC 0xffffffffffffff70)), r9 := (zR .x10), r18 := (zR .x12), r19 := (zR .x11) }, [((zM .x2 0xffffffffffffffd8), (zR .x10)), ((zM .x2 0xffffffffffffffd0), (zR .x27)), ((zM .x2 0xffffffffffffffc8), (zR .x26)), ((zM .x2 0xffffffffffffffc0), (zR .x25)), ((zM .x2 0xffffffffffffffb8), (zR .x24)), ((zM .x2 0xffffffffffffffb0), (zR .x23)), ((zM .x2 0xffffffffffffffa8), (zR .x22)), ((zM .x2 0xffffffffffffffa0), (zR .x21)), ((zM .x2 0xffffffffffffff98), (zR .x20)), ((zM .x2 0xffffffffffffff90), (zR .x19)), ((zM .x2 0xffffffffffffff88), (zR .x18)), ((zM .x2 0xffffffffffffff80), (zR .x9)), ((zM .x2 0xffffffffffffff78), (zR .x8)), ((zM .x2 0xffffffffffffff70), (zR .x1))], [zV .x2 0xffffffffffffffd8, zV .x2 0xffffffffffffffd0, zV .x2 0xffffffffffffffc8, zV .x2 0xffffffffffffffc0, zV .x2 0xffffffffffffffb8, zV .x2 0xffffffffffffffb0, zV .x2 0xffffffffffffffa8, zV .x2 0xffffffffffffffa0, zV .x2 0xffffffffffffff98, zV .x2 0xffffffffffffff90, zV .x2 0xffffffffffffff88, zV .x2 0xffffffffffffff80, zV .x2 0xffffffffffffff78, zV .x2 0xffffffffffffff70]⟩, (zC 0x1048), .fuel, 18, 18⟩
 theorem kE : (symRun {} (bS 0 18) 0x1000#64 18) = some kE.res := by rfl
-abbrev kE2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r5 := (.c 0x110000#64), r6 := (.c 0x130000#64), r20 := (.ld (.reg .x10)), r21 := (.ld (.bin .add (.reg .x10) (.c 8#64))), r22 := (.c 0x110000#64), r23 := (.ld (.bin .add (.reg .x10) (.c 16#64))) }, [], [.valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1018#64), .fuel, 6, 6⟩
+abbrev kE2.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zC 0x110000), r6 := (zC 0x130000), r20 := (.ld (zR .x10)), r21 := (.ld (zA (zR .x10) (zC 8))), r22 := (zC 0x110000), r23 := (.ld (zA (zR .x10) (zC 16))) }, [], [zV .x10 16, zV .x10 8, zV .x10 0]⟩, (zC 0x1018), .fuel, 6, 6⟩
 theorem kE2 : (symRun {} (bS 18 6) 0x1000#64 6) = some kE2.res := by rfl
-abbrev kZ1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x5) (.c 8#64))
-  ⟨⟨{ RegFile.init with r5 := e0 }, [(⟨(some (.reg .x5)), 0#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x5)), 0#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x6) (.c 0x1000#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev kZ1.res : Result :=
+  let e0 := (zA (zR .x5) (zC 8))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [((zM .x5 0), (zC 0))], [zV .x5 0]⟩, (.ite .ltu e0 (zR .x6) (zC 0x1000) (zC 0x100c)), .branch, 3, 3⟩
 theorem kZ1 : (symRun {} (bS 24 3) 0x1000#64 9) = some kZ1.res := by rfl
-abbrev kZ2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r5 := (.c 0x5b8000#64), r6 := (.c 0xdd3000#64) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kZ2.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (zC 0x5b8000), r6 := (zC 0xdd3000) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kZ2 : (symRun {} (bS 27 2) 0x1000#64 2) = some kZ2.res := by rfl
-abbrev kZ3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x5) (.c 64#64))
-  ⟨⟨{ RegFile.init with r5 := e0 }, [(⟨(some (.reg .x5)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 16#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 8#64⟩, (.c 0#64)), (⟨(some (.reg .x5)), 0#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x5)), 56#64⟩ 8, .valid ⟨(some (.reg .x5)), 48#64⟩ 8, .valid ⟨(some (.reg .x5)), 40#64⟩ 8, .valid ⟨(some (.reg .x5)), 32#64⟩ 8, .valid ⟨(some (.reg .x5)), 24#64⟩ 8, .valid ⟨(some (.reg .x5)), 16#64⟩ 8, .valid ⟨(some (.reg .x5)), 8#64⟩ 8, .valid ⟨(some (.reg .x5)), 0#64⟩ 8]⟩, (.ite .ltu e0 (.reg .x6) (.c 0x1000#64) (.c 0x1028#64)), .branch, 10, 10⟩
+abbrev kZ3.res : Result :=
+  let e0 := (zA (zR .x5) (zC 64))
+  ⟨⟨{ RegFile.init with r5 := e0 }, [((zM .x5 56), (zC 0)), ((zM .x5 48), (zC 0)), ((zM .x5 40), (zC 0)), ((zM .x5 32), (zC 0)), ((zM .x5 24), (zC 0)), ((zM .x5 16), (zC 0)), ((zM .x5 8), (zC 0)), ((zM .x5 0), (zC 0))], [zV .x5 56, zV .x5 48, zV .x5 40, zV .x5 32, zV .x5 24, zV .x5 16, zV .x5 8, zV .x5 0]⟩, (.ite .ltu e0 (zR .x6) (zC 0x1000) (zC 0x1028)), .branch, 10, 10⟩
 theorem kZ3 : (symRun {} (bS 29 10) 0x1000#64 19) = some kZ3.res := by rfl
-abbrev kL.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.c 1#64), r24 := (.bin .add (.reg .x22) (.c 32#64)) }, [], []⟩, (.c 0x1024#64), .jump, 3, 3⟩
+abbrev kL.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (zC 1), r24 := (zA (zR .x22) (zC 32)) }, [], []⟩, (zC 0x1024), .jump, 3, 3⟩
 theorem kL : (symRun {} (bS 39 3) 0x1000#64 3) = some kL.res := by rfl
-abbrev kF1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [(⟨(some (.reg .x19)), 120#64⟩, (.reg .x11))], [.valid ⟨(some (.reg .x19)), 120#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+abbrev kF1.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x19 120), (zR .x11))], [zV .x19 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
 theorem kF1 : (symRun {} (bS 68 1) 0x1000#64 1) = some kF1.res := by rfl
-abbrev kF2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.c 2#64), r27 := (.c 2#64) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kF2.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (zC 2), r27 := (zC 2) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kF2 : (symRun {} (bS 69 2) 0x1000#64 2) = some kF2.res := by rfl
-abbrev kV.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x8) (.reg .x27) (.c 0x100c#64) (.c 0x1004#64)), .branch, 1, 1⟩
+abbrev kV.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x8) (zR .x27) (zC 0x100c) (zC 0x1004)), .branch, 1, 1⟩
 theorem kV : (symRun {} (bS 71 1) 0x1000#64 9) = some kV.res := by rfl
-abbrev kV2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r9 := (.bin .add (.reg .x9) (.c 64#64)), r27 := (.bin .sll (.reg .x27) (.c 1#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kV2.res : Result :=
+  ⟨⟨{ RegFile.init with r9 := (zA (zR .x9) (zC 64)), r27 := (zL (zR .x27) (zC 1)) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kV2 : (symRun {} (bS 72 2) 0x1000#64 2) = some kV2.res := by rfl
-abbrev kR.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x8) (.c 5#64))
-  let e1 : E := (.bin .add (.reg .x22) e0)
-  ⟨⟨{ RegFile.init with r5 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+abbrev kR.res : Result :=
+  let e0 := (zL (zR .x8) (zC 5))
+  let e1 := (zA (zR .x22) e0)
+  ⟨⟨{ RegFile.init with r5 := e1, r25 := (.ld e1) }, [], [.valid ⟨(some e1), 0#64⟩ 8]⟩, (zC 0x100c), .fuel, 3, 3⟩
 theorem kR : (symRun {} (bS 74 3) 0x1000#64 3) = some kR.res := by rfl
-abbrev kR2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x17) (.c 0#64) (.c 0x1098#64) (.c 0x1004#64)), .branch, 1, 1⟩
+abbrev kR2.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x17) (zC 0) (zC 0x1098) (zC 0x1004)), .branch, 1, 1⟩
 theorem kR2 : (symRun {} (bS 78 1) 0x1000#64 9) = some kR2.res := by rfl
-abbrev kN.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x20) (.c 1#64))
-  let e1 : E := (.bin .add (.reg .x8) (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r8 := e1 }, [], []⟩, (.ite .ltu e1 e0 (.c 0xfe0#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev kN.res : Result :=
+  let e0 := (zL (zR .x20) (zC 1))
+  let e1 := (zA (zR .x8) (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r8 := e1 }, [], []⟩, (.ite .ltu e1 e0 (zC 0xfe0) (zC 0x100c)), .branch, 3, 3⟩
 theorem kN : (symRun {} (bS 79 3) 0x1000#64 9) = some kN.res := by rfl
-abbrev kP0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.c 2#64), r27 := (.c 2#64) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kP0.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (zC 2), r27 := (zC 2) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kP0 : (symRun {} (bS 83 2) 0x1000#64 2) = some kP0.res := by rfl
-abbrev kPV.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x8) (.reg .x27) (.c 0x100c#64) (.c 0x1004#64)), .branch, 1, 1⟩
+abbrev kPV.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ne (zR .x8) (zR .x27) (zC 0x100c) (zC 0x1004)), .branch, 1, 1⟩
 theorem kPV : (symRun {} (bS 85 1) 0x1000#64 9) = some kPV.res := by rfl
-abbrev kPV2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r9 := (.bin .add (.reg .x9) (.c 64#64)), r27 := (.bin .sll (.reg .x27) (.c 1#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kPV2.res : Result :=
+  ⟨⟨{ RegFile.init with r9 := (zA (zR .x9) (zC 64)), r27 := (zL (zR .x27) (zC 1)) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kPV2 : (symRun {} (bS 86 2) 0x1000#64 2) = some kPV2.res := by rfl
-abbrev kP1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x8) (.c 5#64))
-  let e1 : E := (.bin .add (.reg .x19) e0)
-  let e2 : E := (.bin .add e1 (.c 24#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.bin .sll e3 (.c 1#64))
-  let e5 : E := (.bin .add e4 e3)
-  let e6 : E := (.bin .sll e5 (.c 3#64))
-  let e7 : E := (.bin .add (.reg .x13) e6)
-  ⟨⟨{ RegFile.init with r5 := e0, r7 := e3, r14 := (.ld e7), r15 := (.ld (.bin .add e7 (.c 8#64))), r16 := (.ld (.bin .add e7 (.c 16#64))), r28 := e7, r31 := e1 }, [], [.valid ⟨(some e7), 16#64⟩ 8, .valid ⟨(some e7), 8#64⟩ 8, .valid ⟨(some e7), 0#64⟩ 8, .valid ⟨(some e1), 24#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 10⟩
+abbrev kP1.res : Result :=
+  let e0 := (zL (zR .x8) (zC 5))
+  let e1 := (zA (zR .x19) e0)
+  let e2 := (zA e1 (zC 24))
+  let e3 := (.ld e2)
+  let e4 := (zL e3 (zC 1))
+  let e5 := (zA e4 e3)
+  let e6 := (zL e5 (zC 3))
+  let e7 := (zA (zR .x13) e6)
+  ⟨⟨{ RegFile.init with r5 := e0, r7 := e3, r14 := (.ld e7), r15 := (.ld (zA e7 (zC 8))), r16 := (.ld (zA e7 (zC 16))), r28 := e7, r31 := e1 }, [], [.valid ⟨(some e7), 16#64⟩ 8, .valid ⟨(some e7), 8#64⟩ 8, .valid ⟨(some e7), 0#64⟩ 8, .valid ⟨(some e1), 24#64⟩ 8]⟩, (zC 0x1028), .fuel, 10, 10⟩
 theorem kP1 : (symRun {} (bS 89 10) 0x1000#64 10) = some kP1.res := by rfl
-abbrev kP2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [(⟨(some (.reg .x31)), 16#64⟩, (.c 0#64)), (⟨(some (.reg .x31)), 8#64⟩, (.reg .x15)), (⟨(some (.reg .x31)), 0#64⟩, (.reg .x14))], [.valid ⟨(some (.reg .x31)), 16#64⟩ 8, .valid ⟨(some (.reg .x31)), 8#64⟩ 8, .valid ⟨(some (.reg .x31)), 0#64⟩ 8]⟩, (.ite .geu (.reg .x8) (.reg .x20) (.c 0x1030#64) (.c 0x1010#64)), .branch, 4, 4⟩
+abbrev kP2.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x31 16), (zC 0)), ((zM .x31 8), (zR .x15)), ((zM .x31 0), (zR .x14))], [zV .x31 16, zV .x31 8, zV .x31 0]⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x1030) (zC 0x1010)), .branch, 4, 4⟩
 theorem kP2 : (symRun {} (bS 99 4) 0x1000#64 9) = some kP2.res := by rfl
-abbrev kP3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x8) (.c 6#64))
-  let e1 : E := (.bin .add (.reg .x19) e0)
-  let e2 : E := (.bin .sll (.reg .x16) (.c 32#64))
-  let e3 : E := (.bin .srl e2 (.c 48#64))
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := e3 }, [(⟨(some e1), 56#64⟩, e3), (⟨(some e1), 24#64⟩, (.bin .srl (.bin .sll (.reg .x16) (.c 48#64)) (.c 48#64)))], [.valid ⟨(some e1), 56#64⟩ 8, .valid ⟨(some e1), 24#64⟩ 8]⟩, (.c 0x1020#64), .fuel, 8, 8⟩
+abbrev kP3.res : Result :=
+  let e0 := (zL (zR .x8) (zC 6))
+  let e1 := (zA (zR .x19) e0)
+  let e2 := (zL (zR .x16) (zC 32))
+  let e3 := (zG e2 (zC 48))
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := e3 }, [(⟨(some e1), 56#64⟩, e3), (⟨(some e1), 24#64⟩, (zG (zL (zR .x16) (zC 48)) (zC 48)))], [.valid ⟨(some e1), 56#64⟩ 8, .valid ⟨(some e1), 24#64⟩ 8]⟩, (zC 0x1020), .fuel, 8, 8⟩
 theorem kP3 : (symRun {} (bS 103 8) 0x1000#64 8) = some kP3.res := by rfl
-abbrev kPN.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x20) (.c 1#64))
-  let e1 : E := (.bin .add (.reg .x8) (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r8 := e1 }, [], []⟩, (.ite .ltu e1 e0 (.c 0xf98#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev kPN.res : Result :=
+  let e0 := (zL (zR .x20) (zC 1))
+  let e1 := (zA (zR .x8) (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r8 := e1 }, [], []⟩, (.ite .ltu e1 e0 (zC 0xf98) (zC 0x100c)), .branch, 3, 3⟩
 theorem kPN : (symRun {} (bS 111 3) 0x1000#64 9) = some kPN.res := by rfl
-abbrev kPE.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r10 := (.c 1#64) }, [], []⟩, (.c 0x13a0#64), .jump, 2, 2⟩
+abbrev kPE.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zC 1) }, [], []⟩, (zC 0x13a0), .jump, 2, 2⟩
 theorem kPE : (symRun {} (bS 114 2) 0x1000#64 2) = some kPE.res := by rfl
-abbrev kS.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.c 1#64) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+abbrev kS.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (zC 1) }, [], []⟩, (zC 0x1004), .fuel, 1, 1⟩
 theorem kS : (symRun {} (bS 117 1) 0x1000#64 1) = some kS.res := by rfl
-abbrev kD.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (.reg .x8) (.reg .x20) (.c 0x1010#64) (.c 0x1004#64)), .branch, 1, 1⟩
+abbrev kD.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .geu (zR .x8) (zR .x20) (zC 0x1010) (zC 0x1004)), .branch, 1, 1⟩
 theorem kD : (symRun {} (bS 118 1) 0x1000#64 9) = some kD.res := by rfl
-abbrev kD2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r8 := (.bin .sll (.reg .x8) (.c 1#64)), r9 := (.bin .add (.reg .x9) (.c 64#64)) }, [], []⟩, (.c 0xffc#64), .jump, 3, 3⟩
+abbrev kD2.res : Result :=
+  ⟨⟨{ RegFile.init with r8 := (zL (zR .x8) (zC 1)), r9 := (zA (zR .x9) (zC 64)) }, [], []⟩, (zC 0xffc), .jump, 3, 3⟩
 theorem kD2 : (symRun {} (bS 119 3) 0x1000#64 3) = some kD2.res := by rfl
-abbrev kM.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .and (.reg .x8) (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r8 := (.bin .add (.reg .x8) (.c 1#64)) }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0xd18#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev kM.res : Result :=
+  let e0 := (zN (zR .x8) (zC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r8 := (zA (zR .x8) (zC 1)) }, [], []⟩, (.ite .eq e0 (zC 0) (zC 0xd18) (zC 0x100c)), .branch, 3, 3⟩
 theorem kM : (symRun {} (bS 304 3) 0x1000#64 9) = some kM.res := by rfl
-abbrev kM2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 0xffffffffffffffff#64))
-  let e1 : E := (.bin .srl e0 (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 1#64), r8 := e1, r9 := (.bin .add (.reg .x9) (.c 0xffffffffffffffc0#64)) }, [], []⟩, (.ite .ne e1 (.c 1#64) (.c 0xd58#64) (.c 0x1014#64)), .branch, 5, 5⟩
+abbrev kM2.res : Result :=
+  let e0 := (zA (zR .x8) (zC 0xffffffffffffffff))
+  let e1 := (zG e0 (zC 1))
+  ⟨⟨{ RegFile.init with r5 := (zC 1), r8 := e1, r9 := (zA (zR .x9) (zC 0xffffffffffffffc0)) }, [], []⟩, (.ite .ne e1 (zC 1) (zC 0xd58) (zC 0x1014)), .branch, 5, 5⟩
 theorem kM2 : (symRun {} (bS 307 5) 0x1000#64 9) = some kM2.res := by rfl
-abbrev kQ0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x8) (.c 1#64))
-  let e1 : E := (.bin .sll e0 (.reg .x6))
-  let e2 : E := (.bin .add (.reg .x9) (.c 120#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.bin .add e1 e3)
-  ⟨⟨{ RegFile.init with r5 := e4, r6 := e3, r27 := (.bin .srl (.bin .sll (.ld e4) (.c 32#64)) (.c 32#64)) }, [], [.valid ⟨(some e4), 0#64⟩ 8, .valid ⟨(some (.reg .x9)), 120#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+abbrev kQ0.res : Result :=
+  let e0 := (zL (zR .x8) (zC 1))
+  let e1 := (zL e0 (zR .x6))
+  let e2 := (zA (zR .x9) (zC 120))
+  let e3 := (.ld e2)
+  let e4 := (zA e1 e3)
+  ⟨⟨{ RegFile.init with r5 := e4, r6 := e3, r27 := (zG (zL (.ld e4) (zC 32)) (zC 32)) }, [], [.valid ⟨(some e4), 0#64⟩ 8, zV .x9 120]⟩, (zC 0x101c), .fuel, 7, 7⟩
 theorem kQ0 : (symRun {} (bS 313 7) 0x1000#64 7) = some kQ0.res := by rfl
-abbrev kQ1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r10 := (.c 0#64) }, [], []⟩, (.ite .eq (.reg .x27) (.c 0#64) (.c 0x1068#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev kQ1.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zC 0) }, [], []⟩, (.ite .eq (zR .x27) (zC 0) (zC 0x1068) (zC 0x1008)), .branch, 2, 2⟩
 theorem kQ1 : (symRun {} (bS 320 2) 0x1000#64 9) = some kQ1.res := by rfl
-abbrev kQ2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r10 := (.bin .add (.reg .x27) (.c 0xffffffffffffffff#64)), r11 := (.c 0#64) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
+abbrev kQ2.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (zA (zR .x27) (zC 0xffffffffffffffff)), r11 := (zC 0) }, [], []⟩, (zC 0x1008), .fuel, 2, 2⟩
 theorem kQ2 : (symRun {} (bS 322 2) 0x1000#64 2) = some kQ2.res := by rfl
-abbrev kQ3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x9) (.c 104#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .sll (.c 3#64) e1)
-  let e3 : E := (.bin .add (.reg .x9) (.c 120#64))
-  let e4 : E := (.ld e3)
-  let e5 : E := (.bin .add e2 e4)
-  let e6 : E := (.ld (.reg .x10))
-  let e7 : E := (.bin .add (.reg .x9) (.c 88#64))
-  let e8 : E := (.ld e7)
-  let e9 : E := (.bin .and e6 e8)
-  let e10 : E := (.bin .sll e9 (.c 3#64))
-  let e11 : E := (.bin .add e5 e10)
-  let e12 : E := (.ld e11)
-  let e13 : E := (.bin .sll e12 (.c 32#64))
-  let e14 : E := (.bin .srl e13 (.c 32#64))
-  ⟨⟨{ RegFile.init with r5 := e14, r6 := e4, r11 := (.bin .add e14 (.c 0xffffffffffffffff#64)), r30 := e10, r31 := e8 }, [], [.valid ⟨(some e11), 0#64⟩ 8, .valid ⟨(some (.reg .x9)), 120#64⟩ 8, .valid ⟨(some (.reg .x9)), 104#64⟩ 8, .valid ⟨(some (.reg .x9)), 88#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x1038#64), .fuel, 14, 14⟩
+abbrev kQ3.res : Result :=
+  let e0 := (zA (zR .x9) (zC 104))
+  let e1 := (.ld e0)
+  let e2 := (zL (zC 3) e1)
+  let e3 := (zA (zR .x9) (zC 120))
+  let e4 := (.ld e3)
+  let e5 := (zA e2 e4)
+  let e6 := (.ld (zR .x10))
+  let e7 := (zA (zR .x9) (zC 88))
+  let e8 := (.ld e7)
+  let e9 := (zN e6 e8)
+  let e10 := (zL e9 (zC 3))
+  let e11 := (zA e5 e10)
+  let e12 := (.ld e11)
+  let e13 := (zL e12 (zC 32))
+  let e14 := (zG e13 (zC 32))
+  ⟨⟨{ RegFile.init with r5 := e14, r6 := e4, r11 := (zA e14 (zC 0xffffffffffffffff)), r30 := e10, r31 := e8 }, [], [.valid ⟨(some e11), 0#64⟩ 8, zV .x9 120, zV .x9 104, zV .x9 88, zV .x10 0]⟩, (zC 0x1038), .fuel, 14, 14⟩
 theorem kQ3 : (symRun {} (bS 325 14) 0x1000#64 14) = some kQ3.res := by rfl
-abbrev kQ4.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x27) (.c 0xffffffffffffffff#64))
-  ⟨⟨{ RegFile.init with r6 := e0 }, [(⟨(some (.reg .x19)), 88#64⟩, e0), (⟨(some (.reg .x19)), 120#64⟩, (.reg .x11))], [.valid ⟨(some (.reg .x19)), 88#64⟩ 8, .valid ⟨(some (.reg .x19)), 120#64⟩ 8]⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+abbrev kQ4.res : Result :=
+  let e0 := (zA (zR .x27) (zC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := e0 }, [((zM .x19 88), e0), ((zM .x19 120), (zR .x11))], [zV .x19 88, zV .x19 120]⟩, (zC 0x100c), .fuel, 3, 3⟩
 theorem kQ4 : (symRun {} (bS 339 3) 0x1000#64 3) = some kQ4.res := by rfl
-abbrev kQ5.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r27 := (.bin .srl (.ld (.bin .add (.reg .x10) (.c 16#64))) (.c 48#64)) }, [], [.valid ⟨(some (.reg .x10)), 16#64⟩ 8]⟩, (.ite .eq (.reg .x5) (.c 0#64) (.c 0xfa8#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev kQ5.res : Result :=
+  ⟨⟨{ RegFile.init with r27 := (zG (.ld (zA (zR .x10) (zC 16))) (zC 48)) }, [], [zV .x10 16]⟩, (.ite .eq (zR .x5) (zC 0) (zC 0xfa8) (zC 0x100c)), .branch, 3, 3⟩
 theorem kQ5 : (symRun {} (bS 342 3) 0x1000#64 9) = some kQ5.res := by rfl
-abbrev kQ6.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [], []⟩, (.c 0xbe4#64), .jump, 1, 1⟩
+abbrev kQ6.res : Result :=
+  ⟨⟨RegFile.init, [], []⟩, (zC 0xbe4), .jump, 1, 1⟩
 theorem kQ6 : (symRun {} (bS 345 1) 0x1000#64 1) = some kQ6.res := by rfl
-abbrev kX.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (.reg .x2)), r2 := (.bin .add (.reg .x2) (.c 144#64)), r8 := (.ld (.bin .add (.reg .x2) (.c 8#64))), r9 := (.ld (.bin .add (.reg .x2) (.c 16#64))), r18 := (.ld (.bin .add (.reg .x2) (.c 24#64))), r19 := (.ld (.bin .add (.reg .x2) (.c 32#64))), r20 := (.ld (.bin .add (.reg .x2) (.c 40#64))), r21 := (.ld (.bin .add (.reg .x2) (.c 48#64))), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))), r23 := (.ld (.bin .add (.reg .x2) (.c 64#64))), r24 := (.ld (.bin .add (.reg .x2) (.c 72#64))), r25 := (.ld (.bin .add (.reg .x2) (.c 80#64))), r26 := (.ld (.bin .add (.reg .x2) (.c 88#64))), r27 := (.ld (.bin .add (.reg .x2) (.c 96#64))) }, [], [.valid ⟨(some (.reg .x2)), 96#64⟩ 8, .valid ⟨(some (.reg .x2)), 88#64⟩ 8, .valid ⟨(some (.reg .x2)), 80#64⟩ 8, .valid ⟨(some (.reg .x2)), 72#64⟩ 8, .valid ⟨(some (.reg .x2)), 64#64⟩ 8, .valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 48#64⟩ 8, .valid ⟨(some (.reg .x2)), 40#64⟩ 8, .valid ⟨(some (.reg .x2)), 32#64⟩ 8, .valid ⟨(some (.reg .x2)), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 16#64⟩ 8, .valid ⟨(some (.reg .x2)), 8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0#64⟩ 8]⟩, (.c 0x1038#64), .fuel, 14, 14⟩
+abbrev kX.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zR .x2)), r2 := (zA (zR .x2) (zC 144)), r8 := (.ld (zA (zR .x2) (zC 8))), r9 := (.ld (zA (zR .x2) (zC 16))), r18 := (.ld (zA (zR .x2) (zC 24))), r19 := (.ld (zA (zR .x2) (zC 32))), r20 := (.ld (zA (zR .x2) (zC 40))), r21 := (.ld (zA (zR .x2) (zC 48))), r22 := (.ld (zA (zR .x2) (zC 56))), r23 := (.ld (zA (zR .x2) (zC 64))), r24 := (.ld (zA (zR .x2) (zC 72))), r25 := (.ld (zA (zR .x2) (zC 80))), r26 := (.ld (zA (zR .x2) (zC 88))), r27 := (.ld (zA (zR .x2) (zC 96))) }, [], [zV .x2 96, zV .x2 88, zV .x2 80, zV .x2 72, zV .x2 64, zV .x2 56, zV .x2 48, zV .x2 40, zV .x2 32, zV .x2 24, zV .x2 16, zV .x2 8, zV .x2 0]⟩, (zC 0x1038), .fuel, 14, 14⟩
 theorem kX : (symRun {} (bS 346 14) 0x1000#64 14) = some kX.res := by rfl
 
 variable {image : Image} {b : Word}

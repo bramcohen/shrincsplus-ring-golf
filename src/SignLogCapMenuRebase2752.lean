@@ -6,9 +6,8 @@ namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan.Stores.OwnerOffer (Tree Outside query)
-open Signer.Scan.Stores.OwnerOffer.Callback (Away refusals)
+open Signer.Scan.Stores.OwnerOffer.Callback (refusals)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 def MenuSame (s t : MachineState) : Prop :=

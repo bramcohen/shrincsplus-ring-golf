@@ -12,7 +12,6 @@ open Signer.Scan.Attached.Route (Report Request)
 open SignerLog (image)
 open LowerLeaf.All (blocks)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -83,8 +82,4 @@ theorem report {old decoded : MachineState} {n k : ℕ}
   rw [← b,← o,Nat.add_sub_cancel]
   exact run.bind fun w eq => by cases eq; exact path
 
-#print axioms accounting
-#print axioms enter
-#print axioms built
-#print axioms report
 end Alias29.U2752.LogCap

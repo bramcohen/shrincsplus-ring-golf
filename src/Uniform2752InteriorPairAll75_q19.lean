@@ -9,64 +9,23 @@ set_option maxHeartbeats 6400000
 set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 
-private def sieveQ_19 : List (List (List ℕ)) := sieveCache 19
-
-private theorem pair_cached_0_19 :
-    0x1ca4b5e5c1e9b31fbf836dbc2ec30e97fbb85cf8ab92598fb9ba15fa7abe6b494d1e1c8b69 * pairYList (fastJointKernelCached sieveQ_19) 0 19 ≤
-    cs75 0 19 * (0x923f47dfc80000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_0_19 :
-    0x1ca4b5e5c1e9b31fbf836dbc2ec30e97fbb85cf8ab92598fb9ba15fa7abe6b494d1e1c8b69 * pairY fastJointKernel 0 19 ≤
-    cs75 0 19 * (0x923f47dfc80000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 0 19]
-  exact pair_cached_0_19
+private noncomputable def sieveQ_19 : List (List (List ℕ)) := sieveCacheFast 19
+private def coverQ_19 : List ℕ := coverCache 19
 
 theorem pair_0_19 :
     W 0 19 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 0 19 : ℚ) /
       ((16 * 2 ^ (0 : Fin 3).val : ℚ) ^ 19 * 2 ^ 200)) ≤ (cs75 0 19 : ℚ) :=
-  pairBound_of_nat 0 19
-    0x1ca4b5e5c1e9b31fbf836dbc2ec30e97fbb85cf8ab92598fb9ba15fa7abe6b494d1e1c8b69
-    0x923f47dfc80000000000000000000000000000
-    (by decide) weight_0_19 pair_nat_0_19
-
-private theorem pair_cached_1_19 :
-    0x64f582c3368c28a80be188d2fb8d10e78cdea94f17417e14b603db6aaee5ec22ac0c40859 * pairYList (fastJointKernelCached sieveQ_19) 1 19 ≤
-    cs75 1 19 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_1_19 :
-    0x64f582c3368c28a80be188d2fb8d10e78cdea94f17417e14b603db6aaee5ec22ac0c40859 * pairY fastJointKernel 1 19 ≤
-    cs75 1 19 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 1 19]
-  exact pair_cached_1_19
+  pairBound_of_cached 0 19 0x1ca4b5e5c1e9b31fbf836dbc2ec30e97fbb85cf8ab92598fb9ba15fa7abe6b494d1e1c8b69 0x923f47dfc80000000000000000000000000000 sieveQ_19 coverQ_19 rfl rfl (by decide) weight_0_19 (by decide +kernel)
 
 theorem pair_1_19 :
     W 1 19 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 1 19 : ℚ) /
       ((16 * 2 ^ (1 : Fin 3).val : ℚ) ^ 19 * 2 ^ 200)) ≤ (cs75 1 19 : ℚ) :=
-  pairBound_of_nat 1 19
-    0x64f582c3368c28a80be188d2fb8d10e78cdea94f17417e14b603db6aaee5ec22ac0c40859
-    0x248fd1f7f20000000000000000000000000000
-    (by decide) weight_1_19 pair_nat_1_19
-
-private theorem pair_cached_2_19 :
-    0x3532dfd02d7a8cdf15b16608238279a4bf5e726066807778979251f1a54080ef8f394343 * pairYList (fastJointKernelCached sieveQ_19) 2 19 ≤
-    cs75 2 19 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  decide +kernel
-
-theorem pair_nat_2_19 :
-    0x3532dfd02d7a8cdf15b16608238279a4bf5e726066807778979251f1a54080ef8f394343 * pairY fastJointKernel 2 19 ≤
-    cs75 2 19 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 19 * 2 ^ 200)) := by
-  rw [pairY_fastJointKernelCached_eq 2 19]
-  exact pair_cached_2_19
+  pairBound_of_cached 1 19 0x64f582c3368c28a80be188d2fb8d10e78cdea94f17417e14b603db6aaee5ec22ac0c40859 0x248fd1f7f20000000000000000000000000000 sieveQ_19 coverQ_19 rfl rfl (by decide) weight_1_19 (by decide +kernel)
 
 theorem pair_2_19 :
     W 2 19 * ((pairY (Dated.kernel (supplyOf jointLedgers)) 2 19 : ℚ) /
       ((16 * 2 ^ (2 : Fin 3).val : ℚ) ^ 19 * 2 ^ 200)) ≤ (cs75 2 19 : ℚ) :=
-  pairBound_of_nat 2 19
-    0x3532dfd02d7a8cdf15b16608238279a4bf5e726066807778979251f1a54080ef8f394343
-    0x248fd1f7f20000000000000000000000000000
-    (by decide) weight_2_19 pair_nat_2_19
+  pairBound_of_cached 2 19 0x3532dfd02d7a8cdf15b16608238279a4bf5e726066807778979251f1a54080ef8f394343 0x248fd1f7f20000000000000000000000000000 sieveQ_19 coverQ_19 rfl rfl (by decide) weight_2_19 (by decide +kernel)
 
 #print axioms pair_0_19
 #print axioms pair_1_19

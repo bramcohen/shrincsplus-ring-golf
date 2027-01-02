@@ -5,11 +5,10 @@ import SignLogCapDirectory2752
 namespace Alias29.U2752.LogHeads.Bucket
 open ShrincsGolfCandidate.Match (newp)
 open Uniform2752.GiveUp.LogRows (offers)
-open Uniform2752.GiveUp.LogRows.Orders (Index Root pack width)
+open Uniform2752.GiveUp.LogRows.Orders (Root pack width)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.GiveUp.LogRows.Orders.Stream (Model Run Rounds block prefixList)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

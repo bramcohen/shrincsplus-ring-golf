@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29DpRows
 import SignImage2752
 
@@ -30,11 +31,11 @@ set_option maxHeartbeats 850000 in
 private theorem counts_at : CodeAt image 5216 CODE_build_dp0_only :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev call₁.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.c 0x1100#64), r10 := (.c 0x10000#64), r11 := (.c 11#64), r12 := (.c 43#64), r13 := (.c 0x18d#64) }, [], []⟩, (.c 0x1460#64), .jump, 5, 5⟩
+abbrev call₁.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1100), r10 := (eC 0x10000), r11 := (eC 11), r12 := (eC 43), r13 := (eC 0x18d) }, [], []⟩, (eC 0x1460), .jump, 5, 5⟩
 theorem call₁ : (symRun {} first 4332#64 5) = some call₁.res := by rfl
-abbrev call₂.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.c 0x1114#64), r10 := (.c 0x28000#64), r11 := (.c 11#64), r12 := (.c 54#64), r13 := (.c 0x1b3#64) }, [], []⟩, (.c 0x1460#64), .jump, 5, 5⟩
+abbrev call₂.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x1114), r10 := (eC 0x28000), r11 := (eC 11), r12 := (eC 54), r13 := (eC 0x1b3) }, [], []⟩, (eC 0x1460), .jump, 5, 5⟩
 theorem call₂ : (symRun {} second 4352#64 5) = some call₂.res := by rfl
 
 def clobbered : List Reg := .x1 :: leafClob

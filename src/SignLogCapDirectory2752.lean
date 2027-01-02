@@ -3,11 +3,10 @@ import SignLogOtherChains2752
 
 /-! See docs/reduction/SignLogCapDirectory2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (untouched)
-open Append (Accept Chain Cursor Outcome Pending)
-set_option autoImplicit false
+open Append (Accept Outcome Pending)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

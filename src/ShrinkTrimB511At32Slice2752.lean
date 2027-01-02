@@ -9,16 +9,10 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-theorem r32 : Direct.row ClosedLate34.TrimTree511At0N184.answer (Cap.lookup 3 34 Early34.grid (1, 1)) 32 0 = true :=
-  rfl
-#print axioms r32
-
-theorem r33 : Direct.row ClosedLate34.TrimTree511At0N184.answer (Cap.lookup 3 34 Early34.grid (1, 1)) 33 0 = true :=
-  rfl
-#print axioms r33
-
-theorem r34 : Direct.row ClosedLate34.TrimTree511At0N184.answer (Cap.lookup 3 34 Early34.grid (1, 1)) 34 0 = true :=
-  rfl
-#print axioms r34
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree511At0N184.answer (Cap.lookup 3 34 Early34.grid (1, 1)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree511At0N184.answer (Cap.lookup 3 34 Early34.grid (1, 1)) c
+theorem r32 : R 32 0 := Z 32
+theorem r33 : R 33 0 := Z 33
+theorem r34 : R 34 0 := Z 34
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B511

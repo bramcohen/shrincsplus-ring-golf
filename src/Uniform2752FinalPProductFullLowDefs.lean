@@ -138,4 +138,28 @@ def fullLow (s k m i : ℕ) : ℕ :=
     | _ => 0
   else 0
 
+theorem lt_zero {p : Nat → Bool} : ∀ r < 0, p r = true := fun _ h => absurd h (Nat.not_lt_zero _)
+
+theorem lt_s1 {p : Nat → Bool} {k : Nat}
+    (prev : ∀ r < k, p r = true) (hk : p k = true := by decide +kernel) :
+    ∀ r < k + 1, p r = true := by
+  intro r hr
+  by_cases h : r < k
+  · exact prev r h
+  · have : r = k := by omega
+    subst this; exact hk
+
+theorem lt_s8 {p : Nat → Bool} {k : Nat}
+    (prev : ∀ r < k, p r = true)
+    (h0 : p k = true := by decide +kernel)
+    (h1 : p (k + 1) = true := by decide +kernel)
+    (h2 : p (k + 2) = true := by decide +kernel)
+    (h3 : p (k + 3) = true := by decide +kernel)
+    (h4 : p (k + 4) = true := by decide +kernel)
+    (h5 : p (k + 5) = true := by decide +kernel)
+    (h6 : p (k + 6) = true := by decide +kernel)
+    (h7 : p (k + 7) = true := by decide +kernel) :
+    ∀ r < k + 8, p r = true :=
+  lt_s1 (lt_s1 (lt_s1 (lt_s1 (lt_s1 (lt_s1 (lt_s1 (lt_s1 prev h0) h1) h2) h3) h4) h5) h6) h7
+
 end Uniform2754.ChainDetailed.Product

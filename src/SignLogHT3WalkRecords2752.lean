@@ -13,10 +13,9 @@ Frame `j` sits at `frame j = 0x92000 + 64j`. Its list runs from START (word 0) t
   `2 ≤ k < 824`, is a record of frame `k`.
 * `readable` : so all of them satisfy `SaveTop.Source`, the condition of `HT3.Root.Readable`.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 

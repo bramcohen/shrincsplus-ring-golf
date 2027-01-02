@@ -2,17 +2,16 @@ import SignLogCapLowerPlaced2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.OwnerMatched.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 1600000
 
 variable {b : Word} {i n m : Nat} {s t u : MachineState}
 
-open TopTwins (charge endWord)
+open TopTwins (charge)
 
 private theorem step (installed : CodeAt SignerLog.image (loc b (i+54)) (((code i).drop 54).take 3)) {op : Instr}
     (pc : s.pc = loc b (i+56)) (dec : (((code i).drop 54).take 3)[2]?.bind decodeInstruction = some (.base op))
@@ -67,5 +66,4 @@ theorem finish (h : Site b i) (installed : CodeAt SignerLog.image (loc b (i+54))
   · rw [destination,if_pos z]; rfl
   · rw [if_pos z]; rfl
 
-#print axioms finish
 end Alias29.U2752.OwnerMatched.Meter

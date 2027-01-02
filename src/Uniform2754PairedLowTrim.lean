@@ -1,4 +1,5 @@
 import Uniform2754PairedLowCompact
+import ShrinkMaskCut2752
 namespace Alias29.PairLite.Tape.P1.Compact
 open FastRows
 def simple (B : Rates) (f : Nat) : Gain := fun o t s =>
@@ -43,4 +44,22 @@ def trimStage (T : Data) (q D b : Nat) (B : Rates) := memo (fun w f k x y z =>
     let L := fun d => canon (clipped n d y) (fun r => lowPay T q D b B f k x r d)
     compose 16 b D n y z L (trimHigh T q b B f k)
   else price registered 16 b q D B f k x y z)
+abbrev Ok (q m : Nat) (B : Rates) : Prop :=
+  wideTest q B (MaskColumns.enormous B q) = true ∧
+  test B (MaskColumns.offers m B) 0 9 = true ∧
+  coherentCheck (MaskColumns.offers m B) = true
+abbrev K (m : Nat) (B : Rates) (lo n : Nat)
+    (h : MaskColumns.fitsSlice m B lo n = true := by decide +kernel) :
+    MaskColumns.fitsSlice m B lo n = true := h
+abbrev M {m : Nat} {B : Rates} {lo a b : Nat} := @MaskColumns.fits_merge m B lo a b
+abbrev mkRes (q m : Nat) (B : Rates) : Rates :=
+  layer q B (MaskColumns.offers m B) (MaskColumns.enormous B q)
+theorem ok_of (q m : Nat) (B : Rates)
+    (hw : MaskColumns.fits (MaskColumns.wideDigit B) (3*(q+1)) = true := by decide +kernel)
+    (hf : MaskColumns.fitsSlice m B 0 9 = true := by decide +kernel) : Ok q m B :=
+  ⟨MaskColumns.wide_of_fits hw, MaskColumns.P hf, MaskColumns.coherent_of_all hf⟩
+theorem ok_of_wide {q m : Nat} {B : Rates}
+    (hw : wideTest q B (MaskColumns.enormous B q) = true)
+    (hf : MaskColumns.fitsSlice m B 0 9 = true) : Ok q m B :=
+  ⟨hw, MaskColumns.P hf, MaskColumns.coherent_of_all hf⟩
 end Alias29.PairLite.Tape.P1.Compact

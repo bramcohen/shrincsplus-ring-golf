@@ -5,12 +5,11 @@ import HT3LaunchRouteLoaded2752
 caller words. They start above the complete 412-triple array. -/
 
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer
 open LeafMark (Runs)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 

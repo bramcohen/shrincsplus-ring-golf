@@ -51,4 +51,18 @@ theorem checked {T : Table} {pos n : Nat} {rate : Nat → Nat}
     · exact h.symm ▸ ok.2
     exact ih ok.1 s (by omega)
 
+
+def decB89 (s : String) : Nat :=
+  s.toList.foldl (fun a c => a * 89 + (let n := c.toNat; if n < 44 then n - 35 else if n < 92 then n - 37 else n - 38)) 0
+
+def decZ89Go (acc : Nat) : List String → Nat
+  | [] => acc
+  | [x] => acc + decB89 x
+  | sh :: x :: rest => decZ89Go ((acc <<< (decB89 sh * 4)) + decB89 x) rest
+
+def decZ89 (s : String) : Nat :=
+  match s.splitOn "," with
+  | [] => 0
+  | x :: rest => decZ89Go (decB89 x) rest
+
 end Uniform2754.LateProduct.Fast.Bank

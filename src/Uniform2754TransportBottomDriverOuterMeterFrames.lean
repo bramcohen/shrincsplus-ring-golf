@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterMeterWired
+import Uniform2754TransportBottomDriverOuterMeterNetwork
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -30,6 +30,83 @@ namespace Outer
 namespace Joint
 namespace Services.Network
 open Channel
+section
+section
+variable (x : Network) (q : ℕ) (h : DigTab) (o : Message → Ticket) (U : Table)
+theorem target_same :
+    atQuery (x.baseline q) x.specs U = atQuery (x.master q h o) (x.rows h o) U := by
+  funext k
+  simp only [atQuery,Config.menus,Config.layout,Config.actual,core,baseline,specs,rows,master]
+end
+
+section
+variable (x : Network) (q : ℕ) (h : DigTab) (o : Message → Ticket) (U : Table)
+variable (d : Tape q) (es : History x.sz)
+def active (p : Place) (k : Query) :=
+  ((panel (x.master q h o) (x.rows h o) U d p).bind (fun r => r.privateRead es k))
+set_option maxRecDepth 1600
+set_option backward.isDefEq.respectTransparency true
+
+def has (p : Place) := ∃ y, Success (x.ss p).m p (x.ss p).key (x.ss p).policy U (x.ss p).fuel y
+def chosen (p : Place) (e : x.has U p) : Cursor (Owner (x.ss p).m) (Book (x.ss p).m) := Exists.choose e
+theorem chosen_ok (p : Place) (e : x.has U p) :
+    Success (x.ss p).m p (x.ss p).key (x.ss p).policy U (x.ss p).fuel (x.chosen U p e) :=
+  Exists.choose_spec e
+def branch (p : Place) (ht : x.has U p) : Row x.sz :=
+  let s := x.ss p
+  let w := physicalLayout s.m p
+  let y := x.chosen U p ht
+  let e := x.chosen_ok U p ht
+  let a := menusAt s.m p s.key s.policy U s.fuel y e
+  let u := studyAt s.m p s.key s.policy U s.fuel y e s.again (s.visits p)
+  let f := x.source p (evidence s.policy U) y (w.build a u).excluded
+  portion s.m p a u U (f.responding frame h o) d
+theorem raw (p : Place) :
+    entry (x.master q h o) (x.rows h o p) p U d =
+    if ht : x.has U p then some (x.branch q h o U d p ht) else none := by rfl
+theorem direct (p : Place) (k : Query) :
+    x.active q baseH (fun _ => none) U d es p k = x.active q h o U d es p k := by
+  unfold active panel assemble
+  rw [raw,raw]
+  split
+  · rw [sb,sb]
+    rfl
+  rfl
+end
+
+variable (x : Network) (q : ℕ) (h : DigTab) (o : Message → Ticket) (U : Table)
+
+set_option maxRecDepth 1400
+attribute [local irreducible] frame opening
+variable (es : History x.sz) (k : Query)
+def lookup (idx : Option (Salt × Message)) :=
+  match idx with
+  | none => x.c.fallback.read es k
+  | some j => x.fallback.digest es k (h j)
+def runtime (decode : Query → Option (Salt × Message)) : Common x.sz :=
+  { x.c with adv := underCap x.c.adv q
+             fallback := ⟨fun hst k => x.lookup h hst k (decode k),
+               fun hst m => x.fallback.issue hst m (o m)⟩ }
+variable (decode : Query → Option (Salt × Message))
+theorem fixed (e : decode k = none) :
+    (x.runtime q h o decode).fallback.read es k = x.c.fallback.read es k := by
+  change x.lookup h es k (decode k) = _
+  rw [e]
+  rfl
+theorem fixed2 (j : Salt × Message) (e : decode k = some j) :
+    (x.runtime q h o decode).fallback.read es k = x.fallback.digest es k (h j) := by
+  change x.lookup h es k (decode k) = _
+  rw [e]
+  rfl
+
+variable (d : Tape q)
+theorem entry_rt (p : Place) :
+    entry (x.runtime q h o decode) (x.rows h o p) p U d =
+    if ht : x.has U p then some (x.branch q h o U d p ht) else none := by rfl
+def start := x.runtime q baseH (fun _ => none) frame
+def machine : Engine := ⟨x.sz,x.start q,x.specs,x.feed q U⟩
+end
+
 variable (x : Network) (q : ℕ) (h : DigTab) (o : Message → Ticket) (U : Table)
 
 set_option maxRecDepth 1400
@@ -51,8 +128,6 @@ theorem framed (j : Salt × Message) (e : frame k = some j) :
     rintro ⟨p,_,_,_,b,v,r,eq,_⟩
     exact no_frame e b v r eq
   exact ((fallback_read _ _ _ _ _ _ ho).trans (fixed2 x q h o es k frame j e)).symm
-#print axioms ordinary
-#print axioms framed
 end Services.Network
 end Joint
 end Outer

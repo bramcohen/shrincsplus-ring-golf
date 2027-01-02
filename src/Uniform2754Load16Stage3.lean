@@ -6,32 +6,9 @@ import Uniform2754Load16Stage3RLL
 import Uniform2754Load16Stage3RLR
 import Uniform2754Load16Stage3RRL
 import Uniform2754Load16Stage3RRR
-noncomputable section
 namespace Alias29.Integer.Recover.Load16
 set_option maxRecDepth 75000
 set_option maxHeartbeats 150000000
 set_option exponentiation.threshold 1400000
-set_option linter.unusedVariables false
-theorem q3LL : Tree.test a3 t3.left.left = true :=
-  Tree.join _ t3.left.left q3LLL q3LLR
-
-#print axioms q3LL
-theorem q3LR : Tree.test a3 t3.left.right = true :=
-  Tree.join _ t3.left.right q3LRL q3LRR
-
-#print axioms q3LR
-theorem q3RL : Tree.test a3 t3.right.left = true :=
-  Tree.join _ t3.right.left q3RLL q3RLR
-
-#print axioms q3RL
-theorem q3RR : Tree.test a3 t3.right.right = true :=
-  Tree.join _ t3.right.right q3RRL q3RRR
-
-#print axioms q3RR
-
-theorem q3 : Tree.test a3 t3 = true :=
-  Tree.join _ t3 (Tree.join _ t3.left q3LL q3LR) (Tree.join _ t3.right q3RL q3RR)
-
-#print axioms q3
-
+theorem q3 : Tree.test a3 t3 = true := Tree.join8p _ _ q3LLL q3LLR q3LRL q3LRR q3RLL q3RLR q3RRL q3RRR
 end Alias29.Integer.Recover.Load16

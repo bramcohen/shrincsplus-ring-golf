@@ -25,6 +25,7 @@ namespace Scalar
 namespace Direct
 namespace Variable
 namespace Card22x1
+open WarmMini.Tail.Card22x1
 set_option maxRecDepth 32000
 set_option maxHeartbeats 15000000
 set_option exponentiation.threshold 120000
@@ -76,20 +77,21 @@ theorem quoteRow (z h : ℕ) (hp : 0 < h)
   | 2 => rfl
   | _+3 => rfl
 
-theorem price2 (n : ℕ) :
-    fee L B (costs big regular 2 n) = WarmMini.Tail.Card22x1.v2 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 2 n.val =
-      ⟨max 132096 (WarmMini.Tail.Card22x1.pad big regular n.val*512),512,max 268288 (WarmMini.Tail.Card22x1.pad big regular n.val*1536),1536⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
+private theorem mkP {i : ℕ} {v : ℕ → ℕ → Bool → Bool → ℕ → ℕ} (t : Bool → Bool → ℕ → Ticket)
+    (h0 : ∀ b r, fee L B (t b r 0) = v L B b r 0 := fun _ _ => rfl)
+    (h1 : ∀ b r n, fee L B (t b r 1) = v L B b r (n+1) := fun _ _ _ => rfl)
+    (eq : ∀ b r (n : Fin 2), costs b r i n.val = t b r n.val := by
+      intro b r n; cases b <;> cases r <;> fin_cases n <;> apply ticketEq <;> decide +kernel)
+    (n : ℕ) : fee L B (costs big regular i n) = v L B big regular n := by
   cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+  | zero => exact (congrArg (fee L B) (eq big regular 0)).trans (h0 big regular)
+  | succ n => rw [stable]; exact (congrArg (fee L B) (eq big regular 1)).trans (h1 big regular n)
 
-theorem valid2 : Real L B big regular 1 2 (WarmMini.Tail.Card22x1.dx2 L B big regular) := by
+theorem price2 (n : ℕ) : fee L B (costs big regular 2 n) = v2 L B big regular n := mkP L B big regular (fun b r n => ⟨max 132096 (pad b r n*512),512,max 268288 (pad b r n*1536),1536⟩) n
+
+theorem valid2 : Real L B big regular 1 2 (dx2 L B big regular) := by
   have lo : (shape big).down 2 = 0 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx2
+  unfold Real dx2
   refine realizeRow (rank:=0) (by decide) (fun _ => rfl)
     (price2 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -99,20 +101,11 @@ theorem valid2 : Real L B big regular 1 2 (WarmMini.Tail.Card22x1.dx2 L B big re
   · rw [lo]
     exact emptyRow L B big regular
 
-theorem price6 (n : ℕ) :
-    fee L B (costs big regular 6 n) = WarmMini.Tail.Card22x1.v6 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 6 n.val =
-      ⟨max 66560 (WarmMini.Tail.Card22x1.pad big regular n.val*256),256,max 266240 (WarmMini.Tail.Card22x1.pad big regular n.val*1024),1024⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price6 (n : ℕ) : fee L B (costs big regular 6 n) = v6 L B big regular n := mkP L B big regular (fun b r n => ⟨max 66560 (pad b r n*256),256,max 266240 (pad b r n*1024),1024⟩) n
 
-theorem valid6 : Real L B big regular 2 6 (WarmMini.Tail.Card22x1.dx6 L B big regular) := by
+theorem valid6 : Real L B big regular 2 6 (dx6 L B big regular) := by
   have lo : (shape big).down 6 = 2 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx6
+  unfold Real dx6
   refine realizeRow (rank:=1) (by decide) (fun _ => rfl)
     (price6 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -122,20 +115,11 @@ theorem valid6 : Real L B big regular 2 6 (WarmMini.Tail.Card22x1.dx6 L B big re
   · rw [lo]
     exact valid2 L B big regular
 
-theorem price14 (n : ℕ) :
-    fee L B (costs big regular 14 n) = WarmMini.Tail.Card22x1.v14 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 14 n.val =
-      ⟨max 33792 (WarmMini.Tail.Card22x1.pad big regular n.val*128),128,max 135168 (WarmMini.Tail.Card22x1.pad big regular n.val*512),512⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price14 (n : ℕ) : fee L B (costs big regular 14 n) = v14 L B big regular n := mkP L B big regular (fun b r n => ⟨max 33792 (pad b r n*128),128,max 135168 (pad b r n*512),512⟩) n
 
-theorem valid14 : Real L B big regular 3 14 (WarmMini.Tail.Card22x1.dx14 L B big regular) := by
+theorem valid14 : Real L B big regular 3 14 (dx14 L B big regular) := by
   have lo : (shape big).down 14 = 6 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx14
+  unfold Real dx14
   refine realizeRow (rank:=2) (by decide) (fun _ => rfl)
     (price14 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -145,20 +129,11 @@ theorem valid14 : Real L B big regular 3 14 (WarmMini.Tail.Card22x1.dx14 L B big
   · rw [lo]
     exact valid6 L B big regular
 
-theorem price30 (n : ℕ) :
-    fee L B (costs big regular 30 n) = WarmMini.Tail.Card22x1.v30 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 30 n.val =
-      ⟨max 17408 (WarmMini.Tail.Card22x1.pad big regular n.val*64),64,max 69632 (WarmMini.Tail.Card22x1.pad big regular n.val*256),256⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price30 (n : ℕ) : fee L B (costs big regular 30 n) = v30 L B big regular n := mkP L B big regular (fun b r n => ⟨max 17408 (pad b r n*64),64,max 69632 (pad b r n*256),256⟩) n
 
-theorem valid30 : Real L B big regular 4 30 (WarmMini.Tail.Card22x1.dx30 L B big regular) := by
+theorem valid30 : Real L B big regular 4 30 (dx30 L B big regular) := by
   have lo : (shape big).down 30 = 14 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx30
+  unfold Real dx30
   refine realizeRow (rank:=3) (by decide) (fun _ => rfl)
     (price30 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -168,20 +143,11 @@ theorem valid30 : Real L B big regular 4 30 (WarmMini.Tail.Card22x1.dx30 L B big
   · rw [lo]
     exact valid14 L B big regular
 
-theorem price62 (n : ℕ) :
-    fee L B (costs big regular 62 n) = WarmMini.Tail.Card22x1.v62 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 62 n.val =
-      ⟨max 9216 (WarmMini.Tail.Card22x1.pad big regular n.val*32),32,max 28672 (WarmMini.Tail.Card22x1.pad big regular n.val*64),64⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price62 (n : ℕ) : fee L B (costs big regular 62 n) = v62 L B big regular n := mkP L B big regular (fun b r n => ⟨max 9216 (pad b r n*32),32,max 28672 (pad b r n*64),64⟩) n
 
-theorem valid62 : Real L B big regular 5 62 (WarmMini.Tail.Card22x1.dx62 L B big regular) := by
+theorem valid62 : Real L B big regular 5 62 (dx62 L B big regular) := by
   have lo : (shape big).down 62 = 30 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx62
+  unfold Real dx62
   refine realizeRow (rank:=4) (by decide) (fun _ => rfl)
     (price62 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -191,20 +157,11 @@ theorem valid62 : Real L B big regular 5 62 (WarmMini.Tail.Card22x1.dx62 L B big
   · rw [lo]
     exact valid30 L B big regular
 
-theorem price126 (n : ℕ) :
-    fee L B (costs big regular 126 n) = WarmMini.Tail.Card22x1.v126 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 126 n.val =
-      ⟨max 5120 (WarmMini.Tail.Card22x1.pad big regular n.val*16),16,max 0 (WarmMini.Tail.Card22x1.pad big regular n.val*0),0⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price126 (n : ℕ) : fee L B (costs big regular 126 n) = v126 L B big regular n := mkP L B big regular (fun b r n => ⟨max 5120 (pad b r n*16),16,max 0 (pad b r n*0),0⟩) n
 
-theorem valid126 : Real L B big regular 6 126 (WarmMini.Tail.Card22x1.dx126 L B big regular) := by
+theorem valid126 : Real L B big regular 6 126 (dx126 L B big regular) := by
   have lo : (shape big).down 126 = 62 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx126
+  unfold Real dx126
   refine realizeRow (rank:=5) (by decide) (fun _ => rfl)
     (price126 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -214,20 +171,11 @@ theorem valid126 : Real L B big regular 6 126 (WarmMini.Tail.Card22x1.dx126 L B 
   · rw [lo]
     exact valid62 L B big regular
 
-theorem price254 (n : ℕ) :
-    fee L B (costs big regular 254 n) = WarmMini.Tail.Card22x1.v254 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 254 n.val =
-      ⟨max 3072 (WarmMini.Tail.Card22x1.pad big regular n.val*8),8,max 0 (WarmMini.Tail.Card22x1.pad big regular n.val*0),0⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price254 (n : ℕ) : fee L B (costs big regular 254 n) = v254 L B big regular n := mkP L B big regular (fun b r n => ⟨max 3072 (pad b r n*8),8,max 0 (pad b r n*0),0⟩) n
 
-theorem valid254 : Real L B big regular 7 254 (WarmMini.Tail.Card22x1.dx254 L B big regular) := by
+theorem valid254 : Real L B big regular 7 254 (dx254 L B big regular) := by
   have lo : (shape big).down 254 = 126 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx254
+  unfold Real dx254
   refine realizeRow (rank:=6) (by decide) (fun _ => rfl)
     (price254 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -237,20 +185,11 @@ theorem valid254 : Real L B big regular 7 254 (WarmMini.Tail.Card22x1.dx254 L B 
   · rw [lo]
     exact valid126 L B big regular
 
-theorem price510 (n : ℕ) :
-    fee L B (costs big regular 510 n) = WarmMini.Tail.Card22x1.v510 L B big regular n := by
-  have eq (n : Fin 2) : costs big regular 510 n.val =
-      ⟨max 1024 (WarmMini.Tail.Card22x1.pad big regular n.val*2),2,max 0 (WarmMini.Tail.Card22x1.pad big regular n.val*0),0⟩ := by
-    cases big <;> cases regular <;> fin_cases n <;> apply ticketEq <;> decide +kernel
-  cases n with
-  | zero => exact congrArg (fee L B) (eq 0)
-  | succ n =>
-    rw [stable]
-    exact congrArg (fee L B) (eq 1)
+theorem price510 (n : ℕ) : fee L B (costs big regular 510 n) = v510 L B big regular n := mkP L B big regular (fun b r n => ⟨max 1024 (pad b r n*2),2,max 0 (pad b r n*0),0⟩) n
 
-theorem valid510 : Real L B big regular 8 510 (WarmMini.Tail.Card22x1.dx510 L B big regular) := by
+theorem valid510 : Real L B big regular 8 510 (dx510 L B big regular) := by
   have lo : (shape big).down 510 = 254 := by cases big <;> decide +kernel
-  unfold Real WarmMini.Tail.Card22x1.dx510
+  unfold Real dx510
   refine realizeRow (rank:=7) (by decide) (fun _ => rfl)
     (price510 L B big regular) (quoteRow big _ _ (by decide) (fun _ => rfl)) ?_ ?_
   · intro b k g
@@ -263,7 +202,7 @@ theorem valid510 : Real L B big regular 8 510 (WarmMini.Tail.Card22x1.dx510 L B 
 theorem exactCard (n : ℕ) (hn : n ≤ 14) :
     programWord (shape big) (fun i => transfer L (payAt big regular (offer i))) one
       521 (Draws.ceiling (ceilingDepth 1) pile) (floorDue 22 (Ordinary2754.cap 22) 1 22) n B =
-      WarmMini.Tail.Card22x1.pay L B big regular n := by
+      pay L B big regular n := by
   have h : Draws.ceiling (ceilingDepth 1) pile = 510 := by decide +kernel
   have k : floorDue 22 (Ordinary2754.cap 22) 1 22 = 413 := by decide +kernel
   rw [h,k,←tableEq]

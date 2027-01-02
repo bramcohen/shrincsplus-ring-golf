@@ -3,13 +3,12 @@ import SignLogStoreSite2752
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "One recursive extension". -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
-open TargetStages.Issue (Prefix TracePrefix ownerStop)
+open TargetStages.Issue (ownerStop)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
@@ -81,6 +80,5 @@ theorem exhausted_range (pc : s.pc = loc l.seek 39)
   rw [incWord, stateAddr, both.frame, both.step, MachineState.getMem, both.mem] at stored
   rw [both.step] at inc
   exact ⟨t, LogHeads.StoreSite.Quiet.join run (LogHeads.StoreSite.Quiet.join test step), destPC, stored, inc⟩
-
 
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

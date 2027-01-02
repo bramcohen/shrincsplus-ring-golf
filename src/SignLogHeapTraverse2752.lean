@@ -59,10 +59,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count addr seekPC)
+open LowerFrames (count seekPC)
 open TopSeek (loc)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 

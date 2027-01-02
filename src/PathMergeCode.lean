@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Alias29Query
 import Alias29StartBase
 
@@ -110,19 +111,19 @@ def reduce : List (BitVec 32) := [
 
 def code : List (BitVec 32) := prepare ++ [0x73] ++ reduce ++ [0x8067]
 
-abbrev pre.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x17) (.c 1#64))
-  let e1 : E := (.bin .or e0 (.reg .x14))
-  let e2 : E := (.bin .sll e1 (.c 40#64))
-  let e3 : E := (.bin .or e2 (.reg .x10))
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x1000#64), r7 := e3, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x16)), (⟨none, 0x1020#64⟩, (.reg .x15)), (⟨none, 0x1018#64⟩, (.reg .x13)), (⟨none, 0x1010#64⟩, (.reg .x12)), (⟨none, 0x1008#64⟩, (.reg .x11)), (⟨none, 0x1000#64⟩, e3)], []⟩, (.c 0x1044#64), .endOfCode, 17, 17⟩
+abbrev pre.res : Result :=
+  let e0 := (bL (eR .x17) (eC 1))
+  let e1 := (bO e0 (eR .x14))
+  let e2 := (bL e1 (eC 40))
+  let e3 := (bO e2 (eR .x10))
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eC 0x1000), r7 := e3, r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eR .x16)), (⟨none, 0x1020#64⟩, (eR .x15)), (⟨none, 0x1018#64⟩, (eR .x13)), (⟨none, 0x1010#64⟩, (eR .x12)), (⟨none, 0x1008#64⟩, (eR .x11)), (⟨none, 0x1000#64⟩, e3)], []⟩, (eC 0x1044), .endOfCode, 17, 17⟩
 theorem pre : (symRun {} prepare 0x1000#64 18) = some pre.res := by rfl
-abbrev post.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .remu e1 (.c 131#64))
-  let e3 : E := (.bin .sll e2 (.c 56#64))
-  ⟨⟨{ RegFile.init with r6 := e3, r7 := (.c 131#64), r10 := (.ld (.reg .x12)), r11 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 8#64)) (.c 8#64)) e3), r12 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1028#64), .endOfCode, 10, 13⟩
+abbrev post.res : Result :=
+  let e0 := (bA (eR .x12) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (eC 131))
+  let e3 := (bL e2 (eC 56))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := (eC 131), r10 := (.ld (eR .x12)), r11 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 8)) (eC 8)) e3), r12 := (eC 0) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1028), .endOfCode, 10, 13⟩
 theorem post : (symRun {} reduce 0x1000#64 11) = some post.res := by rfl
 
 def clobber : List Reg := [.x1, .x5, .x6, .x7, .x10, .x11, .x12]

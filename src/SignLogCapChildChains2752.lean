@@ -6,7 +6,6 @@ namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.MenuChain (Triple load walk absorb pairTag spec Ready Done Path)
 open Signer.MenuMiss (row serial parent nonce header degree)
-set_option autoImplicit false
 
 def chain (q : Hash) (hdr : Word) (base d n : Nat) (x y : Triple) :=
   walk q hdr base d 7 (absorb q hdr (pairTag base n) x y)

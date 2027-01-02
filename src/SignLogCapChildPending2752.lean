@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree Entry)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 
 theorem pending {s : MachineState} {x d : Word} (entry : Entry x)
     (apart : d ≠ x+28) (zero : Append.pointer s (x+28) = 0) : Append.Pending s d x := by

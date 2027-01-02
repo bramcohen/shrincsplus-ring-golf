@@ -2,14 +2,13 @@ import SignLogCapTwoBanks2752
 
 /-! See docs/reduction/SignLogCapBankFreeze2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Signer.Scan.PathWire (owner profile)
 open Signer.Scan.OwnerPath (top)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Uniform2752.Digest (Place)
 open Append (Chain pointer)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1000000
 

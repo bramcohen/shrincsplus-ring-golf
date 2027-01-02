@@ -11,10 +11,9 @@ The memory facts of the join phase that the lazy events at frame `f` leave alone
 * `JMem.move` : a step that changes memory only at frame `f`'s START/END and STEP/CUR
   doublewords, the packet and list `f` keeps `JMem`, for any counts equal above `f`.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 

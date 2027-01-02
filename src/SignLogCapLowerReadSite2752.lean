@@ -2,18 +2,15 @@ import SignLogCapLowerFrames2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count cut addr)
+open LowerFrames (count addr)
 open Uniform2752.JoinLabel (divisor)
-set_option autoImplicit false
 set_option maxRecDepth 23000
 set_option maxHeartbeats 2300000
 
-open LowerFrames (leaf_index)
-open LogHeads.Append (pointer)
 variable {l : Layer} {s : MachineState} {a : Account} {j n : Nat}
 
 theorem FrameRead.current (f : FrameRead l j n s) (ptr : s.getReg .x4 = addr j) :
@@ -52,6 +49,4 @@ theorem FrameRead.tip (f : FrameRead l j n s) (ptr : s.getReg .x4 = addr j)
   rw [TopHash.triple,ptr]
   exact f.triple leaf
 
-#print axioms Frames.site
-#print axioms FrameRead.tip
 end Alias29.U2752.LogHeap.Meter

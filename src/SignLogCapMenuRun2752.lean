@@ -5,7 +5,6 @@ import SignLogRevealWindow2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Menu
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1200000
 

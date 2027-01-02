@@ -46,14 +46,15 @@ def emit_shard(q: int, weights: dict[tuple[int, int], tuple[str, str]]) -> str:
         "set_option maxRecDepth 26000",
         "set_option exponentiation.threshold 65536",
         "",
-        f"private def sieveQ_{q} : List (List (List ℕ)) := sieveCache {q}",
+        f"private noncomputable def sieveQ_{q} : List (List (List ℕ)) := sieveCacheFast {q}",
+        f"private def coverQ_{q} : List ℕ := coverCache {q}",
         "",
     ]
     for k in range(3):
         a_lit, b_lit = weights[(k, q)]
         lines.extend([
             f"private theorem pair_cached_{k}_{q} :",
-            f"    {a_lit} * pairYList (fastJointKernelCached sieveQ_{q}) {k} {q} ≤",
+            f"    {a_lit} * pairYList (fastJointKernelCached sieveQ_{q} coverQ_{q}) {k} {q} ≤",
             f"    cs75 {k} {q} * ({b_lit} * ((16 * 2 ^ ({k} : Fin 3).val) ^ {q} * 2 ^ 200)) := by",
             "  decide +kernel",
             "",

@@ -97,7 +97,4 @@ theorem guard_ok :
   (guardBank_wf76_and_ok rfl checkRankInv9_ok guard_antitone_ok
     kdGuardBank_eq kdGuard_top76_ok bank11_eq_kd).2
 
-#print axioms gBankQ21_eq
-#print axioms wf_ok_11
-#print axioms guard_ok
 end Uniform2754.ChainDetailed.Product.GBankQ21Guard

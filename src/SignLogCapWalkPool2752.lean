@@ -5,10 +5,8 @@ import SignLogCapChildUsed2752
 row. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Stores.OwnerOffer (Entry)
 open LogHeads.Bucket.Site.ChildInsert (Layout Retained)
 open LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 variable {H i : Nat} {L : Layout H} {c depth : Nat → Nat} {z : Word} {s t : MachineState}
@@ -50,6 +48,4 @@ theorem Slots.bumpAt (a : Slots (AtDepth L c depth) s) (keep : Retained s t)
   a.append keep (fun _ x h => pair x h.used) (fun _ _ h => h.extend i)
     (fun _ _ h => h.split pos) (L.pool.entry z ⟨i,c i,lo,room,pos⟩) fresh
 
-#print axioms Slots.empty
-#print axioms Slots.bumpAt
 end Alias29.U2752.LogCap.OwnerWalk

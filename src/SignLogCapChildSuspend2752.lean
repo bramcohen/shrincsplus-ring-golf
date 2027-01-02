@@ -16,7 +16,6 @@ end of the prefix). The split is unique (`hit_split_unique`). -/
 
 namespace Uniform2752.GiveUp.LogRows.Orders
 open ShrincsGolfCandidate.Match (disc newp)
-set_option autoImplicit false
 
 section Hits
 variable {α : Type} (P : α → Bool)
@@ -147,11 +146,5 @@ theorem suspended_odd {k r : ℕ} (hk : k < ys.length) (pos : 0 < r)
   rw [newp_odd_eq agree xs ys hk, ← List.map_drop, rest]
 
 end Suspend
-
-#print axioms hit_split
-#print axioms hit_split_unique
-#print axioms suspended
-#print axioms suspended_even
-#print axioms suspended_odd
 
 end Uniform2752.GiveUp.LogRows.Orders

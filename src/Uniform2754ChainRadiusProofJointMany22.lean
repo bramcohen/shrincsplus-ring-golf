@@ -30,8 +30,6 @@ def sampleSmall := eval% tariff 4 2 1 2 1 1
 theorem small_ok : verified 4 2 1 2 1 1 sampleSmall := by unfold verified;decide +kernel
 def sampleLarge := eval% tariff 16 2 1 8 1 3
 theorem large_ok : verified 16 2 1 8 1 3 sampleLarge := by unfold verified;decide +kernel
-#eval sampleSmall
-#eval sampleLarge
 #print axioms small_ok
 #print axioms large_ok
 end RadiusMini.Many

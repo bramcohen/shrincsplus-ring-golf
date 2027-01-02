@@ -7,7 +7,7 @@ import Alias29StartBase
 
 /-! See docs/reduction/SignLogCapPacket2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.OfferWire
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base (nat_lor_eq_add_of_shift)
 open Alias29.U2752.Signer.Scan
 open Attached (Layer)
@@ -17,7 +17,6 @@ open TargetStages (rowIndex basePlace)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit upperDigits digit_bound upper_bound payload)
 open Uniform2752.GiveUp.LogRows.Orders (Label wire pack payload_pack)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
@@ -114,9 +113,4 @@ theorem lower (f : FieldsAt s (basePlace p l)) (a : Limbs s x) :
   | 5 => exact a.right1
   | _+6 => rfl
 
-#print axioms fields
-#print axioms tag
-#print axioms shifted
-#print axioms owner
-#print axioms lower
 end Alias29.U2752.SignerLog.Scan.OfferWire

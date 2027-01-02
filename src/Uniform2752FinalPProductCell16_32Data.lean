@@ -118,13 +118,14 @@ theorem roundOffers_Oe16_32 : roundOffers Oe16_32 = O16_32 :=
 
 theorem receipt0_16_32 : Receipt 16 V16_32 O16_32 G16_32 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := receipt0_16_32
 
 theorem hOe16_32 : OffersOK 16 Oe16_32 :=
-  offersOK_of_receipt (receipt0_16_32 : Receipt 16 V16_32 (offersOf 16 32 rad16_32 quota16_32 sharedEBank) G16_32)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (16, 32)`. -/
 theorem receipt16_32 : Receipt 16 V16_32 (roundOffers Oe16_32) G16_32 :=
-  receiptExactOf (receipt0_16_32 : Receipt 16 V16_32 (offersOf 16 32 rad16_32 quota16_32 sharedEBank) G16_32)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 1 15` for Product cell `(16, 32)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -134,14 +135,14 @@ def cellTableV2_16_32Of {C : Type} [Fintype C]
     (Z : Fin 16 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 1 ν Z L16_32) :
     Reentry.CellTableCV2 1 15 :=
-  cellTableV2Ge9OfReceipt 1 15 scalar0_16_32 (receipt0_16_32 : Receipt 16 V16_32 (offersOf 16 32 rad16_32 quota16_32 sharedEBank) G16_32) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 1 15 scalar0_16_32 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 1 15` for Product cell `(16, 32)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L16_32`. -/
 def cellTableV2_16_32
     (hscalar : ScalarRootBound 1 (νCell 1) (ZCell 1) L16_32) :
     Reentry.CellTableCV2 1 15 :=
-  cellTableV2Ge9FromReceipt 1 15 scalar0_16_32 (receipt0_16_32 : Receipt 16 V16_32 (offersOf 16 32 rad16_32 quota16_32 sharedEBank) G16_32) hscalar
+  cellTableV2Ge9FromReceipt 1 15 scalar0_16_32 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 1 15` with `Cst := CstPhysV2 1 16 Oe16_32`. -/
 def cellTable16_32
@@ -149,12 +150,5 @@ def cellTable16_32
     Reentry.CellTableC 1 15 :=
   (cellTableV2_16_32 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe16_32
-#print axioms hOe16_32
-#print axioms receipt16_32
-#print axioms cellTableV2_16_32Of
-#print axioms cellTableV2_16_32
-#print axioms cellTable16_32
 end
 end Uniform2754.ChainDetailed.Product.Cell16_32

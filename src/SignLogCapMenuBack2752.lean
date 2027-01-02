@@ -11,13 +11,12 @@ open OwnerTip Scan.Stores
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen Silent Retained)
 open Menu.Physical (Halves)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 1800000
 
 variable {s t u v entry : MachineState} {p : Word} {f a n : Nat} {q : Hash}
 
-private theorem savedPrefix (call : Calling s t p f a n) (out : Menu.Returned (Cached.args t) t v)
+theorem savedPrefix (call : Calling s t p f a n) (out : Menu.Returned (Cached.args t) t v)
     (e : Entry s p f a n) :
     OwnerTip.Returned v p f a n ∧ Saved s v ∧ v.getReg .x1 = p+28 := by
   have regs := out.registers
@@ -29,7 +28,7 @@ private theorem savedPrefix (call : Calling s t p f a n) (out : Menu.Returned (C
   rcases hr with rfl|rfl|rfl|rfl|rfl|rfl|rfl|rfl <;>
     exact Eq.trans (by assumption) (call.keep _ (by decide))
 
-private theorem samePrefix (e : Entry s p f a n) (call : Calling s t p f a n)
+theorem samePrefix (e : Entry s p f a n) (call : Calling s t p f a n)
     (out : Menu.Returned (args s f a n) t v) (z : Word) (away : Outside s f z)
     (other : z.toNat < a+32*n ∨ a+32*n+24 ≤ z.toNat) : v.getMem z = s.getMem z := by
   have own := e.owner
@@ -46,7 +45,6 @@ private theorem samePrefix (e : Entry s p f a n) (call : Calling s t p f a n)
   · rintro rfl
     rw [e.valid.dest_add _ (by decide),show (16 : Word).toNat = 16 from rfl] at other
     omega
-
 
 theorem frontPrefix (e : Entry s p f a n) (frozen : Frozen entry s) (act : (args s f a n).owner.toNat < 2^(entry.getMem 4376).toNat) (cache : CacheOK q entry s) :
     ∃ u v b, b ≤ 1713 ∧ Prefix SignerLog.image q ownerStop s v b ∧

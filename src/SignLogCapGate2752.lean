@@ -4,13 +4,12 @@ import SignHT0Callback
 
 /-! See docs/reduction/SignLogCapGate2752.md. -/
 namespace Alias29.U2752.LogCap.Gate
-open ShrincsGolf RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
 open Alias29.SearchCost (lost)
 open Uniform2752 Uniform2752.CountScreen
 open Uniform2752.GiveUp.DirectRows (strictHit matchOffer)
 open Signer.Scan.Stores
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

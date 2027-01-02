@@ -1,4 +1,4 @@
-import Uniform2754TransportBottomDriverOuterOnce
+import Uniform2754TransportBottomDriverOuterTrialMean
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754
 open Windows RateAudit Finset Counter92
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97
@@ -19,6 +19,33 @@ open Final2754
 open ShrincsGolf (Message)
 open Projection
 namespace Fresh
+
+section
+variable {f : Failures} (h : usable f) (t : Carry)
+def failAt (r : Salt) (g : Salt → Answer) : ℚ :=
+  1 - trial h t (fun i => g (r+i)) (2^26) (f.top,∅) 26
+theorem inject (r : Salt) : ∀ i < 2^26, ∀ j < 2^26, r + (i : ℕ) = r + (j : ℕ) → i = j := by
+  intro i hi j hj e
+  have z := congrArg ZMod.val (add_left_cancel e)
+  rw [ZMod.val_natCast,ZMod.val_natCast,Nat.mod_eq_of_lt (by omega : i < 2^92),
+    Nat.mod_eq_of_lt (by omega : j < 2^92)] at z
+  exact z
+theorem one_mean (r : Salt) :
+    umean (Salt → Answer) (failAt h t r) = 1 - Wide.Scan2754.tries h t := by
+  have e := trial_mean h t (fun i => r+i) (2^26) (f.top,∅) 26 (inject r)
+  unfold failAt Wide.Scan2754.tries
+  rw [← e]
+  have sm (A : Type) [Fintype A] [Nonempty A] (p : A → ℚ) :
+      (umean A fun a => 1 - p a) = 1 - umean A p := by
+    have k := umean_add (fun a => 1 - p a) p
+    simp only [sub_add_cancel,umean_const] at k
+    exact eq_sub_of_add_eq k.symm
+  exact sm _ _
+theorem one_bound (r : Salt) :
+    umean (Salt → Answer) (failAt h t r) ≤ 1/2^272 := by
+  rw [one_mean]
+  exact Wide.Scan2754.once _ _
+end
 
 variable {I A : Type} [Fintype I] [Fintype A] [Nonempty A] [DecidableEq I]
     (seen : (I → A) → Finset I) (price : I → A → ℚ)
@@ -49,8 +76,6 @@ theorem row_price (fixed : ∀ g i a, i ∈ seen (Function.update g i a) ↔ i �
   refine (sum_le_sum (fun i _ => per i)).trans ?_
   rw [sum_const,nsmul_eq_mul]
   exact mul_le_mul_of_nonneg_right (Nat.cast_le.mpr (size g)) nn
-#print axioms row_price
-
 end Fresh
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754

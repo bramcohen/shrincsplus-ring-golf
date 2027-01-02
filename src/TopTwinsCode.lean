@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import Images2752
 import WordMem
 
@@ -23,28 +24,28 @@ theorem signer : CodeAt (images2752.image .sign) 0x5c74 code :=
 abbrev test.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x16) (.reg .x8) (.c 0x102c#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem test : (symRun {} (code.take 1) 4096 1) = some test.res := by rfl
-abbrev low.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.reg .x16))
-  ⟨⟨{ RegFile.init with r19 := e0 }, [], [.valid ⟨(some (.reg .x16)), 0#64⟩ 8]⟩, (.ite .ne e0 (.reg .x13) (.c 0x1020#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev low.res : Result :=
+  let e0 := (.ld (eR .x16))
+  ⟨⟨{ RegFile.init with r19 := e0 }, [], [.valid (mA .x16 0) 8]⟩, (.ite .ne e0 (eR .x13) (eC 0x1020) (eC 0x1008)), .branch, 2, 2⟩
 theorem low : (symRun {} ((code.drop 1).take 2) 4096 2) = some low.res := by rfl
-abbrev high.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x16) (.c 8#64))
-  let e1 : E := (.ld e0)
-  ⟨⟨{ RegFile.init with r19 := e1 }, [], [.valid ⟨(some (.reg .x16)), 8#64⟩ 8]⟩, (.ite .ne e1 (.reg .x15) (.c 0x1018#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev high.res : Result :=
+  let e0 := (bA (eR .x16) (eC 8))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r19 := e1 }, [], [.valid (mA .x16 8) 8]⟩, (.ite .ne e1 (eR .x15) (eC 0x1018) (eC 0x1008)), .branch, 2, 2⟩
 theorem high : (symRun {} ((code.drop 3).take 2) 4096 2) = some high.res := by rfl
-abbrev mark.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r26 := (.c 1#64) }, [(⟨(some (.reg .x8)), 24#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x8) (.c 24#64))) (.c 1#64))), (⟨(some (.reg .x16)), 24#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x16) (.c 24#64))) (.c 1#64)))], [.ne ⟨(some (.reg .x8)), 24#64⟩ ⟨(some (.reg .x16)), 24#64⟩, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 28#64⟩ 4, .align8 (.reg .x16), .valid ⟨(some (.reg .x16)), 28#64⟩ 4]⟩, (.c 0x1018#64), .jump, 4, 4⟩
+abbrev mark.res : Result :=
+  ⟨⟨{ RegFile.init with r26 := (eC 1) }, [((mA .x8 24), (.bin (.st .w 4) (.ld (bA (eR .x8) (eC 24))) (eC 1))), ((mA .x16 24), (.bin (.st .w 4) (.ld (bA (eR .x16) (eC 24))) (eC 1)))], [.ne (mA .x8 24) (mA .x16 24), .align8 (eR .x8), .valid (mA .x8 28) 4, .align8 (eR .x16), .valid (mA .x16 28) 4]⟩, (eC 0x1018), .jump, 4, 4⟩
 theorem mark : (symRun {noAlias := true} ((code.drop 5).take 4) 4096 4) = some mark.res := by rfl
-abbrev older.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r16 := (.bin .add (.reg .x16) (.c 32#64)) }, [], []⟩, (.c 0xfdc#64), .jump, 2, 2⟩
+abbrev older.res : Result :=
+  ⟨⟨{ RegFile.init with r16 := (bA (eR .x16) (eC 32)) }, [], []⟩, (eC 0xfdc), .jump, 2, 2⟩
 theorem older : (symRun {} ((code.drop 9).take 2) 4096 2) = some older.res := by rfl
-abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 32#64))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [(⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.ld (.reg .x4)) e0))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.ite .eq (.reg .x7) (.c 0#64) (.c 0xde4#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev save.res : Result :=
+  let e0 := (bA (eR .x8) (eC 32))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [((mA .x4 0), (.bin (.st .w 4) (.ld (eR .x4)) e0))], [.align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (.ite .eq (eR .x7) (eC 0) (eC 0xde4) (eC 0x100c)), .branch, 3, 3⟩
 theorem save : (symRun {} ((code.drop 11).take 3) 4096 3) = some save.res := by rfl
-abbrev again.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x7) (.c 0xffffffffffffffff#64))
-  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0xd90#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev again.res : Result :=
+  let e0 := (bA (eR .x7) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r16 := e0 }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0xd90) (eC 0x1008)), .branch, 2, 2⟩
 theorem again : (symRun {} ((code.drop 14).take 2) 4096 2) = some again.res := by rfl
 abbrev jump.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.c 0x10ac#64), .jump, 1, 1⟩

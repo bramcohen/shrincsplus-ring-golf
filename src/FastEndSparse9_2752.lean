@@ -147,10 +147,11 @@ private theorem evalCells_collectW (k j d X x y z m : Nat) :
   induction m with
   | zero => rfl
   | succ w ih =>
-    simp only [total, collectW, cellOf, fastMass9_eq]
+    rw [FastRows.total.eq_2, collectW.eq_2, ih]
+    simp only [cellOf, fastMass9_eq]
     by_cases hc : fastMassP proj9 x y z w = 0
-    · simp only [hc, ite_true, Int.add_zero, ih]
-    · simp only [hc, ite_false, evalCells, ih]
+    · simp only [hc, ite_true, Int.add_zero]
+    · simp only [hc, ite_false, evalCells]
       rw [Int.add_comm, term_eq_evalCell]
 
 private theorem evalCells_collectZ (k j d X x y m : Nat) :
@@ -161,7 +162,7 @@ private theorem evalCells_collectZ (k j d X x y m : Nat) :
   induction m with
   | zero => rfl
   | succ z ih =>
-    simp only [total, collectZ, evalCells_append, ih, evalCells_collectW]
+    rw [FastRows.total.eq_2, collectZ.eq_2, evalCells_append, ih, evalCells_collectW]
 
 private theorem evalCells_collectY (k j d X x m : Nat) :
     total (fun y => total (fun z => total (fun w =>
@@ -171,7 +172,7 @@ private theorem evalCells_collectY (k j d X x m : Nat) :
   induction m with
   | zero => rfl
   | succ y ih =>
-    simp only [total, collectY, evalCells_append, ih, evalCells_collectZ]
+    rw [FastRows.total.eq_2, collectY.eq_2, evalCells_append, ih, evalCells_collectZ]
 
 private theorem evalCells_collectX (k j d X m : Nat) :
     total (fun x => total (fun y => total (fun z => total (fun w =>
@@ -181,7 +182,7 @@ private theorem evalCells_collectX (k j d X m : Nat) :
   induction m with
   | zero => rfl
   | succ x ih =>
-    simp only [total, collectX, evalCells_append, ih, evalCells_collectY]
+    rw [FastRows.total.eq_2, collectX.eq_2, evalCells_append, ih, evalCells_collectY]
 
 /-- Sparse nonzero cells of `b = 9` across `{0..9}^4`, computed once via `eval%`. -/
 def cells9 : List Cell9 := eval% (collectX proj9 pack9 10)

@@ -2,11 +2,10 @@ import SignLogCapLowerChoose2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.TopSeek.Deep
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
@@ -60,6 +59,4 @@ theorem Prepared.change (a : Prepared s t) (b : Write t u w) : Changed s u w := 
     (a.regs z hz),b.frame.trans a.frame,addr ▸ b.stored,?_⟩
   exact fun x hx => (b.keep x (fun eq => hx (eq.trans addr))).trans (congrFun a.mem x)
 
-#print axioms prepare
-#print axioms Prepared.change
 end Alias29.U2752.TopSeek.Deep

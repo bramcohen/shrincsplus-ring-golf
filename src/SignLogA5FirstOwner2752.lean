@@ -4,14 +4,13 @@ import SignOwnerSeekRoot
 /-! First seek on each of the two capped installations.
 See SignLogA5FirstOwner2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height Nodes framePtr rowEnd)
+open Stores.Owner (Height Nodes framePtr)
 open Stores.Owner.Heap (FitsRows beginAt endAt limitAt Active Waiting)
 open Stores.Owner.Heap.Seek (AtRoot)
-open Stores.Owner.LogRows (caps fits)
+open Stores.Owner.LogRows (fits)
 open Attached.Route (height)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 

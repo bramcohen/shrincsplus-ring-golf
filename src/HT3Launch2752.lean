@@ -12,14 +12,19 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open FirstEntry (words Back Parent Stored)
 open LeafMark (Mode Runs triples)
-open LeafAll (Returned Outcome Chain)
-set_option autoImplicit false
+open LeafAll (Returned Chain)
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1600000
 
 variable {m : Mode} {h : Hash} {s t u v : MachineState} {seed : BitVec 128}
 
 def seek : Mode → Word | .keygen => 0x137c | .sign => 0x5a3c
+
+theorem mode_seek (m : Mode) : CodeAt m.image (seek m) TopSeek.code := by
+  cases m with | keygen => exact TopSeek.keygen | sign => exact TopSeek.signer
+
+theorem mode_twins (m : Mode) : CodeAt m.image (seek m + 0x238) TopTwins.code := by
+  cases m with | keygen => exact TopTwins.keygen | sign => exact TopTwins.signerLegacy
 
 def answer (h : Hash) (s : MachineState) := h (TopHash.packet (words s))
 
@@ -34,15 +39,7 @@ theorem follow (m : Mode) (h : Hash) (pc : s.pc = LeafAll.caller m + 0x10) :
   obtain ⟨i,j,hi,hj,run⟩ := sim
   obtain ⟨u,path,here,stored⟩ := TreeLeaf.fixed_prefix
     (cost := ⟨i,j,1,1⟩) (P := fun u a => u.pc = seek m + 0x238 ∧ Stored s u a) run h
-  have ins : CodeAt m.image (seek m + 0x238) TopTwins.code := by
-    cases m with
-    | keygen => exact TopTwins.keygen
-    | sign => exact TopTwins.signerLegacy
-  have code : CodeAt m.image (seek m) TopSeek.code := by
-    cases m with
-    | keygen => exact TopSeek.keygen
-    | sign => exact TopSeek.signer
-  obtain ⟨t,k,steps,le,atSeek,done⟩ := FirstEntry.resume ins code
+  obtain ⟨t,k,steps,le,atSeek,done⟩ := FirstEntry.resume (mode_twins m) (mode_seek m)
     (by cases m <;> rfl) here stored
   refine ⟨t,i+k,j+k,LeafAll.join (m:=m) (h:=h) (a:=i) (b:=j) (c:=1) path
     (LeafAll.steps steps),atSeek,⟨u,?_,done⟩,?_,?_,rfl,rfl⟩

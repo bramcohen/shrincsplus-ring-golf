@@ -16,13 +16,12 @@ The resume entry and the exhausted draw of the HT3 first pass
   (`11 + 4 owed (st (k/2))` steps), the advance reaches `seek (k/2)` with `STEP + 1`, and `mu`
   falls by at least all the steps.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopSeek (loc label Span Kept)
+open TopSeek (loc Kept)
 
 variable {im : Image} {b : Word} {r s t : MachineState} {M : Nat → Nat} {c st : Nat → Nat}
   {cur : Nat → Word} {j k x : Nat}

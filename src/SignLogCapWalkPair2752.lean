@@ -10,13 +10,11 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
 open LogCap.OwnerWalk (Leg)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
 variable {l : Tree} {s t u : MachineState} {n m : Nat} {h : Hash}
 
 theorem paidPrep (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) :
@@ -36,7 +34,6 @@ theorem paidPrep (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) :
     cases l <;> decide +kernel
   exact Steps.step op step (OwnerWalk.transfer (head_old l) (head_new l) ok run le_rfl).1
 
-
 theorem paidCall (q : Hash) (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) :
     Leg q s (writeHash (pairState s (codeBase l)) (q (request s))) 1 13 := by
   have run := paidPrep pc ready
@@ -53,5 +50,4 @@ theorem paidCall (q : Hash) (pc : s.pc = loc (l.seek) 90) (ready : PairReady s) 
   rw [input] at ask
   exact (Leg.steps q run).trans ask
 
-#print axioms paidCall
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

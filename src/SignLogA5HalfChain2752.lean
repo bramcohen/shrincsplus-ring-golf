@@ -11,13 +11,11 @@ open Stores.Owner (Height)
 open Signer.MenuMiss
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
-open Cache (Slot Paired Meta addrOf halfSlot quarterSlot halfAddr quarterAddr credit)
-set_option autoImplicit false
+open Cache (Slot Paired Meta addrOf halfSlot quarterSlot halfAddr quarterAddr)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2800000
 
 variable {h : Height} {L : Finset (Slot h)} {s t u v : MachineState} {hdr : Word} {p : Place}
-
 
 section Join
 variable {o i k : ℕ} {x y : Word}

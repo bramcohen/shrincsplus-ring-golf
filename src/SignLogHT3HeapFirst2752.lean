@@ -7,10 +7,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
-open Alias29.Images.FieldTree (nodeLo0 nodeLo1 InMerkle)
-open Alias29.U2752.HT3.Frames (addr lists)
 open Alias29.U2752.TopSeek (loc)
-set_option autoImplicit false
 
 variable {im : Image} {b : Word}
 

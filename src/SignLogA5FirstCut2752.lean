@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Scan.CapBootRange (either)
 open Scan.TargetStages.Issue (Prefix TracePrefix)
 open Uniform2752.Asked (calls calls_bind calls_pure)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

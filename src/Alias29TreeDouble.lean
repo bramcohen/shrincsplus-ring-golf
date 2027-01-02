@@ -3,6 +3,7 @@ import Alias29TreeLeafSim
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -15,11 +16,11 @@ def CODE_hout_nodem := unpack 32 13 Sections.CODE_hout_nodem
 def houtNodeC1Clob : List Reg := [.x5, .x6, .x7, .x10, .x11, .x12]
 def HoutAt (s : MachineState) (ans : BitVec 256) : Prop := ∀ i < 4, s.getMem (ADDR_HOUT + BitVec.ofNat 64 (8 * i)) = ans.extractLsb' (64 * i) 64
 private def hnmBlk : List (BitVec 32) := CODE_hout_nodem.take 12
-abbrev hnmSym.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.c 0x1050#64))
-  let e1 : E := (.bin .remu e0 (.c 131#64))
-  let e2 : E := (.bin .sll e1 (.c 56#64))
-  ⟨⟨{ RegFile.init with r5 := (.c 0x1040#64), r6 := e2, r7 := (.c 131#64), r10 := (.ld (.c 0x1040#64)), r11 := (.bin .or (.bin .srl (.bin .sll (.ld (.c 0x1048#64)) (.c 8#64)) (.c 8#64)) e2), r12 := (.c 0#64) }, [], []⟩, (.c 0x1030#64), .endOfCode, 12, 15⟩
+abbrev hnmSym.res : Result :=
+  let e0 := (.ld (zC 0x1050))
+  let e1 := (.bin .remu e0 (zC 131))
+  let e2 := (zL e1 (zC 56))
+  ⟨⟨{ RegFile.init with r5 := (zC 0x1040), r6 := e2, r7 := (zC 131), r10 := (.ld (zC 0x1040)), r11 := (zO (zG (zL (.ld (zC 0x1048)) (zC 8)) (zC 8)) e2), r12 := (zC 0) }, [], []⟩, (zC 0x1030), .endOfCode, 12, 15⟩
 theorem hnmSym : (symRun {} hnmBlk 0x1000#64 20) = some hnmSym.res := by rfl
 private theorem hnmIndep : allPcIndep hnmBlk = true := rfl
 private theorem hnmPres : regFilePreserved houtNodeC1Clob hnmSym.res.st.regs = true := rfl

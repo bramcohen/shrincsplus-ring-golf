@@ -4,7 +4,6 @@ import SignLogCapLowerCharge2752
 namespace Alias29.U2752.LogHeap.Meter
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count)
-set_option autoImplicit false
 set_option maxHeartbeats 1300000
 
 def returnCost (i n : Nat) := if i < 4 then 2571 else 7*n+10
@@ -34,5 +33,4 @@ theorem Charge.produce (h : Charge l a i step r v) (hi : i ∈ below l)
   · intro j ne
     simp [Account.bump,Account.scan,ne]
 
-#print axioms Charge.produce
 end Alias29.U2752.LogHeap.Meter

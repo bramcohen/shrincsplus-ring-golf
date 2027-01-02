@@ -4,6 +4,7 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.
 open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
+private abbrev rb := ShrinkFieldTags2752.readB90 49
 noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 25000
@@ -14,68 +15,68 @@ def short : List Token :=
   (List.range 7).flatMap fun i => (List.range (2^i+1)).map fun x => (i,x)
 def mult (e : Token) : ℕ := if e.1=6 then 15 else 1
 def row : ℕ → ℕ
-  | 0 => (eval% ShrinkFieldTags2752.read 49 62 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa8004614c480d7)
-  | 1 => (eval% ShrinkFieldTags2752.read 49 62 0x15555555555555555555555555555540002ac006e7f80048baf3f107)
-  | 2 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaaaaaaa000206a96cabc0006370980e18004c6ad7d243)
-  | 3 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555555555555555500011ce213a7e0003f2b0eb38c0009362bc9e18005059e34b7b)
-  | 4 => (eval% ShrinkFieldTags2752.read 49 62 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaa8000b4439d62f000264361df0e0005fcfa1c95c000c1134017b80055d3c5ee47)
-  | 5 => (eval% ShrinkFieldTags2752.read 49 62 0xaaaaaaaaaaaaaaaaaaaaaaaaaaaa000351d6e7ecc000badfa48458001d4774a7738000fb01958698005cf043920f)
-  | 6 => (eval% ShrinkFieldTags2752.read 49 62 0x1555555555555555555555555555000340614aae60008c6d7c16cc00140b26f045800285791fe838001520e6b95d800670d94617b)
-  | 7 => (eval% ShrinkFieldTags2752.read 49 62 0x1555555555555555555555555554000951b559e38002a9c4b89c700060c83ebdcf00031895c2c0780019b9cbd01d80070091f8a0b)
-  | 8 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaaaa00062cccd2ffc0014187dccd38003bb24895df0007838fa56470003d0cd6624b8001f75a22c138007b2a4e3eaf)
-  | 9 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaaa8001e545f9ff30006833e7c1a6000f82b7c2dae00096a62e917f0004be80bfe3380026e1aa756b8008a025ed15b)
-  | 10 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaaa000aa26f58dcc0022519892d780053bdc19333000a906eaee97500061cbadb49b80031b02a955f8009f91c53863)
-  | 11 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaa80038757abe47000b163439b560019bdc92bc3e000d4f49d8f7f500077c287050f8003c4c854e2f800b4ca7aaa07)
-  | 12 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaaa000f50a07d65c0039c78de2d780087bab7dd0700111413b7e770008bff7a8213aa8004ca3d95fb1800d572147373)
-  | 13 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaa80041a72f4607000f8e84ef41e002baad01f6de0016abcc8a857000b87a5a1c73aa80062e1492ce180101e9f1b643)
-  | 14 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaaa0038d3978a25c007b34b3523180100c757d63f002029e88d46f50010543f6c34baa80087e6dec19d80146f6d723bb)
-  | 15 => (eval% ShrinkFieldTags2752.read 49 62 0x2aaaaaaaaaaaaaaaaaaaaaa80026d106667b0020affe542c600445f0c953ee00227bce1fc67500117d3235747aa800912e750b9b8015911c15ceb)
-  | 16 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555555555400199e97ef75800547090960700253dc15d386004ab2821aaee002599bc300c7500130b035661baa8009d9cfe1305801713b66d69b)
-  | 17 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555555555555555550007da5b7970e001ae8467539c0041147e481fc0052b0a7155be002982f5b9e9f50014ff242162baa800ad3e046b0d801907d7386ab)
-  | 18 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555555555555555540030b343624f80093502c25e70015c8a80cc5e002be9b043b7ea002f080c1a81f50017b451e0f5baa800c2b9c7f0b5801bb74fa91fb)
-  | 19 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555555555000c9e72059d6002e89efb119c006cc151e427c0037ed2ee883ea003509cb6ce7f5001aa2441ad93aa800da2959bfd1801ea541e3033)
-  | 20 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555555554004318815d53800dcacc10a3f002337bf954460046fd1d5f9fe0024266b8726f555001e9ccfbfe67aa800f9e707c17380229cf7a337b)
-  | 21 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555555555555555001438a4c24d60045da0adb6cc00a96cf0dba9c005bae823978e002e47c9b085f5550023ad7ed495faa80122625a5ce78027ac61f6a63)
-  | 22 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555555400808c031aa38017f7fad1c1700389e57ab9be0072202e9c35ea003c690ef0d7f555002abe2174bebaa80159c2ffbb6b802e91ac06ed7)
-  | 23 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555555500207bd54c41e007a58c57e43c011d091ecafdc009282fe1875ea004c9a76aef775550032d6d553cebaa80199122874ef80367b911e1df)
-  | 24 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555555400ac578b11e78022e8ec3f837005ab2a3201ce00b6d83ddc86e005d0ab6fe77f5003026ab8e26faaaaaa801e5822c53cf8040099199f9f)
-  | 25 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555550034f82d55ec600b615434260c01af5e1ba6bbc00ebb420ed07e0076d4d3280bf5003d092b23dbbaaaaaa8024c96290175804cec112faeb)
-  | 26 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555554011e718a821b803b32e42bcab0091fd8e726e60126cd23427cea009d691b2e12f500501f7352c4baaaaaa802e5486a78bd805fffa1d9c23)
-  | 27 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555550067189667716013420d36144c02c9fe746da9c0171deeaedddea00c2f1ff03c375006230e6287dbaaaaaa80375d401268580721114af7b7)
-  | 28 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555401a423cd34ef8067a2644a33300ece3445da4601dcb22a2ef6e00f4ba6ecb7ef555007f5e7c2c29faaaaaa8045f40b143e5808f3d4720eef)
-  | 29 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555555006ac09236c7e01a59b364b86c04dda62d9cbbc027e419899a8e0145678ab13c755500a7b50a1f087aaaaaa805a1f520dadb80b7933af501b)
-  | 30 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555554072b61c543ad80e938ca6670b01d695402299e03ad9705a3ebea01d8613b6e0f755500ee211e58abfaaaaaa807bccfa181c580f7d4bf17297)
-  | 31 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555555000f7ed44adf603b120df0662c077570e521cbc03bc9fd0e20aea01dfe5a10d1ef55500f1e3512833baaaaaa807dae137fe0380fb800b43133)
-  | 32 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555540051ff7d3c1d8010ca28736c701e6f4babd39e03ce9982a7fce01e817d6e9e8f500f4d28adadcbaaa807b6185be405d55555501003be1540db)
-  | 33 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555550019234f69926005644002ff4c00cf2b24c7fdc03e805a065bfe01f4854daca2f500fb07d54636baaa807e7c2af3ed5d5555550106712bbf67b)
-  | 34 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555400950f0b84db801cff7507f970045970e7ac46008c5de88ae3ea020666fb4652750103d410ea947aaa8082dc0a97629d555555010f30eb0651f)
-  | 35 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555555002b60cd2132e00942ce0f815c01592dc18a91c00b1f3693b9fea021931bb9eaff5010cf46eb638baaa80876c397d34bd55555501185148d1f63)
-  | 36 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555400d1310ae46b802ddb33b791700709ebc9f79e00e2e2effadde0073dd1cdd1cf555011a0a91eefe7aaa808df41af2d63d5555550125610bbd393)
-  | 37 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555555003c2e01de00600d7e7c45f30c022f9af1c447c0128ec2e4023e009667769e8df555012b4fbecfb73aaa8096954f323add5555550136a3743c02b)
-  | 38 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555540238261532cd80587a33de06f00c3fafc2ee2e0189e8c2d553ea00cc3d5d6527f55501463ab23303faaa80a3a470583e9d5555550150294333ca7)
-  | 39 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555555004738969b3fe019a3b76d60bc038cade86e53c01cf17091bbeea00eed480885d755501578643c49ebaaa80ac15a74a183d55555501610bb1177db)
-  | 40 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555555401790e207f75804d28347997f010f394506ea602219bb95a63e01147226a93475008dc9e072473aaaaaaa80b6f2f1f95b9d5555550176c6467604b)
-  | 41 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555500738a97ce96e018ca69a64a1c03b808a158e5c02966c43577ce014d8be1676b7500aa5023e014baaaaaaa80c53613b0425d55555501934c89e3d23)
-  | 42 => (eval% ShrinkFieldTags2752.read 49 62 0x555555555402aacedfab0380851e7e1bdb7013fdafbb5bfe028532b56475ea019fcd5407bff500d2caa241f8faaaaaaa80d97352e1347d55555501bb8f8e2e83b)
-  | 43 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555500c8945707dbe02a92a52c8e3c063221b455abc0331df60f153ea01f623a9ce2ef500fcb57729f9faaaaaaa80ee68bd5534fd55555501e57a631684b)
-  | 44 => (eval% ShrinkFieldTags2752.read 49 62 0x55555555403beb1d83bd980d3511204e9f0205935ed7ae60412b1292f0be021497ac48c875550138e5d2cf267aaaaaaa810c80eb27cb5d55555502218de532fbf)
-  | 45 => (eval% ShrinkFieldTags2752.read 49 62 0x555555550113a3be0905603de840a89e1c0a138325096bc055687bba527e02b460c88aa275550188ca60f013baaaaaaa813473323841dd5555550271662dfdb0b)
-  | 46 => (eval% ShrinkFieldTags2752.read 49 62 0x555555540a68e38c3f2f819b191d78973038ac66c3c236071e36cbfe4eea03af5cf245d47555020337b1a8e67aaaaaaa8171a9da94ab5d55555502e80aaa8471f)
-  | 47 => (eval% ShrinkFieldTags2752.read 49 62 0x5555555013cb20a3a3060761f0e6f531c104addec2d77c084c542aa773ea04466ba19a677555024ebf09532ffaaaaaaa81976d8669cffd5555550331b6b81897f)
-  | 48 => (eval% ShrinkFieldTags2752.read 49 62 0x5555554068791da6c6b8158ad481ff4304dab32ffd5c609c36ab89c65e04f22f9ae2f1f50288ef8fb5fbbaaa815a3c641dfbfd55555555555555039494cbbc67f)
-  | 49 => (eval% ShrinkFieldTags2752.read 49 62 0x55555502005edea828606db1e7e4b97c109a07017aa1c0bcd738ebf11e05f1ab7b527a7503088d8a1a60faaa819a0b61502ebd55555555555555041432c620cd7)
-  | 50 => (eval% ShrinkFieldTags2752.read 49 62 0x5555540c8061fbf171825a4fe66af0b058dc36a97b060b31c6ab595bea07591b5cad8df503b8c8c7cb4cfaaa81f16516619d9d5555555555555504c2e63043ab3)
-  | 51 => (eval% ShrinkFieldTags2752.read 49 62 0x55555032d4b2b50c4e0bdf107ed4d3c1bc1986d6947c0e44805999b2ea08e27833cdb9f50478c08bf5193aaa825160f876839d555555555555550582ddf46d777)
-  | 52 => (eval% ShrinkFieldTags2752.read 49 62 0x55554112c95b6cef7837e29bbcfd5f08fa30d69eb4e1218e3c4d49ae093625bce5cf7555057b2ee1f357baaa82d23725eb74dd5555555555555506848a4f5759b)
-  | 53 => (eval% ShrinkFieldTags2752.read 49 62 0x55550536810c08e5611e72f8c07c2c2af42351c383c17522d0503f1e0bc3f8fe840f755506c21882c277faaa83758068a05a7d5555555555555507cb1cd4c1253)
-  | 54 => (eval% ShrinkFieldTags2752.read 49 62 0x55541eb5db153e0185f46092505330e3c8656f4fb61cb60886df4fea0f40f0693733f555088094381c09faaa8450a893c2c4dd5555555555555509816d2b05f9b)
-  | 55 => (eval% ShrinkFieldTags2752.read 49 62 0x55508b52cc8516061ef0950ba6fbc48b29b9b22dfc256b677a598fea139b9fe2f453f5550aadebf4fa99faaa8561132370bf1d555555555555550ba2424a61ee3)
-  | 56 => (eval% ShrinkFieldTags2752.read 49 62 0x5542e36616610d38959623a29e23175d40d4d0ce62f1e023e1891e17fdcbe1e40ff50c6ecb3fb107faaaaaaa86a773a198bbfd555555555555550e2f0346b1e7f)
-  | 57 => (eval% ShrinkFieldTags2752.read 49 62 0x550e3529c53319630d931be918fc738b0de6ebbbc3d45f701779de1ee57eaacd90f50fe1f8e3c5b0faaaaaaa88610a73a3107d5555555555555511a230eac690f)
-  | 58 => (eval% ShrinkFieldTags2752.read 49 62 0x544bfa1d576d698fd1d836c651327235839810064f0ae17c3388ea2945a8c51aa4751504ece726167aaaaaaa8af2847553433d5555555555555516c524ee26f67)
-  | 59 => (eval% ShrinkFieldTags2752.read 49 62 0x51c0380700e02652853001ebbccbf18e33c6b91c630ce1ac3788ea3346a8dd1ca47519d460b0dab43aaaaaaa8d5a3e5a2d923d555555555555551b9498b7db947)
-  | 60 => (eval% ShrinkFieldTags2752.read 49 62 0x4700e01c038099c0380700e0233f86a8ac1061e7fd18261524ce41a8f937aa06755521b4989f55733aaaaaaa914a5a516af19d555555555555552374d0a656537)
-  | 61 => (eval% ShrinkFieldTags2752.read 49 62 0x1c0380700e026700e01c03808d502a0540a817cab9572ae55cbe578af15e2bc5f5552ca594b296533aaaaaaa96c2d85b0b619d555555555555552e65ccb997333)
+  | 0 => eval% rb 62 "+<'YhR=`8W3[?GU2P|~0oL4vs~R"
+  | 1 => eval% rb 62 "$5/?IxTbzz]be(ItyYZny1`]c_Pp_}6;:%8"
+  | 2 => eval% rb 62 "4%q[{5;3/|YbuIiU63B1$JS8)O0pw@YSu(0RD1:}2n"
+  | 3 => eval% rb 62 "%2AD*rap2AT=De(fCADX:gZqYQJ[bNt4K91aS+/$eP.2HIZ(H_"
+  | 4 => eval% rb 62 "@D}vxa(R7whNiMvJ'7bes(m/Ii~fMP9#)Dd0P2NJ3I.J=8x>:713:*o?J"
+  | 5 => eval% rb 62 "@D}vxa(R7whNiMvJ'29`a{`B%3SQs8o*$As[=VCSB9vY%UY{3pnA`bXB`"
+  | 6 => eval% rb 62 "&w8(w0F*it8V'M@F]'Hw{;uI%G[EyUMu{MQgE6ZNO.?^.@Kz9mOq1)nS@'[<}?qzs"
+  | 7 => eval% rb 62 "&w8(w0F*it8V'M@F[vy*da]dv+`t(uO_}UyBiTUH^4UcJ%prEje)awoZk|xYo5O'_"
+  | 8 => eval% rb 62 "Vlrh&?5j01PqESOtZnqwR|n7Q&xCGVcs&o:<3j~T3`LrU5MlrcJOyLV&XqGOjf7{EtAj(oeQ"
+  | 9 => eval% rb 62 "Vlrh&?5j01PqESOt>>dgA]:mYp0(YNv)wP5|;=hORyQ~mS0c@RX5.RasS1V%xUhsb:<L1`]$"
+  | 10 => eval% rb 62 "Vlrh&?5j01PqESOs#4zRAq^HDK.x^qsG%6vROmj>.9+f@a`oEcQ6vk)s'J5EH%/l*jasbL0%"
+  | 11 => eval% rb 62 "Vlrh&?5j01PqESOmsk?P_wTu&;|d{Qhg/jm8_1f$X:*)fb2tasqi?jQ*Z$&S.~h]Ld#lU'{<"
+  | 12 => eval% rb 62 "Vlrh&?5j01PqESOXE6B45mo4.PmnPc};EzhM1]l[t@@<vNyp}^U6B8m$c>3W{a#dUC/tq=R>"
+  | 13 => eval% rb 62 "Vlrh&?5j01PqESN`A&>P$mrwEf&VKPiWULSO4gmT(xS&NeSQh8ZPTh<1j[5R#s%2Vd7sH`OR"
+  | 14 => eval% rb 62 "Vlrh&?5j01PqESJ|T6_Zy48CHFS_/~5(AJ.>q?Aewi/GUl&OmA3&:rXx/wBL{y8wk=*K:an*"
+  | 15 => eval% rb 62 "Vlrh&?5j01PqES<8+faa?cCr$+O^xV;7_f66a.2AG;v}c+ZZkS^z'RXx{[5me0dcYjS8#^H("
+  | 16 => eval% rb 62 "*/k+$/KiA`k$73@}~*Ic[g}e)eG}q;;)1$'4uGz6HL87DK}To|19(':oM'J'NaV|%ph^z5cY<A~GQ6Tw"
+  | 17 => eval% rb 62 "*/k+$/KiA`k$72y:AZCB3z^OG|J&A>f+4y$5wb<yI[r`Fwi|{TirohCa5^K=K`(B`S[_U#K):v1Mpp_Q"
+  | 18 => eval% rb 62 "*/k+$/KiA`k$71J=V8HyGK8=$`VnTIGB@+{deKrO$.$ut&&^'L&@9:}{?p~*$92T7GP$OQBh'3zwv)UA"
+  | 19 => eval% rb 62 "*/k+$/KiA`k$7)DH[JWk('SquS;mRQ#{BqpK79~h'O*<X|>~19pNt;rAU.r&VH`AL[^HVi;_S?;U`[C6"
+  | 20 => eval% rb 62 "*/k+$/KiA`k$6m+K@nAD*T4wg|nU6zKf8yfIROm1{&=S0FCd>`7M|:TAAT<lQG5;O.BmwMBBu&k67=))"
+  | 21 => eval% rb 62 "*/k+$/KiA`k$5e)o6m`3BngLlPb}>o1oF~H:?ZRjmGv]8XT/nbb=e(#2:@Zkty_E>?kD1+H.mJYRf'tQ"
+  | 22 => eval% rb 62 "*/k+$/KiA`k$1D<e^BK:zt)4<M0xv5umJn/PR?^L8mTN;Z5r6u%IQ^NIHy`mLp/3l&|j2*LH)9CUH<{T"
+  | 23 => eval% rb 62 "*/k+$/KiA`k#ywk)>uup#`F6K5]G;wQ7.sQ8/R'ooMuqlFhL7o}qr^5}t>OP/9r`t<Z+Sc5)GkbHi{~c"
+  | 24 => eval% rb 62 "*/k+$/KiA`k#39mQ[L?1^ZTRv4n4QwQ5<6`g=AVx/Skm~1*Xa>kbh$cyD3tbk?eDF#$h_4~AI#fT>MTT"
+  | 25 => eval% rb 62 "*/k+$/KiA`j|%[u+@UJ@X.AZSNYEW}N$Y5zS*Cvg/+B|Szqo:4;_/NanNyC`+QxekHIpMso&hvTFv7xl"
+  | 26 => eval% rb 62 "*/k+$/KiA`joS;FZOi4a3);O_a3o?XlvQJ%9~d'd<%c[*3FqCe5)WN}Fjaw8tl|6cGY'`Ru}RVR2%Vdt"
+  | 27 => eval% rb 62 "*/k+$/KiA`j<W.Yi%1`Ov=padE@lJfSj{0(i~6tHfvjY^D%GF}_l[PEe<8wkWaR&uVr$3Ak:c@+eAU=="
+  | 28 => eval% rb 62 "*/k+$/KiA`h$a(COl$bh%tjGx17xA*g(y.$<$7nbm`~f?5Bfy=GYk3`>]I[.v5{qd_}u2.$:C}Hp:pb1"
+  | 29 => eval% rb 62 "*/k+$/KiA`_&0;0'8Sn96Fvh<2NstW<uGR$#l1k[EUXe`HmcZ66qMEPmKijpOYEUapTRa*{L*>1uu(cx"
+  | 30 => eval% rb 62 "*/k+$/KiA`:s{TsAF3U}/1AZJtub?.sDy9<F??j'[w{f[:SNZI<zKAunenP6BsEi9f|'DMz{=J5>czrm"
+  | 31 => eval% rb 62 "*/k+$/KiA^[VDdiW?[%l2_dpq%&]Ee&:_%]u2io{iS'%[+bo:XOO`b_Hz`V;g^qgi'{zk&ACURHT1x]o"
+  | 32 => eval% rb 62 "*/k+$/KiAW0DS2gEwZ@#FD'ua#C#fj}vF:_0GRpP#2TY`e8W}rKb}M{?wMH(JwM9u28*FRQY6X<*9NA'"
+  | 33 => eval% rb 62 "*/k+$/KiA=6%crW|:>?YUR}MpYN~NENv6=jJc5zNI%`nNYYU1uwE8W|}P.zhN=_u/XANZ.zN@B?1&o&~"
+  | 34 => eval% rb 62 "*/k+$/Ki@.Rx2.=#Z^a$#pBEVSRoH1^Z;yeDEtv:6Jfq/Sieyr_m>wk4:kO{4@sbI3@D^vXr&E9+M/JY"
+  | 35 => eval% rb 62 "*/k+$/Ki;LuL~/[@oj4G(PAXSyHW_/yGhHp3[zjoUK$fS6;[`(eWxVUB+DdSpmqn/~|}NGZTFafWbwey"
+  | 36 => eval% rb 62 "*/k+$/Ki&o2>:M~T+qvU@]_`U&}$e8?@GHP@JWgY%L70y8[mY68^cxPe[ae16LUt|*H[z+S*B#Tylpm$"
+  | 37 => eval% rb 62 "*/k+$/Kh7CNf';ue4/p[X)?7.<}DX3qy*%+^V.7~9MC^Co;(}_zNG@<{OJHEwVs[]nYq%xb$&Uc&Y>&l"
+  | 38 => eval% rb 62 "*/k+$/KdstHt6@m{(h;#H5.iKKEPW^U8NDe'Y:/llLn.3r:h8v6_*]NZQLsV4p4CyjKpm]|Z_?mf+T.V"
+  | 39 => eval% rb 62 "*/k+$/KVOFUqBlS]g9Up0n&eG0s<$jR/fSU?^).Kl}erD`xVPpZ>Ldi8B)9P<`nVTj:6KkRGT2^m{}eM"
+  | 40 => eval% rb 62 "*/k+$/J{$;:SE7)79v^600a%n@7o*j^qWp6[Fqo+}#)1yx)ZEFM3k<`;;tX0aeeS&Q+q9G~^K}75T_+r"
+  | 41 => eval% rb 62 "*/k+$/HVEqkSkn$EJ4Pwg>YSG2ScF1;nOO?{'AGsG/>7&BhX4pAl/M%XOAZqY+u29f(G3meN8K`1cD`3"
+  | 42 => eval% rb 62 "*/k+$/>}HyBl5a'XDPS7^DEYqOah0dn'hX1p%5`YyYWo5;iql7;+;A*o@W3f[&bm)rR:EL1$}3YS~xqu"
+  | 43 => eval% rb 62 "*/k+$.rfwbi2UUa>b$tH'Mj*&#xszo)u1*Disx1/MP;]B_&)0~E_]MZ4x47ZY&xKJUY0:4d;#_jI}<+i"
+  | 44 => eval% rb 62 "*/k+$+2$Rs$/GWC&qlwzf^x7DD<Qk26;}J_+u^^v4:@s/D1V^@FJG4[;vvLtn='x?+UN'o;5#M~)6j4k"
+  | 45 => eval% rb 62 "*/k+$$?2p>B[50Dd9Q:}Q#?x/att@FO6`g'$F[EQVsxiXp=L87WY5V^48~d#g)<7^aJ1$l$S%h.oL7R["
+  | 46 => eval% rb 62 "*/k+#eT>5vS%qFe|X/NCgPn'{I9J=n%L)`YxCX{0p^N{J^.oZh6eMAyU#jEXe[~w#v=2%dTFPp}mvVmF"
+  | 47 => eval% rb 62 "*/k*~OLwhQQIqY_rd1~}wPTyS28FHU}*s%lJM0aW`6s0A8bmCwBgz>l$`=:Q~ITkK6U}B]xzboJ4yUE5"
+  | 48 => eval% rb 62 "*/k*yY9d?F|FuiV`Sz}ySi~f&_KaCf3ydYZ<~II1ZSB:#_ZyN'xT/V:s9LpHhN}ORls|LSP1unfeI@Hv"
+  | 49 => eval% rb 62 "*/k*f.sp1.]Jj~MAMacbztAMCVzax.>_8[G)OGDPOF{2gvB@#c@c0T_R9Jj7:Hb/2W_)uO6wg?(JCt+&"
+  | 50 => eval% rb 62 "*/k)rQ(J61;x)VgN72sX>l07[eU0&$LAW#90|YO>0AP]}s)]rP%A=dC8VQ.u)#o=p@eq4cDm[eVzr=y&"
+  | 51 => eval% rb 62 "*/k&HtqOaHN'Ugs=|8Zi(|QpssQywvy`CbV:ckLY0.5%c$az/[a/Lpu9WaIXjl:.`2mcQ'N/~ceEKMp}"
+  | 52 => eval% rb 62 "*/jtoP~/&oUr{cJ:znKy1JiVLuwTJ^%e3a&q9zPi#4M/Z1'DGgAQ:mm))S$ep/[o+IHs^.mG`=^0O6;u"
+  | 53 => eval% rb 62 "*/j>+)jNQS&f(^b+JNgna?$6JKp)BQOVa_S<v.hl9ydqe([Q/@W{SuXrtTzCs)I^#k)wziD6c;myp.C~"
+  | 54 => eval% rb 62 "*/g{4YzYM&fYH_c52>tATB.G6`Sq5kQ#:@'G).>EJ$?ISgKhy.M?t2pY(.88A?O%PyU1<*[bx/XqSc=^"
+  | 55 => eval% rb 62 "*/^fMnVbgcFo%pVNif~_Sc]?5XnUaq6T1F8h@/m/.JsC+J|Z2@<oMc*?l57$1M.>e?5<0tJ#Yn<tow.|"
+  | 56 => eval% rb 62 "*/:N<k[Ai^_/~i:#QUr@(|6;t+e|'&lhz'1*Ln@(0`DBaxIpbDhEp/maks@*@>3$3;''SPoX3|fxk;f&"
+  | 57 => eval% rb 62 "*+eL(B||;&98dc.l]RN0%XadNz]_Ewpl}K}K5l:>|B1%/$fTB(CG6>Dt0ZzU[7~nr.o9eLqX*RctHk^P"
+  | 58 => eval% rb 62 "*&)x.<snE:R#i8zWf~L.keQ#V_^KemGmS?ihrroJt;vD%|y:kpJ<5@k3no=e*[|{v`(giV'?2.q``N&>"
+  | 59 => eval% rb 62 ")o4&W$vkx~M5+d&Csp9kU^U|j'LH;?oQ}k5)2eo($[~:1np*=Jm?Of]?0pT)Hxnjb6.O)]yoo&u3*`)["
+  | 60 => eval% rb 62 "(xCu7gAsjTIpKC:>2`fv2ojFq=k|d[D@p';10F8kC%x>6}(TgBlj}k'y7(AK3=ZW5]$>bI6Uu`p}?UjM"
+  | 61 => eval% rb 62 "%C(>mX~9/2B@.s^IjQ^;M;6p>12?sc3+[Ht#a<m2B>t*%6r4tX`I/Dgbho8YUd[}&1w36+Gdtg%0m*;9"
   | _ => 0
 
 def fee (b p : ℕ) : ℕ :=

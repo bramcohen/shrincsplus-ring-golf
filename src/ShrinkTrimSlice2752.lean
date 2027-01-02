@@ -18,6 +18,32 @@ theorem panel_cons (p : row x y c (N+1-c) = true) (q : panel x y N a = true) :
 
 theorem panel_nil (x y : Values) (N : Nat) : panel x y N [] = true := rfl
 
+theorem range_append_range' (a k : Nat) : List.range a ++ List.range' a k = List.range (a + k) := by
+  have h1 := List.range'_append (s := 0) (m := a) (n := k) (step := 1)
+  simp only [List.range_eq_range', Nat.zero_add, Nat.one_mul] at h1 ⊢
+  exact h1
+
+theorem ck {m : Nat} (k : Nat) (p : cells x y c (List.range m) = true)
+    (q : cells x y c (List.range' m k) = true := by decide +kernel) :
+    cells x y c (List.range (m + k)) = true := by
+  rw [← range_append_range']; exact cells_append p q
+
+theorem c0 (x y : Values) (c : Nat) : cells x y c (List.range 0) = true := rfl
+
+theorem c8 {m : Nat} (p : cells x y c (List.range m) = true)
+    (q1 : cells x y c (List.range' m 4) = true := by decide +kernel)
+    (q2 : cells x y c (List.range' (m + 4) 4) = true := by decide +kernel) :
+    cells x y c (List.range (m + 8)) = true :=
+  ck 4 (ck 4 p q1) q2
+
+theorem c16 {m : Nat} (p : cells x y c (List.range m) = true)
+    (q1 : cells x y c (List.range' m 4) = true := by decide +kernel)
+    (q2 : cells x y c (List.range' (m + 4) 4) = true := by decide +kernel)
+    (q3 : cells x y c (List.range' (m + 8) 4) = true := by decide +kernel)
+    (q4 : cells x y c (List.range' (m + 12) 4) = true := by decide +kernel) :
+    cells x y c (List.range (m + 16)) = true :=
+  c8 (c8 p q1 q2) q3 q4
+
 #print axioms cells_append
 #print axioms panel_cons
 #print axioms panel_nil

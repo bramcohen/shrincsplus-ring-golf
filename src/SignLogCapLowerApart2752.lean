@@ -3,14 +3,13 @@ import SignLogHeadLayout2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count w)
 open LogHeads (shifted)
 open LogHeads.Append (Bank)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -68,7 +67,4 @@ theorem banks (idx : Indexed l s t) (a : j = 2 ∨ j = 3) :
   · exact .inl rfl
   · exact .inr rfl
 
-#print axioms head_span
-#print axioms Room.apart
-#print axioms banks
 end Alias29.U2752.LogHeap.Meter

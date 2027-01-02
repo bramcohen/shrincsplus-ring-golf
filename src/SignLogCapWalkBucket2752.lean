@@ -4,13 +4,12 @@ import SignLogCapAppend2752
 /-! An indexed attempt pays even for the slot rejected by the helper.
 The size bound is a consequence on the successful path. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.LogHeads (appendSite)
 open Alias29.U2752.LogHeads.Append (Chain Accept Outcome loaded parent bucket indexed entrySite)
 open SignerLog (image)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -43,5 +42,4 @@ theorem attempt (pc : s.pc = h.seek+528)
       exact ok.1
     · exact .inr ⟨ok,(append_return out).2 ok,(out.miss ok).2⟩
 
-#print axioms attempt
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -8,8 +8,7 @@ namespace Alias29.U2752.HT3.Last
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopBatch (read small w)
-set_option autoImplicit false
+open TopBatch (read small)
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1400000
 

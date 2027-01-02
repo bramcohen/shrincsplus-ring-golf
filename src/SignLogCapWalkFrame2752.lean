@@ -5,8 +5,6 @@ import SignHT0Return
 See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open SignerLog (image)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 open Signer.Scan
@@ -60,7 +58,4 @@ theorem retry_callback (r : Retry z tree h mark fs i j p s)
   obtain ⟨a,b⟩ := protected_away (saved_protected hx)
   exact frame x a b
 
-#print axioms saved_protected
-#print axioms protected_away
-#print axioms retry_callback
 end Alias29.U2752.LogCap.OwnerWalk

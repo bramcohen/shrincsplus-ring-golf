@@ -8,7 +8,6 @@ namespace Alias29.U2752.SignerLog.CapIssue
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base (execute_halt)
-set_option autoImplicit false
 
 variable {im : Image} {h : Hash} {s t : MachineState} {post P : MachineState → Prop}
 
@@ -45,7 +44,4 @@ theorem Arrived.halt_post {z : MachineState} (reached : Arrived z h t)
     (fin : ∀ v, P v → Issued.Halt SignerLog.History.im v) : P t :=
   CapIssue.halt_post reached halt path fin
 
-#print axioms success_at
-#print axioms halt_post
-#print axioms Arrived.halt_post
 end Alias29.U2752.SignerLog.CapIssue

@@ -5,7 +5,6 @@ import SignLogCapTailWord2752
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.OwnerOffer (Entry)
-set_option autoImplicit false
 
 /-- Heap indices start at 2. Extend the installed capacities by zero
 beyond the last frame, so the cumulative count stays constant. -/

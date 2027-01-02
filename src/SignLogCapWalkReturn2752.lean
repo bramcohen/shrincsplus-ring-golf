@@ -4,14 +4,13 @@ import SignLogHeadChain2752
 /-! Exact ordinary cost of advancing END on the successful path.
 See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open SignerLog (image)
 open TopSeek (loc Span)
 open LogHeads.Append (one)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
@@ -44,5 +43,4 @@ theorem finishOwner (pc : s.pc = (Site.owner l).insertPC+48)
       rfl
   exact (add.trans store).trans jump
 
-#print axioms finishOwner
 end Alias29.U2752.LogHeads.Bucket.Site

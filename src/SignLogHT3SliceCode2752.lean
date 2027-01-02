@@ -2,10 +2,9 @@ import SignLogSlice2752
 
 /-! See docs/reduction/SignLogHT3AbstractRoot2752.md. -/
 namespace Alias29.U2752.SignerLog.HT3Return
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog.Scan.PathWindow (pad slice)
-set_option autoImplicit false
 
 def suffix (im : Image) (p : Word) := im.code.drop (pad p)
 def window (im : Image) (p : Word) := slice p (suffix im p)

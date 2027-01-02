@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.S2795.Scheme ShrincsGolfCandidate.S2795.Wire
 open Signer.MenuChain
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
-set_option autoImplicit false
 set_option maxRecDepth 28000
 set_option maxHeartbeats 3400000
 

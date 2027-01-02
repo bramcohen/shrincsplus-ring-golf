@@ -31,10 +31,9 @@ namespace Alias29.U2752.SignLogCapStop
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec OracleComp.EvalDist
 open Alias29.Contest Alias29.Contest.SaltWire Alias29.SignRetry
 open Alias29.U2752 Alias29.U2752.SignLogCapPotential
-open Uniform2752.RetryPrefix (Env initial restore table restore_at restore_outside seen)
+open Uniform2752.RetryPrefix (Env initial restore table seen)
 open scoped BigOperators ENNReal
 
-set_option autoImplicit false
 set_option exponentiation.threshold 5000
 
 /-! ### 0. Strict `ENNReal` tail corollaries of `PhiR 0 0 < 0.0058 * 2 ^ (-395)` -/
@@ -774,30 +773,5 @@ theorem failures_of_cap_tail {sub : Submission}
   exact (add_le_add hK le_rfl).trans_eq ShrincsGolf.Submission.frames_only_budget
 
 end PrefixRandomOracle
-
-#print axioms PhiR_zero_lt_ennreal
-#print axioms cap_ennreal_lt_one_div_395
-#print axioms PhiR_zero_lt_one_div_395
-#print axioms StepRates.of_real_ind
-#print axioms prob_stop_le_Phi
-#print axioms probOutput_stop_le_Phi
-#print axioms prob_stop_zero_lt
-#print axioms simulateQ_runAux_eq
-#print axioms withRandomOracle_run_eq
-#print axioms runHash_stop_zero_lt
-#print axioms table_event_le_Phi
-#print axioms goodKeyWeight_mass
-#print axioms table_joint_sign_le_Phi
-#print axioms table_joint_sign_lt
-#print axioms joint_sign_stop_le_Phi
-#print axioms joint_sign_stop_lt
-#print axioms cap_replay
-#print axioms stopped_capAttempt_eq
-#print axioms env_event_le_Phi
-#print axioms cap_key_prefix
-#print axioms CapSigning.key_mass
-#print axioms CapSigning.joint
-#print axioms CapSigning.joint_lt
-#print axioms failures_of_cap_tail
 
 end Alias29.U2752.SignLogCapStop

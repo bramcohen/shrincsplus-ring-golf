@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 namespace ShrinkProfile2752
 set_option autoImplicit false
 
@@ -39,4 +40,10 @@ theorem restore_eq (s r g w mask z : Nat) :
 
 #print axioms scan_eq
 #print axioms restore_eq
+/-- Decode a base-91 printable-ASCII string (chars 35..91, 93..126) shifted left by `tz` bits. -/
+def b91Nat (s : String) (tz : Nat) : Nat :=
+  (s.foldl (fun acc c =>
+    let n := c.toNat
+    acc * 90 + (if n > 92 then n - 37 else if n > 45 then n - 36 else n - 35)) 0) <<< tz
+
 end ShrinkProfile2752

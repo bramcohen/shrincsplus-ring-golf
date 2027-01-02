@@ -14,7 +14,7 @@ cycles). A port of OnScan.hit in SignLogCapLowerHit2752 to the owner root
 Hypotheses: none. Every premise is a machine fact supplied by the cut
 being left (cuts 7b and 7c). -/
 namespace Alias29.U2752.LogCap.OwnerWalk.RootSweep
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
@@ -22,7 +22,6 @@ open Signer.Scan.Stores.OwnerOffer (Tree)
 open TopSeek (loc)
 open LogHeads.FreshDraw (RootState RootFresh advance_half_step)
 open LogHeads.Scan (Suffix Held saved cur)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -168,8 +167,4 @@ theorem sweep (pc : s.pc = loc l.seek 38) (st : RootState s 0x101040 step)
         ⟨fun h => absurd h zero,fun _ => ?_⟩
       exact ⟨rfl,x20⟩
 
-#print axioms scan_call
-#print axioms RootState.keep
-#print axioms root_write
-#print axioms sweep
 end Alias29.U2752.LogCap.OwnerWalk.RootSweep

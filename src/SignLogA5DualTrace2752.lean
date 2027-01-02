@@ -5,7 +5,6 @@ namespace Alias29.U2752.SignerLog.HT3Clear
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Scan.CapBootRange (either)
 open Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 
 theorem dualTrace {h : Hash} {s t : MachineState} {n : ℕ}

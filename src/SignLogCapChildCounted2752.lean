@@ -8,12 +8,11 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open HT3.Matched (Table old)
-open Signer.Scan.Stores.OwnerOffer (Entry Tree)
+open Signer.Scan.Stores.OwnerOffer (Tree)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair (InstalledParent)
 open OwnerMatched (request)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 

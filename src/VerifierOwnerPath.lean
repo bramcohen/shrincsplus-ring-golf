@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierOwnerReply
 
 /-! Transfer the reduced parent to the first path loop. The exact
@@ -19,8 +20,8 @@ theorem owner_at : CodeAt image 7420 owner := by
   · decide +kernel
   · decide +kernel
 
-abbrev init.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r5 := (.c 0x1000#64), r20 := (.reg .x10), r21 := (.reg .x11), r22 := (.ld (.c 0x1110#64)), r24 := (.c 0x5000#64), r25 := (.bin .add (.ld (.c 0x1118#64)) (.c 0xffffffffffffffff#64)), r26 := (.c 0x600#64), r27 := (.ld (.c 0x10e0#64)), r28 := (.c 0#64) }, [], []⟩, (.c 0x1d28#64), .fuel, 11, 11⟩
+abbrev init.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 0x1000), r20 := (eR .x10), r21 := (eR .x11), r22 := (.ld (eC 0x1110)), r24 := (eC 0x5000), r25 := (bA (.ld (eC 0x1118)) (eC 0xffffffffffffffff)), r26 := (eC 0x600), r27 := (.ld (eC 0x10e0)), r28 := (eC 0) }, [], []⟩, (eC 0x1d28), .fuel, 11, 11⟩
 theorem init : (symRun {} (owner.take 11) 7420 11) = some init.res := by rfl
 
 def scratch :=

@@ -8,15 +8,13 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
-open Alias29.U2752.HT3.Frames (addr lists)
 open Alias29.U2752.TopBatch.Next (clob)
-set_option autoImplicit false
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
 variable {im : Image} {b : Word}
 
-private theorem bind_flat {s : MachineState} {α β : Type}
+theorem bind_flat {s : MachineState} {α β : Type}
     {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
     {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
     {Q : MachineState → β → ExecCost → Prop}
@@ -105,7 +103,6 @@ theorem fresh_turn1 (c : HT3.Matched.Blocks im b) {T : Leaves} {P : Nat} {F le r
       have h1 : ¬ (out.length + 1 < HT3.Frames.capacity P) := fun h => ms (rem.mpr h)
       omega
   · exact ⟨ExactCost.add (pair_charge k) (straight run), rfl⟩
-
 
 structure UseOut (b : Word) (T : Leaves) (P : Nat) (F le re : List Ent)
     (lx ly : Nat → Ent → Nat × Nat) (cx cy : Nat) (Lu Ru : List Nat) (t u : MachineState)
@@ -303,8 +300,5 @@ theorem use_tight (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) :
         refine ⟨hl.pre regsL (fun p _ => getMem_of_mem mem p) (straight st), ?_⟩
         simp only [ExecCost.add] at hb ⊢
         omega
-
-#print axioms fresh_turn1
-#print axioms use_tight
 
 end Alias29.U2752.Top.Mem.Meter

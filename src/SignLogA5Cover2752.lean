@@ -9,7 +9,6 @@ open Alias29.U2752.Top (root scanFull)
 open SignerLog (sub)
 open SignerLog.Scan.TargetStages (visit)
 open Uniform2752.GiveUp.Phys.LogCapTail (CapActualCover)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 
 theorem actualCoverOfReturned {sk : SecretKey} {m : Message}

@@ -7,7 +7,6 @@ namespace Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Menu
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open LogCap.OwnerWalk (Leg)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -65,7 +64,4 @@ theorem Checked.issue (check : Checked a 1) (q : Hash) (pc : s.pc.toNat = a)
   have here : Direct.inside [(a,1)] s.pc := by simp [Direct.inside,pc]
   exact Leg.request q (Direct.fetched check.2.2 here op).1 mode valid one
 
-#print axioms Checked.transfer
-#print axioms Checked.charge
-#print axioms Checked.issue
 end Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Menu

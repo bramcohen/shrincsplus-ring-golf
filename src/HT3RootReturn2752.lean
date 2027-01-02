@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopCombine (loc ptr lp rp NoRows First pairCost)
 open TopBatch (prepared)
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1150000
 

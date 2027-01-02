@@ -9,14 +9,13 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.LogCap
 open Alias29.Contest
 open SignerLog.Refusal (Row)
-open SignerLog.Scan (Both SavedFor failedStage)
+open SignerLog.Scan (SavedFor failedStage)
 open SignerLog.History (im)
 open Signer.IssueWire (wire accepts)
 open Uniform2752.GiveUp.Phys (selectPhys)
 open Signer.Scan (reply Paying)
 open Uniform2752.Digest (Place Mark)
 open Uniform2754.Calls.Digest (Stage)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] SaltWire.index SaltWire.hide

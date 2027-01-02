@@ -1,4 +1,5 @@
-import SignLogCapRetain2752
+import SignLogCapMachine2752
+import SignLogCapOwnerHeap2752
 import SignLogCapTopEnter2752
 import SignLogIndexedBoot2752
 import SignLogTargetMatch2752
@@ -11,7 +12,6 @@ open Alias29.Shortage (Ans)
 open Alias29.U2752.Signer.Scan
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.CountScreen (newCT)
-open Uniform2752.GiveUp.LogRows (oracleAt)
 open Attached (Layer)
 open Attached.Route (Request)
 open Attached.Route.LowerCall (parent)
@@ -19,7 +19,6 @@ open LogCap (extra boot_front boot_before_scan bootRun)
 open Offers (OrderedAfter)
 open scoped Classical
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
 
@@ -80,8 +79,5 @@ theorem row_prepared {c : Fin (newCT (parent l).idx)} {f : ι → Ans} {xs : Lis
   obtain ⟨tree,ready⟩ := launch_ready paths good
   exact row_prepared_of_ready ready target order
 
-#print axioms row_prepared_of_ready
-#print axioms launch_ready
-#print axioms row_prepared
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages

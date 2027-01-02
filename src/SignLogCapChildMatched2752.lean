@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Lower (children)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxHeartbeats 1400000
 
 variable {s t u : MachineState} {x y : RowLabel} {a : BitVec 256} {n m : Nat}

@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count count_le addr addr_nat base)
 open Uniform2752.JoinLabel (Fits divisor)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -52,7 +51,4 @@ theorem free_table (hi : j < count l) (lt : n < capacity l j)
   · rw [start]; exact low.2.2
   · rw [start,slot,record_num hi lt.le]
 
-#print axioms frame_low
-#print axioms parent_fit
-#print axioms free_table
 end Alias29.U2752.LogHeap.Meter

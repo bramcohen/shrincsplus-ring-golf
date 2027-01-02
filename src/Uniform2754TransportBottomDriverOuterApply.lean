@@ -1,4 +1,5 @@
-import Uniform2754TransportBottomDriverOuterModel
+import Uniform2754TransportBottomDriverOuterPack
+import Uniform2754TransportBottomDriverMiddleFee
 namespace Uniform2754.Compiler.Tape
 open ShrincsGolf OracleComp OracleSpec
 open _root_.Alias29.Contest
@@ -29,6 +30,35 @@ open scoped ENNReal
 namespace Outer
 open Channel
 
+section
+abbrev InputAt (E : Type) := E × Starts × DigTab
+variable {E : Type} [Fintype E] (ξ : Law E) (x : E → Scene) (Q : ℕ)
+def draws : Law (InputAt E) := inputs ξ (fun e => (x e).supply) (fun e r H => (e,r,H))
+def publicDriver (z : Coin E Q) := (x z.1.1).driver (Q-2) z.1.2 z.2
+def sampled (y : InputAt E) := (x y.1).useAt (Q-2) y.2.1 y.2.2
+def detected (y : InputAt E) (T : Table) (t : Tape (Q-2)) := (x y.1).hit (Q-2) T y.2.1 y.2.2 t
+structure PhysicalData (x : E → Scene) (Q : ℕ) (y : InputAt E) where
+  sk : SecretKey
+  oracle : Table → Hash
+  reward : Table → ℚ
+  fee : Table → Tape (Q-2) → ℚ
+  remaining : (sampled x Q y).Remaining Q sk oracle reward
+    ((sampled x Q y).residual Q (detected x Q y) fee)
+variable (a : ∀ y, PhysicalData x Q y)
+def tablesOf (y : InputAt E) : Model Q where
+  cfg := sampled x Q y
+  sk := (a y).sk
+  oracle := (a y).oracle
+  reward := (a y).reward
+  rest := (sampled x Q y).residual Q (detected x Q y) (a y).fee
+  remaining := (a y).remaining
+  mass := Fintype.card Table
+  covers := card_le_univ _
+theorem exact_fee : otherPart (tablesOf x Q a) (detected x Q) = fun y => (a y).fee := by
+  funext y T t
+  exact (sampled x Q y).residual_exact Q (detected x Q y) (a y).fee T t
+end
+
 variable {E : Type} [Fintype E] (ξ : Law E) (x : E → Scene) (Q : ℕ)
     (a : ∀ y, PhysicalData x Q y)
 def residualMean := meanOf (draws ξ x) (tablesOf x Q a) (fun y => (a y).fee)
@@ -58,8 +88,6 @@ theorem groupsOf {L : ℕ} (perm : permitted (Q-2) L) (w : Row)
     · exact fun t => ((x e).hit_iff (Q-2) T L w perm r H t).mp
   · rw [exact_fee]
     exact paid
-#print axioms groupsOf
-
 end Outer
 end
 end Uniform2754.Compiler.Tape

@@ -5,11 +5,10 @@ import WordMem
 used by the HT3 traversal. The parent and child pointers name heap
 indices, and the tip pointer names a leaf in path order. -/
 namespace Alias29.U2752.HT3.Frames
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open WordMem
-set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 900000
 

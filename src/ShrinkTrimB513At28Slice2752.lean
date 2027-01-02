@@ -9,32 +9,11 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-set_option profiler true in
-theorem r28h0 : Direct.cells ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 28 [0, 1, 2] = true := by
-  decide +kernel
-#print axioms r28h0
-theorem r28 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 28 3 = true :=
-  r28h0
-#print axioms r28
-
-set_option profiler true in
-theorem r29h0 : Direct.cells ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 29 [0, 1] = true := by
-  decide +kernel
-#print axioms r29h0
-theorem r29 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 29 2 = true :=
-  r29h0
-#print axioms r29
-
-set_option profiler true in
-theorem r30h0 : Direct.cells ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 30 [0] = true := by
-  decide +kernel
-#print axioms r30h0
-theorem r30 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 30 1 = true :=
-  r30h0
-#print axioms r30
-
-theorem r31 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 31 0 = true :=
-  rfl
-#print axioms r31
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) c
+theorem r28 : R 28 3 := ck 3 (Z 28)
+theorem r29 : R 29 2 := ck 2 (Z 29)
+theorem r30 : R 30 1 := ck 1 (Z 30)
+theorem r31 : R 31 0 := Z 31
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B513

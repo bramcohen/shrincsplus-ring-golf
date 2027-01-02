@@ -17,6 +17,5 @@ theorem foldK_4_0_12 :
     CK_4_9_4.foldl (stepK (Int.ofNat (2 ^ 144)) (Int.ofNat (2 ^ (16 * 144))) (Int.ofNat (2 ^ 2144)) (Int.ofNat (2 ^ (16 * 2144))) 4 0 0 8) ((encS 144 2144 (SK_4_0.getD 11 default))) =
     encS 144 2144 (SK_4_0.getD 12 default) := by
   decide +kernel
-#print axioms foldK_4_0_12
 
 end Uniform2754.ChainDetailed.Product.RankCert

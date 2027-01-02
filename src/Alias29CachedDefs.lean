@@ -49,6 +49,27 @@ theorem valid_of_quad : ∀ {t : Cache},
 theorem valid_of_halves : ∀ {t : Cache}, t.left.valid → t.right.valid → t.valid
   | .entry _ _, h, _ => h
   | .fork _ _ _, hl, hr => ⟨hl, hr⟩
+theorem valid_of_8 {t : Cache}
+    (h000 : t.left.left.left.validB = true) (h001 : t.left.left.right.validB = true)
+    (h010 : t.left.right.left.validB = true) (h011 : t.left.right.right.validB = true)
+    (h100 : t.right.left.left.validB = true) (h101 : t.right.left.right.validB = true)
+    (h110 : t.right.right.left.validB = true) (h111 : t.right.right.right.validB = true) :
+    t.valid :=
+  valid_of_halves (valid_of_quad h000 h001 h010 h011) (valid_of_quad h100 h101 h110 h111)
+
+theorem valid_of_16 {t : Cache}
+    (h0000 : t.left.left.left.left.validB = true) (h0001 : t.left.left.left.right.validB = true)
+    (h0010 : t.left.left.right.left.validB = true) (h0011 : t.left.left.right.right.validB = true)
+    (h0100 : t.left.right.left.left.validB = true) (h0101 : t.left.right.left.right.validB = true)
+    (h0110 : t.left.right.right.left.validB = true) (h0111 : t.left.right.right.right.validB = true)
+    (h1000 : t.right.left.left.left.validB = true) (h1001 : t.right.left.left.right.validB = true)
+    (h1010 : t.right.left.right.left.validB = true) (h1011 : t.right.left.right.right.validB = true)
+    (h1100 : t.right.right.left.left.validB = true) (h1101 : t.right.right.left.right.validB = true)
+    (h1110 : t.right.right.right.left.validB = true) (h1111 : t.right.right.right.right.validB = true) :
+    t.valid :=
+  valid_of_halves (valid_of_8 h0000 h0001 h0010 h0011 h0100 h0101 h0110 h0111)
+    (valid_of_8 h1000 h1001 h1010 h1011 h1100 h1101 h1110 h1111)
+
 #print axioms valid_of_halves
 
 end Cache

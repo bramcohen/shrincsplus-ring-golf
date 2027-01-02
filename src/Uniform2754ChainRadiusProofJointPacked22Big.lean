@@ -67,257 +67,118 @@ theorem quoteRow (far : Bool) (z h : ℕ) (hp : 0 < h)
   | 2 => rfl
   | _+3 => rfl
 
-theorem price0x2 (n : ℕ) : fee L B (costs false 2 n) = (132096+512*B) := by
-  have e : costs false 2 0 = ⟨132096,512,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 2 0) = _
-  rw [e]
-  simp [fee]
+private theorem mkP (far : Bool) (h a b : ℕ)
+    (e : costs far h 0 = ⟨a,b,0,0⟩ := by apply ticketEq; decide +kernel) (n : ℕ) :
+    fee L B (costs far h n) = a+b*B := by
+  change fee L B (costs far h 0) = _; rw [e]; simp [fee]
+
+private theorem mkV (far : Bool) (h prev : ℕ) {z p0 s0 : ℕ} {prevR : ℕ → ℕ → ℕ → ℕ}
+    (hp : ∀ n, fee L B (costs far h n) = p0) (hprev : Real L B far prev prevR)
+    (hs : ∀ b k g, ∑ i ∈ (shape far).bands h, fee L B (costs far i (g i)) = s0)
+    (hlo : (shape far).down h = prev := by decide +kernel)
+    (hpos : 0 < h := by decide) (hlt : prev < h := by decide)
+    (hz : ∀ k, opcode 22 0 h k = ((z >>> (2*(k-1)))%4) := fun _ => rfl) :
+    Real L B far h (WarmMini.row z h p0 s0 prevR) := by
+  refine realizeRow hpos (by rw [hlo]; exact hlt) (fun _ => rfl) hp (quoteRow far z h hpos hz) hs ?_
+  rw [hlo]; exact hprev
+
+theorem price0x2 := mkP L B false 2 132096 512
 
 theorem valid0x2 : Real L B false 2 (WarmMini.Pilot22.d0x2 B) := by
-  have lo : (shape false).down 2 = 0 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x2
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x2 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 2 = ({2} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_singleton]
-    simp only [price0x2 L B]
-  · rw [lo]
-    exact emptyRow L B false
+  unfold WarmMini.Pilot22.d0x2; exact mkV L B false 2 0 (price0x2 L B) (emptyRow L B false) fun _ _ _ => by
+    have h : (shape false).bands 2 = ({2} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_singleton]; simp only [price0x2 L B]
 
-theorem price0x6 (n : ℕ) : fee L B (costs false 6 n) = (66560+256*B) := by
-  have e : costs false 6 0 = ⟨66560,256,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 6 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x6 := mkP L B false 6 66560 256
 
 theorem valid0x6 : Real L B false 6 (WarmMini.Pilot22.d0x6 B) := by
-  have lo : (shape false).down 6 = 2 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x6
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x6 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 6 = ({2,6} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B]
-  · rw [lo]
-    exact valid0x2 L B
+  unfold WarmMini.Pilot22.d0x6; exact mkV L B false 6 2 (price0x6 L B) (valid0x2 L B) fun _ _ _ => by
+    have h : (shape false).bands 6 = ({2,6} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B]
 
-theorem price0x14 (n : ℕ) : fee L B (costs false 14 n) = (33792+128*B) := by
-  have e : costs false 14 0 = ⟨33792,128,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 14 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x14 := mkP L B false 14 33792 128
 
 theorem valid0x14 : Real L B false 14 (WarmMini.Pilot22.d0x14 B) := by
-  have lo : (shape false).down 14 = 6 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x14
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x14 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 14 = ({2,6,14} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B,price0x14 L B,add_assoc]
-  · rw [lo]
-    exact valid0x6 L B
+  unfold WarmMini.Pilot22.d0x14; exact mkV L B false 14 6 (price0x14 L B) (valid0x6 L B) fun _ _ _ => by
+    have h : (shape false).bands 14 = ({2,6,14} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B,price0x14 L B,add_assoc]
 
-theorem price0x30 (n : ℕ) : fee L B (costs false 30 n) = (17408+64*B) := by
-  have e : costs false 30 0 = ⟨17408,64,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 30 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x30 := mkP L B false 30 17408 64
 
 theorem valid0x30 : Real L B false 30 (WarmMini.Pilot22.d0x30 B) := by
-  have lo : (shape false).down 30 = 14 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x30
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x30 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 30 = ({2,6,14,30} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,add_assoc]
-  · rw [lo]
-    exact valid0x14 L B
+  unfold WarmMini.Pilot22.d0x30; exact mkV L B false 30 14 (price0x30 L B) (valid0x14 L B) fun _ _ _ => by
+    have h : (shape false).bands 30 = ({2,6,14,30} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,add_assoc]
 
-theorem price0x62 (n : ℕ) : fee L B (costs false 62 n) = (9216+32*B) := by
-  have e : costs false 62 0 = ⟨9216,32,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 62 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x62 := mkP L B false 62 9216 32
 
 theorem valid0x62 : Real L B false 62 (WarmMini.Pilot22.d0x62 B) := by
-  have lo : (shape false).down 62 = 30 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x62
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x62 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,add_assoc]
-  · rw [lo]
-    exact valid0x30 L B
+  unfold WarmMini.Pilot22.d0x62; exact mkV L B false 62 30 (price0x62 L B) (valid0x30 L B) fun _ _ _ => by
+    have h : (shape false).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,add_assoc]
 
-theorem price0x126 (n : ℕ) : fee L B (costs false 126 n) = (5120+16*B) := by
-  have e : costs false 126 0 = ⟨5120,16,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 126 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x126 := mkP L B false 126 5120 16
 
 theorem valid0x126 : Real L B false 126 (WarmMini.Pilot22.d0x126 B) := by
-  have lo : (shape false).down 126 = 62 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x126
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x126 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,price0x126 L B,add_assoc]
-  · rw [lo]
-    exact valid0x62 L B
+  unfold WarmMini.Pilot22.d0x126; exact mkV L B false 126 62 (price0x126 L B) (valid0x62 L B) fun _ _ _ => by
+    have h : (shape false).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,price0x126 L B,add_assoc]
 
-theorem price0x254 (n : ℕ) : fee L B (costs false 254 n) = (3072+8*B) := by
-  have e : costs false 254 0 = ⟨3072,8,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs false 254 0) = _
-  rw [e]
-  simp [fee]
+theorem price0x254 := mkP L B false 254 3072 8
 
 theorem valid0x254 : Real L B false 254 (WarmMini.Pilot22.d0x254 B) := by
-  have lo : (shape false).down 254 = 126 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d0x254
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price0x254 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape false).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,price0x126 L B,price0x254 L B,add_assoc]
-  · rw [lo]
-    exact valid0x126 L B
+  unfold WarmMini.Pilot22.d0x254; exact mkV L B false 254 126 (price0x254 L B) (valid0x126 L B) fun _ _ _ => by
+    have h : (shape false).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price0x2 L B,price0x6 L B,price0x14 L B,price0x30 L B,price0x62 L B,price0x126 L B,price0x254 L B,add_assoc]
 
-theorem price1x2 (n : ℕ) : fee L B (costs true 2 n) = (66560+384*B) := by
-  have e : costs true 2 0 = ⟨66560,384,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 2 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x2 := mkP L B true 2 66560 384
 
 theorem valid1x2 : Real L B true 2 (WarmMini.Pilot22.d1x2 B) := by
-  have lo : (shape true).down 2 = 0 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x2
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x2 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 2 = ({2} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_singleton]
-    simp only [price1x2 L B]
-  · rw [lo]
-    exact emptyRow L B true
+  unfold WarmMini.Pilot22.d1x2; exact mkV L B true 2 0 (price1x2 L B) (emptyRow L B true) fun _ _ _ => by
+    have h : (shape true).bands 2 = ({2} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_singleton]; simp only [price1x2 L B]
 
-theorem price1x6 (n : ℕ) : fee L B (costs true 6 n) = (33792+192*B) := by
-  have e : costs true 6 0 = ⟨33792,192,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 6 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x6 := mkP L B true 6 33792 192
 
 theorem valid1x6 : Real L B true 6 (WarmMini.Pilot22.d1x6 B) := by
-  have lo : (shape true).down 6 = 2 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x6
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x6 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 6 = ({2,6} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B]
-  · rw [lo]
-    exact valid1x2 L B
+  unfold WarmMini.Pilot22.d1x6; exact mkV L B true 6 2 (price1x6 L B) (valid1x2 L B) fun _ _ _ => by
+    have h : (shape true).bands 6 = ({2,6} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B]
 
-theorem price1x14 (n : ℕ) : fee L B (costs true 14 n) = (17408+96*B) := by
-  have e : costs true 14 0 = ⟨17408,96,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 14 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x14 := mkP L B true 14 17408 96
 
 theorem valid1x14 : Real L B true 14 (WarmMini.Pilot22.d1x14 B) := by
-  have lo : (shape true).down 14 = 6 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x14
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x14 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 14 = ({2,6,14} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B,price1x14 L B,add_assoc]
-  · rw [lo]
-    exact valid1x6 L B
+  unfold WarmMini.Pilot22.d1x14; exact mkV L B true 14 6 (price1x14 L B) (valid1x6 L B) fun _ _ _ => by
+    have h : (shape true).bands 14 = ({2,6,14} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B,price1x14 L B,add_assoc]
 
-theorem price1x30 (n : ℕ) : fee L B (costs true 30 n) = (9216+48*B) := by
-  have e : costs true 30 0 = ⟨9216,48,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 30 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x30 := mkP L B true 30 9216 48
 
 theorem valid1x30 : Real L B true 30 (WarmMini.Pilot22.d1x30 B) := by
-  have lo : (shape true).down 30 = 14 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x30
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x30 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 30 = ({2,6,14,30} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,add_assoc]
-  · rw [lo]
-    exact valid1x14 L B
+  unfold WarmMini.Pilot22.d1x30; exact mkV L B true 30 14 (price1x30 L B) (valid1x14 L B) fun _ _ _ => by
+    have h : (shape true).bands 30 = ({2,6,14,30} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,add_assoc]
 
-theorem price1x62 (n : ℕ) : fee L B (costs true 62 n) = (5120+24*B) := by
-  have e : costs true 62 0 = ⟨5120,24,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 62 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x62 := mkP L B true 62 5120 24
 
 theorem valid1x62 : Real L B true 62 (WarmMini.Pilot22.d1x62 B) := by
-  have lo : (shape true).down 62 = 30 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x62
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x62 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,add_assoc]
-  · rw [lo]
-    exact valid1x30 L B
+  unfold WarmMini.Pilot22.d1x62; exact mkV L B true 62 30 (price1x62 L B) (valid1x30 L B) fun _ _ _ => by
+    have h : (shape true).bands 62 = ({2,6,14,30,62} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,add_assoc]
 
-theorem price1x126 (n : ℕ) : fee L B (costs true 126 n) = (3072+12*B) := by
-  have e : costs true 126 0 = ⟨3072,12,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 126 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x126 := mkP L B true 126 3072 12
 
 theorem valid1x126 : Real L B true 126 (WarmMini.Pilot22.d1x126 B) := by
-  have lo : (shape true).down 126 = 62 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x126
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x126 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,price1x126 L B,add_assoc]
-  · rw [lo]
-    exact valid1x62 L B
+  unfold WarmMini.Pilot22.d1x126; exact mkV L B true 126 62 (price1x126 L B) (valid1x62 L B) fun _ _ _ => by
+    have h : (shape true).bands 126 = ({2,6,14,30,62,126} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,price1x126 L B,add_assoc]
 
-theorem price1x254 (n : ℕ) : fee L B (costs true 254 n) = (1024+2*B) := by
-  have e : costs true 254 0 = ⟨1024,2,0,0⟩ := by apply ticketEq; decide +kernel
-  change fee L B (costs true 254 0) = _
-  rw [e]
-  simp [fee]
+theorem price1x254 := mkP L B true 254 1024 2
 
 theorem valid1x254 : Real L B true 254 (WarmMini.Pilot22.d1x254 B) := by
-  have lo : (shape true).down 254 = 126 := by decide +kernel
-  unfold Real WarmMini.Pilot22.d1x254
-  refine realizeRow (by decide) (by rw [lo];decide) (fun _ => rfl)
-    (price1x254 L B) (quoteRow _ _ _ (by decide) (fun _ => rfl)) ?_ ?_
-  · intro b k g
-    have bands : (shape true).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by decide +kernel
-    rw [bands,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]
-    simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,price1x126 L B,price1x254 L B,add_assoc]
-  · rw [lo]
-    exact valid1x126 L B
+  unfold WarmMini.Pilot22.d1x254; exact mkV L B true 254 126 (price1x254 L B) (valid1x126 L B) fun _ _ _ => by
+    have h : (shape true).bands 254 = ({2,6,14,30,62,126,254} : Finset ℕ) := by decide +kernel
+    rw [h,Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_insert (by decide),Finset.sum_singleton]; simp only [price1x2 L B,price1x6 L B,price1x14 L B,price1x30 L B,price1x62 L B,price1x126 L B,price1x254 L B,add_assoc]
 
 theorem endPrice (L B : ℕ) (n : ℕ) :
     fee L B (advanceCost 22 true (anchor 0) n) = 1024 + 2 * B := by

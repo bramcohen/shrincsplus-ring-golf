@@ -4,14 +4,13 @@ import SignLogOwnerRow2752
 /-! Follow the packed pointers without using label uniqueness or a
 successful schedule. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan
 open OwnerPath (chosen top)
 open PathWire (owner observed ownerStart Header Linked MenuLinks)
 open Stores.OwnerOffer (Pair Entry regs)
 open Stores.OwnerOffer.Callback (Done Back)
 open SignerLog.Scan.TargetStages.Issue.Opening (SelectedReturn)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -66,6 +65,4 @@ theorem Stored.selected (h : Stored s k P) (header : Header s)
     OwnerFinish.ready done (OwnerFinish.selected done hit good).2
       (tip.opening header linked pair).1⟩
 
-#print axioms Stored.pointers
-#print axioms Stored.selected
 end Alias29.U2752.LogCap.OwnerWalk

@@ -9,72 +9,11 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-set_option profiler true in
-theorem r20h0 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 20 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r20h0
-set_option profiler true in
-theorem r20h4 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 20 [4, 5, 6, 7] = true := by
-  decide +kernel
-#print axioms r20h4
-set_option profiler true in
-theorem r20h8 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 20 [8, 9, 10, 11] = true := by
-  decide +kernel
-#print axioms r20h8
-set_option profiler true in
-theorem r20h12 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 20 [12] = true := by
-  decide +kernel
-#print axioms r20h12
-theorem r20 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 20 13 = true :=
-  Direct.cells_append (Direct.cells_append (Direct.cells_append (r20h0) r20h4) r20h8) r20h12
-#print axioms r20
-
-set_option profiler true in
-theorem r21h0 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 21 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r21h0
-set_option profiler true in
-theorem r21h4 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 21 [4, 5, 6, 7] = true := by
-  decide +kernel
-#print axioms r21h4
-set_option profiler true in
-theorem r21h8 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 21 [8, 9, 10, 11] = true := by
-  decide +kernel
-#print axioms r21h8
-theorem r21 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 21 12 = true :=
-  Direct.cells_append (Direct.cells_append (r21h0) r21h4) r21h8
-#print axioms r21
-
-set_option profiler true in
-theorem r22h0 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 22 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r22h0
-set_option profiler true in
-theorem r22h4 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 22 [4, 5, 6, 7] = true := by
-  decide +kernel
-#print axioms r22h4
-set_option profiler true in
-theorem r22h8 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 22 [8, 9, 10] = true := by
-  decide +kernel
-#print axioms r22h8
-theorem r22 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 22 11 = true :=
-  Direct.cells_append (Direct.cells_append (r22h0) r22h4) r22h8
-#print axioms r22
-
-set_option profiler true in
-theorem r23h0 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 23 [0, 1, 2, 3] = true := by
-  decide +kernel
-#print axioms r23h0
-set_option profiler true in
-theorem r23h4 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 23 [4, 5, 6, 7] = true := by
-  decide +kernel
-#print axioms r23h4
-set_option profiler true in
-theorem r23h8 : Direct.cells ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 23 [8, 9] = true := by
-  decide +kernel
-#print axioms r23h8
-theorem r23 : Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) 23 10 = true :=
-  Direct.cells_append (Direct.cells_append (r23h0) r23h4) r23h8
-#print axioms r23
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree502At0N406.answer (Cap.lookup 3 34 Early34.grid (0, 2)) c
+theorem r20 : R 20 13 := ck 1 (ck 4 (c8 (Z 20)))
+theorem r21 : R 21 12 := ck 4 (c8 (Z 21))
+theorem r22 : R 22 11 := ck 3 (c8 (Z 22))
+theorem r23 : R 23 10 := ck 2 (c8 (Z 23))
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B502

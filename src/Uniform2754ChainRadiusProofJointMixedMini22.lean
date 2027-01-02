@@ -32,5 +32,4 @@ def price (s p D y γ : Nat) :=
 def sample := eval% price 3 1 2 1 1
 theorem sample_ok : validate 3 1 2 1 1 sample := by unfold validate;decide +kernel
 #print axioms sample_ok
-#eval sample
 end RadiusMini.Mixed

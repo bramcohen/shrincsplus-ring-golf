@@ -20,37 +20,22 @@ set_option maxHeartbeats 20000000
 set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
-theorem gSub_eq_16 : gSub_16 = NatBank.build (guardFeeLeaf 20) 7 16 32 := by decide +kernel
-theorem gSub_eq_17 : gSub_17 = NatBank.build (guardFeeLeaf 20) 7 17 32 := by decide +kernel
-theorem gSub_eq_18 : gSub_18 = NatBank.build (guardFeeLeaf 20) 7 18 32 := by decide +kernel
-theorem gSub_eq_19 : gSub_19 = NatBank.build (guardFeeLeaf 20) 7 19 32 := by decide +kernel
-theorem gSub_eq_20 : gSub_20 = NatBank.build (guardFeeLeaf 20) 7 20 32 := by decide +kernel
-theorem gSub_eq_21 : gSub_21 = NatBank.build (guardFeeLeaf 20) 7 21 32 := by decide +kernel
-theorem gSub_eq_22 : gSub_22 = NatBank.build (guardFeeLeaf 20) 7 22 32 := by decide +kernel
-theorem gSub_eq_23 : gSub_23 = NatBank.build (guardFeeLeaf 20) 7 23 32 := by decide +kernel
-theorem gSub_eq_24 : gSub_24 = NatBank.build (guardFeeLeaf 20) 7 24 32 := by decide +kernel
-theorem gSub_eq_25 : gSub_25 = NatBank.build (guardFeeLeaf 20) 7 25 32 := by decide +kernel
-theorem gSub_eq_26 : gSub_26 = NatBank.build (guardFeeLeaf 20) 7 26 32 := by decide +kernel
-theorem gSub_eq_27 : gSub_27 = NatBank.build (guardFeeLeaf 20) 7 27 32 := by decide +kernel
-theorem gSub_eq_28 : gSub_28 = NatBank.build (guardFeeLeaf 20) 7 28 32 := by decide +kernel
-theorem gSub_eq_29 : gSub_29 = NatBank.build (guardFeeLeaf 20) 7 29 32 := by decide +kernel
-theorem gSub_eq_30 : gSub_30 = NatBank.build (guardFeeLeaf 20) 7 30 32 := by decide +kernel
-theorem gSub_eq_31 : gSub_31 = NatBank.build (guardFeeLeaf 20) 7 31 32 := by decide +kernel
+private abbrev G (b : NatBank) (i : ℕ) := b = NatBank.build (guardFeeLeaf 20) 7 i 32
+theorem gSub_eq_16 : G gSub_16 16 := by decide +kernel
+theorem gSub_eq_17 : G gSub_17 17 := by decide +kernel
+theorem gSub_eq_18 : G gSub_18 18 := by decide +kernel
+theorem gSub_eq_19 : G gSub_19 19 := by decide +kernel
+theorem gSub_eq_20 : G gSub_20 20 := by decide +kernel
+theorem gSub_eq_21 : G gSub_21 21 := by decide +kernel
+theorem gSub_eq_22 : G gSub_22 22 := by decide +kernel
+theorem gSub_eq_23 : G gSub_23 23 := by decide +kernel
+theorem gSub_eq_24 : G gSub_24 24 := by decide +kernel
+theorem gSub_eq_25 : G gSub_25 25 := by decide +kernel
+theorem gSub_eq_26 : G gSub_26 26 := by decide +kernel
+theorem gSub_eq_27 : G gSub_27 27 := by decide +kernel
+theorem gSub_eq_28 : G gSub_28 28 := by decide +kernel
+theorem gSub_eq_29 : G gSub_29 29 := by decide +kernel
+theorem gSub_eq_30 : G gSub_30 30 := by decide +kernel
+theorem gSub_eq_31 : G gSub_31 31 := by decide +kernel
 
-#print axioms gSub_eq_16
-#print axioms gSub_eq_17
-#print axioms gSub_eq_18
-#print axioms gSub_eq_19
-#print axioms gSub_eq_20
-#print axioms gSub_eq_21
-#print axioms gSub_eq_22
-#print axioms gSub_eq_23
-#print axioms gSub_eq_24
-#print axioms gSub_eq_25
-#print axioms gSub_eq_26
-#print axioms gSub_eq_27
-#print axioms gSub_eq_28
-#print axioms gSub_eq_29
-#print axioms gSub_eq_30
-#print axioms gSub_eq_31
 end Uniform2754.ChainDetailed.Product.GBankQ20

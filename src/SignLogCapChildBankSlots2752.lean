@@ -5,11 +5,10 @@ namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Signer.Scan.Stores.OwnerOffer (Tree Entry)
+open Signer.Scan.Stores.OwnerOffer (Tree)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
 variable {s t u w entry : MachineState} {P Q : Word → Prop} {l : Tree} {p : Place}

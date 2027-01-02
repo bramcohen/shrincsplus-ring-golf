@@ -120,21 +120,6 @@ theorem scalarRootBound_9_16 :
 
 end
 
-#print axioms seed_ok_9_16
-#print axioms blk0_ok_9_16
-#print axioms blk1_ok_9_16
-#print axioms blk2_ok_9_16
-#print axioms blk3_ok_9_16
-#print axioms blk4_ok_9_16
-#print axioms blk5_ok_9_16
-#print axioms blk6_ok_9_16
-#print axioms blk7_ok_9_16
-#print axioms blk8_ok_9_16
-#print axioms blk9_ok_9_16
-#print axioms blk10_ok_9_16
-#print axioms blk_all_ok_9_16
-#print axioms root_ok_9_16
-#print axioms rad_ok_9_16
 #print axioms cellScalar_ok_9_16
 #print axioms fullRadius_9_16
 #print axioms scalarRootBound_9_16

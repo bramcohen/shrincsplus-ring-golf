@@ -25,10 +25,11 @@ set_option exponentiation.threshold 100000
 
 
 
-private theorem cR_3_96 : PairBank.navEqRange cBank_3 7 cE_3 96 8 = true := by decide +kernel
-private theorem cR_3_104 : PairBank.navEqRange cBank_3 7 cE_3 104 8 = true := by decide +kernel
-private theorem cR_3_112 : PairBank.navEqRange cBank_3 7 cE_3 112 8 = true := by decide +kernel
-private theorem cR_3_120 : PairBank.navEqRange cBank_3 7 cE_3 120 8 = true := by decide +kernel
+private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 7 cE_3 i 8 = true
+private theorem cR_3_96 : N0 96 := by decide +kernel
+private theorem cR_3_104 : N0 104 := by decide +kernel
+private theorem cR_3_112 : N0 112 := by decide +kernel
+private theorem cR_3_120 : N0 120 := by decide +kernel
 private theorem cRange_3_96 : PairBank.navEqRange cBank_3 7 cE_3 96 32 = true :=
   PairBank.navEqRange_join4 96 8 cR_3_96 cR_3_104 cR_3_112 cR_3_120
 
@@ -53,27 +54,26 @@ private abbrev sLeaf_3 : ℕ → ℕ × ℕ :=
 
 private abbrev sE_3 (i : ℕ) : PairBank := PairBank.build sLeaf_3 6 i 32
 
-private theorem sR_3_0 : PairBank.navEqRange bank3_10_16 5 sE_3 0 8 = true := by decide +kernel
-private theorem sR_3_8 : PairBank.navEqRange bank3_10_16 5 sE_3 8 8 = true := by decide +kernel
-private theorem sR_3_16 : PairBank.navEqRange bank3_10_16 5 sE_3 16 8 = true := by decide +kernel
-private theorem sR_3_24 : PairBank.navEqRange bank3_10_16 5 sE_3 24 8 = true := by decide +kernel
+private abbrev N1 (i : ℕ) := PairBank.navEqRange bank3_10_16 5 sE_3 i 8 = true
+private theorem sR_3_0 : N1 0 := by decide +kernel
+private theorem sR_3_8 : N1 8 := by decide +kernel
+private theorem sR_3_16 : N1 16 := by decide +kernel
+private theorem sR_3_24 : N1 24 := by decide +kernel
 
 private theorem bank3_eq_checked :
     bank3_10_16 = PairBank.build sLeaf_3 (stateBankDepth 9) 0 1 :=
   PairBank.eq_build_of_navEqRange sLeaf_3 6 5 32 bank3_10_16 rfl (by decide +kernel)
     (PairBank.navEqRange_join4 0 8 sR_3_0 sR_3_8 sR_3_16 sR_3_24)
 
+private def pW0 := (checkedStepBank_wf_and_step (by decide : 3 < 11) rfl checkRankInv9_ok
+    wf_ok_4 cBank_3_eq cMeta_ok_3 bank3_noSentinel10 bank3_eq_checked)
 theorem wf_ok_3 :
     checkRange 0 2002 (checkWellFormedAt 10 stateBankCell 3 bank3_10_16) = true :=
-  (checkedStepBank_wf_and_step (by decide : 3 < 11) rfl checkRankInv9_ok
-    wf_ok_4 cBank_3_eq cMeta_ok_3 bank3_noSentinel10 bank3_eq_checked).1
+  pW0.1
 
 theorem step_block_3 :
     checkRange 0 2002 (checkStepAt 10 16 9 rad10_16 quota10_16
       stateBankCell sharedEBank panelOnes panelMask 3 bank3_10_16 bank4_10_16) = true :=
-  (checkedStepBank_wf_and_step (by decide : 3 < 11) rfl checkRankInv9_ok
-    wf_ok_4 cBank_3_eq cMeta_ok_3 bank3_noSentinel10 bank3_eq_checked).2
+  pW0.2
 
-#print axioms wf_ok_3
-#print axioms step_block_3
 end Uniform2754.ChainDetailed.Product.Cell10_16

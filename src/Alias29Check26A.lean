@@ -18,5 +18,4 @@ def z0 := fetch data 0
 theorem w0 : Tree.test b0 z0 = true := by decide +kernel
 def v0 := Tree.read b0 z0
 theorem V0 : v0 = uniform 16 26 0 := cached _ _ _ w0 B0
-#print axioms V0
 end Alias29.Integer.Alias29Check26

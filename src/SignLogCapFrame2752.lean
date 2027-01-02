@@ -5,10 +5,9 @@ import SignMenuRouteFrame
 
 /-! See docs/reduction/SignLogCapFrame2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 variable {s t u w : MachineState} {p : Place}
@@ -64,6 +63,4 @@ theorem route_retry (stack : t.getReg .x2 = 0x18d0)
     rcases regs with rfl|rfl|rfl|rfl|rfl|rfl <;>
       unfold Attached.Route.Counter Attached.Route.Fields <;> decide
 
-#print axioms packed_pos
-#print axioms route_retry
 end Alias29.U2752.SignerLog.Scan

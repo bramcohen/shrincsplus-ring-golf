@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import KeygenImageChecks
 import SignImage2752
 
@@ -36,111 +37,111 @@ def part (i n : Nat) := (code.drop i).take n
 abbrev rootTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x4) (.reg .x6) (.c 0x1018#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem rootTest : (symRun {} (part 0 1) 0x1000 1) = some rootTest.res := by rfl
-abbrev roomTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.reg .x4))
-  let e1 : E := (.un (.ld .wu 4) e0)
-  let e2 : E := (.bin .add (.reg .x4) (.c 8#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.un (.ld .wu 0) e3)
-  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [], [.valid ⟨(some (.reg .x4)), 8#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.ite .geu e1 e4 (.c 0x1278#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev roomTest.res : Result :=
+  let e0 := (.ld (eR .x4))
+  let e1 := (.un (.ld .wu 4) e0)
+  let e2 := (bA (eR .x4) (eC 8))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 0) e3)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [], [.valid (mA .x4 8) 4, .align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (.ite .geu e1 e4 (eC 0x1278) (eC 0x100c)), .branch, 3, 3⟩
 theorem roomTest : (symRun {} (part 1 3) 0x1000 3) = some roomTest.res := by rfl
-abbrev tipTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x4) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 0) e1)
-  ⟨⟨{ RegFile.init with r8 := e2 }, [], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.ite .eq e2 (.c 0#64) (.c 0x10f4#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev tipTest.res : Result :=
+  let e0 := (bA (eR .x4) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  ⟨⟨{ RegFile.init with r8 := e2 }, [], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .eq e2 (eC 0) (eC 0x10f4) (eC 0x1008)), .branch, 2, 2⟩
 theorem tipTest : (symRun {} (part 4 2) 0x1000 2) = some tipTest.res := by rfl
-abbrev children.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x4) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 0) e1)
-  let e3 : E := (.bin .add (.reg .x4) (.c 24#64))
-  let e4 : E := (.ld e3)
-  let e5 : E := (.un (.ld .wu 0) e4)
-  let e6 : E := (.bin .and e5 (.c 1#64))
-  let e7 : E := (.bin .sll e6 (.c 6#64))
-  let e8 : E := (.bin .xor e7 (.c 64#64))
-  let e9 : E := (.un (.ld .wu 4) e4)
-  ⟨⟨{ RegFile.init with r8 := (.bin .add e2 e8), r9 := (.bin .add e2 e7), r13 := e5, r14 := e6, r15 := e8, r16 := e9 }, [], [.valid ⟨(some (.reg .x4)), 28#64⟩ 4, .valid ⟨(some (.reg .x4)), 16#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 24#64⟩ 4]⟩, (.ite .ne e9 (.c 0#64) (.c 0x1048#64) (.c 0x1024#64)), .branch, 9, 9⟩
+abbrev children.res : Result :=
+  let e0 := (bA (eR .x4) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  let e3 := (bA (eR .x4) (eC 24))
+  let e4 := (.ld e3)
+  let e5 := (.un (.ld .wu 0) e4)
+  let e6 := (bN e5 (eC 1))
+  let e7 := (bL e6 (eC 6))
+  let e8 := (bX e7 (eC 64))
+  let e9 := (.un (.ld .wu 4) e4)
+  ⟨⟨{ RegFile.init with r8 := (bA e2 e8), r9 := (bA e2 e7), r13 := e5, r14 := e6, r15 := e8, r16 := e9 }, [], [.valid (mA .x4 28) 4, .valid (mA .x4 16) 4, .align8 (eR .x4), .valid (mA .x4 24) 4]⟩, (.ite .ne e9 (eC 0) (eC 0x1048) (eC 0x1024)), .branch, 9, 9⟩
 theorem children : (symRun {} (part 6 9) 0x1000 9) = some children.res := by rfl
 abbrev batchTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x7) (.c 0#64) (.c 0x10a0#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem batchTest : (symRun {} (part 15 1) 0x1000 1) = some batchTest.res := by rfl
-abbrev descend.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r4 := (.reg .x9) }, [], []⟩, (.c 0xfc0#64), .jump, 2, 2⟩
+abbrev descend.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x9) }, [], []⟩, (eC 0xfc0), .jump, 2, 2⟩
 theorem descend : (symRun {} (part 16 2) 0x1000 2) = some descend.res := by rfl
-abbrev parent.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x4) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 4) e1)
-  let e3 : E := (.bin .xor (.reg .x4) (.c 64#64))
-  let e4 : E := (.bin .add e2 (.c 24#64))
-  let e5 : E := (.ld e4)
-  let e6 : E := (.un (.ld .wu 0) e5)
-  ⟨⟨{ RegFile.init with r4 := e2, r8 := e3, r9 := (.reg .x4), r13 := e6, r14 := (.bin .and e6 (.c 1#64)), r16 := (.un (.ld .wu 0) (.ld e3)) }, [], [.align8 e3, .valid ⟨(some e3), 0#64⟩ 4, .align8 e2, .valid ⟨(some e2), 24#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 20#64⟩ 4]⟩, (.c 0x1018#64), .fuel, 6, 6⟩
+abbrev parent.res : Result :=
+  let e0 := (bA (eR .x4) (eC 16))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 4) e1)
+  let e3 := (bX (eR .x4) (eC 64))
+  let e4 := (bA e2 (eC 24))
+  let e5 := (.ld e4)
+  let e6 := (.un (.ld .wu 0) e5)
+  ⟨⟨{ RegFile.init with r4 := e2, r8 := e3, r9 := (eR .x4), r13 := e6, r14 := (bN e6 (eC 1)), r16 := (.un (.ld .wu 0) (.ld e3)) }, [], [.align8 e3, .valid ⟨(some e3), 0#64⟩ 4, .align8 e2, .valid ⟨(some e2), 24#64⟩ 4, .align8 (eR .x4), .valid (mA .x4 20) 4]⟩, (eC 0x1018), .fuel, 6, 6⟩
 theorem parent : (symRun {} (part 18 6) 0x1000 6) = some parent.res := by rfl
-abbrev starts.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x13) (.c 1#64))
-  let e1 : E := (.bin .sll e0 (.c 5#64))
-  let e2 : E := (.bin .sll (.reg .x14) (.c 5#64))
-  ⟨⟨{ RegFile.init with r20 := (.bin .add (.un (.ld .wu 0) (.ld (.reg .x9))) e1), r21 := e2, r22 := (.bin .add (.bin .add (.un (.ld .wu 0) (.ld (.reg .x8))) e1) e2) }, [], [.align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 4, .align8 (.reg .x9), .valid ⟨(some (.reg .x9)), 0#64⟩ 4]⟩, (.ite .eq (.reg .x7) (.c 0#64) (.c 0x1038#64) (.c 0x1024#64)), .branch, 9, 9⟩
+abbrev starts.res : Result :=
+  let e0 := (bR (eR .x13) (eC 1))
+  let e1 := (bL e0 (eC 5))
+  let e2 := (bL (eR .x14) (eC 5))
+  ⟨⟨{ RegFile.init with r20 := (bA (.un (.ld .wu 0) (.ld (eR .x9))) e1), r21 := e2, r22 := (bA (bA (.un (.ld .wu 0) (.ld (eR .x8))) e1) e2) }, [], [.align8 (eR .x8), .valid (mA .x8 0) 4, .align8 (eR .x9), .valid (mA .x9 0) 4]⟩, (.ite .eq (eR .x7) (eC 0) (eC 0x1038) (eC 0x1024)), .branch, 9, 9⟩
 theorem starts : (symRun {} (part 24 9) 0x1000 9) = some starts.res := by rfl
-abbrev checkDraw.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x9) (.c 40#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 4) e1)
-  ⟨⟨{ RegFile.init with r21 := e2 }, [], [.align8 (.reg .x9), .valid ⟨(some (.reg .x9)), 44#64⟩ 4]⟩, (.ite .geu (.reg .x20) e2 (.c 0x1048#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev checkDraw.res : Result :=
+  let e0 := (bA (eR .x9) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 4) e1)
+  ⟨⟨{ RegFile.init with r21 := e2 }, [], [.align8 (eR .x9), .valid (mA .x9 44) 4]⟩, (.ite .geu (eR .x20) e2 (eC 0x1048) (eC 0x1008)), .branch, 2, 2⟩
 theorem checkDraw : (symRun {} (part 33 2) 0x1000 2) = some checkDraw.res := by rfl
-abbrev checkEnd.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 40#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 4) e1)
-  ⟨⟨{ RegFile.init with r21 := e2 }, [], [.align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 44#64⟩ 4]⟩, (.ite .ltu (.reg .x22) e2 (.c 0x100c#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev checkEnd.res : Result :=
+  let e0 := (bA (eR .x8) (eC 40))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 4) e1)
+  ⟨⟨{ RegFile.init with r21 := e2 }, [], [.align8 (eR .x8), .valid (mA .x8 44) 4]⟩, (.ite .ltu (eR .x22) e2 (eC 0x100c) (eC 0x1008)), .branch, 2, 2⟩
 theorem checkEnd : (symRun {} (part 35 2) 0x1000 2) = some checkEnd.res := by rfl
-abbrev clip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r22 := (.reg .x21) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+abbrev clip.res : Result :=
+  ⟨⟨{ RegFile.init with r22 := (eR .x21) }, [], []⟩, (eC 0x1004), .fuel, 1, 1⟩
 theorem clip : (symRun {} (part 37 1) 0x1000 1) = some clip.res := by rfl
-abbrev drawLabel.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r21 := (.un (.ld .wu 0) (.ld (.bin .add (.reg .x20) (.c 24#64)))) }, [], [.align8 (.reg .x20), .valid ⟨(some (.reg .x20)), 24#64⟩ 4]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+abbrev drawLabel.res : Result :=
+  ⟨⟨{ RegFile.init with r21 := (.un (.ld .wu 0) (.ld (bA (eR .x20) (eC 24)))) }, [], [.align8 (eR .x20), .valid (mA .x20 24) 4]⟩, (eC 0x1004), .fuel, 1, 1⟩
 theorem drawLabel : (symRun {} (part 38 1) 0x1000 1) = some drawLabel.res := by rfl
 abbrev exhausted.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .geu (.reg .x16) (.reg .x22) (.c 0x1030#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem exhausted : (symRun {} (part 39 1) 0x1000 1) = some exhausted.res := by rfl
-abbrev compareLabel.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x16) (.c 24#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.un (.ld .wu 0) e1)
-  ⟨⟨{ RegFile.init with r16 := (.bin .add (.reg .x16) (.c 32#64)), r23 := e2 }, [], [.align8 (.reg .x16), .valid ⟨(some (.reg .x16)), 24#64⟩ 4]⟩, (.ite .ne (.reg .x21) e2 (.c 0xffc#64) (.c 0x100c#64)), .branch, 3, 3⟩
+abbrev compareLabel.res : Result :=
+  let e0 := (bA (eR .x16) (eC 24))
+  let e1 := (.ld e0)
+  let e2 := (.un (.ld .wu 0) e1)
+  ⟨⟨{ RegFile.init with r16 := (bA (eR .x16) (eC 32)), r23 := e2 }, [], [.align8 (eR .x16), .valid (mA .x16 24) 4]⟩, (.ite .ne (eR .x21) e2 (eC 0xffc) (eC 0x100c)), .branch, 3, 3⟩
 theorem compareLabel : (symRun {} (part 40 3) 0x1000 3) = some compareLabel.res := by rfl
 abbrev putCursor.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [(⟨(some (.reg .x4)), 24#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x4) (.c 24#64))) (.reg .x16)))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 28#64⟩ 4]⟩, (.ite .ne (.reg .x14) (.c 0#64) (.c 0x1014#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem putCursor : (symRun {} (part 43 2) 0x1000 2) = some putCursor.res := by rfl
-abbrev leftDraw.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r17 := (.reg .x20), r18 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.c 0x10d8#64), .jump, 3, 3⟩
+abbrev leftDraw.res : Result :=
+  ⟨⟨{ RegFile.init with r17 := (eR .x20), r18 := (bA (eR .x16) (eC 0xffffffffffffffe0)) }, [], []⟩, (eC 0x10d8), .jump, 3, 3⟩
 theorem leftDraw : (symRun {} (part 45 3) 0x1000 3) = some leftDraw.res := by rfl
-abbrev rightDraw.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r17 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)), r18 := (.reg .x20) }, [], []⟩, (.c 0x10cc#64), .jump, 3, 3⟩
+abbrev rightDraw.res : Result :=
+  ⟨⟨{ RegFile.init with r17 := (bA (eR .x16) (eC 0xffffffffffffffe0)), r18 := (eR .x20) }, [], []⟩, (eC 0x10cc), .jump, 3, 3⟩
 theorem rightDraw : (symRun {} (part 48 3) 0x1000 3) = some rightDraw.res := by rfl
-abbrev increment.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x13) (.c 1#64))
-  ⟨⟨{ RegFile.init with r13 := e0 }, [(⟨(some (.reg .x4)), 24#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 24#64))) e0) (.c 0#64)))], [.valid ⟨(some (.reg .x4)), 28#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 24#64⟩ 4]⟩, (.c 0xf34#64), .jump, 4, 4⟩
+abbrev increment.res : Result :=
+  let e0 := (bA (eR .x13) (eC 1))
+  ⟨⟨{ RegFile.init with r13 := e0 }, [((mA .x4 24), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 24))) e0) (eC 0)))], [.valid (mA .x4 28) 4, .align8 (eR .x4), .valid (mA .x4 24) 4]⟩, (eC 0xf34), .jump, 4, 4⟩
 theorem increment : (symRun {} (part 51 4) 0x1000 4) = some increment.res := by rfl
-abbrev totals.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.reg .x8))
-  let e1 : E := (.un (.ld .wu 0) e0)
-  let e2 : E := (.bin .add (.reg .x8) (.c 40#64))
-  let e3 : E := (.ld e2)
-  let e4 : E := (.un (.ld .wu 4) e3)
-  let e5 : E := (.bin .sub e4 e1)
-  let e6 : E := (.bin .add (.reg .x9) (.c 40#64))
-  let e7 : E := (.ld e6)
-  let e8 : E := (.un (.ld .wu 4) e7)
-  let e9 : E := (.bin .add e5 e8)
-  let e10 : E := (.ld (.reg .x9))
-  let e11 : E := (.un (.ld .wu 0) e10)
-  let e12 : E := (.bin .sub e9 e11)
-  let e13 : E := (.bin .srl e12 (.c 5#64))
-  ⟨⟨{ RegFile.init with r16 := e1, r20 := e13, r21 := e11 }, [], [.valid ⟨(some (.reg .x9)), 0#64⟩ 4, .align8 (.reg .x9), .valid ⟨(some (.reg .x9)), 44#64⟩ 4, .valid ⟨(some (.reg .x8)), 44#64⟩ 4, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 4]⟩, (.ite .geu (.reg .x13) e13 (.c 0x11a0#64) (.c 0x1024#64)), .branch, 9, 9⟩
+abbrev totals.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .wu 0) e0)
+  let e2 := (bA (eR .x8) (eC 40))
+  let e3 := (.ld e2)
+  let e4 := (.un (.ld .wu 4) e3)
+  let e5 := (bS e4 e1)
+  let e6 := (bA (eR .x9) (eC 40))
+  let e7 := (.ld e6)
+  let e8 := (.un (.ld .wu 4) e7)
+  let e9 := (bA e5 e8)
+  let e10 := (.ld (eR .x9))
+  let e11 := (.un (.ld .wu 0) e10)
+  let e12 := (bS e9 e11)
+  let e13 := (bR e12 (eC 5))
+  ⟨⟨{ RegFile.init with r16 := e1, r20 := e13, r21 := e11 }, [], [.valid (mA .x9 0) 4, .align8 (eR .x9), .valid (mA .x9 44) 4, .valid (mA .x8 44) 4, .align8 (eR .x8), .valid (mA .x8 0) 4]⟩, (.ite .geu (eR .x13) e13 (eC 0x11a0) (eC 0x1024)), .branch, 9, 9⟩
 theorem totals : (symRun {} (part 55 9) 0x1000 9) = some totals.res := by rfl
 abbrev back.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.c 0xf60#64), .jump, 1, 1⟩
