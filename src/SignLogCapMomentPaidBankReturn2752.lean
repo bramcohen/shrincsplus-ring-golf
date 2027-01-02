@@ -20,7 +20,7 @@ def PaidBankReturn (x : Paid) (s : MachineState) : Prop :=
     (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
     (issued t = true ∨ t.pc = 0x136c ∨
       ∃ f : Stage, ScanKept x.entry x.tree x.h (Signer.TopTokens.mark x.roots)
-        ((x.p,f)::x.fs) (x.i+1) (x.j+1) t ∧ VisitedQueries x.p (failureRow f) 3 qs)
+        ((x.p,f)::x.fs) (x.i+1) (x.j+1) t ∧ VisitedQueries x.p (failureRow f) 3 qs ∧ PassedRange x.h x.v x.p (failureRow f) 3)
 
 theorem PaidFailure.finish {x : Paid} {f : Stage} {s : MachineState}
     (failed : PaidFailure x f s) (bank : BankFrom x.tree x.old) :
@@ -41,7 +41,7 @@ theorem PaidFailure.finish {x : Paid} {f : Stage} {s : MachineState}
 theorem a5_paid_bank_return {x : Paid} {d w : MachineState} (launch : Launch x d w)
     (bank : BankFrom x.tree x.old) : PaidBankReturn x w := by
   obtain ⟨t,qs,tape,off,ending⟩ := a5_paid_handlers launch
-  rcases ending with ⟨success,_⟩ | ⟨f,failed,_,visits⟩
+  rcases ending with ⟨success,_⟩ | ⟨f,failed,_,visits,passes⟩
   · exact ⟨t,qs,tape,off,.inl success⟩
   · obtain ⟨v,steps,result⟩ := failed.finish bank
     have trace : TimedCalls x.h image w v qs := by
@@ -49,7 +49,7 @@ theorem a5_paid_bank_return {x : Paid} {d w : MachineState} (launch : Launch x d
     refine ⟨v,qs,trace,off,.inr ?_⟩
     rcases result with ⟨_,reject⟩ | kept
     · exact .inl reject
-    · exact .inr ⟨f,kept,visits⟩
+    · exact .inr ⟨f,kept,visits,passes⟩
 
 #print axioms PaidFailure.finish
 #print axioms a5_paid_bank_return

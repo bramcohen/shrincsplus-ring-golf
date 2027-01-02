@@ -11,7 +11,7 @@ namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image sub)
-open SignerLog.Scan.TargetStages.Retry.A5 (BankFrom ScanKept)
+open SignerLog.Scan.TargetStages.Retry.A5 (BankFrom ScanKept PassedHistory)
 open Uniform2752.Digest (Mark)
 open Uniform2752.Asked (calls calls_map)
 open Uniform2752.GiveUp.Phys (selectPhys)
@@ -28,7 +28,8 @@ theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
     (skip : kindAt sub sk tree mark i x = .skip)
     (bank : BankFrom (tree x) (cutState sub sk tree mark i x)) :
     BankFrom (tree x) (cutState sub sk tree mark (i+1) x) ∧
-      (HistoricalAt sk tree mark i x → HistoricalAt sk tree mark (i+1) x) := by
+      (HistoricalAt sk tree mark i x ∧ PassedAt sk tree mark i x →
+        HistoricalAt sk tree mark (i+1) x ∧ PassedAt sk tree mark (i+1) x) := by
   let c := cutTime sub sk (readyOf sub sk tree mark) i x
   let d := cutTime sub sk (readyOf sub sk tree mark) (i+1) x
   have first := trace_cut_ready sub sk (readyOf sub sk tree mark) i x j live
@@ -106,7 +107,7 @@ theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
   · change BankFrom (tree x) (runState sub sk x d)
     rw [time,stateB]
     exact bankAt.2
-  · intro old
+  · rintro ⟨old,passes⟩
     have canonical := fsAt_scanAt sub sk tree mark next
     change ScanAt (entryOf sub sk x) (tree x) (hashOf x) (mark x)
       (fsAt sub sk tree mark (i+1) x) (i+1) k.val (runState sub sk x d) at canonical
@@ -116,10 +117,12 @@ theorem canonical_data_skip {D : Finset Query} (sk : SecretKey)
       rfl
     have raw := next_readAt_split sk tree mark i x
       (show d = c+(13+n) from time) first.2.1
-    unfold HistoricalAt
-    rw [raw,onlyScan]
-    exact HistoricalQueries.transfer bankAt.1.both canonical.both
-      (HistoricalQueries.append old (HistoricalQueries.scan sk x i))
+    constructor
+    · unfold HistoricalAt
+      rw [raw,onlyScan]
+      exact HistoricalQueries.transfer bankAt.1.both canonical.both
+        (HistoricalQueries.append old (HistoricalQueries.scan sk x i))
+    · exact PassedHistory.transfer bankAt.1.both canonical.both passes
 
 theorem canonical_bank_skip {D : Finset Query} (sk : SecretKey)
     (tree : Sample D → MachineState) (mark : Sample D → Mark) {x : Sample D} {i : ℕ} {j k : Level}

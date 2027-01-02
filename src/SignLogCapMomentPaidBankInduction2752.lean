@@ -11,8 +11,8 @@ open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image sub)
 open Signer.Scan (reply)
-open SignerLog.Scan.TargetStages (RecordedPermission)
-open SignerLog.Scan.TargetStages.Retry.A5 (Paid BankFrom ScanKept a5_paid_bank_return)
+open SignerLog.Scan.TargetStages (RecordedPermission startup)
+open SignerLog.Scan.TargetStages.Retry.A5 (Paid BankFrom ScanKept PassedRange PassedHistory a5_paid_bank_return)
 open Uniform2752.Asked (calls calls_map)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.Phys (selectPhys)
@@ -30,7 +30,8 @@ theorem canonical_data_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
     (sel : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) = some p)
     (bank : BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x)) :
     BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) (i+1) x) ∧
-      (HistoricalAt sk (treeK sk) (markK sk) i x → HistoricalAt sk (treeK sk) (markK sk) (i+1) x) := by
+      (HistoricalAt sk (treeK sk) (markK sk) i x ∧ PassedAt sk (treeK sk) (markK sk) i x →
+        HistoricalAt sk (treeK sk) (markK sk) (i+1) x ∧ PassedAt sk (treeK sk) (markK sk) (i+1) x) := by
   let c := cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) i x
   let d := cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) (i+1) x
   let a := c + 13
@@ -69,7 +70,7 @@ theorem canonical_data_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
   obtain ⟨n,finish,requests⟩ := tail.trans trace
   let b := a+n
   obtain ⟨openB,stateB⟩ := timed_endpoint_after sk x opened.1 finish
-  rcases stop with yes | reject | ⟨f,kept,visits⟩
+  rcases stop with yes | reject | ⟨f,kept,visits,passes⟩
   · exfalso
     let u := max (d+13) b
     have enough : d+13 ≤ u := le_max_left _ _
@@ -125,7 +126,7 @@ theorem canonical_data_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
     · change BankFrom (treeK sk x) (runState sub sk x d)
       rw [time,stateB]
       exact keptBank
-    · intro old
+    · rintro ⟨old,priorPasses⟩
       have canonical := fsAt_scanAt sub sk (treeK sk) (markK sk) next
       change ScanAt (entryOf sub sk x) (treeK sk x) (hashOf x) (markK sk x)
         (fsAt sub sk (treeK sk) (markK sk) (i+1) x) (i+1) k.val (runState sub sk x d) at canonical
@@ -146,11 +147,21 @@ theorem canonical_data_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
         intro q mem
         obtain ⟨l,low,_,allowed⟩ := visits q mem
         exact .inr (.inr ⟨(paid.p,f),List.mem_cons_self,l,low,allowed⟩)
-      unfold HistoricalAt
-      rw [raw,paidReads]
-      exact HistoricalQueries.transfer keptScan.both canonical.both
-        (HistoricalQueries.append (HistoricalQueries.cons_record (paid.p,f) old)
-          ((HistoricalQueries.scan sk x i).append laterReads))
+      constructor
+      · unfold HistoricalAt
+        rw [raw,paidReads]
+        exact HistoricalQueries.transfer keptScan.both canonical.both
+          (HistoricalQueries.append (HistoricalQueries.cons_record (paid.p,f) old)
+            ((HistoricalQueries.scan sk x i).append laterReads))
+      · let v := evalWithAnswerFn h (startup sk x.1)
+        have now : PassedRange h v paid.p (SignerLog.Scan.TargetStages.failureRow f) 3 := by
+          simpa only [Paid.v,skEq,msgEq,hashEq] using passes
+        have new : PassedHistory h v ((paid.p,f)::history) := by
+          intro g mem
+          rcases List.mem_cons.mp mem with rfl | earlier
+          · exact now
+          · exact priorPasses g earlier
+        exact PassedHistory.transfer keptScan.both canonical.both new
 
 theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j k : Level} {p : Place}
@@ -164,7 +175,7 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
 theorem canonical_cut_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
     BankFrom (treeK sk x) (cutState sub sk (treeK sk) (markK sk) i x) ∧
-      HistoricalAt sk (treeK sk) (markK sk) i x := by
+      HistoricalAt sk (treeK sk) (markK sk) i x ∧ PassedAt sk (treeK sk) (markK sk) i x := by
   induction i generalizing j with
   | zero => exact canonical_initial_data sk x live
   | succ i ih =>
@@ -176,17 +187,17 @@ theorem canonical_cut_data {D : Finset Query} (sk : SecretKey) (x : Sample D)
       rw [prev] at live
       cases live
     | some k =>
-      obtain ⟨bank,historical⟩ := ih prev
+      obtain ⟨bank,historical,passes⟩ := ih prev
       cases sel : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) with
       | none =>
         have kind : physKind sub sk (treeK sk) (markK sk) i x = .skip :=
           (SignerLog.History.kind_skip _ _ _).mpr sel
         have skip : kindAt sub sk (treeK sk) (markK sk) i x = .skip := by simp only [kindAt,kind]
         obtain ⟨retained,queries⟩ := canonical_data_skip sk (treeK sk) (markK sk) prev live skip bank
-        exact ⟨retained,queries historical⟩
+        exact ⟨retained,queries ⟨historical,passes⟩⟩
       | some p =>
         obtain ⟨retained,queries⟩ := canonical_data_paid sk x prev live sel bank
-        exact ⟨retained,queries historical⟩
+        exact ⟨retained,queries ⟨historical,passes⟩⟩
 
 theorem canonical_cut_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
@@ -196,7 +207,12 @@ theorem canonical_cut_bank {D : Finset Query} (sk : SecretKey) (x : Sample D)
 theorem canonical_historical_queries {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
     HistoricalAt sk (treeK sk) (markK sk) i x :=
-  (canonical_cut_data sk x live).2
+  (canonical_cut_data sk x live).2.1
+
+theorem canonical_passed_history {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j) :
+    PassedAt sk (treeK sk) (markK sk) i x :=
+  (canonical_cut_data sk x live).2.2
 
 theorem canonical_keyed_shared_last_no_ready {D : Finset Query} (sk : SecretKey) (x : Sample D)
     {i : ℕ} {j : Level} (live : liveAt sub sk (treeK sk) (markK sk) i x = some j)
@@ -209,6 +225,7 @@ theorem canonical_keyed_shared_last_no_ready {D : Finset Query} (sk : SecretKey)
 #print axioms canonical_cut_data
 #print axioms canonical_cut_bank
 #print axioms canonical_historical_queries
+#print axioms canonical_passed_history
 #print axioms canonical_keyed_shared_last_no_ready
 
 end

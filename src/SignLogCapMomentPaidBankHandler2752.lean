@@ -44,19 +44,22 @@ def PaidHandlerStop (x : Paid) (hi : ℕ) (s : MachineState) : Prop :=
   ∃ (t : MachineState) (qs : List Query), TimedCalls x.h image s t qs ∧
     (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
     ((issued t = true ∧ VisitedQueries x.p 0 hi qs) ∨
-      ∃ f, PaidFailure x f t ∧ failureRow f ≤ hi ∧ VisitedQueries x.p (failureRow f) hi qs)
+      ∃ f, PaidFailure x f t ∧ failureRow f ≤ hi ∧ VisitedQueries x.p (failureRow f) hi qs ∧
+        PassedRange x.h x.v x.p (failureRow f) hi)
 
 theorem PaidHandlerStop.prepend {x : Paid} {l : Layer} {s t : MachineState} {qs : List Query}
     (body : TimedCalls x.h image s t qs) (allowed : heapAllowed x.p l qs)
     (off : ∀ q ∈ qs, q ∉ Set.range (message x.entry))
+    (passed : NormalizedPass x.h x.v x.p l)
     (end_ : PaidHandlerStop x (judgeIndex l - 1) t) : PaidHandlerStop x (judgeIndex l) s := by
   obtain ⟨v,rs,tail,quiet,ending⟩ := end_
   refine ⟨v,qs++rs,body.trans tail,?_,?_⟩
   · intro q hq
     exact (List.mem_append.mp hq).elim (off q) (quiet q)
-  · rcases ending with ⟨issued,visits⟩ | ⟨f,failed,rank,visits⟩
+  · rcases ending with ⟨issued,visits⟩ | ⟨f,failed,rank,visits,earlier⟩
     · exact .inl ⟨issued,VisitedQueries.prepend allowed (Nat.zero_le _) visits⟩
-    · exact .inr ⟨f,failed,rank.trans (Nat.sub_le _ _),VisitedQueries.prepend allowed rank visits⟩
+    · exact .inr ⟨f,failed,rank.trans (Nat.sub_le _ _),VisitedQueries.prepend allowed rank visits,
+      PassedRange.prepend passed earlier⟩
 
 theorem a5_lower_failure_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y u s)
@@ -94,8 +97,10 @@ theorem a5_lower_paid_handler {x : Paid} {d w u s : MachineState} {l : Layer} {y
     PaidHandlerStop x (judgeIndex l) s := by
   obtain ⟨v,qs,tape,allowed,off,failed⟩ := a5_lower_failure_timed launch entry miss
   have number : failureRow (failedStage (LogCap.lowerRow l)) = judgeIndex l := by cases l <;> rfl
-  refine ⟨v,qs,tape,off,.inr ⟨_,failed,number.le,?_⟩⟩
-  exact fun q hq => ⟨judgeIndex l,number.le,le_rfl,allowed q hq⟩
+  refine ⟨v,qs,tape,off,.inr ⟨_,failed,number.le,?_,?_⟩⟩
+  · exact fun q hq => ⟨judgeIndex l,number.le,le_rfl,allowed q hq⟩
+  · intro row low high
+    omega
 
 private theorem owner_retry_frame {s t : MachineState} (frame : LowerFrame s t)
     (counts : countFrame s t) : ∀ q, LogCap.OwnerStart.saved q → t.getMem q = s.getMem q := by
@@ -137,7 +142,9 @@ theorem a5_owner_paid_handler {x : Paid} {d w u z : MachineState} {y : ℕ}
     exact ⟨v,qs,tape,off,.inl ⟨success,visits⟩⟩
   · have retry := (LogCap.OwnerStart.from_ring x.scan ring table).move (owner_retry_frame frame counts)
     exact ⟨t,qs,trace,off,.inr ⟨.owner,⟨⟨pc,retry.pos⟩,base,retry.ix,retry.paid,
-      retry.both,retry.carry,bank.move keep⟩,le_rfl,visits⟩⟩
+      retry.both,retry.carry,bank.move keep⟩,le_rfl,visits,?_⟩⟩
+    intro l low high
+    omega
 
 theorem a5_paid_handlers {x : Paid} {d w : MachineState} (launch : Launch x d w) :
     PaidHandlerStop x 3 w :=

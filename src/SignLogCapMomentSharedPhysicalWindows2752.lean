@@ -8,12 +8,12 @@ namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog (image sub)
-open SignerLog.Scan.TargetStages (addr permitted SharedRowHistory)
+open SignerLog.Scan.TargetStages (addr permitted SharedRowHistory startup)
 open Alias29.U2752.MaskClasses (row2752)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.TargetStages.Retry.A5
   (Paid Launch BankFrom Entry nextReady a5_matched_handoff_aligned a5_lower_failure_timed entryOfIncoming
-    ht1_entry_at_handoff ht0_entry_at_handoff)
+    ht1_entry_at_handoff ht0_entry_at_handoff PassedRange inherited_shared_passes)
 open Signer.Scan.Attached (Layer revealSteps advanceCost)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed judgeIndex)
 open Uniform2752.Asked (calls)
@@ -175,7 +175,7 @@ theorem canonical_shared_physical_windows {D : Finset Query} (sk : SecretKey) (x
       selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x) (scanReply sub sk i x) = some p ∧
       Antitone b ∧ (∀ r, cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) i x ≤ b r) ∧
       (∀ r, SharedObservedWindow sk i j x p r (b r)) := by
-  obtain ⟨bank,history⟩ := canonical_cut_data sk x live
+  obtain ⟨bank,history,_⟩ := canonical_cut_data sk x live
   let c := cutTime sub sk (readyOf sub sk (treeK sk) (markK sk)) i x
   have openC := (trace_cut_ready sub sk (readyOf sub sk (treeK sk) (markK sk)) i x j live).2.1
   obtain ⟨paid,d,w,skEq,msgEq,hashEq,treeEq,markEq,histEq,ixEq,nEq,oldEq,launch,_,trace⟩ :=
@@ -277,6 +277,19 @@ private theorem selected_shared_stratum {D : Finset Query} (sk : SecretKey) (x :
     simp only [Uniform2752.PhysSelect.kindOf,if_neg no,found,dif_pos small] at strat
     exact congrArg (fun r : Fin 3 => some r.val) strat
 
+/-- A selected shared place inherits every normalized pass above its stratum. -/
+theorem canonical_shared_inherits_passes {D : Finset Query} (sk : SecretKey) (x : Sample D)
+    {i : ℕ} {j : Level} {s : Fin 3} {p : Place}
+    (live : liveAt sub sk (treeK sk) (markK sk) i x = some j)
+    (selected : selectPhys (markK sk x) (fsAt sub sk (treeK sk) (markK sk) i x)
+      (scanReply sub sk i x) = some p)
+    (shared : kindAt sub sk (treeK sk) (markK sk) i x = .shared)
+    (strat : stratAt sub sk (treeK sk) (markK sk) i x = s) :
+    PassedRange (hashOf x) (evalWithAnswerFn (hashOf x) (startup sk x.1)) p s.val 3 :=
+  inherited_shared_passes (canonical_passed_history sk x live)
+    (Uniform2752.GiveUp.Phys.selectPhys_some selected).2
+    (selected_shared_stratum sk x i s p selected shared strat)
+
 /-- Row-specific requests at a reached keyed stage are unread relative to its observation. -/
 theorem canonical_shared_row_not_observed {D : Finset Query} (sk : SecretKey) (m : Message)
     (i : ℕ) (j : Level) (s : Fin 3) (r0 : (D → BitVec 256) → Prop) (g : D → BitVec 256)
@@ -302,6 +315,7 @@ theorem canonical_shared_row_not_observed {D : Finset Query} (sk : SecretKey) (m
     (selected_shared_stratum sk (m,g) i s p selected shared strat) (Nat.sub_le _ _) historical allowed row
 
 #print axioms canonical_shared_physical_windows
+#print axioms canonical_shared_inherits_passes
 #print axioms canonical_shared_row_not_observed
 
 end

@@ -1,5 +1,6 @@
 import SignLogCapMomentPaidA5LowerTrace2752
 import SignLogCapMomentPaidOwnerLastStop2752
+import SignLogCapMomentSharedPassData2752
 
 /-! Join the exact framed handoffs to the actual Owner ring.
 See docs/reduction/SharedPaidA5Chain2752.md. -/
@@ -113,6 +114,7 @@ theorem a5_stage_chain_of {x : Paid} {d w : MachineState} (launch : Launch x d w
     (end_ : ℕ → MachineState → Prop)
     (prepend : ∀ {l : Layer} {s t qs}, TimedCalls x.h image s t qs → heapAllowed x.p l qs →
       (∀ q ∈ qs, q ∉ Set.range (message x.entry)) →
+      NormalizedPass x.h x.v x.p l →
       end_ (judgeIndex l - 1) t → end_ (judgeIndex l) s)
     (lower : ∀ {u s l y}, Entry x d w l y u s →
       (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc ≠ successPC l → end_ (judgeIndex l) s)
@@ -126,15 +128,15 @@ theorem a5_stage_chain_of {x : Paid} {d w : MachineState} (launch : Launch x d w
   · obtain ⟨_,u2,z2,_,_,allowed2,body2,off2,tail2,ready2,_,_⟩ := a5_matched_handoff_aligned launch initial hit2
     have entry1 := ht1_entry_at_handoff ready2 tail2
     let y1 := readTarget (evalWithAnswerFn x.h (run x.v .ht2 0 (chosenAt x.p .ht2))).1
-    apply prepend (l := .ht2) body2 allowed2 off2
+    apply prepend (l := .ht2) body2 allowed2 off2 hit2
     by_cases hit1 : (evalWithAnswerFn x.h (run x.v .ht1 y1 (baseAt x.p .ht1))).1.pc = successPC .ht1
     · obtain ⟨_,u1,z1,_,_,allowed1,body1,off1,tail1,ready1,_,_⟩ := a5_matched_handoff_aligned launch entry1 hit1
       have entry0 := ht0_entry_at_handoff ready1 tail1
       let y0 := readTarget (evalWithAnswerFn x.h (run x.v .ht1 y1 (chosenAt x.p .ht1))).1
-      apply prepend (l := .ht1) body1 allowed1 off1
+      apply prepend (l := .ht1) body1 allowed1 off1 hit1
       by_cases hit0 : (evalWithAnswerFn x.h (run x.v .ht0 y0 (baseAt x.p .ht0))).1.pc = successPC .ht0
       · obtain ⟨_,u0,z0,_,_,allowed0,body0,off0,tail0,ready0,_,_⟩ := a5_matched_handoff_aligned launch entry0 hit0
-        exact prepend (l := .ht0) body0 allowed0 off0 (owner ready0 tail0)
+        exact prepend (l := .ht0) body0 allowed0 off0 hit0 (owner ready0 tail0)
       · exact lower entry0 hit0
     · exact lower entry1 hit1
   · exact lower initial hit2
@@ -143,7 +145,7 @@ theorem a5_stage_chain_of {x : Paid} {d w : MachineState} (launch : Launch x d w
 theorem a5_paid_stage_chain {x : Paid} {d w : MachineState} (launch : Launch x d w)
     (last : x.j = 14) : PaidStageStop x w :=
   a5_stage_chain_of launch (fun _ => PaidStageStop x)
-    (fun body _ off => PaidStageStop.prepend body off)
+    (fun body _ off _ => PaidStageStop.prepend body off)
     (fun entry miss => a5_lower_paid_reject launch entry last miss)
     (fun ready tail => a5_owner_paid_stop launch ready tail last)
 

@@ -2,6 +2,7 @@ import SignLogCapMomentSharedHistoryRows2752
 import SignLogCapMomentKeyRead2752
 import SignLogCapMomentPaidTimedPrefix2752
 import SignLogFloorSpan2752
+import SignLogCapMomentSharedPassData2752
 
 /-! Trace operations for the historical query invariant.
 See docs/reduction/CanonicalHistoricalQueries2752.md. -/
@@ -13,7 +14,8 @@ open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 open SignerLog (image sub)
 open Signer.Scan (reply)
 open SignerLog.Scan (Both)
-open SignerLog.Scan.TargetStages (RecordedPermission common recorded_permission_common_memory)
+open SignerLog.Scan.TargetStages (RecordedPermission common recorded_permission_common_memory startup)
+open SignerLog.Scan.TargetStages.Retry.A5 (PassedHistory)
 open Uniform2752.Asked (calls calls_map calls_query_bind)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
@@ -27,6 +29,11 @@ def HistoricalQueries (fs : History Place) (qs : List Query) : Prop :=
 def HistoricalAt {D : Finset Query} (sk : SecretKey) (tree : Sample D → MachineState)
     (mark : Sample D → Mark) (i : ℕ) (x : Sample D) : Prop :=
   HistoricalQueries (fsAt sub sk tree mark i x) (readAt sub sk tree mark i x)
+
+def PassedAt {D : Finset Query} (sk : SecretKey) (tree : Sample D → MachineState)
+    (mark : Sample D → Mark) (i : ℕ) (x : Sample D) : Prop :=
+  PassedHistory (hashOf x) (evalWithAnswerFn (hashOf x) (startup sk x.1))
+    (fsAt sub sk tree mark i x)
 
 theorem HistoricalQueries.append {fs : History Place} {qs rs : List Query}
     (left : HistoricalQueries fs qs) (right : HistoricalQueries fs rs) :
