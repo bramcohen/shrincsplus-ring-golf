@@ -59,20 +59,20 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer
 open SignerLog (image)
 open SignerLog.Scan
-open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
+open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
 open Uniform2752.Digest (Place)
-open TargetStages.Retry.A5 (good goodHash goodTrans drySteps OfferAt)
+open TargetStages.Retry.A5 (GoodBlocks drySteps OfferAt)
 open Callback (drawn Done status Away Returned Back)
 variable {p : Place} {l : Tree} {s : MachineState} {h : Hash}
 
 theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
     (ctrl : s.getReg .x3 = 0x100000) (sp : s.getReg .x2 = 0x18d0)
     (more : count s ≠ 0) (pair : Pair (regs s)) :
-    ∃ u, good h ownerStop (.leaf p) s u 40 ∧ Answered l s u (h (query s)) := by
+    ∃ u, GoodBlocks h ownerStop (.leaf p) s u 40 1 ∧ Answered l s u (h (query s)) := by
   obtain ⟨u,pre,pos,_,_,_,_,_⟩ := check pc ctrl
   obtain ⟨t,all,called⟩ := submit pc ctrl more pair
   obtain ⟨c,run⟩ := Walk.remove (j := 20) pre all rfl
@@ -91,15 +91,16 @@ theorem enterGood (loc : OfferAt p s) (h : Hash) (pc : s.pc = l.base)
   have go : ¬ ownerStop (packet t) := by unfold ownerStop; rw [atHash]; decide
   have fetchCall : fetch image (packet t) = some (.base .ECALL) :=
     (CodeAt.fetch_at words 17 0x73 rfl _ atHash).trans rfl
-  have valid := loc.allowed
-  have ask := goodHash (h := h) (a := .leaf p) go fetchCall op.mode op.valid
-    (by rw [op.input]; exact valid)
-  rw [op.input] at ask
+  have ask : GoodBlocks h ownerStop (.leaf p) (packet t) (answer t (h (query s))) 1 1 := by
+    have first := Prefix.hash (h := h) go fetchCall op.mode op.valid
+    have trace := TracePrefix.hash (h := h) go fetchCall op.mode op.valid
+    rw [op.input] at first trace
+    exact GoodBlocks.singleton first trace loc.allowed
   have ordinary := drySteps path ((a.trans b).trans d)
-  exact ⟨_,goodTrans _ _ _ _ _ _ _ _ ⟨path,[],ordinary.2,by simp⟩ ask,called.answered _⟩
+  exact ⟨_,(GoodBlocks.dry path ordinary.2).trans ask,called.answered _⟩
 
 theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
-    ∃ v i, good h ownerStop (.leaf p) s v i ∧ i ≤ 12240 ∧
+    ∃ v i, GoodBlocks h ownerStop (.leaf p) s v i 1 ∧ i ≤ 12240 ∧
       (¬ drawn s (h (query s)) → i ≤ 113) ∧
       Signer.Scan.Stores.OwnerOffer.Callback.Returned l s v (h (query s)) := by
   obtain ⟨u,first,out⟩ := enterGood loc h ready.pc ready.ctrl ready.sp ready.more ready.pair
@@ -108,7 +109,7 @@ theorem Ready.goodBody (loc : OfferAt p s) (ready : Ready l s) (h : Hash) :
   have bound := run.le_cycles
   have body := SignerLog.Scan.TargetStages.Issue.OwnerExit.stopped h run
     (by rw [r.pc]; cases l <;> decide)
-  exact ⟨v,_,goodTrans _ _ _ _ _ _ _ _ first ⟨body,[],(drySteps body run).2,by simp⟩,
+  exact ⟨v,_,first.trans (GoodBlocks.dry body (drySteps body run).2),
     by omega,fun no => by have := cheap no; omega,r⟩
 
 #print axioms enterGood
