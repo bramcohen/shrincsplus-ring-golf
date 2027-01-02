@@ -10,7 +10,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Signer.MenuChain (Path Triple query packet Prepared)
 open Uniform2752.Digest (Place)
-open Issue (ownerStop)
+open Issue (Prefix TracePrefix ownerStop)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
@@ -86,10 +86,10 @@ theorem newCode : Walk.Placed image blocks :=
 theorem quiet (p : Place) (q : Hash) (run : Steps Signer.image s n c t)
     (check : Walk.ownerCheck blocks m s.pc) (le : n ≤ m)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    GoodBlocks q ownerStop (.leaf p) s t n 0 := by
   have steps := Walk.ownerSteps oldCode newCode check run le
   have dry := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨dry.1,[],dry.2,by simp⟩
+  exact .dry dry.1 dry.2
 
 theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (a : Path q s n 1 c t) (prep : Steps Signer.image s m d u)
@@ -99,16 +99,23 @@ theorem replay {hdr tag : Word} {x y : Triple} {k : ℕ}
     (stop : ¬ Direct.inside Issue.OwnerExit.windows u.pc) (go : ¬ ownerStop u)
     (len : n = m+1+k) (post : Walk.ownerCheck blocks k (u.pc+4))
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q ownerStop (.leaf p) s t n := by
+    GoodBlocks q ownerStop (.leaf p) s t n 1 := by
   obtain ⟨w,i,j,f,g,before,old,mode,valid,after,eq⟩ := single a rfl
   obtain ⟨same,count⟩ := sameCall before prep old op
   subst w i
   have key : permitted (.leaf p) (hashInput u) := by rw [packet.input]; exact allowed h
   have pre := quiet p q before start le_rfl stop
   have last := quiet p q after (m := k) post (by omega) out
+  have ask : GoodBlocks q ownerStop (.leaf p) u (writeHash u (q (hashInput u))) 1 1 := by
+    refine ⟨Prefix.hash go op' mode valid,[hashInput u],TracePrefix.hash go op' mode valid,?_,?_⟩
+    · intro x mem
+      rw [List.mem_singleton] at mem
+      rw [mem]
+      exact key
+    · simp only [List.map_cons,List.map_nil,List.sum_cons,List.sum_nil,Nat.add_zero,packet.input]
+      <;> rfl
   rw [eq]
-  exact goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre
-    (goodHash go op' mode valid key)) last
+  simpa only [Nat.zero_add,Nat.add_zero] using (pre.trans ask).trans last
 
 #print axioms single
 #print axioms sameCall

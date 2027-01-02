@@ -50,7 +50,7 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   have grow : Cache.Growth q p L L s u := Cache.Growth.stay (copy l.hold.mem left.ho)
     (Cache.Keep.coldStore (t := u) cold (by rw [halfAddr]; exact l.away)).body
   by_cases live : quarterSlot o i j n ∈ L
-  · exact ⟨u,v,11,L,pre,pre',stage,grow,fun _ hx => hx,live,cold,by omega,
+  · exact ⟨u,v,11,L,pre.good,pre'.good,stage,grow,fun _ hx => hx,live,cold,by omega,
       hot live cache.left l,hot live cache.right r⟩
   have after := heldData data left.ho l.hold r.hold
   obtain ⟨a,b,post,post',cert,more,pa,pb,ha,hb,ma,mb⟩ :=
@@ -62,8 +62,8 @@ theorem pairedBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     simp only [halfSlot,quarterSlot] at why
     omega
   have use := Cache.consume live
-  refine ⟨a,b,269,insert (quarterSlot o i j n) L,goodTrans _ _ _ _ _ _ _ _ pre post,
-    goodTrans _ _ _ _ _ _ _ _ pre' post',cert,grow.trans more,fun _ hx => Finset.mem_insert.mpr (.inr hx),
+  refine ⟨a,b,269,insert (quarterSlot o i j n) L,goodTrans _ _ _ _ _ _ _ _ pre.good post,
+    goodTrans _ _ _ _ _ _ _ _ pre'.good post',cert,grow.trans more,fun _ hx => Finset.mem_insert.mpr (.inr hx),
     Finset.mem_insert_self _ _,?_,by omega,⟨pa,l.hold.trans ha,ma.trans l.link⟩,
     ⟨pb,r.hold.trans hb,mb.trans r.link⟩⟩
   simp only [Finset.mem_insert,diff,cold,or_self,not_false_eq_true]

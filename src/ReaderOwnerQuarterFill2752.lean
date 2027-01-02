@@ -81,7 +81,7 @@ theorem coldRunBorn (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm q p right rp (by rw [data.degrees 1 (by decide)]; exact hd)
   obtain ⟨a,b,post,post',rest⟩ := fillBorn q tag data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre.good post,goodTrans _ _ _ _ _ _ _ _ pre'.good post',rest⟩
 
 #print axioms fillBorn
 #print axioms coldRunBorn

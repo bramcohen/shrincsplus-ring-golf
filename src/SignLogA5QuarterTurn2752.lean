@@ -30,7 +30,7 @@ structure Test (o i k j n : ℕ) (hdr : Word) (s t : MachineState) : Prop where
 
 theorem turn (q : Hash) (p : Place) (r : Live o i k hdr s)
     (hp : s.pc = pc (9+26*j)) (hj : j < 2) (key : nonce s k j = n) (hn : n < 5) :
-    ∃ t, good q ownerStop (.leaf p) s t 11 ∧ Test o i k j n hdr s t := by
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t 11 0 ∧ Test o i k j n hdr s t := by
   obtain ⟨a,ea,pa,key',ha,ma⟩ := Signer.MenuMiss.load hp r hj
   rw [key] at key'
   obtain ⟨eb,pb,pos,dst,key'',hb,mb⟩ := index pa (r.keep ha) hj key'
@@ -48,7 +48,7 @@ theorem turn (q : Hash) (p : Place) (r : Live o i k hdr s)
     omega
   rw [off _ apart] at pt
   have run := (ea.trans eb).trans ec
-  refine ⟨t,quiet p q run ?_ ?_,pt,rt,g.trans ht,?_,fun z ne => (congrFun mt z).trans (off z ne)⟩
+  refine ⟨t,quietBlocks p q run ?_ ?_,pt,rt,g.trans ht,?_,fun z ne => (congrFun mt z).trans (off z ne)⟩
   · rw [hp]
     obtain rfl|rfl : j = 0 ∨ j = 1 := by omega
     all_goals decide +kernel
@@ -69,12 +69,12 @@ structure Arm (o i k j n : ℕ) (hdr : Word) (s t : MachineState) : Prop where
 
 theorem arm (q : Hash) (p : Place) (r : Quarter o i k j n hdr s)
     (hp : s.pc = pc (20+26*j)) (hd : degree s 1 ≤ 7) :
-    ∃ t, good q ownerStop (.leaf p) s t 15 ∧ Arm o i k j n hdr s t := by
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t 15 0 ∧ Arm o i k j n hdr s t := by
   obtain ⟨b,eb,pb,rb,hb,_,low,off⟩ := save r hp
   have db : degree b 1 ≤ 7 := by rw [hb.mem.degree_eq]; exact hd
   obtain ⟨t,ec,ready,ret,hc,mc,left,right⟩ := launchQuarter rb pb db
   rw [hb.mem.degree_eq] at ready
-  refine ⟨t,quiet p q (eb.trans ec) ?_ ?_,ready,ret,hb.trans hc,left,right,
+  refine ⟨t,quietBlocks p q (eb.trans ec) ?_ ?_,ready,ret,hb.trans hc,left,right,
     (congrArg (fun z => extractWord32 z 0) (congrFun mc _)).trans low,
     fun z ne => (congrFun mc z).trans (off z ne)⟩
   · rw [hp]

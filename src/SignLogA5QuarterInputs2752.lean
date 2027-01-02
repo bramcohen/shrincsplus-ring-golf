@@ -86,13 +86,19 @@ theorem oldCode : Walk.Placed Signer.image blocks := ⟨Signer.MenuMiss.code_at,
 theorem newCode : Walk.Placed image blocks :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,trivial⟩
 
+theorem quietBlocks {n c : ℕ} (p : Uniform2752.Digest.Place) (q : Hash)
+    (run : Steps Signer.image s n c t) (check : Walk.ownerCheck blocks n s.pc)
+    (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
+    GoodBlocks q Issue.ownerStop (.leaf p) s t n 0 := by
+  have steps := Walk.ownerSteps oldCode newCode check run le_rfl
+  have path := drySteps (Issue.OwnerExit.stopped q steps out) steps
+  exact .dry path.1 path.2
+
 theorem quiet {n c : ℕ} (p : Uniform2752.Digest.Place) (q : Hash)
     (run : Steps Signer.image s n c t) (check : Walk.ownerCheck blocks n s.pc)
     (out : ¬ Direct.inside Issue.OwnerExit.windows t.pc) :
-    good q Issue.ownerStop (.leaf p) s t n := by
-  have steps := Walk.ownerSteps oldCode newCode check run le_rfl
-  have path := drySteps (Issue.OwnerExit.stopped q steps out) steps
-  exact ⟨path.1,[],path.2,by simp⟩
+    good q Issue.ownerStop (.leaf p) s t n :=
+  (quietBlocks p q run check out).good
 
 #print axioms copy
 #print axioms stable

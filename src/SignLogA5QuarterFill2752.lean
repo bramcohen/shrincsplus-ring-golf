@@ -41,7 +41,7 @@ private theorem fill (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     (right : Quarter o.val i.val k.val j.val n.val hdr t)
     (l : Arm o.val i.val k.val j.val n.val hdr s u)
     (r : Arm o.val i.val k.val j.val n.val hdr t v) :
-    ∃ a b, good q ownerStop (.leaf p) u a 243 ∧ good q ownerStop (.leaf p) v b 243 ∧
+    ∃ a b, GoodBlocks q ownerStop (.leaf p) u a 243 8 ∧ GoodBlocks q ownerStop (.leaf p) v b 243 8 ∧
       Paired (insert (quarterSlot o i j n) L) a b ∧
       a.pc = pc (35+26*j.val) ∧ b.pc = pc (35+26*j.val) ∧
       Hold o.val i.val s a ∧ Hold o.val i.val t b ∧
@@ -54,8 +54,8 @@ private theorem fill (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨xl,xr⟩ := same.loads o.isLt i.isLt j.isLt
   have eq := Chain.sameRoot (s := u) (t := v) q hdr (serial o.val i.val j.val) (degree s 1) (degree t 1) n.val
     (by rw [l.left,r.left]; exact xl) (by rw [l.right,r.right]; exact xr)
-  obtain ⟨a,pathA,outA⟩ := Chain.run q l.ready tag (l.dryLink j.isLt)
-  obtain ⟨b,pathB,outB⟩ := Chain.run q r.ready tag (r.dryLink j.isLt)
+  obtain ⟨a,pathA,outA⟩ := Chain.runBlocks q l.ready tag (l.dryLink j.isLt)
+  obtain ⟨b,pathB,outB⟩ := Chain.runBlocks q r.ready tag (r.dryLink j.isLt)
   obtain ⟨pa,ha,ma⟩ := l.finish left outA
   obtain ⟨pb,hb,mb⟩ := r.finish right outB
   rw [← quarterAddr o i j n] at outA outB
@@ -68,7 +68,7 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
     (left : Quarter o.val i.val k.val j.val n.val hdr s)
     (right : Quarter o.val i.val k.val j.val n.val hdr t)
     (lp : s.pc = pc (20+26*j.val)) (rp : t.pc = pc (20+26*j.val)) (hd : degree s 1 ≤ 7) :
-    ∃ a b, good q ownerStop (.leaf p) s a 258 ∧ good q ownerStop (.leaf p) t b 258 ∧
+    ∃ a b, GoodBlocks q ownerStop (.leaf p) s a 258 8 ∧ GoodBlocks q ownerStop (.leaf p) t b 258 8 ∧
       Paired (insert (quarterSlot o i j n) L) a b ∧
       a.pc = pc (35+26*j.val) ∧ b.pc = pc (35+26*j.val) ∧
       Hold o.val i.val s a ∧ Hold o.val i.val t b ∧
@@ -77,7 +77,7 @@ theorem coldRun (q : Hash) {p : Place} (tag : Chain.Header p hdr)
   obtain ⟨u,pre,l⟩ := arm q p left lp hd
   obtain ⟨v,pre',r⟩ := arm q p right rp (data.degrees 1 (by decide))
   obtain ⟨a,b,post,post',rest⟩ := fill q tag data cache cold left right l r
-  exact ⟨a,b,goodTrans _ _ _ _ _ _ _ _ pre post,goodTrans _ _ _ _ _ _ _ _ pre' post',rest⟩
+  exact ⟨a,b,pre.trans post,pre'.trans post',rest⟩
 
 #print axioms heldData
 #print axioms fill

@@ -20,7 +20,7 @@ private theorem placed : CodeAt image 28712 Signer.MenuChain.code := newCode.1
 
 theorem first (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
     (tag : Header p hdr) :
-    ∃ u, good q ownerStop (.leaf p) s u 44 ∧ AtDegree u hdr dest base d 7 (initial q s hdr base nonce) ∧
+    ∃ u, GoodBlocks q ownerStop (.leaf p) s u 44 1 ∧ AtDegree u hdr dest base d 7 (initial q s hdr base nonce) ∧
       Scratch s u ∧ RegsPreserved clobbered s u := by
   obtain ⟨u,path,now,mem,regs⟩ := start q h
   obtain ⟨t,prep,pc,data,_⟩ := pair h
@@ -36,7 +36,7 @@ theorem first (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
 
 theorem unaryStep (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
     (chk : Checked s t hdr dest d (n+1) x) (tag : Header p hdr) :
-    ∃ u, good q ownerStop (.leaf p) t u 25 ∧
+    ∃ u, GoodBlocks q ownerStop (.leaf p) t u 25 1 ∧
       AtDegree u hdr dest base d n (absorb q hdr (serial base n) x zero) ∧
       Scratch t u ∧ RegsPreserved smallRegs t u := by
   have pc : t.pc = 28888 := chk.pc
@@ -59,7 +59,7 @@ theorem unaryStep (q : Hash) (h : AtDegree s hdr dest base d (n+1) x)
   · rw [atD.pc]; decide
 
 private theorem check (q : Hash) (p : Place) (h : AtDegree s hdr dest base d n x) :
-    ∃ t, good q ownerStop (.leaf p) s t (2+extra d n) ∧ Checked s t hdr dest d n x := by
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t (2+extra d n) 0 ∧ Checked s t hdr dest d n x := by
   obtain ⟨t,run,chk⟩ := degree h
   refine ⟨t,quiet p q run (m := 5) ?_ ?_ ?_,chk⟩
   · rw [h.pc]; decide +kernel
@@ -85,7 +85,7 @@ def Link (s : MachineState) := ¬ Direct.inside Issue.OwnerExit.windows (s.getRe
 
 theorem tail (q : Hash) (tag : Header p hdr) (h : AtDegree s hdr dest base d n x)
     (link : Link s) :
-    ∃ t, good q ownerStop (.leaf p) s t (steps d n) ∧
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t (steps d n) n ∧
       Done s t hdr dest ((walk q hdr base d n x).1,
         if d ≤ n then (walk q hdr base d n x).2 else load s (dest+24)) := by
   induction n generalizing s x with
@@ -99,7 +99,7 @@ theorem tail (q : Hash) (tag : Header p hdr) (h : AtDegree s hdr dest base d n x
       split_ifs <;> omega
     refine ⟨u,?_,by simpa only [walk,Nat.le_zero] using done⟩
     rw [← time]
-    exact goodTrans _ _ _ _ _ _ _ _ run finish
+    exact run.trans finish
   | succ n ih =>
     obtain ⟨v,save,chk⟩ := check q p h
     obtain ⟨b,call,cur,scratch,kept⟩ := unaryStep q h chk tag
@@ -115,16 +115,16 @@ theorem tail (q : Hash) (tag : Header p hdr) (h : AtDegree s hdr dest base d n x
     refine ⟨t,?_,done.pc.trans (regs _ (by decide)),done.ports,
       regs.trans done.regs (by decide) (fun _ h => h),?_,done.links.trans same,done.flag,done.root,?_⟩
     · rw [show steps d (n+1) = 2+extra d (n+1)+25+steps d n by unfold steps; omega]
-      exact goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ save call) rest
+      simpa only [Nat.zero_add,Nat.add_comm 1 n,Nat.succ_eq_add_one] using (save.trans call).trans rest
     · intro z out away
       exact (done.frame z out away).trans ((scratch z out).trans (chk.frame z (by omega)))
     · rw [done.mark,stored,walk]
       simp only
       split_ifs <;> first | rfl | omega
 
-theorem run (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
+theorem runBlocks (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
     (tag : Header p hdr) (link : Link s) :
-    ∃ t, good q ownerStop (.leaf p) s t 243 ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t 243 8 ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
   obtain ⟨u,front,input,scratch,kept⟩ := first q h tag
   have back : Link u := by unfold Link; rw [kept .x1 (by decide)]; exact link
   obtain ⟨t,rest,done⟩ := tail q tag input back
@@ -138,6 +138,12 @@ theorem run (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
     exact path
   · intro z outside away
     exact (done.frame z outside away).trans (scratch z outside)
+
+theorem run (q : Hash) (h : Signer.MenuChain.Ready s hdr base d nonce dest)
+    (tag : Header p hdr) (link : Link s) :
+    ∃ t, good q ownerStop (.leaf p) s t 243 ∧ Done s t hdr dest (spec q s hdr base d nonce) := by
+  obtain ⟨t,path,done⟩ := runBlocks q h tag link
+  exact ⟨t,path.good,done⟩
 
 theorem sameSpec (q : Hash) (hdr : Word) (base d nonce : ℕ)
     (l : load t (t.getReg .x6) = load s (s.getReg .x6))
