@@ -486,6 +486,12 @@ theorem unusable_of_idle (i : PairGrid (S.P.space (Q - 6))) :
     exact observation_count (F a Q input) T.T a (domain a Q) Q (Fin S.dk.N) S.P
       (z b) T.hu S.tagRow S.obsHead (S.rowCount b) S.hRows b y
 
+theorem gridTag_eq_none_iff_unusable (i : PairGrid (S.P.space (Q - 6))) :
+    gridTag (tg a Q input sel).T a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none ↔
+      ¬ S.B.usable i.1 :=
+  ⟨S.unusable_of_idle i, S.idle_of_unusable i⟩
+
+#print axioms gridTag_eq_none_iff_unusable
 end ConcretePopulationSpec
 
 #print axioms ConcretePopulationSpec.colLaw

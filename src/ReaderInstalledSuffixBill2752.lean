@@ -20,9 +20,9 @@ Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectS
   `runCopy`, and `hL_pop` via `hL_pop_of_localPool` → `ReaderPopSuppliers2752.hL_pop_of_preExchange`
   (audit D7).
 
-**Open suffix inputs**
-* D1 (`R.13.3`): `erun` suffix step coupling (`h_suffix_fee`, `h_suffix_hit`, `h_η_off`).
-* D8 (`R.13.3`): dropping `h_usable_tag` via `tagRow_fresh` non-`none` on usable rows.
+**Suffix inputs**
+* D1 (`R.13.3`): `erun` suffix step coupling (`h_suffix_fee`, `h_suffix_hit`).
+* The idle branch uses exact grid tag coverage and clamps the event to usable copies.
 -/
 set_option autoImplicit false
 set_option maxHeartbeats 3500000
@@ -63,6 +63,15 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open scoped ENNReal Classical BigOperators
 noncomputable section
+
+def usableEta {Ω : Type} (Us : Ω → Prop) (η : Ω → Half → Half → Prop)
+    (ω : Ω) (a' s' : Half) : Prop :=
+  Us ω ∧ η ω a' s'
+
+theorem usableEta_eq_of_usable {Ω : Type} {Us : Ω → Prop}
+    (η : Ω → Half → Half → Prop) (ω : {ω // Us ω}) (a' s' : Half) :
+    usableEta Us η ω.1 a' s' = η ω.1 a' s' :=
+  propext ⟨And.right, fun h => ⟨ω.2,h⟩⟩
 
 /-- Fibre-hits partition and count data for `eD` or `eA` (`R.13.5.2` / `R.13.6.2`, audit D5). -/
 structure FibreHitFamily {Ω : Type} [Fintype Ω] (H : Ω → Half → Half → ℚ)
@@ -181,15 +190,9 @@ structure ConcreteDirectSpec
       (fun ω _ _ => ∃ hu : S.B.usable ω, ∃ i < Q - 6,
         HitUp (GD.Δ ⟨ω, hu⟩) (S.B.labels ⟨ω, hu⟩) (S.B.tree ⟨ω, hu⟩) (S.B.suffix ⟨ω, hu⟩)
           (GD.U ⟨ω, hu⟩) i)
-  /-- `R.13.3` (audit D1 & D8, waiting on `carbon-2` §4): `erun` suffix fee/hit coupling. -/
+  /-- `R.13.3` (audit D1, waiting on `carbon-2` §4): `erun` suffix fee/hit coupling. -/
   η_ev : S.P.space (Q - 6) → Half → Half → Prop
   L_ev : S.P.space (Q - 6) → Half → Half → Prop
-  h_usable_tag : ∀ i : ReaderCharge.PairGrid (S.P.space (Q - 6)),
-    letI : Nonempty (Fin S.dk.N) := S.neFin
-    gridTag _ _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none → ¬ S.B.usable i.1
-  h_η_off : ∀ i : ReaderCharge.PairGrid (S.P.space (Q - 6)),
-    letI : Nonempty (Fin S.dk.N) := S.neFin
-    gridTag _ _ a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i = none → ¬ η_ev i.1 i.2.1 i.2.2
   h_suffix_fee : ∀ b₀ b (i : ReaderCharge.PairGrid (S.P.space (Q - 6))) (hu : S.B.usable i.1),
     letI := S.memberTab
     let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
@@ -205,8 +208,8 @@ structure ConcreteDirectSpec
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
-    let u := gridObs _ _ a D Q (Fin S.dk.N) S.P S.obsHead i
-    gridTag _ _ a D Q (Fin S.dk.N) S.P S.tagRow i = some b →
+    let u := gridObs _ a D Q (Fin S.dk.N) S.P S.obsHead i
+    gridTag _ a D Q (Fin S.dk.N) S.P S.tagRow i = some b →
       rowFee (LiveFees.r6Row S.B GD ⟨i.1, hu⟩) (Q - 6) ≤ s.rateSum g u
   h_suffix_hit : ∀ b₀ b (i : ReaderCharge.PairGrid (S.P.space (Q - 6))),
     let D := domain a Q
@@ -221,8 +224,8 @@ structure ConcreteDirectSpec
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
-    let u := gridObs _ _ a D Q (Fin S.dk.N) S.P S.obsHead i
-    gridTag _ _ a D Q (Fin S.dk.N) S.P S.tagRow i = some b →
+    let u := gridObs _ a D Q (Fin S.dk.N) S.P S.obsHead i
+    gridTag _ a D Q (Fin S.dk.N) S.P S.tagRow i = some b →
       η_ev i.1 i.2.1 i.2.2 → s.marked g u
   /-- `R.13.5.1` (`5.8.1–4`, audit D2): `Machine` + `Installed` witness fed into
   `VerifierRelease.release_pair` (discharging `xsA`, `yA`, `so`, `signal`). -/
@@ -343,12 +346,12 @@ def remainingReaderHypotheses_of_spec
     (bank a Q) (Physical.compute PoolReadout.secret)
     (runTrial S.rows Q (sites a Q) S.back (trials a Q)) grid
   { fee := LiveFees.installedFee S.B GD
-    η := spec.η_ev
+    η := usableEta S.B.usable spec.η_ev
     idle := fun i hnone => by
-      have hnu : ¬ S.B.usable i.1 := spec.h_usable_tag i hnone
-      have hη0 : ind (spec.η_ev i.1 i.2.1 i.2.2) = 0 := by
+      have hnu : ¬ S.B.usable i.1 := S.unusable_of_idle i hnone
+      have hη0 : ind (usableEta S.B.usable spec.η_ev i.1 i.2.1 i.2.2) = 0 := by
         unfold ind
-        rw [if_neg (spec.h_η_off i hnone)]
+        rw [if_neg (fun h => hnu h.1)]
       unfold LiveFees.installedFee
       rw [dif_neg hnu, hη0, add_zero]
     hfee := fun b₀ b i htag => by
@@ -362,7 +365,7 @@ def remainingReaderHypotheses_of_spec
       have hcost := spec.h_suffix_fee b₀ b i hu htag
       exact (ENNReal.ofReal_le_ofReal (Rat.cast_le.mpr hcost)).trans
         (ReaderCharge.cast_sum_le _ univ)
-    hη := fun b₀ b i htag hηi => spec.h_suffix_hit b₀ b i htag hηi
+    hη := fun b₀ b i htag hηi => spec.h_suffix_hit b₀ b i htag hηi.2
     GD := GD
     Tf := Tf
     hΔ := hΔ
@@ -396,10 +399,12 @@ def remainingReaderHypotheses_of_spec
       (directScan S.d (bank a Q) Q (sites a Q) S.back)
     so := fun ω a' s' => by
       rw [hΔ, hgate]
-      exact (relChoice ω a' s').choose_spec.1
+      simpa only [usableEta_eq_of_usable spec.η_ev ω a' s'] using
+        (relChoice ω a' s').choose_spec.1
     signal := fun ω a' s' => by
       rw [hΔ, hgate]
-      exact (relChoice ω a' s').choose_spec.2
+      simpa only [usableEta_eq_of_usable spec.η_ev ω a' s'] using
+        (relChoice ω a' s').choose_spec.2
     hD0 := LiveFees.installed_hD0 S.B GD
     hM := LiveFees.installed_hM S.B GD Tf hΔ hgate
     hA := LiveFees.installed_hA S.B GD
@@ -505,14 +510,6 @@ variable
             (GD.U ⟨ω, hu⟩) i))
     (η_ev : (S.winnerSpec f ordered).P.space (Q - 6) → Half → Half → Prop)
     (L_ev : (S.winnerSpec f ordered).P.space (Q - 6) → Half → Half → Prop)
-    (h_usable_tag : ∀ i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6)),
-      let V := S.winnerSpec f ordered
-      letI : Nonempty (Fin V.dk.N) := V.neFin
-      gridTag _ _ a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = none → ¬ V.B.usable i.1)
-    (h_η_off : ∀ i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6)),
-      let V := S.winnerSpec f ordered
-      letI : Nonempty (Fin V.dk.N) := V.neFin
-      gridTag _ _ a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = none → ¬ η_ev i.1 i.2.1 i.2.2)
     (h_suffix_fee : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6)))
         (hu : (S.winnerSpec f ordered).B.usable i.1),
       let V := S.winnerSpec f ordered
@@ -530,8 +527,8 @@ variable
       let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
-      gridTag _ _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      gridTag _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
         rowFee (LiveFees.r6Row V.B GD ⟨i.1, hu⟩) (Q - 6) ≤ s.rateSum g u)
     (h_suffix_hit : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6))),
       let V := S.winnerSpec f ordered
@@ -547,8 +544,8 @@ variable
       let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
-      let u := gridObs _ _ a D Q (Fin V.dk.N) V.P V.obsHead i
-      gridTag _ _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
+      let u := gridObs _ a D Q (Fin V.dk.N) V.P V.obsHead i
+      gridTag _ a D Q (Fin V.dk.N) V.P V.tagRow i = some b →
         η_ev i.1 i.2.1 i.2.2 → s.marked g u)
     (h_machine : ∀ (ω : {ω // (S.winnerSpec f ordered).B.usable ω}) a' s',
       let V := S.winnerSpec f ordered
@@ -602,8 +599,6 @@ def winnerDirectSpec :
       famA := famA
       η_ev := η_ev
       L_ev := L_ev
-      h_usable_tag := h_usable_tag
-      h_η_off := h_η_off
       h_suffix_fee := h_suffix_fee
       h_suffix_hit := h_suffix_hit
       h_machine := h_machine
@@ -622,7 +617,7 @@ def remainingReaderHypotheses_of_winner :
   remainingReaderHypotheses_of_spec
     (winnerDirectSpec (low := low) (hi := hi) (proj := proj)
       S f ordered upper_basis h_upper_rows famD famM famA η_ev L_ev
-      h_usable_tag h_η_off h_suffix_fee h_suffix_hit h_machine UsE hUsE hL_off
+      h_suffix_fee h_suffix_hit h_machine UsE hUsE hL_off
       Nonterm PairEv hcovL hntL hpairL)
 
 /-- Obtain both upper fields from the release condition on this readout.
@@ -639,11 +634,12 @@ def winnerDirectSpecOfRelease
     V.back V.readout).mpr rel
   winnerDirectSpec (low := low) (hi := hi) (proj := proj)
     S f ordered (Classical.choose upper) (Classical.choose_spec upper)
-    famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
+    famD famM famA η_ev L_ev h_suffix_fee h_suffix_hit
     h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
 
 end WinnerInputs
 
+#print axioms usableEta_eq_of_usable
 #print axioms winnerIssuedInput
 #print axioms winnerDirectSpec
 #print axioms winnerDirectSpecOfRelease
