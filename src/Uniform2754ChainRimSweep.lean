@@ -74,39 +74,59 @@ theorem pairedOrder (h : Accounts u q A D) {w : Fin 11} (hw : w.val<8)
   · simp [eq,h.stop]
   exact mul_le_mul_of_nonneg_left (e _ (hs.advance r a le_rfl (fun z => (eq z).elim))) (nz true)
 
-theorem RowPlan.checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
-    (r : W.Ready u k q A D d T) {p : ℕ} (hp : p ≤ 7) :
-    ∀ s, Sound s q →
-      sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
-      sweep u k q d A D T p s ≤ W.read p s := by
+theorem RowPlan.checkedOfRecurrence {W : RowPlan} {F : ℕ → Marked → ℚ}
+    (hu : Width u) (h : Accounts u q A D)
+    (baseAll : ∀ s, Sound s q → F 0 s ≤ W.wild 0 s.base.lit)
+    (baseKept : ∀ s, Sound s q → W.keep 0 s → F 0 s ≤ W.quoted 0 s)
+    (stepEq : ∀ p s, F (p+1) s =
+      pairedStep s q k (current u (index p)) (A (index p) ∅ s.base.lit)
+        (fun j n t c z => F p (s.step j n t c z)))
+    (wildNN : ∀ p ≤ 7, ∀ j, 0 ≤ W.wild p j)
+    (majorNN : ∀ p < 7, ∀ l ≤ q, ∀ n j, 0 ≤ W.major p l n j)
+    (safe : ∀ p < 7, ∀ l ≤ q, ∀ n t, t ≤ n → l+n ≤ q → n < k → ∀ j ≤ l+n,
+      A (index p) ∅ l n t j false + A (index p) ∅ l n t j true ≤ W.major p l n j)
+    (rollAll : ∀ p < 7, ∀ l ≤ q, fallback q k l (W.major p l) (W.wild p) ≤ W.wild (p+1) l)
+    (rollKept : ∀ p < 7, ∀ s, Sound s q → W.keep (p+1) s →
+      W.step u k q A p s ≤ W.quoted (p+1) s) {p : ℕ} (hp : p ≤ 7) :
+    ∀ s, Sound s q → F p s ≤ W.wild p s.base.lit ∧ F p s ≤ W.read p s := by
   induction p with
   | zero =>
     intro s hs
-    rw [sweep]
-    refine ⟨r.baseAll s hs,?_⟩
+    refine ⟨baseAll s hs,?_⟩
     unfold RowPlan.read
     split
-    · exact r.baseKept s hs ‹_›
-    exact r.baseAll s hs
+    · exact baseKept s hs ‹_›
+    exact baseAll s hs
   | succ p ih =>
     intro s hs
     have hb : (index p).val < 8 := by unfold index; simp; omega
     have hl : s.base.lit ≤ q := by unfold Sound Counts.size at hs; omega
-    have hw : sweep u k q d A D T (p+1) s ≤ W.wild (p+1) s.base.lit := by
-      rw [sweep]
-      refine le_trans ?_ (r.rollAll p hp _ hl)
-      exact fallbackBound (w:=index p) (V:=sweep u k q d A D T p) hu hs h hb
-        (r.wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (r.majorNN p hp _ hl)
-        (r.safe p hp _ hl)
+    have hw : F (p+1) s ≤ W.wild (p+1) s.base.lit := by
+      rw [stepEq]
+      refine le_trans ?_ (rollAll p hp _ hl)
+      exact fallbackBound (w:=index p) (V:=F p) hu hs h hb
+        (wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (majorNN p hp _ hl)
+        (safe p hp _ hl)
     refine ⟨hw,?_⟩
     unfold RowPlan.read
     split
     · rename_i hk
-      rw [sweep]
-      refine le_trans ?_ (r.rollKept p hp s hs hk)
-      exact pairedOrder (w:=index p) (F:=sweep u k q d A D T p) (G:=W.read p) h hb hs
+      rw [stepEq]
+      refine le_trans ?_ (rollKept p hp s hs hk)
+      exact pairedOrder (w:=index p) (F:=F p) (G:=W.read p) h hb hs
         (fun v hv => (ih (by omega) v hv).2)
     exact hw
+
+#print axioms RowPlan.checkedOfRecurrence
+
+theorem RowPlan.checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
+    (r : W.Ready u k q A D d T) {p : ℕ} (hp : p ≤ 7) :
+    ∀ s, Sound s q →
+      sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
+      sweep u k q d A D T p s ≤ W.read p s :=
+  RowPlan.checkedOfRecurrence (W:=W) (F:=sweep u k q d A D T) hu h
+    r.baseAll r.baseKept (fun _ _ => rfl)
+    r.wildNN r.majorNN r.safe r.rollAll r.rollKept hp
 
 def RowPlan.initial (W : RowPlan) (i : ℕ) :=
   if i=0 then 0 else W.read 7 ⟨⟨i,0,0,0⟩,0,0,0⟩

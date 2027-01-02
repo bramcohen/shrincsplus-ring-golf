@@ -43,35 +43,10 @@ theorem checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
     (r : Ready W u k q A D d T) {p : ℕ} (hp : p ≤ 7) :
     ∀ s, Sound s q →
       sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
-      sweep u k q d A D T p s ≤ W.read p s := by
-  induction p with
-  | zero =>
-    intro s hs
-    rw [sweep]
-    refine ⟨r.baseAll s hs,?_⟩
-    unfold RowPlan.read
-    split
-    · exact r.baseKept s hs ‹_›
-    exact r.baseAll s hs
-  | succ p ih =>
-    intro s hs
-    have hb : (index p).val < 8 := by unfold index; simp; omega
-    have hl : s.base.lit ≤ q := by unfold Sound Counts.size at hs; omega
-    have hw : sweep u k q d A D T (p+1) s ≤ W.wild (p+1) s.base.lit := by
-      rw [sweep]
-      refine le_trans ?_ (r.rollAll p hp _ hl)
-      exact fallbackBound (w:=index p) (V:=sweep u k q d A D T p) hu hs h hb
-        (r.wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (r.majorNN p hp _ hl)
-        (r.safe p hp _ hl)
-    refine ⟨hw,?_⟩
-    unfold RowPlan.read
-    split
-    · rename_i hk
-      rw [sweep]
-      refine le_trans ?_ (r.rollKept p hp s hs hk)
-      exact pairedOrder (w:=index p) (F:=sweep u k q d A D T p) (G:=W.read p) h hb hs
-        (fun v hv => (ih (by omega) v hv).2)
-    exact hw
+      sweep u k q d A D T p s ≤ W.read p s :=
+  RowPlan.checkedOfRecurrence (W:=W) (F:=sweep u k q d A D T) hu h
+    r.baseAll r.baseKept (fun _ _ => rfl)
+    r.wildNN r.majorNN r.safe r.rollAll r.rollKept hp
 
 theorem root {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
     (r : Ready W u k q A D d T) :
