@@ -83,3 +83,22 @@ In units of 2^(-185) its physicalCap is ceil(2^64 / 135), whereas its
 guard uses 2^64 / 135 + 1. Their difference is exactly 106 / 135 in
 these units, measured by integer division of 2^64 by 135. Hence guard acceptance alone does not justify
 appealing to fitsBids.
+
+## Interface for opportunity fees
+
+For the outer record use an arbitrary PairValues fee and η, together
+with the idle equality and every nonsuffix field in
+RemainingReaderHypotheses. On I replace installedFee by this fee in
+the row test. Everything above through the two rational comparisons
+holds verbatim: sufficient_rows is polymorphic in the cost. For the
+first comparison apply monotonicity of the rational cast into the
+reals and ENNReal.ofReal, followed by cast_sum_le at the actual
+suffix ticks. For the second, marked unfolds to the required signal
+or suffix hit. Both clean cores use the same reset of otherBad.
+All the other fields, including budget at this very fee, are unchanged.
+
+This version does not use the old r6Kind middle or upper classification
+or require an estimate of a transfer against a count of successful
+hits. It leaves the fee and opportunity estimates to their supplier.
+The converse above concerns the rational comparison. No cancellation
+of a possibly truncated ENNReal expression is needed.
