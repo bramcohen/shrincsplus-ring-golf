@@ -36803,6 +36803,7 @@ globs = [
   "SignLogCapMomentPaidPrefixStop2752",
   "SignLogCapMomentPaidOwnerTrace2752",
   "SignLogCapMomentPaidOwnerLastStop2752",
+  "SignLogCapMomentPaidA5LowerTrace2752",
   "SignLogCapMomentSharedHTNoReady2752",
   "ReaderColumnMaskOnly2752",
   "SignLogCapWalkEdgePair2752",

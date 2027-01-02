@@ -94,9 +94,11 @@ theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w
   have banks := ready.banks.trans run.banks
   obtain ⟨rep,aligned⟩ := matchModels entry bounds frame (banks.incoming prev)
     (banks.lower fresh) shared.2.2 ⟨t,qs,build,shared,banks.buffer⟩ tree valid run.result base chosen
-  obtain ⟨i,path,_,cap⟩ := build.path
-  obtain ⟨k,search,_,cost⟩ := run.path
-  refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),?_,rep,frame,
+  obtain ⟨i,path,buildTrace,cap⟩ := build.path
+  obtain ⟨k,search,searchTrace,cost⟩ := run.path
+  have actual : TracePrefix f (stop l) s v ((4+i)+(j+k)) (qs ++ rs) := by
+    simpa only [List.nil_append] using buildTrace.trans (empty.trans searchTrace)
+  refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),actual,?_,rep,frame,
     (entry.top.move build.retained).extend banks,
     allowJoin allow ok,aligned⟩
   have enough := Retry.request_room x.p l
