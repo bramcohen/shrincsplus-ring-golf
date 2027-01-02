@@ -549,6 +549,19 @@ namespace and option headers and any auxiliary definitions
 must still be priced. The split and front rows do not establish
 that those imports suffice.
 
+There is a specific reason to prefer the split estimate over the
+front estimate. The left side of suffix_HRef_fast uses suffix,
+defined in Uniform2752FrontSplit. The two imports of the front
+option alone do not reach it. Its definition sums three terms,
+with term f equal to H h (7*f+z) if first ≤ f and zero otherwise.
+Keeping that import avoids changing the statement, at a measured
+incremental cost of 2415 body bytes for the split set of imports.
+The front option would need to move the definition too or unfold
+it in the statement. RetainedFrontMenuBridge supplies totalVec
+and totalVec_getD. RetainedFrontUnivMenuAll supplies
+extraRef_eq_univMenu. The other import obligations still need
+an elaboration check.
+
 The slow version can substitute sieveCache at the source and
 remove the call to sieveCacheFast_eq in the proof. The old
 equality is a check on the mathematical result. It does not
@@ -575,3 +588,77 @@ packed bytes for the shared code, including overhead beyond the
 Using both estimates leaves 1191019 bytes plus any assembly
 growth. These calculations do not include the optional R6
 diagnostic or count the lag and window alternative a second time.
+
+### Sensitivity to retaining Sweep
+
+The midpoint increment above assumes the Sweep imports can
+leave. Following g6r7's observation on #629, the same RT-14c
+replay also adds Uniform2752SweepDonor and Uniform2752SweepRetained
+as roots. Donor already reaches Retained. With these roots, H
+by itself exposes only 400 modules and 872807 R1 body bytes.
+Under the split it exposes 647 modules and 1361382 bytes.
+Under the slow cache it exposes 744 modules and 1676413 bytes.
+These are measured on the same fixed v8 inventory.
+
+Use 1100000 packed bytes for the hypothetical Heavy replacement,
+and 20000 more for the split. At the R5b ratio above, even
+removing every exposed byte would leave an estimated net loss
+of 310879 bytes with the existing cache. The split and slow
+alternatives give estimated gains of at most 110851 and 415677
+bytes in this model. In particular the split cannot deliver
+the previous 877256-byte estimate while keeping Sweep intact.
+
+### Packer v9 on the same RT-14c source
+
+Use `python3 -IB docs/reduction/scripts/size_provider_v9_2752.py`
+for the v9 packer at c1dd2c8baa4ad05336a7c5bb18f679ff57dfc750.
+The measured R1 file total is 44718960 bytes, including headers.
+The five cuts on the fixed R1 bodies now expose 12822137 bytes,
+down 76219 bytes from v8. With the three returns the five expose
+8394247 bytes. The four-import front split instead gives 14393786
+bytes for the five cuts before replacement costs and without
+the three returns. If Sweep stays, the H cut alone exposes 867101
+bytes, 1350169 with the split and 1664019 with the slow cache.
+These are alternative inventories of the same sources.
+
+The individual v9 R1 body counts in H, L, B, K, C order are
+1317067, 5273883, 1722318, 1230819 and 1223858. A further 2054192
+bytes are shared. At the matched v9 R6/R1 ratio 39779356/44718960
+and the same fractions and replacement allowances, the estimates
+are 1799208, 4103575 and 6316577 packed bytes saved. This leaves
+2121349 bytes at the midpoint before assembly growth. The high
+case has a margin of only 91653 bytes before growth and assumes
+the larger Heavy cut without the Sweep imports.
+
+### The Sweep rank dependency
+
+The following additional measurements use the v9 lengths and
+the closure operation in size_provider_bodies_2752.py. Start
+with H and S1bCheckFast blocked and the four split imports added
+to both certificate roots. Add SweepDonor. The difference is
+434 modules and 1538547 body bytes, also the difference between
+2888716 for H with the split and 1350169 after keeping Sweep.
+
+In the resulting live graph only SweepDirected imports
+S1bRankPacking. Block that module too. The difference relative
+to the graph with SweepDonor restored is 19 modules and 293180
+bytes. Return S1bBoxesK0 and S1bBoxesK2, keeping the block.
+The loss is now just nine modules and 81397 bytes, before
+paying for the extracted declarations. The nine are S1bRankPacking
+and the Retained modules Columns, Concrete, Cover, Owners,
+PathBill, Paths, Sheet and Timeline. The module prefix throughout
+this comparison is Uniform2752.
+
+SweepDirected needs selectBoxK, shapesK and supportedBookK with
+the final argument of selectBoxK fixed to none. In particular,
+count_le_field_true pays the upper direction using the true
+field, while field_false_le_count uses the false field minus one
+for the lower direction. A single upper estimate would not supply
+both. For block one and widths indexed by zero or two, the none
+cases of supportedBookK use boxK0_none_valid and boxK2_none_valid.
+At width index one use supportedBook. For other blocks, equality
+of the tariff supports reduces validity to supportedBook too.
+Extracting the selector and these two proofs over the box modules
+would preserve the same arithmetic. Other transitive names and
+elaboration remain gaps. The rest of the large supplier pool
+cannot be charged to the removal of this import.

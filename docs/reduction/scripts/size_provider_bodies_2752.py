@@ -207,6 +207,16 @@ def analyze(edges, raw, bodies, source=SOURCE):
                 row(label+"-"+tag, current - after)
                 row(label+"-"+tag+"-total", full - after)
 
+        sweep = [name("Uniform2752SweepDonor"), name("Uniform2752SweepRetained")]
+        assert sweep[1] in closure(sweep[:1])
+        starts = list(old.ROOTS) + sweep
+        heavy = set(old.PROVIDERS["H"])
+        assert [m for m in closure(starts, heavy) if fast in edges[m]] == [pair]
+        split = support + [name("RetainedFrontMenuBridge"), name("Uniform2752FrontSplit")]
+        row("sweep-existing", full - closure(starts, heavy))
+        row("sweep-split", full - closure(starts + split, heavy | {fast}))
+        row("sweep-slow", full - closure(starts, heavy | {fast}))
+
     families = "Warm Radius Late Repair Rim Ordered Ordinary Outside".split()
     reserve = ("LateWeighted LateDirect Late22 WarmProofTraceStream RimArithmetic "
                "LateProduct JointFrontAll22 JointAllPrices22").split()

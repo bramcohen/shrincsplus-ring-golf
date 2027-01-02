@@ -272,3 +272,37 @@ The pinned checker measured 40336683 bytes and 553 entries, with
 only the size error. This leaves 6782251 bytes to remove. The
 333582-byte improvement is conditional on the matcher change.
 Neither run checked elaboration, kernel time or the comparator.
+
+## Matched v9 control on RT-14c
+
+Use the previous command with the same source and checker in a
+clean checkout of packer
+`c1dd2c8baa4ad05336a7c5bb18f679ff57dfc750`.
+Set OUTPUT to a fresh directory and add `--post-shorten-names`.
+No edits to the matcher, source or packer are needed. R5b now
+keeps the root theorem keyword. P549.lean line 23 declares
+certificate_reduced and the built-in R6 assertion reports
+the same 801-byte statement before and after shortening, SHA-256
+`c4290edeed72c5fa5181101ccd8e79e54e9351b394c64bf8bf0dd8df123ddab9`.
+
+| Measured stage | Bytes |
+| --- | ---: |
+| R4 | 53283668 |
+| R3 | 53212614 |
+| R1 | 44718960 |
+| R2 including venue files | 41842170 |
+| R5c including venue files | 40273735 |
+| Adjacent opens including venue files | 40246010 |
+| R5b including venue files | 40105026 |
+| R6 including venue files | 39779356 |
+
+The pinned checker measured **39779356 bytes and 553 entries**,
+with the size limit the only error. The gap is 6224924 bytes.
+The v9 run through R5b measured 40105026 bytes. This is 565239
+bytes below R5b on v8. The final shortening pass saved 325670
+more, giving a total improvement of 890909 bytes over unmodified
+v8 through R5b. Comparing both runs through R6 instead, with the
+v8 matcher diagnostic, gives a difference of 557327 bytes. These
+comparisons share the same v9 result. They cannot be added.
+Neither package has been verified here by full elaboration and
+comparison.
