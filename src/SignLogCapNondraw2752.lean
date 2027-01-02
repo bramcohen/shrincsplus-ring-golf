@@ -1248,6 +1248,45 @@ theorem joinNode_fixed_short {T_amb : ℕ} (k : Fin 3) (d : Fin 8)
   rw [hcnt] at hlt_disc
   simpa only [Fixed.short, joinNodeFixedSite, cntS] using hlt_disc
 
+/-- A deficient full old child square yields the same charged fixed-site shortage,
+even if the enlarged join later succeeds. -/
+theorem joinNode_fixed_short_of_old_square {T_amb : ℕ} (k : Fin 3) (d : Fin 8)
+    (agree : V → V → Bool) (newCap : ℕ)
+    (left right : TreeModel Q V)
+    (hL_old : (widths k).get d.succ ≤ left.oldCap)
+    (hR_old : (widths k).get d.succ ≤ right.oldCap)
+    (hagree : ∀ a1 a2 : Ans, agree (left.outDec a1) (right.outDec a2) =
+      decide ((lowBits 120 a1).val % (moduli k).get d =
+        (lowBits 120 a2).val % (moduli k).get d))
+    (emb : Fin ((left.T + right.T) + newCap) ↪ Fin T_amb)
+    (ω : Fin T_amb → Ans) (xs ys : List V)
+    (hL : left.evalSlot ((ω ∘ emb) ∘ ((embAddLeft left.T right.T).trans
+      (embAddLeft (left.T + right.T) newCap))) = some xs)
+    (hR : right.evalSlot ((ω ∘ emb) ∘ ((embAddRight left.T right.T).trans
+      (embAddLeft (left.T + right.T) newCap))) = some ys)
+    (hlt : (disc agree xs ys (2 * (widths k).get d.succ)).length <
+      (widths k).get d.castSucc) :
+    (joinNodeFixedSite k d left right newCap hL_old hR_old emb).short
+      (fun t => lowBits 120 (ω t)) := by
+  let m := (widths k).get d.succ
+  let mod := (moduli k).get d
+  have hxs_len : m ≤ xs.length := hL_old.trans (left.slot_spec _ xs hL).2.1
+  have hys_len : m ≤ ys.length := hR_old.trans (right.slot_spec _ ys hR).2.1
+  let T_LR := left.T + right.T
+  let eL := (embAddLeft left.T right.T).trans (embAddLeft T_LR newCap)
+  let eR := (embAddRight left.T right.T).trans (embAddLeft T_LR newCap)
+  let sL := left.prefixSlots (hL_old.trans left.old_le_new) (eL.trans emb)
+  let sR := right.prefixSlots (hR_old.trans right.old_le_new) (eR.trans emb)
+  have hcnt := disc_length_eq_cntS agree (fun a => (lowBits 120 a).val % mod)
+    left.outDec right.outDec hagree sL sR ω xs ys hxs_len hys_len
+    (fun idx hidx => left.slot_entry _ xs idx (lt_of_lt_of_le hidx hxs_len) hL)
+    (fun idx hidx => right.slot_entry _ ys idx (lt_of_lt_of_le hidx hys_len) hR)
+  change (disc agree xs ys (2 * m)).length < (widths k).get d.castSucc at hlt
+  rw [hcnt] at hlt
+  simpa only [Fixed.short, joinNodeFixedSite, cntS] using hlt
+
+#print axioms joinNode_fixed_short_of_old_square
+
 end TreeModel
 
 /-! ### 3. Nondraw `RootModel Q V`: `rootOf`, `ovfOf`, zero twins, stopped order, and `CapEvents` -/
