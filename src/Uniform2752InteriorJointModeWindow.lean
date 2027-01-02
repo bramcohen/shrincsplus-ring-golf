@@ -5,6 +5,14 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
 open Finset Bands Bands.Boundary
 set_option autoImplicit false
 
+/-- Filling the first-date mix preserves each canonical operation matrix. -/
+theorem ledger_data_flags (l : Ledger) (q : ℕ) (c : Case) (b : ℕ) :
+    (l.data q c).flags b =
+      (labels b).map (fun f =>
+        { { l.ops b f with f := f } with
+          mix := Dated.sieveTable q (c.2.2 / 4) (l.menu f) }) := by
+  simp [Ledger.data, Dated.fill, Ledger.base, List.map_map]
+
 theorem modeForceFree_plain (j b : ℕ) : modeForceFree j b 0 = (0, 0) := by
   simp [modeForceFree]
 
@@ -69,4 +77,5 @@ theorem upperPair_outside (k : Fin 3) (c : Case) (prev : ℕ)
 #print axioms modeForceFree_free
 #print axioms modeForceFree_forced
 #print axioms upperPair_outside
+#print axioms ledger_data_flags
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
