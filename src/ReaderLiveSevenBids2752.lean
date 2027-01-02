@@ -168,6 +168,26 @@ theorem exact_seven_result
     have fields := live_seven_full_price a Q input b₀ desks d f menu point complete k
     exact ⟨live_seven_feasible a Q input b₀ desks d f menu point complete k,fields.1,fields.2.1⟩
 
+/-- One installed desk family carries the exact row-seven bids and their live
+projection result under the same release-policy base. -/
+theorem installed_exact_seven_result (hQ : 6 ≤ Q)
+    (policy : RawTable → Coins → History images2752.sizes → Query → Bool)
+    (inputBids : T.B → List (Entry images2752.sizes) → Query → Bid)
+    (initial : T.B → Desk images2752.sizes) :
+    let base := withReleasePolicy a Q input d policy
+    ∃ p : T.B → Desk images2752.sizes,
+      deskMatchesGrid a Q input b₀ p base f menu point complete ∧
+      (∀ k : T.B × ReaderLeaf.DeskKey,
+        actualBids (exactSevenProjection a Q input b₀ p base f menu point complete) k =
+          liveSevenBid a Q input b₀ p base f menu point complete k) ∧
+      liveProjectionResult a Q input b₀ p base f menu point complete := by
+  intro base
+  obtain ⟨p, _, matched, test⟩ :=
+    installed_seven_grid a Q input b₀ d f menu point complete hQ policy inputBids initial
+  exact ⟨p, matched,
+    fun k => (exact_seven_bids a Q input b₀ p base f menu point complete k).1,
+    exact_seven_result a Q input b₀ p base f menu point complete matched test⟩
+
 #print axioms exact_seven_bids
 #print axioms exact_seven_paths
 #print axioms exact_seven_result
@@ -177,5 +197,6 @@ theorem exact_seven_result
 #print axioms live_seven_edges
 #print axioms live_seven_pays
 #print axioms live_seven_joint
+#print axioms installed_exact_seven_result
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
