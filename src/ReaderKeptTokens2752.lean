@@ -69,6 +69,26 @@ theorem kept_agree_iff_tokens (l r : Node × Node) (w : BitVec 256) (K : Place �
     · rintro ⟨p,hit,mem⟩
       exact ⟨p,(picked_other_iff_token l hit).mpr (tokens p mem (.inr hit)).symm,mem⟩
 
+theorem exists_picked (pair : Node × Node) (p : Place) :
+    ∃ w, picked pair w p := by
+  have pos : 0 < Alias29.rawMass p := by
+    unfold Alias29.rawMass Alias29.multiplicity
+    split_ifs <;> decide
+  let packet : Packet := ⟨p,0,⟨0,pos⟩,(0,0),0,0⟩
+  let word := layout.symm (packet,TopTokens.mark pair packet)
+  refine ⟨word.val,?_⟩
+  rw [picked,pick,dif_pos word.property]
+  change (if (layout word).2 = TopTokens.mark pair (layout word).1 then
+    some (layout word).1.1 else none) = some p
+  have eq : layout word = (packet,TopTokens.mark pair packet) := layout.apply_symm_apply _
+  rw [eq,if_pos rfl]
+
+set_option maxRecDepth 4000 in
+theorem all_ones_invalid : ¬ good (BitVec.ofNat 256 (2^256-1)) := by
+  decide
+
+#print axioms exists_picked
+#print axioms all_ones_invalid
 #print axioms picked_other_iff_token
 #print axioms picked_same_place
 #print axioms kept_agree_iff_tokens
