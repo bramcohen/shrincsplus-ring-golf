@@ -8,9 +8,13 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
+theorem lowerReturnsTraced (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : LowerReturnsTraced x d w l y u s :=
+  lowerReturnsOfRecordsTraced (recordBounds x.p l)
+
 theorem lowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     (u s : MachineState) : LowerReturns x d w l y u s :=
-  lowerReturnsOfRecords (recordBounds x.p l)
+  (lowerReturnsTraced x d w l y u s).forget
 
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
 
@@ -22,6 +26,7 @@ theorem entryReports (launch : Launch x d w) (entry : Entry x d w l y u s) (f : 
     Reports f x.v s l y x.p (baseAt x.p l) (chosenAt x.p l) (reportSteps l) :=
   reportsAtHash (lowerReturns x d w l y u s) launch entry f
 
+#print axioms lowerReturnsTraced
 #print axioms lowerReturns
 #print axioms entryProduct
 #print axioms entryReports

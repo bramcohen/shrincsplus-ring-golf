@@ -72,6 +72,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog.Refusal (Row)
 open SignerLog.Scan (Both FailureAt' SavedFor failedStage)
 open SignerLog.CapIssue (Reaches)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
@@ -83,12 +84,13 @@ variable {entry tree s : MachineState} {h : Hash} {mark : Mark}
     {fs : History Place} {i j : ℕ} {p : Place}
 
 /-- logCut: the failure log reaches the cut at the incremented counters. -/
-theorem failure_kept_exact {f : Stage}
+theorem failure_kept_steps {f : Stage}
     (w : Windows SignerLog.image) (bank : BankFrom tree s) (site : FailureAt' s p f)
     (base : s.getReg .x2 = 0x18d0) (live : Active i j) (order : j ≤ i)
     (ix : s.getMem 0x18d0 = BitVec.ofNat 64 (i+1)) (paid : (s.getMem 0x18d8).toNat = j+1)
     (len : fs.length = j) (both : Both fs s) (d : Carry entry tree h mark s) :
-    Reaches s h (Cut (ScanKept entry tree h mark ((p,f)::fs)) (i+1) (j+1)) := by
+    ∃ t n c, Steps SignerLog.image s n c t ∧
+      Cut (ScanKept entry tree h mark ((p,f)::fs)) (i+1) (j+1) t := by
   obtain ⟨k,cap,t,run,pc,sp,ok,mem⟩ :=
     SignerLog.Scan.write site base both (by have := live.1; omega)
   have ix' : t.getMem 0x18d0 = BitVec.ofNat 64 (i+1) :=
@@ -106,13 +108,23 @@ theorem failure_kept_exact {f : Stage}
     ⟨pc,sp,by unfold Active at live; omega,ix',paid',
       fun act => ScanKept.reenter (bank.extend banks) (restored_scan sp ix' paid' act (Nat.succ_le_succ order)
         (congrArg Nat.succ len) ok data)⟩
-  obtain ⟨e,arr,cut⟩ := SignerLog.CapIssue.AfterWrite.reaches w a
-  exact ⟨e,.steps run arr,cut⟩
+  obtain ⟨e,_,_,tail,cut⟩ := SignerLog.CapIssue.AfterWrite.steps w a
+  exact ⟨e,_,_,run.trans tail,cut⟩
+
+theorem failure_kept_exact {f : Stage}
+    (w : Windows SignerLog.image) (bank : BankFrom tree s) (site : FailureAt' s p f)
+    (base : s.getReg .x2 = 0x18d0) (live : Active i j) (order : j ≤ i)
+    (ix : s.getMem 0x18d0 = BitVec.ofNat 64 (i+1)) (paid : (s.getMem 0x18d8).toNat = j+1)
+    (len : fs.length = j) (both : Both fs s) (d : Carry entry tree h mark s) :
+    Reaches s h (Cut (ScanKept entry tree h mark ((p,f)::fs)) (i+1) (j+1)) := by
+  obtain ⟨e,_,_,run,cut⟩ := failure_kept_steps w bank site base live order ix paid len both d
+  exact ⟨e,.steps run (.next rfl),cut⟩
 
 /-- zeroCut: a zero status at the caller reaches the cut. -/
-theorem Back.zero_kept_exact {r : Row} (d : Back entry tree h mark fs i j p r s)
+theorem Back.zero_kept_steps {r : Row} (d : Back entry tree h mark fs i j p r s)
     (w : Windows SignerLog.image) (bank : BankFrom tree s) (zero : s.getReg .x10 = 0) :
-    Reaches s h (Cut (ScanKept entry tree h mark ((p,failedStage r)::fs)) (i+1) (j+1)) := by
+    ∃ t n c, Steps SignerLog.image s n c t ∧
+      Cut (ScanKept entry tree h mark ((p,failedStage r)::fs)) (i+1) (j+1) t := by
   obtain ⟨t,run,pc,sp,mem⟩ := caller_zero r s d.pc zero
   have save : SavedFor t p (failedStage r) := by
     have a := d.saved
@@ -120,11 +132,19 @@ theorem Back.zero_kept_exact {r : Row} (d : Back entry tree h mark fs i j p r s)
   have point : t.pc = SignerLog.Scan.failurePC (failedStage r) :=
     pc.trans (by cases r <;> rfl)
   have kept : BankFrom tree t := bank.move (.of_frame (fun q _ => mem q))
-  obtain ⟨e,arr,cut⟩ := failure_kept_exact w kept ⟨point,save⟩ (sp.trans d.base) d.live d.order
+  obtain ⟨e,_,_,tail,cut⟩ := failure_kept_steps w kept ⟨point,save⟩ (sp.trans d.base) d.live d.order
     ((mem _).trans d.ix) (by rw [mem,d.paid]) d.len (d.both.frame fun x _ => mem x)
     (d.carry.transfer fun x _ => mem x)
-  exact ⟨e,.steps run arr,cut⟩
+  exact ⟨e,_,_,run.trans tail,cut⟩
 
+theorem Back.zero_kept_exact {r : Row} (d : Back entry tree h mark fs i j p r s)
+    (w : Windows SignerLog.image) (bank : BankFrom tree s) (zero : s.getReg .x10 = 0) :
+    Reaches s h (Cut (ScanKept entry tree h mark ((p,failedStage r)::fs)) (i+1) (j+1)) := by
+  obtain ⟨e,_,_,run,cut⟩ := d.zero_kept_steps w bank zero
+  exact ⟨e,.steps run (.next rfl),cut⟩
+
+#print axioms failure_kept_steps
+#print axioms Back.zero_kept_steps
 #print axioms failure_kept_exact
 #print axioms Back.zero_kept_exact
 end Alias29.U2752.LogCap

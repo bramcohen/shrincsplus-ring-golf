@@ -10,7 +10,7 @@ open Attached (Layer)
 open Attached.Route (Report)
 open Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
-open Issue (Prefix)
+open Issue (Prefix TracePrefix)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
@@ -23,7 +23,21 @@ def LowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
       Report retryExtra x.p l s t ∧ Attached.Route.LowerCall.Preserved s t ∧ BankFrom x.old t ∧
       heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs
 
+def LowerReturnsTraced (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : Prop :=
+  Launch x d w → Entry x d w l y u s → ∀ f : Hash,
+    ∃ t i qs, Prefix image f (stop l) s t i ∧ TracePrefix f (stop l) s t i qs ∧
+      i + Retry.allowance x.p l ≤ reportSteps l ∧
+      Report retryExtra x.p l s t ∧ Attached.Route.LowerCall.Preserved s t ∧ BankFrom x.old t ∧
+      heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs
+
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+
+theorem LowerReturnsTraced.forget (out : LowerReturnsTraced x d w l y u s) :
+    LowerReturns x d w l y u s := by
+  intro launch entry f
+  obtain ⟨t,i,qs,path,_,remaining⟩ := out launch entry f
+  exact ⟨t,i,qs,path,remaining⟩
 
 theorem reportsAtHash (out : LowerReturns x d w l y u s)
     (launch : Launch x d w) (entry : Entry x d w l y u s) (f : Hash) :
@@ -39,6 +53,7 @@ theorem LowerReturns.product (out : LowerReturns x d w l y u s)
   obtain ⟨t,i,qs,path,cost,rep,keep,top,allowed,both⟩ := out launch entry x.h
   exact productOfReturns entry path cost rep keep top allowed both
 
+#print axioms LowerReturnsTraced.forget
 #print axioms reportsAtHash
 #print axioms LowerReturns.product
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
