@@ -152,6 +152,15 @@ can enter through `RemainingReaderHypotheses.eM`, or through
 a constructor taking `eM` directly. It cannot by itself
 construct `MiddleFibreFamily` or pay against the current
 hit-dependent `installedZ`.
+`ReaderProbeSeed2752.CanMove.ofSeed` on the same historical
+branch reduces the flow to a shared finite seed, two request
+maps, their left and right marginals, and preservation of the
+old requested label on the positive-weight source rows.
+`Uniform2752ReaderMiddleSide.selected` already gives the
+selected label and operand on a hit. Its unary branch also
+selects visible sources, so a pre-hit request needs the
+unary `hid` test before it enters the winning-mass calculation.
+For half calls the existing `Elig` tests already include `hid`.
 For the low and upper terms use the analogous
 `StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
 the bundle does not obtain them simply by changing the
