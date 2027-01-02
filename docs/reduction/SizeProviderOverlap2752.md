@@ -258,3 +258,129 @@ The resulting 43774-byte margin cannot be treated as a solution.
 It assumes the full signer cut, free removal of every remaining
 shared byte and no supplier growth. No credit for RP-1 residuals
 or a later packer is included in this comparison.
+
+## Two more supplier edges
+
+The same replay tests the RP-1 cuts discussed by g6r7 and Cedar.
+For the first change, T, remove Uniform2754OutsideTripleOwnerKeepTotal
+from the sole importer Uniform2754ChainRimPostLagLoad. Add
+Uniform2754OutsideTripleEdgePrice and Uniform2754OutsideTripleInteriorCell.
+Keep Uniform2754ChainRimLedger. The script adds the two new imports as
+roots, which gives the same reachability while the importer stays live.
+For D, block Uniform2754ChainRadiusProofJointShiftDeck. This models
+replacing its uses in both ChainWarmFour and ShiftJoined.
+
+Measured R1 bodies lost relative to each indicated starting graph
+are as follows. The five-cut result is the same with or without
+the three returned imports.
+
+| Starting graph | T | D | Both | Only lost together |
+| --- | ---: | ---: | ---: | ---: |
+| RT-14b | 359545 | 1906 | 361451 | 0 |
+| After five | 359545 | 865763 | 1509163 | 283855 |
+
+The last entry is 79 modules out of 605. Counting T and D separately
+loses that interaction. Applying the larger combined figure before
+the five replacements would overstate the exposed pool by 1147712
+bytes. These are gross counts. D still needs a proof of Due and
+the terminal price for the chosen deck. It cannot be credited
+merely by cutting imports.
+
+### Replacing the lost inactivity argument
+
+T by itself removes 125 modules. The new import closure contains
+OutsideTripleMajorGate, OutsideTripleBalance, OutsideTripleResidualSplit,
+OrdinaryHistoryOther, OrdinaryHistorySplitThree and FinalBalance21,
+all with the Uniform2754 prefix. It loses OutsideTripleSharpTotal.
+This matters because Lag.charge uses Age.inactive twice, and
+Physical.tiny uses it once. Restoring SharpTotal would reduce the
+gross cut to 102 modules and 320211 bytes.
+
+The actual goals require less. For j outside inRange, unfold
+ordered from OrdinaryHistorySplitThree. Both branches on the
+load give zero, since even in the positive branch the inner
+test fails. For load i.val+1 below four, the outer test fails
+below three. At exactly three, i = 2 by Fin.ext, so use the
+second conjunct of Major.tripleZero j k from OutsideTripleMajorGate.
+This also handles Physical.tiny directly since its lower bound
+already gives three. These cases replace the three uses without
+claiming inactivity at larger loads.
+
+The import graph and these equalities do not establish that
+all downstream uses of transitive names and instances resolve.
+The Lean checks of those uses, the replacement itself and any
+resulting net saving remain gaps.
+
+### Cost of reusing the deck proof
+
+The ShiftDeck proof of naturalChecked invokes familyChecked
+with onePaid and rewrites using rowPriceEq and earlyEq. The
+following measured sensitivity test starts after the five cuts
+and the three returned imports. It makes T and D, then adds
+back the listed dependency as a root. The numbers are gross
+R1 body bytes absent relative to the starting graph, including T.
+The replay uses the prefix Uniform2754ChainRadiusProof.
+
+| Proof reused | Import restored | Modules lost | Bytes lost |
+| --- | --- | ---: | ---: |
+| onePaid | JointShiftLite | 133 | 378316 |
+| familyChecked | JointOwnerBookMenu | 145 | 407750 |
+| earlyEq | JointShiftRoll | 588 | 1463924 |
+| rowPriceEq | JointShiftRow | 129 | 368380 |
+| All four | All four | 126 | 361451 |
+
+Any one of the first, second or fourth imports brings back
+all 79 shared modules. JointShiftRoll brings back none of them.
+Reusing all four leaves just 1906 bytes beyond T, the body
+of ShiftDeck itself. A replacement based on familyChecked alone
+has a budget of at most 48205 bytes beyond T before its own
+costs, including any replacement for onePaid. Consequently
+the larger saving needs a different supplier of Due or narrower
+imports within its proof. No change to the probability bound
+is budgeted here. The kernel cost of a replacement proof is
+unknown.
+
+### An alternative that keeps the deck
+
+Leave ShiftDeck in place. Remove SmallPinWhole from its only
+importer ChainCompactWindowPrice, called the window below. Call
+this change U. The window already imports ChainCompactWindowShift.
+Its usable predicate says that c is below ten and there exists
+a b below 2^c satisfying At k t r (c,b) x. The existential is
+exactly Interior.Traffic.LeftAt. Replace LeftAt in Rates by this
+existential, and make the same substitution in the local equivalence
+used to apply rates. The proof of the equivalence already discharges
+the extra conjunct from c below nine. This preserves the predicate
+definitionally. Remove the open of Interior.Traffic if unused.
+
+The replay counts 655 modules in the full reverse import closure
+of the window, including itself. A scan of their source after
+stripping strings and comments finds neither wholePrice nor
+widthRate, and the only two LeftAt matches are the ones above.
+The earlier scan of 210 modules on the five-cut graph with the
+three returns was a subset. These scans cannot check implicit uses
+or the effect of unqualified names.
+
+Measured on either starting graph, U alone loses 11 modules and
+8472 R1 body bytes. T and U together lose 202 modules and 623542
+bytes. Of that, 66 modules and 255525 bytes are in the 79-module
+intersection above. Count those bytes once. The forwarded imports
+of SmallPinPooled in the shaken graph explain why a small local
+change can affect so much of the graph.
+
+An optional further step is to split DemandBit and covers out
+of OutsideTripleDestinationJointMasks. They survive shaking.
+Keep their current namespace and import OutsideTripleDestinationDominate
+for repairBit and the existing contact masks for supplies.
+ChainCompactWindowMinimal.joint uses the disjoint sum directly,
+with its left branch handled by splitGuard and right branch by
+repaired. The graph test blocks JointMasks after T and U and
+restores Dominate. It loses 213 modules and 650241 bytes, before
+paying for the two moved declarations and any extra imports.
+The 26699-byte increment includes the original JointMasks body.
+
+Estimated change to the bound is zero μG for these definitional
+changes. No extra arithmetic certificate is needed. Kernel time,
+the replacement size, transitive import sufficiency and actual
+packed savings are unverified. The T plus U route is an alternative
+to charging the shared pool to D.
