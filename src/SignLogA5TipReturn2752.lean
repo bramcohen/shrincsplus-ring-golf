@@ -36,12 +36,16 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
     (old : Both x A c L s t) (leaf : h.count ≤ j) (hi : j < 2*h.count)
     (left : AtTip h c s j) (right : AtTip h c t j)
     (spine : Spine h c s t j) (rest : Resting h A c s t 0) :
-    ∃ u v len M, OwnerWalk x.h x.p s t u v len ∧ Boundary x h u v M ∧
-      M+(6+len) ≤ rank A c L s j := by
+    ∃ u v len K fills parent,
+      OwnerWalk x.h x.p s t u v len ∧
+      GoodBlocks x.h Issue.ownerStop (.leaf x.p) s u len (fills+1) ∧
+      blockAllowance (bump c j 1) K u + (fills+1) = blockAllowance c L s ∧
+      NewRow x A (bump c j 1) K u v (j/2) parent ∧
+      rank A (bump c j 1) K u (j/2) + suffix parent 0 + (6+len) ≤ rank A c L s j := by
   have size : 3 < h.count := by cases h <;> decide
   have la := f.offers.1.move held.left
   have lb := f.offers.2.move held.right
-  obtain ⟨u,v,len,K,_,walk,_,_,book,out,_,cost⟩ :=
+  obtain ⟨u,v,len,K,fills,walk,trace,debit,book,out,_,cost⟩ :=
     old.ok.book.tipRun x.h old.ctx.data la lb leaf hi left right old.twins
   obtain ⟨_,_,one,two,_⟩ := out.calls
   have l := left.finish old.ok.book.left leaf hi old.ctrl one
@@ -59,7 +63,9 @@ theorem tipReturn (f : Front x d w target y z a b) (held : Held a b s t)
   have idle := (rest.skip j).returnTo src l.update r.update (by intro lt; omega)
   have fresh := next.fresh (by omega : 1 < j/2) (wait.supplied src l.update r.update)
     after idle l.pc r.pc (by rw [l.ptr,← src]) (by rw [r.ptr,← src])
-  exact ⟨u,v,len,_,walk,.fresh fresh,
+  have counter : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
+  have paid := blockAllowance_append old.left.toInventory (by omega : 1 ≤ j) hi left.room l.update debit counter
+  exact ⟨u,v,len,K,fills,m,walk,trace,paid,fresh,
     Reserve.rankTip leaf hi old.left.toInventory left.room wait.left src l.update cost A⟩
 
 theorem Seeking.tip (a' : Seeking x A c L s t j)
@@ -78,12 +84,13 @@ theorem Seeking.tip (a' : Seeking x A c L s t j)
       simpa only [(sameFrames one two c j).finish,(sameFrames one two c j).limit] using room⟩
   have right : AtTip h c o j :=
     ⟨now.right,now.other,menuParams f.pair.second here.right,pc',ptr',now.room a'.lo a'.hi left.room⟩
-  obtain ⟨u,v,len,M,walk,cut,cost⟩ := tipReturn f here now leaf a'.hi left right
+  obtain ⟨u,v,len,K,_,parent,walk,_,_,cut,cost⟩ := tipReturn f here now leaf a'.hi left right
     (a'.spine.move (fun i _ _ _ => sameFrames one two c i))
     (a'.rest.move (fun i _ _ _ => sameFrames one two c i))
   rw [Reserve.rankSame (sameUpdate one)] at cost
-  have next := ih (by omega : M < rank A c L s j) (walk.held here) cut
-  exact (next.prepend (B := M+len) walk le_rfl).prepend enter (by omega)
+  let M := rank A (bump c j 1) K u (j/2) + suffix parent 0
+  have next := ih (by dsimp [M]; omega : M < rank A c L s j) (walk.held here) (.fresh cut)
+  exact (next.prepend (B := M+len) walk le_rfl).prepend enter (by dsimp [M]; omega)
 
 #print axioms tipReturn
 #print axioms Seeking.tip

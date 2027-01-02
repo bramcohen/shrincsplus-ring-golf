@@ -63,7 +63,7 @@ theorem Context.indexed {P : MachineState → Prop} {B : ℕ} (ctx : Context h x
       IndexedPair h A c L x.p s t u v j n (k+r+1) →
       pairBudgetFor P x.h x.p u v (B+credit u) (B+credit v)) :
     pairBudgetFor P x.h x.p s t (B+2613+credit s) (B+2613+credit t) := by
-  obtain ⟨i,o,enter,st⟩ := ctx.childPair ok x.h l m child draw room same
+  obtain ⟨i,o,enter,_,st⟩ := ctx.childPair ok x.h l m child draw room same
   have tables := dir.pending ctx.desc st l.space m.space
   obtain ⟨items,ends,table,live,keys⟩ := tables j child
   have head := headUpdate heads st.left.unchanged

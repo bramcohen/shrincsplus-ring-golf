@@ -50,7 +50,7 @@ theorem MatchCut.deepReturn (cut : MatchCut x A c L s t j n k r) (deep : 4 ≤ j
     Within x a b s t (rank A c L s j - 40) := by
   have w := cut.both
   obtain ⟨b₁,b₂,l,z⟩ := cut.rows
-  obtain ⟨u,v,walk,ok,left,right,write,twins,desc⟩ :=
+  obtain ⟨u,v,walk,_,ok,left,right,write,twins,desc⟩ :=
     w.ctx.desc.matchPair w.ok x.h l z deep cut.hi cut.draw cut.room w.twins
   have both : Both x A (bump c j 1) L u v := by
     refine ⟨w.origins.deep w.ctx.desc.left l cut.draw write,ok,⟨desc,w.ctx.data.move left.copy right.copy⟩,

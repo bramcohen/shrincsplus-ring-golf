@@ -57,7 +57,8 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     (l : MatchedRow h A c b s j n k r) (z : MatchedRow h A c d t j n k r)
     (child : j = 2 ∨ j = 3) (draw : Drawn c j n)
     (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v, OwnerWalk oracle p s t u v 42 ∧ Staged h A c L p j s t u v (oracle (request s)) := by
+    ∃ u v, OwnerWalk oracle p s t u v 42 ∧ GoodBlocks oracle ownerStop (.leaf p) s u 42 1 ∧
+      Staged h A c L p j s t u v (oracle (request s)) := by
   have size : 3 < h.count := by cases h <;> decide
   have lo : 1 < j := by omega
   have hi : j < h.count := by omega
@@ -81,18 +82,14 @@ theorem Context.childPair (ctx : Context h p s t) (ok : Sound A c L s t) (oracle
     refine joinAllowed ?_ f.left.tree
     rw [TopHash.header,l.hit.ptr,header]
     exact Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.residue (Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.JoinHeaders.plan h) hi (by omega)
-  have walk : OwnerWalk oracle p s t u v 42 := by
-    refine ⟨one.stable,two.stable,⟨42,⟨path,[request s],physicalTrace,by
-      intro q hq
-      rw [List.mem_singleton] at hq
-      rw [hq,← eq]
-      exact allowed⟩,le_rfl⟩,42,⟨path',[request t],trace,?_⟩,le_rfl⟩
-    intro query mem
-    rw [List.mem_singleton] at mem
-    rw [mem]
-    exact allowed
+  have physical : GoodBlocks oracle ownerStop (.leaf p) s u 42 1 :=
+    GoodBlocks.singleton path physicalTrace (eq ▸ allowed)
+  have model : GoodBlocks oracle ownerStop (.leaf p) t v 42 1 :=
+    GoodBlocks.singleton path' trace allowed
+  have walk : OwnerWalk oracle p s t u v 42 :=
+    ⟨one.stable,two.stable,⟨42,physical.good,le_rfl⟩,42,model.good,le_rfl⟩
   obtain ⟨pos,al,_,bound⟩ := one.position
-  refine ⟨u,v,walk,one,two,ok.pending one two l.space z.space,
+  refine ⟨u,v,walk,physical,one,two,ok.pending one two l.space z.space,
     ⟨ctx.desc.move one.transfer two.transfer,ctx.data.move one.copy two.copy⟩,
     pairedFields one.fields.1 two.fields.1 one.fields.2 two.fields.2 pos two.position.1 al bound op hi,
     one.append (l.active hi),two.append (z.active hi),?_,?_,?_⟩

@@ -128,6 +128,17 @@ theorem slotCredit_debit (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.co
   unfold slotCredit
   omega
 
+theorem slotCredit_pos (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
+    (room : endAt s j < limitAt s j) : 1 ≤ slotCredit h s c := by
+  have step := available inv lo hi room
+  have one : capacity s j - c j ≥ 1 := by omega
+  have sum := totalChange (g := fun i => if i = j then 0 else capacity s i - c i)
+    (f := fun i => capacity s i - c i) (n := 2*h.count-1) lo (by omega)
+    (by intro i _ _ ne; rw [if_neg ne])
+  rw [if_pos rfl,Nat.add_zero] at sum
+  unfold slotCredit
+  omega
+
 #print axioms totalEq
 #print axioms totalChange
 #print axioms chargeStep

@@ -71,7 +71,9 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
     (tree : t.getMem 0x2008 = s.getMem 0x2008)
     (place : (s.getMem 0x2008).toNat = Packets.pos pos)
     (same : t.getReg .x26 = s.getReg .x26) :
-    ∃ u v, OwnerWalk oracle pos s t u v (7*c j+55) ∧ Sound A (bump c j 1) L u v ∧
+    ∃ u v, OwnerWalk oracle pos s t u v (7*c j+55) ∧
+      (∃ i, GoodBlocks oracle Issue.ownerStop (.leaf pos) s u i 1 ∧ i ≤ 7*c j+55) ∧
+      Sound A (bump c j 1) L u v ∧
       Returned h A c s u j n (k+r+1) ∧ Returned h A c t v j n (k+r+1) ∧
       (∃ m flag, HT3.Matched.Table s (c j) m ∧
         WriteAt h A c j s u (oracle (OwnerMatched.request s)) m flag) ∧ v.getReg .x26 = u.getReg .x26 := by
@@ -90,16 +92,13 @@ theorem Sound.matchPair (ok : Sound A c L s t) (oracle : Hash) (pos : Place)
   have allowed : permitted (.leaf pos) (request t) := by
     rw [eq]
     exact joinAllowed (by rw [TopHash.header,l.hit.ptr,tag]) place
-  refine ⟨u,v,⟨one.stable,two.stable,⟨i,⟨path,[request s],physicalTrace,by
-      intro q hq
-      rw [List.mem_singleton] at hq
-      rw [hq,← eq]
-      exact allowed⟩,bound⟩,o,⟨path',[request t],trace,?_⟩,le⟩,
-    ok.stored op one two first second l.space z.space,x,y,⟨m,p,left,one⟩,veto one.out two.out same⟩
-  intro query mem
-  rw [List.mem_singleton] at mem
-  rw [mem]
-  exact allowed
+  have physical : GoodBlocks oracle Issue.ownerStop (.leaf pos) s u i 1 :=
+    GoodBlocks.singleton path physicalTrace (eq ▸ allowed)
+  have model : GoodBlocks oracle Issue.ownerStop (.leaf pos) t v o 1 :=
+    GoodBlocks.singleton path' trace allowed
+  exact ⟨u,v,⟨one.stable,two.stable,⟨i,physical.good,bound⟩,o,model.good,le⟩,
+    ⟨i,physical,bound⟩,ok.stored op one two first second l.space z.space,x,y,
+    ⟨m,p,left,one⟩,veto one.out two.out same⟩
 
 #print axioms MatchedRow.active
 #print axioms MatchedRow.run

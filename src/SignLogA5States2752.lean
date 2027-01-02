@@ -71,6 +71,19 @@ structure NewRow (x : Paid) (A c : ℕ → ℕ) (L : Finset (Slot h))
   spine : Spine h c s t j
   rest : Resting h A c s t j
 
+/-- Remaining compression credit at a live Owner search boundary. -/
+def blockAllowance (c : ℕ → ℕ) (L : Finset (Slot h)) (s : MachineState) : ℕ :=
+  Reserve.slotCredit h s c + Cache.blockCredit L + slots s
+
+theorem blockAllowance_append (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
+    (room : endAt s j < limitAt s j) (update : Update s u j 1)
+    {K : Finset (Slot h)} {fills : ℕ} (cache : Cache.blockCredit K + fills = Cache.blockCredit L)
+    (offers : slots u = slots s) :
+    blockAllowance (bump c j 1) K u + (fills+1) = blockAllowance c L s := by
+  have debit := Reserve.slotCredit_debit inv lo hi room update
+  unfold blockAllowance
+  omega
+
 inductive Boundary (x : Paid) (h : Height) (s t : MachineState) : ℕ → Prop where
   | seek {A c : ℕ → ℕ} {L : Finset (Slot h)} {j : ℕ} (atNode : Seeking x A c L s t j) :
       Boundary x h s t (rank A c L s j)

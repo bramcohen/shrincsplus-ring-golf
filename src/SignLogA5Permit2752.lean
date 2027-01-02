@@ -36,6 +36,15 @@ theorem GoodBlocks.dry {h : Hash} {C : MachineState → Prop} {a : Uniform2752.R
     (trace : TracePrefix h C s t e []) : GoodBlocks h C a s t e 0 :=
   ⟨path,[],trace,by simp,rfl⟩
 
+theorem GoodBlocks.singleton {h : Hash} {C : MachineState → Prop}
+    {a : Uniform2752.Reuse.Mask.Addr} {s t : MachineState} {e : ℕ} {q : Query}
+    (path : Prefix image h C s t e) (trace : TracePrefix h C s t e [q])
+    (allowed : permitted a q) : GoodBlocks h C a s t e q.blocks := by
+  refine ⟨path,[q],trace,?_,by simp⟩
+  intro packet mem
+  rw [List.mem_singleton] at mem
+  exact mem.symm ▸ allowed
+
 theorem GoodBlocks.trans {h : Hash} {C : MachineState → Prop} {a : Uniform2752.Reuse.Mask.Addr}
     {s t u : MachineState} {i j b c : ℕ} (first : GoodBlocks h C a s t i b)
     (next : GoodBlocks h C a t u j c) : GoodBlocks h C a s u (i+j) (b+c) := by
