@@ -83,6 +83,17 @@ theorem raisedPrice :
 def ReplayBound (q : ℕ) := ∃ (D : ℕ) (C : Tape.Rates) (K : Program),
   Below (play K q D 9) C ∧ ∀ k : Fin 3,
     Tape.P1.opening (Event.width k) q D C ≤ raised k.val q * (Event.width k)^q
+theorem mkReplay {q D : ℕ} {C : Tape.Rates} {P : Prop}
+    (h : ∃ K : Program, Below (play K q D 9) C ∧ P)
+    (h16 : Tape.P1.opening 16 q D C ≤ raised 0 q * 16^q)
+    (h32 : Tape.P1.opening 32 q D C ≤ raised 1 q * 32^q)
+    (h64 : Tape.P1.opening 64 q D C ≤ raised 2 q * 64^q) : ReplayBound q := by
+  obtain ⟨K, le, _⟩ := h
+  refine ⟨D, C, K, le, fun k => ?_⟩
+  fin_cases k
+  · exact h16
+  · exact h32
+  · exact h64
 theorem replayBound {q : ℕ} (h : ReplayBound q) : ReplayAt raised q := by
   obtain ⟨D,C,K,le,p⟩ := h
   refine ⟨D,_,K,rfl,fun k => le_trans ?_ (p k)⟩

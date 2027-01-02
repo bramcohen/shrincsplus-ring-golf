@@ -32,46 +32,23 @@ import Uniform2754PairedLowWidthRun26B5Rows74To78Check2752
 import Uniform2754PairedLowWidthRun26B5Rows78To81Check2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun26B5
 open FastRows
-open MaskColumns (F P M)
+open MaskColumns (F)
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 private theorem f0 : F mask raw 0 1 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows0To2 rows2To4) (MaskColumns.rows_join rows4To6 rows6To9))
-theorem part0 : test raw offers 0 1 = true := P f0
 private theorem f1 : F mask raw 1 1 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows9To11 rows11To13) (MaskColumns.rows_join rows13To15 (MaskColumns.rows_join rows15To17 rows17To18)))
-theorem part1 : test raw offers 1 1 = true := P f1
 private theorem f2 : F mask raw 2 2 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows18To20 rows20To23) (MaskColumns.rows_join rows23To27 (MaskColumns.rows_join rows27To32 rows32To36)))
-theorem part2 : test raw offers 2 2 = true := P f2
 private theorem f4 : F mask raw 4 1 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows36To38 rows38To40) (MaskColumns.rows_join rows40To42 (MaskColumns.rows_join rows42To44 rows44To45)))
-theorem part4 : test raw offers 4 1 = true := P f4
 private theorem f5 : F mask raw 5 1 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join rows45To48 (MaskColumns.rows_join rows48To52 rows52To54))
-theorem part5 : test raw offers 5 1 = true := P f5
 private theorem f6 : F mask raw 6 1 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows54To56 rows56To59) (MaskColumns.rows_join rows59To62 rows62To63))
-theorem part6 : test raw offers 6 1 = true := P f6
 private theorem f7 : F mask raw 7 2 :=
   MaskColumns.slice_of_rows (MaskColumns.rows_join (MaskColumns.rows_join rows63To65 (MaskColumns.rows_join rows65To68 rows68To72)) (MaskColumns.rows_join rows72To74 (MaskColumns.rows_join rows74To78 rows78To81)))
-theorem part7 : test raw offers 7 2 = true := P f7
-theorem digits : coherentCheck offers = true := by
-  apply MaskColumns.coherent_of_fits (mask := mask) (B := raw)
-  intro x hx
-  by_cases h0 : x < 1
-  · exact MaskColumns.fits_at f0 _ (by omega) (by omega)
-  by_cases h1 : x < 2
-  · exact MaskColumns.fits_at f1 _ (by omega) (by omega)
-  by_cases h2 : x < 4
-  · exact MaskColumns.fits_at f2 _ (by omega) (by omega)
-  by_cases h4 : x < 5
-  · exact MaskColumns.fits_at f4 _ (by omega) (by omega)
-  by_cases h5 : x < 6
-  · exact MaskColumns.fits_at f5 _ (by omega) (by omega)
-  by_cases h6 : x < 7
-  · exact MaskColumns.fits_at f6 _ (by omega) (by omega)
-  exact MaskColumns.fits_at f7 _ (by omega) (by omega)
-#print axioms digits
+theorem ok : Ok 26 mask raw := ok_of_wide broadOK (M (M (M (M (M (M f0 f1) f2) f4) f5) f6) f7)
 end Alias29.PairLite.Tape.P1.Compact.WidthRun26B5
