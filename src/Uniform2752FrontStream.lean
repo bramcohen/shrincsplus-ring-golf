@@ -22,7 +22,8 @@ def stream (col : Nat) :=
 
 theorem source_eq : entries = candidates.flatMap emit := by
   simp only [entries, shortSets_eq, gapOf, gap_eq, delete_eq, colOf_eq, feeOf_eq,
-    profile_eq, arcs_eq, candidates, emit]
+    profile_eq, arcs_eq, candidates]
+  rfl
 
 theorem emit_filter (p : List Nat) (col : Nat) :
     (emit p).filter (fun e => e.1.2.2.2.1 == col) =

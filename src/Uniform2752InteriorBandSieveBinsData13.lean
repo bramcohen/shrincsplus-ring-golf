@@ -10,9 +10,11 @@ set_option Elab.async false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
+open scoped FastLit in
+noncomputable def rows : Rows := eval% buildBinsRowsCached 13
 
 open scoped FastLit in
-noncomputable def rows : Rows := eval% buildBinsRows 13
+private noncomputable def packedWeights : List Nat := eval% weights 13
 
-theorem rows_good : good 13 rows := good_of_9 13 rows
+theorem rows_good : good 13 rows := good_cached_of_9 13 rows packedWeights
 end Uniform2752InteriorBandSieveBinsData13

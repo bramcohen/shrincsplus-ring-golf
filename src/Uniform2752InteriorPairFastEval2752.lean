@@ -1,6 +1,6 @@
 import Uniform2752InteriorPairBridge2752
 import Uniform2752InteriorJointWordTable
-import Uniform2752S1bCheckFast
+import Uniform2752RetainedFrontSieveFast
 
 /-! # Fast kernel evaluator for `fastJointKernel` (`L.3.4.1`)
 

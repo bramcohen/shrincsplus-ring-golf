@@ -18,6 +18,26 @@ def goodRect (i : Nat) (rows : Rows) (eta mBlock colBlock : Nat) : Bool :=
       (List.range 7).all fun k => cellGood i rows eta M (7 * colBlock + k)
     else true
 
+/-- Check the same rectangle using the shared column inputs. -/
+noncomputable def cachedGoodRect (i : Nat) (rows : Rows) (eta mBlock colBlock : Nat) (ws : List Nat) : Bool :=
+  (List.range 3).all fun m =>
+    let M := 3 * mBlock + m
+    if M < 34 then
+      let cols := (List.range 7).map fun k => 7 * colBlock + k
+      cachedColumnsGood i rows eta M cols packedColumns ws
+    else true
+
+theorem cachedGoodRect_eq (i : Nat) (rows : Rows) (eta mBlock colBlock : Nat)
+    (heta : eta < 3) (ws : List Nat) (hweights : ws = weights i) :
+    cachedGoodRect i rows eta mBlock colBlock ws = goodRect i rows eta mBlock colBlock := by
+  unfold cachedGoodRect goodRect
+  refine List.all_congr rfl fun m => ?_
+  dsimp only
+  by_cases hM : 3 * mBlock + m < 34
+  · rw [if_pos hM, if_pos hM, cachedColumnsGood_packed_eq _ _ _ _ _ heta ws hweights, List.all_map]
+    rfl
+  · rw [if_neg hM, if_neg hM]
+
 private theorem cellGood_of_rect (i : Nat) (rows : Rows) (eta M col : Nat)
     (hM : M < 34)
     (h : goodRect i rows eta (M / 3) (col / 7) = true) :

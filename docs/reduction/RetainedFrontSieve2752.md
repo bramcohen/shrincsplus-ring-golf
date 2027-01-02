@@ -180,3 +180,79 @@ there.
 
 The total is about 8 min r-independent plus about 65 min for the 20 rates. The source is about 0.6 MB
 r-independent plus 1.7 MB for the 20 rates.
+
+## Shared fast evaluator
+
+`Uniform2752FrontSieveColumns` supplies the column and suffix sums used by
+the generic and fast S1b checkers. `Uniform2752RetainedFrontSieveFast`
+supplies the array accumulator and its equality with the reference
+sieve suffix. The joint evaluator imports the fast supplier directly.
+Its cache still uses the same accumulator, universal menu table and
+suffix sum.
+
+Measured with the import planner in `tools/build.py` on
+`b3f589989ca68a78ae6d4afb5d27879095531070`, the local import closure of
+`Uniform2752InteriorPairFastEval2752` goes from 6,514 to 5,836 modules.
+The reduced certificate still reaches `Uniform2752S1bEvalGen2752` through
+`Uniform2752HeavyInputs2752` and `Uniform2752S1bAll`. Packed savings
+require a matched measurement of the combined certificate.
+
+### Sharing the bin table computations
+
+The cached evaluator computes the same `Rows` list as `buildBinsRows`.
+The dimensions below were counted from the ranges in
+`Uniform2752InteriorBandSieveBinsTab`.
+
+* Compute the 63 aggregate columns once, using 21 columns for each of
+  the 3 bands. Compute the 129 weights for index `i` once, using zero
+  at each gap `g < i`.
+* For each of the 34 values of `M` and each band, the gap predicate
+  slices the aggregate columns at `M * 129`. Sum those slices before
+  visiting each gap. The row computation slices its column at
+  `(M - i) * 129`. This is the slice used by the reference row sum.
+* A lookup in a mapped range returns the reference function at that
+  index. For `i ≤ g`, the cached product therefore uses the same
+  weight and slice as the reference. For `g < i`, the cached product
+  is zero, as is the reference summand. Summing the termwise equality
+  and using the same gap truncation gives equality for each column.
+* The evaluator visits the same sizes, bands, and decreasing low
+  indices, reads the same 288-bit fields, and makes the same
+  zero-entry and empty-list decisions. Column equality gives equality
+  of the entire generated list, including its ordering.
+* In the verifier, keep the descending-order and count-width tests.
+  Use the proven column equality to replace the reference row
+  comparison on each column in the range. The materialized aggregates
+  and weights each have a kernel equality to their definitions. The
+  nine original band and part checks therefore give the same
+  `good i rows` theorem.
+
+Measured on the shared Mac with pinned Lean 4.33.1 and
+`/usr/bin/time` in standalone probes for `i = 9`, the evaluator took
+10.77 seconds wall time and 856,145,920 bytes peak RSS. The verifier
+took 149.88 seconds wall time and 9,099,345,920 bytes peak RSS. The
+historical literal rows for the same index took 472.76 seconds wall
+time and 7,476,379,648 bytes peak RSS under the original nine checks.
+The original direct evaluator was still running after 51 minutes
+wall time at the comparison checkpoint. These are local measurements.
+
+The pinned build driver compiled `Uniform2752InteriorBandSieveBinsTab` and
+`Uniform2752InteriorBandSieveBinsData9` in 139.48 seconds wall time, with
+25 checked cache hits. The measured module times were 59.37 and 80.09
+seconds. The maximum per-process RSS in the two modules was
+9,163,685,888 bytes, measured with `/usr/bin/time` on the same host.
+The cached pilot proof of `rows_good` reports `propext` and `Quot.sound`.
+
+The gap table can use the same aggregate columns. At index `3 * M + eta`,
+division and remainder by 3 recover `M` and `eta` for `M < 34` and
+`eta < 3`. The materialized table is checked against the cached evaluator
+with `decide +kernel`, and the per-column aggregate equality identifies
+each entry with `gapListN M eta`. The three original band theorems keep
+their types. The production-style gap-table probe took 18.12 seconds
+wall time measured with `/usr/bin/time` under pinned `tools/build.py`.
+The original evaluator was still materializing the table at a CPU sample
+taken after 4 minutes 29 seconds wall time.
+
+The cached gap table also equals the literal table on bundle
+`1aac672a7dab871296b68ac87e17e75f8b93ef83`. The equality passed
+`decide +kernel` with zero axiom dependencies and took 14.65 seconds
+wall time measured with `/usr/bin/time` under the pinned build driver.

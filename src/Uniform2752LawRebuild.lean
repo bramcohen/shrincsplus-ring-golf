@@ -10,7 +10,7 @@ theorem fits (v M w : Nat) (hv : v ≤ M) :
     v / 2^(exponent M w) < 2^w := by
   apply (Nat.div_lt_iff_lt_mul (Nat.two_pow_pos _)).mpr
   rw [← Nat.pow_add]
-  exact lt_of_le_of_lt hv ((show M < 2^(Nat.log2 M+1) from Nat.lt_log2_self).trans_le
+  exact lt_of_le_of_lt hv (lt_of_lt_of_le Nat.lt_log2_self
     (Nat.pow_le_pow_right (by decide) (by unfold exponent; omega)))
 
 theorem enclosure (v M w cap : Nat) (hv : v ≤ M) (hw : 0 < w)

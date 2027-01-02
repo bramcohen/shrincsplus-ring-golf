@@ -2,6 +2,7 @@ import Uniform2752S1bWire
 import Uniform2752RetainedSelectionCheck
 import Uniform2752RetainedTransportCheck
 import Uniform2752RetainedFrontMenuBridge
+import Uniform2752FrontSieveColumns
 import Uniform2752FrontSplit
 import Uniform2752RetainedFeeWord
 
@@ -274,19 +275,6 @@ def computeMenuShardQ (caps : List Nat) (c0 len : Nat) : List (List (List Row)) 
   let cands := Uniform2752InteriorBandSieveProfileA.candidates
   (List.range' c0 len).map (computeMenuColQ caps cands)
 
-def cellVecsQ (q r : Nat) (colMenus : List (List Row)) : List (List Nat) :=
-  (List.range (MAXM + 1)).map fun m => totalVec q r m (colMenus.getD m [])
-
-def extraColVecQ (q r : Nat) (colMenus : List (List Row)) : List Nat :=
-  let vecs := cellVecsQ q r colMenus
-  (List.range 8).map fun h =>
-    ((List.range (MAXM + 1)).map fun m =>
-      ceildiv (if m ≤ h then (vecs.getD m []).getD (h - m) 0 else 0)
-        (FAR * NEAR * T ^ m)).sum
-
-def extraMatQ (q r : Nat) (tab : List (List (List Row))) : List (List Nat) :=
-  (List.range 21).map fun col => extraColVecQ q r (tab.getD col [])
-
 theorem extraMatQ_eq (q r h col : Nat) (caps : List Nat) (tab : List (List (List Row)))
     (hcell : ∀ c m, c < 21 → m < 6 →
       (tab.getD c []).getD m [] = routedMenu caps m 14 ((stream c).map (tag keyCode)))
@@ -357,20 +345,6 @@ theorem main_totalQ (q r : Nat) (caps : List Nat)
 def mainSuffixAtQ (W first z h : Nat) : Nat :=
   ((List.range 3).map fun f =>
     if first ≤ f then fieldAt 320 W (21 * h + (7 * f + z)) else 0).sum
-
-def extraSuffixAtQ (em : List (List Nat)) (first z h : Nat) : Nat :=
-  ((List.range 3).map fun f =>
-    if first ≤ f then (em.getD (7 * f + z) []).getD h 0 else 0).sum
-
-theorem range3_ite_addQ (first : Nat) (A B : Nat → Nat) :
-    ((List.range 3).map fun f => if first ≤ f then A f + B f else 0).sum =
-      ((List.range 3).map fun f => if first ≤ f then A f else 0).sum +
-      ((List.range 3).map fun f => if first ≤ f then B f else 0).sum := by
-  have hr : List.range 3 = [0, 1, 2] := rfl
-  rw [hr]
-  simp only [List.map_cons, List.map_nil, List.sum_cons, List.sum_nil]
-  by_cases h0 : first ≤ 0 <;> by_cases h1 : first ≤ 1 <;> by_cases h2 : first ≤ 2 <;>
-    simp [h0, h1, h2] <;> omega
 
 theorem suffix_HRefQ_eq (q r first z h : Nat) (caps : List Nat) (tab : List (List (List Row)))
     (hcell : ∀ c m, c < 21 → m < 6 →

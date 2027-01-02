@@ -41,7 +41,10 @@ theorem bucket_filter (p : α → Bool) (G : α → List β → Nat) (E : List (
     · rintro ⟨⟨e, he, rfl⟩, hp⟩
       exact ⟨e, ⟨he, hp⟩, rfl⟩
   unfold bucketSum
-  rw [sum_nodup_eq _ _ _ (nodup_keysOf _) (nodup_filter p _ (nodup_keysOf E)) hm]
+  have keys_nodup (entries : List (α × β)) : (keysOf entries).Nodup := by
+    unfold keysOf
+    exact nodup_dedup _
+  rw [sum_nodup_eq _ _ _ (keys_nodup _) (nodup_filter p _ (keys_nodup E)) hm]
   refine congrArg List.sum (List.map_congr_left fun k hk => ?_)
   rw [retain p k (List.mem_filter.mp hk).2]
 
