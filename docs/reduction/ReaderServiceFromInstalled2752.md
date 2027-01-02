@@ -62,11 +62,16 @@ the opening of its game configuration at its starts. In the
 selector-none branch the installed reply is lookup followed by the
 same TicketRow catalog and pack. That is also the payload rule of
 the SitePlan with a supplied lookup. The menu supplies release,
-hidden and upper-release functions on installed histories. Apply
-these to the packed measured entries; on actual histories
-unpacking a recorded annotated entry recovers that entry, as in
-Physical.Data.tests. Equality on arbitrary noncanonical packed
-histories is unnecessary for this comparison.
+hidden and upper-release functions on histories at the original
+signature size. Project each measured Entry to its original Event:
+keep a read as it is, and keep the original message and payload
+of an issue, discarding its lookup annotation. On a history
+mapped by annotate, the projection is exactly the identity,
+pointwise by the two event cases and then by List.map_map.
+The packed form alone has the enlarged signature size and cannot
+be passed to these menu callbacks. Physical.Data.tests identifies
+the measured callbacks on actual recorded histories with the
+callbacks on the corresponding annotated histories.
 
 The base deep record supplies the operands and prescribed words.
 The factory attaches its physical gates to the SitePlan, so the
