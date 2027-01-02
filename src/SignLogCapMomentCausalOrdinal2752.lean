@@ -127,12 +127,67 @@ theorem cylinder_exchange [DecidableEq I] (m : Message) (v : S → BitVec 256)
   have prefix := (trace.requestPrefix (cylinderKnown_agrees m S v held) actual).1
   exact (prefix.exchanged base enough member).1.trans (actual pair.1).symm
 
+/-- A completion need only match the next unread packet when all
+previous known answers already agree. -/
+theorem learn_agreement {f : Hash} (trace : CausalOrdinalTrace prog site z initial xs reached)
+    (seed : initial.Agrees f)
+    (step : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Unread S) (idx : I),
+      CausalOrdinalTrace prog site z initial prefix known →
+      (prefix ++ [(q,idx)]) <+: xs →
+      known.Agrees f → nextUnread known prog = some q.val.val →
+      site known q.val.val = some idx → f q.val.val = z q) :
+    reached.Agrees f := by
+  induction trace with
+  | nil => exact seed
+  | @snoc prefix known q idx prior next tagged _ ih =>
+    have knownAgree : known.Agrees f := ih (fun pre k r j path member agrees unread decoded =>
+      step pre k r j path (member.trans (List.prefix_append _ _)) agrees unread decoded)
+    have value := step prefix known q idx prior (List.prefix_refl _) knownAgree next tagged
+    have learned := KnownAnswers.learn_agrees knownAgree q.val.val
+    rw [value] at learned
+    exact learned
+
+/-- Once the ordinal trace is exhausted, the completed hash agrees on
+every call of the original computation, including repeated calls. -/
+theorem completed_agrees_on_calls [DecidableEq I] (m : Message) (v : S → BitVec 256)
+    (trace : CausalOrdinalTrace prog site z (cylinderKnown S v) xs reached)
+    (base : I → BitVec 256) {T : ℕ} (enough : xs.length ≤ T) (f : Hash)
+    (seed : (cylinderKnown S v).Agrees f) (done : nextUnread reached prog = none)
+    (step : let omega := (ordinalCouple (ordinalRequest S prog site (cylinderKnown S v))
+        T (z,base)).2
+      ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Unread S) (idx : I),
+        CausalOrdinalTrace prog site z (cylinderKnown S v) prefix known →
+        (prefix ++ [(q,idx)]) <+: xs →
+        known.Agrees f → nextUnread known prog = some q.val.val →
+        site known q.val.val = some idx → f q.val.val = omega idx) :
+    let h := hashOf ((m,mergeCyl S v z) : Sample D)
+    ∀ q ∈ Uniform2752.Asked.calls h prog, f q = h q := by
+  let g := mergeCyl S v z
+  let h := hashOf ((m,g) : Sample D)
+  have held : Cyl S v g := (cyl_mergeCyl_iff S v v z).mpr rfl
+  have actual (q : Unread S) : h q.val.val = z q := by
+    rw [show h q.val.val = g q.val from hashOf_mem q.val]
+    unfold g
+    rw [mergeCyl,dif_neg q.property]
+  have knownActual := (trace.requestPrefix (cylinderKnown_agrees m S v held) actual).2.1
+  have knownComplete : reached.Agrees f := by
+    apply trace.learn_agreement seed
+    intro prefix known q idx path through agrees next tag
+    have member : (q,idx) ∈ xs := through.subset (List.mem_append_right _ (by simp))
+    exact (step prefix known q idx path through agrees next tag).trans
+      ((trace.cylinder_exchange m v base enough member).trans (actual q))
+  have allKnown := nextUnread_spec reached h prog knownActual
+  rw [done] at allKnown
+  intro q mem
+  exact knownComplete q (h q) (allKnown q mem)
+
 end CausalOrdinalTrace
 
 #print axioms cylinderKnown_agrees
 #print axioms learnAnswers_append
 #print axioms CausalOrdinalTrace.requestPrefix
 #print axioms CausalOrdinalTrace.cylinder_exchange
+#print axioms CausalOrdinalTrace.completed_agrees_on_calls
 
 end
 end Alias29.U2752.LogCap.Price
