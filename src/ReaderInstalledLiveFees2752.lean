@@ -244,11 +244,14 @@ private theorem eligible_of_byte {q : Query} (byte : q.2.toNat % 256 = 231) :
     rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536), byte]
     decide
 
-theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+theorem opportunity_of_middle_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none)
-    (hit : HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i) :
+    {q es r j y}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (fresh : cached q es = none) (decoded : (GD.M ω).decode q = some r)
+    (request : hiddenRequest (GD.M ω) (GD.hid ω) es r = some (j, y)) :
     opportunityKind B GD ω i = some .middle := by
-  obtain ⟨q, k, es, rel, r, run, fresh, decoded, middle⟩ := hit
+  obtain ⟨k, rel, run⟩ := ask
   have enc := (GD.M ω).dec_enc q r decoded
   have shape : Shape q := by rw [enc]; exact ring_shape r
   obtain ⟨no_deep, no_form⟩ := shape_disj (GD.Δ ω) shape
@@ -257,11 +260,18 @@ theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i 
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low]
   obtain ⟨ordinary, plain⟩ := eligible_of_byte byte
   have no_quarter := (separate q).resolve_right (by simp [decoded])
-  obtain ⟨j, request⟩ := hiddenRequest_hit (GD.M ω) (GD.hid ω) es r middle
   have snap : states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
       some ((Raw.ask q k, es), rel) := congrArg some run
   unfold opportunityKind
   rw [dif_pos hi, snap] <;> simp [ordinary, plain, fresh, no_form, no_deep, no_quarter, decoded, request]
+
+theorem opportunity_of_middle (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none)
+    (hit : HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i) :
+    opportunityKind B GD ω i = some .middle := by
+  obtain ⟨q, k, es, rel, r, run, fresh, decoded, middle⟩ := hit
+  obtain ⟨j, request⟩ := hiddenRequest_hit (GD.M ω) (GD.hid ω) es r middle
+  exact opportunity_of_middle_request B GD ω hi separate ⟨k, rel, run⟩ fresh decoded request
 
 theorem opportunity_of_deep_request (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
     {q : Query} {es : History images2752.sizes} {c : DCell} {l : Loc} {y : Lab}
@@ -297,6 +307,54 @@ private theorem same_ask (ω : {ω : Ω // B.usable ω}) {i : ℕ}
     | Raw.ask p _ => some p
     | _ => none) same
   exact Option.some.inj eq
+
+/-- A unary request retains its charge at the selected hidden source. Its hit depends on the label. -/
+theorem unary_opportunity_and_hit (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (separate : ∀ q, (GD.Q ω).decode q = none ∨ (GD.M ω).decode q = none)
+    {q es r j}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (fresh : cached q es = none) (decoded : (GD.M ω).decode q = some r)
+    (kind : (GD.M ω).kind r = .unary) (sel : (GD.M ω).selU r = some j) (hidden : GD.hid ω es j) :
+    hiddenRequest (GD.M ω) (GD.hid ω) es r = some (j, r.x) ∧
+      opportunityKind B GD ω i = some .middle ∧
+      (HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω) (GD.M ω) (GD.hid ω) i ↔
+        r.x = (GD.M ω).val j) := by
+  have request : hiddenRequest (GD.M ω) (GD.hid ω) es r = some (j, r.x) := by
+    simp [hiddenRequest, Uniform2754.Compiler.Tape.ReaderService.Account.selected, kind, sel, hidden,
+      Option.filter]
+  refine ⟨request, opportunity_of_middle_request B GD ω hi separate ask fresh decoded request, ?_⟩
+  have test : (GD.M ω).Hit (GD.hid ω) es r ↔ r.x = (GD.M ω).val j := by
+    simp [MData.Hit, kind, sel, hidden]
+  constructor
+  · rintro ⟨q', k', es', rel', r', run', _, decoded', hit⟩
+    obtain ⟨sameQ, sameEs⟩ := same_ask B GD ω ask ⟨k', rel', run'⟩
+    subst q'
+    subst es'
+    have ring : r' = r := Option.some.inj (decoded'.symm.trans decoded)
+    subst r'
+    exact test.mp hit
+  · intro eq
+    obtain ⟨k, rel, run⟩ := ask
+    exact ⟨q, k, es, rel, r, run, fresh, decoded, test.mpr eq⟩
+
+/-- Replay carries the selected unary request and its charge to the changed draw. -/
+theorem unary_opportunity_after_replay (ω ω' : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)
+    (separate : ∀ q, (GD.Q ω').decode q = none ∨ (GD.M ω').decode q = none)
+    {q es r j}
+    (ask : Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es)
+    (fresh : cached q es = none) (decoded : (GD.M ω).decode q = some r)
+    (replay : Run (gridServiceP GD.Δ B.suffix ω') (B.tree ω') (B.labels ω') i =
+      Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i)
+    (kind : (GD.M ω').kind r = .unary) (sel : (GD.M ω').selU r = some j) (hidden : GD.hid ω' es j) :
+    hiddenRequest (GD.M ω') (GD.hid ω') es r = some (j, r.x) ∧
+      opportunityKind B GD ω' i = some .middle ∧
+      (HitMid (GD.Δ ω') (B.labels ω') (B.tree ω') (B.suffix ω') (GD.M ω') (GD.hid ω') i ↔
+        r.x = (GD.M ω').val j) := by
+  obtain ⟨k, rel, run⟩ := ask
+  have moved : (GD.M ω').decode q = some r := by
+    rw [(GD.M ω).dec_enc q r decoded]
+    exact (GD.M ω').decode_ring r (.inl kind)
+  exact unary_opportunity_and_hit B GD ω' hi separate ⟨k, rel, replay.trans run⟩ fresh moved kind sel hidden
 
 /-- The first missing input and the guessed label determine the deep hit on a fixed request. -/
 theorem deep_event_iff_of_request (ω : {ω : Ω // B.usable ω}) {i : ℕ}
@@ -842,7 +900,10 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms opportunity_of_first
 #print axioms opportunity_of_star
 #print axioms eligible_of_byte
+#print axioms opportunity_of_middle_request
 #print axioms opportunity_of_middle
+#print axioms unary_opportunity_and_hit
+#print axioms unary_opportunity_after_replay
 #print axioms opportunity_of_deep_request
 #print axioms opportunity_of_deep
 #print axioms deep_event_iff_of_request

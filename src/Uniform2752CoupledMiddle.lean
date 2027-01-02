@@ -223,6 +223,16 @@ theorem MData.dec_enc (q : Query) (r : Ring) (e : M.decode q = some r) : q = rin
     exact query_eq h0 (Ring.bound _) hv
   · cases e
 
+/-- A middle packet's decoding depends on its kind, independently of candidate labels. -/
+theorem MData.decode_ring (r : Ring) (kind : M.kind r = .unary ∨ M.kind r = .half) :
+    M.decode (ringQuery r) = some r := by
+  have packet : (ringQuery r).2.toNat = r.packet := by
+    simp [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound]
+  unfold MData.decode
+  split
+  · next h => exact congrArg some (Ring.unique (h.choose_spec.2.2.trans packet))
+  · next h => exact (h ⟨r, kind, rfl, packet.symm⟩).elim
+
 /-- The middle-call family. -/
 def middle (vs : VarSel M) (fi : FixedIn M) (vo : ValOut M) (un : UniqueM M) : Family sz K where
   C := Ring
@@ -313,6 +323,7 @@ theorem MData.ans_replay {sz : Sizes} {D : Type} (M N : MData D)
     simp only [matchEq, skip]
 
 #print axioms paired_scan
+#print axioms MData.decode_ring
 #print axioms MData.ans_replay
 #print axioms skip_hit
 #print axioms middle
