@@ -308,7 +308,7 @@ theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplie
     (f.record i).posteriorOrdinary i.2.1.1
     (fun j => (f.ordinary_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
 
-private def zeroRank : Rank a Q input :=
+def zeroRank : Rank a Q input :=
   (Marginal.slots (decoded a Q input) (flat a Q input) 0 (fun _ => 0)
     ⟨0, (decoded a Q input).hN⟩).2
 
@@ -447,16 +447,15 @@ theorem installed_pool_mean (G : RawTable → Tables (domain a Q) → Payload �
   rw [prodMean]
   exact ignoreMean _
 
-private theorem early_slot_mean (G : RawTable → Tables (domain a Q) → Payload → ℚ) :
-    (∑ i : SourceIndex a Q input, (base _ (coin a Q input)).wt i *
-      G i.1.1 i.2.2 (decode a Q input i.1.1 i.2.2 i.2.1)) = originalMean a Q input G := by
+theorem uniform_base_mean {D : Finset Query} {X : Type} [Fintype X] [Nonempty X]
+    (G : RawTable → Tables D → X → ℚ) :
+    (∑ i : (base D (Draw.uniform X)).I, (base D (Draw.uniform X)).wt i * G i.1.1 i.2.2 i.2.1) =
+      ∑ raw : RawTable, rawMass unpackCoefficients raw * (𝔼 h : Tables D, 𝔼 c : X, G raw h c) := by
   rw [Fintype.sum_sigma]
-  change (∑ rs : RawTable × Unit, ∑ j : Σ _ : Index a Q input, Tables (domain a Q),
-    (Root.prior unpackCoefficients rs * (1 / Fintype.card (Index a Q input)) *
-      (1 / Fintype.card (Tables (domain a Q)))) *
-      G rs.1 j.2 (decode a Q input rs.1 j.2 j.1)) = _
+  change (∑ rs : RawTable × Unit, ∑ j : Σ _ : X, Tables D,
+    (Root.prior unpackCoefficients rs * (1 / Fintype.card X) *
+      (1 / Fintype.card (Tables D))) * G rs.1 j.2 j.1) = _
   simp only [Fintype.sum_sigma]
-  unfold originalMean
   rw [Fintype.sum_prod_type]
   simp only [Fintype.sum_unique]
   refine sum_congr rfl fun raw _ => ?_
@@ -465,18 +464,21 @@ private theorem early_slot_mean (G : RawTable → Tables (domain a Q) → Payloa
     simp only [Fintype.card_unit, Nat.cast_one, mul_one, div_eq_mul_inv, one_mul, mul_inv_rev]
     ring
   rw [prior, sum_comm]
-  calc
-    _ = rawMass unpackCoefficients raw *
-        (𝔼 h : Tables (domain a Q), 𝔼 c : Index a Q input,
-          G raw h (decode a Q input raw h c)) := by
-      simp only [Fintype.expect_eq_sum_div_card, div_eq_mul_inv, one_mul, sum_mul, mul_sum]
-      refine sum_congr rfl fun h _ => sum_congr rfl fun c _ => ?_
-      ring
-    _ = _ := by
-      congr 1
-      apply congrArg (fun H : Tables (domain a Q) → ℚ => univ.expect H)
-      funext h
-      exact slot_mean a Q input raw h (G raw h)
+  simp only [Fintype.expect_eq_sum_div_card, div_eq_mul_inv, one_mul, sum_mul, mul_sum]
+  refine sum_congr rfl fun h _ => sum_congr rfl fun c _ => ?_
+  ring
+
+private theorem early_slot_mean (G : RawTable → Tables (domain a Q) → Payload → ℚ) :
+    (∑ i : SourceIndex a Q input, (base _ (coin a Q input)).wt i *
+      G i.1.1 i.2.2 (decode a Q input i.1.1 i.2.2 i.2.1)) = originalMean a Q input G := by
+  letI : Nonempty (Index a Q input) := ⟨((0, 0), zeroRank a Q input)⟩
+  refine (uniform_base_mean (fun raw h c => G raw h (decode a Q input raw h c))).trans ?_
+  unfold originalMean
+  refine sum_congr rfl fun raw _ => ?_
+  congr 1
+  apply congrArg (fun H : Tables (domain a Q) → ℚ => univ.expect H)
+  funext h
+  exact slot_mean a Q input raw h (G raw h)
 
 theorem measured_source_mean (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
     (seed : ∀ c, f.seed c = c.1.1)
