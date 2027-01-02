@@ -69,3 +69,23 @@ still transport Installed.alarm from historyCore to all those games.
 No such transport or successful clause assignment for the actual
 required events follows from the fee calculation. The cross-copy
 count and mark obligations remain conditional on replay and release.
+
+## Initial sign at arbitrary length
+
+The first padding example extends to the whole initial block. For a
+compiled sign root put r = min(q − 4, 3115008), with natural subtraction.
+The exact contribution from these ticks is r copies of castQ floorQ.
+Constants measured from ReaderService.pad, PhysicalTag.tree, row 6 in
+actionTable2752 and Windows93.floorQ at ddaf406348 give floorQ = 1/2^128.
+No estimate of later fees is used.
+
+The tree is reads padding t 3115008 for the padded sign continuation t.
+At step i ≤ 3115008 its residual tree is reads padding t (3115008 − i).
+Induct on i. The ask continuation ignores the word, so Service.next strips
+one read whether it finds a cached value or obtains a new one. For i < r
+the encoded session observes an ask at padding. The frame test fails and
+the padding branch precedes the cache and classifier. Each such offer
+uses row 6. Restrict the nonnegative suffix sum to these indices. This
+lower bound holds for any fixed desk on this signing branch, including
+the default desk. It gives no credit for a halted root and does not assert
+that a particular installed population contains a signing branch.
