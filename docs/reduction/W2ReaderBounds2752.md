@@ -459,6 +459,13 @@ Replace the installed rows' `d` and `orderedRoom` together
 before calling `installedPopulation`. On the resulting `S`
 the ordered-data equality is definitional, and
 `S.orderedEvidence` then applies to its own readout.
+On that same population `S.count` supplies `GridMass` at
+`lostMass (F a Q input) (seededTags a Q input)`. Apply
+`grid_population_residuals` with this mass and the same
+`S.back` and `S.readout`. The only additional input for
+the three residual bounds is the link inequality on that
+population. This step does not need a second coupling to
+transport the launch count or the pointwise marker charge.
 
 The winner route has concrete seed suppliers. W21's
 `seeded_winner_fields` at `5589af2de` preserves the seeded
