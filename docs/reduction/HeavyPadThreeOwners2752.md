@@ -81,3 +81,37 @@ load set with exact rationals. The improved factor decreases
 each padding charge, but a larger dropped set still needs a
 checked residual budget and a matched byte count.
 [Original H-pad proposal](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296083481)
+
+## Repriced load set
+
+Use the three `Alias29Pooled.bank` lists and the
+`Uniform2752LargeOriginalCaps` rows with both exit discounts
+from `Uniform2752LargeDirect` at width 32 and load 29.
+Let c(k,q) = firstPrice(k,q) + midPrice(k,q). For each omitted
+q with next retained load r, use this extra charge:
+
+```text
+sum_k [ bank(k,q)/bank(k,r) * (u/(u-3))^(r-q)
+          * (c(k,r) + 21242) - c(k,q) ].
+```
+
+Keep the original spill in the baseline. This is conservative
+even when several omitted loads reuse the same retained load.
+For each consecutive kept pair p,r, precompute the rational
+sum of these charges for p < q < r. Start with load 29 kept,
+end at load 45 kept, and minimize by a dynamic program keyed by
+the final kept load and number omitted. A predecessor p adds
+one segment charge and increases the omitted count by r-p-1.
+Ceil only the final rational sum.
+
+Using four exclusions reproduced 120,041,076 ticks for the
+published seven-load proposal. With three exclusions the same
+set {33,35,37,39,41,43,44} costs **109,958,397 ticks**,
+leaving **13,804,352** of the 123,762,749 available ticks.
+The published six-load set costs **69,840,549 ticks**.
+The cheapest eight-load set in this model costs
+**184,402,192 ticks** and omits {32,34,36,38,39,41,43,44}.
+Thus the stronger argument gives more room for rounding and
+may share its remaining margin under one heavy ledger.
+It leaves the maximum seven-load removal unchanged within
+this model.
