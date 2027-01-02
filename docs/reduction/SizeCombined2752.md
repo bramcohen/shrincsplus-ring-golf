@@ -568,6 +568,7 @@ The checker counted entries in the emitted directory.
 | f490388a89 control | 53,375,232 | 44,985,604 | 39,862,790 | 586 | 6,308,358 |
 | 1775d3c2a0 invoice | 52,938,174 | 44,596,566 | 39,509,929 | 583 | 5,955,497 |
 | 13fc94fdb7 older Warm | 52,938,102 | 44,596,494 | 39,509,929 | 583 | 5,955,497 |
+| 105c9621bd supplied deck | 52,933,429 | 44,592,983 | 39,505,974 | 582 | 5,951,542 |
 | 0d45856518 owner sum, exactly 9016e1756c | 52,536,351 | 44,260,755 | 39,216,859 | 581 | 5,662,427 |
 | 6b701cfe52 Warm values | 52,537,661 | 44,261,969 | 39,216,876 | 581 | 5,662,444 |
 | 9e222c91ca low consumers | 52,536,412 | 44,261,540 | 39,215,816 | 581 | 5,661,384 |
@@ -618,8 +619,9 @@ credit for future Reader wiring.
 |---|---:|---:|---:|---:|---:|
 | f490388a89 before repair | 53,145,418 | 44,819,933 | 39,689,735 | 581 | 6,135,303 |
 | f490388a89 repaired | 53,498,970 | 45,099,686 | 39,949,531 | 590 | 6,395,099 |
+| 9e222c91ca low consumers | 52,660,150 | 44,375,550 | 39,302,484 | 585 | 5,748,052 |
 
-Both measured packages failed only the size check. Restoring the
+All three measured packages failed only the size check. Restoring the
 proof with the Reader roots costs 259,796 B, so transferring the
 259,896 B increase from the smaller control overstates the cost
 by 100 B. The measured Reader increment on the repaired control
@@ -627,3 +629,10 @@ is 86,741 B. Adding the [estimated 839,734 B provision](https://github.com/bramc
 gives an estimated 40,789,265 B before further cuts, 7,234,833 B
 over the cap. The provision is conditional and may overlap later
 adapter measurements.
+
+On 9e222c91ca the same Reader increment is 86,668 B. Measured
+against the repaired control with these roots, RP-1 saves
+647,047 B. This is 73 B more than the two-root saving. The
+two measurements cover the same changes. With the same provision
+the estimated total at this pin is 40,142,218 B before further
+cuts. No single-panel adapter has been added to either tree.
