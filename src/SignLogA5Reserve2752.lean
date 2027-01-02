@@ -103,6 +103,31 @@ theorem fundsDebit (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
   unfold funds
   omega
 
+/-- Each unproduced inventory entry can pay for one compression block. -/
+def slotCredit (h : Height) (s : MachineState) (c : ℕ → ℕ) :=
+  total (fun i => capacity s i - c i) (2*h.count-1)
+
+theorem slotCredit_same (a : Update s u j m) (h : Height) (c : ℕ → ℕ) :
+    slotCredit h u c = slotCredit h s c := by
+  have := width h
+  apply totalEq
+  intro i lo hi
+  rw [capKeep a (by omega)]
+
+theorem slotCredit_debit (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
+    (room : endAt s j < limitAt s j) (a : Update s u j 1) :
+    slotCredit h u (bump c j 1) + 1 = slotCredit h s c := by
+  rw [slotCredit_same a]
+  have free := available inv lo hi room
+  have one : capacity s j - bump c j 1 j + 1 = capacity s j - c j := by
+    rw [bump,if_pos rfl]
+    omega
+  have sum := totalChange (g := fun i => capacity s i - bump c j 1 i)
+    (f := fun i => capacity s i - c i) (n := 2*h.count-1) lo (by omega)
+    (by intro i _ _ ne; rw [bump,if_neg ne])
+  unfold slotCredit
+  omega
+
 #print axioms totalEq
 #print axioms totalChange
 #print axioms chargeStep

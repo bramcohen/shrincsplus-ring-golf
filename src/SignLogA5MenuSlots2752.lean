@@ -88,6 +88,28 @@ theorem decrease (sub : L ⊆ M) : credit M ≤ credit L := by
   unfold credit
   omega
 
+/-- A completed cache cell consumes one pair block and seven chain blocks. -/
+def blockCredit (L : Finset (Slot d)) := 8 * (70*d.count - L.card)
+
+theorem slotCount (L : Finset (Slot d)) : L.card ≤ 70*d.count := by
+  have lim := Finset.card_le_univ L
+  rw [Fintype.card_prod,Fintype.card_fin,Fintype.card_fin,Nat.mul_comm d.count 70] at lim
+  exact lim
+
+theorem blockCredit_consume (cold : x ∉ L) : blockCredit (insert x L) + 8 = blockCredit L := by
+  have size := slotCount (insert x L)
+  rw [Finset.card_insert_of_notMem cold] at size
+  rw [blockCredit,blockCredit,Finset.card_insert_of_notMem cold]
+  omega
+
+theorem blockCredit_decrease (sub : L ⊆ M) : blockCredit M ≤ blockCredit L := by
+  have size := Finset.card_le_card sub
+  unfold blockCredit
+  omega
+
+theorem blockCredit_empty (d : Height) : blockCredit (∅ : Finset (Slot d)) = 560*d.count := by
+  simp only [blockCredit,Finset.card_empty,Nat.sub_zero,← Nat.mul_assoc] <;> rfl
+
 def Small (x : Triple) := (x.hi ++ (x.mid ++ x.lo)).toNat < 2^121*131
 
 private theorem limbs (lo m hi : Word) :

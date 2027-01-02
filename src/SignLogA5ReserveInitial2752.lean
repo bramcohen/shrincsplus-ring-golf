@@ -90,6 +90,50 @@ theorem initial (a : SearchStart h s t) : funds h t (fun _ => 0) ≤ 383289376 :
   rw [eq]
   exact allocated nodes
 
+def slotsScheduled : List ℕ → ℕ → ℕ
+  | [],_ => 0
+  | z::zs,i => i*z + slotsScheduled zs (2*i)
+
+theorem slotCapacity_rows {zs : List ℕ} {a : Word} (nodes : Nodes zs i a s)
+    (fit : FitsRows zs i a n) (lo : 1 ≤ i) :
+    total (capacity s) (stop zs i - 1) = total (capacity s) (i-1) + slotsScheduled zs i := by
+  induction zs generalizing i a with
+  | nil => rw [stop,slotsScheduled,Nat.add_zero]
+  | cons z zs ih =>
+    rw [FitsRows] at fit
+    have same (k : ℕ) (lt : k < i) : capacity s (i+k) = z := by
+      have eq := (frameInterval nodes fit.2.2.1 lt).2
+      unfold capacity
+      omega
+    rw [Nodes] at nodes
+    rw [stop,ih nodes.2 fit.2.2.2.2 (by omega),block lo same,slotsScheduled,Nat.add_assoc]
+
+theorem slotCredit_initial (start : SearchStart h s t) :
+    slotCredit h t (fun _ => 0) = slotsScheduled (caps h) 1 := by
+  obtain ⟨_,ready,_⟩ := start.installed
+  obtain ⟨u,nodes,prior,_⟩ := ready.allocated
+  have eq : slotCredit h t (fun _ => 0) = total (capacity u) (2*h.count-1) := by
+    apply totalEq
+    intro i lo hi
+    have := width h
+    have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat (show i < 128 by omega)
+    have first : beginAt t i = beginAt u i := by
+      rw [beginAt,beginAt,TopSeek.first,TopSeek.first,prior _ (by omega)]
+    have lim : limitAt t i = limitAt u i := by
+      have off : (8 : Word).toNat = 8 := rfl
+      have keep := prior (framePtr i+8) (by rw [BitVec.toNat_add_of_lt (by omega)]; omega)
+      unfold limitAt TopSeek.word
+      rw [show alignToDword (BitVec.ofNat 64 8) = 8 from rfl,keep]
+    rw [Nat.sub_zero,capacity,capacity,first,lim]
+  have endAtRow : stop (caps h) 1 = 2*h.count := by cases h <;> rfl
+  rw [eq,← endAtRow,slotCapacity_rows nodes (fits h) le_rfl] <;> rfl
+
+theorem slotCredit_initial_values (start : SearchStart h s t) :
+    slotCredit h t (fun _ => 0) =
+      (match h with | .four => 54916 | .five => 56420 | .six => 63620) := by
+  rw [slotCredit_initial start]
+  cases h <;> rfl
+
 #print axioms block
 #print axioms rows
 #print axioms allocated
