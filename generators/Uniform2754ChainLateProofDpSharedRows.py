@@ -32,7 +32,7 @@ def generate(path, out, pilot):
     rows = read(path)
     out.mkdir(parents=True, exist_ok=True)
     imports = {"Uniform2754ChainLateProofDpSharedCharge", "Uniform2754ChainLateProofDpSharedTotal"}
-    checks, charges, cases = {}, [], []
+    checks, plans, cases = {}, {}, []
     total = 0
     for (j, k, n), (m, u, h, z, top, bot, cap, ticks) in sorted(rows.items()):
         if pilot and (j, k) != (32, 2):
@@ -41,24 +41,23 @@ def generate(path, out, pilot):
         label = f"R{j}K{k}N{n}"
         plan = f"ShareR{j}K{k}N{m}"
         module = PREFIX + f"Check{j}K{k}"
-        imports.update((module, "Uniform2754LateWeighted" + plan))
+        imports.add(module)
+        plans.setdefault(module, set()).add("Uniform2754LateWeighted" + plan)
+        # The bound theorem supplies its own ceiling as an implicit argument.
         checks.setdefault(module, []).append(f"""
-theorem price{label} : packedReceipt {j} {k} {n-1} {u} {h} {z}
-    {top} {bot} {cap} {ticks} = true := by decide +kernel
-""")
-        charges.append(f"""
 def paid{label} : SharedCharge :=
-  ⟨{j}, {k}, {n-1}, {ticks}, sharedCharge (by decide) (by decide) (by decide) (by decide)
-    price{label} {plan}.bound{n}⟩
+  checkedPayment {j} {k} {n-1} {u} {h} {z} {top:#x} {bot:#x} {ticks}
+    {plan}.bound{n} (by decide) (by decide +kernel)
 """)
         cases.append(f"  | {j}, {k}, {n-1} => some paid{label}\n")
     for module, proofs in checks.items():
         (out / (module + ".lean")).write_text(
-            f"import Uniform2754ChainLateProofDpPackedCheck\n\nnamespace {NS}\n"
-            + OPTIONS + "".join(proofs) + f"\nend {NS}\n")
+            "import Uniform2754ChainLateProofDpSharedCharge\n"
+            + "".join(f"import {name}\n" for name in sorted(plans[module]))
+            + f"\nnamespace {NS}\nopen {FAST}\nnoncomputable section\n"
+            + OPTIONS + "".join(proofs) + f"\nend\nend {NS}\n")
     body = "".join(f"import {name}\n" for name in sorted(imports))
-    body += f"\nnamespace {NS}\nopen {FAST}\nnoncomputable section\n" + OPTIONS
-    body += "".join(charges)
+    body += f"\nnamespace {NS}\nnoncomputable section\n" + OPTIONS
     if pilot:
         body += "\n#print axioms paidR32K2N28\n"
     else:
