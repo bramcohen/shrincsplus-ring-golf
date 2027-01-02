@@ -165,6 +165,29 @@ policy. The conditional identity does, however, connect the physical
 matched record and the retained answer at the selected leaf, which
 the current import-only path does not establish.
 
+The equality can be supplied by a **joint construction** from the
+one `nextReady x d w .ht0 y u` witness used by `Front.keptHead`.
+`Front.headPrior` destructs that witness into the three handed
+stages, constructs a `PathWire.Prior` with call states
+`(w, s₁, s₀)`, and `Front.keptHead` moves this prior through later
+owner spans. `PathWire.Prior.move` retains `call2`, `call1`, and
+`call0` definitionally. On the entry side,
+`Entry.entryOfIncoming` destructs the corresponding `incoming`
+stage. The case table is:
+
+| Layer | Post-entry `o` | Retained `lowerStart` |
+| --- | --- | --- |
+| `.ht2` | `w` | `r.pr.call2 = w` |
+| `.ht1` | the `.ht2` handed stage's following state `s₁` | `r.pr.call1 = s₁` |
+| `.ht0` | the `.ht1` handed stage's following state `s₀` | `r.pr.call0 = s₀` |
+
+Construct the entries and retained prior after destructing the
+shared witness once, then close each row by the displayed definitions
+and `Prior.move`. If one separately existentially chooses an Entry
+and a retained prior from unrelated `nextReady` proofs, this table
+does not identify their witness states without a uniqueness theorem.
+The joint construction is the correct installed supplier interface.
+
 The probe branch at `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`
 diverged before the green base `309123b2b06c5275088acba98cb81a3dffbef1b3`.
 An integration revision should contain the current green base and
