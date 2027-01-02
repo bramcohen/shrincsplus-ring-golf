@@ -107,6 +107,10 @@ def main():
     ap.add_argument('--skip-r1', action='store_true')
     ap.add_argument('--skip-open-compact', action='store_true',
                     help='Skip RS-18 adjacent plain-open compaction post-pass on emitted pack files')
+    ap.add_argument('--skip-scope-coalesce', action='store_true',
+                    help='Skip v8 R5c scope coalescing and common-open hoisting post-pass')
+    ap.add_argument('--skip-group-reorder', action='store_true',
+                    help='Skip v8 topology-safe intra-pack (namespace, opens) module reordering')
     ap.add_argument('--skip-lemma-rewrite', action='store_true',
                     help='Skip v7 theorem->lemma rewrite in transitive-Mathlib pack files')
     ap.add_argument('--post-shorten-names', action='store_true',
@@ -276,6 +280,67 @@ def main():
             no_instance_split=True,
         )
         groups = dict(enumerate(plan))
+        if not getattr(args, 'skip_group_reorder', False):
+            def _mod_scope_key(m: str) -> tuple[tuple[str, ...], tuple[bytes, ...]]:
+                ns_segs: tuple[str, ...] = ()
+                opens: list[bytes] = []
+                for ln in bodies[m].splitlines():
+                    s = ln.strip()
+                    if not s or s.startswith(b'set_option ') or s == b'section' or s == b'noncomputable section':
+                        continue
+                    if s.startswith(b'namespace ') and not ns_segs:
+                        ns_segs = tuple(s[10:].strip().decode('utf-8', 'ignore').split('.'))
+                        continue
+                    if s.startswith(b'open ') and b' in ' not in s:
+                        opens.append(s)
+                        continue
+                    break
+                return (ns_segs, tuple(opens))
+
+            def _common_pref_len(a: tuple, b: tuple) -> int:
+                k = 0
+                lim = min(len(a), len(b))
+                while k < lim and a[k] == b[k]:
+                    k += 1
+                return k
+
+            for gi, grp in list(groups.items()):
+                if len(grp) < 3:
+                    continue
+                gset = set(grp)
+                orig_idx = {m: idx for idx, m in enumerate(grp)}
+                in_deg = {m: 0 for m in grp}
+                adj: dict[str, list[str]] = {m: [] for m in grp}
+                for m in grp:
+                    for d in set(imports[m]):
+                        if d in gset and d != m:
+                            adj[d].append(m)
+                            in_deg[m] += 1
+                keys = {m: _mod_scope_key(m) for m in grp}
+                ready = [m for m in grp if in_deg[m] == 0]
+                ordered: list[str] = []
+                prev_key: tuple[tuple[str, ...], tuple[bytes, ...]] = ((), ())
+                while ready:
+                    if not ordered:
+                        best = min(ready, key=lambda m: orig_idx[m])
+                    else:
+                        best = max(
+                            ready,
+                            key=lambda m: (
+                                _common_pref_len(prev_key[0], keys[m][0]),
+                                _common_pref_len(prev_key[1], keys[m][1]),
+                                -orig_idx[m],
+                            ),
+                        )
+                    ready.remove(best)
+                    ordered.append(best)
+                    prev_key = keys[best]
+                    for nxt in adj[best]:
+                        in_deg[nxt] -= 1
+                        if in_deg[nxt] == 0:
+                            ready.append(nxt)
+                if len(ordered) == len(grp):
+                    groups[gi] = ordered
         owner = {m: i for i, g in groups.items() for m in g}
 
         args.out_dir.mkdir(parents=True, exist_ok=True)
@@ -623,6 +688,34 @@ def main():
               f"{packed_bytes:,}/{LIMIT_BYTES:,} B ({packed_bytes/1048576:.3f}/32.000 MiB), "
               f"largest {largest_file:,} B ({largest_name}), root={root_entries}, sha256={digest.hexdigest()[:12]} "
               f"in {time.perf_counter()-t0:.1f}s")
+
+        # v8 R5c: tokenizer-guarded scope coalescing + common-open hoisting (run BEFORE R5 open-compact)
+        if not getattr(args, 'skip_scope_coalesce', False):
+            import PackScopeCoalesceR5c as PSC
+            PSC.self_check()
+            t_r5c = time.perf_counter()
+            pack_dir = (args.out_dir / 'ShrincsGolfCandidate') if args.emit_venue else args.out_dir
+            r5c_before = r5c_after = r5c_changed = 0
+            for pf in sorted(pack_dir.glob('*.lean')):
+                src_txt = pf.read_text(encoding='utf-8')
+                b0 = len(src_txt.encode('utf-8'))
+                r5c_before += b0
+                new_txt, sav = PSC.coalesce(src_txt)
+                if sav > 0:
+                    pf.write_text(new_txt, encoding='utf-8')
+                    r5c_after += b0 - sav
+                    r5c_changed += 1
+                else:
+                    r5c_after += b0
+            r5c_dt = time.perf_counter() - t_r5c
+            metrics['stages']['r5c_scope_coalesce'] = {
+                'bytes_before': r5c_before,
+                'bytes_after': r5c_after,
+                'delta_bytes': r5c_after - r5c_before,
+                'files_changed': r5c_changed,
+                'elapsed_s': round(r5c_dt, 2),
+            }
+            print(f"[R5c scope]     {r5c_before:,} -> {r5c_after:,} B (delta {r5c_after - r5c_before:+,} B, {r5c_changed:,} files) in {r5c_dt:.1f}s", flush=True)
 
         # RS-18: adjacent plain-open compaction on emitted pack files (100%-sound, tokenizer-guarded)
         if not args.skip_open_compact:

@@ -1,0 +1,520 @@
+#!/usr/bin/env python3
+"""R5c: Tokenizer-guarded, 100%-sound scope coalescing & common-open hoisting.
+
+Operates on emitted pack files (before R5 open-compact and R5b lemma rewrite):
+  1. Parses top-level scope tree (`section`, `noncomputable section`, named
+     `section Foo`, `namespace A.B.C` desugared into nested segments, `mutual`).
+     Any file with unbalanced/unrecognized scope structure or `... in` before a
+     scope header is safely left untouched.
+  2. Pass A (unwrap): eliminates redundant `section` wrappers around a single
+     `namespace`, `section`, or `noncomputable section` (all of which already
+     create and pop their own scope in Lean 4).
+  3. Pass B (namespace merge + common-prefix factoring): merges adjacent
+     identical `namespace` segments (automatically factoring common dot prefixes
+     like `A.B.X` + `A.B.Y` -> `namespace A.B; namespace X ...; namespace Y ...`).
+     Every merged sibling retains full scope isolation (`section` / `noncomp` / `ns`).
+  4. Pass C (common leading open & `noncomputable section` hoisting): across
+     contiguous runs of sibling `section`/`noncomputable section` blocks at the
+     same namespace depth, hoists:
+       - their exact order-preserving common leading `open` prefix (never
+         reordering relative opens),
+       - strictly absolute global `open` lines (`open scoped <known>`,
+         `open _root_.*`, or `open` whose every target is a known top-level
+         namespace, never `hiding` or `... in`), and
+       - a shared `noncomputable section` when every block in the run is
+         noncomputable,
+     only when net byte count strictly decreases.
+  5. Pass D (clean-section unwrap): inside a `section`/`noncomp`/`ns`, removes
+     redundant `section ... end` wrappers around blocks that contain no
+     scope-modifying commands (`open`, `variable`, `universe`, `set_option`,
+     `local`, `scoped`, `attribute`, `omit`, `include`, `notation`, etc.).
+  6. Pass E (re-fuse): re-fuses single-child `namespace A { namespace B { ... } }`
+     back into `namespace A.B { ... }`.
+"""
+from __future__ import annotations
+
+import re
+import sys
+from pathlib import Path
+
+_GEN_DIR = Path(__file__).resolve().parent
+if str(_GEN_DIR) not in sys.path:
+    sys.path.insert(0, str(_GEN_DIR))
+
+import MinSyntaxR1 as MS1  # noqa: E402
+
+_ABS_SCOPED_NAMES = frozenset({
+    'Classical', 'ENNReal', 'NNReal', 'BigOperators', 'Matrix', 'Finset',
+    'Pointwise', 'Polynomial', 'Real', 'Complex', 'Topology', 'Filter',
+    'MeasureTheory', 'ProbabilityTheory', 'Nat', 'Int', 'Rat',
+})
+
+_ABS_TOP_NAMESPACES = frozenset({
+    'ShrincsGolf', 'ShrincsGolf.Riscv', 'ShrincsGolfCandidate',
+    'Finset', 'OracleComp', 'OracleSpec', 'OracleComp.EvalDist',
+    'RiscvZkvm', 'RiscvZkvm.Rv64', 'Nat', 'List', 'Classical', 'BigOperators',
+    'ENNReal', 'NNReal', 'BitVec', 'UInt64', 'UInt32', 'UInt8', 'ByteArray',
+    'Array', 'String', 'Char', 'Bool', 'Int', 'Rat', 'Real', 'Option', 'Sum',
+    'Prod', 'Subtype', 'Function', 'Set', 'Fintype', 'Equiv', 'Polynomial',
+    'MvPolynomial', 'Matrix', 'ZMod', 'Fin', 'Vector',
+})
+
+_SCOPE_DIRTY_FIRST_TOKS = frozenset({
+    'open', 'variable', 'variables', 'universe', 'universes', 'set_option',
+    'local', 'scoped', 'attribute', 'omit', 'include', 'notation', 'macro',
+    'syntax', 'infix', 'infixl', 'infixr', 'prefix', 'postfix', 'elab',
+    'noncomputable', 'section', 'namespace', 'end',
+})
+
+_IDENT_DOT_RE = re.compile(r'^[A-Za-z_][A-Za-z0-9_.\']*(\.[A-Za-z_][A-Za-z0-9_.\']*)*$')
+
+
+def is_hoistable_open(line: str) -> bool:
+    if not line.startswith('open '):
+        return False
+    if ' in ' in line or line.endswith(' in'):
+        return False
+    if ' hiding ' in line:
+        return False
+    return True
+
+
+def is_strict_abs_open(line: str) -> bool:
+    """True iff `line` is an `open` whose resolution is independent of any prior
+    relative `open` in the current section."""
+    if not is_hoistable_open(line):
+        return False
+    rest = line[5:].strip()
+    if rest.startswith('scoped '):
+        toks = rest[7:].split()
+        return bool(toks) and all(t in _ABS_SCOPED_NAMES or t.startswith('_root_.') for t in toks)
+    # Strip trailing `(id1 id2 ...)` or `renaming ...`
+    head = rest
+    for sep in ('(', ' renaming '):
+        if sep in head:
+            head = head.split(sep, 1)[0].strip()
+    toks = head.split()
+    if not toks:
+        return False
+    for t in toks:
+        if t.startswith('_root_.'):
+            continue
+        if t in _ABS_TOP_NAMESPACES:
+            continue
+        root = t.split('.', 1)[0]
+        if root in ('ShrincsGolf', 'ShrincsGolfCandidate', 'RiscvZkvm', 'OracleComp'):
+            continue
+        return False
+    return True
+
+
+def _parse_pack(src: str):
+    """Tokenizer-safe scope tree parser. Returns root children list or None."""
+    lines = src.splitlines()
+    toks = MS1.tokenize_lean(src)
+    line_idx = 0
+    first_tok_col0: dict[int, str] = {}
+    at_bol = True
+    for tk, tv in toks:
+        if tk == 'nl':
+            line_idx += 1
+            at_bol = True
+            continue
+        if at_bol:
+            if tk == 'ident':
+                first_tok_col0[line_idx] = tv
+            at_bol = False
+
+    # Guard: if any scope header is immediately preceded by `... in`, bail out safely.
+    for i in range(1, len(lines)):
+        kw = first_tok_col0.get(i)
+        if kw in ('section', 'namespace') or (kw == 'noncomputable' and lines[i].strip() == 'noncomputable section'):
+            prev = lines[i - 1].rstrip()
+            if prev.endswith(' in') or prev == 'in':
+                return None
+
+    stack: list[tuple[str, str | None, list]] = [('root', None, [])]
+    for i, l in enumerate(lines):
+        kw = first_tok_col0.get(i)
+        s = l.strip()
+        if kw == 'section':
+            if s == 'section':
+                stack.append(('section', None, []))
+                continue
+            if s.startswith('section ') and ' ' not in s[8:].strip():
+                stack.append(('named_sec', s[8:].strip(), []))
+                continue
+            return None
+        if kw == 'noncomputable' and s == 'noncomputable section':
+            stack.append(('noncomp', None, []))
+            continue
+        if kw == 'namespace':
+            if s.startswith('namespace ') and ' ' not in s[10:].strip():
+                nm = s[10:].strip()
+                if nm.startswith('_root_') or not _IDENT_DOT_RE.match(nm):
+                    return None
+                for seg in nm.split('.'):
+                    stack.append(('ns', seg, []))
+                continue
+            return None
+        if kw == 'mutual' and s == 'mutual':
+            stack.append(('mutual', None, []))
+            continue
+        if kw == 'end':
+            if s == 'end':
+                if len(stack) <= 1 or stack[-1][0] not in ('section', 'noncomp', 'mutual'):
+                    return None
+                node = stack.pop()
+                stack[-1][2].append(node)
+                continue
+            if s.startswith('end ') and ' ' not in s[4:].strip():
+                en = s[4:].strip()
+                if len(stack) > 1 and stack[-1][0] == 'named_sec' and stack[-1][1] == en:
+                    node = stack.pop()
+                    stack[-1][2].append(node)
+                    continue
+                segs = en.split('.')
+                if len(stack) - 1 < len(segs):
+                    return None
+                for seg in reversed(segs):
+                    if stack[-1][0] != 'ns' or stack[-1][1] != seg:
+                        return None
+                    node = stack.pop()
+                    stack[-1][2].append(node)
+                continue
+            return None
+        stack[-1][2].append(('line', l, kw))
+    if len(stack) != 1:
+        return None
+    return stack[0][2]
+
+
+def _unwrap_redundant_sections(nodes):
+    out = []
+    for n in nodes:
+        kind = n[0]
+        if kind in ('line', 'mutual'):
+            out.append(n)
+            continue
+        ch = _unwrap_redundant_sections(n[2])
+        if kind == 'section' and len(ch) == 1 and ch[0][0] in ('ns', 'section', 'noncomp'):
+            out.append(ch[0])
+        else:
+            out.append((kind, n[1], ch))
+    return out
+
+
+def _merge_adjacent_ns(nodes):
+    rec = []
+    for n in nodes:
+        if n[0] in ('line', 'mutual'):
+            rec.append(n)
+        else:
+            rec.append((n[0], n[1], _merge_adjacent_ns(n[2])))
+    merged = []
+    i = 0
+    while i < len(rec):
+        if rec[i][0] == 'ns':
+            ns = rec[i][1]
+            j = i + 1
+            while j < len(rec) and rec[j][0] == 'ns' and rec[j][1] == ns:
+                j += 1
+            if j - i >= 2:
+                sec_children = []
+                for k in range(i, j):
+                    ck = rec[k][2]
+                    if len(ck) == 1 and ck[0][0] in ('section', 'noncomp', 'ns'):
+                        sec_children.append(ck[0])
+                    else:
+                        sec_children.append(('section', None, ck))
+                merged.append(('ns', ns, _merge_adjacent_ns(sec_children)))
+            else:
+                merged.append(rec[i])
+            i = j
+        else:
+            merged.append(rec[i])
+            i += 1
+    return merged
+
+
+def _split_leading_opens(children):
+    opens = []
+    idx = 0
+    while idx < len(children) and children[idx][0] == 'line' and is_hoistable_open(children[idx][1]):
+        opens.append(children[idx][1])
+        idx += 1
+    has_noncomp = False
+    if idx == len(children) - 1 and children[idx][0] == 'noncomp':
+        has_noncomp = True
+        inner = children[idx][2]
+        j = 0
+        while j < len(inner) and inner[j][0] == 'line' and is_hoistable_open(inner[j][1]):
+            opens.append(inner[j][1])
+            j += 1
+        rest = inner[j:]
+    else:
+        rest = children[idx:]
+    return opens, has_noncomp, rest
+
+
+def _hoist_common_opens_and_noncomp(nodes):
+    rec = []
+    for n in nodes:
+        if n[0] in ('line', 'mutual'):
+            rec.append(n)
+        else:
+            rec.append((n[0], n[1], _hoist_common_opens_and_noncomp(n[2])))
+
+    def as_sec(n):
+        if n[0] == 'section':
+            return _split_leading_opens(n[2])
+        if n[0] == 'noncomp':
+            opens = []
+            ch = n[2]
+            j = 0
+            while j < len(ch) and ch[j][0] == 'line' and is_hoistable_open(ch[j][1]):
+                opens.append(ch[j][1])
+                j += 1
+            return opens, True, ch[j:]
+        return None
+
+    def build_sec(opens, has_nc, rest):
+        body = [('line', o, 'open') for o in opens] + rest
+        if has_nc:
+            return ('noncomp', None, body)
+        return ('section', None, body)
+
+    out = []
+    i = 0
+    while i < len(rec):
+        si = as_sec(rec[i])
+        if si is None:
+            out.append(rec[i])
+            i += 1
+            continue
+        j = i + 1
+        run = [si]
+        while j < len(rec):
+            sj = as_sec(rec[j])
+            if sj is None:
+                break
+            run.append(sj)
+            j += 1
+        k = 0
+        while k < len(run):
+            best_save = 0
+            best_r = k + 1
+            best_pref: list[str] = []
+            best_abs: list[str] = []
+            best_nc = False
+            cur_pref = list(run[k][0])
+            cur_abs = [o for o in run[k][0] if is_strict_abs_open(o)]
+            cur_nc = run[k][1]
+            for r in range(k + 2, len(run) + 1):
+                ops_r, nc_r, _ = run[r - 1]
+                m = 0
+                while m < len(cur_pref) and m < len(ops_r) and cur_pref[m] == ops_r[m]:
+                    m += 1
+                cur_pref = cur_pref[:m]
+                ops_r_set = set(ops_r)
+                cur_abs = [o for o in cur_abs if o in ops_r_set]
+                cur_nc = cur_nc and nc_r
+                pref_set = set(cur_pref)
+                extra_abs = [o for o in cur_abs if o not in pref_set]
+                if not cur_pref and not extra_abs and not cur_nc:
+                    break
+                cnt = r - k
+                hoisted = cur_pref + extra_abs
+                open_save = (cnt - 1) * sum(len(o) + 1 for o in hoisted)
+                nc_delta = (14 * cnt - 26) if cur_nc else -12
+                save = open_save + nc_delta
+                if save > best_save:
+                    best_save = save
+                    best_r = r
+                    best_pref = list(cur_pref)
+                    best_abs = list(extra_abs)
+                    best_nc = cur_nc
+            if best_save > 0:
+                inner_secs = []
+                plen = len(best_pref)
+                abs_set = set(best_abs)
+                for t in range(k, best_r):
+                    ops_t, nc_t, rest_t = run[t]
+                    rem_ops = [o for o in ops_t[plen:] if o not in abs_set]
+                    inner_secs.append(build_sec(rem_ops, nc_t and not best_nc, rest_t))
+                wrapper_body = [('line', o, 'open') for o in (best_pref + best_abs)] + inner_secs
+                if best_nc:
+                    out.append(('noncomp', None, wrapper_body))
+                else:
+                    out.append(('section', None, wrapper_body))
+                k = best_r
+            else:
+                out.append(build_sec(*run[k]))
+                k += 1
+        i = j
+    return out
+
+
+def _is_clean_section_body(children) -> bool:
+    """True iff `children` contains no direct scope-modifying lines (nested
+    `section`/`noncomp`/`ns`/`named_sec` nodes are self-isolating)."""
+    for c in children:
+        if c[0] == 'line':
+            kw = c[2]
+            if kw in _SCOPE_DIRTY_FIRST_TOKS:
+                # `noncomputable def/abbrev/instance` is fine; `noncomputable section` is a node
+                if kw == 'noncomputable':
+                    continue
+                # `set_option ... in` or `open ... in` only scopes to the next command
+                s = c[1].rstrip()
+                if kw in ('set_option', 'open') and (s.endswith(' in') or ' in ' in s):
+                    continue
+                return False
+    return True
+
+
+def _unwrap_clean_sections(nodes, is_root: bool = True):
+    """Pass D: inside any scope (or even at root), a `section` with no
+    scope-modifying commands does not need `section ... end`."""
+    out = []
+    for n in nodes:
+        if n[0] in ('line', 'mutual'):
+            out.append(n)
+            continue
+        ch = _unwrap_clean_sections(n[2], is_root=False)
+        if n[0] == 'section' and _is_clean_section_body(ch):
+            out.extend(ch)
+        else:
+            out.append((n[0], n[1], ch))
+    return out
+
+
+def _fuse_ns(nodes):
+    out = []
+    for n in nodes:
+        if n[0] in ('line', 'mutual'):
+            out.append(n)
+        elif n[0] == 'ns':
+            ch = _fuse_ns(n[2])
+            name = n[1]
+            while len(ch) == 1 and ch[0][0] == 'ns':
+                name = name + '.' + ch[0][1]
+                ch = ch[0][2]
+            out.append(('ns', name, ch))
+        else:
+            out.append((n[0], n[1], _fuse_ns(n[2])))
+    return out
+
+
+def _render(nodes) -> str:
+    lines: list[str] = []
+
+    def emit(ns):
+        for n in ns:
+            k = n[0]
+            if k == 'line':
+                lines.append(n[1])
+            elif k == 'section':
+                lines.append('section')
+                emit(n[2])
+                lines.append('end')
+            elif k == 'noncomp':
+                lines.append('noncomputable section')
+                emit(n[2])
+                lines.append('end')
+            elif k == 'named_sec':
+                lines.append('section ' + n[1])
+                emit(n[2])
+                lines.append('end ' + n[1])
+            elif k == 'mutual':
+                lines.append('mutual')
+                emit(n[2])
+                lines.append('end')
+            elif k == 'ns':
+                lines.append('namespace ' + n[1])
+                emit(n[2])
+                lines.append('end ' + n[1])
+
+    emit(nodes)
+    return '\n'.join(lines) + '\n'
+
+
+def coalesce(src: str) -> tuple[str, int]:
+    """Coalesce scopes and hoist common opens in a single pack file.
+    Returns (new_src, bytes_saved). Guaranteed never to increase size."""
+    tree = _parse_pack(src)
+    if tree is None:
+        return src, 0
+    t = _unwrap_redundant_sections(tree)
+    t = _merge_adjacent_ns(t)
+    t = _unwrap_redundant_sections(t)
+    t = _hoist_common_opens_and_noncomp(t)
+    t = _unwrap_redundant_sections(t)
+    t = _unwrap_clean_sections(t)
+    t = _fuse_ns(t)
+    out = _render(t)
+    b0 = len(src.encode('utf-8'))
+    b1 = len(out.encode('utf-8'))
+    if b1 < b0:
+        return out, b0 - b1
+    return src, 0
+
+
+def self_check() -> None:
+    # 1. Nested namespace common-prefix factoring + open hoisting + clean-section unwrap
+    s1 = (
+        "section\n"
+        "namespace A.B.C\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "def f := succ 0\n"
+        "end A.B.C\n"
+        "end\n"
+        "section\n"
+        "namespace A.B.C\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "def g := succ 1\n"
+        "end A.B.C\n"
+        "end\n"
+    )
+    out1, sav1 = coalesce(s1)
+    assert sav1 > 0, f"expected savings on s1, got {sav1}"
+    assert out1.count("namespace A.B.C") == 1, out1
+    assert out1.count("open Nat") == 1, out1
+    assert out1.count("open scoped Classical") == 1, out1
+    assert "def f := succ 0" in out1 and "def g := succ 1" in out1, out1
+
+    # 2. Variable isolation preserved
+    s2 = (
+        "namespace LongNs.SubNs\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "variable (a : Nat)\n"
+        "def f := succ a\n"
+        "end LongNs.SubNs\n"
+        "namespace LongNs.SubNs\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "variable (b : Nat)\n"
+        "def g := succ b\n"
+        "end LongNs.SubNs\n"
+    )
+    out2, sav2 = coalesce(s2)
+    assert sav2 > 0, (out2, sav2)
+    assert out2.count("section\nvariable") == 2, out2
+
+    # 3. Relative open NOT hoisted out of order
+    assert not is_strict_abs_open("open Finset Contacts Paths")
+    assert is_strict_abs_open("open scoped Classical ENNReal")
+    assert is_strict_abs_open("open _root_.Alias29.Digest (Ticket)")
+
+    # 4. `set_option ... in` before `section` safely bails out
+    s4 = "set_option maxHeartbeats 0 in\nsection\ndef a := 1\nend\n"
+    out4, sav4 = coalesce(s4)
+    assert out4 == s4 and sav4 == 0, (out4, sav4)
+
+
+if __name__ == '__main__':
+    self_check()
+    print('PackScopeCoalesceR5c self_check OK')
