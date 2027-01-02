@@ -18,29 +18,37 @@ variable {B X : Type} [Fintype B] [Fintype X] {D : Finset Query}
     {K : B → Tables D → X → ℚ} (dk : DecodedKernel K)
     (b : B) (old reference : Tables D)
 
+theorem fiberImage_injective (i j : Fin dk.N)
+    (wi : K b reference (dk.dec b old i) = K b old (dk.dec b old i))
+    (wj : K b reference (dk.dec b old j) = K b old (dk.dec b old j))
+    (same : (dk.fiberEquiv b old reference (dk.dec b old i) wi ⟨i,rfl⟩).1 =
+      (dk.fiberEquiv b old reference (dk.dec b old j) wj ⟨j,rfl⟩).1) : i = j := by
+  have readI := (dk.fiberEquiv b old reference (dk.dec b old i) wi ⟨i,rfl⟩).2
+  have readJ := (dk.fiberEquiv b old reference (dk.dec b old j) wj ⟨j,rfl⟩).2
+  have payload : dk.dec b old j = dk.dec b old i := by
+    rw [← readJ, ← readI, same]
+  have castMove (x : X) (readJ : dk.dec b old j = x)
+      (weight : K b reference x = K b old x) :
+      (dk.fiberEquiv b old reference x weight ⟨j,readJ⟩).1 =
+        (dk.fiberEquiv b old reference (dk.dec b old j) wj ⟨j,rfl⟩).1 := by
+    cases readJ
+    rfl
+  have sameFiber :
+      dk.fiberEquiv b old reference (dk.dec b old i) wi ⟨i,rfl⟩ =
+        dk.fiberEquiv b old reference (dk.dec b old i) wi ⟨j,payload⟩ := by
+    apply Subtype.ext
+    exact same.trans (castMove _ payload _).symm
+  exact congrArg Subtype.val ((dk.fiberEquiv b old reference _ wi).injective sameFiber)
+
 /-- Move the uniform slot while preserving the decoded payload. Only an
 equality at each realized old value is needed. -/
 def slotTransport (weights : ∀ i : Fin dk.N,
     K b reference (dk.dec b old i) = K b old (dk.dec b old i)) : Equiv.Perm (Fin dk.N) := by
   let move (i : Fin dk.N) : Fin dk.N :=
     (dk.fiberEquiv b old reference (dk.dec b old i) (weights i) ⟨i, rfl⟩).1
-  have read (i : Fin dk.N) : dk.dec b reference (move i) = dk.dec b old i :=
-    (dk.fiberEquiv b old reference (dk.dec b old i) (weights i) ⟨i,rfl⟩).2
   refine Equiv.ofBijective move (Finite.injective_iff_bijective.mp ?_)
   intro i j same
-  have payload : dk.dec b old j = dk.dec b old i := by
-    rw [← read j, ← read i, same]
-  have castMove (x : X) (readJ : dk.dec b old j = x)
-      (weight : K b reference x = K b old x) :
-      (dk.fiberEquiv b old reference x weight ⟨j,readJ⟩).1 = move j := by
-    cases readJ
-    rfl
-  have sameFiber :
-      dk.fiberEquiv b old reference (dk.dec b old i) (weights i) ⟨i,rfl⟩ =
-        dk.fiberEquiv b old reference (dk.dec b old i) (weights i) ⟨j,payload⟩ := by
-    apply Subtype.ext
-    exact same.trans (castMove _ payload _).symm
-  exact congrArg Subtype.val ((dk.fiberEquiv b old reference _ (weights i)).injective sameFiber)
+  exact dk.fiberImage_injective b old reference i j (weights i) (weights j) same
 
 theorem slotTransport_dec (weights : ∀ i : Fin dk.N,
     K b reference (dk.dec b old i) = K b old (dk.dec b old i)) (i : Fin dk.N) :
@@ -51,6 +59,58 @@ theorem slotTransport_dec (weights : ∀ i : Fin dk.N,
 
 end
 end Uniform2752.Reader.ConcreteKernel.DecodedKernel
+
+namespace Uniform2752.Reader.ConcreteKernel.Marginal
+
+open ShrincsGolf
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 2300000
+set_option maxRecDepth 20000
+
+variable {B S A Y : Type} [Fintype B] [Fintype S] [Fintype A] [Fintype Y]
+    [Nonempty S] [Nonempty A] {D : Finset Query}
+    {K : B → Tables D → S × A × Y → ℚ} (dk : DecodedKernel K) (flat : Flat K)
+    (b : B) (old reference : Tables D) (p : S × A)
+    (weights : ∀ i : {i : Fin dk.N // label (dk.dec b old i) = p},
+      K b reference (dk.dec b old i.val) = K b old (dk.dec b old i.val))
+
+private def transportSeedSaltFiber (i : {i : Fin dk.N // label (dk.dec b old i) = p}) :
+    {j : Fin dk.N // label (dk.dec b reference j) = p} :=
+  let j := dk.fiberEquiv b old reference (dk.dec b old i.val) (weights i) ⟨i.val,rfl⟩
+  ⟨j.val, (congrArg label j.property).trans i.property⟩
+
+/-- Hold the already sampled seed and salt fixed while transporting
+the remaining uniform rank. -/
+def seedSaltRankTransport : Equiv.Perm (Fin (dk.N / (Fintype.card S * Fintype.card A))) := by
+  let source := rank dk flat b old p
+  let target := rank dk flat b reference p
+  let move i := target (transportSeedSaltFiber dk b old reference p weights (source.symm i))
+  refine Equiv.ofBijective move (Finite.injective_iff_bijective.mp ?_)
+  intro i j same
+  apply source.symm.injective
+  apply Subtype.ext
+  exact dk.fiberImage_injective b old reference (source.symm i).val (source.symm j).val
+    (weights (source.symm i)) (weights (source.symm j))
+    (congrArg Subtype.val (target.injective same))
+
+theorem seedSaltRankTransport_dec (i : Fin (dk.N / (Fintype.card S * Fintype.card A))) :
+    dk.dec b reference
+      ((rank dk flat b reference p).symm (seedSaltRankTransport dk flat b old reference p weights i)).val =
+    dk.dec b old ((rank dk flat b old p).symm i).val := by
+  let oldSlot := (rank dk flat b old p).symm i
+  change dk.dec b reference ((rank dk flat b reference p).symm
+    (rank dk flat b reference p (transportSeedSaltFiber dk b old reference p weights oldSlot))).val =
+      dk.dec b old oldSlot.val
+  rw [Equiv.symm_apply_apply]
+  exact (dk.fiberEquiv b old reference (dk.dec b old oldSlot.val) (weights oldSlot) ⟨oldSlot.val,rfl⟩).2
+
+#print axioms seedSaltRankTransport_dec
+
+end
+end Uniform2752.Reader.ConcreteKernel.Marginal
 
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
