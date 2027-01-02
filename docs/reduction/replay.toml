@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rs38Compaction2752]
+note = "Carbon3Rs38Compaction2752.md"
+lines = [
+  "RS38_SHARED_ROWS_OK rows=447 blocks=24 raw_before=92148 raw_after=18708 raw_delta=-73440 r1_delta=-58867",
+  "RS38_TOTAL_OK r4_baseline=273551 post_r1_est_min=-76467 post_r1_est_max=-72367 muG_delta=0",
+]
