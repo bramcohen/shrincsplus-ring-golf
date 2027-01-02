@@ -13,21 +13,7 @@ def cacheData0 : Nat := eval% decZ6 "e&w^G>q'h5/K$pEiBW$q&hYR>q5hEIAq5$h4Y$q)i_r
 
 theorem cacheValid0 :
     verify (evalKey 0) 6 61 cacheData0 = true := by
-  refine verifyJoin (n := 61) (by decide) ?_ ?_
-  refine verifyJoin (n := 30) (by decide) ?_ ?_
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 31) (by decide) ?_ ?_
-  refine verifyJoin (n := 15) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
-  refine verifyJoin (n := 16) (by decide) ?_ ?_
-  decide +kernel
-  decide +kernel
+  refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> refine verifyJoin (by decide) ?_ ?_ <;> decide +kernel
 
 def cacheValue0 (key : Nat) := query (evalKey 0) key 6 61 cacheData0
 
