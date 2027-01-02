@@ -8,7 +8,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr Lazy)
+open Stores.Owner (Height framePtr)
 open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
 open Cache (Slot Paired addrOf)
 open Signer.OwnerTip (w read small)
@@ -19,7 +19,7 @@ set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
 open Attached.Route (height)
-open Stores.Owner.LogRows (JoinHeaders OffCursor)
+open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
 open TopSeek (word)
 
@@ -74,16 +74,16 @@ theorem ScanningFor.trackRun (cut : ScanningFor D x A c L s t j n k B)
   have path := cut.spine.cursor left right
   cases result with
   | none =>
-    change Lazy.Advanced h (Deep.linked h s) u j n k at l
-    change Lazy.Advanced h (Deep.linked h t) v j n k at r
+    change _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h s) u j n k at l
+    change _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Advanced h (Deep.linked h t) v j n k at r
     have ready : SeekingFor D x A c L u v j :=
       ⟨next,lo.le,by omega,l.pc,r.pc,l.ptr,r.ptr,path,
         cut.rest.exhausted cut.draw cut.left cut.right l r⟩
     have charge := cut.balance.empty lo hi left l.cursor
     exact ih.walk held walk (.seek ready) (by omega) (by rw [Deep.price]; omega)
   | some i =>
-    change Lazy.Hit h (Deep.linked h s) u j n k i at l
-    change Lazy.Hit h (Deep.linked h t) v j n k i at r
+    change _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h s) u j n k i at l
+    change _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.Hit h (Deep.linked h t) v j n k i at r
     have saved := l.saved (Deep.rowLink h cut.left)
     have charge := cut.balance.hit lo hi left next.ok.book.left cut.draw saved.1 saved.2
     have hit : MatchCutFor D x A c L u v j n k i :=
@@ -105,7 +105,7 @@ theorem NewRowFor.trackRun (a' : NewRowFor D x A c L s t j n) (held : Held a b s
 
 theorem SeekingFor.trackPaused (a' : SeekingFor D x A c L s t j) (hi : j < h.count)
     (room : j = 1 ∨ endAt s j < limitAt s j) (deep : 1 < j) (draw : Drawn c j n)
-    (seen : k ≤ Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
+    (seen : k ≤ _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.count n) (l : Paused A s j n k) (r : Paused A t j n k)
     (held : Held a b s t) (ih : TrackSmaller D x oracle h a b (rank A c L s j))
     (hit : TrackMatch D x oracle h a b (rank A c L s j)) : TrackWithin L x oracle a b s t (rank A c L s j) := by
   have f := a'.both
@@ -117,7 +117,7 @@ theorem SeekingFor.trackPaused (a' : SeekingFor D x A c L s t j) (hi : j < h.cou
   have cut : ScanningFor D x A c L s t j n k (rank A c L s j) :=
     ⟨f,deep,hi,room.resolve_left (by omega),draw,a'.spine,a'.rest.skip j,row,row',
       Reserve.pausedBalance f.ok.book.left deep hi draw seen l L⟩
-  exact cut.trackRun held ih hit go (by unfold Lazy.tests; split <;> omega) first last
+  exact cut.trackRun held ih hit go (by unfold _root_.Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.tests; split <;> omega) first last
 
 #print axioms SeekingFor.trackDescend
 #print axioms ScanningFor.trackRun

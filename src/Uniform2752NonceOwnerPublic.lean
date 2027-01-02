@@ -42,31 +42,28 @@ end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Instal
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
 open RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
-open _root_.Alias29.U2752 (OwnerMatched TopHash)
-open _root_.Alias29.U2752.Signer.Scan.Stores (OwnerOffer Cached)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OfferAt Live Sides)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OfferAt)
 open Installed.DirectGate (ownerDirect)
 variable {p : P} {s : MachineState}
 
-theorem publicOffer (a : OfferAt p s) : publicAt p (OwnerOffer.query s) :=
+theorem publicOffer (a : OfferAt p s) : publicAt p (_root_.Alias29.U2752.Signer.Scan.Stores.OwnerOffer.query s) :=
   ⟨ownerDirect rfl (.inl a.packetRow.1),a.packetRow.2⟩
 
-theorem publicRoot (a : OfferAt p s) (g : Cached.Args) (l r : BitVec 64) :
-    publicAt p (Cached.query s g l r) := by
-  obtain ⟨tag,eq⟩ := Sides.packetRow a g l r
+theorem publicRoot (a : OfferAt p s) (g : _root_.Alias29.U2752.Signer.Scan.Stores.Cached.Args) (l r : BitVec 64) :
+    publicAt p (_root_.Alias29.U2752.Signer.Scan.Stores.Cached.query s g l r) := by
+  obtain ⟨tag,eq⟩ := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides.packetRow a g l r
   exact ⟨ownerDirect rfl (.inr (.inl tag)),eq⟩
 
 theorem rootAnswers {q z : ShrincsGolf.Hash} (agree : ∀ Q, publicAt p Q → z Q = q Q) :
-    Sides.RootAnswers q z p := by
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Sides.RootAnswers q z p := by
   intro s a g l r
   exact agree _ (publicRoot a g l r)
 
 #print axioms rootAnswers
 
-theorem publicJoin (tag : (TopHash.header s).toNat % 4096 = 1536)
-    (tree : (s.getMem 0x2008).toNat = Packets.pos p) : publicAt p (OwnerMatched.request s) := by
-  obtain ⟨low,eq⟩ := Live.joinPacketRow tag tree
+theorem publicJoin (tag : (_root_.Alias29.U2752.TopHash.header s).toNat % 4096 = 1536)
+    (tree : (s.getMem 0x2008).toNat = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p) : publicAt p (_root_.Alias29.U2752.OwnerMatched.request s) := by
+  obtain ⟨low,eq⟩ := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.joinPacketRow tag tree
   exact ⟨ownerDirect rfl (.inr (.inr low)),eq⟩
 
 #print axioms publicOffer

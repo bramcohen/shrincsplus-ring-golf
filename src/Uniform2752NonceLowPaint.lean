@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -34,27 +33,25 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-open _root_.Alias29.U2752.Signer.Scan (RingRows Stores)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin
   (SeedPort seedPacket keyRegs readSeedValue seedRegs)
 open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid Front Launch Retained RowRead)
-open _root_.Alias29.U2752.Verifier (Unpack)
+  (Paid Front Launch Retained)
 open Installed (U seedCell sampled)
 variable {x : Paid} {d w₀ z s t u a b v m : MachineState} {y k : ℕ}
 
-open RingRows (Frame degree width width_max)
-open RingRows.LogCharge (Tags)
-open RingRows.Twin (Computed target atWord cell labelPair)
-open RowRead (Params AllAt childFits label_move)
+open _root_.Alias29.U2752.Signer.Scan.RingRows (Frame degree width width_max)
+open _root_.Alias29.U2752.Signer.Scan.RingRows.LogCharge (Tags)
+open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (Computed target atWord cell labelPair)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.RowRead (Params AllAt childFits label_move)
 
 theorem signerPaint {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
     (f : Front x d w₀ y u z a b) (launch : Launch x d w₀)
-    (meta : Stores.RingMeta.Ordinary z m) {r g o : MachineState} {j i : ℕ}
+    (meta : _root_.Alias29.U2752.Signer.Scan.Stores.RingMeta.Ordinary z m) {r g o : MachineState} {j i : ℕ}
     (lo : 2 ≤ j) (hi : j ≤ 45) (par : Params ret.a r)
     (fr : Frame m r) (before : g.mem = r.mem) (tags : Tags j r g)
-    (bound : i < width (Forward.depth ret.a) j)
+    (bound : i < width (_root_.Alias29.U2752.Verifier.Forward.depth ret.a) j)
     (cur : Computed x.h g o j i (degree r j))
     (above : j < 45 → AllAt ret.a
       (rowNodes (widen (packed x.p)) (U (sampled x.sk x.h) x.h)) (j+1) r) :
@@ -62,9 +59,9 @@ theorem signerPaint {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
       target g j c (w (initial i j+256*e)) →
       atWord o (cell c) = stageNode (widen (packed x.p)) (U (sampled x.sk x.h) x.h)
         ⟨j,lo,hi⟩ ⟨i,bound.trans_le (width_max _ _)⟩ e := by
-  have head : (Unpack.tag ret.a).toNat = 231+(widen (packed x.p)).val*2^8 :=
-    physicalHeader (p := x.p) (H := Unpack.tag ret.a) (ret.rowHeader f)
-  have hdr : g.getMem 4096 = Unpack.tag ret.a := (congrFun before 4096).trans par.head
+  have head : (_root_.Alias29.U2752.Verifier.Unpack.tag ret.a).toNat = 231+(widen (packed x.p)).val*2^8 :=
+    physicalHeader (p := x.p) (H := _root_.Alias29.U2752.Verifier.Unpack.tag ret.a) (ret.rowHeader f)
+  have hdr : g.getMem 4096 = _root_.Alias29.U2752.Verifier.Unpack.tag ret.a := (congrFun before 4096).trans par.head
   have sm := bound.trans_le (width_max _ _)
   let col : Site := ⟨i,sm⟩
   intro c hc e he hit
@@ -72,7 +69,7 @@ theorem signerPaint {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
     ⟨j,lo,hi⟩ col) ?_ ?_ ?_ c hc e he hit
   · intro zero
     have lt : j < 45 := lt_of_le_of_ne hi (fun eq => tags.seed eq zero)
-    have l : 2*i%2049 < width (Forward.depth ret.a) (j+1) := childFits (b := 0) bound (by decide)
+    have l : 2*i%2049 < width (_root_.Alias29.U2752.Verifier.Forward.depth ret.a) (j+1) := childFits (b := 0) bound (by decide)
     have right := childFits (b := 1) bound le_rfl
     rw [hdr,par.count lt,labelPair,label_move before,above lt _ l,above lt _ right,
       rowNodeAt _ _ (j+1) (2*i%2049) (by omega) (Nat.mod_lt _ (by decide)),
@@ -85,7 +82,7 @@ theorem signerPaint {d' w' z' : MachineState} (ret : Retained x d' w' z' s t)
     subst j
     have keep : Frame r g := fun q _ => congrFun before q
     have lift : SeedPort m v i 45 := ⟨port.port,port.base,(fr.trans keep).trans port.frame⟩
-    have orig := RowRead.params ret f launch meta
+    have orig := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.RowRead.params ret f launch meta
     have read := portRead x.h x.sk _ _ head col lift orig.head orig.pad (portKey f meta lift)
     rw [read,stageNode,dif_pos (show degree r 45 < 36 by exact (by decide : 35 < 36))]
     exact congrArg limbs (seedLabel (sampled x.sk x.h) x.h col (widen (packed x.p))).symm

@@ -25,9 +25,7 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Forward)
 open _root_.Alias29.U2752.Verifier.Unary (Node)
-open _root_.Alias29.U2752.Signer.Scan (RingRows Stores)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.RowRead
@@ -42,7 +40,7 @@ variable {x : Paid} {d w z s i d' w' u z' b : MachineState} {y : ℕ}
 theorem Snapshot.ofStored (r : Snapshot x.p) (ret : Retained x d w z s i)
     (f : Front x d' w' y u z' r.before b) (launch : Launch x d' w')
     (log : StoredLog x.h x.p z' r.before) (N : ℕ → ℕ → Node) (zeros : Zeros x.p)
-    (eqs : ∀ a, Stores.RingMeta.Ordinary z' a → AllRows x.h ret.a a N)
+    (eqs : ∀ a, _root_.Alias29.U2752.Signer.Scan.Stores.RingMeta.Ordinary z' a → AllRows x.h ret.a a N)
     (data : RowZeros N zeros) : r.Operands zeros := by
   apply r.ofCopies N zeros _ data
   obtain ⟨v,⟨a,t,meta,input,path,last,out⟩,kept⟩ := log
@@ -52,9 +50,9 @@ theorem Snapshot.ofStored (r : Snapshot x.p) (ret : Retained x d w z s i)
   intro m hi
   rw [numOwners,← eq] at hi
   have lim := Nat.pow_le_pow_right (n := 2) (by decide) last.hi
-  have fits : m < RingRows.width (Forward.depth ret.a) 2 := by
-    unfold RingRows.width
-    rw [show Forward.depth ret.a + 2 + 1 = Forward.depth ret.a + 3 by omega,pow_add]
+  have fits : m < _root_.Alias29.U2752.Signer.Scan.RingRows.width (_root_.Alias29.U2752.Verifier.Forward.depth ret.a) 2 := by
+    unfold _root_.Alias29.U2752.Signer.Scan.RingRows.width
+    rw [show _root_.Alias29.U2752.Verifier.Forward.depth ret.a + 2 + 1 = _root_.Alias29.U2752.Verifier.Forward.depth ret.a + 3 by omega,pow_add]
     omega
   exact (copiedLabel out last kept m hi).trans (labels m fits)
 

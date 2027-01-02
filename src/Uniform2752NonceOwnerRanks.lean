@@ -33,7 +33,6 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
 variable [MemberTab (Member F T a D R) D]
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Ordered)
 variable (u : PoolReadout (installedDraw (paidOrderedRows d f hb Q) Q sites back) a sites E)
 
 theorem orderedAfterCatalog :
@@ -46,7 +45,7 @@ def PaidInactiveSuccess : Prop :=
     let t := indexAt rs Q sites back ⟨z.1,ok⟩
     let w := runTrial rs Q sites back inside z
     ¬ (rs t).menu.active p → Offered w.sk w.h p →
-      ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+      ∃ r, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
         (f.start t p) (f.higher t p) = some r
 
 theorem paidOrderedDraw [Fintype E] [Nonempty R] {keys : ProbComp J}

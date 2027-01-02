@@ -42,7 +42,6 @@ end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
 open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OwnerRead)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
@@ -51,7 +50,7 @@ theorem Receipt.Shared.referenceCells {l r : Receipt} {p : P} {B : Count.Reading
     {L : Count.Vectors} {b : MachineState} {q : Hash}
     (same : l.Shared r) (pos : l.x.p = p)
     (left : Count.ReferenceRun B L l.x) (right : Count.ReferenceRun B L r.x)
-    (one : OwnerRead.Mixed l.x l.i b q) (two : OwnerRead.Mixed r.x r.i b q) :
+    (one : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.Mixed l.x l.i b q) (two : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.Mixed r.x r.i b q) :
     l.PaidCells r := by
   have actual {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid}
       {v i : MachineState} (place : x.p = p)

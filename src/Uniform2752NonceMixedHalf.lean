@@ -6,7 +6,7 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open _root_.Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Chain LocalSeek Paid OrdinaryRows HalfPath)
+  (LocalSeek Paid OrdinaryRows)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
   (Fill halfFill Slot Paired History addrOf quarterSlot halfSlot linkedReads copyLoad quarterAddr)
 open _root_.Alias29.U2752.Signer.MenuChain (spec load)
@@ -20,7 +20,7 @@ variable {h : Height} {L : Finset (Slot h)} {o : Fin h.count} {j : Fin 2}
     {k : Fin 25} {l r : Fin 5} {a b s v w z : MachineState} {H : BitVec 64}
 
 private theorem halfCall (q : Hash) (H : BitVec 64) (d : ℕ)
-    (ln : HalfPath.Linked o j k l r s) (mem : w.mem = s.mem)
+    (ln : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath.Linked o j k l r s) (mem : w.mem = s.mem)
     (left : w.getReg .x6 = quarter o.val j.val 0 l.val)
     (right : w.getReg .x7 = quarter o.val j.val 1 r.val) :
     (spec q w H (parent o.val j.val) d 0).1 =
@@ -30,7 +30,7 @@ private theorem halfCall (q : Hash) (H : BitVec 64) (d : ℕ)
   exact (Fill.walk_zero q _ _ d 7 _).symm
 
 theorem mixedHalfCall {x : Paid} {y d e : ℕ} {g : Hash}
-    (rows : OrdinaryRows x a) (start : LocalSeek x.p y b) (tag : Chain.Header x.p H)
+    (rows : OrdinaryRows x a) (start : LocalSeek x.p y b) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header x.p H)
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
       vectorAt x.p (Ordered.canonical x.p) g)
     (hist : History x.h x.p a L s) (cache : Paired L s v)
@@ -38,14 +38,14 @@ theorem mixedHalfCall {x : Paid} {y d e : ℕ} {g : Hash}
     (i : Rank x.p ⟨j.val,by omega⟩)
     (key : k.val = i.val) (nl : l.val = Width.coord i.val false) (nr : r.val = Width.coord i.val true)
     (hl : quarterSlot o j 0 l ∈ L) (hr : quarterSlot o j 1 r ∈ L)
-    (ls : HalfPath.Linked o j k l r s) (lv : HalfPath.Linked o j k l r v)
+    (ls : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath.Linked o j k l r s) (lv : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.HalfPath.Linked o j k l r v)
     (mw : w.mem = s.mem) (mz : z.mem = v.mem)
     (lw : w.getReg .x6 = quarter o.val j.val 0 l.val)
     (rw' : w.getReg .x7 = quarter o.val j.val 1 r.val)
     (lz : z.getReg .x6 = quarter o.val j.val 0 l.val)
     (rz : z.getReg .x7 = quarter o.val j.val 1 r.val) :
     (spec g z H (parent o.val j.val) e 0).1 = (spec x.h w H (parent o.val j.val) d 0).1 ∧
-    InsertCalls (p := x.p) g (halfSlot o j k) (Chain.requests g z H (parent o.val j.val) 0) := by
+    InsertCalls (p := x.p) g (halfSlot o j k) (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.requests g z H (parent o.val j.val) 0) := by
   rw [halfCall g H e lv mz lz rz,halfCall x.h H d ls mw lw rw']
   let own : Owner x.p := ⟨o.val,ho⟩
   let t : Fin 6 := ⟨j.val,by omega⟩

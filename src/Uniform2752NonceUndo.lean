@@ -19,7 +19,7 @@ set_option exponentiation.threshold 10000
 attribute [local semireducible] QAll
 attribute [local irreducible] Bank.book allTrees total
 
-open Uniform2752.Reader.Prep.Measure (Chain spare)
+open Uniform2752.Reader.Prep.Measure (spare)
 open Uniform2752.Reader.Schedule (Sched)
 
 variable (r : RawTable) (x : Hash)
@@ -59,7 +59,7 @@ theorem distinguishedAt (k : ℕ) (hk : k < total) :
   simp only [unmove,c,if_pos hk,Equiv.swap_apply_right,feedAt]
 
 theorem fedMixed :
-    Chain.Fed cls (feedAt r x) (mix (rawRef r) x)
+    _root_.Uniform2752.Reader.Prep.Measure.Chain.Fed cls (feedAt r x) (mix (rawRef r) x)
       (queryList (mix (rawRef r) x) (allTrees 0)) := by
   intro q h k c
   have e := fixed 0 (mix (rawRef r) x) q h c
@@ -69,9 +69,9 @@ theorem fedMixed :
   rfl
 
 theorem fedUndo :
-    Chain.Fed cls (feedAt r x) ((undo r x D).placed hb)
+    _root_.Uniform2752.Reader.Prep.Measure.Chain.Fed cls (feedAt r x) ((undo r x D).placed hb)
       (queryList ((undo r x D).placed hb) (allTrees 0)) :=
-  Chain.fed cls (feedAt r x) (stepL 3 0 0 0 0 [] 0) (allTrees 0) total
+  _root_.Uniform2752.Reader.Prep.Measure.Chain.fed cls (feedAt r x) (stepL 3 0 0 0 0 [] 0) (allTrees 0) total
     (fun y => (good_all 0 y).1) (fun y => (good_all 0 y).2)
     ((undo r x D).reference hb) (distinguishedAt r x hb)
 

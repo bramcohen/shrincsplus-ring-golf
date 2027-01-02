@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -43,7 +42,7 @@ variable (S : Loc → Word) (h : Hash) {p : Position} {hd : Limb}
 include head in
 theorem ordinaryClose (e : ℕ) (he : e < 36) (cap : e ≤ (Bottom.cap j).val)
     (away : j.val = 45 → e ≤ 34) :
-    Unary.ordinary h hd (w (initial i.val j.val)) e
+    _root_.Alias29.U2752.Verifier.Unary.ordinary h hd (w (initial i.val j.val)) e
       (limbs (U S h (p,j,i,⟨e,he⟩))) = limbs (U S h (p,j,i,0)) := by
   induction e with
   | zero => rfl
@@ -55,21 +54,21 @@ theorem ordinaryClose (e : ℕ) (he : e < 36) (cap : e ≤ (Bottom.cap j).val)
     have step := unfoldU S h (p,j,i,d)
     rw [unaryReply S h head j i d lo] at step
     simp only [deepOperand,SitePlan.outputLabel,if_neg noSeed,if_neg noGuard] at step
-    rw [Unary.ordinary,decode131]
+    rw [_root_.Alias29.U2752.Verifier.Unary.ordinary,decode131]
     have next := ih (by omega) (by omega) (by omega)
-    change Unary.ordinary h hd (w (initial i.val j.val)) e
+    change _root_.Alias29.U2752.Verifier.Unary.ordinary h hd (w (initial i.val j.val)) e
       (limbs (U S h (p,j,i,d))) = _ at next
     rw [step] at next
     exact next
 
 include head in
 theorem parentClose (lt : j.val < 45) :
-    parentAt h hd j.val i.val (Forward.rowCap j.val)
+    parentAt h hd j.val i.val (_root_.Alias29.U2752.Verifier.Forward.rowCap j.val)
       (limbs (U S h (p,nextRow j lt,Bottom.child i false,0)),
        limbs (U S h (p,nextRow j lt,Bottom.child i true,0))) =
       limbs (U S h (p,j,i,0)) := by
-  have cap : Forward.rowCap j.val = (Bottom.cap j).val := by
-    rw [Forward.rowCap,if_neg lt.ne]
+  have cap : _root_.Alias29.U2752.Verifier.Forward.rowCap j.val = (Bottom.cap j).val := by
+    rw [_root_.Alias29.U2752.Verifier.Forward.rowCap,if_neg lt.ne]
     unfold Uniform2754.Calls.cap Bottom.cap
     split_ifs <;> rfl
   have step := unfoldU S h (p,j,i,Bottom.cap j)

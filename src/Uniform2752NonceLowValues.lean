@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -42,13 +41,13 @@ variable (S : Loc → Word) (h : Hash) {p : Position} {hd : Limb}
 
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (Follows capRad)
 
-def stageNode (p : Position) (u : Loc → Lab) (j : Bottom.Row) (i : Site) (e : ℕ) : Unary.Node :=
+def stageNode (p : Position) (u : Loc → Lab) (j : Bottom.Row) (i : Site) (e : ℕ) : _root_.Alias29.U2752.Verifier.Unary.Node :=
   if he : e < 36 then limbs (u (p,j,i,⟨e,he⟩)) else ⟨0,0,0⟩
 
 include head in
 theorem ordinaryStepAt (e : ℕ) (lo : e < (Bottom.cap j).val)
     (away : j.val = 45 → e < 34) :
-    Unary.decode (h (Unary.query hd (Unary.tag (w (initial i.val j.val)) e)
+    _root_.Alias29.U2752.Verifier.Unary.decode (h (_root_.Alias29.U2752.Verifier.Unary.query hd (_root_.Alias29.U2752.Verifier.Unary.tag (w (initial i.val j.val)) e)
       (stageNode p (U S h) j i (e+1)))) 131 = stageNode p (U S h) j i e := by
   have small := (Bottom.cap j).isLt
   let d : Degree := ⟨e,by omega⟩
@@ -60,17 +59,17 @@ theorem ordinaryStepAt (e : ℕ) (lo : e < (Bottom.cap j).val)
   rw [stageNode,dif_pos (by omega),stageNode,dif_pos (by omega),decode131]
   exact congrArg limbs step.symm
 
-theorem rowCapAt (lt : j.val < 45) : Forward.rowCap j.val = (Bottom.cap j).val := by
-  rw [Forward.rowCap,if_neg lt.ne]
+theorem rowCapAt (lt : j.val < 45) : _root_.Alias29.U2752.Verifier.Forward.rowCap j.val = (Bottom.cap j).val := by
+  rw [_root_.Alias29.U2752.Verifier.Forward.rowCap,if_neg lt.ne]
   unfold Uniform2754.Calls.cap Bottom.cap
   split_ifs <;> rfl
 
 include head in
 theorem parentStepAt (lt : j.val < 45) :
-    Unary.decode (h (pairQuery hd (w (initial i.val j.val+256*Forward.rowCap j.val))
+    _root_.Alias29.U2752.Verifier.Unary.decode (h (pairQuery hd (w (initial i.val j.val+256*_root_.Alias29.U2752.Verifier.Forward.rowCap j.val))
       (limbs (U S h (p,nextRow j lt,Bottom.child i false,0)))
       (limbs (U S h (p,nextRow j lt,Bottom.child i true,0))))) 131 =
-      stageNode p (U S h) j i (Forward.rowCap j.val) := by
+      stageNode p (U S h) j i (_root_.Alias29.U2752.Verifier.Forward.rowCap j.val) := by
   have step := unfoldU S h (p,j,i,Bottom.cap j)
   rw [pairReply S h head j i lt] at step
   simp only [deepOperand,SitePlan.outputLabel,lt.ne,false_and,if_false] at step
@@ -79,7 +78,7 @@ theorem parentStepAt (lt : j.val < 45) :
 
 include head in
 theorem parentFollows {s : MachineState} (lt : j.val < 45) (guard : s.getReg .x31 = 0) :
-    Follows h hd (initial i.val j.val) (Forward.rowCap j.val) (capRad s (Forward.rowCap j.val))
+    Follows h hd (initial i.val j.val) (_root_.Alias29.U2752.Verifier.Forward.rowCap j.val) (capRad s (_root_.Alias29.U2752.Verifier.Forward.rowCap j.val))
       (stageNode p (U S h) j i) := by
   rw [rowCapAt j lt]
   intro e he

@@ -9,7 +9,7 @@ open Stores.OwnerOffer.Callback (Back)
 open Issue (ownerStop Prefix)
 open Uniform2752.Reader.Prep.Measure.Owner (first At)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered physicalZeros vectorAt Snapshot snapshotOfReturned)
+  (physicalZeros vectorAt Snapshot snapshotOfReturned)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2800000
@@ -21,8 +21,8 @@ theorem ReturnedOffer.trackedReturn (out : ReturnedOffer x v t)
     (start : LocalSeek x.p (Payment.result x .ht0).2.2 b)
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
-      vectorAt x.p (Ordered.canonical x.p) g)
-    (agree : ∀ Q, Ordered.publicAt x.p Q → g Q = x.h Q) :
+      vectorAt x.p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical x.p) g)
+    (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → g Q = x.h Q) :
     ∃ a j n, GoodAt x.p g (Cache.Hot (d := Attached.Route.height x.p) t) b j n ∧
       Live.PairedHit x a b t j ∧ Back x.caller j 1 := by
   have offer := out.offer
@@ -58,12 +58,12 @@ theorem deterministic_normalized_observation (I : ShrincsGolf.Input legacy2752.s
      fun o u k side _ => obs.links (Cache.halfSlot (r.owner o) u k) side,
      fun o u => obs.halfAt view (r.owner o) u⟩
   obtain ⟨a',j,n,right,pair,ret⟩ := out.trackedReturn
-    (g := Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h) start high
-    (Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
-    (fun _ pub => Ordered.focusedSame _ _ (.inl pub))
+    (g := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h) start high
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
+    (fun _ pub => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inl pub))
   obtain ⟨cov,same,_⟩ := left.mixedControl hit.height pair (Snapshot.hot_iff real) (r.covered real)
   exact ⟨_,right.observed real left hit.height
-    (Ordered.atOne right.1 (backPC ret) ret.2) upper cov same⟩
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.atOne right.1 (backPC ret) ret.2) upper cov same⟩
 
 #print axioms ReturnedOffer.trackedReturn
 #print axioms deterministic_normalized_observation

@@ -6,7 +6,7 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnView Live)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnView)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Hot halfSlot)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -26,7 +26,7 @@ theorem actualReturn (a : r.AtOffer x v i) :
   rw [a.place] at eq
   exact eq
 
-theorem atEndpoint (a : r.AtOffer x v i) (pair : Live.PairedHit x u b i j) :
+theorem atEndpoint (a : r.AtOffer x v i) (pair : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.PairedHit x u b i j) :
     r.Returns j ∧ (Ordered.endpoint p b j).Covered ∧
       r.present = (Ordered.endpoint p b j).present ∧ r.pick = (Ordered.endpoint p b j).pick := by
   have pos := a.place

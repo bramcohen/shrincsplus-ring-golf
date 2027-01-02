@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -38,7 +37,7 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 
 theorem decode135 (a : Word) :
-    Unary.decode a 135 = limbs (Bottom.guardWord a.toFin) := by
+    _root_.Alias29.U2752.Verifier.Unary.decode a 135 = limbs (Bottom.guardWord a.toFin) := by
   let m := a.extractLsb' 64 64
   let bot := (m <<< (7:Nat)) >>> (7:Nat)
   let r := rv64_remu (a.extractLsb' 128 64) 135
@@ -51,8 +50,8 @@ theorem decode135 (a : Word) :
     have := (m <<< (7:Nat)).isLt
     omega
   let v := a.toNat % 2^121 + (a.toNat / 2^128 % 2^64 % 135) * 2^121
-  change Unary.Node.mk (a.extractLsb' 0 64) (bot ||| (r <<< (57:Nat))) (r >>> (7:Nat)) =
-    Unary.Node.mk (BitVec.ofNat 64 v) (BitVec.ofNat 64 (v / 2^64)) (BitVec.ofNat 64 (v / 2^128))
+  change _root_.Alias29.U2752.Verifier.Unary.Node.mk (a.extractLsb' 0 64) (bot ||| (r <<< (57:Nat))) (r >>> (7:Nat)) =
+    _root_.Alias29.U2752.Verifier.Unary.Node.mk (BitVec.ofNat 64 v) (BitVec.ofNat 64 (v / 2^64)) (BitVec.ofNat 64 (v / 2^128))
   have mid := or57' r bot small
   rw [BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow] at rad
   have top : v / 2^128 = r.toNat / 128 := by
@@ -72,9 +71,9 @@ theorem decode135 (a : Word) :
     omega
 
 theorem decodeSeed (a : Word) :
-    Unary.Node.mk (a.extractLsb' 0 64) (a.extractLsb' 64 64) 0 =
+    _root_.Alias29.U2752.Verifier.Unary.Node.mk (a.extractLsb' 0 64) (a.extractLsb' 64 64) 0 =
       limbs (Bottom.firstWord a.toFin) := by
-  change _ = Unary.Node.mk (BitVec.ofNat 64 (a.toNat % 2^128))
+  change _ = _root_.Alias29.U2752.Verifier.Unary.Node.mk (BitVec.ofNat 64 (a.toNat % 2^128))
     (BitVec.ofNat 64 (a.toNat % 2^128 / 2^64)) (BitVec.ofNat 64 (a.toNat % 2^128 / 2^128))
   congr 1 <;> apply BitVec.eq_of_toNat_eq <;>
     simp only [BitVec.extractLsb'_toNat,BitVec.toNat_ofNat,show (0 : Limb).toNat = 0 from rfl,Nat.shiftRight_eq_div_pow] <;>

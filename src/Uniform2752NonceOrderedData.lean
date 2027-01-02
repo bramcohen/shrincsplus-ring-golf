@@ -35,7 +35,7 @@ variable [MemberTab (Member F T a D R) D]
 
 open RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 structure OwnerInputs (M : Type) where
   start : M → P → MachineState
@@ -45,12 +45,12 @@ structure OwnerInputs (M : Type) where
 
 variable (d : DirectData (Member F T a D R)) (f : OwnerInputs (Member F T a D R))
 
-def orderedTable (t : Member F T a D R) : Ordered.Table := fun p =>
+def orderedTable (t : Member F T a D R) : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.Table := fun p =>
   let h := ordinaryHash t
-  Ordered.observed p (ordinaryZeros (d.row t).seed h p) h (f.start t p) (f.higher t p)
+  _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros (d.row t).seed h p) h (f.start t p) (f.higher t p)
 
 def orderedCache (t : Member F T a D R) :=
-  Ordered.cache (orderedTable d f t) (ordinaryVector d.row t) (f.one t) (f.two t)
+  _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.cache (orderedTable d f t) (ordinaryVector d.row t) (f.one t) (f.two t)
 
 def orderedData : DirectData (Member F T a D R) :=
   {d with cache := orderedCache d f
@@ -62,8 +62,8 @@ def orderedData : DirectData (Member F T a D R) :=
 
 theorem orderedCovered {t : Member F T a D R} {p : P} {r : Snapshot p}
     (yes : orderedTable d f t p = some r) : r.Covered := by
-  dsimp only [orderedTable,Ordered.observed] at yes
-  obtain ⟨i,ok,eq⟩ := Ordered.checkedSome yes
+  dsimp only [orderedTable,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed] at yes
+  obtain ⟨i,ok,eq⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome yes
   exact eq ▸ ok.2.2.1
 
 variable (hb : Bank.book ⊆ D) (Q : ℕ)
@@ -73,7 +73,7 @@ theorem orderedExtract (t : Member F T a D R) (p : P)
     (yes : (orderedCache d f t).success p) :
     Count.Extracts (orderedCache d f t) p (ordinaryVector (orderedRows d f hb) t p) := by
   obtain ⟨r,ok⟩ := yes
-  exact Ordered.extract (b := orderedCache d f t) (ordinaryVector d.row t) ok (fun _ => rfl)
+  exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.extract (b := orderedCache d f t) (ordinaryVector d.row t) ok (fun _ => rfl)
 
 theorem orderedExamined (t : Member F T a D R) (p : P)
     (active : (orderedCache d f t).active p) {r : Snapshot p}
@@ -84,10 +84,10 @@ theorem orderedExamined (t : Member F T a D R) (p : P)
   let m := (compiled (orderedRows d f hb) Q t).menu
   let g := ordinaryHash t
   let cells := packets p (ordinaryZeros (d.row t).seed g p)
-  have cover : Ordered.QuarterCoverage r (fun j => m.examined (cells j)) := by
+  have cover : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.QuarterCoverage r (fun j => m.examined (cells j)) := by
     intro w v h j hj
     exact Or.inr ⟨p,active,r,yes,w,v,h,j,hj,rfl⟩
-  exact Ordered.rankMembers (H := fun x => g (ringQuery x)) (v := fun j => g (ringQuery (cells j)))
+  exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.rankMembers (H := fun x => g (ringQuery x)) (v := fun j => g (ringQuery (cells j)))
     (R := orderedTable d f t) (L := ordinaryVector d.row t) (one := f.one t) (two := f.two t)
     (m := m) (g := g) (o := o) rfl active active yes rfl cover (orderedCovered d f yes) i mem
 
@@ -105,7 +105,7 @@ theorem orderedInactive
         let t := indexAt rs Q sites back ⟨z.1,ok⟩
         let w := runTrial rs Q sites back inside z
         ¬ (rs t).menu.active p → Offered w.sk w.h p →
-          ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+          ∃ r, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
             (f.start t p) (f.higher t p) = some r) :
     InactiveOffers (orderedData d f) hb Q sites back inside := by
   unfold InactiveOffers
@@ -119,7 +119,7 @@ theorem orderedInactive
   have inactive : ¬ (compiled rs Q t).menu.active p := off
   have record : RecordsLeaf (compiled rs Q t).menu p :=
     fun a pos low => Or.inr ⟨p,off,a,pos,low,rfl⟩
-  have replay := Ordered.inactiveObserved attach keep hb inactive
+  have replay := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.inactiveObserved attach keep hb inactive
     (directFixed (orderedData d f) hb Q t) record (f.start t p) (f.higher t p)
   obtain ⟨r,yes⟩ := installed z ok p off out
   exact ⟨r,replay.symm.trans yes⟩

@@ -13,7 +13,7 @@ open Attached.Route (height)
 open Alias29.U2752.LogCap.OwnerPass (slots)
 open Reserve (rank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered physicalZeros vectorAt)
+  (physicalZeros vectorAt)
 set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
@@ -26,7 +26,7 @@ theorem MatchCutFor.trackReturn {D : MenuRelation} [MenuMoves D]
     (cut : MatchCutFor D x A c L s t j n k r)
     (child : j = 2 ∨ j = 3) (f : Front x d w target y z a b₀)
     (launch : Launch x d w) (start : LocalSeek x.p target b)
-    (agree : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q) (eq : h = height x.p)
+    (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q) (eq : h = height x.p)
     (held : Held a b s t) (ih : TrackSmaller D x oracle h a b B) (less : rank A c L s j - 40 < B) :
     TrackWithin L x oracle a b s t (rank A c L s j - 40) := by
   have old := cut.both
@@ -67,8 +67,8 @@ theorem trackedLaunch {x : Paid} {g : Hash} {a b b₀ d w y z : MachineState} {t
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
-      vectorAt x.p (Ordered.canonical x.p) g)
-    (agree : ∀ Q, Ordered.publicAt x.p Q → g Q = x.h Q) :
+      vectorAt x.p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical x.p) g)
+    (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → g Q = x.h Q) :
     TrackBudget (∅ : Finset (Slot (height x.p))) x g a b a b 666311421 666311421 := by
   apply trackInitial f rows start high
   apply trackProgress f start same agree

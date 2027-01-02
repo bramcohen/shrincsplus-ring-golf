@@ -34,11 +34,10 @@ variable [MemberTab (Member F T a D R) D]
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2752.Signer.Scan (Stores)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek Payment)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept LocalSeek)
 open ReturnChoice.Source (Receipt paidReceipt)
 variable (d : DirectData (Member F T a D R)) (f : OwnerInputs (Member F T a D R))
     (hb : Bank.book ⊆ D) (Q : ℕ) (t : Member F T a D R)
@@ -48,9 +47,9 @@ def ReachedStart : Prop :=
   ∀ (w : Trial Empty) m z, s.Reached D w m z →
     ∀ q, q = issuedKey w m z → ∀ l : Receipt, l.At s w m q z →
     l.Calls → PaidKept l.x → s.menu.active l.x.p →
-      LocalSeek l.x.p (Payment.result l.x .ht0).2.2 (f.start t l.x.p) ∧
+      LocalSeek l.x.p (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result l.x .ht0).2.2 (f.start t l.x.p) ∧
       ∃ input : ShrincsGolf.Input legacy2752.sizes .sign,
-        Stores.Menu.High (initialState legacy2752 .sign input) (f.start t l.x.p)
+        _root_.Alias29.U2752.Signer.Scan.Stores.Menu.High (initialState legacy2752 .sign input) (f.start t l.x.p)
 
 theorem orderedObservation (start : ReachedStart d f hb Q t) :
     (issuedSource (orderedData d f) hb Q t).ReachedObservation D := by

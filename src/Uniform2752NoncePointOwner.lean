@@ -26,7 +26,7 @@ open _root_.Alias29.U2752 (legacy2752)
 namespace SignedRow
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open RiscvZkvm.Rv64
 open Physical (Slot)
 open Uniform2754.Calls.Wire (Ring)
@@ -41,12 +41,12 @@ structure PointOwner where
 namespace PointOwner
 variable (X : PointOwner) (h : Hash)
 
-def table : Ordered.Table := fun p =>
-  Ordered.observed p (ordinaryZeros X.seed h p) h (X.start p) (X.higher p)
+def table : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.Table := fun p =>
+  _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros X.seed h p) h (X.start p) (X.higher p)
 
 def vector : Count.Vectors := fun p => Count.vectorAt p (ordinaryZeros X.seed h p) h
 
-def requests := Ordered.cache (X.table h) (X.vector h) X.one X.two
+def requests := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.cache (X.table h) (X.vector h) X.one X.two
 
 def quarter (x : Ring) : Prop :=
   ∃ p, (X.requests h).active p ∧ ∃ r, X.table h p = some r ∧
@@ -61,8 +61,8 @@ structure Fits (m : Menu Supplier.Var) : Prop where
   exam : ∀ x, X.quarter h x → m.examined x
 
 theorem covered {p : P} {r : Snapshot p} (yes : X.table h p = some r) : r.Covered := by
-  dsimp only [table,Ordered.observed] at yes
-  obtain ⟨i,ok,eq⟩ := Ordered.checkedSome yes
+  dsimp only [table,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed] at yes
+  obtain ⟨i,ok,eq⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome yes
   exact eq ▸ ok.2.2.1
 
 variable {X h} {m : Menu Supplier.Var}
@@ -72,11 +72,11 @@ theorem Fits.examinedRank (fit : X.Fits h m) {p : P} (live : (X.requests h).acti
     ∀ o u i, r.present o u i → ExaminedRank m X.seed h p o u i := by
   intro o u i mem
   let cells := packets p (ordinaryZeros X.seed h p)
-  have cover : Ordered.QuarterCoverage r (fun j => m.examined (cells j)) := by
+  have cover : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.QuarterCoverage r (fun j => m.examined (cells j)) := by
     intro w v b j hj
     exact fit.exam _ ⟨p,live,r,yes,w,v,b,j,hj,rfl⟩
   have active : m.active p := by rw [fit.active]; exact live
-  exact Ordered.rankMembers (H := fun x => h (ringQuery x)) (v := fun j => h (ringQuery (cells j)))
+  exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.rankMembers (H := fun x => h (ringQuery x)) (v := fun j => h (ringQuery (cells j)))
     (R := X.table h) (L := X.vector h) (one := X.one) (two := X.two)
     (m := m) (g := h) (o := o) fit.visits live active yes rfl cover (X.covered h yes) i mem
 

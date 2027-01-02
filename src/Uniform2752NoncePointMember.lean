@@ -26,7 +26,7 @@ open _root_.Alias29.U2752 (legacy2752)
 namespace SignedRow
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open RiscvZkvm.Rv64
 open Physical (Slot)
 open Uniform2754.Calls.Wire (Ring)

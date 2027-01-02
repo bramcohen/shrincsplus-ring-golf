@@ -5,7 +5,7 @@ import Uniform2752NonceEndpointControl
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 open RiscvZkvm.Rv64
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnView PeerView Live)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnView PeerView)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Hot halfSlot)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -13,7 +13,7 @@ set_option maxRecDepth 22000
 
 theorem Snapshot.Returns.mixedPeer {x : Paid} {a b i j : MachineState}
     {r : Snapshot x.p} (left : r.Returns i) (size : r.height = height x.p)
-    (pair : Live.PairedHit x a b i j) : r.Returns j := by
+    (pair : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.PairedHit x a b i j) : r.Returns j := by
   obtain ⟨h,A,c,L,s,t,eq,view,_,roots,_,done,_,book,other,_⟩ := pair
   have same : h = r.height := eq.trans size.symm
   clear eq
@@ -34,7 +34,7 @@ theorem Snapshot.Returns.mixedPeer {x : Paid} {a b i j : MachineState}
 
 theorem Snapshot.Returns.mixedControl {x : Paid} {a b i j : MachineState}
     {r : Snapshot x.p} (left : r.Returns i) (size : r.height = height x.p)
-    (pair : Live.PairedHit x a b i j) (hot : ∀ z, Hot r.after z ↔ z ∈ r.kept)
+    (pair : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.PairedHit x a b i j) (hot : ∀ z, Hot r.after z ↔ z ∈ r.kept)
     (cov : r.Covered) :
     (Ordered.endpoint x.p b j).Covered ∧ r.present = (Ordered.endpoint x.p b j).present ∧
       r.pick = (Ordered.endpoint x.p b j).pick := by

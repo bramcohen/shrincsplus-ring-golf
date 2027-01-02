@@ -5,7 +5,7 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open MenuRisk (Width)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Live OwnerRead ReturnedOffer)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnedOffer)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
@@ -14,13 +14,13 @@ abbrev OwnerLabels (p : P) := Width.Labels (width p) Alphabet
 
 structure AlignedOffer {p : P} (e : Snapshot p) (L : OwnerLabels p)
     (x : Paid) (i : MachineState) : Prop where
-  hit : ∃ u b j, Live.PairedHit x u b i j ∧ e = Ordered.endpoint p b j
+  hit : ∃ u b j, _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.PairedHit x u b i j ∧ e = Ordered.endpoint p b j
   values : ∀ o t m, e.present o t m → ∀ d, PaidVector p x o t d m = L o t d m
 
 theorem AlignedOffer.transfer {p : P} {e r : Snapshot p} {L : OwnerLabels p}
     {x : Paid} {v i : MachineState} (c : AlignedOffer e L x i)
     (out : ReturnedOffer x v i) (a : r.AtOffer x v i) :
-    OwnerRead.TreeEq (OwnerRead.D x) v e.after ∧ r.present = e.present ∧ r.pick = e.pick := by
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.TreeEq (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D x) v e.after ∧ r.present = e.present ∧ r.pick = e.pick := by
   obtain ⟨u,b,j,pair,eq⟩ := c.hit
   obtain ⟨_,_,present,pick⟩ := a.atEndpoint pair
   rw [eq]
@@ -31,7 +31,6 @@ end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
 open Short2755.Primary.RootGame.FitsCert (P)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OwnerRead)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
@@ -51,7 +50,7 @@ theorem Receipt.Shared.alignedCells {l r : Receipt} {p : P}
   obtain ⟨B,b⟩ := two
   obtain ⟨lt,live,lp⟩ := left.transfer l.offer a
   obtain ⟨rt,_,rp⟩ := right.transfer r.offer b
-  unfold OwnerRead.D at rt
+  unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D at rt
   rw [← same.place] at rt
   have tree := lt.trans rt.symm
   refine same.ownerCells a b ?_ ?_ tree (same.queryOfTree tree)

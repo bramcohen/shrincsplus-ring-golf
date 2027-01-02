@@ -20,7 +20,7 @@ open _root_.Alias29.Images.FieldTree (packHdr0)
 set_option exponentiation.threshold 10000
 set_option maxRecDepth 16000
 
-open _root_.Alias29.U2752 (legacy2752 SignerLog)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.ConcreteKernel (DecodedKernel liftedMemberTab2752 liftedPerm2752_raw)
 open _root_.Uniform2752.Reader.ConcreteKernel.Marginal (Flat)
@@ -29,7 +29,7 @@ open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.KernelMatch (rowBase oldEligible)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedMove2752 liftedMove2752_coin)
 variable {D : Finset Query} {J Z : Type} [Fintype Z] [DecidableEq J]
-    (T : Tags J Z) (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (T : Tags J Z) (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {B Y : Type} [Fintype B] [Fintype Y]
     {ker : B → Tables D → SeedWords × SaltWords × Y → ℚ} (dk : DecodedKernel ker)
     (flat : Flat ker)

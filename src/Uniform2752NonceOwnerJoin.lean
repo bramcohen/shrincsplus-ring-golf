@@ -61,13 +61,12 @@ end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
 open _root_.Alias29.U2752.Signer.Scan
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OwnerRead)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 20000
 
 theorem Receipt.Shared.queryOfTree {l r : Receipt} (same : l.Shared r)
-    (e : OwnerRead.TreeEq (OwnerRead.D l.x) l.v r.v) :
+    (e : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.TreeEq (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D l.x) l.v r.v) :
     Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v := by
   have a := l.front.offers.1.move l.held.left
   rw [same.place] at a

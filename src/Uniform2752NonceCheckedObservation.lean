@@ -7,7 +7,6 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.SignerLog (sub)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue)
 open _root_.Alias29.U2752.Signer.Scan.OwnerPath (Height resume)
 open _root_.Uniform2752.Reader.Prep.Measure (same_reads)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner
@@ -21,7 +20,7 @@ def zeroExit (s : MachineState) (_ : ℕ) :=
   (∃ l : Height, s.pc = resume l) ∧ s.getReg .x10 = 0
 
 def result (p : P) (h : Hash) (b : MachineState) (n : ℕ) :=
-  endpoint p b (Issue.observe (sub.image .sign) h cut n b).1
+  endpoint p b (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.observe (sub.image .sign) h cut n b).1
 
 def Checked (p : P) (h : Hash) (b : MachineState)
     (upper : Prop) (allowed : Snapshot p → Query → Prop) (n : ℕ) : Prop :=
@@ -42,7 +41,7 @@ theorem hitUnique (x : At zeroExit h b n) (y : At zeroExit h b j) : n = j := by
   · exact eq
   · exact ((x.2 j gt).1 y.1).elim
 
-theorem resultAt (p : P) (path : Issue.Prefix (sub.image .sign) h cut b t n) :
+theorem resultAt (p : P) (path : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Prefix (sub.image .sign) h cut b t n) :
     result p h b n = endpoint p b t := by
   unfold result
   rw [exact_prefix.mp path] <;> rfl

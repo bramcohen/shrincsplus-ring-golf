@@ -34,7 +34,7 @@ variable [MemberTab (Member F T a D R) D]
 
 open RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 open Uniform2754.Calls.Wire (Ring widen)
 open Physical (packed)
@@ -61,17 +61,17 @@ theorem orderedPhysicalExtract :
   let l := vectorAt p (physicalZeros w.sk w.h p) w.h
   apply Count.columnRanks
   intro s pos _
-  have labels : (orderedCache d f t).labels s = (Ordered.observe (some a) l s).1 := by
-    change (Ordered.lookup (orderedTable d f t) (ordinaryVector d.row t) s).1 = _
-    rw [Ordered.lookupAt _ _ pos,yes]
-    exact congrArg Prod.fst (Ordered.observeEq (l := ordinaryVector d.row t p) (m := l)
+  have labels : (orderedCache d f t).labels s = (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observe (some a) l s).1 := by
+    change (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookup (orderedTable d f t) (ordinaryVector d.row t) s).1 = _
+    rw [_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookupAt _ _ pos,yes]
+    exact congrArg Prod.fst (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observeEq (l := ordinaryVector d.row t p) (m := l)
       (a := a) (orderedCovered d f yes) (fun _ _ => rfl) (fun _ _ => rfl)
       (fun o j k i mem => (seen o j i (Finset.mem_filter.mp mem).2 k).symm) s)
   rw [labels]
-  unfold Ordered.observe
+  unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observe
   cases Count.Block.decode p s with
   | none => exact Or.inl rfl
-  | some c => exact Or.inr ⟨c.owner,c.sector,c.step,Ordered.live a c.owner c.sector,rfl⟩
+  | some c => exact Or.inr ⟨c.owner,c.sector,c.step,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.live a c.owner c.sector,rfl⟩
 
 #print axioms orderedPhysicalExtract
 end SignedRow

@@ -34,7 +34,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
 
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 variable (t v : Member F T a D R) (i j : Half)
     (seed : (d.row v).seed = (d.row t).seed)
     (start : f.start v = f.start t) (higher : f.higher v = f.higher t)
@@ -64,32 +64,32 @@ theorem orderedOffMask :
     · exact (show H q = g q from if_neg hit).symm.trans eq
   have fixed : DirectGate.Fixed m := directFixed (orderedData d f) hb Q t
   have inactive (p : P) (no : ¬ (orderedCache d f t).active p) :=
-    Ordered.passInactive att keep hb (p := p) no pass fixed
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passInactive att keep hb (p := p) no pass fixed
       (fun a pos low => Or.inr ⟨p,no,a,pos,low,rfl⟩)
   refine ⟨?_,?_,?_⟩
   · funext p
-    change Ordered.observed p (ordinaryZeros (d.row v).seed g p) g (f.start v p)
+    change _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros (d.row v).seed g p) g (f.start v p)
       (f.higher v p) = orderedTable d f t p
     rw [seed,start,higher]
     by_cases live : (orderedCache d f t).active p
     · obtain ⟨r,ok⟩ := live.1
       change orderedTable d f t p = some r at ok
-      exact (Ordered.passActive att keep hb pass fixed (p := p) (b := f.start t p)
+      exact (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passActive att keep hb pass fixed (p := p) (b := f.start t p)
         (W := f.higher t p) ok
         (orderedExamined d f hb Q t p live ok)).trans ok.symm
     · obtain ⟨focus,vec⟩ := inactive p live
-      change Ordered.observed p (ordinaryZeros S g p) g _ _ = _
-      unfold Ordered.observed
+      change _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros S g p) g _ _ = _
+      unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed
       rw [focus,vec] <;> rfl
   · intro p
     rw [seed]
-    exact Ordered.passZeros att keep hb pass p
+    exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passZeros att keep hb pass p
   · intro p r ok o u k a mem
     change Count.vectorAt p (ordinaryZeros (d.row v).seed g p) g o u k a =
       Count.vectorAt p (ordinaryZeros S h p) h o u k a
     rw [seed]
     by_cases live : (orderedCache d f t).active p
-    · exact Ordered.passExamined att keep hb pass
+    · exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passExamined att keep hb pass
         (orderedExamined d f hb Q t p live ok o u a mem) k
     · exact congrFun (congrFun (congrFun (congrFun (inactive p live).2 o) u) k) a
 

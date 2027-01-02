@@ -9,7 +9,7 @@ open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Chain LocalSeek MixedData Paid OrdinaryRows QuarterPath)
+  (LocalSeek MixedData Paid OrdinaryRows)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill quarterFill quarterSlot)
 open _root_.Alias29.U2752.Signer.MenuChain (spec load)
 open _root_.Alias29.U2752.Signer.MenuMiss (serial degree row)
@@ -38,23 +38,23 @@ theorem childFill_eq (a : MachineState) (H : BitVec 64) (o : Owner p)
     (show (branchCell o ht i j).2 = n from Fin.ext eq.symm)
 
 theorem mixedArm {x : Paid} {y : ℕ} {g : Hash}
-    (rows : OrdinaryRows x a) (r : LocalSeek x.p y b) (tag : Chain.Header x.p H)
+    (rows : OrdinaryRows x a) (r : LocalSeek x.p y b) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header x.p H)
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
       vectorAt x.p (Ordered.canonical x.p) g)
     (data : MixedData (height x.p) a b s v) (o : Owner x.p)
     (ht : t.val < 2) (i : Rank x.p t) (j : Bool) (n : Fin 5)
     (eq : n.val = Width.coord i.val j)
-    (l : QuarterPath.Arm o.val t.val i.val j.toNat n.val H s u)
-    (m : QuarterPath.Arm o.val t.val i.val j.toNat n.val H v w) :
+    (l : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath.Arm o.val t.val i.val j.toNat n.val H s u)
+    (m : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath.Arm o.val t.val i.val j.toNat n.val H v w) :
     (spec g w H (serial o.val t.val j.toNat) (degree v 1) n.val).1 =
     (spec x.h u H (serial o.val t.val j.toNat) (degree s 1) n.val).1 ∧
     InsertCalls (p := x.p) g
       (quarterSlot (d := height x.p) ⟨o.val,by rw [← snapshotSize]; exact o.isLt⟩
         ⟨t.val,ht⟩ ⟨j.toNat,by cases j <;> decide⟩ n)
-      (Chain.requests g w H (serial o.val t.val j.toNat) n.val) := by
+      (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.requests g w H (serial o.val t.val j.toNat) n.val) := by
   have bound : o.val < (height x.p).count := (snapshotSize x.p) ▸ o.isLt
   have ho : o.val < 64 := bound.trans_le (by cases height x.p <;> decide)
-  have d := data.move (QuarterPath.copy l.hold.mem ho) (QuarterPath.copy m.hold.mem ho)
+  have d := data.move (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath.copy l.hold.mem ho) (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.QuarterPath.copy m.hold.mem ho)
   obtain ⟨ll,lr,ml,mr⟩ := d.loads bound ht (show j.toNat < 2 by cases j <;> decide)
   have root : (childFill a H o ht i j).node x.h 0 = (childFill b H o ht i j).node g 0 :=
     mixedQuarter rows r tag same o (t := Width.child t ht j)

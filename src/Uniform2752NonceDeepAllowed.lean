@@ -26,7 +26,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -35,8 +34,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted)
 open Installed (U form proto operands reply unfoldU sampled seedCell)
 variable {p : P} {D : Finset Query} {g q : Hash} {sk : SecretKey}
 
@@ -46,16 +44,16 @@ theorem deepAllowed (l : Loc) (pos : l.1 = widen (packed p)) (xy : Lab × Lab) :
   change pos' = _ at pos
   subst pos'
   obtain ⟨x,y⟩ := xy
-  let H := BitVec.ofNat 64 (256 * Packets.pos p + 231)
-  have tag : Chain.Header p H := by
-    have bound := Packets.pos_lt p
-    unfold Chain.Header H
+  let H := BitVec.ofNat 64 (256 * _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231)
+  have tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p H := by
+    have bound := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos_lt p
+    unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header H
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   have e := deepAddress (physicalHeader tag) j i d _ (deepSerial j i d)
     (asTriple (limbs x)) (asTriple (limbs y)) (limbsSmall y)
   rw [projectLimbs,projectLimbs] at e
   rw [← e]
-  exact Chain.allowed tag
+  exact _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.allowed tag
 
 theorem deepSame (hb : Bank.book ⊆ D) (same : LocalReads D p g q)
     (l : Loc) (pos : l.1 = widen (packed p)) (xy : Lab × Lab) :

@@ -19,7 +19,7 @@ set_option exponentiation.threshold 10000
 attribute [local semireducible] QAll
 attribute [local irreducible] Bank.book allTrees total
 
-open Uniform2752.Reader.Prep.Measure (Chain spare)
+open Uniform2752.Reader.Prep.Measure (spare)
 open Uniform2752.Reader.Schedule (Sched)
 
 variable (r : RawTable) (x : Hash) {D : Finset Query} (hb : Bank.book ⊆ D)
@@ -27,7 +27,7 @@ variable (r : RawTable) (x : Hash) {D : Finset Query} (hb : Bank.book ⊆ D)
 theorem sameWalk :
     queryList ((undo r x D).placed hb) (allTrees 0) =
       queryList (mix (rawRef r) x) (allTrees 0) := by
-  apply Chain.same cls (feedAt r x) _ _ _ (fedUndo r x hb) (fedMixed r x)
+  apply _root_.Uniform2752.Reader.Prep.Measure.Chain.same cls (feedAt r x) _ _ _ (fedUndo r x hb) (fedMixed r x)
   intro q hq off
   rcases listed _ (allowed 0) ((undo r x D).placed hb) q hq with ⟨k,hk⟩ | ⟨a,rfl⟩
   · rw [off] at hk

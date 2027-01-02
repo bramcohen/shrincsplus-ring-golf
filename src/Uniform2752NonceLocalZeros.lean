@@ -26,7 +26,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -35,8 +34,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted)
 open Installed (U form proto operands reply unfoldU sampled seedCell)
 variable {p : P} {D : Finset Query} {g q : Hash} {sk : SecretKey}
 

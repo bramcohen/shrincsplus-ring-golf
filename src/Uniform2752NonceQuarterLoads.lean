@@ -26,18 +26,16 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752 (Signer Verifier)
-open _root_.Alias29.U2752.Signer.Scan (Row2)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (ordinaryNode)
 open _root_.Alias29.U2752.Verifier.Unary (Node)
 
 def asTriple (x : Node) : Triple := ⟨x.lo,x.mid,x.high⟩
 
 theorem quarterAddresses (o t : ℕ) :
-    let a := Signer.MenuMiss.row o ((t-2)/2) ((t-2)%2)
+    let a := _root_.Alias29.U2752.Signer.MenuMiss.row o ((t-2)/2) ((t-2)%2)
     let c := 4*o+(t-2)
-    a = Row2.dst .labels (2*c) ∧ a+32 = Row2.dst .labels (2*c+1) := by
-  dsimp only [Signer.MenuMiss.row,Signer.MenuMiss.w,Row2.dst,Row2.word]
+    a = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c) ∧ a+32 = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c+1) := by
+  dsimp only [_root_.Alias29.U2752.Signer.MenuMiss.row,_root_.Alias29.U2752.Signer.MenuMiss.w,_root_.Alias29.U2752.Signer.Scan.Row2.dst,_root_.Alias29.U2752.Signer.Scan.Row2.word]
   constructor
   · congr 1 <;> omega
   · rw [show (32 : BitVec 64) = BitVec.ofNat 64 32 from rfl,← BitVec.ofNat_add]
@@ -51,21 +49,21 @@ def RowZeros : Prop :=
     projectTriple (asTriple (N 2 (2*c.val+1))) = (zeros c).2
 
 theorem Snapshot.ofCopies
-    (copy : ∀ m, m < 8*owners p → ordinaryNode r.before (Row2.dst .labels m) = N 2 m)
+    (copy : ∀ m, m < 8*owners p → ordinaryNode r.before (_root_.Alias29.U2752.Signer.Scan.Row2.dst .labels m) = N 2 m)
     (data : RowZeros N zeros) : r.Operands zeros := by
   intro o t h i
   let c := (cell o h i).1
   have bound : c.val < 4*owners p := c.isLt
   have l := congrArg asTriple (copy (2*c.val) (by omega))
   have u := congrArg asTriple (copy (2*c.val+1) (by omega))
-  let a := Signer.MenuMiss.row o.val ((t.val-2)/2) ((t.val-2)%2)
-  have L : a = Row2.dst .labels (2*c.val) := (quarterAddresses o.val t.val).1
-  have R : a+32 = Row2.dst .labels (2*c.val+1) := (quarterAddresses o.val t.val).2
-  change Signer.MenuChain.load r.before (Row2.dst .labels (2*c.val)) = _ at l
-  change Signer.MenuChain.load r.before (Row2.dst .labels (2*c.val+1)) = _ at u
-  change (Signer.MenuChain.load r.before (a+32)).hi.toNat < 2 ∧
-    projectTriple (Signer.MenuChain.load r.before a) = (zeros c).1 ∧
-    projectTriple (Signer.MenuChain.load r.before (a+32)) = (zeros c).2
+  let a := _root_.Alias29.U2752.Signer.MenuMiss.row o.val ((t.val-2)/2) ((t.val-2)%2)
+  have L : a = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val) := (quarterAddresses o.val t.val).1
+  have R : a+32 = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val+1) := (quarterAddresses o.val t.val).2
+  change _root_.Alias29.U2752.Signer.MenuChain.load r.before (_root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val)) = _ at l
+  change _root_.Alias29.U2752.Signer.MenuChain.load r.before (_root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val+1)) = _ at u
+  change (_root_.Alias29.U2752.Signer.MenuChain.load r.before (a+32)).hi.toNat < 2 ∧
+    projectTriple (_root_.Alias29.U2752.Signer.MenuChain.load r.before a) = (zeros c).1 ∧
+    projectTriple (_root_.Alias29.U2752.Signer.MenuChain.load r.before (a+32)) = (zeros c).2
   rw [R,L,l,u]
   exact data c
 

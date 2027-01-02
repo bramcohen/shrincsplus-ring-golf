@@ -4,10 +4,8 @@ import ReaderTopCylinder2752
 /-! NoncePaidBase2752. -/
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf Alias29.Shortage (Ans)
-open Alias29.U2754.Images (Bank)
 open Alias29.U2752 (legacy2752)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
 open Alias29.U2752.Top (fullPass)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open RiscvZkvm.Rv64
@@ -22,9 +20,9 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 30000
 set_option maxHeartbeats 3500000
-attribute [local irreducible] layoutDeep Bank.book
+attribute [local irreducible] layoutDeep _root_.Alias29.U2754.Images.Bank.book
 
-variable {D : Finset Query} (hb : Bank.book ⊆ D)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
 
 def paidBase : Calls D where
@@ -49,7 +47,7 @@ theorem paidBase_unique (C : Calls D) (h : C.ht3 = topCyl hb)
   fixed.symm.trans (paidBase_of_top hb input C h)
 
 theorem paidBase_covers (t : Tri 3)
-    {x : A5.Paid} {d w : MachineState} (launch : A5.Launch x d w)
+    {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d w : MachineState} (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d w)
     (tagged : inputLeaves x.h x.sk = scanInput t)
     (v : J_HT3 D → Ans)
     (agree : ∀ j : J_HT3 D, j.val.val ∈ calls x.h (fullPass (scanInput t)) →

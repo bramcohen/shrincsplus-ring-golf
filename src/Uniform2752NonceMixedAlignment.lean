@@ -10,7 +10,7 @@ open Uniform2752.Digest (Place)
 open Uniform2752.Reader.PM (Zeros)
 open Uniform2752.Reader.Prep.Measure.Owner (At)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered physicalZeros vectorAt Snapshot)
+  (physicalZeros vectorAt Snapshot)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2800000
@@ -19,15 +19,15 @@ variable {x : Paid} {v t b : MachineState} {g : Hash} {U : Prop}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
 
 theorem observedEndpoint {p : Place} {z : Zeros p} {e : Snapshot p} {j : MachineState} {n : ℕ}
-    (yes : Ordered.observed p z g b U = some e)
-    (path : Prefix image (Ordered.focused p z g) ownerStop b j n)
-    (hit : At Ordered.zeroExit (Ordered.focused p z g) b n) :
-    e = Ordered.endpoint p b j := by
-  unfold Ordered.observed at yes
-  obtain ⟨m,ok,eq⟩ := Ordered.checkedSome yes
-  have same := Ordered.hitUnique ok.1 hit
+    (yes : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p z g b U = some e)
+    (path : Prefix image (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused p z g) ownerStop b j n)
+    (hit : At _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.zeroExit (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused p z g) b n) :
+    e = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.endpoint p b j := by
+  unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed at yes
+  obtain ⟨m,ok,eq⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome yes
+  have same := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.hitUnique ok.1 hit
   subst m
-  exact eq.symm.trans (Ordered.resultAt p (h := Ordered.focused p z g)
+  exact eq.symm.trans (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.resultAt p (h := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused p z g)
     (b := b) (t := j) (n := n) path)
 
 variable {r e : Snapshot x.p}
@@ -35,22 +35,22 @@ variable {r e : Snapshot x.p}
 theorem ReturnedOffer.mixedAt (out : ReturnedOffer x v t)
     (start : LocalSeek x.p (Payment.result x .ht0).2.2 b)
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
-    (yes : Ordered.observed x.p (physicalZeros x.sk x.h x.p) x.h b U = some e) :
+    (yes : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed x.p (physicalZeros x.sk x.h x.p) x.h b U = some e) :
     ∃ a, Live.PairedHit x a b t e.after := by
   obtain ⟨a,j,n,right,pair,back⟩ := out.mixedReturn start high
-    (Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
-    (fun _ pub => Ordered.focusedSame _ _ (.inl pub))
-  rw [observedEndpoint yes right.1 (Ordered.atOne right.1 (backPC back) back.2)]
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
+    (fun _ pub => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inl pub))
+  rw [observedEndpoint yes right.1 (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.atOne right.1 (backPC back) back.2)]
   exact ⟨a,pair⟩
 
 theorem mixedAlignment (paid : r.ForPaid x) (real : r.Realized x.sk x.h)
     (start : LocalSeek x.p (Payment.result x .ht0).2.2 b)
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
-    (yes : Ordered.observed x.p (physicalZeros x.sk x.h x.p) x.h b U = some e) :
+    (yes : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed x.p (physicalZeros x.sk x.h x.p) x.h b U = some e) :
     r.present = e.present ∧ r.pick = e.pick := by
   obtain ⟨j,n,right,hit,_,present,pick⟩ := mixedReached paid real start high
-    (Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
-    (fun _ pub => Ordered.focusedSame _ _ (.inl pub))
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector (p := x.p) (physicalZeros x.sk x.h x.p) x.h).symm
+    (fun _ pub => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inl pub))
   rw [observedEndpoint yes right.1 hit]
   exact ⟨present,pick⟩
 
@@ -71,13 +71,13 @@ theorem activeAlignment {V : Type} {d : Installed.Menu V} {S : Loc → BitVec 25
     (high : Stores.Menu.High (initialState legacy2752 .sign input) b)
     (a : Installed.Attached d S h x.sk G) (keep : Installed.Keeps G D x.h) (hb : Bank.book ⊆ D)
     (fixed : DirectGate.Fixed d)
-    (ok : Ordered.observed x.p (ordinaryZeros S h x.p) h b U = some e)
+    (ok : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed x.p (ordinaryZeros S h x.p) h b U = some e)
     (seen : ∀ o t i, e.present o t i → ExaminedRank d S h x.p o t i) :
     r.present = e.present ∧ r.pick = e.pick ∧
     ∀ o t i, e.present o t i → ∀ k, vectorAt x.p (physicalZeros x.sk x.h x.p) x.h o t k i =
       vectorAt x.p (ordinaryZeros S h x.p) h o t k i := by
   obtain ⟨pres,pick⟩ := mixedAlignment paid real start high
-    (Ordered.activeObserved a keep hb fixed ok True.intro seen)
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved a keep hb fixed ok True.intro seen)
   exact ⟨pres,pick,fun o t i mem k => examinedVector a keep hb (seen o t i mem) k⟩
 
 #print axioms observedEndpoint

@@ -7,9 +7,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan
 open _root_.Alias29.U2752.Signer.MenuChain (Triple load)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (OwnerRead)
 open Reveal.Opening (Row half quarter)
-open OwnerRead (side)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead (side)
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 24000
@@ -29,7 +28,7 @@ theorem Receipt.Shared.ownerCells (same : l.Shared r)
     (picks : ∀ o t, A.pick o t = B.pick o t)
     (values : ∀ o t m, A.present o t m → ∀ d,
       Count.PaidVector p l.x o t d m = Count.PaidVector p r.x o t d m)
-    (tree : OwnerRead.TreeEq (OwnerRead.D l.x) l.v r.v)
+    (tree : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.TreeEq (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D l.x) l.v r.v)
     (query : Stores.OwnerOffer.query l.v = Stores.OwnerOffer.query r.v) : l.PaidCells r := by
   obtain ⟨_,_,_,_,_,_,f,lx,_⟩ := a.rows.logged
   obtain ⟨_,_,_,_,_,_,g,ly,_⟩ := b.rows.logged

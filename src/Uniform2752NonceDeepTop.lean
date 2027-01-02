@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -47,7 +46,7 @@ theorem seedLabel (p : Position) :
 include head in
 theorem guardLabel :
     U S h (p,Bottom.row45,i,34) = Bottom.guardWord
-      (h (Unary.query hd (Unary.tag (w (initial i.val 45)) 34)
+      (h (_root_.Alias29.U2752.Verifier.Unary.query hd (_root_.Alias29.U2752.Verifier.Unary.tag (w (initial i.val 45)) 34)
         (limbs (U S h (p,Bottom.row45,i,35))))).toFin := by
   rw [unfoldU S h (p,Bottom.row45,i,34),unaryReply S h head Bottom.row45 i 34 (by decide)]
   rw [deepOperand,if_neg (fun e => (by decide : (34 : ℕ) ≠ 35) e.2),
@@ -59,7 +58,7 @@ theorem seedClose :
       (limbs (Bottom.firstWord (S (p,Bottom.row45,i,35)).toFin)) =
       limbs (U S h (p,Bottom.row45,i,0)) := by
   have next := ordinaryClose S h head Bottom.row45 i 34 (by decide) (by decide) (fun _ => le_rfl)
-  change Unary.ordinary h hd (w (initial i.val 45)) 34
+  change _root_.Alias29.U2752.Verifier.Unary.ordinary h hd (w (initial i.val 45)) 34
     (limbs (U S h (p,Bottom.row45,i,34))) = _ at next
   rw [guardLabel S h head i,seedLabel S h i p] at next
   rw [show 35 = 34+1 from rfl,closeAt,decode135]

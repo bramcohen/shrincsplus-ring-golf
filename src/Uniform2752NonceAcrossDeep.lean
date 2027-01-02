@@ -10,7 +10,6 @@ open Stores.Owner (Height)
 open Stores.Owner.Heap (bump)
 open Cache (Slot)
 open Reserve (rank suffix)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
@@ -18,10 +17,10 @@ set_option maxHeartbeats 2400000
 variable {x : Paid} {oracle : Hash} {h : Height} {s t a b : MachineState} {j n k r B : ℕ}
     {A c : ℕ → ℕ} {L : Finset (Slot h)}
 
-theorem joinAnswersOfPublic (agree : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q) :
+theorem joinAnswersOfPublic (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q) :
     JoinAnswers x.h oracle x.p := by
   intro s tag tree
-  exact agree _ (Ordered.publicJoin tag tree)
+  exact agree _ (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicJoin tag tree)
 
 theorem MatchCutFor.acrossDeep {D : MenuRelation} [MenuMoves D]
     (cut : MatchCutFor D x A c L s t j n k r) (deep : 4 ≤ j)

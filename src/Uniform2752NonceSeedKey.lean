@@ -27,7 +27,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -36,19 +35,17 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-open _root_.Alias29.U2752.Signer.Scan (RingRows Stores)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin
   (SeedPort seedPacket keyRegs readSeedValue seedRegs)
 open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid Front Launch Retained RowRead)
-open _root_.Alias29.U2752.Verifier (Unpack)
+  (Paid Front Launch Retained)
 open Installed (U seedCell sampled)
 variable {x : Paid} {d w₀ z s t u a b v m : MachineState} {y k : ℕ}
 
 def keyLab (sk : SecretKey) : Lab := ⟨sk.toNat / 2^128,by have := sk.isLt; omega⟩
 
-theorem portKey (f : Front x d w₀ y u z a b) (meta : Stores.RingMeta.Ordinary z m)
+theorem portKey (f : Front x d w₀ y u z a b) (meta : _root_.Alias29.U2752.Signer.Scan.Stores.RingMeta.Ordinary z m)
     (port : SeedPort m v k 45) : keyRegs v = limbs (keyLab x.sk) := by
   have init := _root_.Alias29.Images.StartupGuard.initial_inputs sub x.sk x.m rfl rfl
     layout_ok size_lt_limit
@@ -71,11 +68,11 @@ theorem portRead (h : Hash) (sk : SecretKey) (p : Position) (hd : Limb)
     (port : SeedPort m v i.val 45) (hdr : m.getMem 4096 = hd) (pad : m.getMem 4112 = 0)
     (key : keyRegs v = limbs (keyLab sk)) :
     seedRegs h v = limbs (Bottom.firstWord (sampled sk h (p,Bottom.row45,i,35)).toFin) := by
-  have call : RingRows.Port (RingRows.seed.res.toState v) :=
+  have call : _root_.Alias29.U2752.Signer.Scan.RingRows.Port (_root_.Alias29.U2752.Signer.Scan.RingRows.seed.res.toState v) :=
     ⟨port.port.mode,port.port.input,port.port.len,port.port.output⟩
   have q := seedPacket port.port ((port.frame 4112 (by decide)).trans pad)
   rw [port.frame 4096 (by decide),hdr,port.base,key] at q
-  have eq : Unary.query hd (Unary.tag (w (initial i.val 45)) 35) (limbs (keyLab sk)) =
+  have eq : _root_.Alias29.U2752.Verifier.Unary.query hd (_root_.Alias29.U2752.Verifier.Unary.tag (w (initial i.val 45)) 35) (limbs (keyLab sk)) =
       deepQuery (seedCell sk (p,Bottom.row45,i,35)) :=
     unaryAt head Bottom.row45 i 35 (keyLab sk)
   rw [seedRegs,readSeedValue call,q,eq,decodeSeed]

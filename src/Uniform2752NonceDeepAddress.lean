@@ -25,7 +25,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -73,7 +72,7 @@ theorem pairAt (x y : Lab) :
 
 include head in
 theorem unaryAt (x : Lab) :
-    Unary.query hd (Unary.tag (w (initial i.val j.val)) d.val) (limbs x) =
+    _root_.Alias29.U2752.Verifier.Unary.query hd (_root_.Alias29.U2752.Verifier.Unary.tag (w (initial i.val j.val)) d.val) (limbs x) =
       deepQuery ((p,j,i,d),x,0) := by
   have e := deepAddress head j i d _ (deepSerial j i d)
     (asTriple (limbs x)) zero (by decide)

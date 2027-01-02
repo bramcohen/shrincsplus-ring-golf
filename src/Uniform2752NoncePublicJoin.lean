@@ -27,7 +27,6 @@ open TopSeek (word loc)
 
 open Uniform2752.Digest (Place)
 open OwnerMatched (request)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 
 variable {b d : MachineState} {k r : ℕ}
 
@@ -69,7 +68,7 @@ theorem Sound.publicMatch (ok : Sound A c L s t) (oracle : Hash) (pos : Place) {
       rw [List.mem_singleton] at hq
       rw [hq,← eq]
       exact allowed⟩,bound⟩,o,fun {_} _ => GoodAt.singleton
-        (q := request t) ⟨path',trace,?_⟩ (by rw [eq]; exact Ordered.publicJoin tag' place),le⟩,
+        (q := request t) ⟨path',trace,?_⟩ (by rw [eq]; exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicJoin tag' place),le⟩,
     ok.stored op one two first second l.space z.space,x,y,⟨m,p,left,one⟩,veto one.out two.out same⟩
   intro query mem
   rw [List.mem_singleton] at mem

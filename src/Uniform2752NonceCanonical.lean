@@ -28,7 +28,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -37,7 +36,7 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-def limbs (x : Lab) : Unary.Node :=
+def limbs (x : Lab) : _root_.Alias29.U2752.Verifier.Unary.Node :=
   ⟨BitVec.ofNat 64 x.val,BitVec.ofNat 64 (x.val / 2^64),BitVec.ofNat 64 (x.val / 2^128)⟩
 
 theorem limbsSmall (x : Lab) : (limbs x).high.toNat < 2 := by
@@ -52,12 +51,12 @@ theorem projectLimbs (x : Lab) : projectTriple (asTriple (limbs x)) = x := by
   have := x.isLt
   omega
 
-theorem limbsUnique (n : Unary.Node) (small : n.high.toNat < 2) :
+theorem limbsUnique (n : _root_.Alias29.U2752.Verifier.Unary.Node) (small : n.high.toNat < 2) :
     limbs (projectTriple (asTriple n)) = n := by
   cases n with
   | mk lo mid hi =>
     change hi.toNat < 2 at small
-    have packed : (projectTriple (asTriple (Unary.Node.mk lo mid hi))).val =
+    have packed : (projectTriple (asTriple (_root_.Alias29.U2752.Verifier.Unary.Node.mk lo mid hi))).val =
         lo.toNat + (mid.toNat + hi.toNat * 2^64) * 2^64 := by
       rw [tripleVal,asTriple]
       change lo.toNat + mid.toNat * 2^64 + hi.toNat % 2 * 2^128 = _
@@ -74,7 +73,7 @@ theorem limbsUnique (n : Unary.Node) (small : n.high.toNat < 2) :
         Nat.mod_eq_of_lt hi.isLt]
 
 theorem decode131 (a : Word) :
-    Unary.decode a 131 = limbs (Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label a.toFin)) := by
+    _root_.Alias29.U2752.Verifier.Unary.decode a 131 = limbs (Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label a.toFin)) := by
   rw [← _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache.menuDecode]
   have e : projectTriple (unpack a) = Uniform2754.Menu.Transport.encode
       (Uniform2754.Menu.label a.toFin) := by

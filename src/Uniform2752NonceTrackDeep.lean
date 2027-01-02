@@ -10,7 +10,6 @@ open Stores.Owner (Height)
 open Stores.Owner.Heap (bump)
 open Cache (Slot)
 open Reserve (rank suffix)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000

@@ -9,10 +9,9 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2752.Reader.PM
 open _root_.Alias29.U2752
 open _root_.Alias29.U2752.Signer.Scan
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (LocalSeek Payment PaidKept)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (LocalSeek PaidKept)
 open _root_.Alias29.U2754.Images
 open ReaderService (TicketRow)
-open Count (Ordered)
 set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
@@ -27,14 +26,14 @@ def ActiveObservation (s : Source V) (p : P) (y : ℕ) : Prop :=
   ∃ (b : MachineState) (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (U : Prop) (e : Count.Snapshot p),
     LocalSeek p y b ∧ Stores.Menu.High (initialState legacy2752 .sign input) b ∧
-    Ordered.observed p (ordinaryZeros s.seed s.hash p) s.hash b U = some e ∧
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (ordinaryZeros s.seed s.hash p) s.hash b U = some e ∧
     ∀ o t i, e.present o t i → ExaminedRank s.menu s.seed s.hash p o t i
 
 def ReachedObservation (s : Source V) (D : Finset Query) : Prop :=
   ∀ (w : Trial Empty) m z, s.Reached D w m z →
     ∀ q, q = issuedKey w m z → ∀ l : Receipt, l.At s w m q z →
     l.Calls → PaidKept l.x → s.menu.active l.x.p →
-      s.ActiveObservation l.x.p (Payment.result l.x .ht0).2.2
+      s.ActiveObservation l.x.p (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result l.x .ht0).2.2
 
 theorem ReachedObservation.cells (obs : s.ReachedObservation D)
     (hb : Bank.book ⊆ D) (fixed : DirectGate.Fixed s.menu)

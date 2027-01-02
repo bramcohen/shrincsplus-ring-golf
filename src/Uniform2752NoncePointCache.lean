@@ -26,7 +26,7 @@ open _root_.Alias29.U2752 (legacy2752)
 namespace SignedRow
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open RiscvZkvm.Rv64
 open Physical (Slot)
 open Uniform2754.Calls.Wire (Ring)
@@ -45,29 +45,29 @@ theorem pointCacheOffMask (fit : X.Fits h m) (att : Attached m X.seed h sk G)
     · exact off q hit.1 hit.2
     · exact (show H q = g q from if_neg hit).symm.trans eq
   have inactive (p : P) (no : ¬ (X.requests h).active p) :=
-    Ordered.passInactive att keep hb (p := p) (by rw [fit.active]; exact no) pass
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passInactive att keep hb (p := p) (by rw [fit.active]; exact no) pass
       fit.fixed (fit.record p no)
   have tab : X.table g = X.table h := by
     funext p
     by_cases live : (X.requests h).active p
     · obtain ⟨r,ok⟩ := live.1
       change X.table h p = some r at ok
-      exact (Ordered.passActive att keep hb pass fit.fixed (p := p) (b := X.start p)
+      exact (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passActive att keep hb pass fit.fixed (p := p) (b := X.start p)
         (W := X.higher p) ok (fit.examinedRank live ok)).trans ok.symm
     · obtain ⟨focus,vec⟩ := inactive p live
-      unfold table Ordered.observed
+      unfold table _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed
       rw [focus,vec]
-  have present : Ordered.PresentEq (X.table h) (X.vector g) (X.vector h) := by
+  have present : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.PresentEq (X.table h) (X.vector g) (X.vector h) := by
     intro p r ok o u k i mem
     by_cases live : (X.requests h).active p
-    · exact Ordered.passExamined att keep hb pass (fit.examinedRank live ok o u i mem) k
+    · exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passExamined att keep hb pass (fit.examinedRank live ok o u i mem) k
     · exact congrFun (congrFun (congrFun (congrFun (inactive p live).2 o) u) k) i
   have req : X.requests g = X.requests h := by
     unfold requests
     rw [tab]
     exact present.cache_eq (fun _ _ yes => X.covered h yes) _ _
   refine ⟨tab,req,?_⟩
-  simp only [quarter,tab,req,Ordered.passZeros att keep hb pass]
+  simp only [quarter,tab,req,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.passZeros att keep hb pass]
 
 #print axioms pointCacheOffMask
 end PointOwner

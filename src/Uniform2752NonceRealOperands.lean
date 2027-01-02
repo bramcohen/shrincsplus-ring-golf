@@ -26,7 +26,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -35,13 +34,11 @@ open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Calls.Wire (Position)
 open Bottom (Row Site Degree)
 
-open _root_.Alias29.U2752.Signer.Scan (RingRows Stores)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin
   (SeedPort seedPacket keyRegs readSeedValue seedRegs)
 open _root_.Alias29.U2752.SignerLog (sub layout_ok size_lt_limit)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid Front Launch Retained RowRead)
-open _root_.Alias29.U2752.Verifier (Unpack)
+  (Paid Front Launch Retained)
 open Installed (U seedCell sampled)
 variable {x : Paid} {d w₀ z s t u a b v m : MachineState} {y k : ℕ}
 

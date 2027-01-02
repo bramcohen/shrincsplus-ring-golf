@@ -7,7 +7,6 @@ open Alias29.U2752.Signer.Scan
 open Alias29.U2752.LogCap.OwnerPass (slots credit pad Ready creditResume)
 open Stores.OwnerOffer (Tree count query)
 open Stores.OwnerOffer.Callback (Done Back Resume)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2800000
@@ -33,7 +32,7 @@ private theorem resumeBound {i d c L : Nat} (cost : i+d ≤ c) : i+(L+d) ≤ L+c
 theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineState}
     {y L R : ℕ} {h : Stores.Owner.Height} {C : Finset (Cache.Slot h)} {c : ℕ → ℕ}
     (f : Front x d w y u z a b₀) (launch : Launch x d w) (start : LocalSeek x.p y b)
-    (publicEq : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q)
+    (publicEq : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q)
     (k : Held a b s t) (p : Roots h c s t) (live : Cache.Paired C s t)
     (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
@@ -57,7 +56,7 @@ theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineSta
   have rr := right.reserve small'
   obtain ⟨i,m,path,li,cheap,_,_,first⟩ := left.goodTotal (f.offers.1.move k.left) x.h
   obtain ⟨j,n,other,rj,cheap',_,_,second⟩ := right.listedTotal loc oracle
-  rw [publicEq _ (Ordered.publicOffer loc)] at second cheap'
+  rw [publicEq _ (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicOffer loc)] at second cheap'
   rcases agree.pairedBack first second with ⟨one,two⟩ | ⟨dn,dn',hit | resume⟩
   · exact ⟨i,j,m,n,path,other.goodPath,.inl ⟨one,two,
       offerBound li lr (Nat.le_trans (by decide : 4 ≤ 84845) ml),
@@ -79,7 +78,7 @@ theorem trackOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineSta
       (by rw [back'.pc,back.pc,p.pass])
       (by rw [back'.pos,back.pos,k.lp,k.rp,(mixedInitial f start).position])
       (Nat.lt_of_succ_le (Nat.le_of_eq dec))
-    exact tail.prepend path (GoodAt.singleton other (Ordered.publicOffer loc))
+    exact tail.prepend path (GoodAt.singleton other (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicOffer loc))
       (fun _ hz => hz) (resumeBound cost) (resumeBound cost')
 
 #print axioms offerBound

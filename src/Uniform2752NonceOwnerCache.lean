@@ -49,15 +49,14 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Chain Live OrdinaryRows Front Retained CallbackAt ReturnedOffer)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid OrdinaryRows Front Retained CallbackAt ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (History)
 noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Reached Cache OwnerRead)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Reached)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead (TreeEq InTree)
 
 structure Snapshot.AtOffer {p : P} (r : Snapshot p) (x : Paid) (v i : MachineState) : Prop where
@@ -65,10 +64,10 @@ structure Snapshot.AtOffer {p : P} (r : Snapshot p) (x : Paid) (v i : MachineSta
   real : r.Realized x.sk x.h
   rows : OrdinaryRows x r.before
   run : ∃ a b A c, CallbackAt x a b i r.after r.height A c r.kept ∧
-    Live.OwnerView x A c r.kept r.after ∧ Reached x a i i
-  tree : TreeEq (OwnerRead.D x) v r.after
-  safe : InTree (OwnerRead.D x) v
-  cache : ∀ z : Cache.Slot r.height, Cache.Unchanged v r.after z
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.OwnerView x A c r.kept r.after ∧ Reached x a i i
+  tree : TreeEq (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D x) v r.after
+  safe : InTree (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D x) v
+  cache : ∀ z : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache.Slot r.height, _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache.Unchanged v r.after z
 
 theorem snapshotAtOffer {x : Paid} {v t : MachineState} (receipt : ReturnedOffer x v t) :
     ∃ r : Snapshot x.p, r.AtOffer x v t := by
@@ -80,16 +79,16 @@ theorem snapshotAtOffer {x : Paid} {v t : MachineState} (receipt : ReturnedOffer
   have keep : CallbackAt x a b i s h A c L :=
     ⟨eq,⟨v,i,receipt,run⟩,⟨other,j,held,roots,book,otherDone,ok,modelRun⟩,reads,done,yes⟩
   obtain ⟨before,hist,ordinary,_⟩ := view.origins.history
-  let H := BitVec.ofNat 64 (256 * Packets.pos x.p + 231)
-  have tag : Chain.Header x.p H := by
-    have bound := Packets.pos_lt x.p
-    unfold Chain.Header H
+  let H := BitVec.ofNat 64 (256 * _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos x.p + 231)
+  have tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header x.p H := by
+    have bound := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos_lt x.p
+    unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header H
     rw [BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   have size : (width x.p).owners = h.count := eq.symm ▸ snapshotSize x.p
-  have count : h.count = 2^(OwnerRead.D x+1) := by
-    rw [eq,← Live.routeHeight_eq]
-    exact (Live.routeFacts (_root_.Alias29.U2752.Signer.Scan.PathWire.profile x.p)).2.1
-  have stable := OwnerRead.after done (OwnerRead.inside view count)
+  have count : h.count = 2^(_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.D x+1) := by
+    rw [eq,← _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.routeHeight_eq]
+    exact (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live.routeFacts (_root_.Alias29.U2752.Signer.Scan.PathWire.profile x.p)).2.1
+  have stable := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.after done (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.OwnerRead.inside view count)
   have actual := receipt.ownerTrees.1
   exact ⟨⟨h,size,before,s,H,L⟩,rfl,
     ⟨tag,hist,x,a,b,i,A,c,rfl,rfl,rfl,keep,view,ordinary,d,w,z,v,i,⟨ret⟩⟩,

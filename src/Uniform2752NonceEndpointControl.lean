@@ -16,10 +16,9 @@ set_option maxRecDepth 18000
 
 open RiscvZkvm.Rv64
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
-open _root_.Alias29.U2752.Signer (MenuMiss)
 namespace Ordered
 def endpoint (p : P) (b i : MachineState) : Snapshot p :=
-  ⟨height p,snapshotSize p,b,i,MenuMiss.header b,Finset.univ.filter (Hot i)⟩
+  ⟨height p,snapshotSize p,b,i,_root_.Alias29.U2752.Signer.MenuMiss.header b,Finset.univ.filter (Hot i)⟩
 
 theorem returns (p : P) (b i : MachineState) : (endpoint p b i).Returns i :=
   ⟨fun _ _ => Iff.rfl,fun _ _ _ _ _ => rfl,fun _ _ => rfl⟩

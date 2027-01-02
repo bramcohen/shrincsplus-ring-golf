@@ -9,16 +9,14 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open Uniform2752.Reader.PM
 open Short2755.Primary.RootGame.FitsCert (P)
-open _root_.Alias29.U2752 (Signer)
-open _root_.Alias29.U2752.Signer.Scan (Row2)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (height)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain LocalSeek)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (LocalSeek)
 set_option autoImplicit false
 set_option maxHeartbeats 2200000
 set_option maxRecDepth 16000
 
 theorem syntheticQuarter {p : P} {b : MachineState} {H : BitVec 64} {y : ℕ}
-    (r : LocalSeek p y b) (tag : Chain.Header p H) (g : Hash)
+    (r : LocalSeek p y b) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p H) (g : Hash)
     (o : Owner p) {t : Fin 6} (ht : 2 ≤ t.val) (i : Rank p t) :
     AtRank g (Ordered.canonical p) o t i (quarterAtRank b H o ht i) := by
   let c := (cell o ht i).1
@@ -26,14 +24,14 @@ theorem syntheticQuarter {p : P} {b : MachineState} {H : BitVec 64} {y : ℕ}
     have h : c.val < 4*Physical.owners p := c.isLt
     rw [numOwners] at h
     exact h
-  let a := Signer.MenuMiss.row o.val ((t.val-2)/2) ((t.val-2)%2)
-  have L : a = Row2.dst .labels (2*c.val) := (quarterAddresses o.val t.val).1
-  have R : a+32 = Row2.dst .labels (2*c.val+1) := (quarterAddresses o.val t.val).2
-  have l : (quarterAtRank b H o ht i).left = Signer.MenuChain.zero := by
-    change Signer.MenuChain.load b a = _
+  let a := _root_.Alias29.U2752.Signer.MenuMiss.row o.val ((t.val-2)/2) ((t.val-2)%2)
+  have L : a = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val) := (quarterAddresses o.val t.val).1
+  have R : a+32 = _root_.Alias29.U2752.Signer.Scan.Row2.dst .labels (2*c.val+1) := (quarterAddresses o.val t.val).2
+  have l : (quarterAtRank b H o ht i).left = _root_.Alias29.U2752.Signer.MenuChain.zero := by
+    change _root_.Alias29.U2752.Signer.MenuChain.load b a = _
     rw [L,r.zeros (2*c.val) (by omega)]
-  have u : (quarterAtRank b H o ht i).right = Signer.MenuChain.zero := by
-    change Signer.MenuChain.load b (a+32) = _
+  have u : (quarterAtRank b H o ht i).right = _root_.Alias29.U2752.Signer.MenuChain.zero := by
+    change _root_.Alias29.U2752.Signer.MenuChain.load b (a+32) = _
     rw [R,r.zeros (2*c.val+1) (by omega)]
   exact quarterRank ht tag (by rw [u]; decide) (by rw [l]; rfl) (by rw [u]; rfl)
 
@@ -43,7 +41,7 @@ open MenuRisk (Width)
 variable {x : Paid} {a b s v : MachineState} {H ptr : BitVec 64} {y : ℕ}
   {g : Hash} {t : Fin 6}
 
-theorem physicalQuarter (rows : OrdinaryRows x a) (tag : Chain.Header x.p H)
+theorem physicalQuarter (rows : OrdinaryRows x a) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header x.p H)
     (o : Owner x.p) (ht : 2 ≤ t.val) (i : Rank x.p t) :
     AtRank x.h (physicalZeros x.sk x.h x.p) o t i (quarterAtRank a H o ht i) := by
   let r : Snapshot x.p := ⟨height x.p,snapshotSize x.p,a,a,H,∅⟩
@@ -55,7 +53,7 @@ noncomputable def childFill {p : P} (a : MachineState) (H : BitVec 64)
   quarterAtRank a H o (t := Width.child t ht j) (by simp only [Width.child]; omega)
     (branchIndex ht i j)
 
-variable (rows : OrdinaryRows x a) (r : LocalSeek x.p y b) (tag : Chain.Header x.p H)
+variable (rows : OrdinaryRows x a) (r : LocalSeek x.p y b) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header x.p H)
     (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h =
       vectorAt x.p (Ordered.canonical x.p) g)
 include rows r tag same

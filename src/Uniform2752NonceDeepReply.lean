@@ -26,7 +26,6 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open _root_.Alias29.Images.FieldTree (or57')
 
 open ShrincsGolf.Riscv RiscvZkvm.Rv64
-open _root_.Alias29.U2752.Verifier (Unary Forward)
 open _root_.Alias29.U2752.Signer.Scan.RingRows (w)
 open _root_.Alias29.U2752.Signer.Scan.RingRows.Twin (initial pairQuery parentAt closeAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (nodeOf menuPair menuUnary)
@@ -63,7 +62,7 @@ theorem seedForm (p : Position) : form (p,Bottom.row45,i,35) = .seed := by
 include head in
 theorem unaryReply (d : Degree) (lo : d.val < (Bottom.cap j).val) :
     reply S h (U S h) (p,j,i,d) =
-      h (Unary.query hd (Unary.tag (w (initial i.val j.val)) d.val)
+      h (_root_.Alias29.U2752.Verifier.Unary.query hd (_root_.Alias29.U2752.Verifier.Unary.tag (w (initial i.val j.val)) d.val)
         (limbs (U S h (p,j,i,⟨d.val+1,by have := (Bottom.cap j).isLt; omega⟩)))) := by
   have e := unaryForm j i p d lo
   have eq : kind (proto (U S h)) (p,j,i,d) = form (p,j,i,d) := rfl

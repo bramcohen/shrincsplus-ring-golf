@@ -11,7 +11,6 @@ open Stores.Owner.Lazy (source)
 open Cache (Slot)
 open Attached.Route (height)
 open Alias29.U2752.LogCap.OwnerPass (slots credit)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2600000
@@ -23,7 +22,7 @@ theorem IndexedPairFor.acrossRoot {D : MenuRelation} [MenuMoves D]
     {a b' b₀ e w y z : MachineState} {target B : ℕ}
     (pair : IndexedPairFor D h A c L x.p b d s t j m k)
     (f : Front x e w target y z a b₀) (launch : Launch x e w) (start : LocalSeek x.p target b')
-    (agree : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q)
+    (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b' s t)
     (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
     (rest : Resting h A (bump c j 1) s t 1)

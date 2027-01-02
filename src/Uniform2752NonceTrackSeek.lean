@@ -11,15 +11,15 @@ open Stores.Owner.Heap (endAt limitAt)
 open Cache (Slot)
 open Reserve (rank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (vectorAt physicalZeros Ordered)
+  (vectorAt physicalZeros)
 set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
 
 variable {x : Paid} {g : Hash} {a b b₀ d w y z : MachineState} {target : ℕ}
   (f : Front x d w target y z a b₀) (start : LocalSeek x.p target b)
-  (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h = vectorAt x.p (Ordered.canonical x.p) g)
-  (agree : ∀ Q, Ordered.publicAt x.p Q → g Q = x.h Q)
+  (same : vectorAt x.p (physicalZeros x.sk x.h x.p) x.h = vectorAt x.p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical x.p) g)
+  (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → g Q = x.h Q)
 include f start same agree
 
 theorem trackTip {A c : ℕ → ℕ} {L : Finset (Slot (height x.p))} {s t : MachineState} {j : ℕ}

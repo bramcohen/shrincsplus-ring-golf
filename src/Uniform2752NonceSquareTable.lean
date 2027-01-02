@@ -26,7 +26,6 @@ open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open _root_.Alias29.U2752.SignerLog (sub image data_length base_eq layout_ok size_lt_limit)
-open _root_.Alias29.U2752.Signer (MenuMiss)
 
 namespace SquareTable
 def block (x : Nat) : List (BitVec 8) :=
@@ -56,7 +55,7 @@ theorem checked : check (image.data.drop (84*256)) := by
   decide +kernel
 
 theorem initial (input : ShrincsGolf.Input sub.sizes .sign) (i : Fin 25) (b : Bool) :
-    MenuMiss.nonce (initialState sub .sign input) i.val b.toNat = Width.coord i.val b := by
+    _root_.Alias29.U2752.Signer.MenuMiss.nonce (initialState sub .sign input) i.val b.toNat = Width.coord i.val b := by
   let j := 2*i.val + b.toNat
   have hj : j < 50 := by unfold j; cases b <;> simp <;> omega
   have pos : 84*256+j < image.data.length := by rw [data_length]; omega
@@ -67,23 +66,23 @@ theorem initial (input : ShrincsGolf.Input sub.sizes .sign) (i : Fin 25) (b : Bo
   have atByte : j < (image.data.drop (84*256)).length := by rw [List.length_drop]; omega
   have hit := checked i b
   rw [List.getElem?_eq_getElem atByte,List.getElem_drop,Option.map_some] at hit
-  unfold MenuMiss.nonce MenuMiss.table
-  rw [MenuMiss.add,Nat.add_assoc]
+  unfold _root_.Alias29.U2752.Signer.MenuMiss.nonce _root_.Alias29.U2752.Signer.MenuMiss.table
+  rw [_root_.Alias29.U2752.Signer.MenuMiss.add,Nat.add_assoc]
   change ((initialState sub .sign input).getByte
     (BitVec.ofNat 64 (0xff6000 + 84*256 + j))).toNat = _
   rw [rd]
   exact Option.some.inj hit
 
 def Correct (s : MachineState) :=
-  ∀ i : Fin 25, ∀ b : Bool, MenuMiss.nonce s i.val b.toNat = Width.coord i.val b
+  ∀ i : Fin 25, ∀ b : Bool, _root_.Alias29.U2752.Signer.MenuMiss.nonce s i.val b.toNat = Width.coord i.val b
 
 theorem preserve {s t : MachineState} (ok : Correct s)
     (eq : ∀ a : Limb, 0xffb400 ≤ a.toNat → a.toNat < 0xffb438 → t.getMem a = s.getMem a) :
     Correct t := by
   intro i b
-  rw [← ok i b,MenuMiss.nonce,MenuMiss.nonce,MachineState.getByte,MachineState.getByte,eq]
+  rw [← ok i b,_root_.Alias29.U2752.Signer.MenuMiss.nonce,_root_.Alias29.U2752.Signer.MenuMiss.nonce,MachineState.getByte,MachineState.getByte,eq]
   all_goals
-    rw [MenuMiss.table,MenuMiss.add,alignToDword_toNat,MenuMiss.w,BitVec.toNat_ofNat]
+    rw [_root_.Alias29.U2752.Signer.MenuMiss.table,_root_.Alias29.U2752.Signer.MenuMiss.add,alignToDword_toNat,_root_.Alias29.U2752.Signer.MenuMiss.w,BitVec.toNat_ofNat]
     cases b <;> simp only [Bool.toNat_false,Bool.toNat_true] <;> omega
 
 #print axioms skip

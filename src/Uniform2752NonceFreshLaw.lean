@@ -21,7 +21,6 @@ set_option exponentiation.threshold 10000
 set_option maxRecDepth 16000
 variable {D : Finset Query} (sk : SecretKey)
 
-open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2754.Images (unpackCoefficients)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.ConcreteKernel (DecodedKernel)
@@ -30,7 +29,7 @@ open Uniform2754.Compiler
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
-    (T : Tags J Z) (a : Adversary SignerLog.sub.sizes) (R : Type)
+    (T : Tags J Z) (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (R : Type)
     {B Y : Type} [Fintype B] [Fintype Y]
     {ker : B → Tables D → SeedWords × SaltWords × Y → ℚ} (dk : DecodedKernel ker)
     (flat : Flat ker)

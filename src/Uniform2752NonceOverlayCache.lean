@@ -34,7 +34,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
 
 
 open Short2755.Primary.RootGame.FitsCert (P)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 variable (t v : Member F T a D R) (i j : Half)
     (seed : (d.row v).seed = (d.row t).seed)
     (start : f.start v = f.start t) (higher : f.higher v = f.higher t)
@@ -46,7 +46,7 @@ theorem cacheOffMask (one : f.one v = f.one t) (two : f.two v = f.two t) :
     orderedCache d f v = orderedCache d f t ∧
     (orderedData d f).quarterExam v = (orderedData d f).quarterExam t := by
   obtain ⟨table,zeros,present⟩ := orderedOffMask d f hb Q sites t v i j seed start higher off
-  have same : Ordered.PresentEq (orderedTable d f t)
+  have same : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.PresentEq (orderedTable d f t)
       (ordinaryVector d.row v) (ordinaryVector d.row t) := present
   have cache : orderedCache d f v = orderedCache d f t := by
     unfold orderedCache

@@ -35,7 +35,7 @@ variable [MemberTab (Member F T a D R) D]
 
 open RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 
 open Uniform2754.Calls.Wire (Ring widen)
 open Physical (packed)
@@ -74,8 +74,8 @@ theorem orderedAgreement (messages : ∀ r m, msg r m ∈ D)
       vectorAt r (physicalZeros (tr z).sk (tr z).h r) (tr z).h := by
     rw [keyEq]
     exact Count.vectorAway hb _ ne same
-  have foc : Ordered.focused r (physicalZeros (tr y).sk (tr y).h r) (tr y).h =
-      Ordered.focused r (physicalZeros (tr z).sk (tr z).h r) (tr z).h := by
+  have foc : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused r (physicalZeros (tr y).sk (tr y).h r) (tr y).h =
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused r (physicalZeros (tr z).sk (tr z).h r) (tr z).h := by
     rw [keyEq]
     exact focusedAway hb _ ne same
   obtain ⟨start,up⟩ := carry y z uy uz p eq same r ne active
@@ -83,18 +83,18 @@ theorem orderedAgreement (messages : ∀ r m, msg r m ∈ D)
   change orderedTable d f s r = some a at ha
   have good : f.higher s r := by
     have seen := ha
-    dsimp only [orderedTable,Ordered.observed] at seen
-    obtain ⟨_,check,_⟩ := Ordered.checkedSome seen
+    dsimp only [orderedTable,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed] at seen
+    obtain ⟨_,check,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome seen
     exact check.2.1
   have yes : orderedTable d f t r = some a := by
     refine right.1.symm.trans (Eq.trans ?_ (left.1.trans ha))
-    unfold Ordered.observed
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed
     rw [foc,vec,start,propext (iff_of_true good up)]
   have labels (x : Slot) (pos : x.p = widen (packed r)) :
-      Ordered.lookup (orderedTable d f s) (ordinaryVector d.row s) x =
-      Ordered.lookup (orderedTable d f t) (ordinaryVector d.row t) x := by
-    rw [Ordered.lookupAt _ _ pos,Ordered.lookupAt _ _ pos,ha,yes]
-    apply Ordered.observeEq (orderedCovered d f ha) (fun _ _ => rfl) (fun _ _ => rfl)
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookup (orderedTable d f s) (ordinaryVector d.row s) x =
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookup (orderedTable d f t) (ordinaryVector d.row t) x := by
+    rw [_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookupAt _ _ pos,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.lookupAt _ _ pos,ha,yes]
+    apply _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observeEq (orderedCovered d f ha) (fun _ _ => rfl) (fun _ _ => rfl)
     intro o j k i mem
     have live := (Finset.mem_filter.mp mem).2
     exact (left.2 a ha o j i live k).symm.trans

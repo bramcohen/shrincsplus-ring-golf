@@ -33,7 +33,6 @@ variable {A c : ℕ → ℕ} {a : BitVec 256} {m : ℕ}
 open PathWindow.OwnerPair (oldNext atInsert insertAddr)
 open TopHash (slot)
 open OwnerMatched (request)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 open TopSeek (loc)
 open Issue (Prefix TracePrefix ownerStop)
 open Stores.Owner.Heap (Active)
@@ -81,7 +80,7 @@ theorem ContextFor.publicChild {D : MenuRelation} [MenuMoves D]
       rw [List.mem_singleton] at hq
       rw [hq,← eq]
       exact allowed⟩,le_rfl⟩,42,fun {_} _ => GoodAt.singleton
-        (q := request t) ⟨path',trace,?_⟩ (by rw [eq]; exact Ordered.publicJoin tag f.left.tree),le_rfl⟩
+        (q := request t) ⟨path',trace,?_⟩ (by rw [eq]; exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicJoin tag f.left.tree),le_rfl⟩
     intro query mem
     rw [List.mem_singleton] at mem
     rw [mem]

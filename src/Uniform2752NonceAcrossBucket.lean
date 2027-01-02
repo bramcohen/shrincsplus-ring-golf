@@ -14,7 +14,6 @@ open Reload
 open Attached.Route (height)
 open Alias29.U2752.LogCap.OwnerPass (slots credit)
 open TopSeek (side)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3500000
@@ -23,7 +22,7 @@ theorem acrossBucket {x : Paid} {oracle : Hash} {D : MenuRelation} [MenuMoves D]
     {a b b₀ e w y z l r : MachineState} {h : Height} {A c : ℕ → ℕ} {L : Finset (Slot h)}
     {target B n : ℕ} {ys : List Word} {q : Word}
     (f : Front x e w target y z a b₀) (launch : Launch x e w) (start : LocalSeek x.p target b)
-    (agree : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q)
+    (agree : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q)
     (eq : h = height x.p) (room : 84845 ≤ B) (held : Held a b l r)
     (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
     (origins : Origins x h A c L l) (ctx : ContextFor D h x.p l r) (dir : Directory A c l r)

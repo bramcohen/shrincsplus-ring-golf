@@ -12,7 +12,6 @@ open Stores.Owner (Height)
 open Alias29.U2752.Signer.Scan.Stores.Cached (Args Valid ptr Side WalkRegs)
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
 open Cache (Slot Paired Hot addrOf halfSlot halfAddr credit)
 set_option autoImplicit false
 set_option maxRecDepth 26000
@@ -76,7 +75,7 @@ theorem runTracked (q : Hash) {oracle : Hash}
     · exact ⟨o,j,owner.symm,hy,y₁,(kept _ hy).root.symm⟩
   refine ⟨u,v,29+m+50,M,goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ first.goodPath left) one.goodPath,
     GoodAt.trans (GoodAt.trans (GoodAt.noCalls second) right)
-      (GoodAt.singleton two (Ordered.publicRoot rightPos _ _ _)),
+      (GoodAt.singleton two (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicRoot rightPos _ _ _)),
     ⟨post.move (X.keep e.valid M) (Y.keep e'.valid M),
       ⟨l,r,back e A U X,back e' B V Y,eq⟩,x,hx,y,hy,dx,dy,x₁,x₂,y₁,y₂⟩,
     ⟨l,r,back e A U X,back e' B V Y,eq,g0.trans g1,rootRead,kept⟩,sub,by omega⟩
