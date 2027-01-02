@@ -31,6 +31,16 @@ theorem coreExactPiece (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
   unfold corePair
   constructor <;> simp
 
+theorem coreExactCoordinates (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
+    (row : List ℕ) (ht : t ≤ 1) :
+    (atKey n h m c (min j M.l) t (corePair den M c j row)).left =
+      (localFee den n h m (coreParts mk M (c,j,t,row))).left ∧
+    (atKey n h m c (min j M.l) t (corePair den M c j row)).right =
+      (localFee den n h m (coreParts mk M (c,j,t,row))).right := by
+  simp only [coreFee den n h m M c j t row ht]
+  unfold atKey gate corePair
+  split_ifs <;> rfl
+
 private theorem scaleMono (den s : ℕ) {x y : ℕ} (h : x ≤ y) :
     scaled den (x*s) ≤ scaled den (y*s) := by
   unfold scaled
@@ -65,6 +75,7 @@ theorem tailPiece (den n h : ℕ) (m : Bool) (M : MatIn) (c j t : ℕ)
 
 #print axioms corePiece
 #print axioms coreExactPiece
+#print axioms coreExactCoordinates
 #print axioms tailPiece
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated
