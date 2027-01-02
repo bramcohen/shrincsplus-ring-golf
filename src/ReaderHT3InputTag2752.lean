@@ -941,6 +941,14 @@ def sourceFirstSalt {V : Type} (src : ReturnChoice.Source V) (m : Message) :
 def sourceFirstPick {V : Type} (src : ReturnChoice.Source V) (m : Message) : Option Place :=
   sourcePickAt src m 0
 
+theorem fitted_saltAt_eq {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial) (m : Message) (i : ℕ) :
+    saltAt (tailEntry trial.sk m) trial.h i = sourceSaltAt src m i := by
+  obtain ⟨_,_,_,_,cover,_,_,_,attach,salt,keep⟩ := fit
+  have start := starts_eq src.salt salt attach.key_eq keep cover m
+  unfold saltAt sourceSaltAt
+  rw [← start] <;> rfl
+
 theorem fitted_pickAt_eq {V : Type} {src : ReturnChoice.Source V}
     {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial) (m : Message)
     {i : ℕ} (room : i < 2^25) :
@@ -948,10 +956,7 @@ theorem fitted_pickAt_eq {V : Type} {src : ReturnChoice.Source V}
       sourcePickAt src m i := by
   have actual := ReturnChoice.Source.pickAt fit m room
   change pick (mark src.pair) (trial.h (index (tailEntry trial.sk m) trial.h i)) = _ at actual
-  obtain ⟨_,_,_,_,cover,_,_,_,attach,salt,keep⟩ := fit
-  have start := starts_eq src.salt salt attach.key_eq keep cover m
-  unfold sourcePickAt sourceSaltAt
-  rw [actual,saltAt,← start] <;> rfl
+  simpa only [sourcePickAt,fitted_saltAt_eq fit m i] using actual
 
 theorem fitted_firstPick_eq {V : Type} {src : ReturnChoice.Source V}
     {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial) (m : Message) :
@@ -1012,6 +1017,68 @@ theorem placed_wins_after_digest_misses (a : Adversary SignerLog.sub.sizes) (Q :
   have run := paid_output_of_bounded_halt initial bootRoom launchSteps launchRoom cut tail ownerRoom halt
   exact paid_wins_of_signature a Q fit key hash place (by rw [idx]; exact live) active run salt
 
+open Alias29.U2752.LogCap.BootProof (installedActualCover)
+open Alias29.U2752.SignerLog.Scan.TargetStages (visit)
+open Uniform2752.GiveUp.Phys (jobPhys)
+open Uniform2752.GiveUp.Phys.LogCapPrefix (gaveUpCap)
+open BankHistory (Earlier picked)
+open ReturnChoice.Source.ReplayVisits (notBlocked)
+
+theorem signature_of_capped_winner {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial)
+    (m : Message) (i : ℕ) (p : Place)
+    (issued : gaveUpCap (jobPhys (mark src.pair) (visit trial.sk m)) m
+      (tailEntry trial.sk m) trial.h = false)
+    (prior : Earlier trial m src.pair i)
+    (hit : picked trial m src.pair i = some p)
+    (win : evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+      (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr ()) :
+    ∃ sig : Signature size,
+      evalWithAnswerFn trial.h (programs .sign (trial.sk,m)) = some sig ∧
+        Signer.IssueWire.wire.salt sig = sourceSaltAt src m i ∧ trial.place m sig = p := by
+  cases out : evalWithAnswerFn trial.h (programs .sign (trial.sk,m)) with
+  | none =>
+    have absent : (evalWithAnswerFn trial.h (SignerLog.sub.run .sign (trial.sk,m))).output = none := by
+      simpa only [programs,machinePrograms,evalWithAnswerFn_map] using out
+    have stopped := (installedActualCover trial.sk m).cover trial.h src.pair fit.2.2.2.1 absent
+    exact absurd (issued.symm.trans stopped) (by decide)
+  | some sig =>
+    obtain ⟨j,_,salt,selected,earlier,x,v,t,key,hash,message,_,_,place,_,offer⟩ :=
+      ReturnChoice.Source.winnerOf fit out
+    have arrivedVisit :
+        evalWithAnswerFn trial.h (visit trial.sk m x.r x.a (trial.place m sig)) = Sum.inr () := by
+      have success := offer.visitSuccess
+      rwa [key,hash,message,place] at success
+    have noCandidate := notBlocked (w := trial) (m := m) hit win
+    have noActual := notBlocked (w := trial) (m := m) selected arrivedVisit
+    have indexEq : j = i := by
+      rcases lt_trichotomy j i with lt | eq | gt
+      · exact (noActual (prior j lt _ selected)).elim
+      · exact eq
+      · exact (noCandidate (earlier i gt p hit)).elim
+    subst j
+    exact ⟨sig,rfl,salt.trans (fitted_saltAt_eq fit m i),
+      Option.some.inj (selected.symm.trans hit)⟩
+
+theorem wins_of_active_capped_winner {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {trial : Trial Empty} (fit : src.Fits D trial)
+    (m : Message) (i : ℕ) (p : Place)
+    (issued : gaveUpCap (jobPhys (mark src.pair) (visit trial.sk m)) m
+      (tailEntry trial.sk m) trial.h = false)
+    (prior : Earlier trial m src.pair i)
+    (hit : picked trial m src.pair i = some p)
+    (win : evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
+      (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr ())
+    (active : src.menu.active p) : src.Wins D p := by
+  obtain ⟨sig,out,_,place⟩ := signature_of_capped_winner fit m i p issued prior hit win
+  have kept : trial.kept (trial.place m sig) := by
+    rw [place,fit.2.1]
+    exact active
+  exact (src.wins_iff_fitted_signature D p).2 ⟨trial,m,sig,fit,out,kept,place⟩
+
+#print axioms fitted_saltAt_eq
+#print axioms signature_of_capped_winner
+#print axioms wins_of_active_capped_winner
 #print axioms placed_wins_after_digest_misses
 #print axioms fitted_pickAt_eq
 #print axioms fitted_firstPick_eq
