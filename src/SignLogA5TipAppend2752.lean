@@ -140,11 +140,11 @@ theorem linkAt (e : Entry s p f a n) (j : ℕ) (hj : j < 2) :
   have dst : (args s f a n).dest.toNat = a+32*n := small (by omega)
   rw [dst]
 
-theorem appendNew (e : Entry s p f a n) (e' : Entry t p f a n)
-    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n) (out' : Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n)
-    (eq : reply q t v f a n = reply q s u f a n)
-    (plans : plan q t v f a n = plan q s u f a n)
-    (pair : Sides.ResultPair q M s t u' v' p f a n) : Row M s' t' (a+32*n) := by
+theorem appendNew {z : Hash} (e : Entry s p f a n) (e' : Entry t p f a n)
+    (out : Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n) (out' : Alias29.U2752.Signer.OwnerMenu.Result z t v t' p f a n)
+    (eq : reply z t v f a n = reply q s u f a n)
+    (plans : plan z t v f a n = plan q s u f a n)
+    (pair : Sides.ResultPairFor q z M s t u' v' p f a n) : Row M s' t' (a+32*n) := by
   have a₁ : (args s f a n).dest = w (a+32*n) := rfl
   have a₂ : (args t f a n).dest = w (a+32*n) := rfl
   have b₁ := out.root.first
@@ -164,7 +164,9 @@ theorem appendNew (e : Entry s p f a n) (e' : Entry t p f a n)
   · exact ⟨x,xm,hx,by rw [out.left,x₁],by rw [same,out'.left,x₂]⟩
   · exact ⟨y,ym,hy,by rw [out.right,y₁],by rw [same,out'.right,y₂]⟩
 
-structure Extended (q : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
+#print axioms appendNew
+
+structure ExtendedFor (q z : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
     (p : Word) (f a n : ℕ) : Prop where
   cache : Paired L s' t'
   rows : Rows L s' t' a (n+1)
@@ -173,8 +175,10 @@ structure Extended (q : Hash) (L : Finset (Slot h)) (s t s' t' : MachineState)
   flag : t'.getReg .x26 = s'.getReg .x26
   history : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Back q s u v p f a n ∧ Alias29.U2752.Signer.OwnerTip.Done v s' p f a n ∧
     Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n
-  calls : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n ∧ Alias29.U2752.Signer.OwnerMenu.Result q t v t' p f a n ∧
-    reply q t v f a n = reply q s u f a n ∧ plan q t v f a n = plan q s u f a n
+  calls : ∃ u v, Alias29.U2752.Signer.OwnerMenu.Result q s u s' p f a n ∧ Alias29.U2752.Signer.OwnerMenu.Result z t v t' p f a n ∧
+    reply z t v f a n = reply q s u f a n ∧ plan z t v f a n = plan q s u f a n
+
+abbrev Extended (q : Hash) := ExtendedFor (h := h) q q
 
 theorem commitPair (e : Entry s p f a n) (e' : Entry t p f a n)
     (rows : Rows L s t a n) (sub : L ⊆ M)

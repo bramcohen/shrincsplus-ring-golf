@@ -53,8 +53,10 @@ open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
 
-structure BornExtended {h : Height} (q : Hash) (p : Place) (L M : Finset (Cache.Slot h))
+structure BornExtendedFor {h : Height} (q z : Hash) (p : Place) (L M : Finset (Cache.Slot h))
     (s t u v : MachineState) (tip : Word) (f b n : ℕ) : Prop
-    extends Extended q M s t u v tip f b n where
+    extends toExtended : ExtendedFor q z M s t u v tip f b n where
   birth : Cache.Birth q p L M s u tip f b n
+
+abbrev BornExtended {h : Height} (q : Hash) := BornExtendedFor (h := h) q q
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Append

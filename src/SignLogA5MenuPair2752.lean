@@ -210,14 +210,16 @@ variable {tip : Word} {f a n : ℕ}
 private theorem spillCopy (x : Probe.Spill s t) : KeptCopy s t :=
   ⟨fun z hz => x z (by omega),fun z _ _ => x z (.inr (by omega))⟩
 
-structure ResultPair (q : Hash) (L : Finset (Slot h)) (s t u v : MachineState)
+structure ResultPairFor (q z : Hash) (L : Finset (Slot h)) (s t u v : MachineState)
     (tip : Word) (f a n : ℕ) : Prop where
   cache : Paired L u v
-  calls : ∃ a' b', Alias29.U2752.Signer.OwnerMenu.Back q s a' u tip f a n ∧ Alias29.U2752.Signer.OwnerMenu.Back q t b' v tip f a n ∧
-    Alias29.U2752.Signer.OwnerMenu.reply q t b' f a n = Alias29.U2752.Signer.OwnerMenu.reply q s a' f a n
+  calls : ∃ a' b', Alias29.U2752.Signer.OwnerMenu.Back q s a' u tip f a n ∧ Alias29.U2752.Signer.OwnerMenu.Back z t b' v tip f a n ∧
+    Alias29.U2752.Signer.OwnerMenu.reply z t b' f a n = Alias29.U2752.Signer.OwnerMenu.reply q s a' f a n
   links : ∃ x ∈ L, ∃ y ∈ L, 20 ≤ x.2.val ∧ 20 ≤ y.2.val ∧
     ptr (Alias29.U2752.Signer.OwnerMenu.args s f a n) s 0 = addrOf x ∧ ptr (Alias29.U2752.Signer.OwnerMenu.args t f a n) t 0 = addrOf x ∧
     ptr (Alias29.U2752.Signer.OwnerMenu.args s f a n) s 1 = addrOf y ∧ ptr (Alias29.U2752.Signer.OwnerMenu.args t f a n) t 1 = addrOf y
+
+abbrev ResultPair (q : Hash) := ResultPairFor (h := h) q q
 
 theorem run (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (la : OfferAt p s) (lb : OfferAt p t) (e : Alias29.U2752.Signer.OwnerMenu.Entry s tip f a n)
