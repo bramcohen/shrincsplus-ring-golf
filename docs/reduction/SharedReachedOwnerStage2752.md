@@ -227,6 +227,49 @@ shows exactly why the retained physical prefix needs a first-ring
 property; it is not a claim that the installed signer has two such
 rings on the same path.
 
+### The precise first-ring obligation
+
+The available native prefix is weaker than the suggested row-local
+exclusion. In `SignLogCapMomentPaidA5LowerTrace2752`, the successful
+`.ht0` tape ends in `z` with
+`Prefix image paid.h (PathWindow.nextStop .ht0) u z ...`.
+`PathWindow.nextStop .ht0` is `ownerStop`, whose PCs are `0x8ce8`
+and `0x136c`; `Following .ht0 z` instead makes `z.pc = 0x69cc`.
+Thus this `Prefix` certifies no earlier Owner stop, but says nothing
+about an earlier Ring PC. The generic `PathWindow.reveal_prefix`
+cannot be used directly to exclude Ring either: its `interior`
+windows include `(0x69cc,99)`. `SignLogA5Budget2752.dryStrip`
+does exclude `0x69cc` on its strip, but that is a different segment
+of the path and does not cover the whole `.ht0` handoff. These
+source facts prevent treating first-ring as an existing path lemma.
+
+Let `a` be the reached scheduled Owner start `e s.val`, `b0` the
+retained physical `.ht0` handoff time, and `a0` the beginning of its
+timed `.ht0` path. A sufficient comparison certificate has three
+parts:
+
+1. **Time enclosure:** `a0 ≤ a ≤ b0`. The existing observed-window
+   argument proves only `a ≤ b0`; it does not show `a0 ≤ a`.
+2. **No earlier matching ring:** for every `t` with `a0 ≤ t < b0`
+   and an open physical run, the state at `t` does not satisfy the
+   `.ht0` `StageEnd` for this keyed cut. This must follow from a
+   control-flow and row-provenance argument on the concrete path;
+   `Prefix ... ownerStop` alone is insufficient.
+3. **No earlier cut:** a Ready/cut state at `a ≤ t < b0` is excluded
+   by `quietC` on the reached pass, with the required open and
+   `CYCLE_LIMIT` side conditions. The closed-run stop is excluded by
+   the same reached-pass hypothesis.
+
+Under these three conditions, `a` is itself a `.ht0` `StageEnd` by
+`shared_owner_start_or_stop` and the reached pass. If `a < b0`,
+condition 2 contradicts that StageEnd; therefore `a = b0`, and the
+physical handoff state at `b0` is exactly the scheduled Owner state.
+This reduces the hard-price adapter to two checkable native lemmas:
+time enclosure and no earlier matching ring. A stronger direct
+proof that *every* `.ht0` `StageEnd` between the keyed cut and `b0`
+has the canonical `Paid`/`Launch` provenance would also suffice and
+would avoid comparing times.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
