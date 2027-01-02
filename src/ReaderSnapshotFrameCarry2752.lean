@@ -46,7 +46,7 @@ open Uniform2752.GiveUp.LogRows (addr)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap paidHit paid_record_with_rows)
 open Uniform2752.Reuse.Mask.LogRows
-  (Cylinders endpoint leaves project q_end stop storesTri tau threeWords J_HT3 topPacket)
+  (Cylinders endpoint leaves fullBlock paidVisit project q_end stop storesTri tau threeWords J_HT3 topPacket)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
 open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
@@ -623,6 +623,24 @@ theorem paidRow_direct {p : Place} {l : Layer} {q : Query}
           cases l <;> cases impossible
         · contradiction
 
+theorem paidCell_direct {D : Finset Query} {p : Place} {l : Layer}
+    (j : PaidCell D p l) : DirectGate.Direct j.val.val := by
+  have one : j.val.val.1 = 0 := by
+    by_contra long
+    have noOffer : offerOf j.val.val = none := by
+      unfold offerOf
+      split <;> simp [long]
+    have noRow : row2752 j.val.val = none := by
+      unfold row2752 classifyQuery
+      split <;> simp [long,kindRow,htOfKind,offerAddr2752,noOffer,placeOf]
+    have someRow := j.property
+    change row2752 j.val.val = some (addr (index (layerNumber l)).val p) at someRow
+    rw [noRow] at someRow
+    cases someRow
+  apply paidRow_direct (p := p) (l := l)
+  refine ⟨one,?_⟩
+  cases l <;> exact j.property
+
 theorem topCell_direct {D : Finset Query} (j : J_HT3 D) :
     DirectGate.Direct j.val.val := by
   have kind := j.property
@@ -713,8 +731,9 @@ theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : �
 
 theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
-    {x : Paid} {d w before caller : MachineState} {l : Layer} {y : ℕ}
+    {x : Paid} {d w before caller : MachineState} {p : Place} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y before caller)
+    (sameRow : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
     {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
     (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
     (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
@@ -722,8 +741,8 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
       (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
         u.reference (bank a Q) q)
     {c : Fin (newCT (layerNumber l).succ.val)} (target : readTarget caller = c.val)
-    {r : PaidCell (domain a Q) x.p l → Option Ans} {b : Opp (layerNumber l).val}
-    (record : paidHit x.p l
+    {r : PaidCell (domain a Q) p l → Option Ans} {b : Opp (layerNumber l).val}
+    (record : paidHit p l
       (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
       c r b)
     (matches : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
@@ -736,11 +755,51 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
     (by rw [treeEq]; exact treeBound)
     (fun i j => by simpa only [treeEq] using endpoints i j)
   rw [treeEq] at tagged
-  refine record.entry_success_of_match (bank a Q) launch entry rfl target tagged ?_
+  refine record.entry_success_of_match (bank a Q) launch entry sameRow target tagged ?_
   intro j value reply
   obtain ⟨q,paid⟩ := record.reply_paidRow reply
   exact (direct _ (paidRow_direct paid)).trans
     ((shift_paidCell_eq_reference a Q u seed j).symm.trans (matches j value reply))
+
+theorem fitted_entry_record_of_noMiss (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w before caller : MachineState} {p : Place} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y before caller)
+    (sameRow : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
+        u.reference (bank a Q) q)
+    {c : Fin (newCT (layerNumber l).succ.val)} (target : readTarget caller = c.val)
+    (noMiss : ¬ paidVisit p l
+      (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
+      c (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
+    let tag := tau (bank a Q) (layerNumber l).val (treeNumber x.p l)
+      (shift a Q seed u.posteriorOrdinary)
+    ∃ (r : PaidCell (domain a Q) p l → Option Ans) (b : Opp (layerNumber l).val),
+      paidHit p l tag c r b ∧
+      Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val) ∧
+      (treeRun x.h before l).1.pc = successPC l ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h before l).1 = (b i).val % newCT (layerNumber l).val := by
+  intro tag
+  obtain ⟨skEq,treeEq,treeBound⟩ := entry.builderInputs
+  obtain ⟨v,qs,_,build,_⟩ := entry.commonBuild launch x.h
+  have tagged := PhysicalTerminal.taggedLeaf_of_builder a Q u seed build skEq coeff sch
+    (by rw [treeEq]; exact treeBound)
+    (fun i j => by simpa only [treeEq] using endpoints i j)
+  rw [treeEq] at tagged
+  have all : fullBlock (fun j : PaidCell (domain a Q) p l =>
+      shift a Q seed u.posteriorOrdinary j.val) x.h :=
+    fun j => (shift_paidCell_eq_reference a Q u seed j).trans (direct _ (paidCell_direct j)).symm
+  have win : (treeRun x.h before l).1.pc = successPC l := by
+    by_contra miss
+    exact noMiss ⟨x,d,w,before,caller,y,launch,entry,all,sameRow,target,tagged,miss⟩
+  obtain ⟨qs,b,_,record,out⟩ :=
+    paid_record_with_rows (bank a Q) p l tag c launch entry sameRow target tagged win
+  exact ⟨_,b,record,(matches_seenMap _ _ _).2 (fun j _ => all j),win,out⟩
 
 theorem clean_pair_reference {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) :
@@ -758,7 +817,9 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
         Top.token_lt _⟩ := by
   rw [carryOfTop_eq_pair, u.clean_pair_reference (bank a Q)] <;> rfl
 
+#print axioms paidCell_direct
 #print axioms fitted_entry_success_of_matched
+#print axioms fitted_entry_record_of_noMiss
 #print axioms normalized_install
 #print axioms source_pair_carry
 #print axioms terminal_placed

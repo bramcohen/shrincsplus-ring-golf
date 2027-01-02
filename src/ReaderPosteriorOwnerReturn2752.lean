@@ -95,25 +95,7 @@ theorem posterior_active_of_eligible
     let s := posteriorSourceWith a Q I u payload owner baseMenu
     s.menu.active x.p → s.ActiveObservation x.p (result x .ht0).2.2 := by
   intro s active
-  let h := u.reference (bank a Q)
-  let Y := SignedRow.PointOwner.offers I {owner with seed := payload.1} u.raw h
-  have fit : Y.Fits h s.menu := by
-    have F := SignedRow.AllRow.fits I (bank a Q) u.raw {owner with seed := payload.1} baseMenu h
-    exact ⟨F.fixed,F.visits,F.active,F.record,F.exam⟩
-  have carry : (ReturnChoice.Source.offerCarryOf u.raw h x.p).val =
-      (result x .ht0).2.2 := by
-    let e : ∃ x₀ : Paid, x₀.p = x.p ∧ ReturnChoice.Source.EligiblePaid u.raw h x₀ :=
-      ⟨x,rfl,eligible⟩
-    unfold ReturnChoice.Source.offerCarryOf
-    rw [dif_pos e]
-    exact e.choose_spec.2.carry eligible e.choose_spec.1
-  have live : (Y.requests h).active x.p := fit.active ▸ active
-  obtain ⟨e,yes⟩ := live.1
-  obtain ⟨seek,high,_⟩ :=
-    SignedRow.ownerStartAt_spec I x.p (ReturnChoice.Source.offerCarryOf u.raw h x.p)
-  rw [carry] at seek
-  exact ⟨Y.start x.p,I,Y.higher x.p,e,seek,high,yes,fit.examinedRank live yes⟩
-
+  exact posteriorSourceWith_activeObservation a Q I u payload owner baseMenu eligible active
 
 #print axioms posterior_active_of_eligible
 

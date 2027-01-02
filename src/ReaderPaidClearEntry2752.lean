@@ -52,18 +52,6 @@ open Uniform2752.Digest (Place)
 open Uniform2752.Reader.PaidCylinder (PaidCell paid_record_with_rows matches_seenMap)
 open Uniform2752.Reuse.Mask.LogRows (paidVisit fullBlock)
 
-theorem paidCell_direct {D : Finset Query} {p : Place} {l : Layer} (j : PaidCell D p l) :
-    DirectGate.Direct j.val.val := by
-  have first : j.val.val.1 = 0 := by
-    by_contra ne
-    have rowEq := j.property
-    change row2752 j.val.val = some _ at rowEq
-    simp only [row2752,kindRow,offerAddr2752,offerOf,classifyQuery,if_pos ne] at rowEq
-    split_ifs at rowEq <;> simp [htOfKind,placeOf] at rowEq
-  apply paidRow_direct (p := p) (l := l)
-  refine ⟨first,?_⟩
-  cases l <;> exact j.property
-
 variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w : MachineState}
@@ -114,7 +102,6 @@ theorem handoff_of_clear_entry {l : Layer} {before : MachineState}
   exact Cylinders.select_of_success _ record
     ((matches_seenMap x.h trace _).mpr (fun j _ => block j))
 
-#print axioms paidCell_direct
 #print axioms handoff_of_clear_entry
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
