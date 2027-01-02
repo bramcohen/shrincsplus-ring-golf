@@ -1,6 +1,7 @@
 import SignLogCapMomentCombinedPacketSite2752
 import SignUpperOfferHash
 import SignLogCapRowIndex2752
+import SignLogCapPacket2752
 
 /-! Recover a completed root-offer key from the four physical payload limbs. -/
 namespace Alias29.U2752.LogCap.Price
@@ -46,6 +47,21 @@ theorem physical_offer_packet_of_header (l : Layer) (p : Place) (s : MachineStat
   | 5 => exact (limb 3).symm
   | n+6 => rfl
 
+/-- The installed field invariant supplies both physical header words. -/
+theorem physical_offer_packet_of_fields (l : Layer) (p : Place) (s : MachineState)
+    (fields : Alias29.U2752.SignerLog.Scan.OfferWire.FieldsAt s p) :
+    Alias29.U2752.Signer.Scan.Stores.UpperOffer.query (parent l) s =
+      completedOfferPacket l p (physicalOfferIndex l s) := by
+  apply physical_offer_packet_of_header l p s
+  · change (s.getMem (BitVec.ofNat 64 (4328 + 8 * (rowIndex l).val)) <<< (12 : Nat)) |||
+        (parent l).tag = _
+    rw [fields.digitAt]
+    have tag := Alias29.U2752.SignerLog.Scan.OfferWire.tag p (rowIndex l)
+    cases l <;> exact tag
+  · have shifted := Alias29.U2752.SignerLog.Scan.OfferWire.shifted fields (rowIndex l)
+    cases l <;> exact shifted
+
 #print axioms physical_offer_packet_of_header
+#print axioms physical_offer_packet_of_fields
 end
 end Alias29.U2752.LogCap.Price

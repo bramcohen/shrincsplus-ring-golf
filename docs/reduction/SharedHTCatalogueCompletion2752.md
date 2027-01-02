@@ -161,4 +161,15 @@ index exactly those four words. Thus the physical offer query equals
 agree with the completed header. This removes the child-value
 comparison from packet *existence*. It does not identify that index
 with the ordered offer rank, which the price and answer coupling still
-require. The two header equalities and rank identity remain gaps.
+require. The physical header state and rank identity remain gaps.
+
+The installed `OfferWire.FieldsAt` already implies both header
+equalities: `OfferWire.tag` handles the leaf shift and tag, while
+`OfferWire.shifted` handles the position word. Hence a reachable
+physical offer state with `FieldsAt state p` emits some
+`completedOfferPacket l p x` with no child-value premise. The existing
+`OfferWire.lower_at` gives a stronger equality when `Limbs state
+(leftLabel,rightLabel)` is known, but the static site decoder only
+needs existence. Establishing `FieldsAt` at each reached first read,
+and relating the recovered index to the priced ordinal rank, remain
+the physical gaps.
