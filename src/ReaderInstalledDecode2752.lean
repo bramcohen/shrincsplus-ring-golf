@@ -143,14 +143,55 @@ theorem decode (Δ : Deep CappedWriter.size Empty) (c : DCell)
     exact congrArg some (cell_inj (h.choose_spec.2.2.trans (encode_eq c).symm))
   · next h => exact (h ⟨c,ok,rfl,encode_eq c⟩).elim
 
+def relocateDeepQuery (old new : Loc → Lab) (q : Query) : Query :=
+  match deepAt (proto old) q with
+  | none => q
+  | some c => Equiv.swap (packet old c.1) (packet new c.1) q
+
+theorem relocateDeepQuery_involutive (old new : Loc → Lab) :
+    Function.Involutive (relocateDeepQuery old new) := by
+  intro q
+  cases decoded : deepAt (proto old) q with
+  | none => simp [relocateDeepQuery, decoded]
+  | some c =>
+    have valid : form c.1 ≠ .out := (deepAt_some (proto old) decoded).1
+    have atOld : deepAt (proto old) (packet old c.1) = some (c.1, operands old c.1) :=
+      decode (proto old) _ valid
+    have atNew : deepAt (proto old) (packet new c.1) = some (c.1, operands new c.1) :=
+      decode (proto old) _ valid
+    by_cases oldPacket : q = packet old c.1
+    · have forward : relocateDeepQuery old new q = packet new c.1 := by
+        rw [relocateDeepQuery, decoded, oldPacket] <;> simp only [Equiv.swap_apply_left]
+      rw [forward, relocateDeepQuery, atNew, Equiv.swap_apply_right]
+      exact oldPacket.symm
+    · by_cases newPacket : q = packet new c.1
+      · have forward : relocateDeepQuery old new q = packet old c.1 := by
+          rw [relocateDeepQuery, decoded, newPacket] <;> simp only [Equiv.swap_apply_right]
+        rw [forward, relocateDeepQuery, atOld, Equiv.swap_apply_left]
+        exact newPacket.symm
+      · have fixed : relocateDeepQuery old new q = q := by
+          rw [relocateDeepQuery, decoded, Equiv.swap_apply_of_ne_of_ne oldPacket newPacket]
+        simp only [fixed]
+
+theorem relocateDeepQuery_comm (old new : Loc → Lab) (q : Query) :
+    relocateDeepQuery old new q = relocateDeepQuery new old q := by
+  have same : deepAt (proto new) q = deepAt (proto old) q := rfl
+  unfold relocateDeepQuery
+  rw [same]
+  cases deepAt (proto old) q with
+  | none => rfl
+  | some c =>
+    dsimp only
+    by_cases atOld : q = packet old c.1
+    · rw [atOld, Equiv.swap_apply_left, Equiv.swap_apply_right]
+    · by_cases atNew : q = packet new c.1
+      · rw [atNew, Equiv.swap_apply_right, Equiv.swap_apply_left]
+      · simp only [Equiv.swap_apply_of_ne_of_ne atOld atNew, Equiv.swap_apply_of_ne_of_ne atNew atOld]
+
 /-- Move each prescribed word to its packet under the changed label assignment. -/
 def refillDeep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256) : Hash :=
   let want := Function.update (U S h) l (deepOperand l word.toFin)
-  fun q =>
-    if q = packet want l then word else
-      match deepAt (base S h) q with
-      | none => h q
-      | some c => h (Equiv.swap (packet (U S h) c.1) (packet want c.1) q)
+  fun q => if q = packet want l then word else h (relocateDeepQuery (U S h) want q)
 
 theorem refillDeep_off_deep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
     (valid : form l ≠ .out) (q : Query) (off : deepAt (base S h) q = none) :
@@ -162,7 +203,7 @@ theorem refillDeep_off_deep (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word 
       decode (base S h) _ valid] at off
     cases off
   unfold refillDeep
-  rw [if_neg distinct, off]
+  rw [if_neg distinct, relocateDeepQuery, show deepAt (proto (U S h)) q = none from off]
 
 theorem refillDeep_at_packet (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
     (r : Loc) (valid : form r ≠ .out) :
@@ -229,6 +270,53 @@ theorem reply_refillDeep_of_other (S : Loc → BitVec 256) (h : Hash) (l : Loc) 
   · have read := refillDeep_at_packet S h l word r rout
     exact read.trans (if_neg other)
 
+theorem packet_refillDeep_same (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) :
+    packet (U S (refillDeep S h l word)) l = packet (U S h) l := by
+  rw [labels_refillDeep S h l word seed out]
+  have prior (r : Loc) (hr : height r < height l) :
+      Function.update (U S h) l (deepOperand l word.toFin) r = U S h r := by
+    apply Function.update_of_ne
+    intro same
+    rw [same] at hr
+    exact (lt_irrefl _) hr
+  unfold packet
+  rw [operands_eq prior]
+
+/-- Restoring the old selected word also restores the downstream packet addresses and full table. -/
+theorem refillDeep_restore (S : Loc → BitVec 256) (h : Hash) (l : Loc) (word : BitVec 256)
+    (seed : form l ≠ .seed) (out : form l ≠ .out) :
+    refillDeep S (refillDeep S h l word) l (h (packet (U S h) l)) = h := by
+  let moved := refillDeep S h l word
+  let q₀ := packet (U S h) l
+  have address : packet (U S moved) l = q₀ := packet_refillDeep_same S h l word seed out
+  have oldLabel : deepOperand l (h q₀).toFin = U S h l := by
+    rw [unfoldU S h l, reply, if_neg seed, if_neg out] <;> rfl
+  have restore : Function.update (U S moved) l (deepOperand l (h q₀).toFin) = U S h := by
+    rw [oldLabel, show U S moved = Function.update (U S h) l (deepOperand l word.toFin) from
+      labels_refillDeep S h l word seed out]
+    funext r
+    by_cases same : r = l <;> simp [same]
+  have fixed : relocateDeepQuery (U S h) (U S moved) q₀ = q₀ := by
+    have decoded : deepAt (proto (U S h)) q₀ = some (l, operands (U S h) l) := decode _ _ out
+    rw [relocateDeepQuery, decoded, address]
+    exact Equiv.swap_apply_left q₀ q₀
+  funext q
+  change (if q = packet (Function.update (U S moved) l (deepOperand l (h q₀).toFin)) l then h q₀
+    else moved (relocateDeepQuery (U S moved) (Function.update (U S moved) l (deepOperand l (h q₀).toFin)) q)) = h q
+  rw [restore]
+  change (if q = q₀ then h q₀ else moved (relocateDeepQuery (U S moved) (U S h) q)) = h q
+  by_cases same : q = q₀
+  · simp [same]
+  · rw [if_neg same, relocateDeepQuery_comm (U S moved) (U S h)]
+    let perm := relocateDeepQuery (U S h) (U S moved)
+    have invol := relocateDeepQuery_involutive (U S h) (U S moved)
+    have other : perm q ≠ q₀ := fun eq => same (invol.injective (eq.trans fixed.symm))
+    change (if perm q = packet (Function.update (U S h) l (deepOperand l word.toFin)) l then word
+      else h (relocateDeepQuery (U S h) (Function.update (U S h) l (deepOperand l word.toFin)) (perm q))) = h q
+    rw [← labels_refillDeep S h l word seed out, address, if_neg other]
+    exact congrArg h (invol q)
+
 def seedCell (sk : SecretKey) (l : Loc) : DCell :=
   (l, ⟨sk.toNat / 2^128, by have := sk.isLt; omega⟩, 0)
 
@@ -267,10 +355,14 @@ theorem seed_gen (sk : SecretKey) (l : Loc) (seed : form l = .seed) :
 #print axioms label_update_in_table
 #print axioms word_law_of_packet_refills
 #print axioms decode
+#print axioms relocateDeepQuery_involutive
+#print axioms relocateDeepQuery_comm
 #print axioms refillDeep_off_deep
 #print axioms refillDeep_at_packet
 #print axioms labels_refillDeep
 #print axioms reply_refillDeep_of_other
+#print axioms packet_refillDeep_same
+#print axioms refillDeep_restore
 #print axioms seed_indices
 #print axioms seed_gen
 end
