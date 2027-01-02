@@ -4,7 +4,8 @@ import ReaderPlacedPosterior2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot.PlacedPosterior
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Alias29.U2754.Images (RawTable)
 open Alias29.Digest (Answer)
 open Uniform2752.Reader.ConcreteKernel
@@ -13,7 +14,8 @@ open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Bid Entry Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Supplier ReturnChoice Menu TopReplay)
+  (Signing SignedRow Menu)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier renaming Var → SupplierVar
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Counter92 (Salt)
@@ -32,7 +34,7 @@ set_option maxHeartbeats 3500000
 set_option maxRecDepth 28000
 set_option exponentiation.threshold 10000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def zeroRank : Rank a Q input :=
@@ -43,7 +45,7 @@ abbrev SourceIndex := (base (domain a Q) (coin a Q input)).I
 
 section Realign
 
-variable (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+variable (f : SeedFactory a Q input (coin a Q input) SupplierVar)
     (seed : ∀ c, f.seed c = c.1.1)
 
 private def fibrePerm (raw : RawTable × Unit) (c : SeedWords × SaltWords)
@@ -77,11 +79,11 @@ theorem realign_decode
 
 end Realign
 
-variable (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+variable (owner : SignedRow.PointOwner) (baseMenu : Menu SupplierVar)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
 
-def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
+def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow SupplierVar :=
   let payload := decode a Q input u.raw u.posteriorOrdinary u.privateCoin
   let r := posteriorPlacedRowWith a Q input u payload owner baseMenu game shell tree rule
   let f := rowDecisions a Q input u.posteriorOrdinary payload.1
@@ -89,10 +91,10 @@ def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
 
 def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q)) :
-    SeedFactory a Q input (coin a Q input) Supplier.Var where
+    SeedFactory a Q input (coin a Q input) SupplierVar where
   seed c := c.1.1
   extra c := extra c.1
   service u :=
@@ -103,7 +105,7 @@ def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
 theorem factory_ordinary_congr
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (i : (base (domain a Q) (coin a Q input)).I) (r : Rank a Q input) :
@@ -114,7 +116,7 @@ theorem factory_ordinary_congr
 theorem factory_address
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (u : Snapshot (domain a Q) (coin a Q input)) :
@@ -128,7 +130,7 @@ theorem factory_address
 
 variable (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry signSub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
 
@@ -178,7 +180,7 @@ theorem inactive_no_selector (u : Snapshot (domain a Q) (coin a Q input))
     (decoded_positive a Q input u.raw u.posteriorOrdinary j)
 
 /-- Every physical write preserves the sampled decisions and the observed words. -/
-theorem written_snapshot (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+theorem written_snapshot (f : SeedFactory a Q input (coin a Q input) SupplierVar)
     (i : f.direct.pad.Index) (v : Query → Ans) :
     frameLive a Q input (f.writtenOrdinary i v) (f.seed i.1.2.1) =
       frameLive a Q input (f.record i.1).posteriorOrdinary (f.seed i.1.2.1) ∧

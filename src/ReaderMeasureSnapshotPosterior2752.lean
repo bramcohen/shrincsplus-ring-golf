@@ -116,7 +116,8 @@ end Uniform2752.Reader.ConcreteKernel.Marginal
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -127,7 +128,7 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Uniform2752.Digest (Place)
 open Uniform2752.Reader.PM (packets)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (normalized)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded kernel Payload)
@@ -139,7 +140,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def posteriorCoin : Draw :=
@@ -227,17 +228,17 @@ theorem posteriorPlacedSourceWith_repeats_of_inactive {coin : Draw}
     let h := u.placed (bank a Q)
     let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
     let z := ordinaryZeros Y.seed h p
-    let l := Count.labels p (fun r => h (ringQuery r))
-    let v : Count.Tuple p := fun j => h (ringQuery (packets p z j))
+    let l := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.labels p (fun r => h (ringQuery r))
+    let v : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Tuple p := fun j => h (ringQuery (packets p z j))
     (∃ e, Y.table h p = some e) →
       ¬ (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu.active p →
-      Count.repeatsAt l v := by
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.repeatsAt l v := by
   intro h Y z l v success inactive
   obtain ⟨e,seen⟩ := success
   let cache := Y.requests h
   have yes : cache.success p := ⟨e,seen⟩
-  have extraction : Count.Extracts cache p (Y.vector h p) :=
-    Count.Ordered.extract (b := cache) (Y.vector h) seen (fun _ => rfl)
+  have extraction : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Extracts cache p (Y.vector h p) :=
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.extract (b := cache) (Y.vector h) seen (fun _ => rfl)
   have fit : Y.Fits h (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu :=
     posteriorSourceAt_ownerFit a Q input u payload owner baseMenu h
   have off : ¬ cache.active p := by
@@ -245,7 +246,7 @@ theorem posteriorPlacedSourceWith_repeats_of_inactive {coin : Draw}
     apply inactive
     rw [fit.active]
     exact live
-  exact Count.fromCache l v cache yes extraction off
+  exact _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.fromCache l v cache yes extraction off
 
 private theorem posteriorSourceAt_activeObservation {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
@@ -304,8 +305,8 @@ theorem posteriorSourceWith_reachedObservation {coin : Draw}
   exact posteriorSourceWith_activeObservation a Q input u payload owner baseMenu eligible active
 
 private def posteriorRowForSource (payload : Payload) (source : ReturnChoice.Source Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   let shell := match payload.2.2.2.2 with
     | none => shell
@@ -324,16 +325,16 @@ private def posteriorRowForSource (payload : Payload) (source : ReturnChoice.Sou
 
 def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   posteriorRowForSource a Q payload (posteriorSourceWith a Q input u payload owner baseMenu)
     game shell tree rule
 
 def posteriorPlacedRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   posteriorRowForSource a Q payload (posteriorPlacedSourceWith a Q input u payload owner baseMenu)
     game shell tree rule
@@ -345,8 +346,8 @@ def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 
 def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   posteriorRowWith a Q input u (posteriorPayload a Q input u)
     owner baseMenu game shell tree rule
