@@ -671,6 +671,32 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
     · rw [frames k, ordinary, frameDecoder_splice]
       simpa [v, lookup] using accepted
 
+theorem exists_off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (m : Message) (goodWord bad : BitVec 256)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
+    (accepted : frameDecoder a Q input u.raw u.posteriorOrdinary x.1 goodWord =
+      some goodWord.toFin) (invalid : ¬ Uniform2752.Digest.good bad) :
+    ∃ (k : Salt × Message) (v : Snapshot (domain a Q) coin),
+      k.2 = m ∧ v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
+      frameLive a Q input v.posteriorOrdinary x.1 = true ∧
+      TopReplay.normalized v.raw (v.reference (bank a Q)) =
+        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
+      TopReplay.normalized v.raw (v.placed (bank a Q)) =
+        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
+      (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
+       r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
+         frameDecoder a Q input v.raw v.posteriorOrdinary x.1
+           (observedWords a Q v.posteriorOrdinary k) = some goodWord.toFin) := by
+  let src := posteriorPlacedSourceWith a Q input u x owner menu
+  obtain ⟨k, target, outside⟩ := exists_off_window_frame src m
+  obtain ⟨v, raw, coin, live', reference, placed, mismatch⟩ :=
+    off_window_frame_mismatch a Q input u x owner menu game shell tree rule
+      k goodWord bad live accepted invalid outside
+  exact ⟨k, v, target, raw, coin, live', reference, placed, mismatch⟩
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -731,6 +757,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms normalized_top_pairs_eq_of_message_splice
 #print axioms exists_off_window_frame
 #print axioms off_window_frame_mismatch
+#print axioms exists_off_window_frame_mismatch
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
 
