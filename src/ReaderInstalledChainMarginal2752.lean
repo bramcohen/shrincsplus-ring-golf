@@ -1,5 +1,7 @@
 import Uniform2752ReaderPhysicalSchedule
 import SignLogInstalledGridCapacity2752
+import ReaderQuarterShift2752
+import ReaderPMInstall2752
 
 /-! The concrete chain schedule preserves the installed source table law. -/
 namespace Uniform2752.Reader.Prep.Measure.InstalledChainMarginal
@@ -8,6 +10,11 @@ open ShrincsGolf Finset
 open Alias29.U2754.Images (Address RawTable gather install read_installed request select)
 open Uniform2752.Reader.PlaceLayers (allSched allSched_cls cls_prfL total)
 open Uniform2752.Reader.Schedule (Sched)
+open Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
+open Uniform2752.Reader.PM (request_ne_ring)
+open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
 open Uniform2752.Reuse.Mask (runDomain2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (finiteSchedule)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -60,6 +67,22 @@ theorem install_liftPlacement (raw : RawTable) (p : Equiv.Perm (Tables D))
   exact congrArg (fun v : RawFibre D sd cover raw × BankWords D sd => v.1.val)
     (split.apply_symm_apply (Equiv.prodCongr onFibre (Equiv.refl _) (split x)))
 
+theorem mean_of_gather_fixed (raw : RawTable) (p : Equiv.Perm (Tables D))
+    (fixed : ∀ x, gatherAt D sd cover (p x) = gatherAt D sd cover x) (G : Tables D → ℚ) :
+    (𝔼 x : Tables D, G (p (install sd D cover raw x))) =
+      𝔼 x : Tables D, G (install sd D cover raw x) := by
+  refine Fintype.expect_equiv (liftPlacement D sd cover raw p fixed) _ _ fun x => ?_
+  exact congrArg G (install_liftPlacement D sd cover raw p fixed x).symm
+
+theorem gather_quarter (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (seed : Loc → BitVec 256) (x : Tables D) :
+    gatherAt D sd cover (phiShiftEquiv D book seed x) = gatherAt D sd cover x := by
+  apply congrArg gather
+  funext p
+  apply phiShift_off_quarter
+  rintro ⟨r, _, eq⟩
+  exact request_ne_ring sd p r eq.symm
+
 variable (sk : SecretKey) (adv : Adversary Alias29.U2752.images2752.sizes)
     (hd : runDomain2752 adv ⊆ D) (outside : Query → BitVec 256)
     (sites : ∀ p, request (installationSeed sk) p ∈ D)
@@ -78,16 +101,24 @@ theorem gather_place (x : Tables D) :
 
 theorem installed_mean (raw : RawTable) (G : Tables D → ℚ) :
     (𝔼 x : Tables D, G (place D sk adv hd outside (install (installationSeed sk) D sites raw x))) =
-      𝔼 x : Tables D, G (install (installationSeed sk) D sites raw x) := by
-  let p := place D sk adv hd outside
-  let fixed := gather_place D sk adv hd outside sites
-  let e := liftPlacement D (installationSeed sk) sites raw p fixed
-  refine Fintype.expect_equiv e _ _ fun x => ?_
-  exact congrArg G (install_liftPlacement D (installationSeed sk) sites raw p fixed x).symm
+      𝔼 x : Tables D, G (install (installationSeed sk) D sites raw x) :=
+  mean_of_gather_fixed D (installationSeed sk) sites raw (place D sk adv hd outside)
+    (gather_place D sk adv hd outside sites) G
+
+theorem installed_chain_quarter_mean (book : ∀ r, isQuarter r → ringQuery r ∈ D)
+    (seed : Loc → BitVec 256) (raw : RawTable) (G : Tables D → ℚ) :
+    (𝔼 x : Tables D, G (phiShiftEquiv D book seed
+      (place D sk adv hd outside (install (installationSeed sk) D sites raw x)))) =
+      𝔼 x : Tables D, G (install (installationSeed sk) D sites raw x) :=
+  mean_of_gather_fixed D (installationSeed sk) sites raw
+    ((place D sk adv hd outside).trans (phiShiftEquiv D book seed))
+    (fun x => (gather_quarter D (installationSeed sk) sites book seed (place D sk adv hd outside x)).trans
+      (gather_place D sk adv hd outside sites x)) G
 
 #print axioms install_liftPlacement
 #print axioms gather_place
 #print axioms installed_mean
+#print axioms installed_chain_quarter_mean
 
 end
 end Uniform2752.Reader.Prep.Measure.InstalledChainMarginal
