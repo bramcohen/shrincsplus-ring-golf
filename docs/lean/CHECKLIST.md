@@ -11,9 +11,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 147 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 153 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 51 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 46 | Not yet written (or only a premise pass-through) |
+| Unwritten | 40 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -203,12 +203,12 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.13.7.u5`** [xW  B xA] `ReaderLinkPopulation2752.Experiments.bound` (owner: `astra-w23`)
           - [ ] **`R.13.7.u6`** [xW  B xA] `ReaderLinkTargets2752.installedTerminal` (owner: `astra-w23`)
           - [ ] **`R.13.7.u7`** [xW  B xA] `ReaderLinkPackets2752.pk_steps` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u8`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u8` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u9`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u9` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u10`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u10` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u11`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u11` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u12`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u12` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u13`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u13` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u8`** [xW  B xA] `ReaderLinkExceptions2752.installed_exception` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u9`** [xW  B xA] `ReaderPopulationConcrete2752.orderedEvidence` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u10`** [xW  B xA] `ReaderLinkSelected2752.selected_pair` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u11`** [xW  B xA] `ReaderLinkObstruction2752.merge_counterexample` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u12`** [xW  B xA] `ReaderLinkTableBound2752.table_bound` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u13`** [xW  B xA] `ReaderLinkPool2752.pool_bound` (owner: `astra-w23`)
           - [ ] **`R.13.7.u14`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u14` (owner: `astra-w23`)
           - [ ] **`R.13.7.u15`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u15` (owner: `astra-w23`)
           - [ ] **`R.13.7.u16`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u16` (owner: `astra-w23`)
@@ -334,13 +334,13 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
     - [ ] **`CERT.ASM.u3`** [xW  B xA] `Uniform2752CertificateJoint.certificate_joint` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u4`** [xW  B xA] `Uniform2752CertificateReduced.certificate_reduced` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u5`** [xW  B xA] `Uniform2752CertificateReduced.price_of_reached` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u6`** [ W  B  A] `Uniform2752CertificateReduced.ReachedEstimates.gaps` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u7`** [ W  B  A] `Uniform2752CertificateReduced.ReachedEstimates.stages` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u8`** [ W  B  A] `Uniform2752CertificateReduced.ReachedEstimates.reached` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u6`** [xW  B  A] `Uniform2752CertificateReduced.certificate_gaps_of_calls` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u7`** [xW  B  A] `Uniform2752CertificateReduced.width_of_occupied` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u8`** [xW  B  A] `Uniform2752CertificateReached.reached_of_classes` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u9`** [xW  B xA] `ReaderScalarGrid2752.scalar_grid_count_mean_paths` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u10`** [ W  B  A] `Uniform2752ReaderScalarGrid.paidBounds` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u11`** [ W  B  A] `Uniform2752ReaderEmptyRows.empty_failure_rows_usable_masks` (owner: `g6m42`)
-    - [ ] **`CERT.ASM.u12`** [ W  B  A] `Uniform2752ReaderEmptyInputs.ofPanel` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u10`** [xW  B  A] `Uniform2752ReaderScalarGrid.paidBounds` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u11`** [xW  B  A] `Uniform2752ReaderEmptyRows.empty_and_allUsable` (owner: `g6m42`)
+    - [ ] **`CERT.ASM.u12`** [xW  B  A] `Uniform2752ReaderEmptyInputs.ofPanel` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u13`** [ W  B  A] `Uniform2752CertificateReduced.nonempty_reader_inputs` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u14`** [ W  B  A] `Uniform2752CertificateReduced.certificate_sources` (owner: `g6m42`)
     - [ ] **`CERT.ASM.u15`** [ W  B  A] `Uniform2752CertificateReduced.images2752_certificate_closed` (owner: `g6m42`)
@@ -355,13 +355,13 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.ASM.u3` | `[xW  B xA]` | 0.12 | `Uniform2752CertificateJoint.certificate_joint` | `CERT.1`, `CERT.2.ASM`, `CERT.3.ASM`, `CERT.4`, `CERT.5`, `CERT.6`, `CERT.7.ASM`, `CERT.8.ASM` | `g6m42` | `a3de52810c` | — | neon-2 (SOUND) | `Bind all 75 pair bounds in certificate_pairs and certificate_joint` |
 | `CERT.ASM.u4` | `[xW  B xA]` | 0.12 | `Uniform2752CertificateReduced.certificate_reduced` | `CERT.8.ASM` | `g6m42` | `a3de52810c` | — | neon-2 (SOUND) | `Bind installed_owner_walk and installed_walk_termination in certificate_reduced` |
 | `CERT.ASM.u5` | `[xW  B xA]` | 0.12 | `Uniform2752CertificateReduced.price_of_reached` | `CERT.3.ASM` | `g6m42` | `a3de52810c` | — | neon-2 (SOUND) | `Convert reached live estimates to the installed price in price_of_reached` |
-| `CERT.ASM.u6` | `[ W  B  A]` | 0.25 | `Uniform2752CertificateReduced.ReachedEstimates.gaps` | `CERT.3.2.6.0.u1`, `CERT.3.2.6.0.u2`, `CERT.3.2.6.0.u3`, `CERT.3.2.6.0.u4`, `CERT.3.2.7.0.u1`, `CERT.3.2.7.0.u2`, `CERT.3.2.7.0.u3`, `CERT.3.2.7.0.u4`, `CERT.3.2.7.0.u5`, `CERT.3.2.7.0.u6`, `CERT.3.2.7.0.u7`, `CERT.3.2.7.0.u8`, `CERT.3.2.7.0.u9` | `g6m42` | — | — | — | `Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain` |
-| `CERT.ASM.u7` | `[ W  B  A]` | 0.25 | `Uniform2752CertificateReduced.ReachedEstimates.stages` | `CERT.3.2.ASM` | `g6m42` | — | — | — | `Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth` |
-| `CERT.ASM.u8` | `[ W  B  A]` | 0.25 | `Uniform2752CertificateReduced.ReachedEstimates.reached` | `CERT.3.2.ASM` | `g6m42` | — | — | — | `Bind ReachedInputs for shared stops in ReachedEstimates.reached and assemble the per-key record` |
+| `CERT.ASM.u6` | `[xW  B  A]` | 0.25 | `Uniform2752CertificateReduced.certificate_gaps_of_calls` | `CERT.3.2.6.0.u1`, `CERT.3.2.6.0.u2`, `CERT.3.2.6.0.u3`, `CERT.3.2.6.0.u4`, `CERT.3.2.7.0.u1`, `CERT.3.2.7.0.u2`, `CERT.3.2.7.0.u3`, `CERT.3.2.7.0.u4`, `CERT.3.2.7.0.u5`, `CERT.3.2.7.0.u6`, `CERT.3.2.7.0.u7`, `CERT.3.2.7.0.u8`, `CERT.3.2.7.0.u9`, `CERT.3.2.7.U.u1`, `CERT.3.2.7.U.u2`, `CERT.3.2.7.U.u3`, `CERT.3.2.7.U.u4`, `CERT.3.2.7.U.u5`, `CERT.3.2.7.U.u6` | `g6m42` | `161b9a87ac` | — | neon-2 () | `Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain` |
+| `CERT.ASM.u7` | `[xW  B  A]` | 0.25 | `Uniform2752CertificateReduced.width_of_occupied` | `CERT.3.2.ASM` | `g6m42` | `161b9a87ac` | — | neon-2 () | `Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth` |
+| `CERT.ASM.u8` | `[xW  B  A]` | 0.25 | `Uniform2752CertificateReached.reached_of_classes` | `CERT.3.2.ASM` | `g6m42` | `161b9a87ac` | — | neon-2 () | `Bind ReachedInputs for shared stops in ReachedEstimates.reached and assemble the per-key record` |
 | `CERT.ASM.u9` | `[xW  B xA]` | 0.05 | `ReaderScalarGrid2752.scalar_grid_count_mean_paths` | `CERT.7.ASM` | `g6m42` | `0130fa58c0` | — | neon-2 (SOUND) | `Prove the scalar grid count, mean and paths` |
-| `CERT.ASM.u10` | `[ W  B  A]` | 0.12 | `Uniform2752ReaderScalarGrid.paidBounds` | `CERT.ASM.u9` | `g6m42` | — | — | — | `Specialize the grid and lost-mass bound to the constant fee in paidBounds` |
-| `CERT.ASM.u11` | `[ W  B  A]` | 0.12 | `Uniform2752ReaderEmptyRows.empty_failure_rows_usable_masks` | `CERT.ASM.u10` | `g6m42` | — | — | — | `Supply empty failure rows and usable masks` |
-| `CERT.ASM.u12` | `[ W  B  A]` | 0.25 | `Uniform2752ReaderEmptyInputs.ofPanel` | `CERT.ASM.u11` | `g6m42` | — | — | — | `Package the singleton draw, physical records and tag law as ReaderInputs under panel payment` |
+| `CERT.ASM.u10` | `[xW  B  A]` | 0.12 | `Uniform2752ReaderScalarGrid.paidBounds` | `CERT.ASM.u9` | `g6m42` | `83565c01fa` | — | neon-2 () | `Specialize the grid and lost-mass bound to the constant fee in paidBounds` |
+| `CERT.ASM.u11` | `[xW  B  A]` | 0.12 | `Uniform2752ReaderEmptyRows.empty_and_allUsable` | `CERT.ASM.u10` | `g6m42` | `83565c01fa` | — | neon-2 () | `Supply empty failure rows and usable masks` |
+| `CERT.ASM.u12` | `[xW  B  A]` | 0.25 | `Uniform2752ReaderEmptyInputs.ofPanel` | `CERT.ASM.u11` | `g6m42` | `83565c01fa` | — | neon-2 () | `Package the singleton draw, physical records and tag law as ReaderInputs under panel payment` |
 | `CERT.ASM.u13` | `[ W  B  A]` | 0.38 | `Uniform2752CertificateReduced.nonempty_reader_inputs` | `CERT.ASM.u12`, `CERT.7.ASM` | `g6m42` | — | — | — | `Instantiate a paid panel at the installed score and discharge Nonempty ReaderInputs` |
 | `CERT.ASM.u14` | `[ W  B  A]` | 0.38 | `Uniform2752CertificateReduced.certificate_sources` | `CERT.ASM.u3` | `g6m42` | — | — | — | `Bind one place/menu per load and all selected SourceCheck proofs into CertificateSources` |
 | `CERT.ASM.u15` | `[ W  B  A]` | 0.12 | `Uniform2752CertificateReduced.images2752_certificate_closed` | `CERT.ASM.u1`, `CERT.ASM.u2`, `CERT.ASM.u3`, `CERT.ASM.u4`, `CERT.ASM.u5`, `CERT.ASM.u6`, `CERT.ASM.u7`, `CERT.ASM.u8`, `CERT.ASM.u13`, `CERT.ASM.u14` | `g6m42` | — | — | — | `Apply certificate_reduced without arguments left open and package ∃ C at 502029` |
@@ -520,12 +520,12 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.7.u5` | `[xW  B xA]` | 0.12 | `ReaderLinkPopulation2752.Experiments.bound` | `R.13.7.u4` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Cover and count all three chronological inversions` |
 | `R.13.7.u6` | `[xW  B xA]` | 0.12 | `ReaderLinkTargets2752.installedTerminal` | `R.13.7.u5` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Transfer both terminal targets to installed answers` |
 | `R.13.7.u7` | `[xW  B xA]` | 0.12 | `ReaderLinkPackets2752.pk_steps` | `R.13.7.u6` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Recover verifier packet words and distinguish stages` |
-| `R.13.7.u8` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u8` | `R.13.7.u7` | `astra-w23` | `2190001902` | — | — | `Cover concrete exceptions on the first-read schedule` |
-| `R.13.7.u9` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u9` | `R.13.7.u8` | `astra-w23` | `2190001902` | — | — | `Transport ordered cache and issue evidence to the concrete specification` |
-| `R.13.7.u10` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u10` | `R.13.7.u9` | `astra-w23` | `2190001902` | — | — | `Separate canonical paths from ordered first reads` |
-| `R.13.7.u11` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u11` | `R.13.7.u10` | `astra-w23` | `2190001902` | — | — | `Prove the free-suffix obstruction for direct tree rows` |
-| `R.13.7.u12` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u12` | `R.13.7.u11` | `astra-w23` | `2190001902` | — | — | `Eliminate the auxiliary tape in the exterior table estimate` |
-| `R.13.7.u13` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u13` | `R.13.7.u12` | `astra-w23` | `2190001902` | — | — | `Transfer stable tree counts to the final table of the same pool` |
+| `R.13.7.u8` | `[xW  B xA]` | 0.25 | `ReaderLinkExceptions2752.installed_exception` | `R.13.7.u7` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Cover concrete exceptions on the first-read schedule` |
+| `R.13.7.u9` | `[xW  B xA]` | 0.25 | `ReaderPopulationConcrete2752.orderedEvidence` | `R.13.7.u8` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Transport ordered cache and issue evidence to the concrete specification` |
+| `R.13.7.u10` | `[xW  B xA]` | 0.12 | `ReaderLinkSelected2752.selected_pair` | `R.13.7.u9` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Separate canonical paths from ordered first reads` |
+| `R.13.7.u11` | `[xW  B xA]` | 0.12 | `ReaderLinkObstruction2752.merge_counterexample` | `R.13.7.u10` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Prove the free-suffix obstruction for direct tree rows` |
+| `R.13.7.u12` | `[xW  B xA]` | 0.12 | `ReaderLinkTableBound2752.table_bound` | `R.13.7.u11` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Eliminate the auxiliary tape in the exterior table estimate` |
+| `R.13.7.u13` | `[xW  B xA]` | 0.25 | `ReaderLinkPool2752.pool_bound` | `R.13.7.u12` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Transfer stable tree counts to the final table of the same pool` |
 | `R.13.7.u14` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u14` | `R.13.7.u13` | `astra-w23` | `20a6138e62` | — | — | `Project repeated scans to first reads using finite setup records` |
 | `R.13.7.u15` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u15` | `R.13.7.u14` | `astra-w23` | `9badc33f7f` | — | — | `Recover oracle program traces and key output on masked tables` |
 | `R.13.7.u16` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u16` | `R.13.7.u15` | `astra-w23` | `b22d1da030` | — | — | `Replay public prefixes through covered signing calls` |

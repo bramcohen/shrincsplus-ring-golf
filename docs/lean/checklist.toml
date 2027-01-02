@@ -332,43 +332,43 @@ verdict = "SOUND"
 [[leaf]]
 id = "CERT.ASM.u6"
 module = "Uniform2752CertificateReduced"
-theorem = "ReachedEstimates.gaps"
+theorem = "certificate_gaps_of_calls"
 statement = "Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain"
-premises = ["CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9"]
+premises = ["CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2.6.0, .7.0, .7.U; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "161b9a87ac"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
 id = "CERT.ASM.u7"
 module = "Uniform2752CertificateReduced"
-theorem = "ReachedEstimates.stages"
+theorem = "width_of_occupied"
 statement = "Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth"
 premises = ["CERT.3.2.ASM"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "161b9a87ac"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
 id = "CERT.ASM.u8"
-module = "Uniform2752CertificateReduced"
-theorem = "ReachedEstimates.reached"
+module = "Uniform2752CertificateReached"
+theorem = "reached_of_classes"
 statement = "Bind ReachedInputs for shared stops in ReachedEstimates.reached and assemble the per-key record"
 premises = ["CERT.3.2.ASM"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "161b9a87ac"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
@@ -394,23 +394,23 @@ premises = ["CERT.ASM.u9"]
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: local Uniform2752ReaderScalarGrid; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "83565c01fa"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
 id = "CERT.ASM.u11"
 module = "Uniform2752ReaderEmptyRows"
-theorem = "empty_failure_rows_usable_masks"
+theorem = "empty_and_allUsable"
 statement = "Supply empty failure rows and usable masks"
 premises = ["CERT.ASM.u10"]
 owner = "g6m42"
 est_days = 0.125
 note = "stage: Lean written; ref: local Uniform2752ReaderEmptyRows; est: 1 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "83565c01fa"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
@@ -422,9 +422,9 @@ premises = ["CERT.ASM.u11"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: Lean written; ref: local Uniform2752ReaderEmptyInputs.ofPanel; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = ""
+sha = "83565c01fa"
 job = ""
-auditor = ""
+auditor = "neon-2"
 verdict = ""
 
 [[leaf]]
@@ -2677,87 +2677,87 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u8"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u8"
+module = "ReaderLinkExceptions2752"
+theorem = "installed_exception"
 statement = "Cover concrete exceptions on the first-read schedule"
 premises = ["R.13.7.u7"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u9"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u9"
+module = "ReaderPopulationConcrete2752"
+theorem = "orderedEvidence"
 statement = "Transport ordered cache and issue evidence to the concrete specification"
 premises = ["R.13.7.u8"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u10"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u10"
+module = "ReaderLinkSelected2752"
+theorem = "selected_pair"
 statement = "Separate canonical paths from ordered first reads"
 premises = ["R.13.7.u9"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u11"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u11"
+module = "ReaderLinkObstruction2752"
+theorem = "merge_counterexample"
 statement = "Prove the free-suffix obstruction for direct tree rows"
 premises = ["R.13.7.u10"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u12"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u12"
+module = "ReaderLinkTableBound2752"
+theorem = "table_bound"
 statement = "Eliminate the auxiliary tape in the exterior table estimate"
 premises = ["R.13.7.u11"]
 owner = "astra-w23"
 est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u13"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u13"
+module = "ReaderLinkPool2752"
+theorem = "pool_bound"
 statement = "Transfer stable tree counts to the final table of the same pool"
 premises = ["R.13.7.u12"]
 owner = "astra-w23"
 est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = "2190001902"
+sha = "4fb483a260"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u14"
