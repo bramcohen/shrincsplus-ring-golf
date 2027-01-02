@@ -1,4 +1,4 @@
-import Uniform2754HighSourceSurvivor
+import Uniform2754HighSourceFar
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource
 open Contacts Finset Batch Paired
 open _root_.Alias29.Digest (Ticket)
@@ -6,6 +6,72 @@ open scoped Classical
 noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 22000
+section
+section
+variable (k : Fin 3) {n : ℕ} (x : Ticket) (i : ℕ) (g : List Cover.Tile)
+    (f : Fin g.length ↪ Fin n)
+def demanded (a : Fin n) (y : Ticket) :=
+  ∀ j, f j=a → occupied k x i (g.get j) y
+
+def unused := (univ : Finset (Fin n)) \ (univ.image f)
+
+theorem unusedCard : (unused g f).card=n-g.length := by
+  rw [unused,card_sdiff_of_subset (subset_univ _),card_image_of_injective _ f.injective,
+    card_univ,card_univ,Fintype.card_fin,Fintype.card_fin]
+
+theorem spareFollow (j : ℕ) (hj : j≤46) (a : Fin n) (h : a ∈ unused g f) :
+    probability (fun b => history (demanded k x i g f) b ∧ follows k x (b a) j) ≤
+      probability (history (demanded k x i g f)) * (1/((Event.width k:ℚ)*2^j)) := by
+  let P := fun (_ : Fin n) y => follows k x y j
+  let c := fun (_ : Fin n) => 1/((Event.width k:ℚ)*2^j)
+  have no (l) : f l≠a := fun e => (mem_sdiff.mp h).2 (mem_image.mpr ⟨l,mem_univ _,e⟩)
+  have e : demanded k x i g f a = (fun _ => True) := by funext y;simp [demanded,no]
+  have u (d) (hd : d ∈ ({a} : Finset (Fin n))) :
+      probability (fun y => demanded k x i g f d y ∧ P d y) ≤
+      probability (demanded k x i g f d) * c d := by
+    rw [mem_singleton.mp hd,e]
+    have one : probability (fun _ : Ticket => True) = 1 := by simp [probability,Masks.ind,avgConst]
+    rw [one,one_mul]
+    simpa [P,c] using followMass k x j hj
+  have r := historyHit _ _ (Subset.refl _) _ _ _ u
+  rw [prod_singleton] at r
+  refine le_trans ?_ r
+  apply probMono
+  intro b hb
+  refine ⟨hb.1,?_⟩
+  intro d hd
+  rw [mem_singleton.mp hd]
+  exact mem_filter.mpr ⟨mem_singleton_self _,hb.2⟩
+#print axioms spareFollow
+end
+
+variable (k : Fin 3) {n : ℕ} (x : Ticket) (i : ℕ) (g : List Cover.Tile)
+    (f : Fin g.length ↪ Fin n)
+theorem survivalCap (hi : i<44) (j : ℕ) (prior : j < i)
+    (small : Event.width k * 2^(j+1) ≤ 1024) (age : i+2-j ≤ 9)
+    (tr : g ∈ Cover.triples) :
+    priceBoxes (frontRule k x i g hi f).yes ≤
+      probability (history (demanded k x i g f)) *
+        ((n-g.length:ℕ) * (1/((Event.width k:ℚ)*2^j))) := by
+  have bound : ∀ r ∈ Cover.triples, ∀ z ∈ r, z.1 ≤ 1 ∧ 0 ≤ z.2 ∧ z.2 ≤ 2 := by decide
+  let A := fun (a : Fin n) (b : Bucket n) =>
+    history (demanded k x i g f) b ∧ follows k x (b a) j
+  rw [←(frontRule k x i g hi f).pass.total]
+  refine le_trans (bucketUnion _ (unused g f) A _ ?_ (spareFollow k x i g f j (by omega))) ?_
+  · rintro b ⟨first,marks⟩
+    obtain ⟨a,w,_⟩ := earlierSurvivor k x b first prior small
+    have occ (l) : occupied k x i (g.get l) (b (f l)) := marks l (by simp)
+    refine ⟨a,mem_sdiff.mpr ⟨mem_univ _,?_⟩,?_,w⟩
+    · intro e
+      obtain ⟨l,_,rfl⟩ := mem_image.mp e
+      obtain ⟨d,u,v⟩ := bound g tr _ (List.get_mem g l)
+      exact earlyFar k x _ prior.le (by omega) d u v (occ l) (w j le_rfl)
+    intro c l e
+    exact e ▸ occ l
+  · rw [sum_const,nsmul_eq_mul,unusedCard]
+    exact le_of_eq (mul_left_comm _ _ _)
+#print axioms survivalCap
+end
 
 variable (k : Fin 3) {n : ℕ} (x : Ticket) (i : ℕ) (g : List Cover.Tile)
     (f : Fin g.length ↪ Fin n)
