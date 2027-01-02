@@ -5,7 +5,6 @@ See docs/reduction/SharedNextUnreadRequest2752.md. -/
 
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf OracleComp Alias29.Contest
-open Uniform2752.Asked (calls)
 set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 2400000
@@ -37,8 +36,8 @@ def nextUnread {α : Type} (known : KnownAnswers) (prog : OracleComp HashSpec α
 theorem nextUnread_spec {α : Type} (known : KnownAnswers) (h : Hash) (prog : OracleComp HashSpec α)
     (agree : known.Agrees h) :
     match nextUnread known prog with
-    | none => ∀ q ∈ calls h prog, known q = some (h q)
-    | some q => ∃ pre tail, calls h prog = pre ++ q :: tail ∧ known q = none ∧
+    | none => ∀ q ∈ Uniform2752.Asked.calls h prog, known q = some (h q)
+    | some q => ∃ pre tail, Uniform2752.Asked.calls h prog = pre ++ q :: tail ∧ known q = none ∧
         ∀ r ∈ pre, known r = some (h r) := by
   induction prog using OracleComp.inductionOn with
   | pure a =>
@@ -49,8 +48,8 @@ theorem nextUnread_spec {α : Type} (known : KnownAnswers) (h : Hash) (prog : Or
     change match (match known q with
       | none => some q
       | some a => nextUnread known (next a)) with
-      | none => ∀ r ∈ q :: calls h (next (h q)), known r = some (h r)
-      | some r => ∃ pre tail, q :: calls h (next (h q)) = pre ++ r :: tail ∧ known r = none ∧
+      | none => ∀ r ∈ q :: Uniform2752.Asked.calls h (next (h q)), known r = some (h r)
+      | some r => ∃ pre tail, q :: Uniform2752.Asked.calls h (next (h q)) = pre ++ r :: tail ∧ known r = none ∧
           ∀ t ∈ pre, known t = some (h t)
     cases saved : known q with
     | none => exact ⟨[],_,rfl,saved,by intro r mem; cases mem⟩
@@ -93,8 +92,8 @@ private theorem freshRequests_skip_known (h : Hash) (known : KnownAnswers)
 theorem freshRequests_of_first {α : Type} {known : KnownAnswers} {h : Hash}
     {prog : OracleComp HashSpec α} {q : Query} (agree : known.Agrees h)
     (first : nextUnread known prog = some q) :
-    freshRequests h known (calls h prog) =
-      q :: freshRequests h (known.learn q (h q)) (calls h prog) := by
+    freshRequests h known (Uniform2752.Asked.calls h prog) =
+      q :: freshRequests h (known.learn q (h q)) (Uniform2752.Asked.calls h prog) := by
   have info := nextUnread_spec known h prog agree
   rw [first] at info
   obtain ⟨pre,tail,split,missing,found⟩ := info
@@ -110,7 +109,7 @@ theorem freshRequests_of_first {α : Type} {known : KnownAnswers} {h : Hash}
 theorem freshRequests_of_none {α : Type} {known : KnownAnswers} {h : Hash}
     {prog : OracleComp HashSpec α} (agree : known.Agrees h)
     (done : nextUnread known prog = none) :
-    freshRequests h known (calls h prog) = [] := by
+    freshRequests h known (Uniform2752.Asked.calls h prog) = [] := by
   have found := nextUnread_spec known h prog agree
   rw [done] at found
   simpa only [List.append_nil,freshRequests] using
@@ -139,7 +138,8 @@ def replayFresh {α : Type} (prog : OracleComp HashSpec α) (h : Hash) : ℕ →
 
 theorem replayFresh_eq_take {α : Type} (prog : OracleComp HashSpec α) (h : Hash) (fuel : ℕ)
     (known : KnownAnswers) (agree : known.Agrees h) :
-    replayFresh prog h fuel known = (freshRequests h known (calls h prog)).take fuel := by
+    replayFresh prog h fuel known =
+      (freshRequests h known (Uniform2752.Asked.calls h prog)).take fuel := by
   induction fuel generalizing known with
   | zero => simp only [replayFresh,List.take_zero]
   | succ k ih =>

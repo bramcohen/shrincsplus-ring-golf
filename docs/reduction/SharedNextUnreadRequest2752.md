@@ -40,3 +40,8 @@ step. A site label still requires the separate installed
 packet/ordinal correspondence. Reusing a known query is allowed by
 the fold and does not imply that two distinct assigned site labels
 may share an independent answer.
+
+The request list in these statements is
+`Uniform2752.Asked.calls`, which returns `List Query`.
+`Alias29.Contest` also exports a numeric `calls`; the Lean source
+uses the qualified list name to keep the intended statement explicit.

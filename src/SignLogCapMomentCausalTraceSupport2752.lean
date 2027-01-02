@@ -3,14 +3,13 @@ import SignLogCapMomentCausalOrdinal2752
 /-! Known-answer invariants needed to decode a physical first read. -/
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf OracleComp Alias29.Contest
-open Uniform2752.Asked (calls)
 set_option autoImplicit false
 noncomputable section
 
 theorem nextUnread_mem_calls {α : Type} (known : KnownAnswers) (h : Hash)
     (prog : OracleComp HashSpec α) (q : Query)
     (agree : known.Agrees h) (next : nextUnread known prog = some q) :
-    q ∈ calls h prog := by
+    q ∈ Uniform2752.Asked.calls h prog := by
   have spec := nextUnread_spec known h prog agree
   rw [next] at spec
   obtain ⟨pre, tail, split, _, _⟩ := spec

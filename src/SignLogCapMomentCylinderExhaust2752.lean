@@ -3,7 +3,6 @@ import SignLogCapMomentCausalTraceSupport2752
 /-! Exhaust a cylinder's actual first reads once its physical sites are decoded. -/
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf OracleComp Alias29.Contest
-open Uniform2752.Asked (calls)
 open Classical
 set_option autoImplicit false
 noncomputable section
@@ -82,8 +81,8 @@ theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type
       CausalOrdinalTrace prog site z (cylinderKnown S v) order known ∧
       nextUnread known prog = none ∧
       order.map (fun p => p.1.val.val) =
-        freshRequests h (cylinderKnown S v) (calls h prog) ∧
-      order.length ≤ (calls h prog).length := by
+        freshRequests h (cylinderKnown S v) (Uniform2752.Asked.calls h prog) ∧
+      order.length ≤ (Uniform2752.Asked.calls h prog).length := by
   intro h
   let g := mergeCyl S v z
   have held : Cyl S v g := (cyl_mergeCyl_iff S v v z).mpr rfl
@@ -98,15 +97,15 @@ theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type
 theorem cylinder_query_trace_complete {D : Finset Query} {S : Finset D} {α : Type}
     (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
     (prog : OracleComp HashSpec α)
-    (callDomain : ∀ q ∈ calls
+    (callDomain : ∀ q ∈ Uniform2752.Asked.calls
       (hashOf ((m, mergeCyl S v z) : Sample D)) prog, q ∈ D) :
     let h := hashOf ((m, mergeCyl S v z) : Sample D)
     ∃ (order : List (Unread S × Query)) (known : KnownAnswers),
       CausalOrdinalTrace prog (fun _ q => some q) z (cylinderKnown S v) order known ∧
       nextUnread known prog = none ∧
       order.map (fun p => p.1.val.val) =
-        freshRequests h (cylinderKnown S v) (calls h prog) ∧
-      order.length ≤ (calls h prog).length := by
+        freshRequests h (cylinderKnown S v) (Uniform2752.Asked.calls h prog) ∧
+      order.length ≤ (Uniform2752.Asked.calls h prog).length := by
   let h := hashOf ((m, mergeCyl S v z) : Sample D)
   have decode : PhysicalSiteDecode prog (fun _ q => some q) z (cylinderKnown S v) := by
     apply physicalSiteDecode_of_static m v z prog (fun q => some q)

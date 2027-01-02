@@ -13,7 +13,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open KeygenPath (selfRunUntil selfRunUntil_sim)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open SignerLog.Scan.Offers (raw_calls_of_stopped_prefix)
-open Uniform2752.Asked (calls)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (PrefixCalls)
 set_option autoImplicit false
 set_option maxRecDepth 18000
@@ -66,7 +65,7 @@ theorem of_stopped_at_length {cut : MachineState → Prop} {n : ℕ}
     (path : Prefix SignerLog.image h cut s t n) (trace : TracePrefix h cut s t n qs) :
     ((evalWithAnswerFn h (execute SignerLog.image n s)).exit = .unfinished ∧
       (evalWithAnswerFn h (execute SignerLog.image n s)).state = t) ∧
-    ∀ fuel, calls h (execute SignerLog.image (fuel+n) s) = qs ++ calls h (execute SignerLog.image fuel t) := by
+    ∀ fuel, Uniform2752.Asked.calls h (execute SignerLog.image (fuel+n) s) = qs ++ Uniform2752.Asked.calls h (execute SignerLog.image fuel t) := by
   let e := evalWithAnswerFn h (selfRunUntil SignerLog.image cut n s)
   have timing := path 0
   rw [Nat.zero_add] at timing
@@ -117,7 +116,7 @@ theorem timed_calls_after {D : Finset Query} (sk : SecretKey) (x : Sample D) {a 
     {t : MachineState} {qs : List Query} (live : runOpen SignerLog.sub sk x a)
     (path : TimedCalls (hashOf x) SignerLog.image (runState SignerLog.sub sk x a) t qs) :
     ∃ n, runOpen SignerLog.sub sk x (a+n) ∧ runState SignerLog.sub sk x (a+n) = t ∧
-      calls (hashOf x) (execute SignerLog.image n (runState SignerLog.sub sk x a)) = qs := by
+      Uniform2752.Asked.calls (hashOf x) (execute SignerLog.image n (runState SignerLog.sub sk x a)) = qs := by
   obtain ⟨n,finish,splits⟩ := path
   obtain ⟨endLive,endState⟩ := timed_endpoint_after sk x live finish
   have eq := splits 0

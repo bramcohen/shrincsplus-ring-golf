@@ -180,3 +180,8 @@ is membership of the actual call list in the finite query set; this
 remains a separate physical footprint premise.
 Its import of `TimedCalls` uses the small core module, leaving the
 proved timed adapter independent of the offer-trace construction.
+
+The Lean trace modules use `Uniform2752.Asked.calls` explicitly for
+the ordered `List Query` at each raw execution. This is the same list
+used in the equations above; qualification resolves the competing
+numeric `Alias29.Contest.calls` name without changing a premise.

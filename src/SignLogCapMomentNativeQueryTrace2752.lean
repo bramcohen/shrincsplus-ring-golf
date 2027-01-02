@@ -5,7 +5,6 @@ import SignLogCapMomentTimedCallsCore2752
 namespace Alias29.U2752.LogCap.Price
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64 Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-open Uniform2752.Asked (calls)
 set_option autoImplicit false
 noncomputable section
 
@@ -18,7 +17,7 @@ theorem timed_query_trace_complete {D : Finset Query} {S : Finset D}
     ∃ (n : ℕ) (order : List (Unread S × Query)) (known : KnownAnswers),
       ((evalWithAnswerFn h (execute im n s)).exit = .unfinished ∧
         (evalWithAnswerFn h (execute im n s)).state = t) ∧
-      calls h (execute im n s) = qs ∧
+      Uniform2752.Asked.calls h (execute im n s) = qs ∧
       CausalOrdinalTrace (execute im n s) (fun _ q => some q) z
         (cylinderKnown S v) order known ∧
       nextUnread known (execute im n s) = none ∧
@@ -27,11 +26,11 @@ theorem timed_query_trace_complete {D : Finset Query} {S : Finset D}
       order.length ≤ qs.length := by
   intro h
   obtain ⟨n,atEnd,reads⟩ := tape
-  have empty : calls h (execute im 0 t) = [] := rfl
-  have callsEq : calls h (execute im n s) = qs := by
+  have empty : Uniform2752.Asked.calls h (execute im 0 t) = [] := rfl
+  have callsEq : Uniform2752.Asked.calls h (execute im n s) = qs := by
     have eq0 := reads 0
     simpa only [Nat.zero_add,empty,List.append_nil] using eq0
-  have covered : ∀ q ∈ calls h (execute im n s), q ∈ D := by
+  have covered : ∀ q ∈ Uniform2752.Asked.calls h (execute im n s), q ∈ D := by
     intro q member
     rw [callsEq] at member
     exact domain q member

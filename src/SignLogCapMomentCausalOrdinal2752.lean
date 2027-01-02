@@ -127,7 +127,6 @@ theorem cylinder_exchange [DecidableEq I] (m : Message) (v : S → BitVec 256)
   have prefix := (trace.requestPrefix (cylinderKnown_agrees m S v held) actual).1
   exact (prefix.exchanged base enough member).1.trans (actual pair.1).symm
 
-open Uniform2752.Asked (calls)
 
 /-- Exhaust the physical first reads when each next unread call is
 labelled by a site distinct from the sites already assigned. -/
@@ -140,15 +139,15 @@ theorem complete {h : Hash} (seed : initial.Agrees h)
         site known q = some idx ∧ idx ∉ prefix.map Prod.snd) :
     ∃ (order : List (Unread S × I)) (known : KnownAnswers),
       CausalOrdinalTrace prog site z initial order known ∧ nextUnread known prog = none ∧
-      order.map (fun p => p.1.val.val) = freshRequests h initial (calls h prog) ∧
-      order.length ≤ (calls h prog).length := by
+      order.map (fun p => p.1.val.val) = freshRequests h initial (Uniform2752.Asked.calls h prog) ∧
+      order.length ≤ (Uniform2752.Asked.calls h prog).length := by
   have extendTrace : ∀ n (prefix : List (Unread S × I)) (known : KnownAnswers),
-      (freshRequests h known (calls h prog)).length = n →
+      (freshRequests h known (Uniform2752.Asked.calls h prog)).length = n →
       CausalOrdinalTrace prog site z initial prefix known → known.Agrees h →
       ∃ (tail : List (Unread S × I)) (endKnown : KnownAnswers),
         CausalOrdinalTrace prog site z initial (prefix ++ tail) endKnown ∧
         nextUnread endKnown prog = none ∧
-        tail.map (fun p => p.1.val.val) = freshRequests h known (calls h prog) := by
+        tail.map (fun p => p.1.val.val) = freshRequests h known (Uniform2752.Asked.calls h prog) := by
     intro n
     induction n using Nat.strong_induction_on with
     | h n ih =>
@@ -162,9 +161,9 @@ theorem complete {h : Hash} (seed : initial.Agrees h)
         let next := known.learn r.val.val (z r)
         have split := freshRequests_of_first agree found
         rw [value r] at split
-        change freshRequests h known (calls h prog) =
-          r.val.val :: freshRequests h next (calls h prog) at split
-        have shrinks : (freshRequests h next (calls h prog)).length < n := by
+        change freshRequests h known (Uniform2752.Asked.calls h prog) =
+          r.val.val :: freshRequests h next (Uniform2752.Asked.calls h prog) at split
+        have shrinks : (freshRequests h next (Uniform2752.Asked.calls h prog)).length < n := by
           rw [split,List.length_cons] at measure
           omega
         have after : next.Agrees h := by
@@ -183,7 +182,7 @@ theorem complete {h : Hash} (seed : initial.Agrees h)
   have count := congrArg List.length packets
   rw [List.length_map] at count
   rw [count]
-  exact freshRequests_length_le h initial (calls h prog)
+  exact freshRequests_length_le h initial (Uniform2752.Asked.calls h prog)
 
 /-- A completion need only match the next unread packet when all
 previous known answers already agree. -/
