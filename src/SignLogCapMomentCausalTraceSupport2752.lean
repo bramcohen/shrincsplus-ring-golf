@@ -69,9 +69,34 @@ theorem CausalOrdinalTrace.next_unread_outside
   rw [stable] at missing
   cases missing
 
+theorem CausalOrdinalTrace.fresh_site_of_stable
+    {D : Finset Query} {S : Finset D} {α I : Type}
+    {prog : OracleComp HashSpec α} {site : KnownAnswers → Query → Option I}
+    {z : Unread S → BitVec 256} {initial reached : KnownAnswers}
+    {xs : List (Unread S × I)} {h : Hash}
+    (trace : CausalOrdinalTrace prog site z initial xs reached)
+    (seed : initial.Agrees h) (value : ∀ r : Unread S, h r.val.val = z r)
+    (q : Query) (idx : I) (next : nextUnread reached prog = some q)
+    (tag : site reached q = some idx)
+    (stable : ∀ p ∈ xs, site reached p.1.val.val = some p.2)
+    (unique : ∀ r s, site reached r = some idx → site reached s = some idx → r = s) :
+    idx ∉ xs.map Prod.snd := by
+  intro seen
+  obtain ⟨p, hp, eq⟩ := List.mem_map.mp seen
+  have tagPast : site reached p.1.val.val = some idx := by
+    simpa only [eq] using stable p hp
+  have same : q = p.1.val.val := unique q p.1.val.val tag tagPast
+  have info := trace.requestPrefix seed value
+  have earlier : p.1 ∈ xs.map Prod.fst := List.mem_map.mpr ⟨p, hp, rfl⟩
+  obtain ⟨a, known⟩ := info.2.2.2 p.1 earlier
+  have missing : reached q = none := nextUnread_missing reached h prog q info.2.1 next
+  rw [same, known] at missing
+  cases missing
+
 #print axioms nextUnread_mem_calls
 #print axioms nextUnread_missing
 #print axioms CausalOrdinalTrace.initial_known
 #print axioms CausalOrdinalTrace.next_unread_outside
+#print axioms CausalOrdinalTrace.fresh_site_of_stable
 end
 end Alias29.U2752.LogCap.Price
