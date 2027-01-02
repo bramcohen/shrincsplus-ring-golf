@@ -1,6 +1,7 @@
 import ReaderInstalledWalkGates2752
 import ReaderLiveFees2752
 import ReaderResidual2752
+import Uniform2752ReaderMiddleSide
 
 /-! # Concrete 8-kind R6 classifier, budget, and `fibre_hits`/`union_hits` family bounds
 (`R.13.5.2`, `R.13.6.1–2`)
@@ -28,6 +29,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Windows (floorQ)
 open CappedWriter (Trial size programs)
 open Channel Channel.Live
+open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Finset
@@ -39,6 +41,18 @@ set_option maxRecDepth 24000
 set_option exponentiation.threshold 10000
 
 namespace LiveFees
+open Uniform2754.Compiler.Tape.ReaderService.Account (hiddenRequest)
+
+private def deepInputKind (location : Loc) : LiveKind :=
+  if location.2.1.val = 45 ∧ location.2.2.2.val = 35 then .low
+  else if location.2.1.val = 45 ∧ location.2.2.2.val = 34 then .guard
+  else .deep
+
+private def upperInputKind (q : Query) : LiveKind :=
+  match _root_.Alias29.U2752.PacketClassifier.classifyQuery q with
+  | .wotsChain _ _ _ _ step => if step = 0 then .upperS else .upperI
+  | _ => .upperI
+
 variable {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
     (B : Draw Ω Empty V (Q - 6) D)
     (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω})
@@ -62,6 +76,72 @@ def r6Row (ω : {ω : Ω // B.usable ω}) (i : ℕ) : Fin 14 :=
   match r6Kind B GD ω i with
   | some k => k.row
   | none => 0
+
+/-- Select a priced opportunity from the current request and availability tests. -/
+def opportunityKind (ω : {ω : Ω // B.usable ω}) (i : ℕ) : Option LiveKind :=
+  if hi : i < Q - 6 then
+    match states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ with
+    | some ((.ask q _, es), _) =>
+      if q = starQuery then some .suffix
+      else if frame q = none ∧ cached q es = none then
+        if Form q then some .seed
+        else
+          match deepAt (GD.Δ ω) q with
+          | some cell => (miss (GD.Δ ω) es cell).map fun input => deepInputKind input.1
+          | none =>
+            match (GD.Q ω).decode q with
+            | some r => ((GD.Q ω).request (GD.zavail ω) es r).map fun _ => .deep
+            | none =>
+              match (GD.M ω).decode q with
+              | some r => (hiddenRequest (GD.M ω) (GD.hid ω) es r).map fun _ => .middle
+              | none =>
+                if q ∈ (GD.U ω).cells then ((GD.U ω).request es q).map fun _ => upperInputKind q
+                else none
+      else none
+    | _ => none
+  else none
+
+theorem opportunity_eligible_ask (ω : {ω : Ω // B.usable ω}) (i : ℕ) (k : LiveKind)
+    (hit : opportunityKind B GD ω i = some k) :
+    ∃ q es, Ask (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i q es ∧
+      frame q = none ∧ (q = starQuery ∨ cached q es = none) := by
+  by_cases hi : i < Q - 6
+  · unfold opportunityKind at hit
+    rw [dif_pos hi] at hit
+    rw [show states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6) ⟨i, hi⟩ =
+      some (Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i) from rfl] at hit
+    generalize run : Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i = z at hit
+    obtain ⟨⟨action, es⟩, rel⟩ := z
+    cases action with
+    | done _ => simp at hit
+    | sign _ _ => simp at hit
+    | ask q next =>
+        simp only at hit
+        by_cases star : q = starQuery
+        · have plain : frame q = none := by
+            subst q
+            apply Alias29.Shortage.Replay.plain
+            rw [qLow_eq, Nat.mod_mod_of_dvd _ (by norm_num : 256 ∣ 65536)]
+            have byte := padQ_low
+            omega
+          exact ⟨q, es, ⟨next, rel, run⟩, plain, .inl star⟩
+        · rw [if_neg star] at hit
+          by_cases eligible : frame q = none ∧ cached q es = none
+          · exact ⟨q, es, ⟨next, rel, run⟩, eligible.1, .inr eligible.2⟩
+          · rw [if_neg eligible] at hit
+            contradiction
+  · simp [opportunityKind, hi] at hit
+
+def opportunityRow (ω : {ω : Ω // B.usable ω}) (i : ℕ) : Fin 14 :=
+  ((opportunityKind B GD ω i).map LiveKind.row).getD 0
+
+theorem opportunity_budget (ω : {ω : Ω // B.usable ω}) :
+    let kind := opportunityKind B GD ω
+    floorQ * liveJ kind (Q - 6) + liveH0 kind (Q - 6) + readerGamma' * liveZ kind (Q - 6) +
+      liveHu kind (Q - 6) + floorQ * liveStar kind (Q - 6) ≤ rowFee (opportunityRow B GD ω) (Q - 6) := by
+  refine budget_of_kinds (opportunityKind B GD ω) (opportunityRow B GD ω) (Q - 6) ?_
+  intro i _ k hk
+  simp [opportunityRow, hk]
 
 /-- Every classified step takes `k.row`. Unconditional (0 open premises). -/
 theorem r6_kind_row (ω : {ω : Ω // B.usable ω}) (i : ℕ) (_hi : i < Q - 6) (k : LiveKind)
@@ -353,6 +433,8 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
       (fun x => hit l x.1 x.2.1 x.2.2) (rate l) (hr0 l) (indep l) (count l)
 
 #print axioms r6_kind_row
+#print axioms opportunity_eligible_ask
+#print axioms opportunity_budget
 #print axioms not_form_starQuery
 #print axioms not_first_of_star
 #print axioms installed_hJ
