@@ -6,8 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -15,20 +13,13 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
-set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FourPool
-
-
-
-
 
 open Bands.Cohorts.ChainRim
 set_option Elab.async false
@@ -51,8 +42,6 @@ theorem rearEach5 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 5) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach5
-#print axioms rearEach5
 
 theorem frontEach6 : ∀ d : Fin 4, d∈masked 6 → frontOK d (masked 6) := by
   rw [show masked 6 = {1,2} by decide +kernel]
@@ -71,8 +60,6 @@ theorem rearEach6 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 6) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach6
-#print axioms rearEach6
 
 theorem frontEach7 : ∀ d : Fin 4, d∈masked 7 → frontOK d (masked 7) := by
   rw [show masked 7 = {0,1,2} by decide +kernel]
@@ -91,8 +78,6 @@ theorem rearEach7 : ∀ l : Fin 2, ∀ a : Fin 3, rearOK (lateClass (masked 7) l
   apply longEq
   simp [longPack,BatchMenu.DueWords.back,Wide.History2754.firstLoss,PhysicalSum.ChainRim.PackedRow.MenuDP.menuSlots] <;>
     decide +kernel
-#print axioms frontEach7
-#print axioms rearEach7
 
 end WideFinal
 end

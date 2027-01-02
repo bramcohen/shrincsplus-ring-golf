@@ -13,7 +13,6 @@ def fitsColumn (q : Nat) (f : Population) (k : Nat) :=
             (List.range (min z 1+1)).all fun t =>
               decide (f k x y z a b t < 2^192)
 
-
 theorem smallAge0 : (List.range (s.q+1)).all
     (fitsColumn s.q (fun k x y z a b t => w0 k x y z a b t + d0 k)) = true := by
   decide +kernel
@@ -32,6 +31,5 @@ theorem smallAge4 : (List.range (s.q+1)).all
 theorem smallAge5 : (List.range (s.q+1)).all
     (fitsColumn s.q (fun k x y z a b t => w5 k x y z a b t + d5 k)) = true := by
   decide +kernel
-#print axioms smallAge5
 end WarmCore.Intake.Light.Stream.Stream64Q10
 

@@ -10,7 +10,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -32,7 +31,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
@@ -61,7 +59,6 @@ def price (q e t : ℕ) (i : Fin 3) (W : Counter) (P : Marked → ℕ) (p : ℕ)
     let v := prescribed grid u q e t (b.val-1)
     let z := countStage u q b (encodeYoung q v) W
     (z:ℚ)/((2^192 * deckUnit gridUnit i q b:ℕ):ℚ)
-
 
 def scaled (t : Fin 28) (e a : ℕ) (i : Fin 3) (W : Counter) (P : Marked → ℕ) (p : ℕ) :=
   Load.commonPrice i t * (Load.unitCap i * price (t.val+1) e a i W P p) * 10^6
@@ -109,7 +106,6 @@ theorem stage (ok : TaggedOK q i W P) (d : Fin 4) (b : Fin 11) (hb : b.val ≤ 7
   exact sum_le_sum fun y hy => sum_le_sum fun n _ =>
     lineCostLe _ _ _ _ _ _ _ _ _ hb ok.high (incomingSmall _ _ _ _ _ (le_trans ok.high (by decide)) hy)
 
-
 theorem ticketLe (ok : TaggedOK q i W P) (e a p : ℕ) :
     (∑ d,finalTicket grid gridUnit i q e a d p) ≤ price q e a i W P p := by
   have h : Billed (actualCharge q) q := fun _ _ _ _ _ => le_rfl
@@ -128,7 +124,6 @@ theorem ticketLe (ok : TaggedOK q i W P) (e a p : ℕ) :
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (ok.stage 0 _ (by dsimp;omega) _))
     (Nat.cast_nonneg _)
 
-#print axioms ticketLe
 def collectRow (q : ℕ) (Z : SmallLane.Panel) (off : Bool) (w : Window) (x : ℕ) :=
   let e := x%(q+1)
   let l := x/(q+1)
@@ -182,8 +177,6 @@ theorem readyInvoice {q : ℕ} {Z : SmallLane.Panel} {V : CountFee} (ok : SmallL
   simp [tagged,valid,Paired.Duty.start,Sound,Counts.size] at a ⊢
   omega
 
-#print axioms readyInvoice
-
 structure WidthBound (t : Fin 28) (H : Thresholds) (i : Fin 3) (W : Counter) (P : Marked → ℕ)
     (v : Fin 8 → ℕ) : Prop where
   valid : TaggedOK (t.val+1) i W P
@@ -211,12 +204,10 @@ theorem bill (t : Fin 28) (H : Thresholds)
     exact mul_le_mul_of_nonneg_left step (Load.capPos i)
   exact bv
 
-#print axioms bill
 end TaggedOK
 end Six
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 

@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,18 +14,12 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
 
 def chooseMax (n : ℕ) (d : Fin 4) (w : Window) (E L : ℕ)
     {m : ℕ} (pick : (Fin m → Bool) → Flags) (F : Flags → ℕ) :=
@@ -78,7 +71,6 @@ theorem pilotLanes :
     quietRows 17 0 pilotWindow 0 0 1 1 = 64 := by
   rw [←coldEq,←hotEq,←quietEq]
   decide +kernel
-#print axioms pilotLanes
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

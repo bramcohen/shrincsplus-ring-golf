@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,7 +28,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 def tagged (q : ℕ) (w : Window) : Prop :=
   valid w q ∧ w.tx ≤ 3 ∧ w.ty ≤ 3 ∧ w.tz ≤ 3 ∧
@@ -70,7 +68,6 @@ theorem tableBound {C u q : ℕ} {F : Paired.Duty.Numeric.Kernel} {T : Table}
     simp only [walk,tableStep]
     exact sum_le_sum fun _ _ => nextTagged _ _ _ _ _ _ _ _ _ _ _ hw (ih (by omega))
 
-#print axioms tableBound
 end Later
 end Reuse
 end

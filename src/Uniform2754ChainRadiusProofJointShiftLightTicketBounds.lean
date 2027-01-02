@@ -41,7 +41,6 @@ theorem subtotal_of_ticket_bounds (D : Books) (H : Thresholds) (t : Fin 28) (p :
       (by unfold Load.commonPrice Load.common; positivity)
     exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left (tickets ht i d) (Load.capPos i)
 
-#print axioms subtotal_of_ticket_bounds
 end Later
 end Reuse
 end

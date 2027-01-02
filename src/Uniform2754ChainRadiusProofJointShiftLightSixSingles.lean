@@ -58,7 +58,6 @@ theorem exactPrice (L k e l s : ℕ) (h : k+e+l ≤ L) (hL : L ≤ 4) (hs : s �
         unitCoeff 16 7 k (lanes e l) ∅ false {a} s) := by
   simp only [amount,atSiteEq _ _ _ _ _ _ _ h hL hs,mul_sum]
 
-#print axioms exactPrice
 end Singles
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric

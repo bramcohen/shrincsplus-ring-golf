@@ -12,7 +12,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -35,14 +34,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 namespace FiveCandidate
 def counters5 : Fin 3 → Counter := ![FiveRec16.fees,FiveRec32.fees,FiveRec64.fees]
@@ -65,8 +59,6 @@ theorem paidFive : measured 4 ≤ 976935797/10^9 := by
   refine (joinedBound 4).trans ((paidJoinedFive).trans ?_)
   decide +kernel
 
-#print axioms paidJoinedFive
-#print axioms paidFive
 end FiveCandidate
 end Later
 end Reuse

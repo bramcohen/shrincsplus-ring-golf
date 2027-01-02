@@ -73,7 +73,6 @@ theorem source7 : ready grid settings7 6 := by
   · exact rowsU64Q7 j
 theorem flight7 : measured 6 ≤ ∑ p ∈ Finset.range 8, flightStage grid settings7 6 p :=
   flightUpper grid validated _ _ accepts7 source7
-#print axioms flight7
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

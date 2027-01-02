@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,10 +28,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 namespace Six
-
-
 
 /-- These two transitions have identical columns at all three widths. -/
 theorem share (q : ℕ) (F G : CountFee) (u b : ℕ)
@@ -40,7 +36,6 @@ theorem share (q : ℕ) (F G : CountFee) (u b : ℕ)
     (ok : TaggedCount 16 b q F G) : TaggedCount u b q F G := by
   rcases hu with rfl|rfl|rfl <;> rcases hb with rfl|rfl <;> exact ok
 
-#print axioms share
 end Six
 end Later
 end Reuse

@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -28,7 +27,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 abbrev Counter := ℕ → CountFee
 def convert (W : Counter) : Table := fun m => countState (W m)
@@ -76,9 +74,6 @@ theorem countStageLe (i : Fin 3) (b : Fin 11) (hb : b.val ≤ 7) (W : Counter) (
   exact sum_le_sum fun y hy => sum_le_sum fun n _ =>
     lineCostLe _ _ _ _ _ _ _ _ _ hb (by decide) (incomingSmall _ _ _ _ _ (by decide) hy)
 
-#print axioms countStageLe
-#print axioms countRootLe
-#print axioms useCounter
 end Later
 end Reuse
 end

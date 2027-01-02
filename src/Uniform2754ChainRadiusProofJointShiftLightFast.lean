@@ -8,7 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -73,7 +72,6 @@ theorem fastThreeLe (i : Fin 3) (d : Fin 4) (h j : Bool) (w : Window) :
   rw [sumTo_eq]
   exact sum_le_sum fun x _ => oneTermLe i d w x
 
-#print axioms fastThreeLe
 end Later
 end Reuse
 end

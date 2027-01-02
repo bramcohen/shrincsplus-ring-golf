@@ -13,7 +13,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -36,14 +35,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 theorem fourMenus : SmallMenus 4 liveLimit pendingLimit := by
   refine ⟨by decide,by decide,fun d b m r h => frontFour r d b m h,?_,?_⟩
@@ -72,8 +66,6 @@ theorem paidFour : measured 3 ≤ 218504281/10^9 := by
   refine (joinedBound 3).trans (paidJoinedFour.trans ?_)
   decide +kernel
 
-#print axioms paidJoinedFour
-#print axioms paidFour
 end Later
 end Reuse
 end

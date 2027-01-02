@@ -9,7 +9,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -33,7 +32,6 @@ open Paired.RapidRank
 namespace Later
 
 open WideFinal
-
 
 def ceilingTerm (i : Fin 3) (d : Fin 4) (w : Window) (x : ℕ) :=
   let E := x%4
@@ -68,8 +66,6 @@ theorem ceilingProbe :
     let x := ceilingThree 0 0 false false ⟨0,0,0,0,0,0,0⟩
     0 < x ∧ x * 10^14 ≤ rowUnit gridUnit 3 := by decide +kernel
 
-#print axioms applyCeiling
-#print axioms ceilingProbe
 end Later
 end Reuse
 end

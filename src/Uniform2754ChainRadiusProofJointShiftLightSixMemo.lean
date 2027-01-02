@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -30,10 +29,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 namespace Six
-
-
 
 namespace Memo
 
@@ -78,7 +74,6 @@ theorem checked {u b q word : ℕ} {F G : CountFee} (p : Prices u b q F word)
   intro k x y z hk ty tz i hy hz
   exact (spendLe p i _).trans (ok k x y z hk ty tz i hy hz)
 
-#print axioms checked
 end Memo
 end Six
 end Later

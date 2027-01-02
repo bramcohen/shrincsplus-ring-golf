@@ -8,8 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -17,7 +15,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -25,10 +22,7 @@ set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FiveTightPool
-
-
 
 def fiveGroup (D y a f g : ℕ) := sumTo (fun r => upperCell D y a r f g) 6
 
@@ -50,7 +44,6 @@ theorem fiveGroupLe (d : Fin 4) (b lim : ℕ) (m v : Mask) (D y a : ℕ)
     · simp [leftWeight, Region.left,show ¬12 < x by omega]
     · simp [rightWeight, Region.right,show ¬12 < D-x+a+r by omega]
   rfl
-
 
 theorem liveMenu5 (d : Fin 4) (b : ℕ) (m : Mask) (first : m ∈ Bands.first d) :
     MenuBound 5 0 b d m (fun g D j a => fiveGroup D j a m.card g) := by
@@ -102,7 +95,6 @@ theorem dueGroupLe5 (d : Fin 4) (lim b D : ℕ) (m v : Mask) (y a : ℕ)
     · simp [rightWeight, Region.right,show ¬12 < D-x+a+r by omega]
   rfl
 
-#print axioms dueGroupLe5
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

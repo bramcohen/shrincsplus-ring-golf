@@ -31,7 +31,6 @@ def first16 : Nat → Nat
 
 theorem firstOK16 : (List.range 7).all (fun k => decide (atSix setupU16Q6 k = first16 k)) = true := by
   decide +kernel
-#print axioms firstOK16
 
 def first32 : Nat → Nat
   | 0 => 1663231516747596281661910124215128685
@@ -45,7 +44,6 @@ def first32 : Nat → Nat
 
 theorem firstOK32 : (List.range 7).all (fun k => decide (atSix setupU32Q6 k = first32 k)) = true := by
   decide +kernel
-#print axioms firstOK32
 
 def first64 : Nat → Nat
   | 0 => 448236889827526575781780933554374311
@@ -59,5 +57,4 @@ def first64 : Nat → Nat
 
 theorem firstOK64 : (List.range 7).all (fun k => decide (atSix setupU64Q6 k = first64 k)) = true := by
   decide +kernel
-#print axioms firstOK64
 end WarmCore.Intake.Light.RadiusSmall

@@ -6,15 +6,12 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-set_option maxHeartbeats 2600000
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
@@ -29,14 +26,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -83,7 +75,6 @@ theorem fiveEntry : ReadyEnd 5 liveLimit pendingLimit fiveSeed := by
   dsimp only
   rw [if_neg (by omega)]
 
-#print axioms fiveEntry
 end FiveCandidate
 end Later
 end Reuse

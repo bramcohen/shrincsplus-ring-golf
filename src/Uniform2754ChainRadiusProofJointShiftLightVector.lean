@@ -9,7 +9,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -17,41 +16,26 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
 
-
-
-
-
-
-
 open _root_.AgeWords
-
 
 open Paired.RapidRank
 
@@ -126,7 +110,6 @@ theorem vectorRead (C u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ)
     (fun x => slicedBill C u b q w i j M n x h t)
     (fun x _ => billFits _ _ _ _ _ _ _ _ _ x _ _ (by omega) hm) _ (by omega)
 
-#print axioms vectorRead
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -145,41 +128,26 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
 
-
-
-
-
-
-
 open _root_.AgeWords
-
 
 open Paired.RapidRank
 
@@ -226,7 +194,6 @@ theorem vectorStageEq (C R : ℕ) (i : Fin 3) (q : ℕ) (d : Fin 4) (b : Fin 11)
   dsimp only
   refine sum_congr rfl fun y hy => sum_congr rfl fun n _ => ?_
   exact vectorCostEq _ _ _ _ _ _ _ _ _ _ hc hb hq (incomingSmall _ _ _ _ _ hq hy)
-#print axioms vectorStageEq
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

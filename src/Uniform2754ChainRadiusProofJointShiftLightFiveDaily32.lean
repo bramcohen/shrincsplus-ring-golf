@@ -8,7 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -31,18 +30,17 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
-
 namespace FiveRec32
+private abbrev P (d : ℕ) (p : Fin 6 → ℕ) (i : Fin 6) := PackedDays.part 4 1 fees d i ≤ (p i:ℚ)/10^15
 def parts6 : Fin 6 → ℕ := ![10, 95944419221020, 8917825955666, 65592625913, 134244536, 84789]
-theorem part6_0 : PackedDays.part 4 1 fees 6 0 ≤ (parts6 0:ℚ)/10^15 := by decide +kernel
-theorem part6_1 : PackedDays.part 4 1 fees 6 1 ≤ (parts6 1:ℚ)/10^15 := by decide +kernel
-theorem part6_2 : PackedDays.part 4 1 fees 6 2 ≤ (parts6 2:ℚ)/10^15 := by decide +kernel
-theorem part6_3 : PackedDays.part 4 1 fees 6 3 ≤ (parts6 3:ℚ)/10^15 := by decide +kernel
-theorem part6_4 : PackedDays.part 4 1 fees 6 4 ≤ (parts6 4:ℚ)/10^15 := by decide +kernel
-theorem part6_5 : PackedDays.part 4 1 fees 6 5 ≤ (parts6 5:ℚ)/10^15 := by decide +kernel
+theorem part6_0 : P 6 parts6 0 := by decide +kernel
+theorem part6_1 : P 6 parts6 1 := by decide +kernel
+theorem part6_2 : P 6 parts6 2 := by decide +kernel
+theorem part6_3 : P 6 parts6 3 := by decide +kernel
+theorem part6_4 : P 6 parts6 4 := by decide +kernel
+theorem part6_5 : P 6 parts6 5 := by decide +kernel
 theorem day6 : ticket 6 ≤ (ceilings 6:ℚ)/10^9 := by 
   refine PackedDays.combine 4 1 fees finalPiece 6 (by decide) (by decide) parts6 (ceilings 6) ?_ (by decide +kernel)
   intro k
@@ -67,7 +65,6 @@ theorem pay : ∀ p : Fin 8, SmallOK.scaled 4 1 fees finalPiece p.val ≤ (ceili
   · exact day5
   · exact day6
   · exact day7
-#print axioms pay
 end FiveRec32
 end Later
 end Reuse

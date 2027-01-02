@@ -7,8 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -16,7 +14,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -24,9 +21,7 @@ set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
-
 
 def headCheck (q : ℕ) (d : Fin 4) (count extra : ℕ) (big far : Bool) :=
   let z := Ordinary2754.cap q
@@ -35,7 +30,6 @@ def headCheck (q : ℕ) (d : Fin 4) (count extra : ℕ) (big far : Bool) :=
     else Ordinary2754.Second.need q z (28+d.val+1) 512-h
   let s := program q d
   reaches (stamps s.first (stampOp q big d far)) s.depth 254 k (if far then 1 else 2)
-
 
 theorem headAdd {P Q : Tickets} (p : emptyBelow 2 P) (q : emptyBelow 1 Q)
     (a : ℕ → MenuDP.Ticket) :
@@ -93,8 +87,6 @@ theorem checkedFront (r q : ℕ) (d : Fin 4) (b : ℕ) (m : Mask) (hr : r ≤ q-
     have tm := mem_range.mp ht
     exact (earlyGrouped q d (q-b) (r+t) big (ok (r+t) (by omega) big) m _ low _ _).le
 
-#print axioms earlyDirect
-#print axioms earlyGrouped
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

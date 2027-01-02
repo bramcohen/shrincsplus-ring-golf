@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,8 +28,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
-
 
 theorem youngTagged (q : ℕ) (y : Marked) (hy : y ∈ (allMarked q).image young) :
     tagged q (Paired.Duty.start y) := by
@@ -71,8 +68,6 @@ theorem viaRootLe {cap : Charge} {i : Fin 3} {q : ℕ} {d : Fin 4} {T : Table}
   conv_lhs => rw [walk]
   exact sum_le_sum fun _ _ => nextTagged _ _ _ _ _ _ _ _ _ _ _ hw (tableBound ok 6 le_rfl)
 
-#print axioms viaRootLe
-#print axioms viaTableLe
 end Later
 end Reuse
 end

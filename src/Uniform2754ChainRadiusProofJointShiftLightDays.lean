@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -28,8 +27,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
-
 
 def daily (i : Fin 3) (W : Counter) (p : ℕ) : ℚ :=
   Load.commonPrice i 2 * (4 * (Load.unitCap i * priceThree i W p)) * 10^6
@@ -74,7 +71,6 @@ theorem allPaidThree (G : Fin 3 → Counter) (ok : ∀ i,verifiedCounter i (G i)
     exact sum_le_sum fun p hp => d i ⟨p,mem_range.mp hp⟩
   decide +kernel
 
-#print axioms allPaidThree
 end Later
 end Reuse
 end

@@ -8,7 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -30,7 +29,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open WideFinal
 
@@ -71,7 +69,6 @@ def taggedCap (k : ℕ) :=
   if k=0 then rowUnit gridUnit 3 / 10^15 else
   if k=1 then rowUnit gridUnit 3 / 10^14 else 0
 
-#print axioms restrictThree
 end Later
 end Reuse
 end

@@ -7,8 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -16,7 +14,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -24,10 +21,7 @@ set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
-
-
 
 def upperSolo (s A : ℕ) :=
   let p := 1-s
@@ -39,7 +33,6 @@ def upperSolo (s A : ℕ) :=
           (17^A * rates s (t-1) h +
            17^A * rates s t h)) 3
     else 0) (p+1)
-
 
 theorem upperSoloLe (d : Fin 4) (w : Window) :
     leanSolo d w ≤ upperSolo w.k w.x := by
@@ -55,8 +48,6 @@ theorem rowAgeBudget : ∀ s : Fin 2, ∀ A : Fin 4, s.val+A.val ≤ 3 →
     upperSolo s A * (if s.val=0 then 10^17 else 10^14) ≤ gridUnit := by
   decide +kernel
 
-#print axioms upperSoloLe
-#print axioms rowAgeBudget
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

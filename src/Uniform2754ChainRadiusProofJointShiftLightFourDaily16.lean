@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -30,9 +29,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace FourRec16
 def ceilings : Fin 8 → ℕ := ![482841, 3190755, 7592047, 16461242, 30052924, 62081180, 86269906, 0]
@@ -62,7 +59,6 @@ theorem pay : ∀ p : Fin 8, SmallOK.scaled 3 0 fees finalPiece p.val ≤ (ceili
   · exact day5
   · exact day6
   · exact day7
-#print axioms pay
 end FourRec16
 end Later
 end Reuse

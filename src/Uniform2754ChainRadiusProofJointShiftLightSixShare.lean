@@ -10,15 +10,12 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-set_option maxHeartbeats 2600000
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
@@ -33,9 +30,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace Six
 namespace Rec32
@@ -53,14 +48,12 @@ def fees : Counter
   | _ => fun _ _ => 0
 theorem valid0 : TaggedCount 32 6 6 (fees 0) (fees 1) := by
   exact share _ _ _ 32 6 (by decide) (by decide) Rec16.valid0
-#print axioms valid0
 end Rec32
 end Six
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -92,9 +85,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace Six
 namespace Rec64
@@ -112,14 +103,12 @@ def fees : Counter
   | _ => fun _ _ => 0
 theorem valid0 : TaggedCount 64 6 6 (fees 0) (fees 1) := by
   exact share _ _ _ 64 6 (by decide) (by decide) Rec16.valid0
-#print axioms valid0
 end Rec64
 end Six
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -151,9 +140,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace Six
 namespace Rec32
@@ -169,7 +156,6 @@ end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
 open Reentry.Partial Reentry.Partial.Flex Paired
@@ -200,9 +186,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
-
 
 namespace Six
 namespace Rec64

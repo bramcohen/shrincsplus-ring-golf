@@ -6,7 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -28,7 +27,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 def countRun (u b q : ℕ) (F : CountFee) (h : Bool) (w : Window) :=
   sumTo (lineCost u b q w h true (incomingWord u b q w) F) (q+1)
@@ -57,7 +55,6 @@ theorem countCheckedLe (u b q : ℕ) (F G : CountFee) (h : Bool) (w : Window)
   exact ok ⟨w.k,by omega⟩ ⟨w.x,by omega⟩ ⟨w.y,by omega⟩ ⟨w.z,by omega⟩ hw.1
     ⟨w.ty,by omega⟩ ⟨w.tz,by omega⟩ h hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
 
-#print axioms countCheckedLe
 end Later
 end Reuse
 end

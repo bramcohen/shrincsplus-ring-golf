@@ -11,7 +11,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -34,12 +33,10 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 open WideFinal
 namespace Six
-
 
 namespace Rec16
 theorem valid : ∀ m < 6, TaggedCount 16 (6-m) 6 (fees m) (fees (m+1)) := by
@@ -51,7 +48,6 @@ theorem valid : ∀ m < 6, TaggedCount 16 (6-m) 6 (fees m) (fees (m+1)) := by
   · exact valid3
   · exact valid4
   · exact valid5
-#print axioms valid
 end Rec16
 
 namespace Rec32
@@ -64,7 +60,6 @@ theorem valid : ∀ m < 6, TaggedCount 32 (6-m) 6 (fees m) (fees (m+1)) := by
   · exact valid3
   · exact valid4
   · exact valid5
-#print axioms valid
 end Rec32
 
 namespace Rec64
@@ -77,12 +72,10 @@ theorem valid : ∀ m < 6, TaggedCount 64 (6-m) 6 (fees m) (fees (m+1)) := by
   · exact valid3
   · exact valid4
   · exact valid5
-#print axioms valid
 end Rec64
 end Six
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 

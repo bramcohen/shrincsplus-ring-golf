@@ -11,7 +11,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -35,7 +34,6 @@ open Paired.RapidRank
 namespace Later
 
 open WideFinal
-
 
 theorem topMaskBound (u k e l : ℕ) (d : Fin 4) (h : k+e+l≤1) :
     WideFinal.weight 5 u k (fun b => if b then l else e) 3 (3-(k+e+l)) (e+l) (k+e+l)
@@ -62,7 +60,6 @@ theorem topMaskBound (u k e l : ℕ) (d : Fin 4) (h : k+e+l≤1) :
     omega
   exact Nat.zero_le _
 
-#print axioms topMaskBound
 end Later
 end Reuse
 end

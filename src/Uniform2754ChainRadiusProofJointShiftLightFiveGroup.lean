@@ -11,8 +11,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -20,7 +18,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -28,11 +25,7 @@ set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.FiveTightPool
-
-
-
 
 theorem allFlatLive5 (g D j a : ℕ) (hg : g≤4) (low : 2≤D) (high : D≤5)
     (cap : D+a≤5) (hj : j≤5) :
@@ -82,8 +75,6 @@ theorem dueFlat5 (d : Fin 4) (b : ℕ) (m : Mask) (hm : d ∈ m) (hb : b≤3)
   rw [← allFlatPend5 _ _ _ _ hg low (by omega) cap hj, ← fastPendEq5 v.card D j a cap]
   exact dueGroupLe5 d lim b D m v j a (F d m hm) (G v lim a (by omega) (by omega)) cap low budget hb
 
-#print axioms liveFlat5
-#print axioms dueFlat5
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

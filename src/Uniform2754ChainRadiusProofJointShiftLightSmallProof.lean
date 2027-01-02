@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,7 +28,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
@@ -109,7 +107,6 @@ theorem ticketLe (ok : SmallOK q i W P) (d : Fin 4) (p : ℕ) :
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (ok.stage d _ (by dsimp;omega) _))
     (Nat.cast_nonneg _)
 
-#print axioms ticketLe
 end SmallOK
 end Later
 end Reuse

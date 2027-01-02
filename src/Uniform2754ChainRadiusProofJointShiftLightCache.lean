@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,8 +28,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
-
 
 def lineBill (u b q k : ℕ) (i j : Bool) (M : ℕ → ℕ) (n s : ℕ) (h : Bool) :=
   sumTo (fun e => M (lane q n e) * cachedLine u b k e (n-e) i j s h) (n+1)
@@ -80,7 +77,6 @@ theorem lineCostLe (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ)
     with_reducible exact Nat.add_le_add (z true) (z false)
   exact le_rfl
 
-#print axioms lineCostLe
 end Later
 end Reuse
 end

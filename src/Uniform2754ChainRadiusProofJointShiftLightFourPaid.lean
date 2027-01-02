@@ -8,15 +8,12 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
-set_option maxHeartbeats 2600000
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
@@ -31,14 +28,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
-
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
-
 open WideFinal
-
 
 set_option Elab.async false
 set_option maxHeartbeats 20000000
@@ -97,8 +89,6 @@ theorem readyInvoice {q : ℕ} {X Y : MenuRate} {V : CountFee} (ok : SmallMenus 
   have a := (memUniverse s q).mp hs
   simp [tagged,valid,Paired.Duty.start,Sound,Counts.size] at a ⊢
   omega
-
-#print axioms readyInvoice
 
 def pendingLimit (_ s : ℕ) := if s=0 then 0 else gridUnit * 5 / 10^16
 
@@ -167,10 +157,6 @@ theorem fewLe (off : Bool) (w : Window) :
     rw [if_neg (by omega)])]
   simp [fewPrice,add_assoc]
 
-#print axioms fewLe
-
-
-
 def endCell (k : ℕ) (off : Bool) :=
   ∀ x y z : Fin 5, ∀ ty tz : Fin 4,
     k+x.val+y.val+z.val ≤ 4 → (y.val=0 → ty.val=0) → (z.val=0 → tz.val=0) →
@@ -206,7 +192,6 @@ theorem fourEntry : ReadyEnd 4 liveLimit pendingLimit fourSeed := by
   dsimp only
   rw [if_neg (by omega)]
 
-#print axioms fourEntry
 end Later
 end Reuse
 end

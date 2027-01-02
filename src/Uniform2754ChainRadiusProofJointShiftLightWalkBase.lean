@@ -9,7 +9,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -31,7 +30,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
@@ -93,7 +91,6 @@ theorem ticketLe (ok : WalkOK q i T P) (e a p : ℕ) :
   exact div_le_div_of_nonneg_right (Nat.cast_le.mpr (viaTableLe ok.table _ _))
     (Nat.cast_nonneg _)
 
-#print axioms ticketLe
 end WalkOK
 
 /-- Every load-six counter table gives a window table: the existing result is a corollary. -/
@@ -127,7 +124,6 @@ theorem walkBill (t : Fin 28) (H : Thresholds)
     exact mul_le_mul_of_nonneg_left step (Load.capPos i)
   exact bv
 
-#print axioms walkBill
 end Later
 end Reuse
 end

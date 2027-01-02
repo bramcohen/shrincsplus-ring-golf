@@ -107,7 +107,6 @@ theorem source5 : ready grid settings5 4 := by
   · exact rowsU64Q5 j
 theorem flight5 : measured 4 ≤ ∑ p ∈ Finset.range 8, flightStage grid settings5 4 p :=
   flightUpper grid validated _ _ accepts5 source5
-#print axioms flight5
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -30,9 +29,7 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 namespace Six
-
 
 def upperTotal (u b k e l : ℕ) (i j : Bool) (s : ℕ) (h : Bool) :=
   let f := quickUpper u b k e l s i j h
@@ -95,7 +92,6 @@ theorem directLineCostLe (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → �
     with_reducible exact Nat.add_le_add (z true) (z false)
   exact le_rfl
 
-
 /-- Each entry is independent of the window's incoming polynomial. -/
 def rate (u b k n e : ℕ) (i j : Bool) (s : ℕ) (h : Bool) :=
   if n ≤ 5 then cachedLine u b k e (n-e) i j s h
@@ -130,7 +126,6 @@ theorem lineCostLe (u b q : ℕ) (w : Window) (i j : Bool) (M : ℕ → ℕ)
     vectorCost 5 u b q w i j M (countState F) n ≤ lineCost u b q w i j M F n :=
   (directLineCostLe u b q w i j M F n hb hq hm).trans_eq (reorder ..)
 
-#print axioms reorder
 def countRun (u b q : ℕ) (F : CountFee) (h : Bool) (w : Window) :=
   sumTo (lineCost u b q w h true (incomingWord u b q w) F) (q+1)
 
@@ -158,7 +153,6 @@ theorem taggedCountLe (u b q : ℕ) (F G : CountFee) (h : Bool) (w : Window)
   exact ok ⟨w.k,by omega⟩ ⟨w.x,by omega⟩ ⟨w.y,by omega⟩ ⟨w.z,by omega⟩ hw.1
     ⟨w.ty,by omega⟩ ⟨w.tz,by omega⟩ h hw.2.2.2.2.2.1 hw.2.2.2.2.2.2
 
-#print axioms taggedCountLe
 end Six
 end Later
 end Reuse

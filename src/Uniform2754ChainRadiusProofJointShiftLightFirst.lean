@@ -8,7 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -31,12 +30,9 @@ open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
 
-
 theorem applyFastThree (D : Books) (H : Thresholds) (p : ℕ) :
     subtotal D H 2 p ≤ charged fastThree D H 2 p :=
   chargedLe D H 2 p fastThreeLe
-
-#print axioms applyFastThree
 
 end Later
 end Reuse

@@ -47,7 +47,6 @@ theorem liveEq (k e l s : ℕ) (hq : k+e+l≤6) (hs : s ≤ k+e+l) :
     blankEq _ _ _ _ hq hs,← Finset.add_sum_erase _ _ (mem_univ (∅ : Mask))]
   omega
 
-#print axioms liveEq
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Paired.Duty.Numeric
 

@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,49 +14,30 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
 
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 set_option maxHeartbeats 2600000
 
-
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
-
 
 namespace Reuse
 open Forward
 local notation "Evt" => Fin 11 → Marked → ℚ
 local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 
-
-
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 
-
 open Paired.Duty.Numeric
-
-
-
-
-
-
 
 open _root_.AgeWords
 
-
 open Paired.RapidRank
 
-
 namespace Later
-
-
-
 
 theorem noDueSmall (R : ℕ) (i : Fin 3) (d : Fin 4) (inc fst : Bool)
     (present : inc=true ∨ fst=true) (w : Window) (E L : ℕ) (hi : w.k+E+L≤3) :
@@ -97,7 +77,6 @@ theorem subtotalZero (D : Books) (H : Thresholds) : subtotal D H 2 0 = 0 := by
       finalTicket D gridUnit i 3 (H i 2).1 (H i 2).2 d 0)) * 10^6) = 0
   simp [noTicketSmall]
 
-#print axioms subtotalZero
 end Later
 end Reuse
 end

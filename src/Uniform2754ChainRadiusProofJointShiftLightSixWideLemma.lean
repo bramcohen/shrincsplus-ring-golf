@@ -118,11 +118,6 @@ theorem wide_entry_le_16_6 : ∀ e : Fin 7, ∀ i j h : Bool, ∀ s : Fin 7,
     upperTotal 16 6 0 e.val (6 - e.val) i j s.val h ≤ wideBound 4 e.val i j h s.val := by
   decide +kernel
 
-#print axioms wide_entry_le_16_6
-#print axioms up50_ge
-#print axioms prodUp_ge
-#print axioms sumUp_ge
-
 end Six
 end Later
 end Reuse

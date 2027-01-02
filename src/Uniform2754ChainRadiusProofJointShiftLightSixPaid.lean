@@ -7,8 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -16,23 +14,17 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
-set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.SixPool
-
-
 
 namespace SmallLane
 set_option Elab.async false
 set_option maxHeartbeats 32000000
-
 
 def budget : ℕ → ℕ → ℕ → Bool → ℕ
   | 0,0,0,false => 1023732656529 <<< 254
@@ -98,7 +90,6 @@ theorem zero : ∀ r c s, ceiling6 r 0 c s = 0 := by
   intro r c s
   unfold ceiling6
   split <;> first | rfl | omega
-#print axioms zero
 end SmallLane
 end WideFinal
 end

@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -15,15 +14,10 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
-
 
 set_option maxHeartbeats 4500000
 
@@ -58,7 +52,6 @@ theorem envelopeBound (C R : ℕ) (i : Fin 3) (n : ℕ) (d : Fin 4) (inc fst : B
   have hh : f ∈ surfaceFlags n d w E L := mem_filter.mpr ⟨mem_univ _, (mem_filter.mp hf).2⟩
   exact sum_le_sum fun s _ => ownerLanes _ (upperProfile n d w E L) _ _ _ _ hh
 
-#print axioms envelopeBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

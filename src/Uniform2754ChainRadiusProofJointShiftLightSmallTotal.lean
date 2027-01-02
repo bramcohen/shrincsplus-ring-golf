@@ -7,7 +7,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -29,7 +28,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
@@ -64,13 +62,11 @@ theorem bill (t : Fin 28) (H : Thresholds) (eq : ∀ i, H i t = (1,1))
   exact sum_le_sum fun d _ => mul_le_mul_of_nonneg_left
     ((ok i).valid.ticketLe d p) (Load.capPos i)
 
-#print axioms bill
 end SmallOK
 end Later
 end Reuse
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
-
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
@@ -95,7 +91,6 @@ open PhysicalSum.ChainRim.PackedRow.MenuDP
 set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
-open Wide.History2754.Draws
 open Wide.History2754.Draws
 
 open Paired.Duty.Numeric
@@ -159,7 +154,6 @@ theorem allMaskBound (u k e l s q b X Y : ℕ) (I : Finset Mask) (L : Mask → M
     exact sum_le_sum_of_subset sub
   exact sum_le_sum_of_subset (subset_univ _)
 
-#print axioms allMaskBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

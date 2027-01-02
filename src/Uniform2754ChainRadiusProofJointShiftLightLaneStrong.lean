@@ -6,8 +6,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
-set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
@@ -15,7 +13,6 @@ open PhysicalSum.ChainRim.Duty.LatePair.Joint
 set_option exponentiation.threshold 1500000
 open PhysicalSum.ChainRim
 namespace WideFinal
-set_option maxHeartbeats 4500000
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
 open PhysicalSum.ChainRim.PackedRow.MenuDP
@@ -23,9 +20,7 @@ set_option maxHeartbeats 7500000
 set_option maxRecDepth 44000
 open PhysicalSum.ChainRim.PackedRow.MenuDP.Shift
 open Wide.History2754.Draws
-open Wide.History2754.Draws
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
-
 
 open Polynomial _root_.Uniform2754.Small.Packed
 
@@ -85,8 +80,6 @@ theorem laneHigh (L : List LatePair.Joint.Group) (age m D : ℕ) (ha : age ≤ 1
   rw [h,coeff_add]
   exact Nat.le_add_right _ _
 
-#print axioms laneHigh
-
 theorem coldLaneStrong (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (x y : ℕ) :
     coldLane q d w x y ≤ highLane (q-w.k-w.x) x y := by
   unfold coldLane chooseMax
@@ -145,7 +138,6 @@ theorem hotLaneStrong (q : ℕ) (hq : q ≤ 28) (d : Fin 4) (w : Window) (x y : 
       exact (show ∀ z ∈ hotCodes,z.1≤8 ∧ z.2.2.1≤8 ∧ z.2.2.2=1 by decide) z hz
   exact Nat.zero_le _
 
-#print axioms hotLaneStrong
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius

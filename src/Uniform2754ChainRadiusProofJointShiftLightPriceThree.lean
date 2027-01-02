@@ -9,7 +9,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
@@ -31,9 +30,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
-
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid)
 
@@ -77,9 +73,6 @@ theorem paidJoinedThree : joined 2 ≤ fiveReference 2 + 350957695/10^9 := by
   rw [e]
   exact mul_le_mul_of_nonneg_left (priceThreeLe i _ (allCounters i) d p) (Load.capPos i)
 
-
-#print axioms paidThree
-#print axioms paidJoinedThree
 end Later
 end Reuse
 end

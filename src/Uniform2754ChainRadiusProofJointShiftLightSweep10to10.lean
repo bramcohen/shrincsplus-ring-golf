@@ -59,6 +59,5 @@ theorem row64Q10A4 : HasLight Stream64Q10.s 4 :=
 theorem row64Q10A5 : HasLight Stream64Q10.s 5 :=
   fromSmall Stream64Q10.h5 (fun k => List.all_eq_true.mp Stream64Q10.smallAge5
     k.val (List.mem_range.mpr k.isLt))
-#print axioms row64Q10A5
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius.Reuse
 

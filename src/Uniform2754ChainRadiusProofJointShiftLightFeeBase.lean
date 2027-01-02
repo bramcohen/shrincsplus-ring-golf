@@ -8,14 +8,12 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
 open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
@@ -56,7 +54,6 @@ theorem contracted_le_contractedF {R n C : ℕ} {i : Fin 3} {F : Fin 4 → Windo
   exact sum_le_sum fun s hs => sum_le_sum fun m hm =>
     gateLe fun hne => hF d inc fst w E L s m hs hm hne
 
-#print axioms contracted_le_contractedF
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
@@ -89,7 +86,6 @@ open Paired.Duty.Numeric
 open _root_.AgeWords
 open Paired.RapidRank
 namespace Later
-
 
 open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
@@ -131,7 +127,6 @@ theorem WalkOK.ofFees {q : ℕ} {i : Fin 3} {T : Table} {P : Marked → ℕ}
     WalkOK q i T P :=
   ⟨low, fun a w hw => (merged_le_baseTable hF a w).trans (h0 a w hw), now, step⟩
 
-#print axioms WalkOK.ofFees
 end Later
 end Reuse
 end

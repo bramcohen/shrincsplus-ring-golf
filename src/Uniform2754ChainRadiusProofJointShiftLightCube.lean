@@ -8,7 +8,6 @@ open Reentry.Partial.Flex.Wide Wide.History2754 Wide.History2754.Witness
 open Wide.History2754.Witness.Discount Paired.History2754Arrival
 open scoped Classical
 noncomputable section
-set_option maxHeartbeats 950000
 set_option maxRecDepth 32000
 
 open PhysicalSum.ChainRim.PackedRow
@@ -16,20 +15,12 @@ open PhysicalSum.ChainRim.Duty
 open PhysicalSum.ChainRim.Duty.LatePair
 open PhysicalSum.ChainRim.Duty.LatePair.Joint
 
-
 set_option exponentiation.threshold 1500000
-
-
-
 
 open PhysicalSum.ChainRim
 namespace WideFinal
 
-
 set_option maxHeartbeats 4500000
-
-
-
 
 open Bands.Cohorts.ChainRim.Narrow.Carry (finalCeiling lastLayer)
 open Bands.Cohorts.ChainRim.Adjusted.Tight
@@ -94,7 +85,6 @@ theorem cubeContractBound (R n : ℕ) (d : Fin 4) (w : Window) (s : ℕ) (m : Ma
       (Nat.mul_le_mul_left _ (cubeFeesBound _ _ _ _ _ _ _ _ _ _ _ _ _))
       (Nat.mul_le_mul_left _ (cubeFeesBound _ _ _ _ _ _ _ _ _ _ _ _ _)))
 
-#print axioms cubeContractBound
 end WideFinal
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
