@@ -5,7 +5,7 @@ Use the same installed template and draw in the tagged grid and
 the classifier, namely the plan of `SignedRow.compiled rows Q`
 and its expansion with the actual back table. For a tagged live
 carrier u, put z = `(P.link (Q - 6)).symm u`. Its first component
-is the member used by `gridPaidCopy) and by the expanded draw.
+is the member used by `gridPaidCopy` and by the expanded draw.
 Its last component is `gridSuffix`, since the inverse of link
 reads those two components from `P.flatten`.
 
