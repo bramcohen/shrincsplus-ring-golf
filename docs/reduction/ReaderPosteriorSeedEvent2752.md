@@ -3,63 +3,63 @@
 astra-w21, R.13.2.2. This note uses the existing posterior kernel, fixed
 installed execution, and the seed-refined tag proposed in ReaderRoomRoute2752.
 
-Write (S) for the existing finite type of decoded seed words. Fix a raw
-table (u), a seed (s) in (S), a dummy secret (k), a live spliced
-table (t), a posterior fiber (f), and reader coins (c). The refined
-tag has these coordinates. Its law is the product of the previous tag
-law with the uniform draw on (S). In the row map use the decoded
-coordinate (x.1) for that draw. The observation still consists of the
-same start table (r) and digest table (o).
+Write $S$ for the existing finite type of decoded seed words. Fix a raw
+table $u$, a seed $s$ in $S$, a dummy secret $k$, a live spliced table $t$,
+a posterior fiber $f$, and reader coins $c$. The refined tag has these
+coordinates. Its law is the product of the previous tag law with the
+uniform draw on $S$. In the row map use the decoded coordinate $x.1$ for
+that draw. The observation still consists of the same start table $r$
+and digest table $o$.
 
-For fixed salt table (sigma), write (h) for the ordinary table and
-(d) for the dummy message words. The summand is the posterior kernel at
-(u,h,(s,sigma,k,d,mathrm{some},f)), restricted by
+For fixed salt table $\sigma$, write $h$ for the ordinary table and $d$
+for the dummy message words. The summand is the posterior kernel at
+$(u,h,(s,\sigma,k,d,\mathrm{some}\,f))$, restricted by
 
-[
-  mathrm{spliceMsg}(phi_s(h),d)=t,qquad
-  operatorname{dec}_t(mathrm{msgWords}(h))=o.
-]
+$$
+  \mathrm{spliceMsg}(\phi_s(h),d)=t,\qquad
+  \operatorname{dec}_t(\mathrm{msgWords}(h))=o.
+$$
 
-Reindex ((d,h)) by ((d,phi_s(h))). This is the product of the
-identity and the existing fixed-seed permutation. The shift preserves
-message words. Splicing on the message coordinates preserves paid
-decisions and the decoder, so the condition on (t) allows the live
-weight and decoder for (t) to be used throughout this summand. For each
-message-word table (v), there is exactly one pair on the splicing fiber
-with pre-splice message words (v). Its dummy words are the message words
-from (t), and its shifted table agrees with (t) outside the message
-coordinates and with (v) there. Summing therefore gives exactly
+Reindex $(d,h)$ by $(d,\phi_s(h))$. This is the product of the identity
+and the existing fixed-seed permutation. The shift preserves message
+words. Splicing on the message coordinates preserves paid decisions and
+the decoder, so the condition on $t$ allows the live weight and decoder
+for $t$ to be used throughout this summand. For each message-word table
+$v$, there is exactly one pair on the splicing fiber with pre-splice
+message words $v$. Its dummy words are the message words from $t$, and its
+shifted table agrees with $t$ outside the message coordinates and with $v$
+there. Summing therefore gives exactly
 
-[
-  mathrm{auxiliaryWeight}cdot
-  mathrm{sfWeight}(operatorname{dec}_t,f)cdot
-  prod_{qinmathrm{Salt}	imesmathrm{Message}}
-       |{w:operatorname{dec}_t(w)=o(q)}|.
-]
+$$
+  \mathrm{auxiliaryWeight}\cdot
+  \mathrm{sfWeight}(\operatorname{dec}_t,f)\cdot
+  \prod_{q\in\mathrm{Salt}\times\mathrm{Message}}
+       |\{w:\operatorname{dec}_t(w)=o(q)\}|.
+$$
 
-Here (mathrm{auxiliaryWeight}=(|S|,|mathrm{SaltTable}|,
-|mathrm{SecretKey}|,|mathrm{DummyWords}|)^{-1}), as in the installed
-kernel. In the unrefined count a sum over (s) cancels (|S|^{-1}).
+Here $\mathrm{auxiliaryWeight}=(|S|\,|\mathrm{SaltTable}|\,
+|\mathrm{SecretKey}|\,|\mathrm{DummyWords}|)^{-1}$, as in the installed
+kernel. In the unrefined count a sum over $s$ cancels $|S|^{-1}$.
 The fixed-seed count keeps this factor. The proof evaluates the
 fixed-seed summand directly, so it also applies at observation values of
 zero mass.
 
-Summing over (sigma) with starts (r) gives
-(|{sigma:mathrm{starts}(sigma)=r}|/|mathrm{SaltTable}|=
-|mathrm{Starts}|^{-1}). The number of dummy words is the product
+Summing over $\sigma$ with starts $r$ gives
+$|\{\sigma:\mathrm{starts}(\sigma)=r\}|/|\mathrm{SaltTable}|=
+|\mathrm{Starts}|^{-1}$. The number of dummy words is the product
 of the word-alphabet sizes over the message coordinates. Dividing by
-(|mathrm{Tables},D|) then gives the fixed-seed output-event fraction
+$|\mathrm{Tables}\,D|$ then gives the fixed-seed output-event fraction
 
-[
-  |S|^{-1}|mathrm{SecretKey}|^{-1}|mathrm{Tables},D|^{-1}
-  |mathrm{Starts}|^{-1},mathrm{sfWeight}(operatorname{dec}_t,f),
-  prod_q rac{|{w:operatorname{dec}_t(w)=o(q)}|}{|mathrm{Word}|}.
-]
+$$
+  |S|^{-1}|\mathrm{SecretKey}|^{-1}|\mathrm{Tables}\,D|^{-1}
+  |\mathrm{Starts}|^{-1}\,\mathrm{sfWeight}(\operatorname{dec}_t,f)\,
+  \prod_q \frac{|\{w:\operatorname{dec}_t(w)=o(q)\}|}{|\mathrm{Word}|}.
+$$
 
 For the exact decoded-ticket count, extend the output-event predicate by
-(x.1=s). Its subtype over (h,x) is equivalent to the sigma type over
-the salt-start fiber and ((d,h)) satisfying the two displayed checks.
-The inverse uses the same (s,k,f) and restores the checked salt and
+$x.1=s$. Its subtype over $(h,x)$ is equivalent to the sigma type over
+the salt-start fiber and $(d,h)$ satisfying the two displayed checks.
+The inverse uses the same $(s,k,f)$ and restores the checked salt and
 table. Apply the existing decoded-kernel event-count theorem before
 reindexing the weighted sum. The raw and reader-coin tickets contribute
 their existing factors. These, together with the secret, ordinary-table,
