@@ -126,6 +126,26 @@ embedded answer slots as that site's shortage certificate. It also
 needs successful child evaluation and the initial root demand bound.
 These are separate from the deterministic cutoff equivalence above.
 
+## Root square from `Root.Good`
+
+The root is a separate first case of this induction. In
+`SignLogOrders2752.lean`, `Root.Good i` explicitly includes
+`offers i.val ≤ (x.draws (oldWidth i.val)).length`, and `draws m`
+is the packed discovery list at exactly `2*m` half-steps. Packing
+does not change length. Thus every initial demand
+`T ≤ offers i.val` is supplied by the root old square.
+
+For the installed `RootModel.rootFromRaw`, the two lists in this
+square are stopped prefixes of the successful child lists. The
+`good_no_twins` theorem supplies success and child lengths at least
+`oldWidth i.val`. Consequently `stopStep` is at least twice that old
+width, so each stopped prefix retains the first old-width entries.
+`Root.square` then identifies all old-square discoveries on these
+stopped lists with those on the underlying child lists. This is the
+precise root bridge needed before descending to the fixed-site
+shortage certificates. It uses only the bound on the initial demand;
+it does not assert that an arbitrary larger demand is supplied.
+
 ## Rank-to-residue bridge at one child
 
 The needed prefix agreement has a short local proof once the model
