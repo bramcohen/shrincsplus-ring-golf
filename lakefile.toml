@@ -4313,6 +4313,7 @@ globs = [
   "ReaderSignBlock2752",
   "ReaderSignal2752",
   "ReaderSupply2752",
+  "ReaderTagCensus2752",
   "ReaderUpperCells2752",
   "ReaderWalkFee2752",
   "Recover",
