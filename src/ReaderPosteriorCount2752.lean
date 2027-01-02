@@ -82,6 +82,19 @@ open _root_.Alias29.Digest (Answer)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
 
+/-- Use the normalized posterior product to build the finite decoder. -/
+def posteriorDecoder
+    {B S A K X : Type} [Fintype B] [Fintype S] [Fintype A] [Fintype K] [Fintype X]
+    [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X] {D : Finset Query}
+    (U : B → Tables D → S → Bool)
+    (dec : B → Tables D → S → BitVec 256 → Option Answer)
+    (words : B → Tables D → Salt × Message → BitVec 256) :
+    DecodedKernel (fun b h (x : S × A × K × X × Option FibTab) =>
+      posteriorProductWt (U b h) (dec b h) (words b h) x) :=
+  mkDecodedKernel _
+    (fun b h => posteriorProductWt_nonneg (U b h) (dec b h) (words b h))
+    (fun b h => posteriorProductWt_sum_one (U b h) (dec b h) (words b h))
+
 /-- Summing the existing seed-and-salt law over salts supplies the uniform
 seed marginal at the original table. -/
 theorem DecodedKernel.posterior_seed_card
@@ -104,16 +117,20 @@ theorem DecodedKernel.posterior_seed_card
   let wt := posteriorProductWt (U b h) (dec b h) (words b h)
   have mass : (∑ x : {x : S × A × K × X × Option FibTab // x.1 = y}, wt x.val) =
       ∑ a : A, ∑ z : K × X × Option FibTab, wt (y, a, z) := by
-    rw [← Fintype.sum_prod_type]
-    exact Fintype.sum_equiv fiber _ _ (by rintro ⟨⟨s, z⟩, rfl⟩; rfl)
+    calc
+      _ = ∑ p : A × (K × X × Option FibTab), wt (y, p) :=
+        Fintype.sum_equiv fiber _ _ (by rintro ⟨⟨s, z⟩, rfl⟩; rfl)
+      _ = _ := Fintype.sum_prod_type (fun p => wt (y, p))
   rw [dk.projected_count b h Prod.fst y]
   change (dk.N : ℚ) * (∑ x : {x : S × A × K × X × Option FibTab // x.1 = y}, wt x.val) = _
   rw [mass]
-  simp_rw [wt, posteriorProductWt_seed_salt_mass, Finset.sum_const, nsmul_eq_mul,
-    Finset.card_univ]
+  have saltMass (a : A) : (∑ z : K × X × Option FibTab, wt (y, a, z)) =
+      ((Fintype.card S : ℚ) * (Fintype.card A : ℚ))⁻¹ :=
+    posteriorProductWt_seed_salt_mass (U b h) (dec b h) (words b h) y a
+  simp_rw [saltMass, Finset.sum_const, nsmul_eq_mul, Finset.card_univ]
   have hS : (Fintype.card S : ℚ) ≠ 0 := by positivity
   have hA : (Fintype.card A : ℚ) ≠ 0 := by positivity
-  field_simp [hS, hA] <;> ring
+  field_simp [hS, hA]
 
 section RowFactors
 open _root_.Alias29.U2752

@@ -1,6 +1,7 @@
 import ReaderQuarterShift2752
 import ReaderInstalledMessage2752
 import ReaderPosteriorCount2752
+import ReaderPMDeep2752
 
 /-! Cleaned tables for the posterior decoder. See ReaderPosteriorStatements2752. -/
 namespace Uniform2752.Reader.ConcreteKernel
@@ -144,13 +145,13 @@ theorem paid_failure_splice (hb : Bank.book ⊆ D)
 
 open _root_.Alias29.Digest (Answer)
 open Alias29.U2752 (SignerLog)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open Uniform2752.Reader.Prep (Draw)
 open Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open Uniform2752.Reader.KernelMatch (rowBase oldEligible)
 open Uniform2752.Reader.QuarterShift (phiShiftEquiv)
+open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀ decisions)
 
 /-- The per-base count for the paid selector with the concrete quarter
@@ -162,13 +163,11 @@ theorem paid_quarter_posterior_same
     (sel : (forwardLeaves D hb (paidBase hb input)).2.2.LiveLeaf
       (fun k => usable (failure hb (paidBase hb input) k)) → Draw)
     (a : Adversary SignerLog.sub.sizes)
-    (book : ∀ r, isQuarter r → ringQuery r ∈ D)
     (U : RawTable → Tables D → (Loc → BitVec 256) → Bool)
     (dec : RawTable → Tables D → (Loc → BitVec 256) → BitVec 256 → Option Answer)
     (words : RawTable → Tables D → Salt × Message → BitVec 256)
-    (dk : DecodedKernel (fun b h (x : (Loc → BitVec 256) × A × K × X × Option FibTab) =>
-      posteriorProductWt (U b h) (dec b h) (words b h) x))
     (b : PosteriorBase a) (l : Bool) :
+    let dk := posteriorDecoder (A := A) (K := K) (X := X) U dec words
     let C := paidBase hb input
     let T := (tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
       (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel).T
@@ -177,8 +176,9 @@ theorem paid_quarter_posterior_same
     Fintype.card {e : Rows T a D (Fin dk.N) //
       rowBase T a D (Fin dk.N) e = b ∧
       decide (usable (decisions hb C
-        (phiShift D book (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1 e.2.2.1))) = l} :=
-  paid_decoded_same D hb input sel a dk Prod.fst (phiShiftEquiv D book)
+        (phiShift D (quarter_book hb) (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1 e.2.2.1))) = l} := by
+  let dk := posteriorDecoder (A := A) (K := K) (X := X) U dec words
+  exact paid_decoded_same D hb input sel a dk Prod.fst (phiShiftEquiv D (quarter_book hb))
     (dk.posterior_seed_card U dec words) b l
 
 #print axioms paid_quarter_posterior_same
