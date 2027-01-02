@@ -1,10 +1,87 @@
-import Alias29ContactsPairVacantEval
+import Alias29ContactsPairVacant
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired
+noncomputable section
+set_option maxHeartbeats 1400000
+set_option maxRecDepth 11000
+section
+open Contacts Paths Finset
+open scoped Classical
+variable (u b k : ℕ) (n : Bool → ℕ) (m : Mask) (v : Bool) (R d : ℕ)
+def openCommon :=
+  openBooth u b (fun _ => false) .centered none v R none ^ k *
+    ∏ i, ∑ x, openSeat u b v R m i x
+def openBand (s : Bool) :=
+  openBooth u b (fun _ => false) .pending (some s) v R none
+def openLocal :=
+  fees n m * (∏ a, openBand u b v R a ^ room (hue (m:=m)) n a) *
+    openCommon u b k m v R
+def openMix :=
+  d.descFactorial (2*m.card) * (openBand u b v R false+openBand u b v R true)^(d-2*m.card) *
+    openCommon u b k m v R
+
+theorem vacantLocal :
+    freeCode u b k n m v R = (radix b)^(populationSize k n+1) * openLocal u b k n m v R := by
+  by_cases y : fees n m = 0
+  · simp only [freeCode,codeTerm,openLocal,y,mul_zero,zero_mul]
+  rw [freeCode,codeTerm,vacantPair,←slots k n m y]
+  simp only [vacantBooth,openLocal,openBand,openCommon,mul_pow,prod_mul_distrib,
+    prod_pow_eq_pow_sum,pow_add,pow_one]
+  ring
+
+theorem vacantMixed :
+    mixedFree u b k d m v R = (radix b)^(k+d+1) * openMix u b k m v R d := by
+  by_cases y : d<2*m.card
+  · simp only [mixedFree,openMix,Nat.descFactorial_of_lt y,zero_mul,mul_zero]
+  have f : (radix b)^(k+d+1) =
+      (radix b)^k * (radix b)^(d-2*m.card) * (radix b)^(2*m.card)*radix b := by
+    rw [←pow_add,←pow_add,←pow_succ,show k+(d-2*m.card)+2*m.card+1=k+d+1 by omega]
+  simp only [mixedFree,openMix,openBand,openCommon,vacantPair,vacantBooth,←mul_add,mul_pow,f]
+  ring
+#print axioms vacantLocal
+#print axioms vacantMixed
+end
+
 open Contacts Paths Finset _root_.Alias29.Radix
 open scoped Classical
-noncomputable section
-set_option maxHeartbeats 1300000
-set_option maxRecDepth 11000
+section
+theorem lineScale (m : Mask) (a : Fin 3) (L P T : ℕ) :
+    lineItem m (L*P) (L*T) a = L*lineItem m P T a := by
+  unfold lineItem
+  split_ifs <;> try rw [←Nat.mul_sub]
+  all_goals ring
+
+variable (u b k d e : ℕ) (wide i out : Bool) (a : Fin 3) (R : ℕ)
+def vacantEval :=
+  let amount := fun m v => if wide then openMix u b k m v R d
+    else openLocal u b k (lanes e (d-e)) m v R
+  ∑ w : Mask, if pending w=out then
+    lineItem (needMask i w) (amount (needMask i w) false) (amount (needMask i w) true) a
+    else 0
+
+def estimate (cut : ℕ) : Spread :=
+  if wide then allSpread u b k d cut else bandSpread u b k d e cut
+
+theorem vacantPoly (cut : ℕ) (h : cut≤k+d) (he : e≤d) :
+    poly (k+d+1) R (estimate u b k d e wide cut i out a) =
+      (radix b)^(k+d+1)*vacantEval u b k d e wide i out a R := by
+  cases wide
+  · simp only [estimate,Bool.false_eq_true,if_false]
+    unfold bandSpread
+    simp only [decide_eq_true h]
+    conv_lhs => rw [←popSplit k d e he,channelPoly]
+    simp only [channelEval,vacantEval,evalAt,if_true,vacantLocal,popSplit k d e he,
+      lineScale,mul_sum,mul_ite,mul_zero,Bool.false_eq_true,if_false]
+  simp only [estimate,if_true,allSpread,decide_eq_true h,mergedPoly]
+  simp only [mergeEval,vacantEval,vacantMixed,lineScale,mul_sum,mul_ite,mul_zero,if_true]
+
+theorem vacantRead (cut s : ℕ) (h : cut≤k+d) (he : e≤d) (hs : s≤k+d)
+    (ok : (radix b)^(k+d+1)*vacantEval u b k d e wide i out a 1<R) :
+    unpack R ((radix b)^(k+d+1)*vacantEval u b k d e wide i out a R) s =
+      estimate u b k d e wide cut i out a s := by
+  rw [←vacantPoly _ _ _ _ _ _ _ _ _ _ _ h he] at ok ⊢
+  exact polyExtract ok (Nat.lt_succ_of_le hs)
+#print axioms vacantRead
+end
 
 theorem diffNat (u b k : ℕ) (n : Bool → ℕ) (m w : Mask) (s : ℕ)
     (h : s<populationSize k n+1) :
