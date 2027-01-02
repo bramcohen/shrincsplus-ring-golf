@@ -430,9 +430,12 @@ ChainWarmFour, JointShiftDeck and JointMonotone, in that order.
 | 57c116f118, forward price | 15,044 | 62,236,438 | 4,955 | 7,959 | −1,531 | +1,473 |
 | d10bd99adc, lane identities | 15,044 | 62,231,142 | 5,657 | 4,652 | −4,291 | −5,296 |
 | 0d45856518, owner sum | 14,880 | 61,576,282 | 663,923 | 8,965 | +98 | −654,860 |
+| 9016e1756c, installed proof | 14,880 | 61,576,290 | 0 | 0 | +8 | +8 |
+| 6b701cfe52, Warm values | 14,882 | 61,577,619 | 0 | 2,118 | −789 | +1,329 |
+| 9e222c91ca, low consumers | 14,884 | 61,578,522 | 0 | 5,867 | −4,964 | +903 |
 
 These are measured source bytes against the previous row. The
-total decrease is 1,181,165 B. The invoice step removes 125 modules.
+total decrease is 1,178,925 B. The invoice step removes 125 modules.
 The second step removes just ChainWarmFour from this closure.
 The third changes the statements and their use while preserving
 the dependency set. The fourth removes three modules and adds
@@ -456,3 +459,60 @@ JointShiftZero. Removing both plus JointShiftForwardPrice exposes
 25,665 raw bytes. These are measured import cuts with no charge
 for the absent proofs and no overlap credit. Both JointShiftJoined
 and JointShiftWild consume the forward price.
+
+#### Matched package measurements
+
+Use a diagnostic copy of packer 8d62cda3ff2124a9b26f7bf76a2dd6fb7d263c97.
+These runs use the same two external-name guards as the #623 control.
+In Lean 4.33.1 with Mathlib and ShrincsGolf imported, collect the
+distinct string components of noninternal constant names. The
+measurement used the following query outside the submission.
+
+```lean
+import Mathlib
+import ShrincsGolf
+#eval show Lean.CoreM Unit from do
+  let env ← Lean.getEnv
+  let mut names : Std.HashSet String := {}
+  for (n, _) in env.constants do
+    if !n.isInternal then
+      for c in n.components do
+        if let .str _ s := c then
+          names := names.insert s
+  IO.FS.writeFile "segments.txt" (String.intercalate "\n" names.toList ++ "\n")
+```
+
+Measured 258,322 distinct strings. Sorted by Unicode code point
+with LF after every string, the file has SHA-256
+17c22b622b19f6c75037e4f51a8c2663b7d607db0e6cee9dadfb8b567bcdfba8.
+Use this set for both source and destination protection. In
+MinSyntaxR1.collect_rename_map, extend forbidden and initialize
+used_idents with the set before walking modules. In
+PostShortenNamesR6, extend frozen before computing used.
+These guards and the literal cutoff are part of the experiment.
+There is no soundness claim for the rest of the transformations.
+
+For each merge tree above, use its exact src directory and an
+empty output location. The equivalent Git invocation below takes
+the printed tree object as TREE. Run from the diagnostic packer
+checkout with the merged objects available. Use the same pinned
+venue checker as for the earlier controls.
+
+```sh
+python3 -IB tools/pack2752.py --mode s2 --git-ref "$TREE" \
+  --roots Uniform2752CertificateReduced --root-decls certificate_reduced \
+  --venue-cert-decl Uniform2752Certificate2752.certificate_reduced \
+  --min-hex-digits 17 --emit-venue --post-shorten-names --out-dir "$OUTPUT"
+python3 -EB "$VENUE/verifier/check_submission.py" "$OUTPUT"
+```
+
+The merged control imports ShrinkTrimComplete2752 but finalPrice
+still projects Fusion.completed34. The installed proof is
+Fusion.completed34_by_rows. Treat the control and all stages
+through 0d45856518 as incomplete. In particular, the shaker
+can omit the supplier. The 9016e1756c change repairs that reference.
+For a matched control, apply only the same change to the merged
+f490388a89 control. The resulting tree is
+715f0b2b30e97dc42e880c7bfdf0726c3c4ca8a6.
+The change adds eight source bytes and restores 67 files and
+353,552 B at R4 on that control, all measured.
