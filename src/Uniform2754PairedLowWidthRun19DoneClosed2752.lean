@@ -28,10 +28,7 @@ theorem below : Below (play schedule 19 8 1) result := by
   refine layerLe (q:=19) (D:=8) (m:=0) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=beginPlan) (by decide) (by rw [← firstPlan]; exact fun _ _ _ _ _ _ => le_rfl)
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B9.at10 (by decide) (by decide) (fun h => False.elim (h rfl))) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 4
-  · exact cut part0 _ (by omega) (by omega)
-  exact cut part4 _ (by omega) (by omega)
+  exact cut_all (test_merge (part0) part4)
 #print axioms below
 end WidthRun19B10
 namespace WidthRun19B9
@@ -43,12 +40,7 @@ theorem below : Below (play schedule 19 8 2) result := by
   refine layerLe (q:=19) (D:=8) (m:=1) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B10.schedule) (by decide) WidthRun19B10.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B9.checked (by decide) (by decide) (fun _ => WidthRun19B10.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 2
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h2 : i.val < 6
-  · exact cut part2 _ (by omega) (by omega)
-  exact cut part6 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (part0) part2) part6)
 #print axioms below
 end WidthRun19B9
 namespace WidthRun19B8
@@ -60,12 +52,7 @@ theorem below : Below (play schedule 19 8 3) result := by
   refine layerLe (q:=19) (D:=8) (m:=2) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B9.schedule) (by decide) WidthRun19B9.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B9.at8 (by decide) (by decide) (fun _ => WidthRun19B9.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 2
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h2 : i.val < 5
-  · exact cut part2 _ (by omega) (by omega)
-  exact cut part5 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (part0) part2) part5)
 #print axioms below
 end WidthRun19B8
 namespace WidthRun19B7
@@ -77,14 +64,7 @@ theorem below : Below (play schedule 19 8 4) result := by
   refine layerLe (q:=19) (D:=8) (m:=3) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B8.schedule) (by decide) WidthRun19B8.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.checked (by decide) (by decide) (fun _ => WidthRun19B8.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 1
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h1 : i.val < 3
-  · exact cut part1 _ (by omega) (by omega)
-  by_cases h3 : i.val < 6
-  · exact cut part3 _ (by omega) (by omega)
-  exact cut part6 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (test_merge (part0) part1) part3) part6)
 #print axioms below
 end WidthRun19B7
 namespace WidthRun19B6
@@ -96,16 +76,7 @@ theorem below : Below (play schedule 19 8 5) result := by
   refine layerLe (q:=19) (D:=8) (m:=4) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B7.schedule) (by decide) WidthRun19B7.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.at6 (by decide) (by decide) (fun _ => WidthRun19B7.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 1
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h1 : i.val < 2
-  · exact cut part1 _ (by omega) (by omega)
-  by_cases h2 : i.val < 4
-  · exact cut part2 _ (by omega) (by omega)
-  by_cases h4 : i.val < 6
-  · exact cut part4 _ (by omega) (by omega)
-  exact cut part6 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (test_merge (test_merge (part0) part1) part2) part4) part6)
 #print axioms below
 end WidthRun19B6
 namespace WidthRun19B5
@@ -117,16 +88,7 @@ theorem below : Below (play schedule 19 8 6) result := by
   refine layerLe (q:=19) (D:=8) (m:=5) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B6.schedule) (by decide) WidthRun19B6.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.at5 (by decide) (by decide) (fun _ => WidthRun19B6.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 1
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h1 : i.val < 2
-  · exact cut part1 _ (by omega) (by omega)
-  by_cases h2 : i.val < 4
-  · exact cut part2 _ (by omega) (by omega)
-  by_cases h4 : i.val < 6
-  · exact cut part4 _ (by omega) (by omega)
-  exact cut part6 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (test_merge (test_merge (part0) part1) part2) part4) part6)
 #print axioms below
 end WidthRun19B5
 namespace WidthRun19B4
@@ -138,18 +100,7 @@ theorem below : Below (play schedule 19 8 7) result := by
   refine layerLe (q:=19) (D:=8) (m:=6) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B5.schedule) (by decide) WidthRun19B5.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.at4 (by decide) (by decide) (fun _ => WidthRun19B5.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 1
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h1 : i.val < 2
-  · exact cut part1 _ (by omega) (by omega)
-  by_cases h2 : i.val < 4
-  · exact cut part2 _ (by omega) (by omega)
-  by_cases h4 : i.val < 6
-  · exact cut part4 _ (by omega) (by omega)
-  by_cases h6 : i.val < 8
-  · exact cut part6 _ (by omega) (by omega)
-  exact cut part8 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (test_merge (test_merge (test_merge (part0) part1) part2) part4) part6) part8)
 #print axioms below
 end WidthRun19B4
 namespace WidthRun19B3
@@ -161,14 +112,7 @@ theorem below : Below (play schedule 19 8 8) result := by
   refine layerLe (q:=19) (D:=8) (m:=7) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B4.schedule) (by decide) WidthRun19B4.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.at3 (by decide) (by decide) (fun _ => WidthRun19B4.bounded)) ?_ broadOK
-  intro i
-  by_cases h0 : i.val < 2
-  · exact cut part0 _ (by omega) (by omega)
-  by_cases h2 : i.val < 5
-  · exact cut part2 _ (by omega) (by omega)
-  by_cases h5 : i.val < 8
-  · exact cut part5 _ (by omega) (by omega)
-  exact cut part8 _ (by omega) (by omega)
+  exact cut_all (test_merge (test_merge (test_merge (part0) part2) part5) part8)
 #print axioms below
 end WidthRun19B3
 namespace WidthRun19B2
@@ -180,8 +124,7 @@ theorem below : Below (play schedule 19 8 9) result := by
   refine layerLe (q:=19) (D:=8) (m:=8) (V:=enormous) (B:=source)
     (E:=raw) (C:=offers) (K:=WidthRun19B3.schedule) (by decide) WidthRun19B3.below
     (trimLe (q:=19) (D:=8) (B:=source) Profile28B7.at2 (by decide) (by decide) (fun _ => WidthRun19B3.bounded)) ?_ broadOK
-  intro i
-  exact cut part0 _ (by omega) (by omega)
+  exact cut_all (part0)
 #print axioms below
 end WidthRun19B2
 end Alias29.PairLite.Tape.P1.Compact
