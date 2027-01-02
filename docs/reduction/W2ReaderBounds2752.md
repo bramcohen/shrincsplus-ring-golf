@@ -283,6 +283,19 @@ fee is at most `floorQ`. Thus nonnegativity of the actual
 fees and payment of at least `floorQ` at every eligible ask
 are sufficient to compare the analytic row total to the
 actual fee sum term by term.
+
+W22's `ReaderMatchedChargeCount2752` and
+`ReaderInstalledFeeReplay2752` at `3646d9633` supply the
+same-index comparison on the old charged schedule, under
+`Copy.Matches` and the tree, tape, digest, and lookup
+equalities. The cardinality proof maps each classified index
+to the same physical index and applies
+`row7FeeSnap_of_matched_ask`. For the opportunity schedule,
+the same proof uses `opportunity_eligible_ask` in place of
+`chargeAsk_of_r6`, and counts the indices with
+`opportunityKind.isSome`. The matched-copy hypotheses and
+physical tag are shared. The replacement still needs the
+matched-copy hypotheses on the final population.
 The old seed and padding charges carry over to this
 classifier. A `First` snapshot is an unframed, uncached
 form request, and `starQuery` is disjoint from `Form`.
