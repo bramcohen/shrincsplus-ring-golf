@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2752InteriorFoldCases
 
 /-! Statement and proofs; built by the lead before landing.
@@ -44,4 +45,18 @@ theorem tick_of_nat (k : Fin 3) (q : ℕ) {a b x t : ℕ} (hb : 0 < b)
 
 end InteriorFold
 end
+
+namespace InteriorFold
+private def b90Nat (s : String) : Nat :=
+  s.foldl (fun acc c =>
+    let n := c.toNat
+    let d := if n > 92 then n - 37 else if n > 44 then n - 36 else n - 35
+    acc * 90 + d) 0
+
+def decodeTickRows (s : String) : List TickRow :=
+  (s.splitOn " ").filterMap fun tok =>
+    match tok.splitOn "," with
+    | [b, e, j, x, t] => some (b == "1", b90Nat e, b90Nat j, b90Nat x, b90Nat t)
+    | _ => none
+end InteriorFold
 end Short2755.Primary.RootGame.Alias29.Reentry
