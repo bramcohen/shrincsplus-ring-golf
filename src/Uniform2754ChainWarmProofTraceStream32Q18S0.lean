@@ -6,16 +6,16 @@ set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 def s : Setup := ⟨32,18,1,9900206370836513681627255,Cube32B1.data,Cube16B7.data⟩
 def w0 := s.state 0
-def wild0 : List Nat := eval% b90List "~~~~~~~~~)`.Kt=Z_I25vt~G$G0nbCGis+}~'M,DovCC0GW0M~/7&LY$fz1c505~+5o>+/&z^Swe_~_CLJ{'GcVl#]~%nu*s)|v&Eg~+S'Oh&tif~3,]ORH^~1A93W"
+def wild0 : List Nat := eval% b90List "~~~~~~~~~*[ZEc_.<RD.EH~LeWi'tUX1q'$~(,bNHDmj$FiG8~1{u*KhWivXx0Y~,FL}N4:/d|5'4~h/$E|?IRYtv*~&2r1GY<N.Js~,ASLL/5$F~57wi^0$~2}8AQ"
 def d0 := cache (s.old 0) s.q wild0
 theorem h0 : Saved s 0 w0 d0 := initial (by decide +kernel)
 def cached0Grid : Proposal.Grid := eval% Proposal.stageGrid 32 18 1 9900206370836513681627255 0 []
 def cached0 : Bank := Proposal.retrieve cached0Grid
 def r0 := patch s.q (s.rank 0 w0) cached0
 def w1 := clip s.late r0
-def kept0 : List Nat := eval% b90List "+|Fc.:vL]v{K2Fyx{F2(>s&%UJ}%7~&;|QerOYo#(n)9maA%MT8}cOLqO/=~/[>&p^,Xtz9/[_*TXq[4QRt|a@A=~6Kb%7*E<iinh3ku1uDF0h74N2{4~3|+r:n@/x(F_c'|I>C+pORPX&A~,zU}oRR|I;1aifHFAO,}0?>sx~';U:=E4z)>@M+k&3'}VngOHc~$G4lnh/PT?J;Ti_sD}l&^`g~CQcVqFABezj^e5:XG7`62~)`oUE23j&$w3#<d*_8&#~$+w`(>zk.-pqBP(4H;;~0)6-T*^Oa=#*qd7i{~$DzzOtpPcfSSB2G-~-5G8,or+qe'HU^~~~~~"
-def low0 : List Nat := eval% b90List "Dnw9xOGW$5bA]~~~8Tp|#92H&2'X,~$/EsG<SP9_@&=?~MdLdLJ>V%U[&B~Q&+_&n-MXwYcP~/S3u]BB:;Ddr.~>(v}LdG_@hg^;~1y+>zYED11-`'~~~~~~~~~"
-def wild1 : List Nat := eval% b90List "YZg5NkH-wjd2?g*v&A+m~z?UXuF;+o|[2yQV)mGyf~`sEE(Q+@|ONHa8f^.xh{~<9}_Qi;q.+MC]7k5wJNJ~)o$7jY%.U`T-BPynUL;:~$:^C4ZPr;13uk?iXV5Rt~1TW8To=]oY0B8uhIVoO~$;Y$gi'|+RQdHr{yv8'~)P?&*hp0?/SfZcb89N~5{#;ZT]49?k]H_UUa~9h/bwsIY|CnW92X1~$_C_E3GhEC:TUg=~+U:?07Lp7]^Z+~E?:$s8BRLnu~$1qmek$/5y~%[1[*f$<~',`EDZ~&}F$~$o"
+def kept0 : List Nat := eval% b90List "0='v>w3%}jjYvfDN&ylMQ>=nfB}eO~'Nq.p0%'6]%o#4`XQ^y`vgWUP3M]0~5)C==o%TCDd;v:O:}_04CAgSl1IA~>#p(L>q*[#=tk{S6(XA$)5bp5$D~:L)S0ZDMX[GFQG,GRmGEe@`j*$~1%=BwVBPDkzw|BP74Oy80HG>v~(Re%rBx5ANocp0H0ChG8qw7(~$kVok<aKyW5|oJZAf{BkFAG~L_u5D)^R^kx]&J}XB>dDd~+:b@x(B`(R9/_uZ1.})o~$B[U,F`ggrqYiR'|4Yp~3[n_I1&P1&)Zzaf)x~$[z1J>e9ht;]^9m]~/l3t9nNW6Chwr0~~~~~"
+def low0 : List Nat := eval% b90List "Jb0)m{*}5c^zc~~~<^T^h:XXW:rRH~$@)}1G=e8Mvtn%~Tp9'q'L/bLX7g~X]w8^go4&*}f,~2Af$XD&a)&>'e~ByOM&[`a/{gi>~5+#/UARG@G%5|~~~~~~~~~"
+def wild1 : List Nat := eval% b90List "hSn}l*;z@5AJ_KQ#{6Vy~$5f364bzLU#<jvh82rm=i~p=%Q#sy3PjJQt@{@x[dn~C8CL':tUnw7O;J8&|V2n~+L$pDUGatyA%v4`>S@[j~$Uz{Hpe4v'MU<Kowk>8a~5kR_nO@SOH+}<(#SD5'~$UV|/^#0N}5s3X^^qCg~*qsn@U*E,Coa}ul|IO~:aM]o>%h>*V>XaAYB~>uxkf{MH([qQs9b]~$xdM@a9jYmG@S/X~,j}@85U$Z9<:0~JDzU[vIl%+3~$=`Ze7Nhfb~%oSoeA}U~'BVPm5~'/QK~$q"
 def bill0 := pin s 0 w0 r0 d0 kept0 low0
 def d1 := cache bill0 s.q wild1
 theorem fineAt0 : (List.range (s.q+1)).map (gross (eligible w0) s.q) = kept0 := by decide +kernel
