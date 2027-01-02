@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rp1StoppedChainResidualMath2752]
+note = "Carbon3Rp1StoppedChainResidualMath2752.md"
+lines = [
+  "rp1_leaks_verified 3 pair_sum 1016573717 walk_nG 103713903664 min_weight_gt_1e32 True",
+  "low_room_live_uG 18.150044 tight_uG 296 q3_post7_cap1_int 23573347032402381",
+]
