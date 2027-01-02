@@ -168,3 +168,39 @@ inside the existing 1,967,958 raw-byte cut before newer frame and
 bank compactions, which need to be subtracted on a matched archive.
 It earns no new independent cut and does not replace the rest of
 LatePort. No Lean or venue build was run.
+
+## Joint accounting with the low retained rows
+
+The same dynamic program can price the direct profiles and the low
+row groups together. At this source pin, take low `pairTicks` at loads
+3 through 28. Charge each contiguous low group by its length times
+its greatest published ceiling, then add the fixed terminal amount
+`117578906/10^6` to obtain `F`. For Late use the published-cap
+origin profiles with dyadic scale `2^13`, then add the existing
+projection and incomplete values to obtain `L`. Keep the separate
+`123/1000` adjustment at the existing `hM1_of_balance` boundary.
+Combine the two minimum-cost tables in exact rational units
+and require `F + J + L ≤ 9423/2`.
+
+| Joint cap | Low groups | Late direct profiles | F | L | Balance slack |
+| :--- | ---: | ---: | ---: | ---: | ---: |
+| Published `2530580843/2^20` | 14 | 9 | 1158.171107 | 1133.584116 | 6.394821 |
+| Tight `4271/2` | 5 | 4 | 1329.428466 | 1235.309326 | 11.262208 |
+| Tight `4271/2`, keeping the old direct cap | 4 | 8 | 1398.742468 | 1143.138628 | 35.609497 |
+
+The first two rows are the smallest group counts in this combined
+model. The best solutions one group smaller miss by about
+1.669098 and 58.051794 respectively. In the nine-group row
+the inclusive low ends are `(10,13,16,25,28)` and the width
+16 profile ends are `(17,28)`. Widths 32 and 64 each use
+one profile through 28. The direct integer bill is 820,916,744.
+The four-low plus eight-direct option retains the old direct cap
+with low ends `(11,15,25,28)` and direct bill 722,705,762.
+It keeps the low terminal requirement and allocates the tight
+joint headroom to the low rows.
+
+The group test only prices the proposed inequalities. It still
+needs a common physical low provider over each interval and a
+Lean proof of the 66 shaped Late openings. Both use caps in the
+existing units. The alternative allocations in this section share
+the same slack and are not cumulative savings.
