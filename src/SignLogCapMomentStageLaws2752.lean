@@ -253,7 +253,7 @@ theorem skip_of_unread {D : Finset Query} {T : Type} [Fintype T]
             rcases hnext with hnone | hsame
             · rw [hnone]; exact hv1
             · rw [hsame]; exact le_rfl
-          exact mul_le_mul hsp hval (by rcases hnext with hnone | hsame <;> simp [hnone, hsame, hv0])
+          exact mul_le_mul hsp hval (by rcases hnext with hn | hn <;> simp [hn, hv0])
             (mul_nonneg (pow_nonneg hR0 _) hu0)
         · simp only [if_pos hc, if_neg (fun h' => hk h'.2)]
           split_ifs

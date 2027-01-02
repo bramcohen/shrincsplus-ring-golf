@@ -56,7 +56,7 @@ theorem coverRows (hp : ∀ j, p j<4194304) :
     have e := ((mem_filter.mp hc).2).2.1
     have mem : j ∈ M := by
       rw [fixed D p c x t c (Or.inr rfl)] at hz
-      apply admit _ _ _ _ _ _ f _ _ hz
+      apply admitBatch _ _ _ _ _ _ f _ _ hz
       · simpa only [orig] using e
       · rw [←orig D p c x t j]
         have := smallWire D p c x t hp j
