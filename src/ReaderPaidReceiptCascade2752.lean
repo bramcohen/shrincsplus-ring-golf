@@ -229,7 +229,7 @@ private theorem physicalLayer_of_selected (a : Adversary SignerLog.sub.sizes) (Q
     (record : paidHit p l
       (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
       c r b)
-    (matches : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
+    (matchedBlock : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
     ∃ s t z, HandedAt x d w l (input x l) before s t (result x l).2.2
       (treeRun x.h before l).1 z ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
@@ -238,7 +238,7 @@ private theorem physicalLayer_of_selected (a : Adversary SignerLog.sub.sizes) (Q
   obtain ⟨s,t,search⟩ := search launch inc
   obtain ⟨pc,out⟩ :=
     fitted_entry_success_of_matched a Q u seed launch search.entry sameRow coeff sch direct endpoints
-      (target s search.entry) record matches
+      (target s search.entry) record matchedBlock
   obtain ⟨z,hand⟩ := physical_handoff_of_tree_success launch incoming search pc
   exact ⟨s,t,z,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
 
@@ -268,11 +268,11 @@ private theorem physicalLayer_of_clear (a : Adversary SignerLog.sub.sizes) (Q : 
         (result x l).2.2 = (b i).val % newCT (layerNumber l).val := by
   intro tag
   obtain ⟨s,t,search⟩ := search launch incoming.facts.2.1
-  obtain ⟨r,b,found,matches,pc,out⟩ :=
+  obtain ⟨r,b,found,matchedBlock,pc,out⟩ :=
     fitted_entry_record_of_noMiss a Q u seed launch search.entry sameRow coeff sch direct endpoints
       (target s search.entry) noMiss
   obtain ⟨z,hand⟩ := physical_handoff_of_tree_success launch incoming search pc
-  exact ⟨b,r,s,t,z,found,matches,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
+  exact ⟨b,r,s,t,z,found,matchedBlock,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
 
 theorem measured_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)

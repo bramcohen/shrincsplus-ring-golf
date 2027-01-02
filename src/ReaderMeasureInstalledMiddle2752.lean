@@ -155,11 +155,11 @@ private theorem repliesFromInstalled_labels (r : Ring) :
 private theorem presc_iff_labels (M : MData V) (r : Ring) :
     M.Presc r ↔ ∃ labels ∈ (M.cands r).map Prod.fst, labels.map M.srcVal = M.ops r := by
   constructor
-  · rintro ⟨c, mem, matches⟩
-    exact ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, matches⟩
-  · rintro ⟨labels, mem, matches⟩
+  · rintro ⟨c, mem, matchedBlock⟩
+    exact ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, matchedBlock⟩
+  · rintro ⟨labels, mem, matchedBlock⟩
     obtain ⟨c, hc, rfl⟩ := List.mem_map.mp mem
-    exact ⟨c, hc, matches⟩
+    exact ⟨c, hc, matchedBlock⟩
 
 private theorem word_of_candWord (M : MData V) (h : Hash) (cw : CandWord M h) (r : Ring) :
     M.word r = if M.Presc r then h (ringQuery r) else 0 := by
@@ -182,10 +182,10 @@ private theorem ans_of_candWord {sz : Sizes} (M : MData V) (h : Hash) (cw : Cand
   cases found : (M.cands r).find? accepts with
   | none =>
     have absent : ¬ visibleLabels M hid es r := by
-      rintro ⟨labels, mem, matches, seen⟩
+      rintro ⟨labels, mem, matchedBlock, seen⟩
       obtain ⟨c, hc, rfl⟩ := List.mem_map.mp mem
       have accept : accepts c = true :=
-        @decide_eq_true _ (Classical.propDecidable _) ⟨matches, seen⟩
+        @decide_eq_true _ (Classical.propDecidable _) ⟨matchedBlock, seen⟩
       exact List.find?_eq_none.mp found c hc accept
     simp [absent]
   | some c =>
