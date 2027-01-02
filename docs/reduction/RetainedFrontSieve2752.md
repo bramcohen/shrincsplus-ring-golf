@@ -180,3 +180,44 @@ there.
 
 The total is about 8 min r-independent plus about 65 min for the 20 rates. The source is about 0.6 MB
 r-independent plus 1.7 MB for the 20 rates.
+
+## Selective green-base front pilot
+
+Approach: carry the shared front accumulator, the column/suffix helper,
+and the universal menu column split from `bramcohen/cedar-front-cache-rebased`
+at `b38e5b1c9bb66e1b1c6fdfc94622ce3cbf97a87c` onto green base
+`309123b2b06c5275088acba98cb81a3dffbef1b3`. The port selects the
+front-specific proof modules and leaves the green base's literal
+`InteriorBandSieveBinsData` rows in place. The older branch's cached row
+computation and data-five wrapper are separate experiments; replacing the
+green literal rows would create a new build obligation for this pilot.
+
+The prior shared VM job
+`20270102T112940-Codex-Cedar-front-helpers-validpath` measured 101 built
+modules, six failed or skipped, and 8,988 MiB peak on the older branch at
+`ff9c00504b83f79d38f083815fe86ccb07dfcb55`. The three seven-column
+universal menu shards each timed out at 3,600 seconds with maximum RSS
+1,750,916, 1,752,108, and 1,752,220 KiB in their per-module logs.
+`Uniform2752FrontSieveColumns` itself passed in 0.71 seconds. These are
+measurements on that exact older SHA, not verdicts on the green port.
+
+The worked replacement is definitionally finite. Each new column module
+materializes `computeUnivCol candidates col` with `eval%` and checks its
+equality with `decide +kernel`. Each of the three original shard names is
+the list of its seven column constants. Expanding `computeUnivShard` and
+rewriting those seven equalities yields the original shard statement.
+The full `univMenuAll_eq` and downstream front evaluator retain their
+statements. Estimated outcome: one-column computations should avoid the
+old shard timeout; their runtime and memory remain unmeasured until the
+queued one-column VM pilot completes. No numerical front bound follows
+from the static port alone.
+
+Measured in the green port working tree with
+`python3 tools/build.py --source-size Uniform2752RetainedFrontSieveFast`:
+113/1,000 source entries, 5,462,918/33,554,432 bytes total, and 301,448
+bytes in its largest file. The larger byte count than the older branch's
+493,659-byte plan includes the green base's literal row modules. Measured
+with `python3 tools/buildable.py --check-globs`: 29,995 entries and a
+passing glob check after regenerating both lakefile lists. These are
+source-plan checks, not a Lean build. The one-column kernel equality,
+front consumer, and final certificate remain open.

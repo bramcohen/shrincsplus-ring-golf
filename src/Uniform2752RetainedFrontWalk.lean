@@ -385,7 +385,8 @@ theorem sum_range_single (B : Nat → Nat) (i c : Nat) : ∀ N, i < N →
         apply sum_map_zero
         intro l hl
         rw [if_neg (by have := List.mem_range.mp hl; omega), Nat.mul_zero]
-      simp [this]
+      simp only [this, List.map_cons, List.map_nil, List.sum_cons, List.sum_nil,
+        if_true, Nat.zero_add, Nat.add_zero]
     · rw [sum_range_single B i c N (by omega)]
       simp [hN]
 
