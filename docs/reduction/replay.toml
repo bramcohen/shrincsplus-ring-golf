@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Pairs75Audit2752]
+note = "Carbon3Pairs75Audit2752.md"
+lines = ["RA42_CS75_OK pairs=75 tick_sum=2220768243 headroom_257=1545830669 book8_blocks=3", "RA42_FASTEVAL_OK hist_profile_checks=640 date_slots=153"]
