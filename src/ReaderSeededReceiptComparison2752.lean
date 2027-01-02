@@ -8,7 +8,7 @@ open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2754.Images (request)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (installationSeed)
-open _root_.Alias29.U2752 (SignerLog Top legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
 open _root_.Uniform2752.Reader.PM (quarter_book)
@@ -46,7 +46,7 @@ set_option maxHeartbeats 4400000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
 
 theorem seededPaidTag_same_words (t u : SeededMember a Q input)
@@ -115,7 +115,7 @@ private theorem topTree_not_message {raw : _root_.Alias29.U2754.Images.RawTable}
     q ∉ msgCoordinates := by
   intro member
   have low := messageCoordinate_low member
-  have kind := treeList _ _ (Top.scan_queries scanTags _) q held
+  have kind := treeList _ _ (_root_.Alias29.U2752.Top.scan_queries scanTags _) q held
   have tagged := (Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical.class_cell (.inr kind.1)).2
   rcases tagged with ⟨byte, _, _⟩ | ⟨byte, _⟩ <;> omega
 

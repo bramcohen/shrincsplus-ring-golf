@@ -4,7 +4,7 @@ import ReaderSharedAtDraw2752
 /-! Use the shared catalog with the population's own fallback and readout. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F tg)
 open _root_.Uniform2752.Reader.ConcreteKernel (freshAtMember liftedPerm2752_row)
@@ -32,11 +32,11 @@ set_option maxHeartbeats 3800000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
     (b₀ : (seededTags a Q input).B)
     (d : DirectData (SeededMember a Q input)) (f : OwnerInputs (SeededMember a Q input))
-    (menu : Menu Var) (point : PointOwner) (complete : SignerLog.sub.Completeness)
+    (menu : Menu Var) (point : PointOwner) (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness)
 
 def seededSharedPopulation :=
   letI := seededMemberTab a Q input

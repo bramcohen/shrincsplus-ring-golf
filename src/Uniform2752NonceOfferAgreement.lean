@@ -35,7 +35,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
 
 open RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnedOffer NormalizedOffer deterministic_normalized_observation)
 open ReturnChoice.Source (EligiblePaid)
@@ -104,8 +104,8 @@ theorem offerTransport : OwnerTransport d (offerInputs input f) hb Q sites back 
   have rel := relatedOfScheduled hb left.1 sched left.2 right.2 same
   obtain ⟨a,yes⟩ := active.1
   change orderedTable d (offerInputs input f) s r = some a at yes
-  dsimp only [orderedTable,Ordered.observed] at yes
-  obtain ⟨_,check,_⟩ := Ordered.checkedSome yes
+  dsimp only [orderedTable,_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed] at yes
+  obtain ⟨_,check,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome yes
   exact offerStartAcross input f raw rel check.2.1
 
 theorem offerAgreement (messages : ∀ r m, msg r m ∈ D) :

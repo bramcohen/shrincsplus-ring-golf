@@ -6,8 +6,8 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf OracleComp ShrincsGolf.Riscv RiscvZkvm.Rv64
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (legacy2752 Top)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch)
 open _root_.Uniform2752.Reader.PlaceLayers (walkL refreshL leafL layerLeaves idxL)
@@ -60,9 +60,9 @@ private theorem mapEndpoint (row : List (List Node)) (i : ℕ) :
   simp only [List.getD_eq_getElem?_getD, List.getElem?_map]
   cases row[i]? <;> rfl
 
-theorem canonicalTopInput {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem canonicalTopInput {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (r : RawTable) (H : Hash) (Y : D → Ans) {h : Hash} {sk : SecretKey}
-    (evaluated : evalWithAnswerFn h (Top.leaves sk) =
+    (evaluated : evalWithAnswerFn h (_root_.Alias29.U2752.Top.leaves sk) =
       evalWithAnswerFn (mixed r H) (layerLeaves 0 3 0))
     (word : ∀ (i : Fin (leaves 3)) (j : Fin 3),
       Y (endpoint hb 3 0 i j) = feedAt r H (idxL 3 0 i.val (19+j.val) (stop 3))) :
@@ -70,8 +70,8 @@ theorem canonicalTopInput {D : Finset Query} (hb : Bank.book ⊆ D)
   let x := mixed r H
   let rows := evalWithAnswerFn x (layerLeaves 0 3 0)
   have size : rows.length = 412 := walkLength x 3 0 412 0 []
-  rw [inputLeaves, evaluated, Top.triples, scanInput]
-  change rows.map Top.triple = _
+  rw [inputLeaves, evaluated, _root_.Alias29.U2752.Top.triples, scanInput]
+  change rows.map _root_.Alias29.U2752.Top.triple = _
   apply List.ext_getElem
   · simpa only [List.length_map, size, List.length_ofFn] using (show 412 = leaves 3 from rfl)
   · intro k hk _
@@ -89,14 +89,14 @@ theorem canonicalTopInput {D : Finset Query} (hb : Bank.book ⊆ D)
       apply BitVec.eq_of_toNat_eq
       rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt ((tau hb 3 0 Y i j).isLt.trans (by decide))]
       exact canonicalLeafEndpoint hb r H Y 3 0 (by decide) (by decide) i j (word i j)
-    unfold Top.triple Top.endpoints
+    unfold _root_.Alias29.U2752.Top.triple _root_.Alias29.U2752.Top.endpoints
     simp only [mapEndpoint]
     exact Prod.ext (tri 0) (Prod.ext (tri 1) (tri 2))
 
-theorem canonicalFirstCarry {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem canonicalFirstCarry {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) (r : RawTable) (H : Hash) (Y : D → Ans)
     {A : Paid} {d w : MachineState} (launch : Launch A d w)
-    (evaluated : evalWithAnswerFn A.h (Top.leaves A.sk) =
+    (evaluated : evalWithAnswerFn A.h (_root_.Alias29.U2752.Top.leaves A.sk) =
       evalWithAnswerFn (mixed r H) (layerLeaves 0 3 0))
     (word : ∀ (i : Fin (leaves 3)) (j : Fin 3),
       Y (endpoint hb 3 0 i j) = feedAt r H (idxL 3 0 i.val (19+j.val) (stop 3)))

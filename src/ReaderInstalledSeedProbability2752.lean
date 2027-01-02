@@ -6,7 +6,7 @@ import Uniform2754StatusKeyed
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
 open _root_.Alias29.Digest (Answer)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2754.Images (RawTable unpackCoefficients)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.Prep (Tags)
@@ -60,7 +60,7 @@ private theorem digest_table_probability (dec : BitVec 256 → Option Answer) (o
         0 ≤ decP dec rm (obs rm))),
     ← Rat.cast_prod]
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
   {J Z : Type} [Fintype Z] [DecidableEq J] (T : Tags J Z)
 
 def seedTagMass (raw : RawTable) (target : Tables (domain a Q)) (sk : SecretKey)

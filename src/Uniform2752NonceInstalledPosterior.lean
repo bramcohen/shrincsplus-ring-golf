@@ -10,7 +10,7 @@ import Uniform2752ReaderPanels
 /-! See `docs/reduction/NonceSlotMarginal2752.md`. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.PacketClassifier (classifyQuery)
 open _root_.Alias29.U2752.MaskClasses
   (hG inG row2752 kindRow htOfKind offerAddr2752 placeOf posAddr)
@@ -67,7 +67,7 @@ abbrev Payload := SeedWords × SaltWords × SecretKey × (↥msgCoordinates → 
 variable {D : Finset Query}
 
 private def carryPair (pair : Node × Node) : Carry point2752 :=
-  fun s _ _ _ _ => ⟨Top.markFor pair s.2.2.2.val, Top.token_lt _⟩
+  fun s _ _ _ _ => ⟨_root_.Alias29.U2752.Top.markFor pair s.2.2.2.val, _root_.Alias29.U2752.Top.token_lt _⟩
 
 private def carryAt (raw : RawTable) (table : Tables D) : Carry point2752 :=
   carryPair ((normalized raw (extend D ∅ table)).getD (0,0))
@@ -88,7 +88,7 @@ theorem carry_splice (raw : RawTable) (h : Tables D) (dummy : ↥msgCoordinates 
     carryOfTop raw (spliceMsg h dummy) = carryOfTop raw h :=
   congrArg (carryAt raw) (cleanTab_spliceMsg h dummy)
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : Nat)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : Nat)
     (input : Input legacy2752.sizes .sign)
 
 /-- The same shift is used by the paid-row freshness test and the posterior decoder. -/

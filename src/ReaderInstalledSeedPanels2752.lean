@@ -4,8 +4,7 @@ import Uniform2752NonceCleanTag
 /-! Installed physical slot for the seed-refined reader count. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
-open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F tg)
 open _root_.Uniform2752.Reader.PM (quarter_book)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -25,9 +24,9 @@ noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 4200000
 set_option maxRecDepth 24000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 def seededRecord (b : (seededTags a Q input).B) : TagRecord (domain a Q) :=
   let key := tagData a Q input b
@@ -35,7 +34,7 @@ def seededRecord (b : (seededTags a Q input).B) : TagRecord (domain a Q) :=
 
 variable (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
 
-def seededPanels (b : (seededTags a Q input).B) : PhysicalTag SignerLog.sub.sizes Empty :=
+def seededPanels (b : (seededTags a Q input).B) : PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty :=
   (tagLeaf (seededRecord a Q input) desks b).physical
 
 theorem seeded_slot_input (b₀ b : (seededTags a Q input).B) :

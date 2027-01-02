@@ -6,7 +6,7 @@ import ReaderPaidTestsAtDraw2752
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Alias29.U2754.Images (request)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (installationSeed)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
@@ -40,7 +40,7 @@ set_option maxHeartbeats 4300000
 set_option synthInstance.maxSize 35000
 set_option synthInstance.maxHeartbeats 200000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
     (b₀ : (seededTags a Q input).B)
 
 def seededPaidTag (t : SeededMember a Q input) : (seededTags a Q input).B :=

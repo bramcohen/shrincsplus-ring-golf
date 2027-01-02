@@ -7,8 +7,7 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Digest (Answer)
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
-open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752 (legacy2752 images2752)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
   (F tg installedFresh_same InstalledRows installedPopulation installedPinnedRoom)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_raw)
@@ -32,9 +31,9 @@ set_option autoImplicit false
 set_option maxHeartbeats 4800000
 set_option maxRecDepth 24000
 set_option synthInstance.maxHeartbeats 220000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 abbrev SeededMember :=
   Member (F a Q input) (seededTags a Q input) a (domain a Q)
@@ -148,7 +147,7 @@ theorem seeded_ordered_fields (u : SeededMember a Q input) :
 
 variable (point : PointOwner)
 
-def seededInstalledRows (complete : SignerLog.sub.Completeness) :
+def seededInstalledRows (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) :
     InstalledRows a Q input (seededSelector a Q input) (seededPanels a Q input desks) where
   d := seededOrderedData a Q input desks b₀ d f menu
   orderedRoom := (installedPinnedRoom (a := a) (Q := Q) (input := input)
@@ -159,10 +158,10 @@ def seededInstalledRows (complete : SignerLog.sub.Completeness) :
   activeCount := fun b => seeded_panels_count a Q input desks b b
   complete := complete
 
-def seededPopulation (complete : SignerLog.sub.Completeness) :=
+def seededPopulation (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) :=
   installedPopulation (seededInstalledRows a Q input desks b₀ d f menu point complete)
 
-theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
+theorem seeded_population_ordered (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) :
     let S := seededPopulation a Q input desks b₀ d f menu point complete
     letI := S.memberTab
     pinnedBase input S.d f = S.d :=
@@ -170,7 +169,7 @@ theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
     (sel := seededSelector a Q input) point menu (seededPosteriorData a Q input desks b₀ d)
     (pinnedReads f)).2
 
-theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : SeededMember a Q input) :
+theorem seeded_winner_fields (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) (u : SeededMember a Q input) :
     let S := seededPopulation a Q input desks b₀ d f menu point complete
     let ordered := seeded_population_ordered a Q input desks b₀ d f menu point complete
     let V := S.winnerSpec (pinnedReads f) ordered
@@ -183,7 +182,7 @@ theorem seeded_winner_fields (complete : SignerLog.sub.Completeness) (u : Seeded
   seeded_ordered_fields a Q input desks b₀ d f menu u
 
 /-- A usable carrier supplies a proposal on the seed-refined winner population. -/
-theorem seeded_winner_usable_tag (complete : SignerLog.sub.Completeness) :
+theorem seeded_winner_usable_tag (complete : _root_.Alias29.U2752.SignerLog.sub.Completeness) :
     let S := seededPopulation a Q input desks b₀ d f menu point complete
     let ordered := seeded_population_ordered a Q input desks b₀ d f menu point complete
     let V := S.winnerSpec (pinnedReads f) ordered

@@ -46,7 +46,6 @@ end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (row)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (successPC missPC rowIndex readTarget)
@@ -63,7 +62,7 @@ set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3000000
 
-theorem paidSelect_of_handoff {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paidSelect_of_handoff {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {p : Place} {l : Layer} {T : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
     {x : Paid} {d w u o t v z : MachineState} {y target : ℕ}
     (launch : Launch x d w) (hand : HandedAt x d w l y u o t target v z)
@@ -98,14 +97,13 @@ end Uniform2752.Reader.PaidCylinder
 
 namespace Uniform2752.Reuse.Mask.LogRows.Step
 open ShrincsGolf _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.CountScreen (newCT)
 noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 24000
 
 variable {D : Finset Query} {A : Type} [Fintype A] {l : ℕ}
-    {R : RowLayout D A} {H : Set D} (hb : Bank.book ⊆ D) (s : Step R H l)
+    {R : RowLayout D A} {H : Set D} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (s : Step R H l)
     {a : A} {Y : D → Ans} {o : Opp (l+1)}
 
 theorem row_at_prev (prev : s.prev a Y = some o) :

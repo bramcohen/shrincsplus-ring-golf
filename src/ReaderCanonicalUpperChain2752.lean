@@ -6,7 +6,7 @@ import Uniform2752NonceOneSidedRing
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.Signer.Scan.Attached.Route (row)
@@ -39,7 +39,7 @@ def upperRepresentative (p : Place) : Layer → Place
   | .ht1 => (0,0,p.2.2)
   | .ht0 => (0,p.2)
 
-structure CanonicalUpperTable {D : Finset Query} (hb : Bank.book ⊆ D)
+structure CanonicalUpperTable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (raw : RawTable) (H : Hash) (x : Paid) (Y : D → Ans) : Prop where
   topWord : ∀ (i : Fin (leaves 3)) (j : Fin 3),
     Y (endpoint hb 3 0 i j) = feedAt raw H (idxL 3 0 i.val (19+j.val) (stop 3))
@@ -51,7 +51,7 @@ structure CanonicalUpperTable {D : Finset Query} (hb : Bank.book ⊆ D)
   lowerBlock : ∀ l : Layer,
     fullBlock (fun j : PaidCell D (upperRepresentative x.p l) l => Y j.val) x.h
 
-variable {D : Finset Query} (hb : Bank.book ⊆ D) (C : Calls D) (p : Place) (Y : D → Ans)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D) (p : Place) (Y : D → Ans)
 
 private def beforeRecord : (l : Layer) → Option (Opp ((layerNumber l).val+1))
   | .ht2 => rec3 hb C Y

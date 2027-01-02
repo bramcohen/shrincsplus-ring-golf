@@ -11,7 +11,6 @@ open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.OfferClass (offerOf)
 open _root_.Alias29.U2752.MaskClasses (inG row2752 kindRow htOfKind offerAddr2752 placeOf)
 open _root_.Alias29.U2752.PacketClassifier (classifyQuery classify_msg)
-open _root_.Alias29.U2754.Images (Bank)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame_msg msg)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -28,7 +27,7 @@ set_option maxHeartbeats 3200000
 
 variable {D : Finset Query}
 
-def posteriorPaidPolicy (hb : Bank.book ⊆ D)
+def posteriorPaidPolicy (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) : Policy D :=
   ⟨hb, paidBase hb input, Uniform2752.Reader.Prep.Measure.Owner.zeroExit, focusedEntry input,
     fun _ => False⟩
@@ -53,7 +52,7 @@ theorem row_off_msg {q : Query} {addr : Addr}
   rw [← eq, noRow] at row
   contradiction
 
-theorem posteriorPaidFoot_off_msg (hb : Bank.book ⊆ D)
+theorem posteriorPaidFoot_off_msg (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (h : Tables D) (d : ↥D)
     (held : focusedFoot (posteriorPaidPolicy hb input) FocusedOwner.E h d) :
@@ -73,7 +72,7 @@ theorem posteriorPaidFoot_off_msg (hb : Bank.book ⊆ D)
   · obtain ⟨p, _, j, rfl, _, _⟩ := owner
     exact row_off_msg j.property
 
-theorem paidDecisions_spliceMsg (hb : Bank.book ⊆ D)
+theorem paidDecisions_spliceMsg (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (h : Tables D) (dummy : ↥msgCoordinates → BitVec 256) :
     decisions hb (paidBase hb input) (spliceMsg h dummy) = decisions hb (paidBase hb input) h := by

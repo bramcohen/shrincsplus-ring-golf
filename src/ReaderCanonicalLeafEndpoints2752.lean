@@ -9,7 +9,7 @@ open ShrincsGolfCandidate.S2795.Scheme (evalWithAnswerFn_hQuery)
 open _root_.Alias29.Images.FieldTree (Node HI_A chainNodeOf startOf)
 open _root_.Alias29.Images.Tree (htN)
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Uniform2752.Reader.Program (queryList)
 open _root_.Uniform2752.Reader.PlaceLayers
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt fedMixed)
@@ -95,7 +95,7 @@ theorem chainNodeOf_project (z : Ans) : (chainNodeOf z).toNat = (project z).val 
   rw [Nat.mul_comm (z.toNat / 2^128 % 2^64 % 131) (2^121)]
   exact Nat.mod_eq_of_lt (small.trans (by decide))
 
-theorem canonicalLeafEndpoint {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem canonicalLeafEndpoint {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (r : RawTable) (H : Hash) (Y : D → Ans)
     (l t : ℕ) (hl : l < 4) (ht : t < treesL l)
     (i : Fin (leaves l)) (j : Fin 3)

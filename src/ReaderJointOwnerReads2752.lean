@@ -7,13 +7,13 @@ import Uniform2752NonceOwnerStart
 /-! The ordered owner reads agree with the canonical paid block. See ReaderJointCarrier2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open _root_.Alias29.U2752.MaskClasses (row2752)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
 open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint endpoint_fixed fullBlock leaves ownerCarry stop top_fixed)
@@ -50,9 +50,9 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-theorem deepZeros_eq_ordinary {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem deepZeros_eq_ordinary {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (s : SeedWords) (h : Tables D) (p : P) :
     deepZeros D s h p = ordinaryZeros s (extend D ∅ h) p := by
   let H := extend D ∅ h
@@ -60,7 +60,7 @@ theorem deepZeros_eq_ordinary {D : Finset Query} (hb : Bank.book ⊆ D)
     labels_eq s H (extend D ∅ (mask h)) (by
       intro l _ _
       let c := (l, operands (U s H) l)
-      have mem : deepQuery c ∈ D := hb (Bank.included rfl)
+      have mem : deepQuery c ∈ D := hb (_root_.Alias29.U2754.Images.Bank.included rfl)
       change H (deepQuery c) = extend D ∅ (mask h) (deepQuery c)
       simpa [H, extend, mem] using (mask_deep_query h c mem).symm)
   funext i
@@ -124,7 +124,7 @@ private theorem allowed_shape {p : P} (L : Width.Labels (width p) Alphabet)
       · change 6-d.val < 7
         omega
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
 
 theorem normalizedShift_splice_on_row (raw : RawTable) (h : Tables (domain a Q))
     (s : SeedWords) (dummy : ↥msgCoordinates → BitVec 256)
@@ -188,7 +188,7 @@ private theorem normalizedSpliced_nonquarter_word (raw : RawTable) (h : Tables (
     (off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q) :
     extend (domain a Q) ∅ (spliceMsg (normalizedShift a Q raw s h) dummy) q =
       extend (domain a Q) ∅ h q := by
-  have mem := bank a Q (Bank.included one)
+  have mem := bank a Q (_root_.Alias29.U2754.Images.Bank.included one)
   let d : ↥(domain a Q) := ⟨q, mem⟩
   have same : shift a Q s h d = h d :=
     phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h d off
@@ -239,7 +239,7 @@ theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain
   let G := _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p (focus E p (fun j => Y ((layoutDeep (domain a Q)).leaf.block p j)))
   have atWord (u : Query) (one : u.1 = 0) (row : row2752 u = some (.leaf p))
       (kept : E p u) : G u = extend (domain a Q) ∅ Y u := by
-    have mem := bank a Q (Bank.included one)
+    have mem := bank a Q (_root_.Alias29.U2754.Images.Bank.included one)
     let d : ↥(domain a Q) := ⟨u, mem⟩
     simpa [extend, mem, d] using paid_owner_at Y p d row kept
   change focused p (ordinaryZeros s H p) H q = G q

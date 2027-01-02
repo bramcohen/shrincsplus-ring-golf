@@ -35,7 +35,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
 
 open RiscvZkvm.Rv64
 open Physical (Slot)
-open Count (Snapshot Ordered)
+open Count (Snapshot)
 open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid ReturnedOffer NormalizedOffer deterministic_normalized_observation)
 open ReturnChoice.Source (EligiblePaid)
@@ -90,7 +90,7 @@ theorem inactiveSuccessOfObservation (hb : Bank.book ⊆ D) (Q : ℕ)
       let t := indexAt rs Q sites back ⟨z.1,ok⟩
       let w := runTrial rs Q sites back inside z
       ¬ (rs t).menu.active p → Offered w.sk w.h p →
-        ∃ r, Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
+        ∃ r, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed p (Count.physicalZeros w.sk w.h p) w.h
           ((offerInputs input f).start t p) ((offerInputs input f).higher t p) = some r := by
   intro rs z ok p t w _ out
   obtain ⟨x,v,u,sk,hash,rfl,ret,el⟩ := offered_to_eligiblePaid
