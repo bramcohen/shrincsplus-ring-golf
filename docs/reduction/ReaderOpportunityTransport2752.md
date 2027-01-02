@@ -243,3 +243,9 @@ same structural slot and *both valid* have the same unary selected source,
 even when their `chosen s` values differ. The replacement relation must
 prove validity at both endpoints; `Cache.valid` includes membership of the
 chosen value in the current label list, so it cannot be silently omitted.
+
+```lean
+theorem Cache.selected_eq_of_valid (c d : Cache) (s : Slot)
+    (variable : VariableSlot s) (hc : c.valid s) (hd : d.valid s) :
+    c.selected s = d.selected s
+```
