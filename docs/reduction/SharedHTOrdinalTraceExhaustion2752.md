@@ -40,3 +40,29 @@ This argument leaves the physical site validation local to each
 next unread call. Earlier reads from the cylinder and later
 rereads are handled by the known table, so neither of those
 cases requires a new site.
+
+## Reachable-table support for the decoder
+
+The `nextUnread_spec` theorem supplies two facts whenever a reached
+table agrees with the actual hash and `nextUnread` returns `some q`.
+First, the actual call list contains `q`. Second, the reached table
+has `none` at `q`. A trace step only changes the answer at such a
+missing packet, so every `some` entry of the initial known table is
+preserved by induction through the trace. In particular, the
+`cylinderKnown` entries on the already observed set remain known.
+The next unread packet cannot be in that set.
+
+The `CausalOrdinalTrace.snoc` constructor also requires each new
+site to be absent from all preceding sites. Induction gives a
+duplicate-free list of projected sites. Its length is at most the
+cardinality of a finite site type. Together with the existing
+`CausalOrdinalTrace.complete` bound by the raw call-list length,
+this supplies the two generic fuel bounds without a new numerical
+assumption.
+
+These lemmas do not identify a physical read site. The remaining
+unit-4 decoder gap is to map the first native unread call to an
+`Unread` packet and a site, and to prove that its site is fresh at
+each reached prefix. Unit 5 must then align that site with the
+completed model slot. Neither gap is discharged by the generic
+trace exhaustion theorem alone.
