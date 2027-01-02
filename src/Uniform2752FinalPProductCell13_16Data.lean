@@ -45,38 +45,13 @@ abbrev guard_ok : checkRange 0 2002 (checkGuardAt 13 stateBankCell gBankQ13 bank
   GBankQ13Guard.guard_ok
 
 theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
-    checkRange 0 2002 (checkWellFormedAt 13 stateBankCell j (bankAt13_16 j)) = true := by
-  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
-  · exact wf_ok_0
-  · exact wf_ok_1
-  · exact wf_ok_2
-  · exact wf_ok_3
-  · exact wf_ok_4
-  · exact wf_ok_5
-  · exact wf_ok_6
-  · exact wf_ok_7
-  · exact wf_ok_8
-  · exact wf_ok_9
-  · exact wf_ok_10
-  · exact GBankQ13Guard.wf_ok_11
-  · omega
+    checkRange 0 2002 (checkWellFormedAt 13 stateBankCell j (bankAt13_16 j)) = true :=
+  all12 wf_ok_0 wf_ok_1 wf_ok_2 wf_ok_3 wf_ok_4 wf_ok_5 wf_ok_6 wf_ok_7 wf_ok_8 wf_ok_9 wf_ok_10 GBankQ13Guard.wf_ok_11 j hj
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 13 16 9 rad13_16 quota13_16
-      stateBankCell sharedEBank panelOnes panelMask j (bankAt13_16 j) (bankAt13_16 (j + 1))) = true := by
-  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
-  · exact step_block_0
-  · exact step_block_1
-  · exact step_block_2
-  · exact step_block_3
-  · exact step_block_4
-  · exact step_block_5
-  · exact step_block_6
-  · exact step_block_7
-  · exact step_block_8
-  · exact step_block_9
-  · exact step_block_10
-  · omega
+      stateBankCell sharedEBank panelOnes panelMask j (bankAt13_16 j) (bankAt13_16 (j + 1))) = true :=
+  all11 step_block_0 step_block_1 step_block_2 step_block_3 step_block_4 step_block_5 step_block_6 step_block_7 step_block_8 step_block_9 step_block_10 j hj
 
 noncomputable section
 

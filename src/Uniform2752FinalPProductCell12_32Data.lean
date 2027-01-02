@@ -46,70 +46,13 @@ abbrev guard_ok : checkRange 0 2002 (checkGuardAt 12 stateBankCell gBankQ12 bank
   GBankQ12Guard.guard_ok
 
 theorem wf_ok_all (j : ℕ) (hj : j ≤ 11) :
-    checkRange 0 2002 (checkWellFormedAt 12 stateBankCell j (bankAt12_32 j)) = true := by
-  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
-  · exact wf_ok_0
-  · exact wf_ok_1
-  · exact wf_ok_2
-  · exact wf_ok_3
-  · exact wf_ok_4
-  · exact Cell12_16.wf_ok_5
-  · exact Cell12_16.wf_ok_6
-  · exact Cell12_16.wf_ok_7
-  · exact Cell12_16.wf_ok_8
-  · exact Cell12_16.wf_ok_9
-  · exact Cell12_16.wf_ok_10
-  · exact GBankQ12Guard.wf_ok_11
-  · omega
-
-private theorem rad5_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 5 = true := by decide +kernel
-private theorem rad6_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 6 = true := by decide +kernel
-private theorem rad7_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 7 = true := by decide +kernel
-private theorem rad8_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 8 = true := by decide +kernel
-private theorem rad9_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 9 = true := by decide +kernel
-private theorem rad10_eq : checkRadEqAtBlock 12 Cell12_16.rad12_16 rad12_32 10 = true := by decide +kernel
-
-private theorem step_block_5 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 5 bank5_12_32 bank6_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 5) rad5_eq rfl rfl Cell12_16.step_block_5
-private theorem step_block_6 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 6 bank6_12_32 bank7_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 6) rad6_eq rfl rfl Cell12_16.step_block_6
-private theorem step_block_7 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 7 bank7_12_32 bank8_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 7) rad7_eq rfl rfl Cell12_16.step_block_7
-private theorem step_block_8 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 8 bank8_12_32 bank9_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 8) rad8_eq rfl rfl Cell12_16.step_block_8
-private theorem step_block_9 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 9 bank9_12_32 bank10_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 9) rad9_eq rfl rfl Cell12_16.step_block_9
-private theorem step_block_10 :
-    checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask 10 bank10_12_32 bank11_12_32) = true :=
-  checkStepAt_congr_rad_quota (by decide : 5 ≤ 10) rad10_eq rfl rfl Cell12_16.step_block_10
+    checkRange 0 2002 (checkWellFormedAt 12 stateBankCell j (bankAt12_32 j)) = true :=
+  all12 wf_ok_0 wf_ok_1 wf_ok_2 wf_ok_3 wf_ok_4 Cell12_16.wf_ok_5 Cell12_16.wf_ok_6 Cell12_16.wf_ok_7 Cell12_16.wf_ok_8 Cell12_16.wf_ok_9 Cell12_16.wf_ok_10 GBankQ12Guard.wf_ok_11 j hj
 
 theorem step_ok_all (j : ℕ) (hj : j < 11) :
     checkRange 0 2002 (checkStepAt 12 32 9 rad12_32 quota12_32
-      stateBankCell sharedEBank panelOnes panelMask j (bankAt12_32 j) (bankAt12_32 (j + 1))) = true := by
-  rcases j with _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | _ | j
-  · exact step_block_0
-  · exact step_block_1
-  · exact step_block_2
-  · exact step_block_3
-  · exact step_block_4
-  · exact step_block_5
-  · exact step_block_6
-  · exact step_block_7
-  · exact step_block_8
-  · exact step_block_9
-  · exact step_block_10
-  · omega
+      stateBankCell sharedEBank panelOnes panelMask j (bankAt12_32 j) (bankAt12_32 (j + 1))) = true :=
+  all11 step_block_0 step_block_1 step_block_2 step_block_3 step_block_4 (checkStepAt_congr_rad_quota (by decide : 5 ≤ 5) (by decide +kernel) rfl rfl Cell12_16.step_block_5) (checkStepAt_congr_rad_quota (by decide : 5 ≤ 6) (by decide +kernel) rfl rfl Cell12_16.step_block_6) (checkStepAt_congr_rad_quota (by decide : 5 ≤ 7) (by decide +kernel) rfl rfl Cell12_16.step_block_7) (checkStepAt_congr_rad_quota (by decide : 5 ≤ 8) (by decide +kernel) rfl rfl Cell12_16.step_block_8) (checkStepAt_congr_rad_quota (by decide : 5 ≤ 9) (by decide +kernel) rfl rfl Cell12_16.step_block_9) (checkStepAt_congr_rad_quota (by decide : 5 ≤ 10) (by decide +kernel) rfl rfl Cell12_16.step_block_10) j hj
 
 noncomputable section
 
