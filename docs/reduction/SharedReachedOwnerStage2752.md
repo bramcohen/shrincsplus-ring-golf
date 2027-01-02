@@ -26,6 +26,19 @@ such a fiber by `w`. The carry at the stage start is fixed if it is
 read from the observed machine state. Its needed range is
 `carry < newCT 0`.
 
+The observation also fixes the *machine state* at the scheduled
+Owner start, which is useful for the carry. If
+`Chain.stageObs ... s.val g = Chain.stageObs ... s.val g'`,
+`Chain.stageObs_times` makes their `e s.val` clocks equal. The second
+component of that observation is `obsC` at this common clock. Its
+first projection makes the physical signing reveals equal. Apply
+`runAt_det` at the common clock (with `n=T`) to obtain equality of
+the entire `runAt` executions, hence of their machine states and
+compression counts. Thus every machine field, including the Owner
+carry, is constant on a witnessed reached observation fiber.
+This does not identify the constant state with the canonical paid
+handoff; that is the separate provenance problem below.
+
 For the coupling below, a width subfiber must itself be a coordinate
 cylinder or a disjoint union of such cylinders. Numerical width
 aggregation alone does not provide that property. Proving
