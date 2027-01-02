@@ -117,3 +117,29 @@ table there. For a canonical quarter focusedQuarter gives h at
 the actual packet with ordinaryZeros, which agrees with Y at the
 canonical one by phiShift_at_zero and the deep-zero equality.
 This proves equality on allowed queries only.
+
+## Replay a positive ordered owner observation
+
+Fix the paid table Y from the preceding section and
+c = ownerCarry hb (paidBase hb input) p Y. Suppose the ordered
+carry k has k.val = c.val and that the ordered observation
+returns some snapshot at jointOwnerStartAt input p k. The
+carry equality and c.isLt choose the focused arm of the joint
+start. Fin.ext of the carry equality identifies its input
+with c. The observation is therefore at the same machine
+state as the paid owner exit.
+
+Expand observed and apply checkedSome. Its witness i includes
+At Ordered.zeroExit and, for every j ≤ i, an allowed proof
+for each read before j. The focused-hash comparison provides
+equality at those reads for the one snapshot chosen by Checked.
+Apply at_iff to transfer At to the normalized paid owner
+hash at the same state. The two zeroExit predicates are
+definitionally equal, so i witnesses Owner.first at that hash.
+
+The place components of Uo₀.t and Uo₀.nb are both p. Their
+exitOne property reduces to this reflexive place equality and
+the first predicate just proved. This gives ¬ Uo₀.W at p.
+The positive observation and carry equality are the only
+remaining hypotheses of this local step. Prior owner failures
+require a different direction of comparison.
