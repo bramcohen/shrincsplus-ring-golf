@@ -18,7 +18,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.Services.StatusClasses
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab FibTab tab decodeLaw)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
+open Short2755.Primary.RootGame.Alias29.External (config)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
   (Slot castQ gameAt optionsAt quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid

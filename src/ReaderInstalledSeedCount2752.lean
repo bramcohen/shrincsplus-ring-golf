@@ -15,7 +15,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (domain bank)
 open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab tab)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
+open Short2755.Primary.RootGame.Alias29.External (config)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
   (Slot castQ gameAt optionsAt quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
