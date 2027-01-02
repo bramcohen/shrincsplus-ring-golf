@@ -106,4 +106,33 @@ def decode (s : String) (lengths : List Nat) : List Nat :=
 def decodeShort (s : String) (lengths : List Nat) : List Nat :=
   unpack (inflateShort (un85 s) lengths.sum) lengths
 
+/-- Reassemble a packed table page from byte or bit planes. Difference mode uses
+    addition modulo the cell width. XOR mode uses the previous decoded cell. -/
+def decodePlanes (s : String) (count width unit mode : Nat) : Nat := Id.run do
+  if count = 0 ∨ 256 < count ∨ width = 0 ∨ 180 < width ∨
+      (unit ≠ 1 ∧ unit ≠ 8) ∨ 2 < mode then
+    return 0
+  let stride := if unit = 8 then count else (count + 7) / 8
+  let planes := (width + unit - 1) / unit
+  let size := planes * stride
+  let bytes := inflateShort (un85 s) size
+  if bytes.size ≠ size then return 0
+  let modulus := 2^width
+  let mut previous := 0
+  let mut result := 0
+  for i in [:count] do
+    let mut cell := 0
+    for plane in [:planes] do
+      let base := plane * stride
+      let digit := if unit = 8 then bytes[base + i]!.toNat
+        else (bytes[base + i / 8]!.toNat >>> (i % 8)) &&& 1
+      cell := cell + (digit <<< (unit * plane))
+    let restored := if mode = 1 then (cell + previous) % modulus
+      else if mode = 2 then cell ^^^ previous else cell
+    previous := restored
+    result := result + (restored <<< (width * i))
+  return result
+
+#print axioms decodePlanes
+
 end Alias29.Streams

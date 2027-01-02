@@ -68,3 +68,14 @@ Both numbers are intermediate byte differences. The venue delta must
 include the decoder and any effect of R4, R1 and R2. The comparison is
 orthogonal to replacing the Frames encoding, and would overlap any cut
 that removes the same retained tables from the certificate closure.
+
+## Reproduction
+
+Run `python3 -IB docs/reduction/scripts/late_direct_planes_2752.py` to
+check the 540 inverse examples. To produce the three-file overlay,
+supply a source directory, a new output directory, the
+`docs/reduction/scripts` directory from `dacfe4c54fb`, and the packer
+checkout at `3bcb09729`. Copy the overlay and the updated
+`ImageStreamCodec2752.lean` into a scratch copy of the source. Compare
+pack2752.py in S2 venue mode on the two source directories, using
+`Uniform2752CertificateReduced` and `certificate_reduced` as roots.
