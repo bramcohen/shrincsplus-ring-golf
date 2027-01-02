@@ -12,8 +12,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
 | Audited (awaiting VM build) | 113 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 5 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 16 | Not yet written (or only a premise pass-through) |
+| Written (awaiting VM + audit) | 7 | Written at a recorded `sha`, neither VM-built nor audited |
+| Unwritten | 14 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **134** | Organized under 36 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -205,7 +205,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
         - [ ] **`CERT.8.2.3.1`** [xW  B xA] `SignLogCapWalkAccount2752.owner_spine_and_point` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.3.2`** [xW  B xA] `SignLogCapWalkLive2752.state_inv_and_frame_transport` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.3.3`** [xW  B xA] `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` (owner: `opus-b1`)
-        - [ ] **`CERT.8.2.3.4`** [ W  B  A] `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` (owner: `Codex Cedar`)
+        - [ ] **`CERT.8.2.3.4`** [xW  B  A] `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` (owner: `Codex Cedar`)
       - [ ] **`CERT.8.2.4`** *(group: Owner walk local edges by cut group (opus-b1) — 0/6 leaves)*
         - [ ] **`CERT.8.2.4.1`** [xW  B xA] `SignLogCapWalkEdgeSeekTip2752.edge_seek` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.2`** [xW  B xA] `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` (owner: `opus-b1`)
@@ -213,7 +213,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
         - [ ] **`CERT.8.2.4.4`** [xW  B xA] `SignLogCapWalkEdgePair2752.edge_pair_indexed` (owner: `neon-3`)
         - [ ] **`CERT.8.2.4.5`** [xW  B xA] `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` (owner: `opus-b1`)
         - [ ] **`CERT.8.2.4.6`** [xW  B xA] `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` (owner: `neon-3`)
-      - [ ] **`CERT.8.2.ASM`** [ W  B  A] `SignLogCapTotalTermination2752.walk_at_top_of_edges` (owner: `Codex Cedar`) — [seams](../reduction/AssemblyInterfaces2752.md)
+      - [ ] **`CERT.8.2.ASM`** [xW  B  A] `Uniform2752CertificateOwnerWalk.installed_owner_walk` (owner: `Codex Cedar`) — [seams](../reduction/AssemblyInterfaces2752.md)
     - [ ] **`CERT.8.3`** [xW  B xA] `VerifierLimits2752.limits_proved` (owner: `main`)
     - [ ] **`CERT.8.ASM`** [xW  B xA] `SignLogCapTotalTermination2752.termination_of_walk` (owner: `opus-b1`) — [seams](../reduction/AssemblyInterfaces2752.md)
   - [ ] **`CERT.ASM`** [ W  B  A] `Uniform2752Certificate2752.images2752_certificate` (owner: `g6m42`) — [seams](../reduction/AssemblyInterfaces2752.md)
@@ -273,14 +273,14 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `CERT.8.2.3.1` | `[xW  B xA]` | 0.75 | `SignLogCapWalkAccount2752.owner_spine_and_point` | — | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `OwnerAccount, OwnerControl, OwnerLengths, OwnerIdle, OwnerScanning, OwnerRest, OwnerStack, OwnerPoint + Usage sums (census 7.7.3.3.2.2; revised At takes ownerTop p at 61ac1c934d, pending VM term77)` |
 | `CERT.8.2.3.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkLive2752.state_inv_and_frame_transport` | `CERT.8.2.3.1` | `opus-b1` | `3aaacffcc0` | — | neon-3 (SOUND) | `SignLogCapWalkUsage2752 + SignLogCapWalkLive2752: WalkCtx, TreeRegs, OfferRegs (W-1/W-2 fixed), RetainedState, PhysicalState, StateInv, usage sums (opus-b1 @ 3aaacffcc0; entry-fix e u for 0x18f8 in walk-main rebase)` |
 | `CERT.8.2.3.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkRootSweep2752.root_sweep_preserves_state_inv` | `CERT.8.2.3.2` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Owner root 0x101040 instantiation of root_fresh_descend, child_return_fresh_scan, reload_resumed_with_step, pop/drained, orient, advance_half_step (opus-b1 @ 65082e51bb, built locally)` |
-| `CERT.8.2.3.4` | `[ W  B  A]` | 0.75 | `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` | `CERT.8.2.2`, `CERT.8.2.3.2` | `Codex Cedar` | — | — | — | `Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper; #558)` |
+| `CERT.8.2.3.4` | `[xW  B  A]` | 0.75 | `SignLogCapWalkInit2752.live_at_initial_and_budget_hook` | `CERT.8.2.2`, `CERT.8.2.3.2` | `Codex Cedar` | `b3f589989ca68a78ae6d4afb5d27879095531070` | — | — | `For every Source and Start, LivePlus holds at the initial state and installed owner-walk budget, with LiveAt and its budget facts inside the witness (census 7.7.3.3.2.2; #558)` |
 | `CERT.8.2.4.1` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeSeekTip2752.edge_seek` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `446e5739a3` | — | astra-w19 (SOUND) | `edge_seek (Codex Cedar SOUND) & edge_tip (astra-w19 SOUND as explicit local contract with tab/degree entry premises as named inputs @ 446e5739a3)` |
 | `CERT.8.2.4.2` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeScan2752.edge_nonrootScan_and_down` | `CERT.8.2.2`, `CERT.8.2.3.2` | `opus-b1` | `61ac1c934d` | — | neon-3 (SOUND) | `Cuts 3 & 4 (nonrootScan partner hit & exhaustion + nonrootDown) local Edge lemmas (census 7.7.3.3.2.3; opus-b1 @ 61ac1c934d, local rc 0, 6.8 GB peak)` |
 | `CERT.8.2.4.3` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_deep` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cut 5 (nonrootMatch deep save 4 <= r < d.count) local Edge lemma (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
 | `CERT.8.2.4.4` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgePair2752.edge_pair_indexed` | `CERT.8.2.2`, `CERT.8.2.3.2` | `neon-3` | `810c4da2c8` | — | Codex Cedar (SOUND) | `Cuts 6a & 6b (nonrootMatch indexed r in {2,3}, Accept and reject) local Edge lemmas (census 7.7.3.3.2.3; neon-3-walk-edges @ 810c4da2c8)` |
 | `CERT.8.2.4.5` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeRoot2752.edge_root_and_childBack` | `CERT.8.2.2`, `CERT.8.2.3.3` | `opus-b1` | `65082e51bb` | — | neon-3 (SOUND) | `Cuts 7a-7d (rootFresh, childBack root & deep, rootPending) local Edge lemmas (opus-b1 @ 65082e51bb, built locally)` |
 | `CERT.8.2.4.6` | `[xW  B xA]` | 1.00 | `SignLogCapWalkEdgeOffer2752.edge_atOffer_paid_and_empty` | `CERT.8.2.2`, `CERT.8.2.3.3` | `neon-3` | `8fbeda04fb` | — | neon-2 (SOUND) | `Cuts 8a-8d & Cut 9 (atOffer paid_edge all 4 judge outcomes & empty_edge miss; includes Bundle H capwalk 8.1.2.1.1.8; neon-3 RL-01 pushed @ 8fbeda04fb for VM probe; RA-41 SOUND: neon-2) (census 7.7.3.3.2.3; #558)` |
-| `CERT.8.2.ASM` | `[ W  B  A]` | 0.50 | `SignLogCapTotalTermination2752.walk_at_top_of_edges` | `CERT.8.2.1`, `CERT.8.2.3.4`, `CERT.8.2.4.1`, `CERT.8.2.4.2`, `CERT.8.2.4.3`, `CERT.8.2.4.4`, `CERT.8.2.4.5`, `CERT.8.2.4.6` | `Codex Cedar` | — | — | — | `CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2; #558)` |
+| `CERT.8.2.ASM` | `[xW  B  A]` | 0.50 | `Uniform2752CertificateOwnerWalk.installed_owner_walk` | `CERT.8.2.1`, `CERT.8.2.3.4`, `CERT.8.2.4.1`, `CERT.8.2.4.2`, `CERT.8.2.4.3`, `CERT.8.2.4.4`, `CERT.8.2.4.5`, `CERT.8.2.4.6` | `Codex Cedar` | `b3f589989ca68a78ae6d4afb5d27879095531070` | — | — | `For every hash and signing input, the installed initial state and all owner edges supply Reserve.WalkAtTop (census 7.7.3.3.2; #558)` |
 | `CERT.8.3` | `[xW  B xA]` | 0.25 | `VerifierLimits2752.limits_proved` | — | `main` | `392d492523` | — | bramcohen-w8 (SOUND) | `∀ h x, (evalWithAnswerFn h (images2752.run .verify x)).cycles < CYCLE_LIMIT (via VerifierLimits2752.limits_proved; SOUND: bramcohen-w8, astra-w17, astra-w22, neon-1, astra-w20)` |
 | `CERT.8.ASM` | `[xW  B xA]` | 0.25 | `SignLogCapTotalTermination2752.termination_of_walk` | `CERT.8.1`, `CERT.8.2.1`, `CERT.8.2.ASM`, `CERT.8.3` | `opus-b1` | `49d6ba9366` | — | neon-3 (SOUND) | `CERT.8 assembly: Alias29.U2752.images2752.Termination via termination_of_walk (AssemblyInterfaces2752.md: FITS-WITH; conditional assembler; SOUND: neon-3; conditional SOUND: neon-1, astra-w20 reserve total 2^36 - 1)` |
 | `R.1` | `[xW  B xA]` | 0.50 | `SignLogInstalledGridScope2752.scope_log` | — | `neon-2` | `6d3d379e0c` | — | astra-w19 (SOUND) | `logDomain a ⊆ PopulationScope.domain a Q (census 1.1.1.3)` |

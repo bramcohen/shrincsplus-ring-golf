@@ -947,11 +947,11 @@ verdict = "SOUND"
 id = "CERT.8.2.3.4"
 module = "SignLogCapWalkInit2752"
 theorem = "live_at_initial_and_budget_hook"
-statement = "Initiality Source + Start -> LiveAt ctx (budget H) t0 and BudgetOK accounting hook (census 7.7.3.3.2.2; carbon-3 paper; #558)"
+statement = "For every Source and Start, LivePlus holds at the initial state and installed owner-walk budget, with LiveAt and its budget facts inside the witness (census 7.7.3.3.2.2; #558)"
 premises = ["CERT.8.2.2", "CERT.8.2.3.2"]
 owner = "Codex Cedar"
 est_days = 0.75
-sha = ""
+sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
 auditor = ""
 verdict = ""
@@ -1036,9 +1036,9 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.ASM"
-module = "SignLogCapTotalTermination2752"
-theorem = "walk_at_top_of_edges"
-statement = "CERT.8.2 assembly: ∀ h x, WalkAtTop h x via OwnerWalk.walk_of_edges (census 7.7.3.3.2; #558)"
+module = "Uniform2752CertificateOwnerWalk"
+theorem = "installed_owner_walk"
+statement = "For every hash and signing input, the installed initial state and all owner edges supply Reserve.WalkAtTop (census 7.7.3.3.2; #558)"
 premises = [
   "CERT.8.2.1", "CERT.8.2.3.4",
   "CERT.8.2.4.1", "CERT.8.2.4.2", "CERT.8.2.4.3",
@@ -1046,7 +1046,7 @@ premises = [
 ]
 owner = "Codex Cedar"
 est_days = 0.5
-sha = ""
+sha = "b3f589989ca68a78ae6d4afb5d27879095531070"
 job = ""
 auditor = ""
 verdict = ""
