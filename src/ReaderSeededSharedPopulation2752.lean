@@ -6,19 +6,23 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (RawTable)
-open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (tg)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F tg)
+open _root_.Uniform2752.Reader.ConcreteKernel (freshAtMember liftedPerm2752_row)
+open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752)
+open _root_.Uniform2752.Reader.SourceObservation (gridRow gridTag)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (Menu)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier (Var)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain messages sites trials)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (AtDraw ChainReleaseLocal DirectData IssuedEvidence OwnerInputs PointOwner pinnedReads sharedAtDrawOfRelease
+  (AtDraw ChainReleaseLocal DirectData IssuedEvidence OwnerInputs PointOwner indexAt pinnedReads sharedAtDrawOfRelease
    sharedData sharedRelease_of_tape)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open CappedWriter (size)
-open Channel
+open Channel Channel.Live
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -78,6 +82,28 @@ theorem seededSharedAtDraw_of_tape
     (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
     (sites a Q) S.back (trials a Q) S.readout factor
 
+theorem seededShared_gridTag :
+    let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+    letI := S.memberTab
+    letI : Nonempty (Fin S.dk.N) := S.neFin
+    ∀ (i : PairGrid (S.P.space (Q - 6))) (live : S.B.usable i.1),
+      gridTag (seededTags a Q input) a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i =
+        some (seededPaidTag a Q input b₀ (indexAt S.rows Q (sites a Q) S.back ⟨i.1, live⟩)) := by
+  intro S _ _ i live
+  let T := seededTags a Q input
+  let R := Fin (decoded a Q input).N
+  let t := indexAt S.rows Q (sites a Q) S.back ⟨i.1, live⟩
+  let e := matchedPerm2752 (F a Q input) T a (domain a Q) R
+    (rowFresh a Q input) (seededSame a Q input) (gridRow T a (domain a Q) Q R S.P i.1)
+  have moved : movedRow a Q input t = e := by
+    unfold movedRow freshAtMember e
+    rw [liftedPerm2752_row] <;> rfl
+  change (if rowFresh a Q input e then proposal a Q input e else none) =
+    some (seededPaidTag a Q input b₀ t)
+  rw [← moved, if_pos (movedRow_fresh a Q input t)]
+  exact seededPaidTag_selected a Q input b₀ t
+
+#print axioms seededShared_gridTag
 #print axioms seededSharedAtDraw_of_tape
 #print axioms seededSharedPopulation
 #print axioms seededSharedPopulation_issued
