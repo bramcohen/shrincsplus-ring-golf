@@ -1102,3 +1102,261 @@ tariffPos and the rate structure used by LateProductFastDPProof
 has a plain field, unlike the four-field structure in
 ChainOrderedProofExpansion. A name search alone cannot certify
 the extracted import list.
+
+### Joint signer and Reader screen on the #623 assembly
+
+Run `python3 -IB docs/reduction/scripts/size_signer_joint_2752.py`.
+The replay merges 084990a9ed with f4be0e7c7d, checks the resulting
+tree 335ea9ef and loads packer d15ad81a7a. It shakes three times.
+Base keeps the reduced certificate and image declarations. Length
+also keeps the WITH_LENGTH roots of the shifted Reader proposal.
+Alt substitutes spTop, spSuffix, spBranch, spOwner and inactive
+for the four paidBase facts, leaving the other twelve roots intact.
+The script checks that the listed declarations exist. The R1 pass
+freezes the certificate names in all cases, so the additional roots
+are internal. The v11 name failure still makes this sizing only.
+
+For each shake, charge lost modules at their existing R4 source
+and R1 body sizes. Keep Price and all nine signer roots from
+signer_consumer_cuts. Remove OwnerComplete and CertificateOwnerWalk.
+The full signer case also detaches the edge from CapMomentWitness
+to A5FirstReturn. Holding A5FirstReturn explicitly gives the
+same measured loss as leaving that edge attached. The four boot
+and return imports HT3LeafReturned, IndexedBootReturned,
+IndexedBootFrame and PhysicalBoot are already reachable even
+in the detached base case.
+
+The following are measured on Length. The last two columns are
+bytes in the existing shake before any replacement costs.
+
+| Signer case | Modules lost | R4 B | R1 body B |
+|---|---:|---:|---:|
+| Full | 470 | 2,314,677 | 1,930,707 |
+| Keep first return | 178 | 906,816 | 736,297 |
+| Keep A5Stopped | 181 | 909,637 | 738,458 |
+| Keep S11Owner and CapWalkInit | 52 | 279,429 | 231,760 |
+| Remove only OwnerComplete and detach | 383 | 1,893,630 | 1,583,404 |
+| Remove only CertificateOwnerWalk and detach | 65 | 329,612 | 270,764 |
+
+Of the 961 modules lost under the full base cut, Length restores
+491 (2,236,885 R4 B, 1,870,278 R1 body B). THIN restores exactly
+the same set. NoncePaidBase alone also restores this set. All other
+Length roots together restore none, even with the two Alt suppliers.
+
+* ReaderPaidCylinder restores 407 modules. ReaderFocusedPrepared
+  returns 352 and R3uCalls returns 90, with 35 shared. ReaderPaidTrace
+  and SignLogTraceReplay return none. The three upper facts use
+  records from paidFocusedCalls_visits and the owner fact uses
+  focusedOwnerFacts on the same calls.
+* ReaderTopCylinder restores a disjoint 84 through HT3SelectedTop.
+  Dropping paidBase_covers alone does not remove this dependency.
+  The topHit predicate uses A5.Paid and A5.Launch, and top_common
+  invokes label_eq_of_fullPass to identify the labels.
+
+Alt removes 64 of the 95 Reader-only modules, measured at 239,991
+R4 B and 181,202 R1 body B in Length. No new module is introduced.
+The 491 restored signer modules belong to Base, so these are two
+different effects. Only a joint change earns the second saving.
+
+#### From body bytes to a replacement budget
+
+Use the [matched checker measurement](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8298412446)
+of 39,940,970 B for Base before the FieldSimp change. Its excess
+over the gate is 6,386,538 B. Estimate packed bytes using the fixed
+ratio 39,940,970 / 45,235,803 from Base. Charge the difference
+in whole R1 size from Base for the Reader increment. This captures
+changes to declarations and names in shared modules too.
+
+For the five providers multiply the measured H, L, B, K, C and
+shared body losses by 125, 100, 130, 130, 125 and 130 respectively,
+sum, then divide by 200. For split, Warm and signer use fractions
+125/200, 200/200 and 150/200 of their separate body losses.
+Apply the packed ratio and round down once per group, including
+the Reader increment. The estimated packed replacement costs are
+2,550,000, 20,000, 600,000 and 750,000 B respectively, including
+the boot split in signer. No separate paired walk credit is used.
+
+In Length the five, split and Warm together expose 5,259 modules
+and 15,717,360 R1 body B. The full signer cut adds another 470,
+for 5,729 modules and 17,648,067 R1 body B. The measured intersection
+is empty, with no extra loss or restoration upon combining the cuts.
+The same disjointness test applies separately to Base and Alt.
+It does not test imports in unwritten replacements.
+
+As an example, the estimated gross Length reductions are 6,521,944,
+860,973, 1,332,026 and 1,278,538 packed B. The estimated Reader
+increment is 288,498 B. Thus the remaining estimated gap is
+6,386,538 + 288,498 + 3,920,000 − 9,993,481 = 601,555 B.
+Keeping A5Stopped exposes only 489,016 estimated gross signer B,
+less than the assumed cost. Even the full signer loss at 100%
+would yield less than the 1,880,093 gross B needed at this midpoint.
+
+The first three numeric columns below are measured bytes. The
+last two are estimated packed bytes. Positive margin denotes
+room under the cap after all four estimated replacements.
+
+| Roots | R4 | Whole R1 | Signer R1 bodies exposed | Net signer | Margin |
+|---|---:|---:|---:|---:|---:|
+| Base | 53,775,990 | 45,235,803 | 3,779,850 | 1,753,065 | +910,907 |
+| Length | 54,169,734 | 45,562,547 | 1,930,707 | 528,538 | −601,555 |
+| Alt | 53,899,728 | 45,350,396 | 3,789,645 | 1,759,551 | +816,464 |
+
+Base omits the Reader increment and serves only as a control.
+Alt has an estimated Reader increment of 101,179 B and a gap
+before signer of 943,087 B. The estimated signer gross must
+therefore cover 1,693,087 B before paying for other missing work.
+The next table shows what remains when an Alt replacement imports
+existing proofs. Exposed body bytes and counts outside Alt are
+measured. Margins are estimates before paying for outside modules.
+
+| Additional imports on Alt | Exposed signer R1 B | Outside Alt | Margin B |
+|---|---:|---:|---:|
+| A5Joint | 3,239,331 | 0 | +452,039 |
+| A5Actual | 1,870,742 | 0 | −454,258 |
+| A5Stopped | 1,925,264 | 0 | −418,153 |
+| A5Joint, RetainedWalk, OwnerReferenceCarry and CapWalkInit | 1,660,056 | 0 | −593,777 |
+| ReaderPaidCylinder | 2,488,334 | 60 | −45,281 |
+| ReaderTopCylinder | 3,231,740 | 3 | +447,012 |
+| ReaderFocusedPrepared | 2,669,205 | 28 | +74,494 |
+| R3uCalls | 3,396,625 | 31 | +556,201 |
+
+Returning a provider also consumes this same margin. Apply the
+group weights above to the measured returned bodies, then convert
+and floor the total penalty per row. On Alt this costs an estimated
+842,512 B for Sweep, 1,635,418 B for Low345 and Low6 together,
+or 702,088 B for Narrow. Only Narrow fits individually and leaves
+114,376 B before new wiring and packer repairs.
+
+#### Proof gaps
+
+The estimated change is +0 μG only for proofs of the same bounds.
+The comparisons keep the signer, verifier, limits and game fixed.
+A split of BootProof.topCall and the returnedPC test at 0x1010
+must preserve top_call_trace_with_boot, the ordered calls, miss
+and hit register conclusions, and the successful seed prefix.
+The replacement needs its own length bound, retry memory facts,
+progress for every owner edge, capped rows, actual cover and the
+installed issue proof. None follows from a PC test alone. Reusing
+the old price proof through A5FirstReturn forfeits most of the
+Length reduction. A common trace proof with projections may reduce
+repeated kernel work. Elaboration, time and peak memory are gaps.
+
+Alt is only a supplier test for the proposed empty rows. There is
+a separate mathematical gap. Inactive lists can remove opportunities
+from the Reader record while the installed score still counts
+physical failures. The scalar comparison C(p) ≤ R for the empty
+mask must be proved for that same score. The paidBase comparison
+does not establish it. The budget below the gate, if any, must also
+cover that proof, the replacement row definitions and final wiring.
+No Alt credit is available on the current proof.
+
+### Actual cover, retry and issuance
+
+Run `python3 -IB docs/reduction/scripts/size_signer_retry_2752.py`
+on the same three pins. This uses the Alt shake above. Each output
+row gives the label, number of signer modules restored, restored
+R4 bytes, restored R1 body bytes, remaining exposed R1 body bytes
+and estimated margin in packed bytes. The last column uses the
+same 75% and price ratio, less 1,693,087 B. All other numeric
+columns are measured by traversing the indicated imports.
+
+The long chain from installedActualCover runs from A5Actual through
+A5SignFull, A5SignPick, A5SimClose, A5WalkCover, A5FirstReturn,
+A5Cover, A5Stopped, A5Retry, A5Fuel and A5Edge to A5Selected.
+Of the measured 1,918,903 B restored by A5Actual, 1,852,511 are
+already restored by A5Selected. Replacing just the final cover
+argument could therefore remove at most 66,392 R1 body B if that
+supplier stays. RetainedBankSelected imports it independently.
+StageLocations and TargetTail individually restore zero, so
+installedStages in A5Tail is a candidate for separate reuse.
+
+#### A common proof for retries
+
+There is a potential way to reuse the successful and failed cases
+of one launch. Keep the statement of launchVisitFrom in A5Selected.
+For the actual launch and the very same stage program it supplies
+Reached, ComparedVisit at 2,794,000,000 and BankFrom the old state
+on each failure. The constants here are read directly from the
+theorem statements. RetainedBankSelected.selectedKept already uses
+physicalLaunchGoal and this result to carry the bank from the tree
+via the old state. PaidKept.issuePath also uses the failure case
+to provide the counts, agreement and preserved bank to retryIssued.
+
+For actual cover, the existing Returned.initialKept in
+RetainedBankStopped gives an exit link from tailEntry with allowance
+4,416,150,000, the empty ScanKept at indices zero and PaidProgressKept.
+In the proof of Returned.stops, use initialKept instead of initialB.
+If the stopped test fails, the same Boolean conversion gives Issues.
+Apply issueFuelKept to tailLoaded, the paid progress, the scan and
+these Issues. This gives success at reserve 0 0. Compose the exit
+link using reserve_room and contradict the hypothesized missing output
+as in Returned.stops. The resulting statement can be passed through
+actualCoverOfReturned once a return is supplied for every successful
+root evaluation. This is a proposed proof, with elaboration open.
+
+The distinction between ScanAt and ScanKept matters. The unbanked
+SelectedPaths quantifies over every ScanAt. The available selectedKept
+requires the additional bank invariant. Projecting its result cannot
+supply this stronger premise on arbitrary inputs. Keep the bank
+through the skip, failure and reentry cases. The existing retained
+proofs also import the banked A5 versions. In particular, redirecting
+A5Cover directly to RetainedBankStopped without moving declarations
+would keep A5Stopped. The estimates below retain those imports and
+give no separate credit for rewriting the fuel proof.
+
+#### Import budget for the proposed proof
+
+In every row replace A5Selected, preserving its six imports other
+than RingReadSeek and A5Induction. This includes A5Startup and hence
+the existing pricedReturn, jointHit and boot facts. The outer row
+also holds A5Tail, RetainedIssueBoot, RetainedBankStopped and S11Outer.
+This tests the top-level hit and miss proofs together with both boot
+interfaces. The first numeric column is measured on Alt. The second
+is estimated before paying for any missing scalar or wiring work.
+
+| Additional roots beyond outer | Restored R1 B | Margin B |
+|---|---:|---:|
+| None | 668,533 | +373,753 |
+| RingReadSeek | 1,502,247 | −178,343 |
+| A5Induction | 1,822,617 | −390,496 |
+| Both | 1,923,834 | −457,524 |
+| S11Installed | 1,925,498 | −458,626 |
+| S11Installed and both | 2,113,494 | −583,119 |
+
+The two excluded imports supply firstSeeksWithRows and pairedSeeks
+to ownerBodyBank. They also supply firstSeeksWithRows and pairedSeeksHit
+to Launch.ownerSelected in RetainedSearch. The success branch must
+produce both arrival and SelectedAt. A failure comparison alone cannot
+do this. The row retaining S11Installed without the two seek proofs
+thus has an additional gap even though it already exceeds the budget.
+
+S11Complete.completeOfCappedRows consumes issue and capped rows
+separately. Blocking RetainedPayment models a replacement for the
+payment proof used by RetainedIssue.loopKept. Blocking RetainedAtHit
+instead keeps more of the existing issuance chain. These tests hold
+the outer roots and S11Complete. The remaining three rows each
+add the indicated requirement to the payment case.
+
+| Replacement boundary | Restored R1 B, measured | Margin B, estimated |
+|---|---:|---:|
+| RetainedIssue | 833,073 | +264,792 |
+| RetainedPayment | 836,205 | +262,718 |
+| RetainedAtHit | 944,365 | +191,093 |
+| ReaderMenuStart | 1,463,853 | −152,918 |
+| No additional replacement | 2,089,820 | −567,442 |
+| Payment with S11Owner | 1,309,896 | −50,966 |
+| Payment with CapWalkInit | 1,884,999 | −431,807 |
+| Payment with both | 2,161,792 | −615,102 |
+
+The payment boundary leaves only an estimated 262,718 B beyond
+the assumed signer allowance. A viable version would need one
+replacement proving both launchVisitFrom and the successful issuance
+path, plus new capped rows and walk initialization without their
+old suppliers. ReaderMenuStart supplies OwnerView.rowsStart to
+OwnerView.writeTable. Live.Hit.selected in RetainedSearch needs
+that table even if JoinedHit is omitted. The expensive payment
+path therefore cannot be removed by dropping JoinedHit alone.
+
+All these proofs, the consistency of the new imports, and the cost
+of checking the common trace are gaps. The estimate assumes +0 μG
+with exactly the existing physical and probabilistic bounds.
