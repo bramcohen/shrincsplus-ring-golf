@@ -57,15 +57,43 @@ theorem complete_mem (sk : SecretKey) (h : Hash) (q : Query) :
   simp only [complete,queryList_bind,List.mem_append,signing_mem,mem_toList,
     mem_univ,true_and]
 
+open _root_.Alias29.U2752
+open _root_.Alias29.Images
+open ShrincsGolfCandidate.S2795.Scheme (hQuery evalWithAnswerFn_hQuery)
+
+abbrev KeyInfo := (Startup.Node × Startup.Node) × BitVec 256 × BitVec 256
+
+def diagnose (k : SecretKey) : OracleComp HashSpec KeyInfo := do
+  let top ← Top.root Top.scanFull k
+  let pair := KeygenTie.narrow (top.getD (0,0))
+  let x ← hQuery (Pk.merge pair)
+  let y ← hQuery (Pk.repeatQ 0 x)
+  return (pair,x,y)
+
+def enriched (k : SecretKey) := complete k >>= fun _ => diagnose k
+
+theorem diagnose_eval (k : SecretKey) (h : Hash) :
+    evalWithAnswerFn h (enriched k) =
+      let pair := KeygenTie.narrow ((evalWithAnswerFn h (Top.root Top.scanFull k)).getD (0,0))
+      let x := h (Pk.merge pair)
+      (pair,x,h (Pk.repeatQ 0 x)) := by
+  simp only [enriched,diagnose,evalWithAnswerFn_bind,evalWithAnswerFn_hQuery,evalWithAnswerFn_pure]
+
 variable [Fintype B] (sk : B → SecretKey)
 
-def allScan (D : Finset Query) := setupScan (fun b => complete (sk b)) D
+def allScan (D : Finset Query) := setupScan (fun b => enriched (sk b)) D
 
 theorem all_used (b : B) (f : Tab D) (q : Query) :
     q ∈ used (allScan sk D b) f ↔ q ∈ D ∧
       (q ∈ queryList (extend D ∅ f) (programs .keygen (sk b)) ∨
-        ∃ m, q ∈ queryList (extend D ∅ f) (programs .sign (sk b,m))) := by
-  rw [allScan,used_iff,complete_mem]
+        (∃ m, q ∈ queryList (extend D ∅ f) (programs .sign (sk b,m))) ∨
+        q ∈ queryList (extend D ∅ f) (diagnose (sk b))) := by
+  rw [allScan,used_iff,enriched,queryList_bind,List.mem_append,complete_mem,or_assoc]
+
+theorem setup_info (b : B) (f : Tab D) :
+    evalWithAnswerFn (extend D ∅ f) (enriched (sk b)) =
+      evalWithAnswerFn (extend D ∅ (frame (allScan sk D) b f).2.2) (enriched (sk b)) :=
+  (setup_eq (fun t => enriched (sk t)) b f).2
 
 theorem covered_eval (b : B) (f : Tab D) (p : OracleComp HashSpec β)
     (cover : ∀ q ∈ queryList (extend D ∅ f) p,
@@ -75,7 +103,9 @@ theorem covered_eval (b : B) (f : Tab D) (p : OracleComp HashSpec β)
   refine (queryList_and_eval_eq _ _ _ ?_).2
   intro q hit
   by_cases h : q ∈ D
-  · have hu := (used_iff (fun t => complete (sk t)) b f q).mpr ⟨h,cover q hit⟩
+  · have hu : q ∈ used (allScan sk D b) f := by
+      rw [allScan,used_iff,enriched,queryList_bind,List.mem_append]
+      exact ⟨h,.inl (cover q hit)⟩
     have keep : q ∉ hidden D (used (allScan sk D b) f) :=
       fun e => (mem_filter.mp e).2.1 hu
     have same : (frame (allScan sk D) b f).2.2 ⟨q,h⟩ = f ⟨q,h⟩ := if_neg keep
@@ -97,6 +127,8 @@ theorem all_sign (b : B) (f : Tab D) (m : Message) :
 
 #print axioms signing_mem
 #print axioms complete_mem
+#print axioms diagnose_eval
+#print axioms setup_info
 #print axioms all_used
 #print axioms covered_eval
 #print axioms all_key
