@@ -1,11 +1,21 @@
 import ReaderPaidReceiptCascade2752
 import Uniform2752NonceTopTrace
+import Uniform2752NoncePaidTrace
+import Uniform2752NonceBuilderSchedule
 
 /-! Recover the physical HT3 input list from the exact fitted endpoint replies. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf OracleComp
-open Alias29.U2752 (Top SignerLog)
+open Alias29.U2752 (Top SignerLog legacy2752)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (PaidKept OrdinaryRows)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
+open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
@@ -14,7 +24,7 @@ open Uniform2752.Reader.PlaceLayers
   (allTrees chainL chainsL chainsLs cls cls_step idxL layerLeaves leafL refreshL stepL walkL widthL)
 open Uniform2752.Reader.Program (queryList)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
-open Uniform2752.Reuse.Mask.LogRows (leaves project q_end scanInput stop tau)
+open Uniform2752.Reuse.Mask.LogRows (leaves project q_end scanInput stop tau Opp rec0 clearAt ownerCarry)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (CoeffAt Scheduled Listed evalList firstTree leavesEval mixed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -206,7 +216,47 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
       x (l := 3) (by decide)).tree (t := 0) (by omega) (by decide)
   exact walk_triples x T leaf (htN 3) 0 [] (by decide) listed
 
+theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    {m : Message} {z : Signature size}
+    (reached : src.Reached (domain a Q) trial m z)
+    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber (trial.place m z) l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    ∃ (r : ReturnChoice.Source.Receipt) q (b : Opp 0),
+      r.At src trial m q z ∧ ReturnChoice.Source.Traced r ∧ PaidKept r.x ∧ OrdinaryRows r.x r.a ∧
+      rec0 (bank a Q) C (trial.place m z).2 y = some b ∧
+      clearAt (bank a Q) C (trial.place m z) y ∧
+      (ownerCarry (bank a Q) C (trial.place m z) y).val = (result r.x .ht0).2.2 := by
+  intro y C
+  obtain ⟨r,atQ,trace,kept,rows⟩ := reached.producePaid
+  obtain ⟨co,sch⟩ := reached.builderSetup (bank a Q) pack
+  have coeff : CoeffAt r.x.sk src.raw r.x.h := by rwa [atQ.sk, atQ.hash]
+  have schedule : Scheduled src.raw src.hash r.x.h := by rwa [atQ.hash]
+  obtain ⟨_,_,_,_,_,_,launch,cut,_,_⟩ := r.offer
+  have tagged := inputLeaves_eq_shifted_scanInput a Q u seed coeff schedule sameTop
+  obtain ⟨b₃,initial,carry₃⟩ :=
+    top_record_of_fitted_launch a Q I u seed src reached.fit ref fixed launch atQ.hash tagged
+  obtain ⟨b,selected,clear,carry⟩ :=
+    paid_receipt_cascade a Q I u seed src reached.fit ref fixed launch cut atQ.hash coeff schedule
+      (fun l i j => by simpa only [atQ.place] using sameLower l i j) b₃ initial carry₃
+  rw [atQ.place] at selected clear carry
+  exact ⟨r,_,b,atQ,trace,kept,rows,selected,clear,carry⟩
+
 #print axioms inputLeaves_eq_shifted_scanInput
+#print axioms reached_paid_clear_carry
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
