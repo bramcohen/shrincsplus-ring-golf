@@ -8,19 +8,9 @@ def packet421 := gatherRead (eval% gatherCached 16 2 2 1)
 def packet422 := gatherRead (eval% gatherCached 16 2 2 2)
 def packet423 := gatherRead (eval% gatherCached 16 2 2 3)
 def packet424 := gatherRead (eval% gatherCached 16 2 2 4)
-theorem packet420_ok (i o : Bool) : agrees 16 2 2 0 i o (packet420 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet420_ok
-theorem packet421_ok (i o : Bool) : agrees 16 2 2 1 i o (packet421 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet421_ok
-theorem packet422_ok (i o : Bool) : agrees 16 2 2 2 i o (packet422 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet422_ok
-theorem packet423_ok (i o : Bool) : agrees 16 2 2 3 i o (packet423 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet423_ok
-theorem packet424_ok (i o : Bool) : agrees 16 2 2 4 i o (packet424 i o) := by
-  cases i <;> cases o <;> decide +kernel
-#print axioms packet424_ok
+theorem packet420_ok := okG 16 2 2 0 packet420
+theorem packet421_ok := okG 16 2 2 1 packet421
+theorem packet422_ok := okG 16 2 2 2 packet422
+theorem packet423_ok := okG 16 2 2 3 packet423
+theorem packet424_ok := okG 16 2 2 4 packet424
 end Alias29.PairLite

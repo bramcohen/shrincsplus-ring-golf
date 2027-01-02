@@ -7,185 +7,20 @@ import Alias29ContactsPairGatherQuad55
 import Alias29ContactsPairGatherQuad56
 namespace Alias29.PairLite
 set_option maxHeartbeats 1000000
-def shelf50 (l : Nat) := match l with
-  | 0 => packet500
-  | 1 => packet501
-  | 2 => packet502
-  | 3 => packet503
-  | 4 => packet504
-  | 5 => packet505
-  | 6 => packet506
-  | _ => fun _ _ _ => 0
-theorem shelf50_ok (l : Nat) (h : l≤6) (i o : Bool) :
-    agrees 16 9 0 l i o (shelf50 l i o) := by
-  cases l
-  · exact packet500_ok i o
-  rename_i l
-  cases l
-  · exact packet501_ok i o
-  rename_i l
-  cases l
-  · exact packet502_ok i o
-  rename_i l
-  cases l
-  · exact packet503_ok i o
-  rename_i l
-  cases l
-  · exact packet504_ok i o
-  rename_i l
-  cases l
-  · exact packet505_ok i o
-  rename_i l
-  cases l
-  · exact packet506_ok i o
-  rename_i l
-  omega
-def shelf51 (l : Nat) := match l with
-  | 0 => packet510
-  | 1 => packet511
-  | 2 => packet512
-  | 3 => packet513
-  | 4 => packet514
-  | 5 => packet515
-  | _ => fun _ _ _ => 0
-theorem shelf51_ok (l : Nat) (h : l≤5) (i o : Bool) :
-    agrees 16 9 1 l i o (shelf51 l i o) := by
-  cases l
-  · exact packet510_ok i o
-  rename_i l
-  cases l
-  · exact packet511_ok i o
-  rename_i l
-  cases l
-  · exact packet512_ok i o
-  rename_i l
-  cases l
-  · exact packet513_ok i o
-  rename_i l
-  cases l
-  · exact packet514_ok i o
-  rename_i l
-  cases l
-  · exact packet515_ok i o
-  rename_i l
-  omega
-def shelf52 (l : Nat) := match l with
-  | 0 => packet520
-  | 1 => packet521
-  | 2 => packet522
-  | 3 => packet523
-  | 4 => packet524
-  | _ => fun _ _ _ => 0
-theorem shelf52_ok (l : Nat) (h : l≤4) (i o : Bool) :
-    agrees 16 9 2 l i o (shelf52 l i o) := by
-  cases l
-  · exact packet520_ok i o
-  rename_i l
-  cases l
-  · exact packet521_ok i o
-  rename_i l
-  cases l
-  · exact packet522_ok i o
-  rename_i l
-  cases l
-  · exact packet523_ok i o
-  rename_i l
-  cases l
-  · exact packet524_ok i o
-  rename_i l
-  omega
-def shelf53 (l : Nat) := match l with
-  | 0 => packet530
-  | 1 => packet531
-  | 2 => packet532
-  | 3 => packet533
-  | _ => fun _ _ _ => 0
-theorem shelf53_ok (l : Nat) (h : l≤3) (i o : Bool) :
-    agrees 16 9 3 l i o (shelf53 l i o) := by
-  cases l
-  · exact packet530_ok i o
-  rename_i l
-  cases l
-  · exact packet531_ok i o
-  rename_i l
-  cases l
-  · exact packet532_ok i o
-  rename_i l
-  cases l
-  · exact packet533_ok i o
-  rename_i l
-  omega
-def shelf54 (l : Nat) := match l with
-  | 0 => packet540
-  | 1 => packet541
-  | 2 => packet542
-  | _ => fun _ _ _ => 0
-theorem shelf54_ok (l : Nat) (h : l≤2) (i o : Bool) :
-    agrees 16 9 4 l i o (shelf54 l i o) := by
-  cases l
-  · exact packet540_ok i o
-  rename_i l
-  cases l
-  · exact packet541_ok i o
-  rename_i l
-  cases l
-  · exact packet542_ok i o
-  rename_i l
-  omega
-def shelf55 (l : Nat) := match l with
-  | 0 => packet550
-  | 1 => packet551
-  | _ => fun _ _ _ => 0
-theorem shelf55_ok (l : Nat) (h : l≤1) (i o : Bool) :
-    agrees 16 9 5 l i o (shelf55 l i o) := by
-  cases l
-  · exact packet550_ok i o
-  rename_i l
-  cases l
-  · exact packet551_ok i o
-  rename_i l
-  omega
-def shelf56 (l : Nat) := match l with
-  | 0 => packet560
-  | _ => fun _ _ _ => 0
-theorem shelf56_ok (l : Nat) (h : l≤0) (i o : Bool) :
-    agrees 16 9 6 l i o (shelf56 l i o) := by
-  cases l
-  · exact packet560_ok i o
-  rename_i l
-  omega
-def block5 (e : Nat) := match e with
-  | 0 => shelf50
-  | 1 => shelf51
-  | 2 => shelf52
-  | 3 => shelf53
-  | 4 => shelf54
-  | 5 => shelf55
-  | 6 => shelf56
-  | _ => fun _ _ _ _ => 0
-theorem block5_ok (e l : Nat) (h : e+l≤6) (i o : Bool) :
-    agrees 16 9 e l i o (block5 e l i o) := by
-  cases e
-  · exact shelf50_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf51_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf52_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf53_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf54_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf55_ok l (by omega) i o
-  rename_i e
-  cases e
-  · exact shelf56_ok l (by omega) i o
-  rename_i e
-  omega
-#print axioms block5_ok
+def shelf50 := sh7 packet500 packet501 packet502 packet503 packet504 packet505 packet506
+theorem shelf50_ok := sh7_ok packet500_ok packet501_ok packet502_ok packet503_ok packet504_ok packet505_ok packet506_ok
+def shelf51 := sh6 packet510 packet511 packet512 packet513 packet514 packet515
+theorem shelf51_ok := sh6_ok packet510_ok packet511_ok packet512_ok packet513_ok packet514_ok packet515_ok
+def shelf52 := sh5 packet520 packet521 packet522 packet523 packet524
+theorem shelf52_ok := sh5_ok packet520_ok packet521_ok packet522_ok packet523_ok packet524_ok
+def shelf53 := sh4 packet530 packet531 packet532 packet533
+theorem shelf53_ok := sh4_ok packet530_ok packet531_ok packet532_ok packet533_ok
+def shelf54 := sh3 packet540 packet541 packet542
+theorem shelf54_ok := sh3_ok packet540_ok packet541_ok packet542_ok
+def shelf55 := sh2 packet550 packet551
+theorem shelf55_ok := sh2_ok packet550_ok packet551_ok
+def shelf56 := sh1 packet560
+theorem shelf56_ok := sh1_ok packet560_ok
+def block5 := blk7 shelf50 shelf51 shelf52 shelf53 shelf54 shelf55 shelf56
+theorem block5_ok := blk7_ok shelf50_ok shelf51_ok shelf52_ok shelf53_ok shelf54_ok shelf55_ok shelf56_ok
 end Alias29.PairLite
