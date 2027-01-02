@@ -494,6 +494,28 @@ equation `M j = ys_j`, where `ys_j` is that frame model's successful
 forgets these equations, but its construction does not obstruct
 them.
 
+The next local lemma can retain the immediate children without yet
+changing `AtTree`. With the same premises as `Part.join`, prove
+
+```lean
+theorem Part.join_with_children (pos : 1 ≤ j)
+    (node : Node l I h j ys left right)
+    (A : Part l I h (2*j) left)
+    (B : Part l I h (2*j+1) right) :
+    ∃ M : ℕ → List Label,
+      M j = ys ∧ M (2*j) = left ∧ M (2*j+1) = right ∧
+      ∀ a, UpPath a j → a < count l → AtNode l I h M a
+```
+
+Destruct `A` and `B` into tables `L,R` and root equations. Take
+`M = stitch j ys L R`. The present `Part.join` proof already shows
+`M j = ys` and the `AtNode` field. For `M (2*j) = left`, apply
+`stitch_left pos (UpPath.self _)` then the left root equation;
+similarly use `stitch_right` for `2*j+1`. This local theorem exposes
+the two immediate frame identities, but a *single* global catalogue
+table with identities at all descendants still requires carrying
+those identities through recursive `stitch` calls.
+
 For the completed hash, `RootModel.rawPhys_packet_complete` gives
 the root-child `evalSlot` lists as physical lists. A descendant
 version must restrict the root's fresh schedule to that subtree's
