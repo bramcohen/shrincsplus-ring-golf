@@ -792,3 +792,75 @@ less 10,000 adds 47,068. That leaves 3,468,635 bytes before
 assembly. All these models keep the existing caps (estimated
 +0 μG). Proving the replacements and measuring their kernel
 costs remain gaps.
+
+### SharedRows update on v10
+
+Run `python3 -IB docs/reduction/scripts/size_provider_shared_2752.py`
+on the d45d5499ce bundle with the same v10 packer. The new
+two-root inventory measures 15,299 modules and 62,084,002 raw
+bytes. Of the 206,043 raw bytes removed since 6c4b9025e8,
+156,118 were in the L cut. Its module count falls from 969 to
+961. This comparison tests how much of the source saving is
+already in the five-provider projection.
+
+The R1 body bytes exposed by L fell from 5,273,832 to 5,148,803.
+The five together fell from 12,821,993 to 12,696,879. This is
+a decrease of 125,114 bytes, of which L accounts for 125,029.
+The measured front increment fell by 11,824 to 1,559,825.
+The cost of keeping Sweep fell by exactly the same amount,
+to 1,526,723. Warm stayed at 1,509,116. Consequently the five
+with both increments expose 15,765,820 body bytes before
+returning Sweep and 14,239,097 after returning it. Also keeping
+Low345, Low6 and Narrow leaves only 9,811,267. The narrow union
+still exposes 3,341,592 and the Owner increment is still 64,269.
+
+With the measured ratio 39,281,467 / 44,247,366 the estimated
+five-cut midpoint is 4,034,703 bytes, a decrease of 56,979.
+Warm adds 739,747. The front split adds 845,478 if Sweep leaves
+and costs 1,634 net if Sweep stays. Against the updated checker
+gap of 5,727,035 the respective estimates leave 107,107 and
+954,219 bytes before assembly. This improves the previous gaps
+by 89,443 and 96,188 respectively, less than the full measured
+153,460-byte package change. The same +0 μG assumption and
+proof and kernel gaps apply.
+
+### Do the assembly imports restore any of these modules?
+
+Run `python3 -IB docs/reduction/scripts/size_provider_assembly_2752.py`.
+The replay uses the clean merge tree
+`55825476eb0e94c8eb4397d5776ecb05d858cb6f` of 6c4b9025e8
+and the #623 revision f4be0e7c7d. It measures imports and raw
+bytes only. The certificate and image roots reach 105 new modules
+carrying 1,630,687 raw bytes. All 15,307 previous modules remain,
+with a net decrease of 32,234 raw bytes among them.
+
+In the old graph suppress all five groups, S1bCheckFast,
+ChainWarmFour, JointShiftDeck, OutsideTripleOwnerKeepTotal,
+SmallPinWhole, LateDirectChecked and JointOwnerGrid22. Suppress
+SourceWalkGrid2752 and JointShiftLightJoined completely, even
+though the narrow proposal would only replace their imports.
+Do not return any additional roots. This removes 5,471 modules
+in both graphs, with exactly the same names.
+
+This also checks weaker combinations. Only CertificateReduced,
+CertificateWalk and CertificatePrice (Uniform2752 prefix) change
+their outgoing imports among the old modules. All three are still
+reachable under the simultaneous suppression. The only removed
+edge, from Reduced to Walk, is replaced by a path through
+CertificateOwnerWalk. Every new edge from the old graph enters
+the added modules. All 66 old modules reached directly from the
+added modules remain reachable in the old graph under the full
+suppression. Restoring any subset of the suppressed imports or
+adding the proposed return roots preserves those paths. Therefore
+a path that enters the new modules cannot bring back an otherwise
+lost old module, and every original path still has a replacement.
+This argument assumes that the weaker edits leave the three
+entry modules and the assembly edges intact.
+
+Identical module sets need not give identical savings. Seven
+files in the removed set change, all in H. The IncompleteD1Rank
+cache and its six cache and price data modules decrease by
+13,900 raw bytes in total. This correction is already in the
+assembly source comparison. No conclusion follows about the
+change in packed name lengths, additional Reader roots or proof
+closure.

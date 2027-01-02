@@ -350,3 +350,18 @@ of that open. The lead cleared the pinned input for this size
 measurement. The general v10 rewrite still needs replacement
 before landing. R6 statement equality does not check option
 handling in earlier stages.
+
+### SharedRows update
+
+The branch advanced during the v10 measurement. Repeating the
+same command, including R6, with source
+`d45d5499ce94c6499e5dd9ea2fbdf94b1adfb3b0` measured 52,656,555
+bytes after R4, 52,585,501 after R3 and 44,247,366 after R1.
+With venue files included, R2 measured 41,393,599 bytes and
+R5b measured 39,589,114. R6 preserved its 801-byte statement
+and saved 307,647 bytes. The pinned checker measured 39,281,467
+bytes and 549 entries, still 5,727,035 bytes over the limit.
+Size was the only checker error. This saves 153,460 bytes
+against the 6c4b9025e8 run, including changes to SharedRows,
+PairedLowProfile and RetainedRankPacking. The same scope and
+verification qualifications apply.

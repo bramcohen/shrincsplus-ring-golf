@@ -68,6 +68,8 @@ def analyze(edges, raw, bodies, source=SOURCE):
         assert len(full) == 15507 and sum(raw.values()) == 63642480
     elif source == "6c4b9025e86ca74709ea88e0232226e6e2f048dc":
         assert len(full) == 15307 and sum(raw.values()) == 62290045
+    elif source == "d45d5499ce94c6499e5dd9ea2fbdf94b1adfb3b0":
+        assert len(full) == 15299 and sum(raw.values()) == 62084002
     else:
         assert len(full) == 15509 and sum(raw.values()) == 62763901
     assert bodies.keys() - full == {"Base85Codec2752"}
