@@ -50,64 +50,64 @@ private def s1 := s2.step P 34
 private def s0 := s1.step P 35
 
 def ceiling9 : ℕ := 54396209936152281737634930142028276148580255958978002944
-theorem bound9 := s0.b 9 ceiling9
+theorem bound9 : Shared factors (atLoad row 9) ceiling9 := s0.b 9 ceiling9
 
 def ceiling10 : ℕ := 66902267835800222666125989952268564160280112687877193728
-theorem bound10 := s0.b 10 ceiling10
+theorem bound10 : Shared factors (atLoad row 10) ceiling10 := s0.b 10 ceiling10
 
 def ceiling11 : ℕ := 80818909390910329723026158910037742598774968607067736640
-theorem bound11 := s0.b 11 ceiling11
+theorem bound11 : Shared factors (atLoad row 11) ceiling11 := s0.b 11 ceiling11
 
 def ceiling12 : ℕ := 96178865508912704530178563063963844956273763559717675752
-theorem bound12 := s0.b 12 ceiling12
+theorem bound12 : Shared factors (atLoad row 12) ceiling12 := s0.b 12 ceiling12
 
 def ceiling13 : ℕ := 113015019771061013436199193953377260644530841880013438127
-theorem bound13 := s0.b 13 ceiling13
+theorem bound13 : Shared factors (atLoad row 13) ceiling13 := s0.b 13 ceiling13
 
 def ceiling14 : ℕ := 131360403813350634364497992832157452083018919430485217195
-theorem bound14 := s0.b 14 ceiling14
+theorem bound14 : Shared factors (atLoad row 14) ceiling14 := s0.b 14 ceiling14
 
 def ceiling15 : ℕ := 151248193072590933927670698959495400159701959361106389076
-theorem bound15 := s0.b 15 ceiling15
+theorem bound15 : Shared factors (atLoad row 15) ceiling15 := s0.b 15 ceiling15
 
 def ceiling16 : ℕ := 172711702892727371431495326768364701839438552854809995799
-theorem bound16 := s0.b 16 ceiling16
+theorem bound16 : Shared factors (atLoad row 16) ceiling16 := s0.b 16 ceiling16
 
 def ceiling17 : ℕ := 195784384986516479684815222629895010620078046731496373387
-theorem bound17 := s0.b 17 ceiling17
+theorem bound17 : Shared factors (atLoad row 17) ceiling17 := s0.b 17 ceiling17
 
 def ceiling18 : ℕ := 220499824247668733400253368329226202394556824410967715131
-theorem bound18 := s0.b 18 ceiling18
+theorem bound18 : Shared factors (atLoad row 18) ceiling18 := s0.b 18 ceiling18
 
 def ceiling19 : ℕ := 246891735908590672948670697072219175005835264868088112190
-theorem bound19 := s0.b 19 ceiling19
+theorem bound19 : Shared factors (atLoad row 19) ceiling19 := s0.b 19 ceiling19
 
 def ceiling20 : ℕ := 274993963038878200156172983704690905114426631077518938457
-theorem bound20 := s0.b 20 ceiling20
+theorem bound20 : Shared factors (atLoad row 20) ceiling20 := s0.b 20 ceiling20
 
 def ceiling21 : ℕ := 304840474379737506638959960868420551229068398473973723369
-theorem bound21 := s0.b 21 ceiling21
+theorem bound21 : Shared factors (atLoad row 21) ceiling21 := s0.b 21 ceiling21
 
 def ceiling22 : ℕ := 336465362509538443679820882677163774732080169237019685849
-theorem bound22 := s0.b 22 ceiling22
+theorem bound22 : Shared factors (atLoad row 22) ceiling22 := s0.b 22 ceiling22
 
 def ceiling23 : ℕ := 369902842335737112370913822461680950841133302435633228285
-theorem bound23 := s0.b 23 ceiling23
+theorem bound23 : Shared factors (atLoad row 23) ceiling23 := s0.b 23 ceiling23
 
 def ceiling24 : ℕ := 405187249908439866685223114966521585168140337462596885445
-theorem bound24 := s0.b 24 ceiling24
+theorem bound24 : Shared factors (atLoad row 24) ceiling24 := s0.b 24 ceiling24
 
 def ceiling25 : ℕ := 442353041550919609603263512277256931744190455775201382161
-theorem bound25 := s0.b 25 ceiling25
+theorem bound25 : Shared factors (atLoad row 25) ceiling25 := s0.b 25 ceiling25
 
 def ceiling26 : ℕ := 481434793302437058842205935857373062939867468987845964391
-theorem bound26 := s0.b 26 ceiling26
+theorem bound26 : Shared factors (atLoad row 26) ceiling26 := s0.b 26 ceiling26
 
 def ceiling27 : ℕ := 522467200668764405482721740360023696550434649702416097935
-theorem bound27 := s0.b 27 ceiling27
+theorem bound27 : Shared factors (atLoad row 27) ceiling27 := s0.b 27 ceiling27
 
 def ceiling28 : ℕ := 565485078675856333001972673545888515231473285080478378535
-theorem bound28 := s0.b 28 ceiling28
+theorem bound28 : Shared factors (atLoad row 28) ceiling28 := s0.b 28 ceiling28
 
 end Fast.ShareR35K2N28
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
