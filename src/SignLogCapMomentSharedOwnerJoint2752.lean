@@ -74,11 +74,10 @@ theorem shared_owner_joint_price_at_width {X Y : Type}
         le_rfl zero_le_one positive ordinary major bad fail
 
 /-- Sum the joint estimates over the actual selected Owner widths. -/
-theorem shared_owner_joint_fiber_prices {X Y : Type}
-    [Fintype X] [Fintype Y] [Nonempty Y]
+theorem shared_owner_joint_fiber_prices {X : Type} [Fintype X]
     (width : X → Width) (E pass : X → Prop) (cost : X → ℕ)
     (input : ∀ w, SharedOwnerJointFiberInputs w
-      (fun x => E x ∧ width x = w) pass cost (Y := Y)) :
+      (fun x => E x ∧ width x = w) pass cost (Y := OwnerAux w)) :
     ((𝔼 x : X, if E x ∧ pass x then blockRate BUDGET_SIGN ^ cost x else 0) ≤
       sharedWidthCap * (ownerCoeffA0Q : ℝ) *
         (𝔼 x : X, if E x then (1 : ℝ) else 0)) ∧
