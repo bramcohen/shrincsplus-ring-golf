@@ -9,14 +9,32 @@ Uniform2752ReaderIncidence. All counts below are exact by derivation.
 Fix everything through famA, the target sets L and their bid and
 capacity proofs, h_fresh_some and h_step_count. This result concerns
 existence of the remaining event predicates and their proofs for
-**this constructor**. It makes no necessity claim for other routes
+**this constructor after the carrier correction below**. It makes no necessity claim for other routes
 to the certificate.
 
 Write n = Q − 6, B = 2^256, c = ceil(2^64 / 131). The lower bound
-Q ≥ 380724 implies n ≥ 2. In each block fix the outer e from UsE
-and the two halves a', s'. Vary only d : Tp n, so ω = (e.1,e.2,d)
-and i = (ω,a',s'). Here e denotes the underlying value before any
-UsE restriction. There are B^n possible d.
+Q ≥ 380724 implies n ≥ 2. Let Ω = S.P.space n.
+
+## Carrier correction
+
+At the cited revision and 67b2aa14, the displayed hUsE and hcovL in
+ReaderInstalledSuffixBill2752 and ReaderRow7Suffix2752 use the tuple
+(row,table,d) where an element of Ω is expected. The tuple belongs to
+LocalPool. In SignLogInstalledGridCarrier2752, Template.expanded uses
+Carrier and Template.flatten maps Ω to LocalPool × S.P.spare. The
+spare index cannot be dropped. This is a source-level mismatch.
+
+For the block version set E₀ = (Rows × Tables D) × S.P.spare,
+using the same Rows type as in the displayed UsE. Use the equivalence
+
+    Φ(e,d) = (S.P.flatten n).symm ((e.1.1,e.1.2,d),e.2).
+
+Its inverse unpacks flatten and regroups the same coordinates.
+Replace UsE's domain by E₀ and use Φ(e,d) in hUsE and Φ(e.val,d)
+in hcovL. Apply ReaderPopSuppliers2752.hL_pop_of_preExchange with
+Φ directly in place of hL_pop_of_localPool. In each block fix e
+and both halves a',s'. Vary only d : Tp n, so ω = Φ(e,d) and
+i = (ω,a',s'). There are B^n possible d.
 
 ## Two predicates independent of the event choices
 
@@ -94,6 +112,24 @@ by the original injection, proving the respective bounds. The
 constructor imposes no condition that the index select a particular
 transition of the tape. An interface imposing such a condition would
 need a separate proof.
+
+## Smaller interface using the global count
+
+One can instead replace the entire UsE through hpairL group by the
+actual hL_pop field of Uniform2752ReaderInputs2752, and pass it
+straight through at ReaderInstalledSuffixBill2752's assembly. This
+avoids the carrier mismatch and the five auxiliary fields UsE,
+hUsE, hL_off, Nonterm and PairEv as well as their cover and counts.
+For this version the exact test is simply
+
+    #{i in Ω × Half × Half | O(i) ∧ ¬C(i)} ≤ 6 n |Ω|.
+
+Indeed the two Half factors have product 2^256, cancelling floorQ².
+The same necessity argument gives pointwise inclusion in L_ev.
+For sufficiency choose the same η_ev and L_ev. The displayed count
+is precisely hL_pop for that L_ev. No per-block hypothesis is
+needed. This changes the intermediate constructor only and preserves
+the downstream population bound.
 
 ## Using the count
 
