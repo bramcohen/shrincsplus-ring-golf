@@ -55,7 +55,6 @@ theorem CellDataV.tbounds (d : CellDataV k i) {m h f : ℚ}
         d.ha d.hb d.hab d.ht d.hwid (d.lane j) (by norm_num)).trans
       (mul_le_mul_of_nonneg_left hf hc)
 
-#print axioms CellDataV.tbounds
 end
 end Short2755.Primary.RootGame.Alias29.Reentry
 
@@ -90,337 +89,108 @@ theorem ExactReadout.bound {k : Fin 3} {i : Fin 28} (h : ExactReadout k i) :
     Readout k i (tgt33 k i) :=
   ⟨le_of_eq h.1, le_of_eq h.2.1, le_of_eq h.2.2.1⟩
 
-#print axioms ExactReadout.bound
+private abbrev E (k : Fin 3) (i : Fin 28) := ExactReadout k i
+private abbrev R (k : Fin 3) (i : Fin 28) := Readout k i (tgt33 k i)
+private theorem re {k : Fin 3} {i : Fin 28} (h : ExactReadout k i := by unfold ExactReadout; decide +kernel) : E k i := h
 
-theorem readoutEq_0_8 : ExactReadout ⟨0, by decide⟩ ⟨8, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_8 : E 0 8 := re
+theorem readout_0_8 : R 0 8 := ExactReadout.bound readoutEq_0_8
 
-theorem readout_0_8 : Readout ⟨0, by decide⟩ ⟨8, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨8, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_8
+theorem readoutEq_0_9 : E 0 9 := re
+theorem readout_0_9 : R 0 9 := ExactReadout.bound readoutEq_0_9
 
-#print axioms readoutEq_0_8
-#print axioms readout_0_8
+theorem readoutEq_0_10 : E 0 10 := re
+theorem readout_0_10 : R 0 10 := ExactReadout.bound readoutEq_0_10
 
-theorem readoutEq_0_9 : ExactReadout ⟨0, by decide⟩ ⟨9, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_11 : E 0 11 := re
+theorem readout_0_11 : R 0 11 := ExactReadout.bound readoutEq_0_11
 
-theorem readout_0_9 : Readout ⟨0, by decide⟩ ⟨9, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨9, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_9
+theorem readoutEq_0_12 : E 0 12 := re
+theorem readout_0_12 : R 0 12 := ExactReadout.bound readoutEq_0_12
 
-#print axioms readoutEq_0_9
-#print axioms readout_0_9
+theorem readoutEq_0_13 : E 0 13 := re
+theorem readout_0_13 : R 0 13 := ExactReadout.bound readoutEq_0_13
 
-theorem readoutEq_0_10 : ExactReadout ⟨0, by decide⟩ ⟨10, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_14 : E 0 14 := re
+theorem readout_0_14 : R 0 14 := ExactReadout.bound readoutEq_0_14
 
-theorem readout_0_10 : Readout ⟨0, by decide⟩ ⟨10, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨10, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_10
+theorem readoutEq_0_15 : E 0 15 := re
+theorem readout_0_15 : R 0 15 := ExactReadout.bound readoutEq_0_15
 
-#print axioms readoutEq_0_10
-#print axioms readout_0_10
+theorem readoutEq_0_16 : E 0 16 := re
+theorem readout_0_16 : R 0 16 := ExactReadout.bound readoutEq_0_16
 
-theorem readoutEq_0_11 : ExactReadout ⟨0, by decide⟩ ⟨11, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_17 : E 0 17 := re
+theorem readout_0_17 : R 0 17 := ExactReadout.bound readoutEq_0_17
 
-theorem readout_0_11 : Readout ⟨0, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨11, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_11
+theorem readoutEq_0_18 : E 0 18 := re
+theorem readout_0_18 : R 0 18 := ExactReadout.bound readoutEq_0_18
 
-#print axioms readoutEq_0_11
-#print axioms readout_0_11
+theorem readoutEq_0_19 : E 0 19 := re
+theorem readout_0_19 : R 0 19 := ExactReadout.bound readoutEq_0_19
 
-theorem readoutEq_0_12 : ExactReadout ⟨0, by decide⟩ ⟨12, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_20 : E 0 20 := re
+theorem readout_0_20 : R 0 20 := ExactReadout.bound readoutEq_0_20
 
-theorem readout_0_12 : Readout ⟨0, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨12, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_12
+theorem readoutEq_0_21 : E 0 21 := re
+theorem readout_0_21 : R 0 21 := ExactReadout.bound readoutEq_0_21
 
-#print axioms readoutEq_0_12
-#print axioms readout_0_12
+theorem readoutEq_0_22 : E 0 22 := re
+theorem readout_0_22 : R 0 22 := ExactReadout.bound readoutEq_0_22
 
-theorem readoutEq_0_13 : ExactReadout ⟨0, by decide⟩ ⟨13, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_23 : E 0 23 := re
+theorem readout_0_23 : R 0 23 := ExactReadout.bound readoutEq_0_23
 
-theorem readout_0_13 : Readout ⟨0, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨13, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_13
+theorem readoutEq_0_24 : E 0 24 := re
+theorem readout_0_24 : R 0 24 := ExactReadout.bound readoutEq_0_24
 
-#print axioms readoutEq_0_13
-#print axioms readout_0_13
+theorem readoutEq_0_25 : E 0 25 := re
+theorem readout_0_25 : R 0 25 := ExactReadout.bound readoutEq_0_25
 
-theorem readoutEq_0_14 : ExactReadout ⟨0, by decide⟩ ⟨14, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_0_26 : E 0 26 := re
+theorem readout_0_26 : R 0 26 := ExactReadout.bound readoutEq_0_26
 
-theorem readout_0_14 : Readout ⟨0, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨14, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_14
+theorem readoutEq_1_11 : E 1 11 := re
+theorem readout_1_11 : R 1 11 := ExactReadout.bound readoutEq_1_11
 
-#print axioms readoutEq_0_14
-#print axioms readout_0_14
+theorem readoutEq_1_12 : E 1 12 := re
+theorem readout_1_12 : R 1 12 := ExactReadout.bound readoutEq_1_12
 
-theorem readoutEq_0_15 : ExactReadout ⟨0, by decide⟩ ⟨15, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_1_13 : E 1 13 := re
+theorem readout_1_13 : R 1 13 := ExactReadout.bound readoutEq_1_13
 
-theorem readout_0_15 : Readout ⟨0, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨15, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_15
+theorem readoutEq_1_14 : E 1 14 := re
+theorem readout_1_14 : R 1 14 := ExactReadout.bound readoutEq_1_14
 
-#print axioms readoutEq_0_15
-#print axioms readout_0_15
+theorem readoutEq_1_15 : E 1 15 := re
+theorem readout_1_15 : R 1 15 := ExactReadout.bound readoutEq_1_15
 
-theorem readoutEq_0_16 : ExactReadout ⟨0, by decide⟩ ⟨16, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_1_16 : E 1 16 := re
+theorem readout_1_16 : R 1 16 := ExactReadout.bound readoutEq_1_16
 
-theorem readout_0_16 : Readout ⟨0, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨16, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_16
+theorem readoutEq_1_17 : E 1 17 := re
+theorem readout_1_17 : R 1 17 := ExactReadout.bound readoutEq_1_17
 
-#print axioms readoutEq_0_16
-#print axioms readout_0_16
+theorem readoutEq_1_18 : E 1 18 := re
+theorem readout_1_18 : R 1 18 := ExactReadout.bound readoutEq_1_18
 
-theorem readoutEq_0_17 : ExactReadout ⟨0, by decide⟩ ⟨17, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_1_19 : E 1 19 := re
+theorem readout_1_19 : R 1 19 := ExactReadout.bound readoutEq_1_19
 
-theorem readout_0_17 : Readout ⟨0, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨17, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_17
+theorem readoutEq_1_20 : E 1 20 := re
+theorem readout_1_20 : R 1 20 := ExactReadout.bound readoutEq_1_20
 
-#print axioms readoutEq_0_17
-#print axioms readout_0_17
+theorem readoutEq_1_21 : E 1 21 := re
+theorem readout_1_21 : R 1 21 := ExactReadout.bound readoutEq_1_21
 
-theorem readoutEq_0_18 : ExactReadout ⟨0, by decide⟩ ⟨18, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
+theorem readoutEq_1_22 : E 1 22 := re
+theorem readout_1_22 : R 1 22 := ExactReadout.bound readoutEq_1_22
 
-theorem readout_0_18 : Readout ⟨0, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨18, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_18
+theorem readoutEq_1_23 : E 1 23 := re
+theorem readout_1_23 : R 1 23 := ExactReadout.bound readoutEq_1_23
 
-#print axioms readoutEq_0_18
-#print axioms readout_0_18
-
-theorem readoutEq_0_19 : ExactReadout ⟨0, by decide⟩ ⟨19, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_19 : Readout ⟨0, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨19, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_19
-
-#print axioms readoutEq_0_19
-#print axioms readout_0_19
-
-theorem readoutEq_0_20 : ExactReadout ⟨0, by decide⟩ ⟨20, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_20 : Readout ⟨0, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨20, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_20
-
-#print axioms readoutEq_0_20
-#print axioms readout_0_20
-
-theorem readoutEq_0_21 : ExactReadout ⟨0, by decide⟩ ⟨21, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_21 : Readout ⟨0, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨21, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_21
-
-#print axioms readoutEq_0_21
-#print axioms readout_0_21
-
-theorem readoutEq_0_22 : ExactReadout ⟨0, by decide⟩ ⟨22, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_22 : Readout ⟨0, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨22, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_22
-
-#print axioms readoutEq_0_22
-#print axioms readout_0_22
-
-theorem readoutEq_0_23 : ExactReadout ⟨0, by decide⟩ ⟨23, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_23 : Readout ⟨0, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨23, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_23
-
-#print axioms readoutEq_0_23
-#print axioms readout_0_23
-
-theorem readoutEq_0_24 : ExactReadout ⟨0, by decide⟩ ⟨24, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_24 : Readout ⟨0, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨24, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_24
-
-#print axioms readoutEq_0_24
-#print axioms readout_0_24
-
-theorem readoutEq_0_25 : ExactReadout ⟨0, by decide⟩ ⟨25, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_25 : Readout ⟨0, by decide⟩ ⟨25, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨25, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_25
-
-#print axioms readoutEq_0_25
-#print axioms readout_0_25
-
-theorem readoutEq_0_26 : ExactReadout ⟨0, by decide⟩ ⟨26, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_0_26 : Readout ⟨0, by decide⟩ ⟨26, by decide⟩ (tgt33 ⟨0, by decide⟩ ⟨26, by decide⟩) :=
-  ExactReadout.bound readoutEq_0_26
-
-#print axioms readoutEq_0_26
-#print axioms readout_0_26
-
-theorem readoutEq_1_11 : ExactReadout ⟨1, by decide⟩ ⟨11, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_11 : Readout ⟨1, by decide⟩ ⟨11, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨11, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_11
-
-#print axioms readoutEq_1_11
-#print axioms readout_1_11
-
-theorem readoutEq_1_12 : ExactReadout ⟨1, by decide⟩ ⟨12, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_12 : Readout ⟨1, by decide⟩ ⟨12, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨12, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_12
-
-#print axioms readoutEq_1_12
-#print axioms readout_1_12
-
-theorem readoutEq_1_13 : ExactReadout ⟨1, by decide⟩ ⟨13, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_13 : Readout ⟨1, by decide⟩ ⟨13, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨13, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_13
-
-#print axioms readoutEq_1_13
-#print axioms readout_1_13
-
-theorem readoutEq_1_14 : ExactReadout ⟨1, by decide⟩ ⟨14, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_14 : Readout ⟨1, by decide⟩ ⟨14, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨14, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_14
-
-#print axioms readoutEq_1_14
-#print axioms readout_1_14
-
-theorem readoutEq_1_15 : ExactReadout ⟨1, by decide⟩ ⟨15, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_15 : Readout ⟨1, by decide⟩ ⟨15, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨15, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_15
-
-#print axioms readoutEq_1_15
-#print axioms readout_1_15
-
-theorem readoutEq_1_16 : ExactReadout ⟨1, by decide⟩ ⟨16, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_16 : Readout ⟨1, by decide⟩ ⟨16, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨16, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_16
-
-#print axioms readoutEq_1_16
-#print axioms readout_1_16
-
-theorem readoutEq_1_17 : ExactReadout ⟨1, by decide⟩ ⟨17, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_17 : Readout ⟨1, by decide⟩ ⟨17, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨17, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_17
-
-#print axioms readoutEq_1_17
-#print axioms readout_1_17
-
-theorem readoutEq_1_18 : ExactReadout ⟨1, by decide⟩ ⟨18, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_18 : Readout ⟨1, by decide⟩ ⟨18, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨18, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_18
-
-#print axioms readoutEq_1_18
-#print axioms readout_1_18
-
-theorem readoutEq_1_19 : ExactReadout ⟨1, by decide⟩ ⟨19, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_19 : Readout ⟨1, by decide⟩ ⟨19, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨19, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_19
-
-#print axioms readoutEq_1_19
-#print axioms readout_1_19
-
-theorem readoutEq_1_20 : ExactReadout ⟨1, by decide⟩ ⟨20, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_20 : Readout ⟨1, by decide⟩ ⟨20, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨20, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_20
-
-#print axioms readoutEq_1_20
-#print axioms readout_1_20
-
-theorem readoutEq_1_21 : ExactReadout ⟨1, by decide⟩ ⟨21, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_21 : Readout ⟨1, by decide⟩ ⟨21, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨21, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_21
-
-#print axioms readoutEq_1_21
-#print axioms readout_1_21
-
-theorem readoutEq_1_22 : ExactReadout ⟨1, by decide⟩ ⟨22, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_22 : Readout ⟨1, by decide⟩ ⟨22, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨22, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_22
-
-#print axioms readoutEq_1_22
-#print axioms readout_1_22
-
-theorem readoutEq_1_23 : ExactReadout ⟨1, by decide⟩ ⟨23, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_23 : Readout ⟨1, by decide⟩ ⟨23, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨23, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_23
-
-#print axioms readoutEq_1_23
-#print axioms readout_1_23
-
-theorem readoutEq_1_24 : ExactReadout ⟨1, by decide⟩ ⟨24, by decide⟩ := by
-  unfold ExactReadout
-  decide +kernel
-
-theorem readout_1_24 : Readout ⟨1, by decide⟩ ⟨24, by decide⟩ (tgt33 ⟨1, by decide⟩ ⟨24, by decide⟩) :=
-  ExactReadout.bound readoutEq_1_24
-
-#print axioms readoutEq_1_24
-#print axioms readout_1_24
+theorem readoutEq_1_24 : E 1 24 := re
+theorem readout_1_24 : R 1 24 := ExactReadout.bound readoutEq_1_24
 
 theorem readout (k : Fin 3) (i : Fin 28) (h : chosen k i) : Readout k i (tgt33 k i) := by
   rcases k with ⟨kv, hk⟩
@@ -472,8 +242,6 @@ theorem tbounds_of_rootCostV (rc : ∀ k i, chosen k i → RootCostV k i) :
   have r := readout k i h
   (productCellDataVV2 k i (chosen_not_aligned h) (rc k i h)).tbounds r.1 r.2.1 r.2.2
 
-#print axioms readout
-#print axioms tbounds_of_rootCostV
 end
 end Uniform2754.ChainDetailed.Product.Columns
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P
@@ -505,8 +273,6 @@ variable {Msg C : Type} [Fintype Msg] [DecidableEq Msg] [Fintype C]
     (adv : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → C → Adv Salt Msg Answer)
     (Q : ℕ) (amount : (_root_.Alias29.U2754.Images.RawTable × Experiment.Seed Dm) → ℝ≥0∞) (actual : ℝ≥0∞)
 
-
-
 /-- **The 2,752 security statement from the Product cells.** `security_2752_targets` with the 99
 `TBounds` proved from the cells (`Columns.tbounds_of_rootCostV`). Hypotheses: the local image
 arguments (`Ut Us Ub Uo`, `ft fs fb fo`), the reader (`coin v adv amount`, `cmp` at n = gap = 0,
@@ -530,6 +296,5 @@ theorem security_2752_rootCostV
   security_2752_targets Ut Us Ub Uo coin v adv Q amount actual ft fs fb fo
     (_root_.Uniform2754.ChainDetailed.Product.Columns.tbounds_of_rootCostV rc) hM1 hH1 low hi cmp top
 
-#print axioms security_2752_rootCostV
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P
