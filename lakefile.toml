@@ -6894,6 +6894,7 @@ globs = [
   "SignLogCapMomentPaidTimedPrefix2752",
   "SignLogCapMomentReplayPrice2752",
   "SignLogCapMomentRootAskExhaust2752",
+  "SignLogCapMomentTimedCallsCore2752",
   "SignLogCapMomentSharedCyl2752",
   "SignLogCapMomentSharedEnds2752",
   "SignLogCapMomentSharedHTCap2752",

@@ -1,5 +1,5 @@
 import SignLogCapMomentCylinderExhaust2752
-import SignLogCapMomentPaidTimedPrefix2752
+import SignLogCapMomentTimedCallsCore2752
 
 /-! Exhaust the first reads of an actual timed native segment. -/
 namespace Alias29.U2752.LogCap.Price

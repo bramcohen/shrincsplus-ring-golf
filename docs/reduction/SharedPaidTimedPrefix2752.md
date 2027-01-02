@@ -33,3 +33,10 @@ global execution at `a` makes `a + n` an actual occurrence of the reported
 state. At local fuel `n` the request list is exactly `qs`. Together these
 facts allow an ordinary handoff from that state to be appended without
 rechoosing the local time.
+
+The `TimedCalls` proposition itself depends only on the raw evaluated
+execution and its query list. `SignLogCapMomentTimedCallsCore2752`
+owns this unchanged definition. `SignLogCapMomentPaidTimedPrefix2752`
+imports it to prove composition and stopped-prefix construction;
+the native query trace imports only the core proposition. This
+changes no endpoint, call-list or fuel requirement.
