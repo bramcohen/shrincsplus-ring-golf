@@ -169,6 +169,96 @@ theorem queries_length_drawOrdinals (l : Layer) (I : Inputs) (h : Hash) (c : Con
   rcases c with ⟨H, ph, L⟩
   cases ph <;> cases l <;> rfl
 
+private theorem draw_ordinal_frame_rank (l : Layer) (c : Config) {o : DrawOrdinal}
+    (member : o ∈ drawOrdinals l c) :
+    o.frame = c.H.active ∧ o.rank = c.H.top.recs.length := by
+  rcases c with ⟨H, ph, L⟩
+  cases ph <;> cases l <;> simp [drawOrdinals] at member <;> aesop
+
+private theorem updated_recs_length (H : Heap) (frame : Frame) (j : ℕ)
+    (length : frame.recs.length = H.top.recs.length + 1) :
+    ((Function.update H.frame H.active frame) j).recs.length =
+      (H.frame j).recs.length + if j = H.active then 1 else 0 := by
+  rw [Function.update_apply]
+  split_ifs with same
+  · subst j
+    exact length
+  · simp
+
+private theorem rowNext_recs (l : Layer) (H : Heap) (cursor : ℕ) (L : Ledger) (j : ℕ) :
+    ((rowNext l H cursor L).H.frame j).recs = (H.frame j).recs := by
+  unfold rowNext
+  split <;> simp only [Heap.advanced, Heap.cursored, restate_recs]
+
+private theorem rootNext_recs (l : Layer) (H : Heap) (L : Ledger) (j : ℕ) :
+    ((rootNext l H L).H.frame j).recs = (H.frame j).recs := by
+  unfold rootNext
+  split <;> simp only [Heap.advanced, Heap.cursored, restate_recs]
+
+/-- A phase that issues queries grows its frame or stops the search. -/
+private theorem phase_recs_length (c : Config) :
+    (∀ j, ((succ l I h c).H.frame j).recs.length =
+      (c.H.frame j).recs.length + if j = c.H.active then 1 else 0) ∨
+    ((∀ j, ((succ l I h c).H.frame j).recs.length = (c.H.frame j).recs.length) ∧
+      (drawOrdinals l c = [] ∨ (succ l I h c).phase = .stopped)) := by
+  rcases c with ⟨H, ph, L⟩
+  cases ph with
+  | seek =>
+    refine .inr ⟨fun j => ?_, .inl rfl⟩
+    simp only [succ, seekNext]
+    split <;> rfl
+  | row =>
+    refine .inr ⟨fun j => ?_, .inl rfl⟩
+    simp only [succ]
+    split
+    · exact congrArg List.length (rowNext_recs l H (H.curIdx l) L j)
+    · exact congrArg List.length (rootNext_recs l H L j)
+  | resume n =>
+    refine .inr ⟨fun j => ?_, .inl rfl⟩
+    simp only [succ]
+    split
+    · exact congrArg List.length (rowNext_recs l H.popped 0 L j)
+    · exact congrArg List.length (rootNext_recs l H.popped L j)
+  | stopped => exact .inr ⟨fun _ => rfl, .inl rfl⟩
+  | tip =>
+    left
+    intro j
+    simp only [succ, Heap.tipped]
+    exact updated_recs_length H _ j (tipFrame_length l H _ _)
+  | matched li ri =>
+    simp only [succ, matchedNext]
+    split
+    · left
+      intro j
+      simp only [Heap.matched]
+      exact updated_recs_length H _ j (matchedFrame_length l H li ri _ _)
+    · split
+      · left
+        intro j
+        simp only [Heap.appended]
+        exact updated_recs_length H _ j (appended_len l H li ri _)
+      · exact .inr ⟨fun _ => rfl, .inr rfl⟩
+
+theorem successor_frame_length_mono (c : Config) (j : ℕ) :
+    (c.H.frame j).recs.length ≤ ((succ l I h c).H.frame j).recs.length := by
+  rcases phase_recs_length (l := l) (I := I) (h := h) c with inc | ⟨same, _⟩
+  · rw [inc]
+    exact Nat.le_add_right _ _
+  · rw [same] <;> exact le_rfl
+
+theorem draw_ordinal_lt_next_or_stopped (c : Config) {o : DrawOrdinal}
+    (member : o ∈ drawOrdinals l c) :
+    o.rank < ((succ l I h c).H.frame o.frame).recs.length ∨
+      (succ l I h c).phase = .stopped := by
+  rcases phase_recs_length (l := l) (I := I) (h := h) c with inc | ⟨_, empty | stopped⟩
+  · left
+    obtain ⟨frame, rank⟩ := draw_ordinal_frame_rank l c member
+    rw [inc, frame, rank, if_pos rfl]
+    exact Nat.lt_succ_self _
+  · rw [empty] at member
+    cases member
+  · exact .inr stopped
+
 /-- Agreement on the reference queries of a phase fixes its exact next heap and calls. -/
 theorem phase_replay_of_agreement {h' : Hash} (c : Config)
     (agree : ∀ q ∈ queries l I h c, h' q = h q) :
@@ -961,6 +1051,54 @@ theorem trail_replay_of_agreement {h' : Hash} (c : Config) (n : ℕ)
     exact ⟨by simpa only [Function.iterate_succ_apply, step] using endpoint,
       by simp only [trail, step, calls, tail]⟩
 
+/-- The assigned ordinals of the first phases of the same orbit as `trail`. -/
+noncomputable def drawTrail (l : Layer) (I : Inputs) (h : Hash) : Config → ℕ → List DrawOrdinal
+  | _, 0 => []
+  | c, n + 1 => drawOrdinals l c ++ drawTrail l I h (succ l I h c) n
+
+theorem trail_length_drawTrail (c : Config) (n : ℕ) :
+    (trail l I h c n).length = (drawTrail l I h c n).length := by
+  induction n generalizing c with
+  | zero => rfl
+  | succ n ih =>
+    simp only [trail, drawTrail, List.length_append, queries_length_drawOrdinals, ih]
+
+private theorem drawTrail_nil_of_stopped (c : Config) (stopped : c.phase = .stopped) (n : ℕ) :
+    drawTrail l I h c n = [] := by
+  rcases c with ⟨H, phase, L⟩
+  change phase = .stopped at stopped
+  subst phase
+  induction n with
+  | zero => rfl
+  | succ n ih => simp only [drawTrail, drawOrdinals, succ, List.nil_append, ih]
+
+theorem drawTrail_rank_ge (c : Config) (n : ℕ) {o : DrawOrdinal}
+    (member : o ∈ drawTrail l I h c n) : (c.H.frame o.frame).recs.length ≤ o.rank := by
+  induction n generalizing c with
+  | zero => simp [drawTrail] at member
+  | succ n ih =>
+    change o ∈ drawOrdinals l c ++ drawTrail l I h (succ l I h c) n at member
+    rcases List.mem_append.mp member with here | later
+    · obtain ⟨frame, rank⟩ := draw_ordinal_frame_rank l c here
+      rw [frame, rank] <;> exact le_rfl
+    · exact (successor_frame_length_mono (I := I) (h := h) c o.frame).trans (ih (c := succ l I h c) later)
+
+theorem drawTrail_nodup (c : Config) (n : ℕ) : (drawTrail l I h c n).Nodup := by
+  induction n generalizing c with
+  | zero => exact List.nodup_nil
+  | succ n ih =>
+    have head : (drawOrdinals l c).Nodup := by
+      rcases c with ⟨H, ph, L⟩
+      cases ph <;> cases l <;> simp [drawOrdinals]
+    change (drawOrdinals l c ++ drawTrail l I h (succ l I h c) n).Nodup
+    refine List.nodup_append.mpr ⟨head, ih _, ?_⟩
+    intro first firstMem later laterMem eq
+    subst later
+    rcases draw_ordinal_lt_next_or_stopped (I := I) (h := h) c firstMem with grew | stopped
+    · exact (not_lt_of_ge (drawTrail_rank_ge _ _ laterMem)) grew
+    · rw [drawTrail_nil_of_stopped _ stopped] at laterMem
+      cases laterMem
+
 theorem trail_eq (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) (c : Config) (n : ℕ) :
     (detPhases (I := I) (h := h) B offer).trail c n = trail l I h c n := by
   induction n generalizing c with
@@ -1067,6 +1205,8 @@ theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek
 #print axioms queries_length_drawOrdinals
 #print axioms phase_replay_of_agreement
 #print axioms trail_replay_of_agreement
+#print axioms trail_length_drawTrail
+#print axioms drawTrail_nodup
 #print axioms head_trail_eq
 #print axioms search_det_head
 #print axioms search_det
