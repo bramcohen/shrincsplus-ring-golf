@@ -73,6 +73,17 @@ theorem checkChoice_sound {scale i : ℕ} {ticks : ℕ → ℕ} {c : Choice}
   have h := List.all_eq_true.mp ok.1.2 term member
   simpa only [termOK, decide_eq_true_eq] using h
 
+theorem checkRow_choice {scale i : ℕ} {ticks : ℕ → ℕ} {choices : List Choice}
+    (row : checkRow scale ticks i choices = true) {c : Choice} (member : c ∈ choices) :
+    (∀ term ∈ c.terms, term.predecessor < i ∧ 0 ≤ term.weight) ∧
+      c.value (decode scale ticks) ≤ decode scale ticks i :=
+  checkChoice_sound (List.all_eq_true.mp row c member)
+
+theorem check_row {n scale : ℕ} {ticks : ℕ → ℕ} {choices : ℕ → List Choice}
+    (ok : check n scale ticks choices = true) {i : ℕ} (inside : i < n) :
+    checkRow scale ticks i (choices i) = true :=
+  List.all_eq_true.mp (Bool.and_eq_true.mp ok).2 i (List.mem_range.mpr inside)
+
 /-- Checked rows imply a pointwise upper bound, including rows checked in separate batches. -/
 theorem sound_rows {n scale : ℕ} {ticks : ℕ → ℕ} {choices : ℕ → List Choice} {v : ℕ → ℚ}
     (rows : ∀ i < n, checkRow scale ticks i (choices i) = true)
@@ -92,14 +103,13 @@ theorem sound_rows {n scale : ℕ} {ticks : ℕ → ℕ} {choices : ℕ → List
 
 theorem sound {n scale : ℕ} {ticks : ℕ → ℕ} {choices : ℕ → List Choice} {v : ℕ → ℚ}
     (ok : check n scale ticks choices = true) (cover : Covers n choices v) :
-    ∀ i < n, v i ≤ decode scale ticks i := by
-  apply sound_rows _ cover
-  intro i inside
-  have rows := (Bool.and_eq_true.mp ok).2
-  exact List.all_eq_true.mp rows i (List.mem_range.mpr inside)
+    ∀ i < n, v i ≤ decode scale ticks i :=
+  sound_rows (fun _ inside => check_row ok inside) cover
 
 #print axioms le_decode_of_scaled_le
 #print axioms checkChoice_sound
+#print axioms checkRow_choice
+#print axioms check_row
 #print axioms sound_rows
 #print axioms sound
 
