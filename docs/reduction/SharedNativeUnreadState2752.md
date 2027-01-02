@@ -25,3 +25,14 @@ real one, so prepend that actual step to the induction witness. In an
 ordinary branch, prepend its actual step. This gives a physical state
 for the causal ordinal decoder. The proof does not assign a tree site
 or assert that the decoded sites are distinct.
+
+The direct `nextUnread` interface follows without another execution
+induction. If `nextUnread known (selfRunUntil im stop k s) = some q`,
+`firstUnreadNative_query` says that mapping `Prod.snd` over the state
+replay gives `some q`. Therefore the state replay itself is `some (u,q)`;
+the `none` case and a different query are ruled out by option equality.
+Apply `firstUnreadNative_physical` at that result to obtain the exact
+state witness and a raw step index strictly below `k`. This is the
+physical first-read witness needed by the cylinder decoder. It still
+requires the installed state-to-site map. The index bound is proved
+symbolically from the replay lemmas; no run-time figure is claimed.
