@@ -21,7 +21,7 @@ open Alias29.Images.Tree (seed128 htN)
 open Alias29.U2754.Images (Address Bank RawTable install request untouched)
 open Uniform2752.Reader.PlaceLayers
   (cls clsK cls_none cls_prfL idxL treesL treesL_le chainsL widthL plainL allSched
-    allSched_occurrence allSched_zero_occurs_iff allTrees all_placed allTrees_step_zero_mem
+    allSched_occurrence allSched_zero_occurs_iff allSched_tp allSched_cls total allTrees all_placed allTrees_step_zero_mem
     pairL stepL)
 open Uniform2752.Reader.PlaceTop (classify_prf)
 open Uniform2752.Reader.Program (queryList)
@@ -245,6 +245,44 @@ theorem placed_mixed_walk {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
       cls_prfL false addr.1.1.val addr.1.2.1.val addr.1.2.2.val addr.2.val (seed128 0)
     simpa only [mixed, Uniform2752.Reader.PM.UpperWalk.mix, off, Option.isSome_none, Bool.false_eq_true, if_false]
       using Uniform2752.Reader.PM.UpperWalk.placedAt u hb addr
+
+theorem placed_eq_reference_of_unclassified {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query} (off : cls q = none) :
+    u.placed hb q = u.reference hb q := by
+  rw [Snapshot.placed,(allSched 0).placed_off]
+  intro k _ hit
+  rw [allSched_cls,off] at hit
+  cases hit
+
+theorem placed_eq_reference_of_direct {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query} (direct : DirectGate.Direct q) :
+    u.placed hb q = u.reference hb q :=
+  placed_eq_reference_of_unclassified u hb direct.2.2
+
+theorem undo_placed_distinguished {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total) :
+    (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.placed hb) D).reference hb
+        ((allSched 0).d0 k) = u.reference hb ((allSched 0).d0 k) := by
+  have same : (allSched 0).tp k (mixed u.raw (u.placed hb)) =
+      (allSched 0).tp k (u.placed hb) := by
+    rw [allSched_tp,allSched_tp]
+    unfold Uniform2752.Reader.Program.kth
+    rw [placed_mixed_walk u hb]
+  calc
+    _ = u.placed hb ((allSched 0).tp k (mixed u.raw (u.placed hb))) :=
+      Uniform2752.Reader.PM.UpperWalk.distinguishedAt u.raw (u.placed hb) hb k bound
+    _ = u.placed hb ((allSched 0).tp k (u.placed hb)) := congrArg (u.placed hb) same
+    _ = u.reference hb ((allSched 0).d0 k) := all_placed 0 (u.reference hb) k bound
+
+theorem undo_placed_endpoint {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (l n : ℕ)
+    (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3) :
+    (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.placed hb) D).reference hb
+        (q_end l n i j) = u.reference hb (q_end l n i j) := by
+  obtain ⟨bound,canonical⟩ := (allSched_zero_occurs_iff 0 (cls_endpoint l n hl hn i j)).mp
+    (endpoint_zero_occurs 0 l n hl hn i j)
+  rw [← canonical]
+  exact undo_placed_distinguished u hb _ bound
 
 theorem scheduled_terminal_of_placed {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) {physical : Hash}
@@ -613,6 +651,8 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms normalized_install
 #print axioms source_pair_carry
 #print axioms terminal_placed
+#print axioms placed_eq_reference_of_direct
+#print axioms undo_placed_endpoint
 #print axioms scheduled_terminal_of_placed
 #print axioms scheduled_terminal_of_undo
 #print axioms taggedLeaf_of_reference_endpoints
