@@ -5,31 +5,31 @@ import Uniform2752DigestCensus
 See docs/reduction/ReaderKeptPrefix2752.md. -/
 namespace Uniform2752.Digest.KeptTokens
 open Alias29.Images.FieldTree (Node)
-open Alias29.U2752 (Top)
-open Alias29.U2752.Signer (TopTokens)
+open _root_.Alias29.U2752.Top (markFor)
+open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
 
 def picked (pair : Node × Node) (w : BitVec 256) (p : Place) : Prop :=
-  pick (TopTokens.mark pair) w = some p
+  pick (mark pair) w = some p
 
 theorem picked_other_iff_token {l : Node × Node} (r : Node × Node)
     {w : BitVec 256} {p : Place} (hit : picked l w p) :
-    picked r w p ↔ Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val := by
+    picked r w p ↔ markFor l p.2.2.2.val = markFor r p.2.2.2.val := by
   by_cases h : good w
   · simp only [picked,pick,dif_pos h] at hit ⊢
     generalize layout (⟨w,h⟩ : _root_.Uniform2752.Digest.Accepted) = v at hit ⊢
     rcases v with ⟨packet,t⟩
-    change (if t = TopTokens.mark l packet then some packet.1 else none) = some p at hit
+    change (if t = mark l packet then some packet.1 else none) = some p at hit
     split at hit
     · rename_i eq
       have place := Option.some.inj hit
       subst p
-      change (if t = TopTokens.mark r packet then some packet.1 else none) =
+      change (if t = mark r packet then some packet.1 else none) =
         some packet.1 ↔ _
       rw [eq]
-      by_cases same : TopTokens.mark l packet = TopTokens.mark r packet
+      by_cases same : mark l packet = mark r packet
       · rw [if_pos same]
         exact ⟨fun _ => congrArg Fin.val same,fun _ => rfl⟩
       · rw [if_neg same]
@@ -53,7 +53,7 @@ theorem picked_same_place {l r : Node × Node} {w : BitVec 256} {p q : Place}
 theorem kept_agree_iff_tokens (l r : Node × Node) (w : BitVec 256) (K : Place → Prop) :
     ((∃ p, picked l w p ∧ K p) ↔ (∃ p, picked r w p ∧ K p)) ↔
       ∀ p, K p → (picked l w p ∨ picked r w p) →
-        Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val := by
+        markFor l p.2.2.2.val = markFor r p.2.2.2.val := by
   constructor
   · rintro same p mem (left | right)
     · obtain ⟨q,right,_⟩ := same.mp ⟨p,left,mem⟩
@@ -75,12 +75,12 @@ theorem exists_picked (pair : Node × Node) (p : Place) :
     unfold Alias29.rawMass Alias29.multiplicity
     split_ifs <;> decide
   let packet : Packet := ⟨p,0,⟨0,pos⟩,(0,0),0,0⟩
-  let word := layout.symm (packet,TopTokens.mark pair packet)
+  let word := layout.symm (packet,mark pair packet)
   refine ⟨word.val,?_⟩
   rw [picked,pick,dif_pos word.property]
-  change (if (layout word).2 = TopTokens.mark pair (layout word).1 then
+  change (if (layout word).2 = mark pair (layout word).1 then
     some (layout word).1.1 else none) = some p
-  have eq : layout word = (packet,TopTokens.mark pair packet) := layout.apply_symm_apply _
+  have eq : layout word = (packet,mark pair packet) := layout.apply_symm_apply _
   rw [eq,if_pos rfl]
 
 set_option maxRecDepth 4000 in
@@ -132,17 +132,17 @@ theorem both_sides (a : Finset Place) (b : Finset (Alias29.S1 (Fin 512)))
 
 theorem marks_of_both {l r : Node × Node} {p q : Place}
     (left : p.2.2.2.val < 256) (right : 256 ≤ q.2.2.2.val)
-    (atLeft : Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val)
-    (atRight : Top.markFor l q.2.2.2.val = Top.markFor r q.2.2.2.val) :
-    TopTokens.mark l = TopTokens.mark r := by
-  simp only [Top.markFor,if_pos left] at atLeft
-  simp only [Top.markFor,if_neg (Nat.not_lt.mpr right)] at atRight
+    (atLeft : markFor l p.2.2.2.val = markFor r p.2.2.2.val)
+    (atRight : markFor l q.2.2.2.val = markFor r q.2.2.2.val) :
+    mark l = mark r := by
+  simp only [markFor,if_pos left] at atLeft
+  simp only [markFor,if_neg (Nat.not_lt.mpr right)] at atRight
   funext packet
   apply Fin.ext
-  change Top.markFor l packet.1.2.2.2.val = Top.markFor r packet.1.2.2.2.val
+  change markFor l packet.1.2.2.2.val = markFor r packet.1.2.2.2.val
   by_cases side : packet.1.2.2.2.val < 256
-  · simpa only [Top.markFor,if_pos side] using atLeft
-  · simpa only [Top.markFor,if_neg side] using atRight
+  · simpa only [markFor,if_pos side] using atLeft
+  · simpa only [markFor,if_neg side] using atRight
 
 #print axioms marks_of_both
 #print axioms survivor_avoiding
