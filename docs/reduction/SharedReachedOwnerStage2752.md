@@ -137,6 +137,24 @@ monotonicity of `runBlocks` transfers the block allowance to `K`.
 This is the same first-stop principle used in `shared_ht_block_cap`,
 with a different Owner row budget.
 
+The reusable start lemma has the following exact statement. At a
+current live shared cut, let `n = s.val`, let `e` and `stop` be the
+installed shared stage clock and stop predicate, and assume passes
+at every `k < n`. Then at `t = e n g` either `stop n t (run g t)`
+already holds or the actual signer is open at `t` and its state
+satisfies `StageEnd` at `.ht0` for this cut.
+
+For `n=0`, `shared_prefix_hit` supplies the least `hitAt` candidate.
+The definition of `hitAt` gives the open `StageEnd (layerOfNat 0)`
+branch or a Ready cut, while a closed or fuel-exhausted state gives
+the immediate stop. For `n=k+1`, the assumed pass at `k` is open
+and satisfies `sharedNext k`. Since `k<s.val`, the HT branch of
+`sharedNext_iff_stageEnd` gives
+`StageEnd (layerOfNat (s.val-k-1))`. Here `s.val=k+1`, so the
+layer is `.ht0`. This proof identifies the physical ring state at
+the exact scheduled clock; it does not yet construct `Paid`,
+`Launch`, or `BankFrom` witnesses for it.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
