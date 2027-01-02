@@ -12,8 +12,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
 | Audited (awaiting VM build) | 113 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 45 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 41 | Not yet written (or only a premise pass-through) |
+| Written (awaiting VM + audit) | 44 | Written at a recorded `sha`, neither VM-built nor audited |
+| Unwritten | 42 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **199** | Organized under 51 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -38,7 +38,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.2.2.u1` | `astra-w21` | `ReaderConcreteKernel2752.installedFresh_same` | NOT SOUND (paper): §5.4 literal paidFocusedCalls application (ReaderKernelAudit2752.md; g6r7 repairing, Codex-Gates checking) |
 | `R.13.3` | `neon-3` | `ReaderInstalledSuffixBill2752.remainingReaderHypotheses_of_spec` | NOT SOUND (paper): reader C2 default-zero suffixFee counterexample (ReaderRemainingAudit2752.md; g6r7 repairing, Codex-Gates checking) |
 | `R.14.1.u1` | `astra-w21` | `ReaderColumnMaskOnly2752.mask_fields` | REFUTED: installedGate.T double write (ReaderColumnInputs2752.md) + L6 whole-cache equality fails under overlay for permitted f.one (ReaderColumnRepair2752.md; carbon-3 falsifier @ 2a746b5cbd confirms Cache.one/pair & Menu.M invariant, whole-cache readOne/readPair 1042/1045 diffs); overlay chain (15 thms) SOUND @ 628abea309; carbon-3 Sec 7.3 @ 7b4577402f conditional SOUND (bramcohen-w8: closes genuine salt only for concrete fiber-aligned pair; posteriorData does not install A_seed; ker_same & remaining column work open) |
-| `L.3.2` | `carbon-2` | `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` | NOT SOUND (paper): joint M13 handoff divisibility (valuation 533 vs 427; actual tailExact guard SOUND) & bookOf block 8 selection (JointLedgerDependencyAudit2752.md); carbon-2 repair pushed @ 6d36b31dc2 (audit pending) |
+| `L.3.2` | `Codex Cedar` | `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` | OPEN SUPPLIER: source_check_dates_and_ledgers is unwritten. The book and divisibility repairs at 6d36b31dc2 and 5667f2d751 were audited. The physical dates and canonical LedgerTests still have open premises (JointLedgerDependencyAudit2752.md). |
 
 ## Unowned Leaves (0)
 
@@ -231,7 +231,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
         - [ ] **`L.2.ASM`** [xW  B xA] `SourceLowBridge2752.low_terminal_of_final` (owner: `neon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
       - [ ] **`L.3`** *(group: LowInputs.joint (Interior joint bound, census 6.2) — 0/9 leaves)*
         - [ ] **`L.3.1`** [xW  B xA] `Uniform2752InteriorQuotedAssembly.QuotedSpec.toSlices` (owner: `neon-2`)
-        - [ ] **`L.3.2`** [xW  B  A] **[AT RISK]** `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` (owner: `carbon-2`)
+        - [ ] **`L.3.2`** [ W  B  A] **[AT RISK]** `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` (owner: `Codex Cedar`)
         - [ ] **`L.3.3`** *(group: Joint nontriple catalog & HRef levels (opus-b1-joint-staged bd3ad22891) — 0/4 leaves)*
           - [ ] **`L.3.3.1`** [xW  B xA] `Uniform2752InteriorJointConcreteLayout.smallEncoding` (owner: `opus-b1`)
           - [ ] **`L.3.3.2`** [xW  B xA] `Uniform2752InteriorJointHRefLevels.hrefPrices_bill_le` (owner: `opus-b1`)
@@ -478,7 +478,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `L.1.ASM` | `[xW  B xA]` | 0.25 | `SourceLowBridge2752.low_rows_of_final` | `L.1.4` | `neon-2` | `4a495fcaa1` | — | astra-w19 (SOUND) | `L.1 assembly: CommonPairRows from finalCertificate = true (census 6.1.1)` |
 | `L.2.ASM` | `[xW  B xA]` | 0.25 | `SourceLowBridge2752.low_terminal_of_final` | `L.1.4` | `neon-2` | `4a495fcaa1` | — | astra-w19 (SOUND) | `L.2 assembly: dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6 from finalCertificate = true (census 6.1.2-6.1.4)` |
 | `L.3.1` | `[xW  B xA]` | 0.75 | `Uniform2752InteriorQuotedAssembly.QuotedSpec.toSlices` | — | `neon-2` | `7b82f55c1e` | — | neon-3 (SOUND) | `QuotedSpec.toSlices conditional reducer (nonempty case consumes qs.fiber; does not yet close SourceCheck.slices across 75 pairs; 7b82f55c1e; SOUND: neon-3)` |
-| `L.3.2` | `[xW  B  A]` | 1.00 | `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` | `L.3.3.4` | `carbon-2` | `6d36b31dc2` | — | — | `SourceCheck.first/other PhysicalDate and M13-M16 canonical jointLedgers closure (census 6.2.2.6, 6.2.2.12-13; carbon-2-joint-glue @ 6d36b31dc2 fixes bookOf block 8-10 rep to 8 & #588/#589; carbon-2-m13-handoff @ 9796c15b63 verified 65,270 tailExact + 27,394 Core.cell checks PASS, 0 Lean modules used old prose shortcuts)` |
+| `L.3.2` | `[ W  B  A]` | 1.00 | `Uniform2752InteriorHistoryCertificate.source_check_dates_and_ledgers` | `L.3.3.4` | `Codex Cedar` | — | — | — | `Close the physical first and ordinary dates on one placement and menu per load, or supply LedgerTests jointLedgers on the canonical live route. The book selector and M13 tail divisibility are proved in Lean. Core packing success, physical fee coverage, dispatch rows and the product comparison remain open (JointLedgerDependencyAudit2752.md).` |
 | `L.3.3.1` | `[xW  B xA]` | 1.00 | `Uniform2752InteriorJointConcreteLayout.smallEncoding` | — | `opus-b1` | `bd3ad22891` | — | astra-w19 (SOUND) | `firstRank + smallEncoding : Small.Encoding (Idx G) largePool 28 (opus-b1-joint-staged @ bd3ad22891)` |
 | `L.3.3.2` | `[xW  B xA]` | 1.00 | `Uniform2752InteriorJointHRefLevels.hrefPrices_bill_le` | `L.3.3.1` | `opus-b1` | `bd3ad22891` | — | astra-w19 (SOUND) | `For q ≤ 28, column bill over i ≤ q bounded by HRef via small, levels, mxOf, and hrefPrices_pay (opus-b1-joint-staged @ bd3ad22891)` |
 | `L.3.3.3` | `[xW  B xA]` | 0.75 | `Uniform2752InteriorBandGridBill.Catalog.grid_bill` | `L.3.3.1` | `opus-b1` | `bd3ad22891` | — | astra-w19 (SOUND) | `Catalog.grid_bill conditional transfer from model hypotheses to grid bill (opus-b1-joint-staged @ bd3ad22891)` |

@@ -54,3 +54,56 @@ cs75_sum only gives 257 * 2220768243 = 570737438451 ≤ 572283269120
 after PairBound. In particular roundedValue.getD 0 can make a missing
 value cheap. The physical SourceCheck and slice obligations must
 independently justify the same kernel. No numerical certificate claimed.
+
+## Repair audit on bundle 1aac672a7d
+
+The historical verdicts above apply to the original handoff and selector.
+The replacement in `6d36b31dc26d136689bb018ecdc241c2c947f2d5` is
+**SOUND on source review** for the radix and lookup identities. It
+selects representatives 0, 1, 2 and 8. Both the masks route
+(`buildMaskIn` and `bookProfiles`) and the exact tail route
+(`blockAtoms` and the denominator in `rawTailStep`) read that selector.
+The bundle also contains the 75-pair proof regenerated after this change.
+Its physical comparison still takes an explicit supplier.
+
+The replaced divisibility argument is **SOUND**. The loop uses
+`c < min (before + 1) 29` and `m < 15 - f` with live support, or
+`m = 0` otherwise. Here `f` is the indicator of a nonzero forced day.
+Exact Python integer enumeration by
+[joint_ledger_tail_divisibility.py](scripts/joint_ledger_tail_divisibility.py)
+gives these measurements over both support and force cases. Repeated triples from the
+support split are counted once in the middle column.
+
+| `(before, k)` | Loop iterations | Distinct `(c, m, f)` | Maximum exponent of the explicit factor of two |
+| --- | ---: | ---: | ---: |
+| `(33, 29)` | 899 | 841 | 406 |
+| `(18, 7)` | 589 | 551 | 410 |
+| `(12, 4)` | 403 | 377 | 374 |
+
+The enumeration evaluated the actual moduli and checked that each
+divides the installed mass. For each of the three shapes the bounds
+follow from the coupled loop constraints and `m! ∣ 14!`.
+`Uniform2752InteriorJointTailExact` and its three dependencies passed
+the pinned Lean 4.33.1 kernel with `tools/build.py`. Measured from
+an empty local module cache with one Lean thread and `/usr/bin/time`,
+the check took 13.19 seconds wall time and peaked at 447,004,672 bytes
+of process RSS on the shared Mac. `exactTail` lists only
+`propext`, `Classical.choice` and `Quot.sound`.
+`Uniform2752CertificateJoint.buildTailIn_tailExact` applies it to
+the installed inputs by the three cases on the block index.
+
+The leaf stays open. `source_check_dates_and_ledgers` has no
+declaration on this bundle. The direct route needs
+`SourceCheck.first` and `SourceCheck.other` for the common placement
+and menu selected before the case. The canonical route needs
+`LedgerTests jointLedgers`. The smallest remaining concrete pieces
+of that route are the site cap and successful core packing, the
+quiet and loud tail payment against the same canonical allowance,
+the matching guarded forced operators, and the first and ordinary
+dispatch constructors. These feed the `paid` and `rows` fields.
+The product comparison additionally requires the physical
+price embedding and first-block front soundness.
+
+The relevant shared build roots for the two repaired pieces are
+`Uniform2752InteriorJointTailExact` and
+`Uniform2752InteriorJointLedgerBuild`.

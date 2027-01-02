@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[joint_ledger_tail_divisibility]
+note = "JointLedgerDependencyAudit2752.md"
+args = ["{input}"]
+needs = ["git"]
+git_input = "1aac672a7dab871296b68ac87e17e75f8b93ef83:src/Uniform2752InteriorJointLedgerBuild.lean"
+lines = ["old valuation 533; mass valuation 427", "(33, 29): 899 visits, 841 terms, exponent 406 | (18, 7): 589 visits, 551 terms, exponent 410 | (12, 4): 403 visits, 377 terms, exponent 374"]
