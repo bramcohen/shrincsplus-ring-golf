@@ -44,3 +44,35 @@ proposals and the main branch's original bank definitions separate.
 The measured net source saving by file lengths is 677,880 bytes
 on either branch, including the added interval_cases import. The
 dependency plan for the 33 width and q combinations resolves.
+
+## Radius front table on the bundle
+
+JointFrontAll22 is absent on this main revision. On a9115b5168 it
+stores 23 values and already contains the proposal function frontWord.
+The stored values occupy 260,506 significant bits, measured by summing
+the bit lengths of the decimal literals. I estimate about 70,000 packed
+bytes saved if the proposal code replaces those literals.
+
+For each n from 0 through 22 set B = 2^(64n+32). Evaluate the first
+seven-operation schedule at (n,419) and, for positive n, add the
+second schedule at (n−1,179) multiplied by 2^32 (1024+2B). The two
+schedules use separate empty caches. At zero depth or zero capacity,
+return the indicator of n = 0. For a draw sum over available steps h
+using ceil(2^32 min(h,k)/k) times the step cost and the child at
+(n−1,k−h), with natural subtraction. For a split take the preceding
+depth at the same indices plus the terms for i from 1 through
+min(n,ceil(k/h)). Each term uses ceil(2^(32i)/i!) times the ith power
+of the constant step cost and the preceding depth at (n−i,k−ih).
+All other modes return the indicator of n = 0. Depth decreases or,
+at the same depth, n decreases.
+
+I independently evaluated these recurrences with integer arithmetic.
+All 23 entries agreed. The measured cache insertions summed to 32,029.
+The key uses stride 16 even though n can exceed 15. I recorded the
+full argument triple on every insertion and compared on every cache
+hit, observing zero mismatches. A second evaluation with stride 32
+also reproduced all 23 entries. The cache is only a proposal mechanism.
+The original firstGuard checks against Pilot22.pay and the firstOK
+proof remain unchanged. Kernel acceptance is still open.
+
+The measured source reduction by file length is 78,459 bytes.
