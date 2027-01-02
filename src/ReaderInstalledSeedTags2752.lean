@@ -55,7 +55,7 @@ def rowValue : Payload :=
   (decoded a Q input).dec e.2.1.1 e.2.2.1 e.2.2.2.2
 
 def rowShifted : Tables (domain a Q) :=
-  shift a Q (rowValue a Q input e).1 e.2.2.1
+  normalizedShift a Q e.2.1.1 (rowValue a Q input e).1 e.2.2.1
 
 def rowSpliced : Tables (domain a Q) :=
   spliceMsg (rowShifted a Q input e) (rowValue a Q input e).2.2.2.1
@@ -69,7 +69,7 @@ def obsHead : Starts × DigTab :=
 theorem targetDecoder_splice (raw : RawTable) (h : Tables (domain a Q))
     (dummy : ↥msgCoordinates → BitVec 256) :
     targetDecoder a Q input raw (spliceMsg h dummy) = targetDecoder a Q input raw h := by
-  simp only [targetDecoder, carry_splice, paidDecisions_spliceMsg]
+  simp only [targetDecoder, normalizedCarry_splice, paidDecisions_spliceMsg]
 
 private theorem row_mass_pos :
     0 < kernel a Q input e.2.1.1 e.2.2.1 (rowValue a Q input e) := by
@@ -85,6 +85,7 @@ private theorem row_mass_pos :
 theorem row_live_fiber (on : rowFresh a Q input e = true) :
     ∃ fib : FibTab, (rowValue a Q input e).2.2.2.2 = some fib ∧
       0 < sfWeight (targetDecoder a Q input e.2.1.1 (rowShifted a Q input e)) fib := by
+  rw [rowShifted, targetDecoder_normalizedShift]
   exact posteriorProductWt_live_fiber _ _ _ _ on (row_mass_pos a Q input e)
 
 private theorem coinTicket_pos (c : Tickets (coinSample a).law.wt) :
@@ -221,12 +222,15 @@ theorem tagData_observed_word (b : (seededTags a Q input).B)
     (tagData a Q input b).fiber (rm, (obsHead a Q input e).2 rm) = observedWords a Q e.2.2.1 rm := by
   let x := rowValue a Q input e
   let words := observedWords a Q e.2.2.1
-  let dec := fun s => targetDecoder a Q input e.2.1.1 (shift a Q s e.2.2.1)
-  let U := fun s => decide (usable (rowDecisions a Q input e.2.2.1 s))
+  let dec := rowDecoder a Q input e.2.1.1 e.2.2.1
+  let U := fun s => decide (usable (rowDecisions a Q input e.2.1.1 e.2.2.1 s))
   obtain ⟨_, _, table, _, atFiber, _⟩ := (proposal_eq_some_iff a Q input e b).mp selected
   have live := rowFresh_of_table a Q input e b table
   have positive : 0 < posteriorWt (dec x.1) words (tagData a Q input b).fiber :=
     posteriorProductWt_fiber_pos U dec words x _ live atFiber (row_mass_pos a Q input e)
+  change (tagData a Q input b).fiber (rm,
+    targetDecoder a Q input e.2.1.1 (rowShifted a Q input e) (words rm)) = words rm
+  rw [rowShifted, targetDecoder_normalizedShift]
   exact posteriorWt_observed_word (dec x.1) words _ rm positive
 
 #print axioms tagData_observed_word

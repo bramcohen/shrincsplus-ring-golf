@@ -31,7 +31,7 @@ variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752
 
 def seededRecord (b : (seededTags a Q input).B) : TagRecord (domain a Q) :=
   let key := tagData a Q input b
-  ⟨key.raw, key.target, (coinSample a).out key.coin, key.fiber⟩
+  ⟨key.raw, physicalTarget a Q key.raw key.target, (coinSample a).out key.coin, key.fiber⟩
 
 variable (desks : (seededTags a Q input).B → Uniform2754.Compiler.Tape.ReaderService.Desk images2752.sizes)
 
@@ -41,7 +41,7 @@ def seededPanels (b : (seededTags a Q input).B) : PhysicalTag SignerLog.sub.size
 theorem seeded_slot_input (b₀ b : (seededTags a Q input).B) :
     let key := tagData a Q input b
     (slots (seededTags a Q input) a Q (seededPanels a Q input desks) b₀ (some b)).input =
-      quietScan (carryOfTop key.raw key.target) := rfl
+      quietScan (normalizedCarry a Q key.raw key.target) := rfl
 
 theorem seeded_panels_count (b₀ b : (seededTags a Q input).B) (r : Starts) (obs : DigTab) :
     let tg := tg a Q input (seededSelector a Q input)
@@ -55,17 +55,24 @@ theorem seeded_panels_count (b₀ b : (seededTags a Q input).B) (r : Starts) (ob
   seeded_active_count a Q input b (slots (seededTags a Q input) a Q (seededPanels a Q input desks) b₀)
     (seeded_slot_input a Q input desks b₀ b) r obs
 
+theorem seeded_record_spliced (e : SeededRows a Q input) (b : (seededTags a Q input).B)
+    (selected : proposal a Q input e = some b) :
+    (seededRecord a Q input b).spliced =
+      spliceMsg (shift a Q (rowValue a Q input e).1 e.2.2.1) (rowValue a Q input e).2.2.2.1 := by
+  let key := tagData a Q input b
+  obtain ⟨raw, _, table, _, _, _⟩ := (proposal_eq_some_iff a Q input e b).mp selected
+  change physicalTarget a Q key.raw key.target = _
+  rw [← raw, ← table, rowSpliced, physicalTarget_splice, rowShifted, physicalTarget_shift]
+
 theorem seeded_record_alignment (e : SeededRows a Q input) (b : (seededTags a Q input).B)
     (selected : proposal a Q input e = some b) :
     (seededRecord a Q input b).raw = e.2.1.1 ∧
       cleanTab (seededRecord a Q input b).spliced = cleanTab e.2.2.1 ∧
       (seededRecord a Q input b).coins =
         coinAt (seededTags a Q input) a (domain a Q) (Fin (decoded a Q input).N) e := by
-  let key := tagData a Q input b
-  obtain ⟨raw, _, table, coin, _, _⟩ := (proposal_eq_some_iff a Q input e b).mp selected
+  obtain ⟨raw, _, _, coin, _, _⟩ := (proposal_eq_some_iff a Q input e b).mp selected
   refine ⟨raw.symm, ?_, ?_⟩
-  · change cleanTab key.target = cleanTab e.2.2.1
-    rw [← table]
+  · rw [seeded_record_spliced a Q input e b selected]
     exact clean_spliced_shift (quarter_book (bank a Q)) (rowValue a Q input e).1 e.2.2.1
       (rowValue a Q input e).2.2.2.1
   · exact congrArg (coinSample a).out coin.symm
@@ -73,6 +80,7 @@ theorem seeded_record_alignment (e : SeededRows a Q input) (b : (seededTags a Q 
 #print axioms seededRecord
 #print axioms seeded_slot_input
 #print axioms seeded_panels_count
+#print axioms seeded_record_spliced
 #print axioms seeded_record_alignment
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior

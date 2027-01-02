@@ -1,7 +1,8 @@
 import Uniform2752NonceFreshSplit
 import Uniform2752NoncePoolScope
 import Uniform2752NoncePaidBase
-import ReaderPosteriorTables2752
+import ReaderUpperEndpoints2752
+import Uniform2752ReaderPhysicalSchedule
 import ReaderFocusedFoot2752
 import Uniform2752ReaderPanels
 
@@ -14,7 +15,12 @@ open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.DigestP (Carry)
 open _root_.Uniform2752.Reader.PM (quarter_book)
-open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv)
+open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
+open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
+  (EndpointIndex endpointAt endpointClass endpointClass_lt canonicalEquiv canonical_at_endpoint
+   canonical_msgWords canonical_inverse_splice)
+open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n cls total)
+open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -77,11 +83,96 @@ theorem carry_shift (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
     carryOfTop raw (shift a Q s h) = carryOfTop raw h :=
   congrArg (carryAt raw) (cleanTab_phiShift (quarter_book (bank a Q)) s h)
 
-def rowDecisions (h : Tables (domain a Q)) (s : SeedWords) :=
-  decisions (bank a Q) (paidBase (bank a Q) input) (shift a Q s h)
+/-- Canonical paid coordinates of the physical quarter-shifted table. -/
+def normalizedShift (raw : RawTable) (s : SeedWords) : Equiv.Perm (Tables (domain a Q)) :=
+  (shift a Q s).trans (canonicalEquiv (bank a Q) raw)
+
+def physicalTarget (raw : RawTable) (h : Tables (domain a Q)) : Tables (domain a Q) :=
+  (canonicalEquiv (bank a Q) raw).symm h
+
+theorem physicalTarget_shift (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
+    physicalTarget a Q raw (normalizedShift a Q raw s h) = shift a Q s h :=
+  (canonicalEquiv (bank a Q) raw).symm_apply_apply (shift a Q s h)
+
+theorem physicalTarget_splice (raw : RawTable) (h : Tables (domain a Q))
+    (dummy : ↥msgCoordinates → BitVec 256) :
+    physicalTarget a Q raw (spliceMsg h dummy) = spliceMsg (physicalTarget a Q raw h) dummy :=
+  canonical_inverse_splice (bank a Q) raw h dummy
+
+def normalizedCarry (raw : RawTable) (h : Tables (domain a Q)) : Carry point2752 :=
+  carryOfTop raw (physicalTarget a Q raw h)
+
+theorem normalizedCarry_shift (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
+    normalizedCarry a Q raw (normalizedShift a Q raw s h) = carryOfTop raw h := by
+  unfold normalizedCarry
+  rw [physicalTarget_shift, carry_shift]
+
+theorem normalizedCarry_splice (raw : RawTable) (h : Tables (domain a Q))
+    (dummy : ↥msgCoordinates → BitVec 256) :
+    normalizedCarry a Q raw (spliceMsg h dummy) = normalizedCarry a Q raw h := by
+  unfold normalizedCarry
+  rw [physicalTarget_splice, carry_splice]
+
+private theorem classified_off_quarter {q : Query} {k : ℕ} (classAt : cls q = some k) :
+    ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
+  rintro ⟨r, _, eq⟩
+  have someClass : (cls q).isSome = true := by simp [classAt]
+  have tagged := ((actualUpper (fun _ => False)).parsed q someClass).2
+  have ringLow : (ringQuery r).2.toNat % 256 = 231 := by
+    simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound]
+    exact ring_low r
+  rw [eq] at ringLow
+  rcases tagged with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega
+
+private theorem shift_on_class (h : Tables (domain a Q)) (s : SeedWords)
+    {q : Query} {k : ℕ} (classAt : cls q = some k) (inside : q ∈ domain a Q) :
+    shift a Q s h ⟨q, inside⟩ = h ⟨q, inside⟩ :=
+  phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h
+    ⟨q, inside⟩ (classified_off_quarter classAt)
+
+theorem feedAt_shift (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (k : ℕ) (hk : k < total) :
+    feedAt raw (extend (domain a Q) ∅ (shift a Q s h)) k =
+      feedAt raw (extend (domain a Q) ∅ h) k := by
+  let H := extend (domain a Q) ∅ h
+  let G := extend (domain a Q) ∅ (shift a Q s h)
+  have mixed : mix (rawRef raw) G = mix (rawRef raw) H := by
+    funext q
+    cases classAt : cls q with
+    | none => simp [mix, classAt]
+    | some i =>
+      have inside := bank a Q (Uniform2752.Reader.PM.UpperWalk.bank (step classAt))
+      simpa [mix, classAt, H, G, extend, inside] using shift_on_class a Q h s classAt inside
+  change G ((allSched 0).tp k (mix (rawRef raw) G)) = H ((allSched 0).tp k (mix (rawRef raw) H))
+  rw [mixed]
+  let q := (allSched 0).tp k (mix (rawRef raw) H)
+  have bounded : k < (allSched 0).n := by simpa only [allSched_n] using hk
+  have classAt : cls q = some k :=
+    (congrFun (allSched_cls 0).symm _).trans ((allSched 0).htp k bounded (mix (rawRef raw) H))
+  have inside := bank a Q (Uniform2752.Reader.PM.UpperWalk.bank (step classAt))
+  change G q = H q
+  simpa [G, H, extend, inside] using shift_on_class a Q h s classAt inside
+
+theorem normalizedShift_endpoint (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (e : EndpointIndex) :
+    normalizedShift a Q raw s h (endpointAt (bank a Q) e) =
+      feedAt raw (extend (domain a Q) ∅ h) (endpointClass e) :=
+  (canonical_at_endpoint (bank a Q) raw (shift a Q s h) e).trans
+    (feedAt_shift a Q raw h s (endpointClass e) (endpointClass_lt e))
+
+def rowDecisions (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :=
+  decisions (bank a Q) (paidBase (bank a Q) input) (normalizedShift a Q raw s h)
+
+def rowDecoder (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :=
+  decoderP point2752 (quietScan (carryOfTop raw h)) (rowDecisions a Q input raw h s)
 
 def observedWords (h : Tables (domain a Q)) (rm : Salt × Message) : BitVec 256 :=
   h ⟨msg rm.1 rm.2, messages a Q rm.1 rm.2⟩
+
+theorem observedWords_normalizedShift (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
+    observedWords a Q (normalizedShift a Q raw s h) = observedWords a Q h :=
+  (canonical_msgWords (bank a Q) raw (shift a Q s h) (fun rm => messages a Q rm.1 rm.2)).trans
+    (msgWords_phiShift (fun rm => messages a Q rm.1 rm.2) (quarter_book (bank a Q)) s h)
 
 theorem observedWords_eq {h g : Tables (domain a Q)}
     (agree : ∀ q ∈ domain a Q, q.2.toNat % 256 = 3 →
@@ -95,17 +186,15 @@ theorem observedWords_eq {h g : Tables (domain a Q)}
 /-- The posterior for the paid base, normalized top carry, and observed message replies. -/
 def kernel : RawTable → Tables (domain a Q) → Payload → ℚ :=
   posteriorKernel
-    (fun _ h s => decide (usable (rowDecisions a Q input h s)))
-    (fun raw h s => decoderP point2752 (quietScan (carryOfTop raw (shift a Q s h)))
-      (rowDecisions a Q input h s))
-    (fun _ h => observedWords a Q h)
+    (fun raw h s => decide (usable (rowDecisions a Q input raw h s)))
+    (rowDecoder a Q input) (fun _ h => observedWords a Q h)
 
 /-- Preservation of the three observable inputs suffices for equality of the weight. -/
 theorem kernel_congr (raw : RawTable) {h g : Tables (domain a Q)} (x : Payload)
-    (decisionsEq : rowDecisions a Q input h x.1 = rowDecisions a Q input g x.1)
+    (decisionsEq : rowDecisions a Q input raw h x.1 = rowDecisions a Q input raw g x.1)
     (carryEq : carryOfTop raw h = carryOfTop raw g) (wordsEq : observedWords a Q h = observedWords a Q g) :
     kernel a Q input raw h x = kernel a Q input raw g x := by
-  simp only [kernel, posteriorKernel, posteriorProductWt, carry_shift,
+  simp only [kernel, posteriorKernel, posteriorProductWt, rowDecoder,
     decisionsEq, carryEq, wordsEq]
 
 def decoded : DecodedKernel (kernel a Q input) := by
@@ -127,6 +216,13 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms carry_on_queries
 #print axioms carry_shift
 #print axioms carry_splice
+#print axioms physicalTarget_shift
+#print axioms physicalTarget_splice
+#print axioms normalizedCarry_shift
+#print axioms normalizedCarry_splice
+#print axioms feedAt_shift
+#print axioms normalizedShift_endpoint
+#print axioms observedWords_normalizedShift
 #print axioms observedWords_eq
 #print axioms kernel_congr
 #print axioms decoded

@@ -90,7 +90,7 @@ theorem installed_row_event (r : Starts) (obs : DigTab) (e : SeededRows a Q inpu
 
 theorem seeded_active_count
     (z : Option (seededTags a Q input).B → Slot (Q - 2))
-    (align : (z (some b)).input = quietScan (carryOfTop (tagData a Q input b).raw (tagData a Q input b).target))
+    (align : (z (some b)).input = quietScan (normalizedCarry a Q (tagData a Q input b).raw (tagData a Q input b).target))
     (r : Starts) (obs : DigTab) :
     let tg := tg a Q input (seededSelector a Q input)
     castQ ((((univ.filter fun e : SeededRows a Q input =>

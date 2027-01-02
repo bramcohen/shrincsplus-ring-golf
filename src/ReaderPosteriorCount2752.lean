@@ -314,6 +314,23 @@ theorem forward_old_base_card
   exact congrArg (fun n : ℕ => n * Fintype.card R)
     (forward_ticket_table_count D hb C bit l)
 
+/-- The fixed raw ticket determines the table permutation in each base fiber. -/
+theorem fresh_decoded_base_card_by_raw [Nonempty S]
+    {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → S) (shift : RawTable → S → Equiv.Perm (Tables D))
+    (good : Tables D → Bool)
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card S)
+    (b : PosteriorBase a) (l : Bool) :
+    Fintype.card {e : Rows T a D (Fin dk.N) //
+      rowBase T a D (Fin dk.N) e = b ∧
+      good (shift e.2.1.1 (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l} =
+      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N := by
+  rw [fresh_base_factor T a D (Fin dk.N)
+    (fun r h s => good (shift r (seed (dk.dec r h s)) h)) b l,
+    dk.shifted_table_count b.1.1 seed (shift b.1.1) good l (marginal b.1.1), Nat.mul_assoc]
+
 /-- Eq. (2) on the reader rows, given the decoder's uniform seed marginal. -/
 theorem fresh_decoded_base_card [Nonempty S]
     {kernel : RawTable → Tables D → X → ℚ} (dk : DecodedKernel kernel)
@@ -326,10 +343,8 @@ theorem fresh_decoded_base_card [Nonempty S]
     Fintype.card {e : Rows T a D (Fin dk.N) //
       rowBase T a D (Fin dk.N) e = b ∧
       good (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1) = l} =
-      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N := by
-  rw [fresh_base_factor T a D (Fin dk.N)
-    (fun r h s => good (shift (seed (dk.dec r h s)) h)) b l,
-    dk.shifted_table_count b.1.1 seed shift good l (marginal b.1.1), Nat.mul_assoc]
+      Fintype.card (Tickets T.p) * Fintype.card {h : Tables D // good h = l} * dk.N :=
+  fresh_decoded_base_card_by_raw T a D dk seed (fun _ => shift) good marginal b l
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2752.Reader.SourceObservation (stripPrefix)
@@ -389,6 +404,7 @@ end RowFactors
 #print axioms tickets_uniform_right
 #print axioms forward_ticket_table_count
 #print axioms forward_old_base_card
+#print axioms fresh_decoded_base_card_by_raw
 #print axioms fresh_decoded_base_card
 #print axioms prefixed_base_factor
 #print axioms same_prefixed_of_same

@@ -101,7 +101,7 @@ variable (raw : RawTable) (target : Tables (domain a Q)) (sk : SecretKey)
 
 def outputEvent (h : Tables (domain a Q)) (x : Payload) : Prop :=
   x.2.2.1 = sk ∧ x.2.2.2.2 = some fib ∧ (fun m => start (x.2.1 m)) = r ∧
-    spliceMsg (shift a Q x.1 h) x.2.2.2.1 = target ∧
+    spliceMsg (normalizedShift a Q raw x.1 h) x.2.2.2.1 = target ∧
     (fun rm => targetDecoder a Q input raw target (observedWords a Q h rm)) = obs
 
 theorem seed_output_event_fraction (seed : SeedWords)
@@ -124,7 +124,7 @@ theorem seed_output_event_fraction (seed : SeedWords)
   let SaltFiber := {s : SaltWords // (fun m => start (s m)) = r}
   let Pair := (↥msgCoordinates → BitVec 256) × Tables (domain a Q)
   let checks (p : Pair) :=
-    spliceMsg (shift a Q seed p.2) p.1 = target ∧
+    spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target ∧
       (fun rm => dec (observedWords a Q p.2 rm)) = obs
   let rowWeight := kernel a Q input raw
   let packed :
@@ -171,7 +171,7 @@ theorem seed_output_event_fraction (seed : SeedWords)
   have asConditional (salt : SaltFiber) :
       (∑ p : {p : Pair // checks p}, rowWeight p.val.2 (seed, salt.val, sk, p.val.1, some fib)) =
       ∑ p : Pair,
-        if spliceMsg (shift a Q seed p.2) p.1 = target then
+        if spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target then
           if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
             rowWeight p.2 (seed, salt.val, sk, p.1, some fib)
           else 0
@@ -185,7 +185,7 @@ theorem seed_output_event_fraction (seed : SeedWords)
       _ = _ := by
         rw [sum_filter]
         refine sum_congr rfl fun p _ => ?_
-        by_cases splice : spliceMsg (shift a Q seed p.2) p.1 = target <;>
+        by_cases splice : spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target <;>
           by_cases observe : (fun rm => dec (observedWords a Q p.2 rm)) = obs <;>
           simp [checks, splice, observe]
   change (Fintype.card {p : Tables (domain a Q) × Fin dk.N // event p.1 (dk.dec raw p.1 p.2)} : ℚ) /

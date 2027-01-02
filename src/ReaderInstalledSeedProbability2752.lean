@@ -139,7 +139,7 @@ theorem row_event_probability_of_slot
     (hu : ∀ k, T.live k → usable (F k))
     (live : usable (decisions (bank a Q) (paidBase (bank a Q) input) target))
     (pointMass : T.w b = seedTagMass a Q input raw target sk fib coin)
-    (aligned : (z (some b)).input = quietScan (carryOfTop raw target))
+    (aligned : (z (some b)).input = quietScan (normalizedCarry a Q raw target))
     (failureEq : F (T.tagKey b) = decisions (bank a Q) (paidBase (bank a Q) input) target)
     (active : Rows T a (domain a Q) (Fin (decoded a Q input).N) → Prop)
     (eventEq : ∀ e, active e ↔ rowEvent a Q input T raw target sk fib coin seed r obs e) :

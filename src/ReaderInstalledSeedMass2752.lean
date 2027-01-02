@@ -7,7 +7,6 @@ open Finset ShrincsGolf
 open _root_.Alias29.U2752 (legacy2752 SignerLog)
 open _root_.Alias29.Digest (Answer)
 open _root_.Alias29.U2754.Images (RawTable)
-open _root_.Uniform2752.Reader.PM (quarter_book)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open _root_.Uniform2752.Reader.ConcreteKernel
@@ -34,7 +33,12 @@ variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def targetDecoder (raw : RawTable) (h : Tables (domain a Q)) :=
-  decoderP point2752 (quietScan (carryOfTop raw h)) (decisions (bank a Q) (paidBase (bank a Q) input) h)
+  decoderP point2752 (quietScan (normalizedCarry a Q raw h)) (decisions (bank a Q) (paidBase (bank a Q) input) h)
+
+theorem targetDecoder_normalizedShift (raw : RawTable) (h : Tables (domain a Q)) (seed : SeedWords) :
+    targetDecoder a Q input raw (normalizedShift a Q raw seed h) = rowDecoder a Q input raw h seed := by
+  unfold targetDecoder rowDecoder rowDecisions
+  rw [normalizedCarry_shift]
 
 private abbrev auxiliaryWeight : ℚ :=
   ((Fintype.card SeedWords : ℚ) * (Fintype.card SaltWords : ℚ) *
@@ -45,7 +49,7 @@ theorem seed_mass (raw : RawTable) (target : Tables (domain a Q)) (seed : SeedWo
     (live : usable (decisions (bank a Q) (paidBase (bank a Q) input) target)) :
     let dec := targetDecoder a Q input raw target
     (∑ p : (↥msgCoordinates → BitVec 256) × Tables (domain a Q),
-      if spliceMsg (shift a Q seed p.2) p.1 = target then
+      if spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target then
         if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
           kernel a Q input raw p.2 (seed, salt, sk, p.1, some fib)
         else 0
@@ -65,36 +69,38 @@ theorem seed_mass (raw : RawTable) (target : Tables (domain a Q)) (seed : SeedWo
   calc
     _ = ∑ p : (↥msgCoordinates → BitVec 256) × Tables (domain a Q),
         if spliceMsg p.2 p.1 = target then weight (observedWords a Q p.2) else 0 := by
-      let moved := Equiv.prodCongr (Equiv.refl (↥msgCoordinates → BitVec 256)) (shift a Q seed)
+      let moved := Equiv.prodCongr (Equiv.refl (↥msgCoordinates → BitVec 256)) (normalizedShift a Q raw seed)
       refine Fintype.sum_equiv moved _ _ fun p => ?_
-      let g := shift a Q seed p.2
+      let g := normalizedShift a Q raw seed p.2
       change (if spliceMsg g p.1 = target then
         if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
           kernel a Q input raw p.2 (seed, salt, sk, p.1, some fib)
         else 0 else 0) =
         if spliceMsg g p.1 = target then weight (observedWords a Q g) else 0
       have wordsEq : observedWords a Q g = observedWords a Q p.2 :=
-        msgWords_phiShift (fun rm => messages a Q rm.1 rm.2) (quarter_book (bank a Q)) seed p.2
+        observedWords_normalizedShift a Q raw p.2 seed
       rw [wordsEq]
       by_cases tag : spliceMsg g p.1 = target
       · have same : decisions (bank a Q) (paidBase (bank a Q) input) g =
             decisions (bank a Q) (paidBase (bank a Q) input) target :=
           (paidDecisions_spliceMsg (bank a Q) input g p.1).symm.trans
             (congrArg (decisions (bank a Q) (paidBase (bank a Q) input)) tag)
-        have good : decide (usable (rowDecisions a Q input p.2 seed)) = true := by
+        have good : decide (usable (rowDecisions a Q input raw p.2 seed)) = true := by
           change decide (usable (decisions (bank a Q) (paidBase (bank a Q) input) g)) = true
           rw [same]
           simp [live]
         have decoderEq : targetDecoder a Q input raw g = dec := by
-          have carryEq : carryOfTop raw g = carryOfTop raw target :=
-            (carry_splice raw g p.1).symm.trans (congrArg (carryOfTop raw) tag)
+          have carryEq : normalizedCarry a Q raw g = normalizedCarry a Q raw target :=
+            (normalizedCarry_splice a Q raw g p.1).symm.trans
+              (congrArg (normalizedCarry a Q raw) tag)
           change targetDecoder a Q input raw g = targetDecoder a Q input raw target
           simp only [targetDecoder, carryEq, same]
         have pointMass :
             kernel a Q input raw p.2 (seed, salt, sk, p.1, some fib) =
               auxiliaryWeight * posteriorWt dec (observedWords a Q p.2) fib := by
           unfold kernel Uniform2752.Reader.ConcreteKernel.posteriorKernel
-          rw [posteriorProductWt_some _ _ _ seed salt sk p.1 fib good]
+          rw [posteriorProductWt_some _ _ _ seed salt sk p.1 fib good,
+            ← targetDecoder_normalizedShift a Q input raw p.2 seed]
           change auxiliaryWeight * posteriorWt (targetDecoder a Q input raw g)
             (observedWords a Q p.2) fib = _
           rw [decoderEq]
@@ -125,7 +131,7 @@ theorem seed_start_fraction
     let dec := targetDecoder a Q input raw target
     (∑ salt : {s : SaltWords // (fun m => start (s m)) = r},
       ∑ p : (↥msgCoordinates → BitVec 256) × Tables (domain a Q),
-        if spliceMsg (shift a Q seed p.2) p.1 = target then
+        if spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target then
           if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
             kernel a Q input raw p.2 (seed, salt.val, sk, p.1, some fib)
           else 0
@@ -145,7 +151,7 @@ theorem seed_start_fraction
   have tablesNe : (Fintype.card (Tables (domain a Q)) : ℚ) ≠ 0 := by positivity
   have perSalt (salt : SaltFiber) :
       (∑ p : (↥msgCoordinates → BitVec 256) × Tables (domain a Q),
-        if spliceMsg (shift a Q seed p.2) p.1 = target then
+        if spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target then
           if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
             kernel a Q input raw p.2 (seed, salt.val, sk, p.1, some fib)
           else 0
@@ -154,7 +160,7 @@ theorem seed_start_fraction
     seed_mass a Q input raw target seed salt.val sk fib obs live
   change (∑ salt : SaltFiber,
     ∑ p : (↥msgCoordinates → BitVec 256) × Tables (domain a Q),
-      if spliceMsg (shift a Q seed p.2) p.1 = target then
+      if spliceMsg (normalizedShift a Q raw seed p.2) p.1 = target then
         if (fun rm => dec (observedWords a Q p.2 rm)) = obs then
           kernel a Q input raw p.2 (seed, salt.val, sk, p.1, some fib)
         else 0
@@ -177,6 +183,7 @@ theorem seed_start_fraction
       rw [start_table_fiber_fraction, digest_fraction]
 
 #print axioms targetDecoder
+#print axioms targetDecoder_normalizedShift
 #print axioms seed_mass
 #print axioms seed_start_fraction
 end
