@@ -31,3 +31,27 @@ test fails, both outputs are absent. Otherwise both select the
 common reply. A query outside the decoder uses either its
 background word or the separate family gate. This last gate
 comparison is a gap until its option equality is supplied.
+
+## The four families
+
+The next comparison needs one outer option for decoder presence
+and one inner option for the response (an exact count from the
+types). Mapping the response over the decoder preserves both.
+When the first service selects a cell, equality of the two nested
+options at its index supplies a decoded cell in the other service
+with the same response. Disjointness makes that cell the selected
+one. If only the second service selects a cell, reverse the argument
+to contradict absence in the first. If neither selects a cell,
+the common background word gives the result.
+
+For low byte 231 the upper family never decodes. The quarter
+decoder depends only on the fixed quarter predicate and the query.
+The middle decoder uses only its unary or half classification.
+Equality of its result also identifies membership of the recorded
+family, since recorded membership requires an owner block and
+absence of both preceding decoders. In that family it suffices to
+compare the recorded predicates at a member and the background
+words. The remaining inputs are therefore the quarter and middle
+answer comparisons on successful decodes, the middle decode
+comparison and the recorded predicate comparison on members.
+These inputs are gaps until proved for the installed population.
