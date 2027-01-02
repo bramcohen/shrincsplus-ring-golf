@@ -48,4 +48,8 @@ def finalWQ (u : Fin 17) (k : Fin 3) : ℚ :=
   let p := wqRaw.getD (3 * u.val + k.val) (0, 1)
   (p.1 : ℚ) / (p.2 : ℚ)
 
+theorem finalWQ_eq : ∀ u : Fin 17, ∀ k : Fin 3, W k (u.val + 29) = finalWQ u k := by
+  decide +kernel
+
+#print axioms finalWQ_eq
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Ordered.RouteDigits.Eval
