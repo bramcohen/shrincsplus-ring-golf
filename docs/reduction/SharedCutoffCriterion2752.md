@@ -494,6 +494,16 @@ the child covers at depth one. `Cover.upper` then gives an `Upper`
 bound for this new root predicate. `Root.Good` separately excludes
 its local clause.
 
+The installed `RootModel.rootOldShortSlot` already has exactly this
+local root old-square clause as its first disjunct. In
+`SignLogUpperRoot2752.root_upper`, the first branch of `Cover.node`
+turns that clause into `top.short` using `disc_length_eq_cntS`;
+the other branches are the two child `oldShort` events. Thus the
+new root construction needs no different top fixed site or root
+counting proof. Its change is to replace each child `oldShort`
+cover by the combined child `oldShort ∨ SquareBad` cover, preserving
+the same `Cover.node top` and a single `Cover.upper` charge.
+
 For the final budget, strengthen this to **one combined event**. At a
 charged node let `ExtendedBad` be the disjunction of its installed
 `oldShort` predicate and `SquareBad`, including the corresponding
