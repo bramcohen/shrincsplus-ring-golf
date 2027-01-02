@@ -91,3 +91,14 @@ four concrete physical properties. The domain premise should follow from the
 native timed footprint; the tip, join and root packet identities and site
 stability are still gaps. These are logical implications, with no measured
 run time or size figure claimed.
+
+There is a useful special case when the site map is a fixed function of the
+packet. Every trace constructor stores the equation for its packet and site;
+an induction on the trace shows that these equations still hold for every
+earlier packet, because the map does not change with the known table. Then
+packet-to-site injectivity and the known answer at every earlier packet
+give freshness. The native `nativeSiteDecoder` itself is **not** such a map:
+after learning an earlier packet it filters that packet out as no longer the
+next unread one. It supplies the physical state for the current request.
+The static site map must instead be justified from the installed canonical
+tip, join and root packet schedule. This is an explicit unit-5 gap.

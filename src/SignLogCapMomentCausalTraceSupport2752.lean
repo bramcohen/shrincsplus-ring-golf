@@ -93,10 +93,30 @@ theorem CausalOrdinalTrace.fresh_site_of_stable
   rw [same, known] at missing
   cases missing
 
+/-- A packet-only site map keeps every old trace label at later known tables. -/
+theorem CausalOrdinalTrace.static_site_stable
+    {D : Finset Query} {S : Finset D} {α I : Type}
+    {prog : OracleComp HashSpec α} {fixed : Query → Option I}
+    {z : Unread S → BitVec 256} {initial reached : KnownAnswers}
+    {xs : List (Unread S × I)}
+    (trace : CausalOrdinalTrace prog (fun _ q => fixed q) z initial xs reached) :
+    ∀ p ∈ xs, fixed p.1.val.val = some p.2 := by
+  induction trace with
+  | nil => intro p hp; simp at hp
+  | @snoc ys current r idx prior next tag fresh ih =>
+    intro p hp
+    have split : p ∈ ys ∨ p = (r,idx) := by
+      simpa only [List.mem_append,List.mem_singleton] using hp
+    rcases split with old | newest
+    · exact ih p old
+    · subst p
+      exact tag
+
 #print axioms nextUnread_mem_calls
 #print axioms nextUnread_missing
 #print axioms CausalOrdinalTrace.initial_known
 #print axioms CausalOrdinalTrace.next_unread_outside
 #print axioms CausalOrdinalTrace.fresh_site_of_stable
+#print axioms CausalOrdinalTrace.static_site_stable
 end
 end Alias29.U2752.LogCap.Price

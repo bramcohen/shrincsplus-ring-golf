@@ -52,6 +52,27 @@ theorem physicalSiteDecode_of_stable {D : Finset Query} {S : Finset D} {α I : T
     (stable prefix known trace) (fun r s hr hs => unique known r s idx hr hs)
   exact ⟨unread,idx,rfl,tagged,fresh⟩
 
+/-- For a fixed packet-to-site map the trace itself supplies stability. -/
+theorem physicalSiteDecode_of_static {D : Finset Query} {S : Finset D} {α I : Type}
+    (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
+    (prog : OracleComp HashSpec α) (fixed : Query → Option I)
+    (inDomain : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Query),
+      CausalOrdinalTrace prog (fun _ q => fixed q) z (cylinderKnown S v) prefix known →
+      nextUnread known prog = some q → q ∈ D)
+    (tag : ∀ (prefix : List (Unread S × I)) (known : KnownAnswers) (q : Query),
+      CausalOrdinalTrace prog (fun _ q => fixed q) z (cylinderKnown S v) prefix known →
+      nextUnread known prog = some q → ∃ idx, fixed q = some idx)
+    (unique : ∀ (q r : Query) (idx : I),
+      fixed q = some idx → fixed r = some idx → q = r) :
+    PhysicalSiteDecode prog (fun _ q => fixed q) z (cylinderKnown S v) := by
+  apply physicalSiteDecode_of_stable m v z prog (fun _ q => fixed q)
+  · exact inDomain
+  · exact tag
+  · intro prefix known trace p hp
+    exact trace.static_site_stable p hp
+  · intro known q r idx
+    exact unique q r idx
+
 theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type}
     (m : Message) (v : S → BitVec 256) (z : Unread S → BitVec 256)
     (prog : OracleComp HashSpec α) (site : KnownAnswers → Query → Option I)
@@ -75,5 +96,6 @@ theorem cylinder_ordinal_complete {D : Finset Query} {S : Finset D} {α I : Type
 
 #print axioms cylinder_ordinal_complete
 #print axioms physicalSiteDecode_of_stable
+#print axioms physicalSiteDecode_of_static
 end
 end Alias29.U2752.LogCap.Price
