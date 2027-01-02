@@ -1,0 +1,82 @@
+import Uniform2752InteriorBandSieveUpperRef
+
+/-! Coordinate bounds for the sieve fold. See SievePotentialBridge2752. -/
+namespace Uniform2752InteriorBandSieveUpperRef
+open Uniform2752InteriorBandSieveBinsRef
+set_option autoImplicit false
+
+private theorem vmax_coord {a b : List Nat} {j u : Nat}
+    (ha : a.getD j 0 ≤ u) (hb : b.getD j 0 ≤ u) :
+    (vmax a b).getD j 0 ≤ u := by
+  simp only [vmax, List.getD_eq_getElem?_getD, List.getElem?_zipWith] at *
+  cases ea : a[j]? <;> cases eb : b[j]? <;> simp [ea, eb] at ha hb ⊢ <;> first | exact ⟨ha, hb⟩ | exact max_le ha hb | omega
+
+private theorem zero_coord (n j : Nat) : (List.replicate n 0).getD j 0 = 0 := by
+  induction n generalizing j with
+  | zero => simp
+  | succ n ih =>
+    rw [List.replicate_succ]
+    cases j with
+    | zero => rfl
+    | succ j => exact ih j
+
+private theorem profile_fold (i j u : Nat) (xs : List (Nat × Tail)) (acc : List Nat)
+    (init : acc.getD j 0 ≤ u)
+    (le : ∀ e ∈ xs, (levels i e.2).getD j 0 ≤ u) :
+    (xs.foldl (fun v e => vmax v (levels i e.2)) acc).getD j 0 ≤ u := by
+  induction xs generalizing acc with
+  | nil => exact init
+  | cons e xs ih =>
+    exact ih _ (vmax_coord init (le e (List.mem_cons_self ..)))
+      (fun x hx => le x (List.mem_cons_of_mem _ hx))
+
+theorem bestAt_le_potential (i j n low : Nat) (P : List (Nat × Tail))
+    (E : Nat → Nat)
+    (pay : ∀ e ∈ P, (levels i e.2).getD j 0 ≤ E e.1)
+    (carry : ∀ e ∈ P, low ≤ e.1 → E e.1 ≤ E low) :
+    (bestAt i P low n).getD j 0 ≤ E low := by
+  unfold bestAt
+  apply profile_fold
+  · rw [zero_coord]
+    exact Nat.zero_le _
+  · intro e he
+    obtain ⟨mem, h⟩ := List.mem_filter.mp he
+    exact (pay e mem).trans (carry e mem (of_decide_eq_true h))
+
+private theorem sum_bound {f g : Nat → Nat} {xs : List Nat}
+    (h : ∀ k ∈ xs, f k ≤ g k) : (xs.map f).sum ≤ (xs.map g).sum := by
+  induction xs with
+  | nil => exact le_rfl
+  | cons k xs ih =>
+    simp only [List.map_cons, List.sum_cons]
+    exact Nat.add_le_add (h k (List.mem_cons_self ..))
+      (ih fun v hv => h v (List.mem_cons_of_mem _ hv))
+
+def partialPotential (q r : Nat) (caps : List Nat) (i col : Nat)
+    (E : Nat → Nat → Nat → Nat) : Nat :=
+  ((List.range 34).map fun M => ((List.range 3).map fun eta =>
+    let P := profilesFor q r caps M eta
+    if P.isEmpty then 0 else
+    ((List.range 129).map fun low => E M eta low * bins i M eta low col).sum).sum).sum
+
+theorem partialRef_le_potential (q r : Nat) (caps : List Nat) (i j col : Nat)
+    (hi : i ≠ 0) (E : Nat → Nat → Nat → Nat)
+    (pay : ∀ M < 34, ∀ eta < 3, ∀ e ∈ profilesFor q r caps M eta,
+      (levels i e.2).getD j 0 ≤ E M eta e.1)
+    (carry : ∀ M < 34, ∀ eta < 3, ∀ low < 129,
+      ∀ e ∈ profilesFor q r caps M eta, low ≤ e.1 → E M eta e.1 ≤ E M eta low) :
+    partialRef q r caps i j col ≤ partialPotential q r caps i col E := by
+  unfold partialRef partialPotential
+  refine sum_bound fun M hM => sum_bound fun eta he => ?_
+  simp only [if_neg hi]
+  by_cases empty : (profilesFor q r caps M eta).isEmpty = true
+  · simp only [if_pos empty, le_refl]
+  simp only [if_neg empty]
+  refine sum_bound fun low hl => Nat.mul_le_mul_right _ ?_
+  exact bestAt_le_potential i j _ low _ (E M eta)
+    (pay M (List.mem_range.mp hM) eta (List.mem_range.mp he))
+    (carry M (List.mem_range.mp hM) eta (List.mem_range.mp he) low (List.mem_range.mp hl))
+
+#print axioms bestAt_le_potential
+#print axioms partialRef_le_potential
+end Uniform2752InteriorBandSieveUpperRef
