@@ -100,13 +100,14 @@ the node with `KeptHead.node_eq_of_result` or prove the final Reader
 policy equality; those are later assembly obligations.
 
 The retained-head bridge needs a specific shared starting state.
-`paid_covers_with_tip` returns a prefix from the paid entry's state
-`u` to its selected result `z`, with attached inputs and `Picked`
-at `z`. `KeptHead.node_eq_of_result` accepts a prefix from
-`r.lowerStart l` to that result and a `KeptHead r`, together with
-its `Y`/`triples` data. An equality `u = r.lowerStart l`, or an
-equivalent prefix transport on the same hash, is therefore needed
-before applying the retained theorem. Equality of the result PC
+`paid_covers_with_tip` returns **two** prefixes to its selected
+result `z`: one from the paid entry's incoming state `u`, and one
+from its post-entry state `o`. `KeptHead.node_eq_of_result` accepts
+a prefix from `r.lowerStart l` to that result and a `KeptHead r`,
+together with its `Y`/`triples` data. The useful equality is
+`o = r.lowerStart l`, or a transport of that second prefix. At the
+lower layers `u` is the previous layer's terminal state, so
+`u = r.lowerStart l` is generally false. Equality of the result PC
 alone does not align two runs from different starting states.
 
 ## Conditional paid-node / retained-answer identity
@@ -119,7 +120,7 @@ the `Y` and `r.triples Y` used by the retained answer. Assume the
 premises of `paid_covers_with_tip` and additionally
 
 ```text
-u = r.lowerStart l,
+o = r.lowerStart l,
 row x.p l = q.val.
 ```
 
@@ -134,8 +135,9 @@ paidNodeAt x.p l t c v q.val =
 
 Use `paid_covers_with_tip` with `p = x.p` to obtain one matched
 record `r0,b`, the selected result state `z0`, `pairs`, and its
-`PaidTerminalNode` witness. Its prefix starts at `u`, so rewrite by
-the displayed equality to obtain a prefix from `r.lowerStart l`.
+`PaidTerminalNode` witness. Its `kEntry` prefix starts at `o`, so
+rewrite by the displayed equality to obtain a prefix from
+`r.lowerStart l`.
 The returned `Attached.Inputs`, result PC, success register and
 `Picked` discharge the corresponding hypotheses of
 `KeptHead.node_eq_of_result`. That theorem says the retained
@@ -148,10 +150,16 @@ node value with the retained identity proves the conclusion.
 
 The added equality of starting states is a real proof obligation,
 not a consequence of equal PC or the complete block. The retained
-start is `r.pr.call2`, `r.pr.call1`, or `r.pr.call0` by layer, whereas
-`Entry x d w l y u o` only records its own incoming state `u` and a
-prefix to `o`. The installed path that constructs both `Entry` and
-`KeptHead` must identify those starts. Until that path is supplied,
+start is `r.pr.call2`, `r.pr.call1`, or `r.pr.call0` by layer. The
+`Entry` post-state `o` is constructed from the corresponding
+`incoming`/`nextReady` stage, and `Front.keptHead` constructs its
+`Prior` from the same `nextReady` witness. A shared construction
+should identify `o` with the appropriate call state; separate
+arbitrary `Entry` and `KeptHead` premises do not. At `.ht2`, both
+the incoming state and post-state are `w`; at `.ht1` and `.ht0`, the
+incoming `u` is the preceding layer's selected state and the
+post-state `o` is the following call state. Until the shared-path
+equality is supplied,
 the statement is conditional and does not close the final Reader
 policy. The conditional identity does, however, connect the physical
 matched record and the retained answer at the selected leaf, which
