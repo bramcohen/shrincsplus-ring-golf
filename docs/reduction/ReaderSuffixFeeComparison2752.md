@@ -44,3 +44,45 @@ combined with the physical charged-step eligibility rule. The
 comparison itself uses only the inclusion of charged steps in the
 eligible desk positions. It leaves the installed inclusion as a
 premise and imposes no equality on fees at uncharged positions.
+
+## Physical eligibility before replay
+
+[ReaderC2Count2752](https://github.com/bramcohen/shrincsplus-ring-golf/blob/7fbfce620/docs/reduction/ReaderC2Count2752.md)
+proves eligibility on the installed walk. Its pointwise form should use
+the following conclusion in `LiveFees`. The upper hypothesis is
+stated separately so the result can use a general `GridData`.
+
+```lean
+theorem r6Row_charged_ask
+    (ω : {ω : Ω // B.usable ω}) {i : ℕ}
+    (upperPlain : ∀ q ∈ (GD.U ω).cells, frame q = none)
+    (fee : 0 < (actionTable2752 (r6Row B GD ω i)).fee) :
+    ∃ q k es rel,
+      Run (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (B.labels ω) i =
+        ((Raw.ask q k, es), rel) ∧
+      frame q = none ∧ (q = padding ∨ cached q es = none)
+```
+
+If `r6Kind` is none the row is zero and its fee is zero. Otherwise
+split the defining classifier in order. In `First`, case split the
+run state for its Form cache miss and use `unframed`. In `Star`,
+the ask query is `starQuery = padding` and hence unframed. For
+`HitMid` and the decoded branch of `HitDQ`, use respectively
+`MData.dec_enc` and `QData.dec_enc`. They identify the query with
+a ring query whose low byte is 231 by `ring_low`. For `DeepEvent`
+use the cache miss in the witness and derive the same low byte from
+`deepAt_some` and `deep_low`. For `HitUp` use its cache miss and
+apply `upperPlain` to its cell membership. In the low-byte cases
+`Alias29.Shortage.Replay.plain` gives an absent frame. On the
+installed grid, specialize `upperPlain` using `Physical.upper_low`
+on the upper data in the gate at halves zero. Its low bytes are
+zero and four.
+
+Suppose the corresponding desk launch is that ask with its history
+enlarged as `history o back es`. Padding goes directly to
+`Sum.inl 6` in `MarkCapacity.route`. For nonpadding,
+`cache_short` transfers the miss. Route then takes the Form branch
+or the free branch, giving exactly the two alternatives required by
+`rowFee_le_fullFee_of_charged`. This uses an ask and cache
+comparison at the charged positions. It has no demand on the
+state after the last charged position.
