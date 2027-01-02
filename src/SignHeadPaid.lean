@@ -60,6 +60,37 @@ theorem SavedHead.sources {f : SaltRecords p a old d u}
     OwnerFinish.SourceBounds k (OwnerCodec.tip j ps s) :=
   keep.sources (f := f) r.seen (r.inputs lower) r.hit earlier opening
 
+theorem SavedScan.to_owner_funded (scan : SavedScan (initialState legacy2752 .sign input) tree old
+      S t h (n+1) (b+1) st) (z : Blank tree)
+    (select : Digest.select (TopTokens.mark (S.pair t.out)) st.1 a = some p)
+    (pay : Paying old s (2^25 - (n+1)) a p)
+    (search : Searches h (initialState legacy2752 .sign input) tree old
+      (TopTokens.mark (S.pair t.out)) p n b seek) :
+    let entry := initialState legacy2752 .sign input
+    let mark := TopTokens.mark (S.pair t.out)
+    let limit := lowerPrice seek + RingRows.price (height p).value.toNat 44
+    Piece image h (Endpoint h s limit (fun v =>
+      (∃ d w, Attached.Route.Search region old d p n b w v ∧ memory entry mark (Bitmap.mem v) ∧
+        v.getWord32 0x100010 = 722181 ∧
+        ∃ f : SaltRecords p a old d v, SavedHead entry old d v S t h n b a p f) ∨
+      (∃ l, Retry entry h mark (memory entry mark) n b st p l v))) s limit := by
+  intro entry mark limit
+  have setup : Attached.Route.HeadSeek h region old p n b
+      (fun v => v.getWord32 0x100010 = 722181) := by
+    intro d w ring
+    exact ring.seek_funded_inputs h storage
+  have path := Runs.to_head_with (Searches.runs search) scan.live select pay scan.data setup
+  dsimp only at path
+  rw [lower_total] at path
+  refine Piece.bind (c := 0) path ?_
+  rintro v ⟨out,spent⟩
+  refine ⟨0,.next ⟨?_,spent⟩⟩
+  rcases out with ⟨d,w,hit,owner,mem,credit,f,trail⟩|retry
+  · obtain ⟨o,at2⟩ := HeadTrail.selected f.prior scan.roots scan.cache hit
+    have empty := z.decoded scan.frame hit
+    exact .inl ⟨d,w,owner,mem,credit,f,hit,trail,⟨o,at2⟩,empty,fun lower => lower.opened empty at2⟩
+  · exact .inr retry
+
 theorem SavedScan.to_owner (scan : SavedScan (initialState legacy2752 .sign input) tree old
       S t h (n+1) (b+1) st) (z : Blank tree)
     (select : Digest.select (TopTokens.mark (S.pair t.out)) st.1 a = some p)
@@ -74,19 +105,15 @@ theorem SavedScan.to_owner (scan : SavedScan (initialState legacy2752 .sign inpu
         ∃ f : SaltRecords p a old d v, SavedHead entry old d v S t h n b a p f) ∨
       (∃ l, Retry entry h mark (memory entry mark) n b st p l v))) s limit := by
   intro entry mark limit
-  have path := Runs.to_head (Searches.runs search) scan.live select pay scan.data
-  dsimp only at path
-  rw [lower_total] at path
-  refine Piece.bind (c := 0) path ?_
+  refine Piece.bind (c := 0) (scan.to_owner_funded z select pay search) ?_
   rintro v ⟨out,spent⟩
   refine ⟨0,.next ⟨?_,spent⟩⟩
-  rcases out with ⟨d,w,hit,owner,mem,f,trail⟩|retry
-  · obtain ⟨o,at2⟩ := HeadTrail.selected f.prior scan.roots scan.cache hit
-    have empty := z.decoded scan.frame hit
-    exact .inl ⟨d,w,owner,mem,f,hit,trail,⟨o,at2⟩,empty,fun lower => lower.opened empty at2⟩
+  rcases out with ⟨d,w,owner,mem,_,data⟩|retry
+  · exact .inl ⟨d,w,owner,mem,data⟩
   · exact .inr retry
 
 #print axioms SavedScan.data
 #print axioms SavedHead.sources
+#print axioms SavedScan.to_owner_funded
 #print axioms SavedScan.to_owner
 end Alias29.U2752.Signer.Scan.VisitData

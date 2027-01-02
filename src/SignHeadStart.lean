@@ -46,6 +46,34 @@ theorem start (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0
 
 /-- The allowance includes one seed call, every digest in order and
 the paid visit through owner search or the earlier retry. -/
+theorem first_funded (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
+    (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
+      tree.getMem a = (initialState legacy2752 .sign input).getMem a)
+    (blank : Blank tree) (limit : r < 2^25)
+    (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
+    (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p)
+    (rest : Remaining (initialState legacy2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
+    let z := initialState legacy2752 .sign input
+    let bound := r+2 + price p seek
+    Piece image h (Endpoint h (tree.setPC 0x1018) bound
+      (FundedReceipt z tree S t h (2^25 - (r+1)) 25 [] p seek)) (tree.setPC 0x1018) bound := by
+  intro z bound
+  obtain ⟨v,_,_,_,_,scan,path,_⟩ := start roots state frame h
+  have slots : 2^25 - (r+1) + r + 1 = 2^25 := by omega
+  have step := through_funded (n := 2^25 - (r+1)) (r := r) (b := 25) (old := v) (input := input)
+    (h := h) (S := S) (t := t) (p := p) (st := ([],fun _ => 0))
+    (by rw [slots]; exact scan) blank
+    (fun i lo hi => skip _ (by omega))
+    (by unfold answer; rw [show 2^25 - (2^25 - (r+1) + 1) = r by omega]; exact hit) rest
+  apply reached
+  rw [show bound = 1 + (r+1 + price p seek) by unfold bound; omega]
+  refine Piece.bind ⟨_,path⟩ ?_
+  rintro _ rfl
+  refine Piece.bind (c := 0) step ?_
+  exact fun _ receipt => ⟨0,.next receipt.1⟩
+
 theorem first (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0x18d0)
     (frame : ∀ a, StartupWord a ∨ (0x10000 ≤ a.toNat ∧ a.toNat < 0x40000) →
       tree.getMem a = (initialState legacy2752 .sign input).getMem a)
@@ -59,21 +87,9 @@ theorem first (roots : Roots tree (S.chosen t.out)) (state : tree.getReg .x2 = 0
     let bound := r+2 + price p seek
     Piece image h (Endpoint h (tree.setPC 0x1018) bound
       (Receipt z tree S t h (2^25 - (r+1)) 25 [] p seek)) (tree.setPC 0x1018) bound := by
-  intro z bound
-  obtain ⟨v,_,_,_,_,scan,path,_⟩ := start roots state frame h
-  have slots : 2^25 - (r+1) + r + 1 = 2^25 := by omega
-  have step := through (n := 2^25 - (r+1)) (r := r) (b := 25) (old := v) (input := input)
-    (h := h) (S := S) (t := t) (p := p) (st := ([],fun _ => 0))
-    (by rw [slots]; exact scan) blank
-    (fun i lo hi => skip _ (by omega))
-    (by unfold answer; rw [show 2^25 - (2^25 - (r+1) + 1) = r by omega]; exact hit) rest
-  apply reached
-  rw [show bound = 1 + (r+1 + price p seek) by unfold bound; omega]
-  refine Piece.bind ⟨_,path⟩ ?_
-  rintro _ rfl
-  refine Piece.bind (c := 0) step ?_
-  exact fun _ receipt => ⟨0,.next receipt.1⟩
+  exact forget_credit (first_funded roots state frame blank limit skip hit rest)
 
 #print axioms start
+#print axioms first_funded
 #print axioms first
 end Alias29.U2752.Signer.Scan.VisitData.SavedScan

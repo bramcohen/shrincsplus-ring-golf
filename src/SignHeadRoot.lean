@@ -28,6 +28,38 @@ open Alias29.U2752.HT3.Root (Accepted Ready Readable Workspace accept aligned su
 
 /-- The original root pointers and the input workspace are read
 before the scan. Only the accepted tree has to supply searches. -/
+theorem from_root_funded {s : MachineState} {i j rows cols : Nat}
+    (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
+    (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 rows cols)
+    (pair : TopCombine.First (TopBatch.prepared s) rows cols i j)
+    (space : Workspace (initialState legacy2752 .sign input) s)
+    (blank : Blank s) (limit : r < 2^25)
+    (skip : ∀ i, i < r → Digest.select (TopTokens.mark (S.pair t.out)) []
+      (h (SaltWire.index (initialState legacy2752 .sign input) h i)) = none)
+    (hit : Digest.select (TopTokens.mark (S.pair t.out)) []
+      (h (SaltWire.index (initialState legacy2752 .sign input) h r)) = some p)
+    (rest : ∀ tree, Accepted s tree 0x1010 rows cols i j → Roots tree (S.chosen t.out) →
+      Remaining (initialState legacy2752 .sign input) tree S t h (2^25 - (r+1)) 25 [] p seek) :
+    let z := initialState legacy2752 .sign input
+    let bound := r+2 + price p seek
+    ∃ tree, Accepted s tree 0x1010 rows cols i j ∧ Roots tree (S.chosen t.out) ∧
+      Steps image s (successCost cols i j + 1) (successCost cols i j + 1) (tree.setPC 0x1018) ∧
+      Piece image h (Endpoint h s bound
+        (FundedReceipt z tree S t h (2^25 - (r+1)) 25 [] p seek)) s bound := by
+  intro z bound
+  have safe : Readable s i j := roots.selected.valid
+  obtain ⟨tree,run,out⟩ := accept TopBatch.signer_batch TopCall.signer ready pair (aligned safe)
+  have next := Entry.selected (t := tree) out.pc (by rw [out.flag]; decide)
+  have prefixRun := run.trans next
+  have d := out.chosen safe space
+  have data := roots.accepted out
+  have empty : Blank tree := blank.transfer fun x _ _ => by
+    rw [MachineState.getMem,out.mem]; rfl
+  obtain ⟨o,path⟩ := first_funded data d.state d.frame empty limit skip hit (rest tree out data)
+  refine ⟨tree,out,data,prefixRun,reached ?_⟩
+  refine Piece.bind (b := bound) (c := 0) ⟨_,.steps prefixRun path⟩ ?_
+  exact fun _ done => ⟨0,.next done.1⟩
+
 theorem from_root {s : MachineState} {i j rows cols : Nat}
     (roots : Roots (Alias29.U2752.HT3.Root.chosen s i j) (S.chosen t.out))
     (ready : Alias29.U2752.HT3.Root.Ready s 0x5808 0x1010 rows cols)
@@ -47,18 +79,10 @@ theorem from_root {s : MachineState} {i j rows cols : Nat}
       Piece image h (Endpoint h s bound
         (Receipt z tree S t h (2^25 - (r+1)) 25 [] p seek)) s bound := by
   intro z bound
-  have safe : Readable s i j := roots.selected.valid
-  obtain ⟨tree,run,out⟩ := accept TopBatch.signer_batch TopCall.signer ready pair (aligned safe)
-  have next := Entry.selected (t := tree) out.pc (by rw [out.flag]; decide)
-  have prefixRun := run.trans next
-  have d := out.chosen safe space
-  have data := roots.accepted out
-  have empty : Blank tree := blank.transfer fun x _ _ => by
-    rw [MachineState.getMem,out.mem]; rfl
-  obtain ⟨o,path⟩ := first data d.state d.frame empty limit skip hit (rest tree out data)
-  refine ⟨tree,out,data,prefixRun,reached ?_⟩
-  refine Piece.bind (b := bound) (c := 0) ⟨_,.steps prefixRun path⟩ ?_
-  exact fun _ done => ⟨0,.next done.1⟩
+  obtain ⟨tree,out,data,run,path⟩ :=
+    from_root_funded roots ready pair space blank limit skip hit rest
+  exact ⟨tree,out,data,run,forget_credit path⟩
 
+#print axioms from_root_funded
 #print axioms from_root
 end Alias29.U2752.Signer.Scan.VisitData.SavedScan

@@ -27,6 +27,15 @@ a separate path from the paying state at PC `0x13c0`. It is either
 an earlier retry or a first owner seek with the salt and path
 records. Closed execution has no endpoint obligation.
 
+`SavedScan.through_funded` gives a `FundedReceipt` with the same two
+paths and block bounds. On the owner branch it reads 722,181 offers
+from the low half of `0x100010`. An earlier retry skips initialization
+and carries no credit claim. The [head route](../src/SignHeadRoute.lean)
+and [lower calls](../src/SignHeadCalls.lean) pass the
+[owner setup](SignOwnerOfferRoute.md#initial-offer-credit) result
+alongside the preserved input words. `SavedScan.forget_credit`
+recovers the original receipt without changing either path.
+
 [SavedHead](../src/SignHeadPaid.lean) retains the selected HT3
 opening at the precise HT2 entry of those records. The saved data
 and the physical handoff give the three top bounds needed by
