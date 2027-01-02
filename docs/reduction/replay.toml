@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rs64Compaction2752]
+note = "Carbon3Rs64Compaction2752.md"
+lines = [
+  "RS64_SIM_OK files=15 res_pairs=163 stp_blocks=122 sub_calls=160 ev_rewrites=264",
+  "RS64_BYTES_OK raw_before=434193 raw_after=357081 raw_delta=-77112 r1_before=381977 r1_after=308368 r1_delta=-73609",
+]
