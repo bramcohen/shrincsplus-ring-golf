@@ -37,6 +37,13 @@ THIN = SHARED | {
     "Uniform2752ReaderPanels": ["panels_service"],
 }
 
+SHIFT = THIN | {
+    "Uniform2752ReaderCoverage": ["covers"],
+    "Uniform2752ReaderIncidence": ["guard"],
+    "Uniform2752ReaderEmpty": ["quote_history"],
+}
+WITH_LENGTH = SHIFT | {"Uniform2752CoupledService": ["len_eq"]}
+
 
 def load_shaker():
     # The bundle does not include the packer. replay.toml pins its Git blob.
@@ -85,11 +92,11 @@ def main():
             return (overlay if name in OVERLAY else base).read(name)
 
     try:
-        parsed = d.build_closure(Sources(), list(CONTROL | WINNER | DIRECT | THIN))
+        parsed = d.build_closure(Sources(), list(CONTROL | WINNER | DIRECT | WITH_LENGTH))
     finally:
         base.close()
         overlay.close()
-    sizes = [measure(d, parsed, extra) for extra in ({}, WINNER, DIRECT, THIN)]
+    sizes = [measure(d, parsed, extra) for extra in ({}, WINNER, DIRECT, THIN, SHIFT, WITH_LENGTH)]
     print("R4 bytes", *sizes)
     print("growth", *(n - sizes[0] for n in sizes[1:]))
 

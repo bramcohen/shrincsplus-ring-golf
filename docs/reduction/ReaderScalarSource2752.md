@@ -315,4 +315,5 @@ package. The reached estimates and joint certificate sources are unchanged.
 Run `python3 tools/replay_notes.py reader_scalar_source`. The
 [reader_scalar_source.py](scripts/reader_scalar_source.py) replay reads the
 pinned declaration shaker on standard input, verifies its SHA-256 digest
-and measures the four import graphs separately.
+and measures the four import graphs separately. Two further runs price
+the [preselected mark construction](ReaderShiftedMarks2752.md).
