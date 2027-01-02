@@ -66,3 +66,31 @@ used both in the physical transfer and the readout. No equality
 of fallback choices is required. The original observation and
 tag counts, release predicates, and certificate premises still
 need their own proofs on these same member data.
+
+## Compose with the seed-refined row count
+
+Take the selector, proposal, observation, and physical panels from the
+installed seed-refined count. On a member, dropping the prefix from
+liftedMove2752 gives freshAtMember by definition. The kernel base in
+movedLabel selects the raw ticket of this same moved row, and unshuffle
+selects its table and the second component of its prefixed slot. Thus
+movedLabel is the pair of the first two fields of rowValue at
+freshAtMember. In particular its full salt has starts equal to the
+first field of that row's obsHead. The matching theorem also proves the
+fresh flag at this member, so the proposal yields a tag.
+
+Use the physical game of that proposed tag in posteriorData, and use
+this same full decoded salt as its salt source. The fallback tag used
+to totalize the game function is immaterial on members because the
+proposal is present there. Then apply pinData and order using
+offerInputs at pinnedReads of the owner reads. The pin installs the
+exact seed and salt above and retains the supplied game. The ordered
+cache update retains those row fields. This gives both the full salt
+and start identity on the rows passed to InstalledRows.
+
+The resulting population constructor uses installedPinnedRoom for the
+ordered room and seeded_panels_count for the active observation count.
+Its data and order proof can be used at the existing winnerSpec
+entry. The input DirectData, menu, owner reads, and physical desk
+family still come from the installed supplier work. This construction
+does not assume a preproved count or room for those parameters.
