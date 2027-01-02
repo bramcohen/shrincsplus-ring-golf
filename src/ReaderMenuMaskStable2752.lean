@@ -20,7 +20,6 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.MenuMaskStable
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -104,7 +103,7 @@ section FiberStability
 variable {J Z K V B_ker X_ker : Type} [Fintype Z] [DecidableEq J]
   [Fintype B_ker] [Fintype X_ker]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query) (Q : ℕ)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query) (Q : ℕ)
   {ker : B_ker → Tables D → X_ker → ℚ} (dk : DecodedKernel ker)
   (projBase : Rows T a D (Tp (min 4 (Q - 2)) × Fin dk.N) → B_ker)
   (live_fresh : Rows T a D (Tp (min 4 (Q - 2)) × Fin dk.N) → Prop)

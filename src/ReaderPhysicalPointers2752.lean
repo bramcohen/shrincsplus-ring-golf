@@ -9,7 +9,6 @@ open Alias29.U2752.Signer.Scan
 open Stores.Owner (Height)
 open Stores.Owner.Heap (baseAt)
 open Signer.OwnerTip (w read small)
-open Signer (OwnerMenu)
 open PathWire (profile observed)
 open Attached.Route (height)
 open Uniform2752.Digest (Place)
@@ -90,7 +89,7 @@ theorem OwnerView.halfRecord (view : OwnerView x A c L s)
   obtain ⟨t,_,_,_,B,N,entry,field,_,_,_,_,kids,_,_,bound,high,query⟩ :=
     view.origins.boundedTipRead (j := h.count+o.val) view.lane.layout (by omega) (by omega) atTip
   let F := baseAt (h.count+o.val)
-  let g := OwnerMenu.args t F B N
+  let g := _root_.Alias29.U2752.Signer.OwnerMenu.args t F B N
   have name : g.owner = w o.val := by
     change w (read t (baseAt (h.count+o.val)+40)) = _
     rw [field,Nat.add_sub_cancel_left]

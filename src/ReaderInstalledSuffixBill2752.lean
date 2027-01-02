@@ -41,9 +41,9 @@ open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
 open _root_.Alias29.TableRun (erun)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.Digest (Answer)
-open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752 (images2752 legacy2752)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
@@ -127,7 +127,7 @@ Every field is cited to its owning checklist leaf (`R.13.x`) or waiting `carbon-
 (D1/D3/D4/D8). Audit defects D2, D5, D6, and D7 are proved from their named lemmas inside
 `remainingReaderHypotheses_of_spec` rather than restated here. -/
 structure ConcreteDirectSpec
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
@@ -275,7 +275,7 @@ proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r
 `budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
 §4 as documented in the header. -/
 def remainingReaderHypotheses_of_spec
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
@@ -454,7 +454,7 @@ def remainingReaderHypotheses_of_spec
 
 section WinnerInputs
 variable
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
