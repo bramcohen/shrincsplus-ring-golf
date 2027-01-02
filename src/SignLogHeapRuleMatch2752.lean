@@ -105,6 +105,57 @@ def pairWord (l : Layer) (I : Inputs) (H : Heap) (li ri : ℕ) : ℕ → Word
 def pairQuery (l : Layer) (I : Inputs) (H : Heap) (li ri : ℕ) : Query :=
   TopHash.packet (pairWord l I H li ri)
 
+section JoinAddress
+open ShrincsGolfCandidate.S2795.Wire (query_word unpackWord)
+
+/-- The low sixteen header bits for an installed lower join. -/
+def pairBaseKind (l : Layer) : ℕ := choose l 0x200 0x1200 0x2200
+
+/-- Decode a lower join's frame from its depth level and within-level offset. -/
+def pairHeaderFrame (l : Layer) (header : Word) : ℕ :=
+  let level := (header.toNat / 2 ^ 28) % 2 ^ 5
+  let offset := (header.toNat / 2 ^ 16) % 2 ^ 12
+  2 ^ (choose l 8 9 8 - level) + offset
+
+private theorem lower_pair_header_fields (l : Layer) :
+    ∀ j : Fin (count l / 2), 1 ≤ j.val →
+      let header := LowerFrames.header l j.val (LowerFrames.origin l j.val)
+        (LowerFrames.level l j.val)
+      pairHeaderFrame l header = j.val ∧ header.toNat % 2 ^ 16 = pairBaseKind l := by
+  cases l <;> decide +kernel
+
+theorem lower_pair_packet_frame (l : Layer) (I : Inputs) (H : Heap) (li ri : ℕ)
+    (positive : 1 ≤ H.active) (internal : H.active < count l / 2) :
+    pairHeaderFrame l (unpackWord (pairQuery l I H li ri).2 0) = H.active := by
+  rw [pairQuery, TopHash.packet, query_word 1 (by decide) _ (by decide)]
+  exact (lower_pair_header_fields l ⟨H.active, internal⟩ positive).1
+
+theorem lower_pair_packet_kind (l : Layer) (I : Inputs) (H : Heap) (li ri : ℕ)
+    (positive : 1 ≤ H.active) (internal : H.active < count l / 2) :
+    (unpackWord (pairQuery l I H li ri).2 0).toNat % 2 ^ 16 = pairBaseKind l := by
+  rw [pairQuery, TopHash.packet, query_word 1 (by decide) _ (by decide)]
+  exact (lower_pair_header_fields l ⟨H.active, internal⟩ positive).2
+
+/-- Equal installed pair packets have the same frame and the same ordered stored operands. -/
+theorem lower_pair_packet_fields_eq (l : Layer) {I J : Inputs} {H G : Heap} {li ri lj rj : ℕ}
+    (hPositive : 1 ≤ H.active) (hInternal : H.active < count l / 2)
+    (gPositive : 1 ≤ G.active) (gInternal : G.active < count l / 2)
+    (eq : pairQuery l I H li ri = pairQuery l J G lj rj) :
+    H.active = G.active ∧
+    (H.leftRec li).lo = (G.leftRec lj).lo ∧ (H.leftRec li).hi = (G.leftRec lj).hi ∧
+    (H.rightRec ri).lo = (G.rightRec rj).lo ∧ (H.rightRec ri).hi = (G.rightRec rj).hi := by
+  have frame := congrArg (fun q : Query => pairHeaderFrame l (unpackWord q.2 0)) eq
+  rw [lower_pair_packet_frame l I H li ri hPositive hInternal,
+    lower_pair_packet_frame l J G lj rj gPositive gInternal] at frame
+  have word (k : ℕ) (bound : k < 8) : pairWord l I H li ri k = pairWord l J G lj rj k := by
+    have same := congrArg (fun q : Query => unpackWord q.2 k) eq
+    simpa only [pairQuery, TopHash.packet, query_word 1 (by decide) _ bound] using same
+  exact ⟨frame, word 2 (by decide), word 3 (by decide), word 4 (by decide), word 5 (by decide)⟩
+
+#print axioms lower_pair_header_fields
+#print axioms lower_pair_packet_fields_eq
+end JoinAddress
+
 theorem lists_align (hj : j ≤ count l) : (lists l j).toNat % 8 = 0 := (list_span hj).2.2
 
 theorem lists_fit (hj : j < count l) : (lists l j).toNat + 72 * capacity l j ≤ 0xfcf000 := by

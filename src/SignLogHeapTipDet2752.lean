@@ -180,6 +180,18 @@ private theorem lower_tip_word40 (l : Layer) (I : Inputs) (H : Heap) (again : Bo
         H.top.recs.length * 2 ^ 33
     omega
 
+theorem lower_tip_packet_kind (l : Layer) (I : Inputs) (H : Heap) (again : Bool)
+    (answer : BitVec 256) (leaf : count l / 2 ≤ H.active) (bound : H.active < count l)
+    (rank : H.top.recs.length < 128) :
+    (unpackWord (lowerTipPacket l I H again answer).2 0).toNat % 2 ^ 16 =
+      tipBaseKind l + (if again then 2048 else 0) := by
+  have word := congrArg (fun n : ℕ => n % 2 ^ 16) (lower_tip_word40 l I H again answer leaf bound rank)
+  unfold tipWord40 at word
+  have small := tipCallKind_lt l again
+  change (unpackWord (lowerTipPacket l I H again answer).2 0).toNat % 2 ^ 16 =
+    tipCallKind l again
+  omega
+
 /-- Lower-tip packet equality fixes the physical frame, ordinal, and first/second tag. -/
 theorem lower_tip_packet_injective (l : Layer) {I J : Inputs} {H G : Heap} {again again' : Bool}
     {answer answer' : BitVec 256} (hLeaf : count l / 2 ≤ H.active) (hBound : H.active < count l)
@@ -203,6 +215,7 @@ theorem lower_tip_packet_injective (l : Layer) {I J : Inputs} {H G : Heap} {agai
 
 #print axioms tip_header_low40
 #print axioms lower_tip_packet_injective
+#print axioms lower_tip_packet_kind
 end TipAddress
 
 theorem extraCalls_eq (l : Layer) (u : MachineState) (a : BitVec 256) :

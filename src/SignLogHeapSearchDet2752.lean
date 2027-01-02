@@ -284,6 +284,21 @@ theorem phase_replay_of_agreement {h' : Hash} (c : Config)
       | ht2 => exact agree _ (by simp [tipCallsH, extraH])
     exact ⟨by simp only [succ, answer], by simp only [queries, tipCallsH, first]⟩
 
+/-- The ordered lower join packet uses neither of the two tip kinds. -/
+theorem lower_tip_packet_ne_pair (l : Layer) (I J : Inputs) (H G : Heap)
+    (again : Bool) (answer : BitVec 256) (li ri : ℕ)
+    (leaf : count l / 2 ≤ H.active) (tipBound : H.active < count l) (rank : H.top.recs.length < 128)
+    (positive : 1 ≤ G.active) (internal : G.active < count l / 2) :
+    lowerTipPacket l I H again answer ≠ pairQuery l J G li ri := by
+  intro eq
+  have kind := congrArg (fun q : Query => (ShrincsGolfCandidate.S2795.Wire.unpackWord q.2 0).toNat %
+    2 ^ 16) eq
+  rw [lower_tip_packet_kind l I H again answer leaf tipBound rank,
+    lower_pair_packet_kind l J G li ri positive internal] at kind
+  cases l <;> cases again <;> simp [tipBaseKind, pairBaseKind, choose] at kind
+
+#print axioms lower_tip_packet_ne_pair
+
 theorem succ_seek : succ l I h ⟨H,.seek,L⟩ = seekNext l H L := rfl
 theorem succ_row :
     succ l I h ⟨H,.row,L⟩ = if 2 ≤ H.active then rowNext l H (H.curIdx l) L else rootNext l H L := rfl
