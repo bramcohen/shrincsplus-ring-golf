@@ -77,3 +77,30 @@ same right-hand side for the normalized cardinality of decoded slots
 satisfying the old event and `x.1 = seed`. The existing unrefined
 statements are retained. The refined tag construction supplies the
 projection used in the final row-event equivalence.
+
+## Specialization to the installed decoder
+
+The installed assembly already defines $\mathrm{kernel}$ and
+$\mathrm{decoded}$ in $\mathrm{InstalledPosterior}$. Use that decoder
+and its slot count on the left-hand side of the event theorem. The
+fixed-seed mass proof unfolds the installed kernel at one payload. The
+shift is exactly the installed $\mathrm{shift}$, and the message
+words are exactly $\mathrm{observedWords}$, obtained from
+$\mathrm{messages}$. The unshifted target decoder used on the right is
+
+$$
+ \operatorname{decoderP}\bigl(\mathrm{point2752},
+    \mathrm{quietScan}(\mathrm{carryOfTop}(u,t)),
+    \mathrm{decisions}(\mathrm{bank},\mathrm{paidBase},t)\bigr).
+$$
+
+For the comparison with the shifted-table decoder, apply
+$\mathrm{carry\_splice}$ and the paid-foot preservation lemma for
+$\mathrm{decisions}$ on the splicing fiber. This avoids any comparison
+of slot orderings between two independently specified decoders. The
+defined event tests the first coordinate of the actual decoded payload,
+then its secret, fiber, salt starts, spliced shifted table and digest
+observation. The event theorem concludes the same displayed fraction
+using the cardinality of the actual installed slots. A subsequent
+ticket calculation can then use the installed proposal and observation
+projections without converting between two kernel slot types.
