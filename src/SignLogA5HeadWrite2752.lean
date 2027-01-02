@@ -19,13 +19,13 @@ set_option maxHeartbeats 2600000
 variable {s t : MachineState} {d : Height} {c : Nat → Nat} {j : Nat}
   {k : Fin 128} {items : Fin 128 → List Word} {ends : Fin 128 → Word}
 
-theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedInventory d c s t) (child : j = 2 ∨ j = 3)
+theorem headWriteDry (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedInventory d c s t) (child : j = 2 ∨ j = 3)
     (l : AtAppend d c s j k) (r : AtAppend d c t j k)
     (low : t.getReg .x13 = s.getReg .x13) (high : t.getReg .x15 = s.getReg .x15)
     (same : headPtr t j = headPtr s j) (room : endAt s j < limitAt s j)
     (table : Buckets s t (cells (headPtr s j)) items ends)
     (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c j ∧ x = record s j m) :
-    ∃ u v, OwnerWalk h p s t u v 2568 ∧ HeapOnly s u ∧ HeapOnly t v ∧
+    ∃ u v, OwnerWalk h p s t u v 2568 ∧ (∃ i, Dry h s u i ∧ i ≤ 2568) ∧ HeapOnly s u ∧ HeapOnly t v ∧
       Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v (ends k) (items k) ∧
       (Accept s (items k) 256 → u.pc = d.seek+576 ∧
         Buckets u v (cells (headPtr s j))
@@ -62,12 +62,29 @@ theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedIn
     · rw [no ok]; cases d <;> decide
   have walk := OwnerWalk.ordinary h p stores.1.stable stores.2.stable
     left right li mr outside out.pc
-  refine ⟨u,v,walk,stores.1,stores.2,out,?_,?_⟩
+  have dry := drySteps (Issue.OwnerExit.stopped h left outside) left
+  refine ⟨u,v,walk,⟨i,dry,li⟩,stores.1,stores.2,out,?_,?_⟩
   · intro ok
     exact ⟨yes ok,b.accepted (inv.cells j (by omega) (by omega)) room used l.addr l.zero r.zero
       next out ok⟩
   · intro bad
     exact ⟨no bad,b.miss out bad⟩
+
+theorem headWrite (h : Hash) (p : Place) (heads : HeadRoom s) (frames : PairedInventory d c s t) (child : j = 2 ∨ j = 3)
+    (l : AtAppend d c s j k) (r : AtAppend d c t j k)
+    (low : t.getReg .x13 = s.getReg .x13) (high : t.getReg .x15 = s.getReg .x15)
+    (same : headPtr t j = headPtr s j) (room : endAt s j < limitAt s j)
+    (table : Buckets s t (cells (headPtr s j)) items ends)
+    (used : ∀ i, ∀ x ∈ items i, ∃ m, m < c j ∧ x = record s j m) :
+    ∃ u v, OwnerWalk h p s t u v 2568 ∧ HeapOnly s u ∧ HeapOnly t v ∧
+      Appended (Alias29.U2752.LogHeads.Append.loaded (appending d s)) (Alias29.U2752.LogHeads.Append.loaded (appending d t)) u v (ends k) (items k) ∧
+      (Accept s (items k) 256 → u.pc = d.seek+576 ∧
+        Buckets u v (cells (headPtr s j))
+          (fun i => if i = k then items k ++ [s.getReg .x8] else items i)
+          (fun i => if i = k then s.getReg .x8+28 else ends i)) ∧
+      (¬ Accept s (items k) 256 → u.pc = d.miss ∧ Buckets u v (cells (headPtr s j)) items ends) := by
+  obtain ⟨u,v,walk,_,rest⟩ := headWriteDry h p heads frames child l r low high same room table used
+  exact ⟨u,v,walk,rest⟩
 
 #print axioms headWrite
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

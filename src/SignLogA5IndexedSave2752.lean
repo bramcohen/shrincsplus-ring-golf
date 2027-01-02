@@ -49,7 +49,7 @@ structure IndexedPair (h : Height) (A c : ℕ → ℕ) (L : Finset (Slot h)) (p 
   heads : HeadRoom u
   twins : v.getReg .x26 = u.getReg .x26
 
-theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
+theorem Staged.acceptedDry (st : Staged h A c L p j b d s t a) (oracle : Hash)
     (l : MatchedRow h A c e b j n k r) (m : MatchedRow h A c g d j n k r)
     (draw : Drawn c j n) (heads : HeadRoom s) (dir : Directory A c s t)
     (table : Buckets s t (cells (headPtr s j)) items ends)
@@ -61,6 +61,7 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
       (fun i => if i = childTag a then items (childTag a) ++ [s.getReg .x8] else items i)
       (fun i => if i = childTag a then s.getReg .x8+28 else ends i)) :
     OwnerWalk oracle p u v (committed h u) (committed h v) 3 ∧
+    Dry oracle u (committed h u) 3 ∧
     (∃ q val, Terminal h A c s j q ∧ Linked h s (committed h u) j q val) ∧
     IndexedPair h A c L p b d (committed h u) (committed h v) j n (k+r+1) := by
   have child := st.left.child
@@ -90,14 +91,34 @@ theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
     rw [← saveAway left bound (w (A k+32*i)) (by rw [small (by omega)]; exact min)]
     exact f.link.written.full min max (term.clear (k := k) (by omega) (by omega) lt) 0 (.inl rfl)
   have tables := dir.insert space lay child st.first table live keys fresh preserve one out changed
+  have outside : ¬ Direct.inside Issue.OwnerExit.windows (committed h u).pc := by
+    change ¬ Direct.inside Issue.OwnerExit.windows (h.seek+72)
+    cases h <;> decide
+  have steps := commitSteps left bound
+  have dry := drySteps (Issue.OwnerExit.stopped oracle steps outside) steps
   refine ⟨OwnerWalk.ordinary oracle p (commitStable left bound) (commitStable right bound)
-    (commitSteps left bound) (commitSteps right bound) le_rfl le_rfl ?_ rfl,
+    steps (commitSteps right bound) le_rfl le_rfl outside rfl,dry,
     ⟨_,_,term,f.link⟩,f.resume term l draw sound.book.left.inv,g'.resume term m draw sound.book.right.inv,
     sound,ctx,tables.afterSave child (one.inventory lay.inv) left right sound.book.left,
     headUpdate heads f.link.update,?_⟩
-  · change ¬ Direct.inside Issue.OwnerExit.windows (h.seek+72)
-    cases h <;> decide
-  · exact (g'.regs _ (by decide)).trans (st.twins.trans (f.regs _ (by decide)).symm)
+  exact (g'.regs _ (by decide)).trans (st.twins.trans (f.regs _ (by decide)).symm)
+
+theorem Staged.accepted (st : Staged h A c L p j b d s t a) (oracle : Hash)
+    (l : MatchedRow h A c e b j n k r) (m : MatchedRow h A c g d j n k r)
+    (draw : Drawn c j n) (heads : HeadRoom s) (dir : Directory A c s t)
+    (table : Buckets s t (cells (headPtr s j)) items ends)
+    (live : ∀ i, ∀ x ∈ items i, At A c j x) (keys : Keyed s items) (one : HeapOnly s u) (two : HeapOnly t v)
+    (out : Appended (Alias29.U2752.LogHeads.Append.loaded (appending h s)) (Alias29.U2752.LogHeads.Append.loaded (appending h t)) u v
+      (ends (childTag a)) (items (childTag a))) (ok : Accept s (items (childTag a)) 256)
+    (pc : u.pc = h.seek+576)
+    (changed : Buckets u v (cells (headPtr s j))
+      (fun i => if i = childTag a then items (childTag a) ++ [s.getReg .x8] else items i)
+      (fun i => if i = childTag a then s.getReg .x8+28 else ends i)) :
+    OwnerWalk oracle p u v (committed h u) (committed h v) 3 ∧
+    (∃ q val, Terminal h A c s j q ∧ Linked h s (committed h u) j q val) ∧
+    IndexedPair h A c L p b d (committed h u) (committed h v) j n (k+r+1) := by
+  obtain ⟨walk,_,rest⟩ := st.acceptedDry oracle l m draw heads dir table live keys one two out ok pc changed
+  exact ⟨walk,rest⟩
 
 #print axioms Staged.accepted
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

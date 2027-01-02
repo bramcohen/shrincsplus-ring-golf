@@ -24,9 +24,9 @@ open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
-open Alias29.U2752.LogCap.OwnerPass (credit)
+open Alias29.U2752.LogCap.OwnerPass (credit slots)
 open Alias29.U2752.LogHeads.Append (Accept loaded Outcome clobber)
-open Stores.Owner.LogRows (appending)
+open Stores.Owner.LogRows (appending committed)
 open Stores.Owner.Heap (Active headPtr)
 open OwnerMatched (request)
 variable {A c : ℕ → ℕ} {a : BitVec 256} {b d e g : MachineState}
@@ -84,6 +84,45 @@ theorem Context.indexed {P : MachineState → Prop} {B : ℕ} (ctx : Context h x
     exact heapMiss x.h x.p (st.left.miss eq one (l.active (by omega)) lu out.left pc)
       (st.right.miss eq two (m.active (by omega)) rv out.right (out.pc.trans pc))
       (by omega) (by omega)
+
+theorem Context.indexedBlocks {P : MachineState → Prop} {B : ℕ} (ctx : Context h x.p s t)
+    (eq : h = height x.p) (ok : Sound A c L s t) (heads : HeadRoom s) (dir : Directory A c s t)
+    (l : MatchedRow h A c b s j n k r) (m : MatchedRow h A c d t j n k r)
+    (child : j = 2 ∨ j = 3) (draw : Drawn c j n)
+    (room : endAt s j < limitAt s j) (same : t.getReg .x26 = s.getReg .x26)
+    (one : Control x s) (two : Control x t) (keep : Held e g s t)
+    (next : ∀ {u v}, Held e g u v → Control x u → Control x v →
+      Stores.OwnerOffer.count u = Stores.OwnerOffer.count s →
+      (∃ stage q val, Pending h A c j s stage (x.h (request s)) ∧
+        Terminal h A c stage j q ∧ Linked h stage u j q val) →
+      IndexedPair h A c L x.p s t u v j n (k+r+1) →
+      OwnerBlockRun P x.h x.p u (B+slots u)) :
+    OwnerBlockRun P x.h x.p s (B+slots s+1) := by
+  obtain ⟨i,o,enter,priced,st⟩ := ctx.childPair ok x.h l m child draw room same
+  have tables := dir.pending ctx.desc st l.space m.space
+  obtain ⟨items,ends,table,live,keys⟩ := tables j child
+  have head := headUpdate heads st.left.unchanged
+  obtain ⟨u,v,walk,⟨_,dryHead,_⟩,lu,rv,out,yes,no⟩ :=
+    headWriteDry x.h x.p head st.sound.book.frames child st.first st.second st.low st.high
+      (st.context.desc.head child) st.left.roomAfter table
+      (fun i y hy => (live i y hy).index st.sound.book.left child)
+  suffices tail : OwnerBlockRun P x.h x.p u (B+slots s) from
+    ((tail.prependDry walk dryHead).prependWalk enter priced).weaken (by omega)
+  by_cases accept : Accept i (items (childTag (x.h (request s)))) 256
+  · obtain ⟨pc,changed⟩ := yes accept
+    obtain ⟨save,drySave,⟨q',val,term,link⟩,pair⟩ :=
+      st.acceptedDry x.h l m draw head tables table live keys lu rv out accept pc changed
+    have countEq := save.left.quiet.number.trans (walk.left.quiet.number.trans enter.left.quiet.number)
+    have path := next (save.held (walk.held (enter.held keep)))
+      (pair.left.control one) (pair.right.control two) countEq ⟨_,q',val,st.left,term,link⟩ pair
+    rw [show slots (committed h u) = slots s from congrArg BitVec.toNat countEq] at path
+    exact path.prependDry save drySave
+  · have size : 3 < h.count := by cases h <;> decide
+    have pc := (no accept).1
+    exact ((st.left.miss eq one (l.active (by omega)) lu out.left pc).blockRun x.h x.p).weaken
+      (Nat.zero_le _)
+
+#print axioms Context.indexedBlocks
 
 #print axioms Pending.miss
 #print axioms IndexedRow.control

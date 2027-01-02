@@ -72,6 +72,33 @@ theorem IndexedPair.bucket {a b' e w y z : MachineState} {target B : ℕ}
   have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
   exact (walk.prepend path).weaken (by omega) (by omega)
 
+theorem IndexedPair.bucketBlocks {a b' e w y z : MachineState} {target B : ℕ}
+    (pair : IndexedPair h A c L x.p b d s t j m k)
+    (f : Front x e w target y z a b') (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (eq : h = height x.p) (held : Held a b' s t)
+    (src : j = source 1 n) (sup : Supplied h (bump c j 1) s t 1 n)
+    (rest : Resting h A (bump c j 1) s t 1)
+    (origins : Origins x h A (bump c j 1) L s)
+    (left : Control x s) (right : Control x t) (more : Stores.OwnerOffer.count s ≠ 0)
+    (empty : ∀ {i o}, Held a b' i o → Sound A (bump c j 1) L i o → Context h x.p i o →
+      Directory A (bump c j 1) i o → Origins x h A (bump c j 1) L i →
+      RootExit x h A (bump c j 1) i o → Update s i 1 0 →
+      OwnerBlockRun (SuccessAt x a b') x.h x.p i (B+slots i)) :
+    OwnerBlockRun (SuccessAt x a b') x.h x.p s (B+slots s) := by
+  have l := pair.left.root src sup.draw sup.step sup.zero left
+  have r := pair.right.root src sup.draw sup.other sup.zero' right
+  obtain ⟨u,v,walk,dry,enter,off,cut⟩ := rootPairDry eq sup.draw l r pair.sound pair.context pair.heads
+    pair.directory rest pair.twins more
+  obtain ⟨xs,q,st,live⟩ := cut.start
+  have path := bucketExitBlocks f launch init eq (walk.held held) st live
+    (origins.same pair.sound.book.left (unchangedOff off) (copyOff off)) cut.context cut.dir cut.rest
+    cut.carry l.ready.row.small sup.draw (by
+      intro i o keep ok ctx dir born exit leave
+      exact empty keep ok ctx dir born exit (rootTrans enter leave))
+  have same : slots u = slots s := congrArg BitVec.toNat walk.left.quiet.number
+  rw [same] at path
+  exact path.prependDry walk dry
+
 #print axioms IndexedRow.root
 #print axioms IndexedPair.bucket
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

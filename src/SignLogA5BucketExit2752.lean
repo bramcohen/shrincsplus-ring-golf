@@ -76,5 +76,27 @@ theorem bucketExit {a b e w y z : MachineState} {target B : ℕ}
     ((origins.reach live path).advance (live.reach path).book.left now scan moved)
     ((carry.reach path).exit eq small draw now scan moved (rest.reach path)) (rootEnd path now scan moved)
 
+theorem bucketExitBlocks {a b e w y z : MachineState} {target B : ℕ}
+    (f : Front x e w target y z a b) (launch : Launch x e w) (init : nextBank .ht0 x.v)
+    (eq : h = height x.p) (held : Held a b l r)
+    (st : BucketState h c l r ys q) (live : Evidence A c L l r ys)
+    (origins : Origins x h A c L l) (ctx : Context h x.p l r) (dir : Directory A c l r)
+    (rest : Resting h A c l r 1) (carry : RootCarry h l r n)
+    (small : n+1 < 2^21) (draw : Drawn c 1 n)
+    (empty : ∀ {i j}, Held a b i j → Sound A c L i j → Context h x.p i j →
+      Directory A c i j → Origins x h A c L i → RootExit x h A c i j → Update l i 1 0 →
+      OwnerBlockRun (SuccessAt x a b) x.h x.p i (B+slots i)) :
+    OwnerBlockRun (SuccessAt x a b) x.h x.p l (B+slots l) := by
+  refine bucketLoopBlocks f launch init (by rw [eq,x.rootTree_eq]) ⟨?_,?_⟩ held st
+  · intro s t u v i j p xs path now scan keep done _ hit _
+    have reads := (live.reach path).hit eq now scan
+    exact ⟨reads,origins.onHit live eq path now scan keep done hit reads.1⟩
+  · intro s t u v i j path now scan moved keep
+    have reached := live.reach path
+    exact empty keep (reached.empty now scan moved) ((ctx.reach path).empty now scan moved)
+      ((dir.reach live path).empty reached.book.left now scan moved)
+      ((origins.reach live path).advance reached.book.left now scan moved)
+      ((carry.reach path).exit eq small draw now scan moved (rest.reach path)) (rootEnd path now scan moved)
+
 #print axioms bucketExit
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live

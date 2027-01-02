@@ -63,30 +63,40 @@ structure RootBucket (x : Paid) (h : Height) (A c : ℕ → ℕ) (L : Finset (Sl
   rest : Resting h A c s t 1
   start : ∃ xs q, Reload.BucketState h c s t xs q ∧ Evidence A c L s t xs
 
-theorem rootPair (eq : h = height x.p) (d : Drawn c 1 n)
+theorem rootPairDry (eq : h = height x.p) (d : Drawn c 1 n)
     (l : RootInput x h A s n) (r : RootInput x h A t n)
     (ok : Sound A c L s t) (ctx : Context h x.p s t) (heads : HeadRoom s)
     (dir : Directory A c s t) (rest : Resting h A c s t 1)
     (twins : t.getReg .x26 = s.getReg .x26) (more : Stores.OwnerOffer.count s ≠ 0) :
-    ∃ u v, OwnerWalk x.h x.p s t u v 15 ∧ Update s u 1 0 ∧ OffCursor s u ∧ RootBucket x h A c L u v n := by
+    ∃ u v, OwnerWalk x.h x.p s t u v 15 ∧ Dry x.h s u 15 ∧ Update s u 1 0 ∧ OffCursor s u ∧ RootBucket x h A c L u v n := by
   obtain ⟨u,go,f,one,left,ports⟩ := l.prepare eq ok.book.left d
   obtain ⟨v,go',g,two,right,ports'⟩ := r.prepare eq ok.book.right d
   have a : OffCursor s u := fun z _ => congrFun f.mem z
   have b : OffCursor t v := fun z _ => congrFun g.mem z
+  have outside : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by rw [f.pc]; cases h <;> decide
+  have dry := drySteps (Issue.OwnerExit.stopped x.h go outside) go
   have walk : OwnerWalk x.h x.p s t u v 15 := by
-    apply OwnerWalk.ordinary x.h x.p (cursorStable a) (cursorStable b) go go' le_rfl le_rfl
-    · rw [f.pc]; cases h <;> decide
-    · exact g.pc.trans f.pc.symm
+    apply OwnerWalk.ordinary x.h x.p (cursorStable a) (cursorStable b) go go' le_rfl le_rfl outside
+    exact g.pc.trans f.pc.symm
   have next := ctx.off a b
   have tables := dir.off ok.book.left a b
   have live := ok.off a b (ok.book.same f.mem g.mem).frames
-  refine ⟨u,v,walk,offUpdate a,a,⟨?_,ports,ports',l.space.update (offUpdate a),r.space.update (offUpdate b),
+  refine ⟨u,v,walk,dry,offUpdate a,a,⟨?_,ports,ports',l.space.update (offUpdate a),r.space.update (offUpdate b),
     heads.scan a⟩,next,tables,rest.off a b,rootSelect live tables next.desc d one two left right ?_ ?_ ?_ ?_⟩
   · rw [headField f]; exact l.ready.row.step
   · rw [headField f]; exact l.ready.row.step
   · rw [headField g,headField f,r.ready.row.index,l.ready.row.index]
   · exact (g.regs _ (by decide)).trans (twins.trans (f.regs _ (by decide)).symm)
   · rw [walk.left.quiet.number]; exact more
+
+theorem rootPair (eq : h = height x.p) (d : Drawn c 1 n)
+    (l : RootInput x h A s n) (r : RootInput x h A t n)
+    (ok : Sound A c L s t) (ctx : Context h x.p s t) (heads : HeadRoom s)
+    (dir : Directory A c s t) (rest : Resting h A c s t 1)
+    (twins : t.getReg .x26 = s.getReg .x26) (more : Stores.OwnerOffer.count s ≠ 0) :
+    ∃ u v, OwnerWalk x.h x.p s t u v 15 ∧ Update s u 1 0 ∧ OffCursor s u ∧ RootBucket x h A c L u v n := by
+  obtain ⟨u,v,walk,_,rest⟩ := rootPairDry eq d l r ok ctx heads dir rest twins more
+  exact ⟨u,v,walk,rest⟩
 
 #print axioms RootInput.prepare
 #print axioms rootPair
