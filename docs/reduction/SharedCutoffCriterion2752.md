@@ -29,6 +29,26 @@ Under prefix agreement at all joins, the exact statement is
 FrameCutoffSupply l M sh rho j T ↔ IdealSupply sh rho T.
 ```
 
+There is a reusable pure-tree supplier. Define `OldSquareGood sh rho`
+to be true at a leaf. At a join `.join m C N a b`, require that the
+full residue square has at least `N` discoveries and require
+`OldSquareGood` of both children. Then the Lean statement to transcribe
+is
+
+```lean
+theorem idealSupply_of_oldSquareGood
+    {sh : Shape} (valid : sh.valid = true) (rho : ResTree sh)
+    (good : OldSquareGood sh rho) {T : ℕ} (small : T ≤ sh.out) :
+    IdealSupply sh rho T
+```
+
+Induct on `sh`. At a join, `sh.out = N`, so the node's full-square
+count is at least `N ≥ T`. The stop bound gives `s = reach rho_j T ≤
+2*C`; therefore `(s+1)/2 ≤ C` and `s/2 ≤ C`. Shape validity gives
+`a.out = b.out = C`, so both child demands meet the induction
+hypothesis. The leaf case is immediate. This theorem depends only on
+the shape and residue tree, with no catalogue or physical execution.
+
 For the forward direction, take a join. `reach rho_j T ≤ 2*C_j` by
 `stop_bound`. `catalogue_disc_length` identifies the installed discovery
 count at this cutoff with the residue discovery count there. The first
