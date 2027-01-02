@@ -583,6 +583,32 @@ theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
       exact tree
     rw [(Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan _ _ agree).2]
 
+theorem exists_off_window_frame {V : Type} (src : ReturnChoice.Source V) (m : Message) :
+    ∃ k : Salt × Message, ∀ n : Message, ∀ i : ℕ, i < 2^25 →
+      (sourceSaltAt src n i, n) ≠ k := by
+  let window : Finset Salt :=
+    (Finset.range (2^25)).image (fun i => sourceSaltAt src m i)
+  have bound : window.card ≤ 2^25 := by
+    simpa [window] using Finset.card_image_le (Finset.range (2^25))
+  have gap : ∃ salt : Salt, salt ∉ window := by
+    by_contra none
+    push_neg at none
+    have all : (Finset.univ : Finset Salt) ⊆ window := by
+      intro salt _
+      exact none salt
+    have count := Finset.card_le_card all
+    have size : (Finset.univ : Finset Salt).card = 2^92 := by
+      simp [Salt]
+    omega
+  obtain ⟨salt, gap⟩ := gap
+  refine ⟨(salt,m), ?_⟩
+  intro n i room equal
+  have names : n = m := congrArg Prod.snd equal
+  subst n
+  have same : sourceSaltAt src m i = salt := congrArg Prod.fst equal
+  apply gap
+  exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr room, same⟩
+
 theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -703,6 +729,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms placed_digest_live_frame_iff_at_pick
 #print axioms placed_digest_live_frame_iff_capped_visit
 #print axioms normalized_top_pairs_eq_of_message_splice
+#print axioms exists_off_window_frame
 #print axioms off_window_frame_mismatch
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
