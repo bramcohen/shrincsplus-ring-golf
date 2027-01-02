@@ -307,6 +307,24 @@ theorem installedWithMember_coordinates
   rw [coords]
   exact ready
 
+/-- On the actual installed draw a common release fixes both decoded requests. -/
+theorem installed_requests_eq
+    (ω ω' : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (es : History size) :
+    let GD := installedGridData rows Q sites back
+    (GD.zavail ω) es = (GD.zavail ω') es →
+    deepAt (GD.Δ ω) = deepAt (GD.Δ ω') ∧ miss (GD.Δ ω) es = miss (GD.Δ ω') es ∧
+      (GD.Q ω).decode = (GD.Q ω').decode ∧
+      (GD.Q ω).request (GD.zavail ω) es = (GD.Q ω').request (GD.zavail ω') es := by
+  intro GD release
+  let u := SignedRow.indexAt rows Q sites back ω
+  let v := SignedRow.indexAt rows Q sites back ω'
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let s := SignedRow.prepare (SignedRow.compiled rows Q) v
+  let H := extend D ∅ (MemberTab.tab u)
+  let G := extend D ∅ (MemberTab.tab v)
+  exact requests_eq_of_release r.menu s.menu r.seed s.seed H G es release
+
 /-- The word at a deep input in the same inverse-link member that supplies the walk. -/
 def installedDeepWord
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
@@ -646,6 +664,7 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 #print axioms placeT_of_place
 #print axioms requests_eq_of_release
 #print axioms installedWithMember_coordinates
+#print axioms installed_requests_eq
 #print axioms readerGateP_ofPlaced_self
 #print axioms deep_rule_eq_of_label_change
 #print axioms deep_rule_eq_of_refill

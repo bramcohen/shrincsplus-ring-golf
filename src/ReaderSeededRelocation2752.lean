@@ -1,5 +1,6 @@
 import ReaderJointOwnerReads2752
 import ReaderSeededPopulation2752
+import ReaderInstalledWalkGates2752
 
 /-! Realize a relocated decoder ticket in the installed member population. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -8,7 +9,7 @@ open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752)
 open _root_.Alias29.U2752.SignerLog.CapIssue (packetKey)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
-open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2754.Images (Bank installationSeed request)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.ConcreteKernel (liftedPerm2752_row)
 open _root_.Uniform2752.Reader.KernelMatch (matchedPerm2752 matchedPerm2752_spec oldEligible rowBase)
@@ -17,7 +18,7 @@ open _root_.Uniform2752.Reader.PM (mask quarter_book)
 open _root_.Uniform2752.Reader.QuarterShift
   (realignAfterDeep realignAfterDeep_off_quarter realignAfterDeep_restore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
-  (DCell Lab Tp deepAt deepQuery ringQuery ring_shape shape_disj)
+  (DCell Lab Tp deepAt deepQuery miss ringQuery ring_shape shape_disj)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter)
 open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.ReaderService.Account (UniformOn deepOperand)
@@ -26,7 +27,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
     key_eq_of_upper_reads
     labels_eq labels_refillDeep labels_refillDeepSeed msg_low operands ordinaryZeros packet proto refillDeep
     refillDeep_at_packet refillDeep_off_deep refillDeep_restore refillDeepSeed refillDeepTable relocateDeepQuery
-    relocateDeepQuery_involutive treeAt)
+    relocateDeepQuery_involutive reply reply_refillDeep_of_other treeAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count
   (vectorAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Count.Ordered
@@ -34,9 +35,11 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (EligiblePaid offerCarryOf)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (DirectData OwnerInputs compiled directRows jointOwnerStartAt memberScan orderedCache orderedTable ordinaryHash
-    ordinaryVector pinnedOffers)
+  (DirectData OwnerInputs carrier compiled directRows indexAt installedDraw jointOwnerStartAt memberScan
+    orderedCache orderedTable ordinaryHash ordinaryVector pinnedOffers)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (normalized)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.WalkGates
+  (installedGridData installedWithMember installedWithMember_coordinates installed_requests_eq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -266,6 +269,27 @@ theorem refillTable_realign_restore (S : SeedWords) (before : Tables (domain a Q
 def refillAligned (S : SeedWords) (before : Tables (domain a Q)) (l : Loc) (word : BitVec 256) :=
   realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S before (refillDeepTable S before l word)
 
+/-- The concrete aligned refill preserves every other prescribed deep reply. -/
+theorem refillAligned_reply_of_other (S : SeedWords) (before : Tables (domain a Q))
+    (l r : Loc) (word : BitVec 256) (nonseed : form l ≠ .seed) (out : form l ≠ .out) (other : r ≠ l) :
+    let D := domain a Q
+    let H := extend D ∅ before
+    let A := extend D ∅ (refillAligned a Q S before l word)
+    reply S A (U S A) r = reply S H (U S H) r := by
+  intro D H A
+  let after := refillDeepTable S before l word
+  let A₀ := extend D ∅ after
+  have agree : U S A = U S A₀ := realignDeepLabels (bank a Q) S S before after
+  have same : reply S A (U S A) r = reply S A₀ (U S A₀) r := by
+    rw [agree]
+    unfold reply
+    split_ifs <;> try rfl
+    exact realignDeepWord (bank a Q) S S before after (r, operands (U S A₀) r)
+  have hash : A₀ = refillDeep S H l word :=
+    extend_refillDeepTable (fun c => bank a Q (Bank.included rfl)) S before l word out
+  rw [same, hash]
+  exact reply_refillDeep_of_other S H l word nonseed out r other
+
 private theorem refillAligned_word (S : SeedWords) (before : Tables (domain a Q))
     (l : Loc) (word : BitVec 256) (nonseed : form l ≠ .seed) (out : form l ≠ .out) :
     let D := domain a Q
@@ -395,6 +419,65 @@ theorem compiledTree_realign (d : DirectData (SeededMember a Q input))
   rw [keyEq]
   simp only [coinAt, privateTape, coin]
 
+/-- The paired installed draw has the same tree, suffix, release and first-missing selectors. -/
+theorem installedNonseedRefill (d : DirectData (SeededMember a Q input))
+    (seedAt : ∀ u, (d.row u).seed = (rowValue a Q input (movedRow a Q input u)).1)
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ domain a Q)
+    (back : LocalPool (Rows (seededTags a Q input) a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N)) (domain a Q) (Q - 6) → Half → Half →
+        Tables (domain a Q)) (l : Loc) (word : BitVec 256)
+    (nonseed : form l ≠ .seed) (out : form l ≠ .out) :
+    letI := seededMemberTab a Q input
+    let rows := directRows d (bank a Q)
+    let B := installedDraw rows Q sites back
+    let GD := installedGridData rows Q sites back
+    ∀ ω : {w : carrier rows Q sites // B.usable w},
+      ∃ ω' : {w : carrier rows Q sites // B.usable w},
+        B.tree ω = B.tree ω' ∧ B.suffix ω = B.suffix ω' ∧ GD.zavail ω = GD.zavail ω' ∧
+          (GD.Δ ω').U = Function.update (GD.Δ ω).U l (deepOperand l word.toFin) ∧
+          deepAt (GD.Δ ω) = deepAt (GD.Δ ω') ∧ (GD.Q ω).decode = (GD.Q ω').decode ∧
+          ∀ es, miss (GD.Δ ω) es = miss (GD.Δ ω') es ∧
+            (GD.Q ω).request (GD.zavail ω) es = (GD.Q ω').request (GD.zavail ω') es := by
+  intro inst rows B GD ω
+  letI := seededMemberTab a Q input
+  let u := indexAt rows Q sites back ω
+  let e := movedRow a Q input u
+  let S := (rowValue a Q input e).1
+  let H := extend (domain a Q) ∅ e.2.2.1
+  let after := refillDeepTable S e.2.2.1 l word
+  obtain ⟨v, rawMoved, coinMoved, value, _, _, table, labels⟩ :=
+    member_refillDeep a Q input u l word nonseed out
+  let g := movedRow a Q input v
+  let ω' := installedWithMember rows Q sites back ω v
+  obtain ⟨member, tape, tree⟩ := installedWithMember_coordinates rows Q sites back ω v
+  have raw : u.val.2.1.1 = v.val.2.1.1 := congrArg Prod.fst
+    ((movedRow_base a Q input u).1.symm.trans (rawMoved.symm.trans (movedRow_base a Q input v).1))
+  have coin : u.val.2.2.2.1 = v.val.2.2.2.1 :=
+    (movedRow_base a Q input u).2.symm.trans (coinMoved.symm.trans (movedRow_base a Q input v).2)
+  have keep (q : ↥(domain a Q)) (off : deepAt (base S (ordinaryHash u)) q.val = none) :
+      after q = MemberTab.tab u q := by
+    simpa only [after, H, refillDeepTable, ordinaryHash, extend, dif_pos q.property] using
+      refillDeep_off_deep S H l word out q.val off
+  have tab : MemberTab.tab v =
+      realignAfterDeep (domain a Q) (quarter_book (bank a Q)) S S (MemberTab.tab u) after := table
+  have grant := (ordinaryGrant_realign a Q input u v S S after d.profile d.cap keep tab).1
+  have sameSeed : (d.row v).seed = S := (seedAt v).trans (congrArg Prod.fst value)
+  have sameTree : (compiled rows Q u).tree = (compiled rows Q v).tree := by
+    apply compiledTree_realign a Q input d u v S S after raw coin keep tab
+  have avail : GD.zavail ω = GD.zavail ω' := by
+    change available point2752 (ordinaryHash u) d.profile d.cap =
+      available point2752 (ordinaryHash (indexAt rows Q sites back ω')) d.profile d.cap
+    rw [member]
+    exact grant
+  have atLabels : (GD.Δ ω').U = Function.update (GD.Δ ω).U l (deepOperand l word.toFin) := by
+    change U (d.row (indexAt rows Q sites back ω')).seed (ordinaryHash (indexAt rows Q sites back ω')) =
+      Function.update (U (d.row u).seed (ordinaryHash u)) l (deepOperand l word.toFin)
+    rw [member, sameSeed, seedAt u]
+    exact labels
+  have select (es : History size) := installed_requests_eq rows Q sites back ω ω' es (congrFun avail es)
+  exact ⟨ω', (tree sameTree.symm).symm, tape.symm, avail, atLabels,
+    (select []).1, (select []).2.2.1, fun es => ⟨(select es).2.1, (select es).2.2.2⟩⟩
+
 #print axioms memberOfFreshRow
 #print axioms movedRow_memberOfFreshRow
 #print axioms movedRow_base
@@ -404,8 +487,10 @@ theorem compiledTree_realign (d : DirectData (SeededMember a Q input))
 #print axioms member_refillDeepSeed
 #print axioms refillTable_realign_restore
 #print axioms word_law_of_realign_refill
+#print axioms refillAligned_reply_of_other
 #print axioms pinnedCache_realign
 #print axioms ordinaryGrant_realign
 #print axioms compiledTree_realign
+#print axioms installedNonseedRefill
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
