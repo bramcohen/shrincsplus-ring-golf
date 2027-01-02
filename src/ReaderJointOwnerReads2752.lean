@@ -2,22 +2,26 @@ import Uniform2752NonceInstalledPosterior
 import Uniform2752NonceFocusedInput
 import Uniform2752NonceAwayVector
 import ReaderPosteriorPaid2752
+import Uniform2752NonceOwnerStart
 
 /-! The ordered owner reads agree with the canonical paid block. See ReaderJointCarrier2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
+open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open _root_.Alias29.U2752.MaskClasses (row2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open _root_.Alias29.Contest (extend)
 open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
+open _root_.Uniform2752.Reuse.Mask.LogRows (Uo₀ ownerCarry)
 open _root_.Uniform2752.Reader.PM (Nonces quarter_book packets mask tupleCells)
 open _root_.Uniform2752.Reader.QuarterShift
   (deepZeros phiShift_off_quarter phiShift_at_zero zeroMenu)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (canonicalEquiv canonical_unclassified)
 open _root_.Uniform2752.Reader.FocusedOwner (E focus)
-open _root_.Uniform2752.Reader.Prep.Measure.Owner (on_row)
+open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
+open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Calls.Wire (widen)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low deepQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
@@ -26,9 +30,11 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Alphabet Snapshot cell ringRowAt width)
+  (Alphabet Snapshot cell ringRowAt vectorAt width)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
-  (allowed canonical dependency focused focusedQuarter focusedSame lowAt publicAt)
+  (allowed canonical checkedSome dependency focused focusedQuarter focusedSame lowAt observed publicAt)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+  (jointOwnerStartAt jointOwnerStartAt_of_lt)
 open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.MenuRisk (Width)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -163,8 +169,44 @@ theorem normalizedShift_focused_owner_reads (raw : RawTable) (h : Tables (domain
     rw [normalizedShift_splice_on_row a Q raw h s dummy d row, moved]
     simp [H, extend, e.property]
 
+/-- Replay the checked owner hit into the paid first-exit predicate at the common start. -/
+theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sign)
+    (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (dummy : ↥msgCoordinates → BitVec 256) (p : P) (k : Fin (2^64))
+    (upper : Prop) (x : Snapshot p)
+    (carry : k.val =
+      (ownerCarry (bank a Q) (paidBase (bank a Q) input) p
+        (spliceMsg (normalizedShift a Q raw s h) dummy)).val)
+    (seen : observed p (ordinaryZeros s (extend (domain a Q) ∅ h) p)
+      (extend (domain a Q) ∅ h) (jointOwnerStartAt input p k) upper = some x) :
+    ¬ (Uo₀ (bank a Q) (paidBase (bank a Q) input)).W p
+      (spliceMsg (normalizedShift a Q raw s h) dummy) := by
+  let H := extend (domain a Q) ∅ h
+  let Y := spliceMsg (normalizedShift a Q raw s h) dummy
+  let c := ownerCarry (bank a Q) (paidBase (bank a Q) input) p Y
+  let b := focusedEntry input p c
+  let z := ordinaryZeros s H p
+  let G := _root_.Uniform2752.Reader.Prep.Measure.Owner.extend p
+    (focus E p (fun j => Y ((layoutDeep (domain a Q)).leaf.block p j)))
+  have bound : k.val < _root_.Uniform2752.CountScreen.newCT 0 := carry.symm ▸ c.isLt
+  have start : jointOwnerStartAt input p k = b :=
+    (jointOwnerStartAt_of_lt input p k bound).trans (congrArg (focusedEntry input p) (Fin.ext carry))
+  rw [start] at seen
+  unfold observed at seen
+  obtain ⟨i, ⟨atI, _, _, valid⟩, checked⟩ := checkedSome seen
+  have keep (j : ℕ) (le : j ≤ i) (q : Query) (mem : q ∈ reads (focused p z H) b j) :
+      focused p z H q = G q := by
+    have on : allowed (vectorAt p z H) x q := by
+      rw [← checked]
+      exact valid j le q mem
+    exact normalizedShift_focused_owner_reads a Q raw h s dummy p (vectorAt p z H) x q on
+  have replay : At zeroExit G b i := (at_iff zeroExit keep).mp atI
+  change ¬ (¬ (p = p ∧ first zeroExit G b))
+  exact fun no => no ⟨rfl, i, replay⟩
+
 #print axioms deepZeros_eq_ordinary
 #print axioms normalizedShift_splice_on_row
 #print axioms normalizedShift_focused_owner_reads
+#print axioms normalizedShift_paid_owner_succeeds
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
