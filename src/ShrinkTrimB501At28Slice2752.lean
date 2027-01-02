@@ -9,24 +9,11 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-private abbrev C (r : Nat) (hs : List Nat) := Direct.cells ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) r hs = true
-private abbrev A {r a b} (p : C r a) (q : C r b) : C r (a ++ b) := Direct.cells_append p q
-private abbrev K (r : Nat) (hs : List Nat) (h : C r hs) := h
-
-theorem r28 : Direct.row ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) 28 6 = true :=
-  A (K 28 [0,1,2,3] (by decide +kernel)) (K 28 [4,5] (by decide +kernel))
-#print axioms r28
-
-theorem r29 : Direct.row ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) 29 5 = true :=
-  A (K 29 [0,1,2,3] (by decide +kernel)) (K 29 [4] (by decide +kernel))
-#print axioms r29
-
-theorem r30 : Direct.row ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) 30 4 = true :=
-  (K 30 [0,1,2,3] (by decide +kernel))
-#print axioms r30
-
-theorem r31 : Direct.row ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) 31 3 = true :=
-  (K 31 [0,1,2] (by decide +kernel))
-#print axioms r31
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree501At0N368.answer (Cap.lookup 3 34 Early34.grid (0, 1)) c
+theorem r28 : R 28 6 := ck 2 (ck 4 (Z 28))
+theorem r29 : R 29 5 := ck 1 (ck 4 (Z 29))
+theorem r30 : R 30 4 := ck 4 (Z 30)
+theorem r31 : R 31 3 := ck 3 (Z 31)
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B501
