@@ -51,3 +51,37 @@ Padding and framed replies continue to use their respective
 tests. With these witnesses, `VisibleDesk.realizable_iff` gives the
 matched desks. The concrete cross-copy reply and sign equalities
 remain inputs to this reduction.
+
+## Padding agreement follows from the installed tag alignment
+
+The concrete padding test in `Uniform2752NonceDeskForced`
+already follows from `MemberAlignment` in
+`Uniform2752NonceTagTransport`. In the section of these modules use
+
+```lean
+theorem cleanTab_padding (h : Tables D) (hp : padding ∈ D) :
+    cleanTab h ⟨padding, hp⟩ = h ⟨padding, hp⟩
+
+theorem padCoordinate_of_memberAlignment
+    (aligned : MemberAlignment Q xs tags) :
+    PadCoordinate Q xs
+```
+
+For `cleanTab_padding` use `padQ_low` to show the low byte is
+255 and the message test at byte 3 fails. The remaining mask is
+`Uniform2752.Reader.PM.mask`. A masked ring query would have low
+byte 231 by `ring_low`, using the reduction of `ringQuery` as
+in `clean_cell`. A ring query therefore cannot equal padding.
+Unfold the two definitions and simplify their negative branches.
+
+For the coordinate predicate, take two copies with the same tag
+and a proof that padding belongs to `D`. Their aligned cleaned
+member tables both equal the cleaned spliced table of that tag.
+Use equality of tags to identify the spliced table and evaluate
+the resulting function equality at `⟨padding, hp⟩`. Rewrite
+both sides by `cleanTab_padding`. This is exactly the value
+equality in `PadCoordinate`. If padding is outside `D`, that
+condition is vacuous and `paidPads` already handles the two
+outside-domain lookups. Thus the existing `paidPaths_of_coordinates`
+can take its padding input from alignment. The framed coordinate,
+sign and ordinary optional-reply tests are still needed.
