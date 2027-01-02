@@ -5,6 +5,7 @@ import SignLogUntilPrefix2752
 namespace Alias29.U2752.LogHeap.Meter
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open SignerLog.Scan.TargetStages.Issue (Prefix)
+open SignerLog.Scan.PathWindow (Quiet)
 open Signer.Scan.Attached (Layer)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -28,6 +29,19 @@ theorem Guarded.trans (first : Guarded h guard s t b o)
   subst w
   exact next.fixed
 
+theorem Guarded.next : Guarded h guard s s 0 0 :=
+  ⟨.next rfl,⟨0,Prefix.refl⟩⟩
+
+theorem Guarded.steps {k price : Nat} (run : Steps SignerLog.image s k price t)
+    (quiet : Quiet SignerLog.image guard s t k) : Guarded h guard s t 0 price :=
+  ⟨.steps run (.next rfl),⟨k,(quiet.sound h).1⟩⟩
+
+theorem Guarded.hash (outside : ¬ guard s)
+    (op : fetch SignerLog.image s = some (.base .ECALL))
+    (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true) :
+    Guarded h guard s (writeHash s (h (hashInput s))) (hashInput s).blocks 0 :=
+  ⟨.hash op mode valid (.next rfl),⟨1,Prefix.hash outside op mode valid⟩⟩
+
 theorem Guarded.weaken (run : Guarded h guard s t b o) (hb : b ≤ c) (ho : o ≤ d) :
     Guarded h guard s t c d :=
   ⟨run.fixed.weaken hb ho,run.prefix⟩
@@ -46,6 +60,9 @@ theorem UntilWith.guarded_forget {p : Place} {l : Layer} {I : Invariant}
   obtain ⟨u,c,d,left,rest,path,hb,ho,pass,stop,next⟩ := run
   exact ⟨u,c,d,left,rest,path.fixed,hb,ho,pass,stop,next⟩
 
+#print axioms Guarded.next
+#print axioms Guarded.steps
+#print axioms Guarded.hash
 #print axioms Guarded.trans
 #print axioms Guarded.weaken
 #print axioms UntilWith.guarded_pre
