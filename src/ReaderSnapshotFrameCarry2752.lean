@@ -678,8 +678,9 @@ theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : �
 
 theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
-    {x : Paid} {d w before caller : MachineState} {l : Layer} {y : ℕ}
+    {x : Paid} {d w before caller : MachineState} {p : Place} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y before caller)
+    (sameRow : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
     {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
     (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
     (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
@@ -687,8 +688,8 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
       (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
         u.reference (bank a Q) q)
     {c : Fin (newCT (layerNumber l).succ.val)} (target : readTarget caller = c.val)
-    {r : PaidCell (domain a Q) x.p l → Option Ans} {b : Opp (layerNumber l).val}
-    (record : paidHit x.p l
+    {r : PaidCell (domain a Q) p l → Option Ans} {b : Opp (layerNumber l).val}
+    (record : paidHit p l
       (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
       c r b)
     (matches : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
@@ -701,7 +702,7 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
     (by rw [treeEq]; exact treeBound)
     (fun i j => by simpa only [treeEq] using endpoints i j)
   rw [treeEq] at tagged
-  refine record.entry_success_of_match (bank a Q) launch entry rfl target tagged ?_
+  refine record.entry_success_of_match (bank a Q) launch entry sameRow target tagged ?_
   intro j value reply
   obtain ⟨q,paid⟩ := record.reply_paidRow reply
   exact (direct _ (paidRow_direct paid)).trans

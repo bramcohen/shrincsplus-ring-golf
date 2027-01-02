@@ -7,15 +7,23 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages (readTarget)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
+open Alias29.U2752.Signer.Scan.Attached.Route (row)
+open Alias29.U2752.SignerLog.Scan.TargetStages (readTarget successPC missPC rowIndex)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (treeRun)
+open Alias29.U2752.SignerLog.CapIssue (Arrived)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch Entry lowerBodyBank)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result Chain HandedAt input flag search)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
-open Uniform2752.Reader.PaidCylinder (paidBase paidBase_covers)
+open Uniform2752.Reader.PaidCylinder (paidBase paidBase_covers PaidCell paidHit)
 open _root_.Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift)
 open Uniform2752.Reuse.Mask.LogRows
+open Uniform2752.Digest (Place)
+open Uniform2752.GiveUp.LogRows (addr)
+open Uniform2752.CountScreen (newCT)
+open Alias29.U2754.Images (RawTable)
+open Alias29.Shortage (Ans)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (CoeffAt Scheduled)
@@ -136,8 +144,140 @@ theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   rw [owner]
   exact (output₀ x.p.1 rfl).symm
 
+private theorem record_of_select {J : Type} {l : ℕ} (C : Cylinders J l)
+    {v : J → Ans} {b : Opp l} (selected : C.select v = some b) :
+    ∃ r, C.success r b ∧ Cylinders.matchesBlock r v := by
+  unfold Cylinders.select at selected
+  split at selected
+  next e =>
+    have eq := Option.some.inj selected
+    rw [← eq]
+    exact e.choose_spec
+  next => cases selected
+
+private theorem physicalLayer_of_selected (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w before : MachineState} {p : Place} {l : Layer}
+    (launch : Launch x d w) (incoming : Chain x d w l before)
+    (sameRow : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
+        u.reference (bank a Q) q)
+    {c : Fin (newCT (layerNumber l).succ.val)}
+    (target : ∀ caller, Entry x d w l (input x l) before caller → readTarget caller = c.val)
+    {r : PaidCell (domain a Q) p l → Option Ans} {b : Opp (layerNumber l).val}
+    (record : paidHit p l
+      (tau (bank a Q) (layerNumber l).val (treeNumber x.p l) (shift a Q seed u.posteriorOrdinary))
+      c r b)
+    (matches : Cylinders.matchesBlock r (fun j => shift a Q seed u.posteriorOrdinary j.val)) :
+    ∃ s t z, HandedAt x d w l (input x l) before s t (result x l).2.2
+      (treeRun x.h before l).1 z ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        (result x l).2.2 = (b i).val % newCT (layerNumber l).val := by
+  have inc := incoming.facts.2.1
+  obtain ⟨s,t,search⟩ := search launch inc
+  obtain ⟨pc,out⟩ :=
+    fitted_entry_success_of_matched a Q u seed launch search.entry sameRow coeff sch direct endpoints
+      (target s search.entry) record matches
+  have bit : (result x l).2.1 = true := (flag x l).2 (by
+    by_contra bad
+    have miss := (lowerBodyBank launch inc).2.1.2 bad
+    have other : (treeRun x.h before l).1.pc = missPC l :=
+      miss.pc.trans (by cases l <;> rfl)
+    have impossible := pc.symm.trans other
+    cases l <;> exact absurd impossible (by decide))
+  obtain ⟨z,hand⟩ := search.carry bit
+  exact ⟨s,t,z,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
+
+theorem measured_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w : MachineState} (launch : Launch x d w) (arrived : Arrived x.t x.h w)
+    {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (endpoints : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference (bank a Q) q =
+        u.reference (bank a Q) q)
+    {b₃ : Opp 3} (initial : rec3 (bank a Q) (paidBase (bank a Q) I)
+      (shift a Q seed u.posteriorOrdinary) = some b₃)
+    (launchCarry : readTarget w = (outCarry 3 (by decide) b₃ x.p.2.2.2).val)
+    {b₀ : Opp 0} (last : rec0 (bank a Q) (paidBase (bank a Q) I) x.p.2
+      (shift a Q seed u.posteriorOrdinary) = some b₀) :
+    ∃ v, RingCut x d w v ∧
+      (ownerCarry (bank a Q) (paidBase (bank a Q) I) x.p
+        (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
+  let hb := bank a Q
+  let C := paidBase hb I
+  let y := shift a Q seed u.posteriorOrdinary
+  obtain ⟨on₁,_⟩ := Step.next_some_clear hb (branch hb C) C.ht0 rfl last
+  change ((suffix hb C).next hb (fun s t c => ((C.ht1 s).successes t c).select)
+    x.p.2.2 y).isSome = true at on₁
+  obtain ⟨b₁,sel₁⟩ := Option.isSome_iff_exists.mp on₁
+  obtain ⟨on₂,_⟩ := Step.next_some_clear hb (suffix hb C) C.ht1 rfl sel₁
+  change ((top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select)
+    x.p.2.2.2 y).isSome = true at on₂
+  obtain ⟨b₂,sel₂⟩ := Option.isSome_iff_exists.mp on₂
+  let c₂ := outCarry 3 (by decide) b₃ x.p.2.2.2
+  let c₁ := outCarry 2 (by decide) b₂ x.p.2.2.1
+  let c₀ := outCarry 1 (by decide) b₁ x.p.2.1
+  have tag₂ : (top hb C).tag hb x.p.2.2.2 y =
+      some (x.p.2.2.2,tau hb 2 x.p.2.2.2.val y,c₂) := by
+    change (rec3 hb C y).map _ = _
+    rw [initial] <;> rfl
+  have tag₁ : (suffix hb C).tag hb x.p.2.2 y =
+      some (x.p.2.2,tau hb 1 (treeNumber x.p .ht1) y,c₁) := by
+    change ((top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select)
+      x.p.2.2.2 y).map _ = _
+    rw [sel₂] <;> rfl
+  have tag₀ : (branch hb C).tag hb x.p.2 y =
+      some (x.p.2,tau hb 0 (treeNumber x.p .ht0) y,c₀) := by
+    change ((suffix hb C).next hb (fun s t c => ((C.ht1 s).successes t c).select)
+      x.p.2.2 y).map _ = _
+    rw [sel₁] <;> rfl
+  rw [Step.next,tag₂,Option.bind_some] at sel₂
+  rw [Step.next,tag₁,Option.bind_some] at sel₁
+  have sel₀ := last
+  rw [rec0,Step.next,tag₀,Option.bind_some] at sel₀
+  obtain ⟨r₂,record₂,match₂⟩ := record_of_select _ sel₂
+  obtain ⟨r₁,record₁,match₁⟩ := record_of_select _ sel₁
+  obtain ⟨r₀,record₀,match₀⟩ := record_of_select _ sel₀
+  have chain₂ : Chain x d w .ht2 w := .top arrived
+  have target₂ (s : MachineState) (e : Entry x d w .ht2 (input x .ht2) w s) :
+      readTarget s = c₂.val :=
+    (congrArg readTarget (show s = w from e.prior)).trans launchCarry
+  obtain ⟨s₂,t₂,z₂,hand₂,out₂⟩ := physicalLayer_of_selected a Q u seed (p := (0,0,0,x.p.2.2.2)) launch chain₂ rfl
+    coeff sch direct (endpoints .ht2) target₂ (r := r₂) record₂ match₂
+  let v₂ := (treeRun x.h w .ht2).1
+  have chain₁ : Chain x d w .ht1 v₂ := .mid chain₂ hand₂
+  have target₁ (s : MachineState) (e : Entry x d w .ht1 (input x .ht1) v₂ s) :
+      readTarget s = c₁.val := by
+    rcases e.target with ⟨bad,_⟩ | carry
+    · cases bad
+    · exact carry.trans (out₂ x.p.2.2.1 rfl)
+  obtain ⟨s₁,t₁,z₁,hand₁,out₁⟩ := physicalLayer_of_selected a Q u seed (p := (0,0,x.p.2.2)) launch chain₁ rfl
+    coeff sch direct (endpoints .ht1) target₁ (r := r₁) record₁ match₁
+  let v₁ := (treeRun x.h v₂ .ht1).1
+  have chain₀ : Chain x d w .ht0 v₁ := .low chain₁ hand₁
+  have target₀ (s : MachineState) (e : Entry x d w .ht0 (input x .ht0) v₁ s) :
+      readTarget s = c₀.val := by
+    rcases e.target with ⟨bad,_⟩ | carry
+    · cases bad
+    · exact carry.trans (out₁ x.p.2.1 rfl)
+  obtain ⟨s₀,t₀,z₀,hand₀,out₀⟩ := physicalLayer_of_selected a Q u seed (p := (0,x.p.2)) launch chain₀ rfl
+    coeff sch direct (endpoints .ht0) target₀ (r := r₀) record₀ match₀
+  refine ⟨(treeRun x.h v₁ .ht0).1,⟨v₁,s₀,t₀,z₀,chain₀,hand₀⟩,?_⟩
+  obtain ⟨_,carry⟩ := clear_ownerCarry_of_rec0 hb C y x.p last
+  change (ownerCarry hb C x.p y).val = _
+  rw [carry]
+  exact (out₀ x.p.1 rfl).symm
+
 #print axioms top_record_of_fitted_launch
 #print axioms paid_receipt_cascade
+#print axioms measured_paid_ringCut
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
