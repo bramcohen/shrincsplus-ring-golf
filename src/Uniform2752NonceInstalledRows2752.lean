@@ -11,12 +11,12 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -41,7 +41,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -56,10 +56,10 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 variable
     (f : OwnerInputs (Member (F a Q input) (tg a Q input sel).T a (domain a Q)
@@ -103,8 +103,8 @@ theorem installed_rows :
       lostMass (F a Q input) T * Fintype.card (V.P.space (Q - 6)) ∧
     ∀ (b₀ b : T.B) (U : Finset (ReaderAtom (Q - 2))),
     castQ ((((univ.filter fun i : PairGrid (V.P.space (Q - 6)) =>
-        gridTag T a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = some b).filter
-      fun i => gridObs T a (domain a Q) Q (Fin V.dk.N) V.P V.obsHead i ∈ U).card : ℚ) /
+        gridTag (F := F a Q input) T a (domain a Q) Q (Fin V.dk.N) V.P V.tagRow i = some b).filter
+      fun i => gridObs (F := F a Q input) T a (domain a Q) Q (Fin V.dk.N) V.P V.obsHead i ∈ U).card : ℚ) /
       ((Fintype.card (V.P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128))) =
     ∑ y ∈ U, castQ (T.w b) * Pr[= y | atomLaw (Q - 2)
       (gameAt (F a Q input) T Q (slots T a Q panels b₀) (tg a Q input sel).hu b)
@@ -115,7 +115,7 @@ theorem installed_rows :
   have e := winnerEvidence input S.d f (bank a Q) Q (sites a Q) V.back (trials a Q) (messages a Q)
   refine ⟨e.1, e.2, V.count, ?_⟩
   intro b₀ b U
-  rw [event_cast _ (gridObs T a (domain a Q) Q (Fin V.dk.N) V.P V.obsHead) U
+  rw [event_cast _ (gridObs (F := F a Q input) T a (domain a Q) Q (Fin V.dk.N) V.P V.obsHead) U
     ((Fintype.card (V.P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) (by positivity)]
   refine sum_congr rfl fun y _ => ?_
   exact observation_count (F a Q input) T a (domain a Q) Q (Fin V.dk.N) V.P

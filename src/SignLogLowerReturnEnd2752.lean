@@ -6,7 +6,8 @@ import SignLogRetainedSuccess2752
 The result tag includes the final heap so both model runs can use it. -/
 namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Signer.Scan.Attached (Layer resultPC)
+open Signer.Scan
+open Signer.Scan.Attached (Layer lower resultPC)
 open Signer.Scan.Attached.Route (Picked)
 open Signer.Scan.Attached.Route.LowerCall (parent link Again Preserved slots)
 open Signer.Scan.Stores.UpperOffer (Snapshot query)
@@ -57,6 +58,15 @@ theorem Won.shared (a : Won l I G t) (b : Won l I G v) (p : Place) :
   exact ⟨pairs,⟨pt.left,pt.right,pt.trail,a.digits⟩,
     ⟨pv.left,pv.right,pv.trail,b.digits⟩,same⟩
 
+theorem Won.shared_chosen (a : Won l I G t) (b : Won l I G v) (p : Place) :
+    ∃ pairs, Picked p l pairs t ∧ Picked p l pairs v ∧
+      let ptr := Lower.chosen (lower l) (Signer.Scan.Attached.Route.row p l) 0 pairs
+      t.getMem ptr = v.getMem ptr ∧ t.getMem (ptr + 8) = v.getMem (ptr + 8) := by
+  obtain ⟨s,rs,vt⟩ := a.view
+  obtain ⟨u,ru,vv⟩ := b.view
+  obtain ⟨pairs,pt,pv,_,low,high⟩ := opp_with_chosen rs ru a.links vt vv p
+  exact ⟨pairs,⟨pt.left,pt.right,pt.trail,a.digits⟩,⟨pv.left,pv.right,pv.trail,b.digits⟩,low,high⟩
+
 structure FinishRun (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState)
     (tag : Option Heap) (qs : List Query) (t : MachineState) : Prop where
   path : ∃ i, Prefix SignerLog.image h (Alias29.U2752.SignerLog.Scan.TargetStages.stop l) s t i ∧
@@ -97,6 +107,7 @@ theorem SearchSpan.finish {tag : Option Heap} (r : SearchSpan l I h G qs L M s t
 #print axioms FinishAt
 #print axioms wonOfCallback
 #print axioms Won.shared
+#print axioms Won.shared_chosen
 #print axioms SearchSpan.fail
 #print axioms SearchSpan.finish
 end Alias29.U2752.LogHeap.Logical.Traverse

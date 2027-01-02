@@ -39,7 +39,8 @@ namespace Payment
 theorem Search.actualStage (a : Search x d w l m u s t) (one : t.getReg .x10 = 1) :
     StageReturn x d l s t := by
   obtain ⟨_,_,_,_,_,⟨_,call,archive⟩,_⟩ := a.selected one
-  exact ⟨a.entry.req,a.kept,call,a.top,archive⟩
+  obtain ⟨k,pre,_⟩ := a.path
+  exact ⟨a.entry.req,a.kept,call,a.top,archive,⟨k,pre⟩⟩
 
 theorem Search.commonInputs
     (left : Search x d w l m u s t) (right : Search y e z l n v a b)

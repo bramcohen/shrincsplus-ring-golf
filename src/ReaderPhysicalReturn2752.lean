@@ -15,10 +15,15 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 20000
 
-namespace CallbackAt
-variable {x : Paid} {h : Height} {a b i s : MachineState} {A c : ℕ → ℕ}
+/-- Only height and callback completion are used below. See ReaderPhysicalReturnView2752. -/
+structure ReturnView (x : Paid) (h : Height) (s i : MachineState) : Prop where
+  height : h = Attached.Route.height x.p
+  done : Stores.OwnerOffer.Callback.Done x.caller s i (x.h (Stores.OwnerOffer.query s))
+
+namespace ReturnView
+variable {x : Paid} {h : Height} {i s : MachineState} {A c : ℕ → ℕ}
     {L : Finset (Slot h)} {K : Fin 4} {R m : ℕ}
-    (hit : CallbackAt x a b i s h A c L) (view : OwnerView x A c L s)
+    (hit : ReturnView x h s i) (view : OwnerView x A c L s)
 
 include hit in
 theorem flags (z : Slot h) : Hot s z ↔ Hot i z := by
@@ -97,6 +102,45 @@ theorem halfAt (o : Fin h.count) (u : Fin 2) :
 #print axioms tipChildren
 #print axioms observedAt
 #print axioms halfAt
+end ReturnView
+
+namespace CallbackAt
+variable {x : Paid} {h : Height} {a b i s : MachineState} {A c : ℕ → ℕ}
+    {L : Finset (Slot h)} {K : Fin 4} {R m : ℕ}
+    (hit : CallbackAt x a b i s h A c L) (view : OwnerView x A c L s)
+
+include hit in
+theorem flags (z : Slot h) : Hot s z ↔ Hot i z :=
+  (show ReturnView x h s i from ⟨hit.height, hit.done⟩).flags z
+
+include hit in
+theorem links (z : Slot h) (j : Bool) :
+    Row.quarter.child s (addrOf z) j = Row.quarter.child i (addrOf z) j :=
+  (show ReturnView x h s i from ⟨hit.height, hit.done⟩).links z j
+
+include hit view
+theorem tipChildren (size : (routeHeight K).count = h.count)
+    (lt : R < 2^(OwnerPath.top (PathWire.owner K)+1))
+    (le : m ≤ OwnerPath.top (PathWire.owner K)) :
+    let w := OwnerPath.chosen R m (observed K R s)
+    Lower.children s w = Lower.children i w :=
+  (show ReturnView x h s i from ⟨hit.height, hit.done⟩).tipChildren view size lt le
+
+theorem observedAt (size : (routeHeight K).count = h.count)
+    (lt : R < 2^(OwnerPath.top (PathWire.owner K)+1))
+    (le : m ≤ OwnerPath.top (PathWire.owner K)) :
+    observed K R s m = observed K R i m :=
+  (show ReturnView x h s i from ⟨hit.height, hit.done⟩).observedAt view size lt le
+
+theorem halfAt (o : Fin h.count) (u : Fin 2) :
+    ownerHalf x.p s o.val u = ownerHalf x.p i o.val u :=
+  (show ReturnView x h s i from ⟨hit.height, hit.done⟩).halfAt view o u
+
+#print axioms flags
+#print axioms links
+#print axioms tipChildren
+#print axioms observedAt
+#print axioms halfAt
 end CallbackAt
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 
@@ -104,7 +148,6 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.Signer.Scan.Reveal.Opening (Row)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Reached)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live (ownerHalf)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Hot addrOf halfSlot)
@@ -136,7 +179,7 @@ theorem Snapshot.returnRun (real : r.Realized sk q) :
   exact eq
 
 theorem Snapshot.returnOfRealized (real : r.Realized sk q) :
-    ∃ i, r.Returns i ∧ Issue.Opening.Typed i := by
+    ∃ i, r.Returns i ∧ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening.Typed i := by
   obtain ⟨_,_,i,_,_,_,_,reach,out⟩ := Snapshot.returnRun real
   exact ⟨i,out,reach.typed⟩
 
@@ -154,8 +197,8 @@ theorem Vectors.controlOfReturn {a b : Reading p}
   Vectors.controlOfFlags left right (x.same y)
 
 open _root_.Alias29.U2752.SignerLog (image)
-open Issue (Prefix TracePrefix ownerStop)
-open Issue.Opening (Typed)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (typedOnCommon)
 
 theorem Vectors.controlOfTraces {a b : Reading p} {j start : MachineState}

@@ -1,3 +1,4 @@
+import ReaderPopGate47_2752
 import Uniform2752ReaderInputs2752
 import Uniform2752NonceWinnerConcrete
 import ReaderInstalledLiveFees2752
@@ -17,7 +18,7 @@ Assembles `RemainingReaderHypotheses a Q input sel proj S` from `ConcreteDirectS
   unconditional `hD0`, `hM`, `hA`, `hJ`, `d0..j0`, `budget` (audit D6), and `eD`/`eM`/`eA` via
   `ReaderLiveFees2752.fibre_hits` + `eD_of`/`union_hits3` (audit D5).
 * **`R.13.7`**: `hI_pop` via `SignedRow.countedPopulation`, per-`ω` `hKb` via `drawCharge_at` +
-  `runCopy`, and `hL_pop` via `hL_pop_of_localPool` → `ReaderPopSuppliers2752.hL_pop_of_preExchange`
+  `runCopy`, and `hL_pop` via `PopGate47.tapeEquiv` → `ReaderPopSuppliers2752.hL_pop_of_preExchange`
   (audit D7).
 
 **Open suffix inputs**
@@ -32,15 +33,17 @@ set_option exponentiation.threshold 10000
 
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ floorQ biasFactor)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (floorQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
 open Short2755.Primary.RootGame.FitsCert (P)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config erun signal)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
+open _root_.Alias29.TableRun (erun)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.Digest (Answer)
-open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752 (images2752 legacy2752)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
@@ -56,6 +59,9 @@ open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp LiveKind liveJ liveH0 liveZ liveHu liveStar rowFee ind readerGamma readerGamma' Mid
     h2_2752 h3_2752)
+open Uniform2754.Compiler (real)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+  (GridData gridServiceP gridDestP gridIEP key Run IGen StepsOff HitDQ HitUp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Machine Installed)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -92,7 +98,7 @@ attribute [instance] FibreHitFamily.finL FibreHitFamily.finC FibreHitFamily.finV
 
 /-- Fibre-hits partition and count data for `eM` (`R.13.5.2` / `R.13.6.2`, audit D5). -/
 structure MiddleFibreFamily {Ω V : Type} [Fintype Ω] {Q : ℕ} {D : Finset Query}
-    (B : Draw Ω Empty V (Q - 6) D) (Z : Ω → Half → Half → ℚ) : Type 1 where
+    (B : CappedGrid.Draw Ω Empty V (Q - 6) D) (Z : Ω → Half → Half → ℚ) : Type 1 where
   C : Fin (Q - 6) → Type
   V_fib : Fin (Q - 6) → Type
   [finC : ∀ i, Fintype (C i)]
@@ -121,7 +127,7 @@ Every field is cited to its owning checklist leaf (`R.13.x`) or waiting `carbon-
 (D1/D3/D4/D8). Audit defects D2, D5, D6, and D7 are proved from their named lemmas inside
 `remainingReaderHypotheses_of_spec` rather than restated here. -/
 structure ConcreteDirectSpec
-    (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (sel : (forwardLeaves (domain a Q) (bank a Q)
@@ -130,7 +136,7 @@ structure ConcreteDirectSpec
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw)
     (proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -149,7 +155,7 @@ structure ConcreteDirectSpec
     DirectAgreement S.d (bank a Q) Q (sites a Q) S.back (trials a Q) S.readout
   upper_basis :
     letI := S.memberTab
-    Physical.UpperBasis (PoolReadout.Basis a (Replicas S.rows Q (sites a Q)))
+    UpperBasis (PoolReadout.Basis a (Replicas S.rows Q (sites a Q)))
   h_upper_rows :
     letI := S.memberTab
     UpperRows S.rows Q (sites a Q) S.back (fun z => (S.readout.index z).1) upper_basis
@@ -251,12 +257,12 @@ structure ConcreteDirectSpec
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T
-    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop
-  hUsE : ∀ e d, S.B.usable (e.1, e.2, d) → UsE e
+    a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) × S.P.spare → Prop
+  hUsE : ∀ e d, S.B.usable (PopGate47.tapeEquiv S.P (Q - 6) (e, d)) → UsE e
   hL_off : ∀ ω a' s', ¬ S.B.usable ω → ¬ L_ev ω a' s'
   Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop
   PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop
-  hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
+  hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (PopGate47.tapeEquiv S.P (Q - 6) (e.val, d)) a' s' →
     (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d
   hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
     (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ)
@@ -269,7 +275,7 @@ proving D2 (`release_pair`), D5 (`fibre_hits`/`eD_of`), D6 (concrete `r6Kind`/`r
 `budget`), and D7 (`hL_pop_of_preExchange`). Remaining open items D1/D3/D4/D8 wait on `carbon-2`
 §4 as documented in the header. -/
 def remainingReaderHypotheses_of_spec
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
@@ -278,7 +284,7 @@ def remainingReaderHypotheses_of_spec
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -322,10 +328,10 @@ def remainingReaderHypotheses_of_spec
       (spec.η_ev ω.1 a' s')
       (gridIEP S.B.layer S.B.suffix S.B.tree S.B.labels S.B.gate ω a' s')
       (spec.h_machine ω a' s')
-  let π := Physical.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+  let π := _root_.Uniform2752.Reader.PM.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
     PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw S.readout.index (bank a Q)
-    (Physical.compute PoolReadout.secret)
-  let Kc := Population.places π (marked π (clearIssue (runTrial S.rows Q (sites a Q) S.back (trials a Q))))
+    (compute PoolReadout.secret)
+  let Kc := Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.places π (marked π (clearIssue (runTrial S.rows Q (sites a Q) S.back (trials a Q))))
   let ev := directCache S.d (bank a Q) Q (sites a Q) S.back (trials a Q)
     S.readout spec.h_direct_agree
   let loc := cacheOfSupplier S.rows Q (sites a Q) S.back (trials a Q)
@@ -333,14 +339,14 @@ def remainingReaderHypotheses_of_spec
   let grid := cacheGrid S.rows Q (sites a Q) S.back (trials a Q)
     (fun z => (S.readout.index z).1) (bank a Q) (messages a Q)
     (directScan S.d (bank a Q) Q (sites a Q) S.back)
-    (Physical.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+    (_root_.Uniform2752.Reader.PM.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
       PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw S.readout.index)
     PoolReadout.secret S.readout.destinationAt S.readout.secretAt S.readout.commonCoins
     loc issuedEv
   let copies := runCopy S.B (fun z => (S.readout.index z).1)
-    (Physical.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+    (_root_.Uniform2752.Reader.PM.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
       PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw S.readout.index)
-    (bank a Q) (Physical.compute PoolReadout.secret)
+    (bank a Q) (compute PoolReadout.secret)
     (runTrial S.rows Q (sites a Q) S.back (trials a Q)) grid
   { fee := LiveFees.installedFee S.B GD
     η := spec.η_ev
@@ -439,12 +445,16 @@ def remainingReaderHypotheses_of_spec
       S.count).1
     hKb := fun ω => WalkGates.drawCharge_at S.B π
       (clearIssue (runTrial S.rows Q (sites a Q) S.back (trials a Q))) copies ω
-    hL_pop := WalkGates.hL_pop_of_localPool (by omega) S.B.usable spec.UsE spec.L_ev
-      spec.hUsE spec.hL_off spec.Nonterm spec.PairEv spec.hcovL spec.hntL spec.hpairL }
+    hL_pop := by
+      have h := Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.hL_pop_of_preExchange
+        (H := 2 ^ 128) (N := Q - 6) S.B.usable spec.UsE (PopGate47.tapeEquiv S.P (Q - 6))
+        (by omega) spec.L_ev spec.hUsE spec.hL_off spec.Nonterm spec.PairEv
+        spec.hcovL spec.hntL spec.hpairL
+      simpa only [Nat.cast_pow, Nat.cast_ofNat] using h }
 
 section WinnerInputs
 variable
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
@@ -453,7 +463,7 @@ variable
         (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
           (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
+          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → _root_.Uniform2752.Reader.Prep.Draw}
     {proj : TagLeafProjection (tagInputs2752 (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
@@ -477,7 +487,7 @@ variable
     (upper_basis :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
-      Physical.UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
+      UpperBasis (PoolReadout.Basis a (Replicas V.rows Q (sites a Q))))
     (h_upper_rows :
       let V := S.winnerSpec f ordered
       letI := V.memberTab
@@ -574,12 +584,12 @@ variable
         (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
         (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
         (paidBase (bank a Q) input) sel).T
-      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
-    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
+      a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) × (S.winnerSpec f ordered).P.spare → Prop)
+    (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e, d)) → UsE e)
     (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
     (Nonterm : {e // UsE e} → Half → Half → Fin (Q - 6) → Tp (Q - 6) → Prop)
     (PairEv : {e // UsE e} → Half → Half → Fin (Q - 6) → Fin (Q - 6) → Tp (Q - 6) → Prop)
-    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (e.1.1, e.1.2, d) a' s' →
+    (hcovL : ∀ (e : {e // UsE e}) a' s' d, L_ev (PopGate47.tapeEquiv (S.winnerSpec f ordered).P (Q - 6) (e.val, d)) a' s' →
       (∃ i, Nonterm e a' s' i d) ∨ ∃ v u : Fin (Q - 6), v < u ∧ PairEv e a' s' v u d)
     (hntL : ∀ (e : {e // UsE e}) a' s' (i : Fin (Q - 6)),
       (∑ d : Tp (Q - 6), ind (Nonterm e a' s' i d)) ≤ floorQ ^ 2 * (Fintype.card (Tp (Q - 6)) : ℚ))

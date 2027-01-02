@@ -37,11 +37,13 @@ open Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P (event)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
-open _root_.Alias29.U2752 (SignerLog)
+open _root_.Alias29.U2752 (images2752)
 open _root_.Alias29.U2752.SignerLog (sub)
-open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Images (request)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
+open Uniform2754.Compiler.Tape.ReaderService.Account (deepOperand)
+open Uniform2754.Compiler.Tape.ReaderService.SitePlan (outputLabel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
   (Machine Installed release_pair)
 open Finset
@@ -131,6 +133,54 @@ def installedTf
     (a' s' : Half) : Query → BitVec 256 :=
   ((SignedRow.installedDraw rows Q sites back).gate ω a' s').T
 
+/-- The word at a deep input in the same inverse-link member that supplies the walk. -/
+def installedDeepWord
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (l : Loc) : Uniform2754.Menu.Answer :=
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  (reply r.seed h (U r.seed h) l).toFin
+
+theorem installedDeepWord_operand
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    (l : Loc) :
+    deepOperand l (installedDeepWord rows Q sites back ω l) =
+      ((installedGridData rows Q sites back).Δ ω).U l := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have layer : (installedGridData rows Q sites back).Δ ω = r.menu.layer r.seed h := atRow.layer
+  rw [layer]
+  exact (unfoldU r.seed h l).symm
+
+theorem installedDeepWord_quarter_operand
+    (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
+    {es : History size} {ring : Uniform2754.Calls.Wire.Ring} {l : Loc} {y : Lab}
+    (request : ((installedGridData rows Q sites back).Q ω).request
+      ((installedGridData rows Q sites back).zavail ω) es ring = some (l, y)) :
+    Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label (installedDeepWord rows Q sites back ω l)) =
+      ((installedGridData rows Q sites back).Q ω).Z l := by
+  let u := SignedRow.indexAt rows Q sites back ω
+  let r := SignedRow.prepare (SignedRow.compiled rows Q) u
+  let h := extend D ∅ (MemberTab.tab u)
+  have atRow : Attached r.menu r.seed h (key 0 0)
+      ((SignedRow.installedDraw rows Q sites back).gate ω 0 0) :=
+    attachedExpanded (SignedRow.prepare (SignedRow.compiled rows Q)) sites (Q - 6) back ω 0 0
+  have quarter : (installedGridData rows Q sites back).Q ω = r.menu.Q r.seed h := atRow.quarter
+  have row : l.2.1.val = 2 := by
+    rw [quarter, QData.request] at request
+    split_ifs at request <;> first
+      | contradiction
+      | exact congrArg (fun x : Loc × Lab => x.1.2.1.val) (Option.some.inj request).symm
+  rw [quarter]
+  change Uniform2754.Menu.Transport.encode (Uniform2754.Menu.label
+    (installedDeepWord rows Q sites back ω l)) = U r.seed h l
+  simpa [deepOperand, outputLabel, row] using (unfoldU r.seed h l).symm
+
 /-- Discharges `RemainingReaderHypotheses.hΔ` unconditionally (`R.13.5.1`). -/
 theorem installedGridData_Δ :
     (installedGridData rows Q sites back).Δ =
@@ -171,7 +221,7 @@ theorem installedScore_le_keep
   rfl
 
 /-- Discharges `RemainingReaderHypotheses.fits` from `Trial.fits` via `OnDraw` (`R.13.5.1`). -/
-theorem installedFits (hb : Bank.book ⊆ D)
+theorem installedFits (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half)
@@ -213,7 +263,7 @@ theorem installedFits (hb : Bank.book ⊆ D)
 
 /-- Discharges `RemainingReaderHypotheses.hIL` from `Trial.hIL` via `OnDraw` + `scopeWalk`
 (`R.13.5.1`). -/
-theorem installedHIL (hb : Bank.book ⊆ D)
+theorem installedHIL (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half)
@@ -390,6 +440,8 @@ theorem drawCharge_at {Ω K V : Type} [Fintype Ω] {N : ℕ} {D : Finset Query}
 #print axioms readerGateP_ofPlaced_self
 #print axioms installedGridData_Δ
 #print axioms installedGridData_gate
+#print axioms installedDeepWord_operand
+#print axioms installedDeepWord_quarter_operand
 #print axioms installedScore_le_one
 #print axioms installedScore_le_keep
 #print axioms installedFits
