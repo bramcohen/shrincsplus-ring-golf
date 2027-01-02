@@ -24,10 +24,11 @@ def nextStop : Layer → MachineState → Prop
   | .ht1 => stop .ht0
   | .ht0 => ownerStop
 
-theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
+theorem cut_framed_steps (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :
     ∃ t j, TreePath h l s t j ∧ j ≤ 684*Lower.depth (lower l) r+682 ∧
-      Lower.Output (lower l) r k pairs s t ∧ HT3.PathFrame s t := by
+      Lower.Output (lower l) r k pairs s t ∧ HT3.PathFrame s t ∧
+      ∃ c, Steps image s j c t := by
   let u := Attached.out s (pathPC l)
   have up : u.pc = Lower.entry (lower l) := by cases l <;> rfl
   have trail : Lower.Trail (lower l) r pairs u := ⟨a.trail.child,a.trail.other,a.trail.next⟩
@@ -35,8 +36,19 @@ theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l
     a.left a.right trail a.table
   have here : Inside u := start (by rw [up]; cases l <;> decide)
   have last : t.pc = successPC l := res.pc
-  exact ⟨t,3+j,⟨(selected_both h pc hit).2.trans (before_reveal here run last),last⟩,
-    by omega,⟨res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩,mid⟩
+  have beginCall := selected_both h pc hit
+  exact ⟨t,3+j,⟨beginCall.2.trans (before_reveal here run last),last⟩,
+    by omega,⟨res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩,mid,
+    _,beginCall.1.trans (transport here run)⟩
+
+theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
+    (hit : s.getReg .x10 = 1) :
+    ∃ t j, TreePath h l s t j ∧ j ≤ 684*Lower.depth (lower l) r+682 ∧
+      Lower.Output (lower l) r k pairs s t ∧ HT3.PathFrame s t := by
+  obtain ⟨t,j,path,cap,out,mid,_⟩ := cut_framed_steps h a pc hit
+  exact ⟨t,j,path,cap,out,mid⟩
+
+#print axioms cut_framed_steps
 
 theorem cut (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :

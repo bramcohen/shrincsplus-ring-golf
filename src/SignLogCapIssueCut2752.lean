@@ -49,17 +49,24 @@ open LogCap (Windows AfterWrite Cut Index Active reenter retryTarget guard_cut s
   resume_steps slot_steps) in
 /-- The retry exit at 0x1450 reaches the cut, keeping the endpoint
 (retryCut of the trace spec; the steps of `LogCap.retry_cut`). -/
-theorem AfterWrite.reaches {ready : Index} {i j : ℕ} {s : MachineState}
+theorem AfterWrite.steps {ready : Index} {i j : ℕ} {s : MachineState}
     (w : Windows SignerLog.History.im) (d : AfterWrite ready i j s) :
-    Reaches s h (Cut ready i j) := by
+    ∃ t n c, Steps SignerLog.History.im s n c t ∧ Cut ready i j t := by
   by_cases more : j < 15
   · have first := slot_more w.slots d.pc d.base (by rw [d.paid]; exact more)
     have run := first.trans (resume_steps w rfl d.base d.hi more d.ix d.paid)
-    exact ⟨_,.steps run (.next rfl),guard_cut d.ok⟩
+    exact ⟨_,_,_,run,guard_cut d.ok⟩
   · have last : (retryTarget s).pc = 0x136c := if_neg (by rw [d.paid]; omega)
     have off : ¬ Active i j := fun a => more a.1
-    exact ⟨_,.steps (slot_steps w.slots d.pc d.base) (.next rfl),.inr ⟨off,last⟩⟩
+    exact ⟨_,_,_,slot_steps w.slots d.pc d.base,.inr ⟨off,last⟩⟩
 
+theorem AfterWrite.reaches {ready : Index} {i j : ℕ} {s : MachineState}
+    (w : Windows SignerLog.History.im) (d : AfterWrite ready i j s) :
+    Reaches s h (Cut ready i j) := by
+  obtain ⟨t,_,_,run,cut⟩ := d.steps w
+  exact ⟨t,.steps run (.next rfl),cut⟩
+
+#print axioms AfterWrite.steps
 #print axioms drop_cut
 #print axioms AfterWrite.reaches
 #print axioms cut_free_post

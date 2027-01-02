@@ -21,11 +21,12 @@ set_option maxHeartbeats 1800000
 variable {s t u v old decoded : MachineState} {h : Hash} {l : Layer} {p : Place}
     {r k n b : ℕ} {pairs : Lower.Pairs}
 
-theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
+theorem suffixCountedSteps (h : Hash) (a : Inputs l r k pairs s)
     (path : Lower.Output (lower l) r k pairs s t) (mid : HT3.PathFrame s t) :
     ∃ v, Prefix image h (nextStop l) t v (revealSteps l + advanceCost l) ∧
       Handoff l r k pairs s v ∧ LowerFrame s t ∧ LowerFrame t v ∧ PathWire.Span t v ∧
-      (LogCap.HasCounts v → LogCap.HasCounts t) := by
+      (LogCap.HasCounts v → LogCap.HasCounts t) ∧
+      ∃ c, Steps image t (revealSteps l + advanceCost l) c v := by
   obtain ⟨u,copy,here,x2,frame,marks⟩ := a.reveal path
   obtain ⟨v,call,jump,base,pad⟩ := Attached.advance here x2
   have out := Attached.assemble a path frame marks jump base pad
@@ -53,7 +54,7 @@ theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
   have go : ¬ nextStop l t := by
     cases l <;> simp only [nextStop,stop,ownerStop,path.pc] <;> decide
   have first : Direct.inside revealWindows t.pc := by rw [path.pc]; cases l <;> decide
-  refine ⟨v,reveal_prefix safe first go (copy.trans call),out,prev,fr,?_,?_⟩
+  refine ⟨v,reveal_prefix safe first go (copy.trans call),out,prev,fr,?_,?_,_,copy.trans call⟩
 
   · intro x lo hi
     have := Attached.mark_bounds l
@@ -65,6 +66,15 @@ theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
     have := Attached.mark_bounds l
     exact ((pad x (by rintro rfl; exact absurd lim (by decide))).trans (frame x (by omega))).symm
 
+theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
+    (path : Lower.Output (lower l) r k pairs s t) (mid : HT3.PathFrame s t) :
+    ∃ v, Prefix image h (nextStop l) t v (revealSteps l + advanceCost l) ∧
+      Handoff l r k pairs s v ∧ LowerFrame s t ∧ LowerFrame t v ∧ PathWire.Span t v ∧
+      (LogCap.HasCounts v → LogCap.HasCounts t) := by
+  obtain ⟨v,pre,out,before,after,span,counts,_⟩ := suffixCountedSteps h a path mid
+  exact ⟨v,pre,out,before,after,span,counts⟩
+
+#print axioms suffixCountedSteps
 end Alias29.U2752.SignerLog.Scan.PathWindow
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
