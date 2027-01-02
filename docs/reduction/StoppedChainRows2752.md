@@ -124,13 +124,16 @@ The Rim pilot uses `Marked × Bool` for the local comparison's
 state. The extra bit selects the wild allowance or the accessible
 row allowance. Both actual values are the same `sweep`. For
 a wild request, or an accessible-row request with `keep=false`,
-the operator is the fallback row, using the wild continuation
-at every successor. For a kept row it is the paired operator
-using the accessible-row continuation. Choose this case before
-recursing so that a missing kept row never needs an assumption
-at the same depth. The existing `fallbackBound` proves its
-separate majorization, and `pairedOrder` supplies the order
-step on live successors.
+the paired operator calls the wild continuation at every
+successor. For a kept row it calls the accessible-row
+continuation. The selected continuation bit is the conjunction
+of the requested bit and the row's `keep` test. Choose it
+before recursing so a missing kept row needs no assumption at
+the same depth. Both cases use the same physical paired
+operator and `pairedOrder` on live successors. In the wild
+case, first apply `fallbackBound` to the wild allowance
+itself, then the row's `rollAll`. In the kept case the
+allowance step is exactly `rollKept`.
 
 The Repair pilot instantiates the history-fibre theorem with
 `X = Lanes n`, `E = Leg n`, `date d = d`,
