@@ -110,6 +110,45 @@ that relationship nor the fibre upper bound. The supplied
 conditional budget cannot certify a replacement classifier
 without its corresponding fee proof.
 
+### Existing opportunity-fee interface
+
+The bundle already separates hits from fees in
+`Uniform2752ReaderAccounts.Account.ofWalk`. For a snapshot
+and a bid at each step, `D0`, `M`, and `A` count
+`hit ∧ low`, `hit ∧ mid`, and `hit ∧ high`.
+`H0` and `Hu` sum the bid fees, and `Z` counts
+`Bid.middleLive`. Only the first three terms inspect `hit`.
+`Account.input` covers an existential hit when every hit has
+a billed bid. `ReaderStepFees.low_sum`, `middle_sum`, and
+`high_sum` then sum the supplied per-step population bounds
+on this same account.
+
+There is also a path budget for those bids. Use
+`Account.paid`, then `ReaderFee.path_budget` with `silentBid 6`
+on seed and padding indices. The last step has to identify
+the sum of bid fees with the fee of the *same* physical tag
+and suffix. `Uniform2752ReaderActual.PhysicalTag.fee_eq`
+identifies the rate sum using the actual replay views and a
+`PrefixBudget` proof. Its suffix has length `q − 4`.
+For the reader obligation take `q = Q − 2` and prove that
+these views are the installed suffix states used in the hit
+predicates. The length equality alone does not identify the
+snapshots, proposal, or table.
+
+For the middle population inequality,
+`ReaderProbeClasses2752.flow_eM` on astra-w23-issued-roots
+already accepts separate cover and charge inequalities.
+Its cover side uses weighted winning probes, its charge side
+uses weighted nonempty requests, and `flow_average` supplies
+the rate comparison. This is a supplier for
+`ReaderStepFees.middle_sum` once the same-draw per-step
+identities are proved. It cannot supply a bound with the
+current hit-dependent `installedZ` on the charge side.
+For the low and upper terms use the analogous
+`StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
+the bundle does not obtain them simply by changing the
+classifier.
+
 ## R.13.8.1. Which population must be shared
 
 `ReaderPopulation2752.gridBounds_of_place_pop` is an implication.
