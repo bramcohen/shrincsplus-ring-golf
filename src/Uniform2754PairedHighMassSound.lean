@@ -3,6 +3,7 @@ import Uniform2754PairedHighMass1
 import Uniform2754PairedHighMass2
 import Uniform2754PairedHighMass3
 import Uniform2754PairedHighTileSound
+import Uniform2754PairedHighStage
 
 namespace Alias29.PairLite.Tape.P2Kernel.Tile.Mass
 open FastRows Finset
@@ -48,5 +49,52 @@ theorem fastEq (u b : ℕ) (B : Rates) (A : Arrivals) (k f lo n : ℕ) :
     simp only [quick,upperFast,exact,quickTail,upper]
   simp only [checkFast,checkCheap,h]
 
+theorem toC {u b q D : ℕ} {B C : Rates} {A : Arrivals} {k n : ℕ}
+    (h : QK3 u b q D B C A k n) : QKC3 u b q D B C A k n :=
+  ⟨by rw [← fastEq]; exact h.1, by rw [← fastEq]; exact h.2.1,
+   by rw [← fastEq]; exact h.2.2.1, h.2.2.2⟩
 #print axioms fastEq
 end Alias29.PairLite.Tape.P2Kernel.Tile.Mass
+namespace Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank
+open _root_.Alias29.PairLite _root_.Alias29.PairLite.Tape.P2Kernel.Tile
+theorem stageBoundQKC {u b q D : ℕ} {B C : Tape.Rates} {A : Arrivals} {Z : ℕ}
+    (readEq : ∀ f k, Tape.P2Kernel.read Z f k = C true f k 0 0 0)
+    (h0 : Mass.QKC3 u b q D B C A 0 (q+1-0-D))
+    (h1 : Mass.QKC3 u b q D B C A 1 (q+1-1-D))
+    (h2 : Mass.QKC3 u b q D B C A 2 (q+1-2-D))
+    (h3 : Mass.QKC3 u b q D B C A 3 (q+1-3-D))
+    (h4 : Mass.QKC3 u b q D B C A 4 (q+1-4-D))
+    (h5 : Mass.QKC3 u b q D B C A 5 (q+1-5-D))
+    (hw : Mass.QW3 u b q B Z) (hq : 17 ≤ q := by decide) : StageBound u b q D B C := by
+  apply stageBound (A:=A) hq Z readEq
+  · intro k hk; interval_cases k
+    · exact h0.2.2.2
+    · exact h1.2.2.2
+    · exact h2.2.2.2
+    · exact h3.2.2.2
+    · exact h4.2.2.2
+    · exact h5.2.2.2
+  · intro k hk f hf; interval_cases k <;> interval_cases f
+    · exact h0.1
+    · exact h0.2.1
+    · exact h0.2.2.1
+    · exact h1.1
+    · exact h1.2.1
+    · exact h1.2.2.1
+    · exact h2.1
+    · exact h2.2.1
+    · exact h2.2.2.1
+    · exact h3.1
+    · exact h3.2.1
+    · exact h3.2.2.1
+    · exact h4.1
+    · exact h4.2.1
+    · exact h4.2.2.1
+    · exact h5.1
+    · exact h5.2.1
+    · exact h5.2.2.1
+  · intro f hf; interval_cases f
+    · exact hw.1
+    · exact hw.2.1
+    · exact hw.2.2
+end Short2755.Primary.RootGame.Alias29.Reentry.Paired.RapidRank

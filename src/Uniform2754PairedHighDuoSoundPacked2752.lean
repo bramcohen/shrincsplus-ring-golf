@@ -50,6 +50,39 @@ theorem twoBound (hq : 17 ≤ q) (Z : ℕ)
   have a := of_decide_eq_true (List.all_eq_true.mp (wide f hl hf) k (List.mem_range.mpr (by omega)))
   rw [Nat.zero_add,readEq,Tape.P2Kernel.sharedBroadEq] at a
   exact le_of_eq a
+theorem twoBoundQK {u b q D : ℕ} {B C : Tape.Rates} {A : Arrivals} {Z : ℕ}
+    (readEq : ∀ f k, Tape.P2Kernel.read Z f k = C true f k 0 0 0)
+    (h0 : QK2 u b q D B C A 0 (q+1-0-D))
+    (h1 : QK2 u b q D B C A 1 (q+1-1-D))
+    (h2 : QK2 u b q D B C A 2 (q+1-2-D))
+    (h3 : QK2 u b q D B C A 3 (q+1-3-D))
+    (h4 : QK2 u b q D B C A 4 (q+1-4-D))
+    (h5 : QK2 u b q D B C A 5 (q+1-5-D))
+    (hw : Mass.QW2 u b q B Z) (hq : 17 ≤ q := by decide) : Tape.Duo.Two u b q D B C := by
+  apply twoBound (A:=A) hq Z readEq
+  · intro k hk; interval_cases k
+    · exact h0.2.2
+    · exact h1.2.2
+    · exact h2.2.2
+    · exact h3.2.2
+    · exact h4.2.2
+    · exact h5.2.2
+  · intro k hk f hl hf; interval_cases k <;> interval_cases f
+    · exact h0.1
+    · exact h0.2.1
+    · exact h1.1
+    · exact h1.2.1
+    · exact h2.1
+    · exact h2.2.1
+    · exact h3.1
+    · exact h3.2.1
+    · exact h4.1
+    · exact h4.2.1
+    · exact h5.1
+    · exact h5.2.1
+  · intro f hl hf; interval_cases f
+    · exact hw.1
+    · exact hw.2
 #print axioms twoVerified
 #print axioms twoBound
 end

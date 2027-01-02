@@ -39,4 +39,38 @@ def quick (u b : Nat) (B : Rates) (f k d : Nat) :=
   if d < 13 then arrival u b B f k d else upperFast u b B f k d
 def checkFast (u b : Nat) (B : Rates) (A : Arrivals) (k f lo n : Nat) :=
   (List.range n).all fun j => decide (quick u b B f k (lo+j) ≤ A f k (lo+j))
+abbrev QK3 (u b q D : Nat) (B C : Rates) (A : Arrivals) (k n : Nat) : Prop :=
+  checkFast u b B A k 0 D n = true ∧ checkFast u b B A k 1 D n = true ∧
+  checkFast u b B A k 2 D n = true ∧ checkLocal u b q D B C A k = true
+theorem qk3_of (u b q D : Nat) (B C : Rates) (A : Arrivals) (k n : Nat)
+    (h0 : checkFast u b B A k 0 D n = true := by decide +kernel)
+    (h1 : checkFast u b B A k 1 D n = true := by decide +kernel)
+    (h2 : checkFast u b B A k 2 D n = true := by decide +kernel)
+    (hl : checkLocal u b q D B C A k = true := by decide +kernel) :
+    QK3 u b q D B C A k n := ⟨h0, h1, h2, hl⟩
+abbrev QKC3 (u b q D : Nat) (B C : Rates) (A : Arrivals) (k n : Nat) : Prop :=
+  checkCheap u b B A k 0 D n 13 = true ∧ checkCheap u b B A k 1 D n 13 = true ∧
+  checkCheap u b B A k 2 D n 13 = true ∧ checkLocal u b q D B C A k = true
+theorem qkc3_of (u b q D : Nat) (B C : Rates) (A : Arrivals) (k n : Nat)
+    (h0 : checkCheap u b B A k 0 D n 13 = true := by decide +kernel)
+    (h1 : checkCheap u b B A k 1 D n 13 = true := by decide +kernel)
+    (h2 : checkCheap u b B A k 2 D n 13 = true := by decide +kernel)
+    (hl : checkLocal u b q D B C A k = true := by decide +kernel) :
+    QKC3 u b q D B C A k n := ⟨h0, h1, h2, hl⟩
+abbrev QW3 (u b q : Nat) (B : Rates) (Z : Nat) : Prop :=
+  runHit (sharedBroad u b q B) Z 0 (q+1) 0 = true ∧
+  runHit (sharedBroad u b q B) Z 0 (q+1) 1 = true ∧
+  runHit (sharedBroad u b q B) Z 0 (q+1) 2 = true
+theorem qw3_of (u b q : Nat) (B : Rates) (Z : Nat)
+    (h0 : runHit (sharedBroad u b q B) Z 0 (q+1) 0 = true := by decide +kernel)
+    (h1 : runHit (sharedBroad u b q B) Z 0 (q+1) 1 = true := by decide +kernel)
+    (h2 : runHit (sharedBroad u b q B) Z 0 (q+1) 2 = true := by decide +kernel) :
+    QW3 u b q B Z := ⟨h0, h1, h2⟩
+abbrev QW2 (u b q : Nat) (B : Rates) (Z : Nat) : Prop :=
+  runHit (sharedBroad u b q B) Z 0 (q+1) 1 = true ∧
+  runHit (sharedBroad u b q B) Z 0 (q+1) 2 = true
+theorem qw2_of (u b q : Nat) (B : Rates) (Z : Nat)
+    (h1 : runHit (sharedBroad u b q B) Z 0 (q+1) 1 = true := by decide +kernel)
+    (h2 : runHit (sharedBroad u b q B) Z 0 (q+1) 2 = true := by decide +kernel) :
+    QW2 u b q B Z := ⟨h1, h2⟩
 end Alias29.PairLite.Tape.P2Kernel.Tile.Mass
