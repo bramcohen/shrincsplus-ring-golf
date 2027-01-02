@@ -121,6 +121,33 @@ theorem allowed {b : Snapshot p} {q : Query}
 
 end PaidOwnerWords
 
+/-- Two physical owner traces with the same paid words see the same checked exit. -/
+theorem observed_replay_of_paid_words {Z' : Zeros p} {H' : Hash} {b : MachineState}
+    {upper : Prop} {snapshot : Snapshot p}
+    (old : PaidOwnerWords p Z H G) (new : PaidOwnerWords p Z' H' G)
+    (observed : Ordered.observed p Z H b upper = some snapshot) :
+    Ordered.observed p Z' H' b upper = some snapshot := by
+  have vectors : vectorAt p Z H = vectorAt p Z' H' := old.vector.symm.trans new.vector
+  unfold Ordered.observed at observed ⊢
+  obtain ⟨_, check, _⟩ := Ordered.checkedSome observed
+  refine Ordered.checkedReplay observed check.2.1 ?_
+  intro q seen
+  have seen' : Ordered.allowed (vectorAt p Z' H') snapshot q := vectors ▸ seen
+  exact ⟨(old.allowed seen).trans (new.allowed seen').symm, seen'⟩
+
+theorem observed_eq_of_paid_words {Z' : Zeros p} {H' : Hash} (b : MachineState) (upper : Prop)
+    (old : PaidOwnerWords p Z H G) (new : PaidOwnerWords p Z' H' G) :
+    Ordered.observed p Z H b upper = Ordered.observed p Z' H' b upper := by
+  cases first : Ordered.observed p Z H b upper with
+  | none =>
+    cases second : Ordered.observed p Z' H' b upper with
+    | none => rfl
+    | some snapshot =>
+      have replay := observed_replay_of_paid_words new old second
+      rw [first] at replay
+      cases replay
+  | some snapshot => exact (observed_replay_of_paid_words old new first).symm
+
 theorem paidOwnerExit_of_observed (hb : Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) (Y : D → Ans)
     {upper : Prop} {snapshot : Snapshot p}
@@ -143,6 +170,8 @@ theorem paidOwnerExit_of_observed (hb : Bank.book ⊆ D)
 #print axioms paidOwnerWords_of_extension
 #print axioms PaidOwnerWords.vector
 #print axioms PaidOwnerWords.allowed
+#print axioms observed_replay_of_paid_words
+#print axioms observed_eq_of_paid_words
 #print axioms paidOwnerExit_of_observed
 end
 end Uniform2752.Reader.PaidCylinder
