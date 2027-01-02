@@ -2908,3 +2908,16 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[quote_counters_2752]
+note = "CertificateTableRecovery2752.md"
+lines = ["Quote16S1 matched, rows 144 sha256 11a639a294d3d0c8ffbc73e7aa68b7352dd06f903d91560a7f2197c59192176f"]
+
+[warm_rate_rows_2752]
+note = "CertificateTableRecovery2752.md"
+lines = ["TraceRootRates 58 9ca89761777ca870d4092355509a2c9adb9e126a27be8f507ca9560da2d69d94", "FourRates 275 8ce77914f02c60796e00ae6e01915689799a4131e124046012459f37c4f00fae"]
+
+[warm_four_2752]
+note = "CertificateTableRecovery2752.md"
+lines = ["cutoff 120 f1c21d4ae28d86958bc6a3622fd69df82a7d5ba7b21889194897395f26383491", "invoice ceiling 37353308"]
+sha256 = "8de555cd81fcb861d59c99be9b37913c56627303c5bab827817f83c19739157c"
