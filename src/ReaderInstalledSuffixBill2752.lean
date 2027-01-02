@@ -2,6 +2,7 @@ import Uniform2752ReaderInputs2752
 import Uniform2752NonceWinnerConcrete
 import ReaderInstalledLiveFees2752
 import Uniform2752NonceCounted
+import Uniform2752NonceLinkPool
 import Uniform2752ReaderBill
 
 /-! # Partial `RemainingReaderHypotheses` assembly wiring D2/D5/D6/D7 (`R.13.3`, `R.13.5`, `R.13.7`)
@@ -642,6 +643,25 @@ def winnerDirectSpecOfRelease
     famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
     h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
 
+/-- Assemble the reader on the winner population using release on its readout
+and local paths on exactly its usable exteriors. Release, the installed paths,
+and the remaining fee, tag and machine inputs are still hypotheses. -/
+def remainingReaderHypotheses_of_winnerPaths
+    (rel : let V := S.winnerSpec f ordered
+           letI := V.memberTab
+           ReleaseOnBase V.d (bank a Q) Q (sites a Q) V.back V.readout)
+    (paths : LinkReadout.Paths (S.winnerSpec f ordered).B.usable L_ev) :
+    RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
+  remainingReaderHypotheses_of_spec
+    (winnerDirectSpecOfRelease (low := low) (hi := hi) (proj := proj)
+      S f ordered famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
+      h_machine (LinkReadout.Exterior (S.winnerSpec f ordered).B.usable)
+      (fun _ d hu => ⟨d, hu⟩) hL_off
+      (fun e i j => (paths e i j).nonterm) (fun e i j => (paths e i j).pairEvent)
+      (fun e i j => (paths e i j).cover)
+      (fun e i j => (paths e i j).nonterm_bound) (fun e i j => (paths e i j).pair_bound)
+      rel)
+
 end WinnerInputs
 
 #print axioms winnerIssuedInput
@@ -649,5 +669,6 @@ end WinnerInputs
 #print axioms winnerDirectSpecOfRelease
 #print axioms remainingReaderHypotheses_of_spec
 #print axioms remainingReaderHypotheses_of_winner
+#print axioms remainingReaderHypotheses_of_winnerPaths
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
