@@ -73,15 +73,15 @@ def sumBits (f : Bool → ℚ) := f false + f true
 
 theorem pair_average (a rebate : Bool) (f : ℕ → ℚ) :
     (sumBits fun c => sumBits fun d => sumBits fun e =>
-      (charge rebate a c d e : ℚ) * f (pairMode a c d)) / 8 =
+      (PairPrice.charge rebate a c d e : ℚ) * f (pairMode a c d)) / 8 =
       ((List.range 3).map fun m => (modeWeight true rebate m : ℚ) / 4 * f m).sum := by
   have range : List.range 3 = [0,1,2] := by decide
   rw [range]
   cases a <;> cases rebate <;>
-    norm_num [sumBits,charge,delta,pairMode,mode,priorFee,modeWeight] <;> ring
+    norm_num [sumBits,PairPrice.charge,PairPrice.delta,pairMode,mode,priorFee,modeWeight] <;> ring
 
 theorem pending_join (a c d : Bool) :
-    pairMode a c d = 2 ↔ delta a a d c = 0 := by
+    pairMode a c d = 2 ↔ PairPrice.delta a a d c = 0 := by
   revert a c d
   decide +kernel
 
@@ -92,8 +92,8 @@ theorem pending_service (a c d : Bool) :
 
 /-- A pending rebate applies only to the outer release. -/
 theorem pair_fees (a c d e : Bool) :
-    charge false a c d e = charge true a c d e * priorFee (delta a (!a) e c) := by
-  simp [charge]
+    PairPrice.charge false a c d e = PairPrice.charge true a c d e * priorFee (PairPrice.delta a (!a) e c) := by
+  simp [PairPrice.charge]
 
 end
 
@@ -1636,11 +1636,11 @@ theorem completed_next {j t : ℕ} (le : t ≤ j) (b : Fin 11) (eq : b.val = t/4
 
 variable {I : Type} [Fintype I] [DecidableEq I] (q : Tests I)
 
-def piece (b : Fin 11) := price (digitTest b.val) (q.eligible b) (q.required b) (q.forbidden b)
+def piece (b : Fin 11) := RankMask.price (digitTest b.val) (q.eligible b) (q.required b) (q.forbidden b)
 
 theorem piece_bounds (b : Fin 11) : 0 ≤ piece q b ∧ piece q b ≤ 1 := by
   let _ : Nonempty (Fin (Paths.radix b.val)) := ⟨⟨0,(Paths.limits b.val).1⟩⟩
-  rw [piece,price_eq]
+  rw [piece,RankMask.price_eq]
   constructor
   · unfold avg
     exact div_nonneg (sum_nonneg fun z _ => probNN _) (Nat.cast_nonneg _)
@@ -1699,7 +1699,7 @@ def choices (b : Nat) := (List.range (wordCount b)).map (word (alphabet b))
 def below (b z mask : Nat) :=
   if mask = 0 then wordCount b else
   ((choices b).filter fun y => (List.range 4).all fun t =>
-    !mask.testBit t || digit y t < digit z t).length
+    !mask.testBit t || Alias29.Alphabet.digit y t < Alias29.Alphabet.digit z t).length
 
 /-- Inclusion-exclusion over required dates. The low four bits of a mask
 encode the dates within a single block. -/
@@ -1731,7 +1731,7 @@ abbrev Index (b : ℕ) := Fin (wordCount b)
 def entry (b : ℕ) (i : Index b) := word (alphabet b) i.val
 
 def wins (b : ℕ) (z y : Index b) (t : Fin 4) :=
-  digit (entry b z) t.val ≤ digit (entry b y) t.val
+  Alias29.Alphabet.digit (entry b z) t.val ≤ Alias29.Alphabet.digit (entry b y) t.val
 
 def marksOf (l : List ℕ) (i : Fin l.length) := dates (l.get i)
 
@@ -1807,17 +1807,16 @@ set_option maxRecDepth 12000
 
 theorem wins_eq (b : ℕ) : wins b = digitTest b := by
   funext z y t
-  unfold wins digitTest Paths.digitAt
+  unfold wins digitTest Paths.digitAt entry alphabet Paths.lookup
   rw [Nat.mod_eq_of_lt t.isLt]
-  rfl
 
 theorem restrict_price {I J W T : Type} [Fintype I] [Fintype J]
     [DecidableEq I] [DecidableEq J] [Fintype W] [Nonempty W] [DecidableEq T]
     (test : W → W → T → Prop) (mask : I → Finset T) (sub : J → Finset T)
     (R E : Finset T) (f : J ↪ I) (copy : ∀ i, mask (f i) = sub i)
     (rest : ∀ i, i ∉ Set.range f → mask i = ∅) :
-    price test mask R E = price test sub R E := by
-  rw [price_eq, price_eq]
+    RankMask.price test mask R E = RankMask.price test sub R E := by
+  rw [RankMask.price_eq, RankMask.price_eq]
   apply congrArg avg
   funext z
   rw [RankMask.factors, RankMask.factors]
@@ -1839,7 +1838,7 @@ def passSet (l : List ℕ) (fail : ℕ) := dates (l.foldl (· ||| ·) 0) \ dates
 
 theorem compact_price (t : ℕ) (last : Bool) (l : List ℕ) :
     let f := if last then 2^(t%4) else 0
-    price (digitTest (t/4)) (marksOf l) (passSet l f) (dates f) ≤
+    RankMask.price (digitTest (t/4)) (marksOf l) (passSet l f) (dates f) ≤
       (rankPrice t last l : ℚ) / unit := by
   dsimp only
   let b := t/4
@@ -1847,12 +1846,12 @@ theorem compact_price (t : ℕ) (last : Bool) (l : List ℕ) :
   have pos : 0 < wordCount b := by unfold wordCount; split_ifs <;> decide
   have posU : 0 < unit := by decide
   rw [←wins_eq]
-  change price (wins b) (marksOf l) (passSet l f) (dates f) ≤ _
+  change RankMask.price (wins b) (marksOf l) (passSet l f) (dates f) ≤ _
   unfold rankPrice
   split
   · have nz : (unit : ℚ) ≠ 0 := by exact_mod_cast posU.ne'
     let _ : Nonempty (Index b) := ⟨⟨0,pos⟩⟩
-    rw [div_self nz, price_eq]
+    rw [div_self nz, RankMask.price_eq]
     refine le_trans ?_ (le_of_eq (avgConst (A:=Index b) 1))
     apply avgMono
     intro z
@@ -1862,7 +1861,7 @@ theorem compact_price (t : ℕ) (last : Bool) (l : List ℕ) :
     intro y
     unfold Masks.ind
     split <;> norm_num
-  · unfold price passSet
+  · unfold RankMask.price passSet
     rw [←rankCount_eq, Fintype.card_fin, Fintype.card_fin,
       ←pow_succ, ←Nat.cast_pow]
     refine le_trans (div_le_div_of_nonneg_right ?_ (Nat.cast_nonneg _))
@@ -1904,7 +1903,7 @@ theorem compact_test (t : ℕ) (last : Bool) (l : List ℕ) (R E : Finset (Fin 4
       s ∉ dates (if last then 2^(t%4) else 0) → s ∈ R)
     (ban : ∀ s, (∃ i, s ∈ marksOf l i) →
       s ∈ dates (if last then 2^(t%4) else 0) → s ∈ E) :
-    price (digitTest (t/4)) (marksOf l) R E ≤ (rankPrice t last l : ℚ) / unit := by
+    RankMask.price (digitTest (t/4)) (marksOf l) R E ≤ (rankPrice t last l : ℚ) / unit := by
   refine le_trans ?_ (compact_price t last l)
   rw [price_eq,price_eq]
   apply avgMono
@@ -1973,7 +1972,7 @@ theorem block_price (b : Fin 11) (eq : b.val = t/4)
     (copy : ∀ i, (calendar k x y tr).tests.eligible b (f i) = marksOf l i)
     (rest : ∀ i, i ∉ Set.range f → (calendar k x y tr).tests.eligible b i = ∅) :
     let q := (calendar k x y tr).tests
-    price (digitTest b.val) (q.eligible b) (q.required b) (q.forbidden b) ≤
+    RankMask.price (digitTest b.val) (q.eligible b) (q.required b) (q.forbidden b) ≤
       (rankPrice t (t == j) l : ℚ) / unit := by
   dsimp only
   let _ : Nonempty (Fin (Paths.radix b.val)) := ⟨⟨0,(Paths.limits b.val).1⟩⟩
@@ -4428,8 +4427,7 @@ def Plan.cost (d : Fin n → ℕ) (F : Move → ℚ) (p : Plan n) :=
 
 theorem sum_plan {A : Type} (P : Finset A) (f : A → ℚ) :
     (P.toList.map f).sum = ∑ i ∈ P, f i := by
-  classical
-  rw [←List.sum_toFinset _ (nodup_toList P),toList_toFinset]
+  simp [Finset.sum_toList]
 
 theorem sum_units {A : Type} (P : Finset A) (f : A → ℕ) :
     ∑ i ∈ P, unitRate (f i) = unitRate (∑ i ∈ P, f i) := by
