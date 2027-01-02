@@ -25,10 +25,11 @@ theorem a5_report_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ
     (launch : Launch x d w) (entry : Entry x d w l y u s) (f : Hash) :
     ∃ (t : MachineState) (qs : List Query), Report retryExtra x.p l s t ∧
       Preserved s t ∧ BankFrom x.old t ∧ AlignedAt f x l y s t qs ∧
-      TimedCalls f image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) := by
+      TimedCalls f image s t qs ∧ heapAllowed x.p l qs ∧
+      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) := by
   obtain ⟨t,_,qs,path,reads,_,report,frame,bank,allowed,aligned⟩ :=
     lowerReturns x d w l y u s launch entry f
-  exact ⟨t,qs,report,frame,bank,aligned,TimedCalls.of_stopped path reads,
+  exact ⟨t,qs,report,frame,bank,aligned,TimedCalls.of_stopped path reads,allowed,
     fun q hq => permitted_off_message (allowed q hq) x.entry⟩
 
 /-- The native handoff is reached on the exact approved physical tape. -/

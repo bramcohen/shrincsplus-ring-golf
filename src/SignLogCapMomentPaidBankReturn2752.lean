@@ -20,12 +20,12 @@ def PaidBankReturn (x : Paid) (s : MachineState) : Prop :=
     (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
     (issued t = true ∨ t.pc = 0x136c ∨
       ∃ f : Stage, ScanKept x.entry x.tree x.h (Signer.TopTokens.mark x.roots)
-        ((x.p,f)::x.fs) (x.i+1) (x.j+1) t)
+        ((x.p,f)::x.fs) (x.i+1) (x.j+1) t ∧ VisitedQueries x.p (failureRow f) 3 qs)
 
 theorem a5_paid_bank_return {x : Paid} {d w : MachineState} (launch : Launch x d w)
     (bank : BankFrom x.tree x.old) : PaidBankReturn x w := by
   obtain ⟨t,qs,tape,off,ending⟩ := a5_paid_handlers launch
-  rcases ending with success | ⟨f,failed⟩
+  rcases ending with ⟨success,_⟩ | ⟨f,failed,_,visits⟩
   · exact ⟨t,qs,tape,off,.inl success⟩
   · obtain ⟨v,_,_,steps,_,result⟩ := LogCap.KeptSteps.failure_native installed
       (bank.move failed.bank.kept) failed.site failed.base x.scan.live x.scan.order failed.ix
@@ -35,7 +35,7 @@ theorem a5_paid_bank_return {x : Paid} {d w : MachineState} (launch : Launch x d
     refine ⟨v,qs,trace,off,.inr ?_⟩
     by_cases live : LogCap.Active (x.i+1) (x.j+1)
     · rw [if_pos live] at result
-      exact .inr ⟨f,result⟩
+      exact .inr ⟨f,result,visits⟩
     · rw [if_neg live] at result
       exact .inl result
 

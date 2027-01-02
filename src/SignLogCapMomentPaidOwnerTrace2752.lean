@@ -23,19 +23,17 @@ theorem Front.owner_timed_stop {x : Paid} {d w u s a b : MachineState} {y : ℕ}
     (front : Front x d w y u s a b)
     (tail : pairBudget x.h x.p a b 666311421 (CYCLE_LIMIT - 33688580)) :
     ∃ (t : MachineState) (qs : List Query), TimedCalls x.h image s t qs ∧
-      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      (∀ q ∈ qs, permitted (.leaf x.p) q) ∧
       (Typed t ∨ (t.pc = 0x8ce8 ∧ t.getReg .x2 = 0x18d0 ∧
         LowerFrame s t ∧ countFrame s t ∧ Kept s t)) := by
   obtain ⟨v,_,_,_,⟨actual,qs,requests,allowed⟩,_,result⟩ := front.prependBudget tail
   have trace := TimedCalls.of_stopped actual requests
-  have off : ∀ q ∈ qs, q ∉ Set.range (message x.entry) :=
-    fun q hq => permitted_off_message (allowed q hq) x.entry
   rcases result with ⟨typed,_,_,_⟩ | ⟨k,_,retry,_,stack,frame,count,kept,_,_⟩
-  · exact ⟨v,qs,trace,off,.inl typed⟩
+  · exact ⟨v,qs,trace,allowed,.inl typed⟩
   · obtain ⟨t,path,dry,pc,base,after,lastCount,lastKept⟩ := ownerCutKept x.h v k retry
     have timed : TimedCalls x.h image s t qs := by
       simpa only [List.append_nil] using trace.trans (TimedCalls.of_stopped path dry)
-    exact ⟨t,qs,timed,off,.inr ⟨pc,base.trans stack,frame.trans after,
+    exact ⟨t,qs,timed,allowed,.inr ⟨pc,base.trans stack,frame.trans after,
       countTrans s v t count lastCount,kept.trans lastKept⟩⟩
 
 /-- Keep the frame from the actual scan to the physical Owner ring. -/
@@ -43,12 +41,12 @@ theorem launch_owner_timed_stop_kept {x : Paid} {d w u : MachineState} {y : ℕ}
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) (init : nextBank .ht0 x.v) :
     ∃ (s t : MachineState) (qs : List Query), Prefix image x.h ownerStop u s 359 ∧
       Ring retryExtra x.old d x.p x.n x.k s ∧ HasCounts s ∧ BankFrom x.old s ∧
-      TimedCalls x.h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      TimedCalls x.h image s t qs ∧ (∀ q ∈ qs, permitted (.leaf x.p) q) ∧
       (Typed t ∨ (t.pc = 0x8ce8 ∧ t.getReg .x2 = 0x18d0 ∧
         LowerFrame s t ∧ countFrame s t ∧ Kept s t)) := by
   obtain ⟨s,a,b,front,rows⟩ := firstSeeksWithRows launch ready
-  obtain ⟨t,qs,timed,off,out⟩ := front.owner_timed_stop (Live.pairedSeeks front rows launch init)
-  exact ⟨s,t,qs,front.pre,front.ring,front.table,front.topBank,timed,off,out⟩
+  obtain ⟨t,qs,timed,allowed,out⟩ := front.owner_timed_stop (Live.pairedSeeks front rows launch init)
+  exact ⟨s,t,qs,front.pre,front.ring,front.table,front.topBank,timed,allowed,out⟩
 
 theorem launch_owner_timed_stop {x : Paid} {d w u : MachineState} {y : ℕ}
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u) (init : nextBank .ht0 x.v) :
@@ -57,8 +55,9 @@ theorem launch_owner_timed_stop {x : Paid} {d w u : MachineState} {y : ℕ}
       TimedCalls x.h image s t qs ∧ (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
       (Typed t ∨ (t.pc = 0x8ce8 ∧ t.getReg .x2 = 0x18d0 ∧
         LowerFrame s t ∧ countFrame s t ∧ Kept s t)) := by
-  obtain ⟨s,t,qs,pre,ring,table,_,trace,off,ending⟩ := launch_owner_timed_stop_kept launch ready init
-  exact ⟨s,t,qs,pre,ring,table,trace,off,ending⟩
+  obtain ⟨s,t,qs,pre,ring,table,_,trace,allowed,ending⟩ := launch_owner_timed_stop_kept launch ready init
+  exact ⟨s,t,qs,pre,ring,table,trace,
+    fun q hq => permitted_off_message (allowed q hq) x.entry,ending⟩
 
 #print axioms Front.owner_timed_stop
 #print axioms launch_owner_timed_stop_kept

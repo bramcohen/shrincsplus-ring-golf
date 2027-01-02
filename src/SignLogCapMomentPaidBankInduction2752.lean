@@ -67,7 +67,7 @@ theorem canonical_bank_paid {D : Finset Query} (sk : SecretKey) (x : Sample D)
   obtain ⟨n,finish,requests⟩ := tail.trans trace
   let b := a+n
   obtain ⟨openB,stateB⟩ := timed_endpoint_after sk x opened.1 finish
-  rcases stop with yes | reject | ⟨f,kept⟩
+  rcases stop with yes | reject | ⟨f,kept,_⟩
   · exfalso
     let u := max (d+13) b
     have enough : d+13 ≤ u := le_max_left _ _
