@@ -22,13 +22,11 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open ShrincsGolf Finset
-open Uniform2754.Compiler.Tape.Channel (Raw real)
+open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (actionTable2752)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
-  (ReaderAllowance)
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Menu.Transport.QueueSite.Layout (Deep ReaderGateP)
+open Uniform2754.Compiler.Channel (states)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open _root_.Uniform2752.Reader.Prep (Tags)
@@ -158,7 +156,7 @@ def rowJx (ω : Ω₀) : ℚ :=
 
 /-- `Kc`: auxiliary allowance count including the `26 * 2^40` unusable correction (`1.1.1.13.7.7`). -/
 def rowKc (ω : Ω₀) (a s : Fin (2^128)) : ℚ :=
-  ReaderAllowance.count Us (rowStar Us n kind) (rowM Us n Δω dω tω xω G) ω a s
+  _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47.ReaderAllowance.count Us (rowStar Us n kind) (rowM Us n Δω dω tω xω G) ω a s
 
 theorem rowD0_nonneg (ω : Ω₀) (a s : Fin (2^128)) : 0 ≤ rowD0 Us n Δω dω tω xω G ω a s :=
   (onUsable_spec Us _ (fun _ => (hitsOn_spec n _).1)).1 ω
@@ -239,8 +237,8 @@ theorem gridBounds_of_rowCharges {sz : Sizes} {K V K₀ Z₀ : Type}
     {Ω₀ : Type} [Fintype Ω₀] [Nonempty Ω₀] (Us : Ω₀ → Prop)
     (X fee : PairValues Ω₀) (η : Ω₀ → Fin (2^128) → Fin (2^128) → Prop)
     (count : (Fintype.card {ω // ¬ Us ω} : ℚ) = lostMass F Tg * Fintype.card Ω₀)
-    (source : Short2755.Windows.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
-      ∑ b, Short2755.Windows.castQ (Tg.w b) * restAt F Tg Q z hu b)
+    (source : Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
+      ∑ b, Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (Tg.w b) * restAt F Tg Q z hu b)
     (pg : Programs sz) (x1 : ∀ ω a s, X ω a s ≤ 1)
     (Δω : {ω // Us ω} → Deep sz K) (dω : {ω // Us ω} → Tp (Q - 6))
     (tω : {ω // Us ω} → Raw sz Bool) (xω : {ω // Us ω} → K × Coord → Label)
@@ -307,7 +305,7 @@ theorem gridBounds_of_rowCharges {sz : Sizes} {K V K₀ Z₀ : Type}
       ((Fintype.card Ω₀ : ℚ) * (2^128 * 2^128)) *
         (6 * ((Q - 6 : ℕ) : ℚ) * Short2755.Windows.floorQ^2)) :
     GridBounds F Tg Q z hu Us X fee η := by
-  have hallow := ReaderAllowance.inputs Us (rowStar Us (Q - 6) kind)
+  have hallow := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47.ReaderAllowance.inputs Us (rowStar Us (Q - 6) kind)
     (rowM Us (Q - 6) Δω dω tω xω G) count I hI_agg hK_agg
   exact gridBounds_of_place_pop F Tg Q z hu Us X fee η count source pg x1
     Δω dω tω xω G hΔ hk Keep I L P y Active Fits xsA yA

@@ -13,8 +13,9 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower callPC resultPC pathPC out)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent parentDigit)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall.LowerFrames (count choose)
+open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved parent)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (parentDigit)
+open Alias29.U2752.LowerFrames (count choose)
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (query words)
 open Alias29.U2752.SignerLog (image)
 open Alias29.U2752.SignerLog.Scan.TargetStages (addr stop successPC)
@@ -22,7 +23,8 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Packets
   (w0 w1 tree_row offer_words offer_addr offer_class ht_offer orElse_none orElse_some)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TreePath)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Entry)
-open Alias29.U2752.MaskClasses (row2752 treeAddr kindRow classify_of)
+open Alias29.U2752.MaskClasses (row2752 kindRow)
+open Uniform2752.Reuse.Mask (treeAddr)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (digit_bound upperDigits)
 open scoped Classical
@@ -101,7 +103,7 @@ private theorem tipLowPaid {l : Layer} {H : Heap} (I : Inputs)
     (tipHeaderH l I H).toNat % 65536 = 4096 * choose l 0 1 2 + 256 * 1 := by
   rw [tipHeaderH, dropHighPaid _ _ 42 (by decide), dropHighPaid _ _ 41 (by decide),
     dropHighPaid _ _ 40 (by decide), dropHighPaid _ _ 33 (by decide),
-    Attached.Route.LowerCall.LowerFrames.header, if_neg (Nat.not_lt.mpr leaf),
+    Alias29.U2752.LowerFrames.header, if_neg (Nat.not_lt.mpr leaf),
     BitVec.or_comm, dropHighPaid _ _ 16 (by decide)]
   cases l <;> rfl
 
@@ -144,7 +146,7 @@ theorem phasePaid (p : Place) (l : Layer) (I : Inputs) (h : Hash)
     rw [queries, List.mem_singleton] at mem
     subst q
     apply treePacketPaid p l (pairWord l I H li ri) tree 2 (.inr (.inr rfl))
-    rw [pairWord, Attached.Route.LowerCall.LowerFrames.header, if_pos real.join,
+    rw [pairWord, Alias29.U2752.LowerFrames.header, if_pos real.join,
       BitVec.or_comm _ (choose l _ _ _), ← BitVec.or_assoc,
       dropHighPaid _ _ 28 (by decide), dropHighPaid _ _ 16 (by decide)]
     cases l <;> rfl
