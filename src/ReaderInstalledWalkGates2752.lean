@@ -37,9 +37,8 @@ open Short2755.Primary.RootGame.Alias29.External.Wide.Scan2754P (event)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Alias29.Contest (extend machinePrograms)
-open _root_.Alias29.U2752 (SignerLog)
 open _root_.Alias29.U2752.SignerLog (sub)
-open _root_.Alias29.U2754.Images (Bank request)
+open _root_.Alias29.U2754.Images (request)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
@@ -171,7 +170,7 @@ theorem installedScore_le_keep
   rfl
 
 /-- Discharges `RemainingReaderHypotheses.fits` from `Trial.fits` via `OnDraw` (`R.13.5.1`). -/
-theorem installedFits (hb : Bank.book ⊆ D)
+theorem installedFits (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half)
@@ -213,7 +212,7 @@ theorem installedFits (hb : Bank.book ⊆ D)
 
 /-- Discharges `RemainingReaderHypotheses.hIL` from `Trial.hIL` via `OnDraw` + `scopeWalk`
 (`R.13.5.1`). -/
-theorem installedHIL (hb : Bank.book ⊆ D)
+theorem installedHIL (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (top : ∀ ω i j, SignedRow.scanAt rows Q sites back ω i j)
     (ω : {ω : SignedRow.carrier rows Q sites // (SignedRow.installedDraw rows Q sites back).usable ω})
     (a' s' : Half)

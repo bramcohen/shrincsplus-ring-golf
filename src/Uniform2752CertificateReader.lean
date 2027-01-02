@@ -9,7 +9,6 @@ import ReaderInstalledSuffixBill2752
 paid-call family so that no second choice of base or input is made here. -/
 namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open scoped Classical
@@ -20,7 +19,7 @@ set_option maxHeartbeats 3500000
 set_option synthInstance.maxHeartbeats 250000
 set_option exponentiation.threshold 10000
 
-variable {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : ShrincsGolf.Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {lo : 380724 ≤ Q} {hi : Q - 2 ≤ 2^127}
 
 /-- R.13.4.4 supplies the issued field for the very same back table as R.13.5. -/
@@ -125,8 +124,8 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ
 open Short2755.Windows (biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -151,7 +150,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -166,10 +165,10 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
 open Uniform2752.Reader.ConcreteKernel
 
