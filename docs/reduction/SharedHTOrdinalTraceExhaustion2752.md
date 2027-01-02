@@ -1,0 +1,42 @@
+# Exhaust the physical ordinal trace in first-read order
+
+Fix a finite signing computation, its actual hash (h), and a
+partially known table. The initial table agrees with (h).
+Let (L) be the ordered list of first reads of the actual call
+list, omitting packets already known at entry. For a reached
+known table (K), let (R(K)) be the analogous first-read list
+of the same actual call list relative to (K).
+
+A labelled prefix has an underlying packet list (P). Maintain
+(P mathbin{+!!+} R(K)=L) and agreement of (K) with (h).
+Both hold at the empty prefix. If `nextUnread K` returns (q),
+the first unread specification writes the actual call list as
+a known prefix, followed by (q), followed by a suffix.
+Learning (h(q)) skips exactly that first occurrence in the
+first-read scan. It also skips all later occurrences of (q),
+which the original scan already skipped after that first read.
+Thus (R(K)=q::R(K[qmapsto h(q)])).
+
+The native decoder must supply an unread cylinder coordinate and
+a site for this (q). It must also show that the site has not
+appeared in the labelled prefix. Give these as a single step
+hypothesis. Extend the trace by that labelled read, and update
+the known table with the actual answer. The prefix equation
+becomes the previous equation with the leading element of the
+remaining list moved to the end of (P). The known table
+continues to agree with (h). The length of the remaining list
+strictly decreases.
+
+Induction on that length gives a labelled trace ending at a
+table with no next unread packet. At this endpoint every actual
+call is already known, by `nextUnread_spec`, so the remaining
+list is empty and the projected trace is exactly (L).
+Its length is at most the raw call count because the list
+filtering recursion retains at most one input item at each
+position. An independent site cap can further bound its length
+to the ordinal exchange's fuel.
+
+This argument leaves the physical site validation local to each
+next unread call. Earlier reads from the cylinder and later
+rereads are handled by the known table, so neither of those
+cases requires a new site.
