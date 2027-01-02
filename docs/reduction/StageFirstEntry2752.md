@@ -41,3 +41,32 @@ hit set is outside this argument. The installed use must
 supply a hit, or treat the appropriate capped stop separately.
 If the lower time comes from a previous stage, establish its
 equality in the earlier cylinder before applying this step.
+
+## Finite index of realized entry cylinders
+
+For a fixed base cylinder use the observation
+`(tEntry g, transcriptBefore s sk m (tEntry g).val g)` as the
+index. Restrict the finite type of such pairs to the ones
+realized by a table in the base cylinder. This index includes
+the time because the same set of read replies can occur at
+different times.
+
+Choose one representative gₐ for each realized pair a. Let
+Sₐ be the union of the base query set and the domain of that
+pair's transcript, and let vₐ be the restriction of gₐ. The
+prefix form of post_setup_subcylinders identifies Cyl Sₐ vₐ
+with exactly the tables in the base cylinder having pair a.
+Every table in the base cylinder gives a realized pair, so the
+classes cover. If two classes contain a table, both indices
+are its pair, so they are equal. The same theorem gives the
+entry state of gₐ on every completion and the additive setup
+cost bound. A carry read from that state is therefore fixed
+within that class.
+
+To instantiate the prefix stopping premise for actual
+firstAfter entries, prove that on the base cylinder the selected
+time equals firstAfter at the fixed lower bound and the test
+actually hits. Use the replayed prefix in firstAfter_eq_of_prefix
+and Fin.ext to transport the entry time. This step needs each
+installed first-hit theorem, and leaves stopped or dead inputs
+to their corresponding cases.
