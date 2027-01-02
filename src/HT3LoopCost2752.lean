@@ -69,8 +69,9 @@ theorem step (c : Matched.Blocks im b) (pc : s.pc = loc b 324)
           by rw [fixed .x17 (by decide),query.left]; exact v.fields.left i v.cur.row,
           by rw [fixed .x18 (by decide),query.right]; exact v.fields.right j live⟩
       have tags : SameLabels t := by
+        have zero (p : Word) : p + 0 = p := BitVec.add_zero p
         have equal := query.equal
-        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,BitVec.add_zero,
+        simp only [TopCombine.label,TopCombine.pointed,v.cur.left,v.cur.right,zero,
           TopBatch.word_read s (g.row i),TopBatch.word_read s (g.col j)] at equal
         have memEq : t.mem = s.mem := same.trans query.mem
         have reread (p : Word) : TopCombine.read t p = TopCombine.read s p := by
