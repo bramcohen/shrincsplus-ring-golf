@@ -14,7 +14,6 @@ open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.Offers (boundary)
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Cached (Args Valid ptr)
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Menu.Root (packet request answer)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1400000
 
@@ -81,6 +80,4 @@ theorem RootSetup.finish (ready : RootSetup g s u) (v : Valid g) (q : Hash) :
       rw [v.dest_add _ (by decide),show (8 : Word).toNat = 8 from rfl] at hi
       omega
 
-#print axioms menuLinkNe
-#print axioms RootSetup.finish
 end Alias29.U2752.Signer.Scan.Stores.Menu

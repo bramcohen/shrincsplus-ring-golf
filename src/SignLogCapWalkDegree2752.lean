@@ -11,7 +11,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open SignerLog.Scan.TargetStages.Issue.Menu.Chain (by_steps by_path)
 open LogCap.OwnerWalk (Leg chain_steps chain_path)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -62,6 +61,4 @@ theorem charge_run (q : Hash) (h : Ready s hdr base d nonce dest)
   rw [eq]
   exact i.trans last
 
-#print axioms charge_descend
-#print axioms charge_run
 end Alias29.U2752.Signer.MenuChain

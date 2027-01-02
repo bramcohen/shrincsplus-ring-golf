@@ -14,7 +14,6 @@ No hypotheses beyond the run facts and the agreement on common requests.
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Issue
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-set_option autoImplicit false
 
 variable {h₁ h₂ : Hash} {cut : MachineState → Prop} {s t₁ t₂ : MachineState} {n₁ n₂ : ℕ}
   {qs₁ qs₂ : List Query}

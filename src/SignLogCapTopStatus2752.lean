@@ -3,14 +3,11 @@ import SignLogHT3HeapWalk2752
 /-! Carry the zero status out of the same heap simulation.
 See docs/reduction/LogCapTopPath2752.md. -/
 namespace Alias29.U2752.Top.Mem.SignerHeap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.Frames (addr)
-set_option autoImplicit false
 set_option maxHeartbeats 950000
 set_option maxRecDepth 9000
-
 
 structure Status (E t : MachineState) (o : Option (Tree × Tree)) : Prop
     extends Exit E t o where
@@ -75,8 +72,4 @@ theorem walk_status (code : HT3.Matched.Blocks im b) (rc : TopCall.Code im b)
   · rintro _ _ _ ⟨_,_,_,_,_,_,done,_,_⟩ _
     exact done
 
-#print axioms Offer.status
-#print axioms root_status
-#print axioms recovery_status
-#print axioms walk_status
 end Alias29.U2752.Top.Mem.SignerHeap

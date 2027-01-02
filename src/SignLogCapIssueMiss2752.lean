@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog.History (im)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open KeygenPath (selfRunUntil)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 
@@ -36,6 +35,4 @@ theorem top_miss {sk : SecretKey} {m : Message}
     symRun_sound Signer.Entry.setup placed z start True.intro
   exact ⟨t,Issued.Path.steps run (arrived_prefix path),pc,bad⟩
 
-#print axioms arrived_prefix
-#print axioms top_miss
 end Alias29.U2752.SignerLog.CapIssue

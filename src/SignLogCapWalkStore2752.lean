@@ -12,7 +12,6 @@ open Signer.Scan.Stores.Owner
 open Signer.Scan.Stores.Owner.LogRows (Static Ready childLayout remaining)
 open LogHeads.Bucket.Site (ChildReady)
 open LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 set_option maxRecDepth 20000
 
@@ -60,7 +59,4 @@ theorem Store.pair (a : Store h s c) (lo : 2 ≤ j) (hi : j < h.count)
   · rw [ptr]
     exact ⟨by rw [Lazy.frame_nat small]; omega,(Lazy.frame_span small).2,(Lazy.frame_span small).1⟩
 
-#print axioms Store.start
-#print axioms Store.save
-#print axioms Store.pair
 end Alias29.U2752.LogCap.OwnerWalk

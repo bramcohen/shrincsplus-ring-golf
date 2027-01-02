@@ -11,7 +11,6 @@ open Signer.Scan.Attached.Route.LowerCall
 open Tip (matched)
 open LowerFrames (seekPC tipPC)
 open TopHash
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2400000
 
@@ -61,7 +60,4 @@ theorem leaf_deep (q : Hash) (pc : s.pc = tipPC l) (ready : TipReady s)
   have bound : Tip.Meter.tailCost l ≤ 31 := by cases l <;> decide
   exact ⟨t,v,path.weaken le_rfl (by omega),out,endState⟩
 
-#print axioms bind_deep
-#print axioms pair_deep
-#print axioms leaf_deep
 end Alias29.U2752.OwnerMatched.Meter

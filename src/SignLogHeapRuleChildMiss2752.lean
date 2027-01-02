@@ -32,20 +32,17 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
-open LowerFrames (tipPC seekPC cut addr w)
+open LowerFrames (seekPC addr w)
 open TargetStages (stop)
 open TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 4000000
 
 open TopSeek (loc)
 open Tip (matched codeBase)
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
-open LogHeads (Agree appending appendPC tagPC)
-open Uniform2752.JoinLabel (Fits divisor)
+open LogHeads (appending appendPC)
 
 variable {l : Layer} {s : MachineState} {n m : Nat}
 
@@ -247,8 +244,6 @@ theorem root_miss_paid (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     rw [t1m]
     exact vmem z hi last
 
-#print axioms root_miss_paid
-
 theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
     (pair : PairReady s) (table : HT3.Matched.Table s n m)
     (near : TopHash.parent s = s.getReg .x6) (low : 0x2060 ≤ (s.getReg .x4).toNat)
@@ -269,8 +264,6 @@ theorem root_miss (h : Hash) (pc : s.pc = loc (seekPC l) (matched l))
   obtain ⟨t,k,p,q,b,_,pos,r,m,g⟩ := root_miss_paid h pc pair table near low chain cells dup
   exact ⟨t,k,p,q,b,pos,r,m,fun z hi => g z (.inr hi)⟩
 
-#print axioms root_miss
-
 end Alias29.U2752.SignerLog.Scan.PathWindow.Matched
 
 namespace Alias29.U2752.LogHeap.Logical
@@ -278,10 +271,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc)
+open LowerFrames (w count addr base seekPC)
+open TopSeek (loc)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 
@@ -508,8 +500,6 @@ theorem MatchAt.run_miss_frame (a : MatchAt l I H s li ri) (one : H.active = 2 �
     (by simpa [Traverse.queryBlocks] using paid),cost,a.realizes_keep (fun z lo out => keep z (.inr lo) (by rw [slotN]; exact out))
     tree same,tpc⟩
 
-#print axioms MatchAt.run_miss_frame
-
 theorem MatchAt.run_miss_head (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.active = 3) (h : Hash)
     (dup : 256 ≤ (tagIdx H.top (H.label l (h (pairQuery l I H li ri)))).length ∨
       ∃ k, k < H.top.recs.length ∧
@@ -533,8 +523,5 @@ theorem MatchAt.run_miss (a : MatchAt l I H s li ri) (one : H.active = 2 ∨ H.a
       k ≤ 2616 ∧ Realizes l I H t ∧ t.pc = LogHeads.missPC l := by
   obtain ⟨t,k,pre,tr,_,rest⟩ := a.run_miss_head one h dup
   exact ⟨t,k,pre,tr,rest⟩
-
-#print axioms MatchAt.run_miss_head
-#print axioms MatchAt.run_miss
 
 end Alias29.U2752.LogHeap.Logical

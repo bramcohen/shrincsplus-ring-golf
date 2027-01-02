@@ -7,38 +7,21 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
-
-open Lazy (ScanData ScanSuffix count AtRow siteHeight Batch sameTag SavedIndex)
+open Lazy (count)
 open Alias29.U2752.Signer.Scan.Stores.Owner.Lazy renaming source → drawIndex, peer → peerIndex
-open Heap (rowModulus)
-open TopSeek (word)
 
 variable {h : Height} {s t entry : MachineState} {i j n k : Nat}
   {c : Nat → Nat} {v : Nat → Nat → RowLabel} {x : RowLabel} {zs : List RowLabel}
 
-open ShrincsGolfCandidate.Match (disc)
-open Uniform2752.GiveUp.LogRows.Orders (stopStep emitHalfStep)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (joinHeader joinValue)
 variable {us vs result rest : List RowLabel} {y : RowLabel} {g : Hash} {pos : Word}
   {l : OwnerOffer.Tree} {m : Nat}
 
-open Uniform2752.GiveUp.LogRows.Orders (emitHalfStep_zero le_disc_emitHalfStep)
 variable {lists : Nat → List RowLabel}
 
-open Alias29.U2752.LogHeads.Bucket (Site)
-open Alias29.U2752.LogHeads.Bucket.Site (Point AtChild Pick ordinal ordinalFrames rootWindow)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (RootPair cutControl)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Contest.SaltWire (Salt)
@@ -49,12 +32,11 @@ open Alias29.U2752.LogCap.OwnerPass (Context)
 open Attached.Route (height)
 open Uniform2752.Digest (Mark)
 open Uniform2752.Loop (History)
-open OwnerPath (top)
 variable {z tr : MachineState} {mark : Mark} {fs : History Place}
 open Uniform2752.GiveUp.LogRows.Orders (TreeModel RootModel)
 open Alias29.U2752.LogHeads.Bucket.Site (physical_owner_ready selectedAt)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (initial)
-open Alias29.U2752.LogCap.OwnerPass (Handle Prepared pad)
+open Alias29.U2752.LogCap.OwnerPass (Handle Prepared)
 open Alias29.U2752.SignerLog.Scan.OfferWire (answer)
 set_option maxRecDepth 22000
 
@@ -96,5 +78,4 @@ theorem installedPrepared {origin : MachineState} {Q V : Type} [DecidableEq Q] {
   rw [← bl ls lft,← br rs rgt]
   exact ownerSteps (firstHeight p)
 
-#print axioms installedPrepared
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

@@ -18,13 +18,12 @@ Hypotheses: none beyond `RowAt`.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc stateAddr incWord current clipped slot)
-set_option autoImplicit false
+open LowerFrames (count addr)
+open TopSeek (stateAddr incWord current slot)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -204,8 +203,6 @@ theorem RowAt.run_det_head (a : RowAt l I H s c) :
   obtain ⟨t,k,pl,mem,out⟩ := a.run_det_frame
   exact ⟨t,k,pl,mem.1,out⟩
 
-#print axioms RowAt.run_det_frame
-
 theorem RowAt.run_det (a : RowAt l I H s c) :
     ∃ t k, Plain l s t k ∧
       ((AtSeek l I H.advanced t ∧ k = 4 * (H.rowEnd - c) + 18 ∧
@@ -215,9 +212,6 @@ theorem RowAt.run_det (a : RowAt l I H s c) :
            (H.hitLeft (c + i)) (H.hitRight (c + i)) ∧ k = 4 * i + 22) := by
   obtain ⟨t,k,pl,_,out⟩ := a.run_det_head
   exact ⟨t,k,pl,out⟩
-
-#print axioms RowAt.run_det_head
-#print axioms RowAt.run_det
 
 end Row
 

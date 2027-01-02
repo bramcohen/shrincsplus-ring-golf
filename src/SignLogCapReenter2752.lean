@@ -16,10 +16,9 @@ open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Alias29.Shortage (Ans)
 open LogCap (extra revealEntry)
-open TargetStages (canonical canonical_saved start stop successPC missPC install)
+open TargetStages (canonical start stop install)
 open TargetStages.Issue (Prefix)
 open PathWindow (slice slice_at slice_run)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3000000
 
@@ -153,11 +152,4 @@ theorem prepared {v tree : MachineState} {g : Hash} {mark : Uniform2752.Digest.M
   obtain ⟨t,pre,req,tab,word⟩ := restart input ready h lower zero target
   exact ⟨t,_,_,_,_,4,pre,by decide,req,tab,body t req tab word⟩
 
-#print axioms unique_end
-#print axioms reveal_prefix
-#print axioms away
-#print axioms preserve
-#print axioms restartDecoded
-#print axioms restart
-#print axioms prepared
 end Alias29.U2752.SignerLog.Scan.Offers.Reentry

@@ -4,11 +4,10 @@ import VerificationFixedHash
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.OwnerMatched.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 1600000
 
@@ -31,7 +30,4 @@ theorem twins (l : Layer) :
     TopTwins.ScanAt SignerLog.image (loc (seekPC l) (matched l+43)) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-#print axioms prefix_at
-#print axioms exit_at
-#print axioms twins
 end Alias29.U2752.OwnerMatched.Meter

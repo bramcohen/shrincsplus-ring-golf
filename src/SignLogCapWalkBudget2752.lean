@@ -5,7 +5,6 @@ menu columns. A callback can spend only the offer column. See
 docs/reduction/LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open LogHeads.Bucket.Site.ChildInsert
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -43,7 +42,4 @@ theorem room {H : Nat} (height : H = 4 ∨ H = 5 ∨ H = 6) :
     (budget H).ordinary + 15168175 ≤ 655300207 := by
   rcases height with rfl|rfl|rfl <;> decide
 
-#print axioms exact_blocks
-#print axioms prices
-#print axioms room
 end Alias29.U2752.LogCap.OwnerWalk

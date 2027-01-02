@@ -4,15 +4,14 @@ import SignRouteOfferLoop
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open Signer.Scan.Attached.Route.LowerCall (Transfer Stop Again parent)
+open Signer.Scan.Attached.Route.LowerCall (Stop Again parent)
 open Uniform2752.Digest (Place)
 open TopSeek (loc Kept Span seekCost root full tip)
 open LowerFrames (seekPC)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -53,7 +52,4 @@ theorem free_visit (pc : s.pc = seekPC l) (span : Span (s.getReg .x4) 64)
   simp only [LowerSeek.seekPC,seekCost,nr,space,Bool.false_eq_true,if_false] at run here
   exact ⟨u,run,here,ptr,keep⟩
 
-#print axioms miss_stop
-#print axioms full_exit
-#print axioms free_visit
 end Alias29.U2752.LogHeap.Meter

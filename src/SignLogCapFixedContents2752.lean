@@ -2,11 +2,10 @@ import SignLogCapJunction2752
 
 /-! See docs/reduction/SignLogCapOwnerRest2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Append (Chain pointer)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

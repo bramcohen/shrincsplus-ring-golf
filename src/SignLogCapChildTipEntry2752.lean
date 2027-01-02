@@ -5,17 +5,11 @@ namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.LogHeads.Bucket.Site (ChildReady ControlMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
+open Alias29.U2752.LogHeads.Bucket.Site (ChildReady)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
-open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)
-open OwnerMatched (request)
+open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Frozen)
 
 open Signer.OwnerTip (read w)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (tipSite)

@@ -11,7 +11,6 @@ open SignerLog.Scan.TargetStages.Issue (Prefix)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
 open Alias29.U2752.LogHeads.Append (Chain Pending Accept Outcome bucket)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2500000
 

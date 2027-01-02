@@ -8,24 +8,14 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (count cut addr)
-open Uniform2752.JoinLabel (divisor)
-set_option autoImplicit false
 set_option maxRecDepth 23000
 set_option maxHeartbeats 2300000
 
-open LowerFrames (leaf_index)
-open LogHeads.Append (pointer)
-open LowerFrames (base addr_nat count_le w)
-open TopSeek.Deep (Changed)
-open TopSeek (stateAddr incWord)
 open WordMem
-open LowerFrames (seekPC tipPC)
-open LogHeads.FreshDraw (RootFresh)
+open LowerFrames (seekPC)
 open Uniform2752.Digest (Place)
 variable {l : Layer} {a : Account} {s t : MachineState} {i d step : Nat}
 
-open Signer.Scan.Attached.Route.LowerCall (Safe Again)
 variable {h : Hash} {x : Word} {r : Nat}
 
 open Signer.Scan.Attached.Route.LowerCall.Tip (blocks)
@@ -68,5 +58,4 @@ theorem finish_scan (core : Core l a s) (path : Stack l a s i (d+1))
   have tr := done.transfer ptr hi
   exact Until.pay tail run (pass.trans ⟨tr.1,tr.2⟩) paidSave
 
-#print axioms finish_scan
 end Alias29.U2752.LogHeap.Meter

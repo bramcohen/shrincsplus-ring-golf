@@ -2,9 +2,8 @@ import SignLogOtherChains2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeads.Append
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan.Stores.Owner.LogRows (untouched)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -75,10 +74,6 @@ theorem Bank.insert {k : Fin 128} (a : Bank s head live ps ends)
     rw [if_neg h] at hp
     exact old p (a.used i p hp)
 
-#print axioms Chain.transport
-#print axioms Bank.clear
-#print axioms Bank.frame
-#print axioms Bank.insert
 theorem Chain.end_cases (a : Chain s q xs d) :
     d = q ∨ ∃ p ∈ xs, d = p+28 := by
   induction a with
@@ -98,5 +93,4 @@ theorem Bank.space {p : Word} (a : Bank s head live ps ends)
   have same : x = p := add_right_cancel (e.symm.trans eq)
   exact unused (same ▸ a.used i x hx)
 
-#print axioms Bank.space
 end Alias29.U2752.LogHeads.Append

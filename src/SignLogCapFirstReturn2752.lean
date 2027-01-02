@@ -4,7 +4,6 @@ import SignLogHT3LivePrice2752
 namespace Alias29.U2752.SignerLog.HT3Return
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 set_option maxHeartbeats 950000
 
 variable {im : Image} {h : Hash} {s t u : MachineState} {i : Instruction}
@@ -64,5 +63,4 @@ theorem LivePath.until_return (live : LivePath im h s t n)
     | hash _ _ _ _ rest => exact .hash op mode valid (ih rest result)
   | weaken _ hb ho ih => exact fun _ _ path result => (ih path result).weaken hb ho
 
-#print axioms LivePath.until_return
 end Alias29.U2752.SignerLog.HT3Return

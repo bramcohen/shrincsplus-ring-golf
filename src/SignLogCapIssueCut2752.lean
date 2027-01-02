@@ -7,9 +7,8 @@ section, on bramcohen/w2-installed-grid). A path that ends in a cut or in H, fro
 state that reaches no cut, ends in H. The induction carries the arrival at the
 current state, so a cut endpoint contradicts the no-cut premise. -/
 namespace Alias29.U2752.SignerLog.CapIssue
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
-set_option autoImplicit false
 
 variable {h : Hash} {u x : MachineState} {C H : MachineState → Prop}
 
@@ -60,7 +59,4 @@ theorem AfterWrite.reaches {ready : Index} {i j : ℕ} {s : MachineState}
     have off : ¬ Active i j := fun a => more a.1
     exact ⟨_,.steps (slot_steps w.slots d.pc d.base) (.next rfl),.inr ⟨off,last⟩⟩
 
-#print axioms drop_cut
-#print axioms AfterWrite.reaches
-#print axioms cut_free_post
 end Alias29.U2752.SignerLog.CapIssue

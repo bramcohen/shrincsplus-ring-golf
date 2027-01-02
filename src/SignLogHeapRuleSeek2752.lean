@@ -29,11 +29,10 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
+open LowerFrames (w count addr addr_nat seekPC)
 open SignerLog.Scan.PathWindow (slice slice_at)
 open SignerLog.Scan.PathWindow (slice_run Quiet)
-open TopSeek (Span Kept Children loc word_eq_getWord32)
-set_option autoImplicit false
+open TopSeek (Span Kept loc word_eq_getWord32)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -95,10 +94,6 @@ theorem HeadFrame.saved (p : HeadFrame s t) :
     t.getMem 0xb2010 = s.getMem 0xb2010 :=
   ⟨p 0xb2000 (by decide) (by decide) (by decide),p 0xb2008 (by decide) (by decide) (by decide),
     p 0xb2010 (by decide) (by decide) (by decide)⟩
-
-#print axioms HeadFrame.of_mem
-#print axioms HeadFrame.trans
-#print axioms HeadFrame.saved
 
 theorem Quiet.trans' {cut : MachineState → Prop} (a : Quiet SignerLog.image cut s t k)
     (b : Quiet SignerLog.image cut t u m) : Quiet SignerLog.image cut s u (k+m) := by
@@ -298,14 +293,14 @@ theorem Here.live (a : Here l I H s) : TopSeek.live s = true ↔ H.top.cur ≠ 0
 theorem Here.batch (a : Here l I H s) : TopSeek.batch s = false := by
   rw [TopSeek.batch,a.real.regs.batch]; rfl
 
-private theorem left_nat (a : ℕ) (ha : a < 1984) :
+theorem left_nat (a : ℕ) (ha : a < 1984) :
     ((w a <<< (7 : Nat)) + 0x92000 : Word).toNat = 598016 + 128 * a := by
   rw [BitVec.toNat_add,BitVec.toNat_shiftLeft,w,BitVec.toNat_ofNat,Nat.shiftLeft_eq,
     Nat.mod_eq_of_lt (show a < 2^64 by omega)]
   change (a * 2^7 % 2^64 + 0x92000) % 2^64 = _
   omega
 
-private theorem offset_nat (st : ℕ) :
+theorem offset_nat (st : ℕ) :
     (TopSeek.offset ((BitVec.ofNat 32 st).zeroExtend 64)).toNat = 64 * (st % 2) := by
   have e : TopSeek.side ((BitVec.ofNat 32 st).zeroExtend 64) = BitVec.ofNat 64 (st % 2) := by
     apply BitVec.eq_of_toNat_eq

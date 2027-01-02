@@ -10,10 +10,9 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.Scan
 open Signer.Scan.Stores.Cached (Args Valid)
 open Signer.Scan.Stores.Menu (Bounds)
-open Signer.MenuMiss (nonce quarter_cell)
-open Reveal.Opening (Row half quarter record)
+open Signer.MenuMiss (nonce)
+open Reveal.Opening (Row half)
 
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -41,5 +40,4 @@ theorem CacheOK.physicalLinks (ok : CacheOK q entry t) (v : Valid g) (bounds : B
   exact PathWire.MenuLinks.of_links v bounds hx hl hr o.isLt i.isLt
     (index i).isLt nn links.1 selected
 
-#print axioms CacheOK.physicalLinks
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

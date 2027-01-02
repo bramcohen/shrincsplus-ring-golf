@@ -5,7 +5,6 @@ namespace Alias29.U2752.LogHeap.Meter.Account
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count)
 open Finset
-set_option autoImplicit false
 set_option maxHeartbeats 1700000
 
 variable {l : Layer} {a : Account} {i : ℕ}
@@ -45,7 +44,4 @@ theorem available (h : Valid l a) (lo : 2 ≤ i) (hi : i < count l)
   rw [bump_total a lo hi,bump_cost a lo hi] at next
   omega
 
-#print axioms split_cost
-#print axioms bump_cost
-#print axioms available
 end Alias29.U2752.LogHeap.Meter.Account

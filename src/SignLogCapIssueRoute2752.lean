@@ -10,11 +10,10 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest Alias29.Images
 open Alias29.U2752.LogCap
-open Alias29.U2752.Signer.Scan (atHash reply Paying)
+open Alias29.U2752.Signer.Scan (reply Paying)
 open Alias29.U2752.SignerLog.History (im)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.GiveUp.Phys (selectPhys)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] SaltWire.index SaltWire.hide

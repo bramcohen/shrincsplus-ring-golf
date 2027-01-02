@@ -16,7 +16,6 @@ open SignerLog.Scan.TargetStages.Issue.Opening
   (SelectedReturn selected_segment log_layout tail_code reject_post)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -61,6 +60,4 @@ theorem owner (walk : Walk z tree h mark i j) : OwnerWithDecode z tree h mark i 
   intro v ret
   exact close ret
 
-#print axioms close
-#print axioms owner
 end Alias29.U2752.LogCap.OwnerStart

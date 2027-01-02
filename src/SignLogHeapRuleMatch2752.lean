@@ -42,10 +42,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
+open LowerFrames (choose w count addr base seekPC)
 open TopSeek (Span loc)
 open Uniform2752.JoinLabel (Fits divisor)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -268,7 +267,6 @@ theorem MatchAt.table (a : MatchAt l I H s li ri) :
   · rw [a.here.start]; exact al
   · rw [a.here.start,slotN]
 
-
 theorem MatchAt.leftAt (a : MatchAt l I H s li ri) :
     RecAt s (s.getReg .x17) (H.leftRec li) := by
   have lt := a.lc_lt
@@ -298,7 +296,6 @@ theorem MatchAt.words (a : MatchAt l I H s li ri) :
 theorem MatchAt.request (a : MatchAt l I H s li ri) :
     OwnerMatched.request s = pairQuery l I H li ri := by
   rw [OwnerMatched.request,pairQuery,a.words]
-
 
 /-! ### The exit side -/
 
@@ -346,7 +343,6 @@ theorem Chain.keep_on {a d : Word} {xs : List Word} (c : LogHeads.Append.Chain s
     rw [← read,LogHeads.Append.pointer,LogHeads.Append.pointer,WordMem.getWord32_eq,
       WordMem.getWord32_eq,keep _ ga]
 
-
 /-- The first earlier record with the same two limbs. -/
 def firstTwin (rs : List Rec) (lo hi : Word) : Option ℕ :=
   rs.findIdx? fun r => r.lo == lo && r.hi == hi
@@ -357,6 +353,20 @@ def Rec.flagged (r : Rec) : Rec := { r with link := 1 }
 def pairRec (l : Layer) (H : Heap) (li ri : ℕ) (v : BitVec 256) (m : ℕ) (flag : BitVec 32) : Rec :=
   ⟨v.extractLsb' 0 64,TopHash.high v,(recAddr l H.lc li).truncate 32,
     (recAddr l (H.lc+1) ri).truncate 32,BitVec.ofNat 32 (v.toNat % 2^120 % m),flag⟩
+
+/-- The active frame after inserting `r` and flagging `tw`, if any. -/
+def insertFrame (H : Heap) (tw : Option ℕ) (r : Rec) : Frame :=
+  let rs := H.top.recs
+  let rs' := match tw with
+    | none => rs
+    | some i => rs.set i (rs.getD i ⟨0,0,0,0,0,0⟩).flagged
+  ⟨rs' ++ [r],H.top.step,H.top.cur⟩
+
+/-- The heap after inserting `r` into the active frame. -/
+def Heap.inserted (H : Heap) (tw : Option ℕ) (r : Rec) : Heap :=
+  { frame := Function.update H.frame H.active (insertFrame H tw r)
+    active := H.active
+    veto := H.veto || tw.isSome }
 
 /-- The active frame after the match: the twin, if any, is flagged and the new record is
 appended. -/
@@ -373,6 +383,60 @@ def Heap.matched (l : Layer) (H : Heap) (li ri : ℕ) (v : BitVec 256) (tw : Opt
   { frame := Function.update H.frame H.active (matchedFrame l H li ri v tw)
     active := H.active
     veto := H.veto || tw.isSome }
+
+/-- Common entry context for a nonroot insertion (match or tip). -/
+structure InsertCtx (l : Layer) (I : Inputs) (H : Heap) (s : MachineState) : Prop where
+  here : Here l I H s
+  two : 2 ≤ H.active
+  room : H.top.recs.length < capacity l H.active
+
+/-- Common machine exit invariant for a nonroot insertion (match or tip). -/
+structure InsertExit (s t : MachineState) (n : ℕ) (tw : Option ℕ) : Prop where
+  regs : RegsPreserved (.x1 :: HT3.Matched.changed) s t
+  veto : t.getReg .x26 = if tw.isSome then 1 else s.getReg .x26
+  startEq : TopHash.start t = TopHash.start s
+  endEq : (TopHash.slot t).toNat = (TopHash.slot s).toNat + 32
+  twinLt : ∀ i, tw = some i → i < n
+  twin : ∀ i, tw = some i →
+    t.getMem (HT3.Matched.old s i + 24) = TopTwins.flag (s.getMem (HT3.Matched.old s i + 24))
+  keepAway : ∀ z : Word, (z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat) → z ≠ s.getReg .x4 →
+    (z.toNat < (TopHash.slot s).toNat ∨ (TopHash.slot s).toNat + 32 ≤ z.toNat) →
+    (∀ i, tw = some i → z ≠ HT3.Matched.old s i + 24) → t.getMem z = s.getMem z
+  tree : t.getMem 0x2008 = s.getMem 0x2008
+
+theorem MatchAt.toInsertCtx (a : MatchAt l I H s li ri) : InsertCtx l I H s :=
+  ⟨a.here,a.deep,a.room⟩
+
+theorem InsertCtx.old (c : InsertCtx l I H s) (i : ℕ) :
+    HT3.Matched.old s i = recAddr l H.active i := by
+  rw [HT3.Matched.old,c.here.start]; rfl
+
+theorem firstTwin_eq {rs : List Rec} {lo hi : Word} {eqp : ℕ → Prop} {tw : Option ℕ}
+    (heq : ∀ {i} (_ : i < rs.length), eqp i ↔ (rs[i].lo = lo ∧ rs[i].hi = hi))
+    (first : match tw with
+      | none => ∀ i < rs.length, ¬ eqp i
+      | some i => i < rs.length ∧ (∀ j < i, ¬ eqp j) ∧ eqp i) :
+    tw = firstTwin rs lo hi := by
+  cases tw with
+  | none =>
+    symm
+    rw [firstTwin,List.findIdx?_eq_none_iff]
+    intro r mem
+    obtain ⟨i,hi',e⟩ := List.getElem_of_mem mem
+    have := first i hi'
+    rw [heq hi',e] at this
+    simpa [Bool.and_eq_true,beq_iff_eq] using this
+  | some i =>
+    obtain ⟨hi',before,hit⟩ := first
+    symm
+    rw [firstTwin,List.findIdx?_eq_some_iff_getElem]
+    refine ⟨hi',?_,?_⟩
+    · have := (heq hi').1 hit
+      simp [this.1,this.2]
+    · intro j hj
+      have := before j hj
+      rw [heq (by omega)] at this
+      simpa [Bool.and_eq_true,beq_iff_eq] using this
 
 /-- `tw` is the first earlier slot whose limbs equal the reply, or none. -/
 def TwinSpec (s : MachineState) (v : BitVec 256) (n : ℕ) : Option ℕ → Prop
@@ -395,9 +459,12 @@ structure Stored (s t : MachineState) (v : BitVec 256) (n m : ℕ) (tw : Option 
     (∀ i, tw = some i → z ≠ HT3.Matched.old s i + 24) → t.getMem z = s.getMem z
   tree : t.getMem 0x2008 = s.getMem 0x2008
 
+theorem Stored.toInsertExit {v : BitVec 256} {n m : ℕ} {tw : Option ℕ}
+    (st : Stored s t v n m tw) : InsertExit s t n tw :=
+  ⟨st.regs,st.veto,st.startEq,st.endEq,st.twinLt,st.twin,st.keepAway,st.tree⟩
+
 theorem MatchAt.old (a : MatchAt l I H s li ri) (i : ℕ) :
-    HT3.Matched.old s i = recAddr l H.active i := by
-  rw [HT3.Matched.old,a.here.start]; rfl
+    HT3.Matched.old s i = recAddr l H.active i := a.toInsertCtx.old i
 
 theorem MatchAt.equal_iff (a : MatchAt l I H s li ri) {v : BitVec 256} {i : ℕ}
     (hi : i < H.top.recs.length) :
@@ -409,28 +476,8 @@ theorem MatchAt.equal_iff (a : MatchAt l I H s li ri) {v : BitVec 256} {i : ℕ}
 
 theorem MatchAt.twin_eq (a : MatchAt l I H s li ri) {v : BitVec 256} {tw : Option ℕ}
     (first : TwinSpec s v H.top.recs.length tw) :
-    tw = firstTwin H.top.recs (v.extractLsb' 0 64) (TopHash.high v) := by
-  cases tw with
-  | none =>
-    symm
-    rw [firstTwin,List.findIdx?_eq_none_iff]
-    intro r mem
-    obtain ⟨i,hi,e⟩ := List.getElem_of_mem mem
-    have := first i hi
-    rw [a.equal_iff hi,e] at this
-    simpa [Bool.and_eq_true,beq_iff_eq] using this
-  | some i =>
-    obtain ⟨hi,before,hit⟩ := first
-    symm
-    rw [firstTwin,List.findIdx?_eq_some_iff_getElem]
-    refine ⟨hi,?_,?_⟩
-    · have := (a.equal_iff hi).1 hit
-      simp [this.1,this.2]
-    · intro j hj
-      have := before j hj
-      rw [a.equal_iff (by omega)] at this
-      simpa [Bool.and_eq_true,beq_iff_eq] using this
-
+    tw = firstTwin H.top.recs (v.extractLsb' 0 64) (TopHash.high v) :=
+  firstTwin_eq (fun hi => a.equal_iff hi) (by cases tw <;> exact first)
 
 /-- List regions are laid out in frame order. -/
 theorem lists_before {i k : ℕ} (lt : i < k) (hk : k ≤ count l) :
@@ -444,15 +491,15 @@ theorem lists_before {i k : ℕ} (lt : i < k) (hk : k ≤ count l) :
     · subst h; omega
 
 /-- The input triples lie below the frames. -/
-theorem source_lt {f k : ℕ} (hf : f < Alias29.U2752.LogHeap.Logical.leaves l) (hk : k < 9) : (source f k).toNat < 0x92000 := by
-  have : Alias29.U2752.LogHeap.Logical.leaves l ≤ 992 := by
-    cases l <;> simp [Alias29.U2752.LogHeap.Logical.leaves,choose]
+theorem source_lt {f k : ℕ} (hf : f < leaves l) (hk : k < 9) : (source f k).toNat < 0x92000 := by
+  have : leaves l ≤ 992 := by
+    cases l <;> simp [leaves,choose]
   rw [source,w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   omega
 
-theorem source_ge {f k : ℕ} (hf : f < Alias29.U2752.LogHeap.Logical.leaves l) (hk : k < 9) : 0x80000 ≤ (source f k).toNat := by
-  have : Alias29.U2752.LogHeap.Logical.leaves l ≤ 992 := by
-    cases l <;> simp [Alias29.U2752.LogHeap.Logical.leaves,choose]
+theorem source_ge {f k : ℕ} (hf : f < leaves l) (hk : k < 9) : 0x80000 ≤ (source f k).toNat := by
+  have : leaves l ≤ 992 := by
+    cases l <;> simp [leaves,choose]
   rw [source,w,BitVec.toNat_ofNat,Nat.mod_eq_of_lt (by omega)]
   omega
 
@@ -478,9 +525,6 @@ theorem Traverse.SearchKeep.row (hj : j < count l)
   rw [show (24 : Word).toNat = 24 from rfl] at off
   exact ⟨HeadFrame.row hj keep,Traverse.searchMemory_one (by omega) (by omega) keep⟩
 
-#print axioms Traverse.SearchKeep.row
-#print axioms HeadFrame.row
-
 theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l j) (ho : off.toNat < 32) :
     (recAddr l j k + off).toNat = (lists l j).toNat + 32 * k + off.toNat := by
   have := lists_fit hj
@@ -489,7 +533,6 @@ theorem rec_off {j k : ℕ} {off : Word} (hj : j < count l) (hk : k < capacity l
 
 theorem lists_ge_frames (hj : j ≤ count l) : 0xb1000 ≤ (lists l j).toNat := by
   have := lists_low (l := l) hj; omega
-
 
 section Transfer
 variable {v : BitVec 256} {n m : ℕ} {tw : Option ℕ}
@@ -502,15 +545,42 @@ theorem ze_inj {x y : BitVec 32} (h : x.zeroExtend 64 = y.zeroExtend 64) : x = y
   simp only [BitVec.zeroExtend,BitVec.toNat_setWidth] at e
   omega
 
-theorem Stored.x4 (st : Stored s t v n m tw) : t.getReg .x4 = s.getReg .x4 :=
-  st.regs .x4 (by decide)
+theorem InsertExit.x4 {n : ℕ} {tw : Option ℕ} (st : InsertExit s t n tw) :
+    t.getReg .x4 = s.getReg .x4 := st.regs .x4 (by decide)
 
-theorem Stored.twin_lt (st : Stored s t v n m tw) {i : ℕ} (e : tw = some i) : i < n := by
-  exact st.twinLt i e
+theorem InsertExit.twin_lt {n : ℕ} {tw : Option ℕ} (st : InsertExit s t n tw) {i : ℕ}
+    (e : tw = some i) : i < n := st.twinLt i e
+
+theorem Stored.x4 (st : Stored s t v n m tw) : t.getReg .x4 = s.getReg .x4 :=
+  st.toInsertExit.x4
+
+theorem Stored.twin_lt (st : Stored s t v n m tw) {i : ℕ} (e : tw = some i) : i < n :=
+  st.toInsertExit.twin_lt e
+
+theorem InsertCtx.slotN (c : InsertCtx l I H s) :
+    (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length := by
+  rw [c.here.slot c.two,rec_toNat c.here.active.2 (by have := c.room; omega)]
 
 theorem MatchAt.slotN (a : MatchAt l I H s li ri) :
-    (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length := by
-  rw [a.here.slot a.two,rec_toNat a.here.active.2 (by have := a.room; omega)]
+    (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length :=
+  a.toInsertCtx.slotN
+
+theorem InsertCtx.keepAway (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat)
+    (nx : z.toNat ≠ (addr H.active).toNat)
+    (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
+      (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
+    (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
+    t.getMem z = s.getMem z := by
+  have room := c.room
+  refine st.keepAway z lo (by rw [c.here.frame]; exact fun e => nx (congrArg BitVec.toNat e))
+    (by rw [c.slotN,← hn]; exact out) (fun i e => ?_)
+  have := st.twin_lt e
+  rw [c.old]
+  intro q
+  apply nt i e
+  rw [q,rec_off c.here.active.2 (by omega) (by decide)]
+  rfl
 
 /-- The basic keep rule, in terms of the logical layout. -/
 theorem MatchAt.keepAway (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
@@ -519,18 +589,17 @@ theorem MatchAt.keepAway (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
-    t.getMem z = s.getMem z := by
-  have room := a.room
-  refine st.keepAway z lo (by rw [a.here.frame]; exact fun e => nx (congrArg BitVec.toNat e))
-    (by rw [a.slotN,← hn]; exact out) (fun i e => ?_)
-  have := st.twin_lt e
-  rw [a.old]
-  intro q
-  apply nt i e
-  rw [q,rec_off a.here.active.2 (by omega) (by decide)]
-  rfl
+    t.getMem z = s.getMem z :=
+  a.toInsertCtx.keepAway st.toInsertExit hn z lo nx out nt
 
-#print axioms MatchAt.keepAway
+theorem InsertCtx.keepAt (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
+    (nx : z.toNat ≠ (addr H.active).toNat)
+    (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
+      (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
+    (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
+    t.getMem z = s.getMem z :=
+  c.keepAway st hn z (.inr lo) nx out nt
 
 theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
@@ -538,87 +607,110 @@ theorem MatchAt.keepAt (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
-    t.getMem z = s.getMem z := by
-  exact a.keepAway st hn z (.inr lo) nx out nt
+    t.getMem z = s.getMem z :=
+  a.toInsertCtx.keepAt st.toInsertExit hn z lo nx out nt
 
-#print axioms MatchAt.keepAt
-
-theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
-    (st : Stored s t v H.top.recs.length m tw) : Traverse.SearchMemory s t := by
+theorem InsertCtx.searchMemory (c : InsertCtx l I H s)
+    (st : InsertExit s t H.top.recs.length tw) : Traverse.SearchMemory s t := by
   intro z hz
-  have ha := a.here.active.2
+  have ha := c.here.active.2
   have base := lists_low ha.le
   have ct := LowerFrames.count_le l
-  have room := a.room
+  have room := c.room
   have bank := Traverse.list_bank (l := l) (j := H.active + 1) ha
   rw [list_step ha] at bank
-  refine a.keepAway st rfl z (by omega) (by rw [addr_lt ha]; omega) (by omega) ?_
+  refine c.keepAway st rfl z (by omega) (by rw [addr_lt ha]; omega) (by omega) ?_
   intro i e
   have := st.twinLt i e
   omega
 
-#print axioms MatchAt.searchMemory
+theorem MatchAt.searchMemory (a : MatchAt l I H s li ri)
+    (st : Stored s t v H.top.recs.length m tw) : Traverse.SearchMemory s t :=
+  a.toInsertCtx.searchMemory st.toInsertExit
 
-theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
-    (st : Stored s t v H.top.recs.length m tw) : HeadFrame s t := by
+theorem InsertCtx.headFrame (c : InsertCtx l I H s)
+    (st : InsertExit s t H.top.recs.length tw) : HeadFrame s t := by
   intro q lo hi _
-  have ha := a.here.active.2
+  have ha := c.here.active.2
   have base := lists_low ha.le
   have := LowerFrames.count_le l
-  exact a.keepAt st rfl q (by omega) (by rw [addr_lt ha]; omega)
+  exact c.keepAt st rfl q (by omega) (by rw [addr_lt ha]; omega)
     (.inl (by omega)) (fun i _ => by omega)
 
-#print axioms MatchAt.headFrame
+theorem MatchAt.headFrame (a : MatchAt l I H s li ri)
+    (st : Stored s t v H.top.recs.length m tw) : HeadFrame s t :=
+  a.toInsertCtx.headFrame st.toInsertExit
 
-theorem MatchAt.frame_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem InsertCtx.frame_keep (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
     (ne : j ≠ H.active ∨ off.toNat ≠ 0) :
     t.getMem (addr j + off) = s.getMem (addr j + off) := by
   have e := frame_off (l := l) hj ho
-  have x := addr_lt (l := l) a.here.active.2
-  have low := lists_ge_frames (l := l) (j := H.active) (by have := a.here.active.2; omega)
+  have x := addr_lt (l := l) c.here.active.2
+  have low := lists_ge_frames (l := l) (j := H.active) (by have := c.here.active.2; omega)
   have cl := LowerFrames.count_le l
   have ne' : j ≠ H.active ∨ off.toNat ≠ 0 := ne
-  refine a.keepAt st hn _ (by omega) (by rw [e,x]; rcases ne' with h|h <;> omega)
+  refine c.keepAt st hn _ (by omega) (by rw [e,x]; rcases ne' with h|h <;> omega)
     (.inl (by omega)) (fun i _ => by omega)
+
+theorem MatchAt.frame_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
+    (ne : j ≠ H.active ∨ off.toNat ≠ 0) :
+    t.getMem (addr j + off) = s.getMem (addr j + off) :=
+  a.toInsertCtx.frame_keep st.toInsertExit hn hj ho ne
 
 theorem frameDwords_spec {off : Word} (m : off ∈ frameDwords) : off.toNat < 64 ∧ off.toNat ≠ 0 := by
   simp only [frameDwords,List.mem_cons,List.not_mem_nil,or_false] at m
   rcases m with rfl|rfl|rfl|rfl|rfl|rfl|rfl <;> decide
 
-theorem MatchAt.first_word (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem InsertCtx.first_word (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) :
     extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 := by
   by_cases e : j = H.active
   · subst e
     have := st.startEq
-    rw [TopHash.start,TopHash.start,st.x4,a.here.frame] at this
+    rw [TopHash.start,TopHash.start,st.x4,c.here.frame] at this
     exact ze_inj this
   · have z : addr j + (0 : Word) = addr j := by simp
-    have := a.frame_keep st hn hj (off := 0) (by decide) (.inl e)
+    have := c.frame_keep st hn hj (off := 0) (by decide) (.inl e)
     rw [z] at this
     rw [this]
 
+theorem MatchAt.first_word (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) :
+    extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 :=
+  a.toInsertCtx.first_word st.toInsertExit hn hj
+
+theorem InsertCtx.static (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (lo : 1 ≤ j) (hj : j < count l) : Static l j t :=
+  (c.here.real.static j lo hj).transfer (addr_span hj).1
+    (fun off m => c.frame_keep st hn hj (frameDwords_spec m).1 (.inr (frameDwords_spec m).2))
+    (c.first_word st hn hj)
+
 theorem MatchAt.static (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j : ℕ} (lo : 1 ≤ j) (hj : j < count l) : Static l j t :=
-  (a.here.real.static j lo hj).transfer (addr_span hj).1
-    (fun off m => a.frame_keep st hn hj (frameDwords_spec m).1 (.inr (frameDwords_spec m).2))
-    (a.first_word st hn hj)
+  a.toInsertCtx.static st.toInsertExit hn lo hj
+
+theorem InsertCtx.word24 (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (off : Word)
+    (e : alignToDword off = 24) :
+    t.getWord32 (addr j + off) = s.getWord32 (addr j + off) :=
+  w32_keep (addr_span hj).1 off (by rw [e]; exact c.frame_keep st hn hj (by decide) (.inr (by decide)))
 
 theorem MatchAt.word24 (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (off : Word)
     (e : alignToDword off = 24) :
     t.getWord32 (addr j + off) = s.getWord32 (addr j + off) :=
-  w32_keep (addr_span hj).1 off (by rw [e]; exact a.frame_keep st hn hj (by decide) (.inr (by decide)))
+  a.toInsertCtx.word24 st.toInsertExit hn hj off e
 
-theorem MatchAt.finish_active (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem InsertCtx.finish_active (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) :
     t.getWord32 (addr H.active + 4) = (recAddr l H.active (n+1)).truncate 32 := by
-  have hj := a.here.active.2
-  have room := a.room
+  have hj := c.here.active.2
+  have room := c.room
   have fit := lists_fit hj
   have e := st.endEq
-  rw [a.slotN,TopHash.slot,st.x4,a.here.frame] at e
+  rw [c.slotN,TopHash.slot,st.x4,c.here.frame] at e
   rw [w32_hi (addr_span hj).1]
   apply BitVec.eq_of_toNat_eq
   simp only [BitVec.zeroExtend,BitVec.toNat_setWidth] at e
@@ -626,27 +718,42 @@ theorem MatchAt.finish_active (a : MatchAt l I H s li ri) (st : Stored s t v n m
   have := (extractWord32 (t.getMem (addr H.active)) 1).isLt
   omega
 
-theorem MatchAt.finish_other (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem MatchAt.finish_active (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) :
+    t.getWord32 (addr H.active + 4) = (recAddr l H.active (n+1)).truncate 32 :=
+  a.toInsertCtx.finish_active st.toInsertExit hn
+
+theorem InsertCtx.finish_other (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (ne : j ≠ H.active) :
     t.getWord32 (addr j + 4) = s.getWord32 (addr j + 4) := by
   have z : addr j + (0 : Word) = addr j := by simp
   rw [w32_hi (addr_span hj).1,w32_hi (addr_span hj).1]
-  have := a.frame_keep st hn hj (off := 0) (by decide) (.inl ne)
+  have := c.frame_keep st hn hj (off := 0) (by decide) (.inl ne)
   rw [z] at this
   rw [this]
 
-theorem MatchAt.source_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
-    (hn : n = H.top.recs.length) {f k : ℕ} (hf : f < Alias29.U2752.LogHeap.Logical.leaves l)
+theorem MatchAt.finish_other (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (ne : j ≠ H.active) :
+    t.getWord32 (addr j + 4) = s.getWord32 (addr j + 4) :=
+  a.toInsertCtx.finish_other st.toInsertExit hn hj ne
+
+theorem InsertCtx.source_keep (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) {f k : ℕ} (hf : f < leaves l)
     (hk : k < 9) : t.getMem (source f k) = s.getMem (source f k) := by
   have lt := source_lt hf hk
   have ge := source_ge hf hk
-  have x := addr_lt (l := l) a.here.active.2
-  have low := lists_ge_frames (l := l) (j := H.active) (by have := a.here.active.2; omega)
-  refine a.keepAt st hn _ (by omega) (by rw [x]; omega) (.inl (by omega)) (fun i _ => by omega)
+  have x := addr_lt (l := l) c.here.active.2
+  have low := lists_ge_frames (l := l) (j := H.active) (by have := c.here.active.2; omega)
+  refine c.keepAt st hn _ (by omega) (by rw [x]; omega) (.inl (by omega)) (fun i _ => by omega)
 
-theorem MatchAt.regs (a : MatchAt l I H s li ri) (st : Stored s t v n m tw) :
-    Regs (H.matched l li ri v tw) t := by
-  have r := a.here.real.regs
+theorem MatchAt.source_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {f k : ℕ} (hf : f < leaves l)
+    (hk : k < 9) : t.getMem (source f k) = s.getMem (source f k) :=
+  a.toInsertCtx.source_keep st.toInsertExit hn hf hk
+
+theorem InsertCtx.regs (c : InsertCtx l I H s) (st : InsertExit s t n tw) (rec0 : Rec) :
+    Regs (H.inserted tw rec0) t := by
+  have r := c.here.real.regs
   have k (x : Reg) (h : x ∉ .x1 :: HT3.Matched.changed) : t.getReg x = s.getReg x := st.regs x h
   refine ⟨(k _ (by decide)).trans r.state,(k _ (by decide)).trans r.control,
     (k _ (by decide)).trans r.mode,(k _ (by decide)).trans r.root,
@@ -654,8 +761,11 @@ theorem MatchAt.regs (a : MatchAt l I H s li ri) (st : Stored s t v n m tw) :
     (k _ (by decide)).trans r.size,(k _ (by decide)).trans r.output,?_,
     (k _ (by decide)).trans r.radix⟩
   rw [st.veto]
-  cases tw <;> simp [Heap.matched,r.veto]
+  cases tw <;> simp [Heap.inserted,r.veto]
 
+theorem MatchAt.regs (a : MatchAt l I H s li ri) (st : Stored s t v n m tw) :
+    Regs (H.matched l li ri v tw) t :=
+  a.toInsertCtx.regs st.toInsertExit _
 
 end Transfer
 
@@ -710,22 +820,22 @@ theorem tagged_mem {F : Frame} {j b : ℕ} {p : Word} (m : p ∈ tagged l F j b)
 section Transfer
 variable {v : BitVec 256} {n m : ℕ} {tw : Option ℕ}
 
-theorem MatchAt.rec_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem InsertCtx.rec_keep (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j) (off : Word) (ho : off.toNat < 32)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → (k ≠ i ∨ off.toNat ≠ 24))) :
     t.getMem (recAddr l j k + off) = s.getMem (recAddr l j k + off) := by
   have e := rec_off (l := l) hj hk ho
-  have hA := a.here.active.2
+  have hA := c.here.active.2
   have x := addr_lt (l := l) hA
   have cl := LowerFrames.count_le l
-  have room := a.room
+  have room := c.room
   have lowj := lists_ge_frames (l := l) (j := j) (by omega)
   have lowA := lists_ge_frames (l := l) (j := H.active) (by omega)
   have fitj := lists_fit hj
   have fitA := lists_fit hA
   have tl : ∀ i, tw = some i → i < n := fun i q => st.twin_lt q
-  refine a.keepAt st hn _ (by omega) (by rw [e,x]; omega) ?_ ?_
+  refine c.keepAt st hn _ (by omega) (by rw [e,x]; omega) ?_ ?_
   · rcases ne with ne|⟨ja,kn,_⟩
     · rcases Nat.lt_or_gt_of_ne ne with lt|gt
       · have := lists_before (l := l) lt (by omega); exact .inl (by omega)
@@ -739,30 +849,34 @@ theorem MatchAt.rec_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
       · have := lists_before (l := l) gt (by omega); omega
     · subst ja; rcases f i q with h|h <;> omega
 
-/-- A bucket chain of a root child survives the match. At the active frame itself this needs
-no twin, which holds at depth one. -/
-theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem MatchAt.rec_keep (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
+    (hk : k < capacity l j) (off : Word) (ho : off.toNat < 32)
+    (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → (k ≠ i ∨ off.toNat ≠ 24))) :
+    t.getMem (recAddr l j k + off) = s.getMem (recAddr l j k + off) :=
+  a.toInsertCtx.rec_keep st.toInsertExit hn lo2 hj hk off ho ne
+
+theorem InsertCtx.chains (ctx : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j = 2 ∨ j = 3) (ne : j ≠ H.active ∨ tw = none)
     {b : ℕ} (hb : b < 128) {d : Word}
     (c : LogHeads.Append.Chain s (cell l j b) (tagged l (H.frame j) j b) d) :
     LogHeads.Append.Chain t (cell l j b) (tagged l (H.frame j) j b) d := by
-  have hA := a.here.active.2
+  have hA := ctx.here.active.2
   have cl := LowerFrames.count_le l
-  have deep := a.deep
+  have deep := ctx.two
   have c4 : 4 ≤ count l := count_ge l
   have hjc : j < count l := by omega
   have cap := cap23 l hj
-  have room := a.here.real.room j (by omega) hjc
+  have room := ctx.here.real.room j (by omega) hjc
   have fitj := lists_fit hjc
   have step := list_step (l := l) (j := j) (by omega)
   have low2 := lists_ge_frames (l := l) (j := j) (by omega)
   have alj := lists_align (l := l) (j := j) (by omega)
   have x := addr_lt (l := l) hA
   have tl : ∀ i, tw = some i → i < n := fun i q => st.twin_lt q
-  have arm := a.room
+  have arm := ctx.room
   have fitA := lists_fit hA
   have lowA := lists_ge_frames (l := l) (j := H.active) (by omega)
-  -- the cells of frame j, kept apart from the new slot
   let G : Word → Prop := fun q => (lists l j).toNat ≤ q.toNat ∧
     q.toNat < (lists l j).toNat + 72 * capacity l j ∧
     (j ≠ H.active ∨ (q.toNat < (lists l j).toNat + 32 * n ∨
@@ -797,29 +911,43 @@ theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     · have tn : tw = none := by rcases ne with h|h; exact absurd e h; exact h
       subst e
       rcases sep with h|h; exact absurd rfl h
-      refine a.keepAt st hn _ (by omega) nx ?_ (fun i e => by rw [tn] at e; cases e)
+      refine ctx.keepAt st hn _ (by omega) nx ?_ (fun i e => by rw [tn] at e; cases e)
       rcases h with h|h
       · exact .inl (by omega)
       · exact .inr (by omega)
     · rcases Nat.lt_or_gt_of_ne e with lt|gt
       · have := lists_before (l := l) lt (by omega)
-        refine a.keepAt st hn _ (by omega) nx (.inl (by omega)) (fun i e => by have := tl i e; omega)
+        refine ctx.keepAt st hn _ (by omega) nx (.inl (by omega)) (fun i e => by have := tl i e; omega)
       · have := lists_before (l := l) gt (by omega)
         have stepA := list_step (l := l) (j := H.active) (by omega)
-        refine a.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
+        refine ctx.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
 
+/-- A bucket chain of a root child survives the match. At the active frame itself this needs
+no twin, which holds at depth one. -/
+theorem MatchAt.chains (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j : ℕ} (hj : j = 2 ∨ j = 3) (ne : j ≠ H.active ∨ tw = none)
+    {b : ℕ} (hb : b < 128) {d : Word}
+    (c : LogHeads.Append.Chain s (cell l j b) (tagged l (H.frame j) j b) d) :
+    LogHeads.Append.Chain t (cell l j b) (tagged l (H.frame j) j b) d :=
+  a.toInsertCtx.chains st.toInsertExit hn hj ne hb c
 
-theorem MatchAt.rec_keep0 (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem InsertCtx.rec_keep0 (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i ∨ (0 : ℕ) ≠ 24)) :
     t.getMem (recAddr l j k) = s.getMem (recAddr l j k) := by
   have z : recAddr l j k + (0 : Word) = recAddr l j k := by simp
-  have := a.rec_keep st hn lo2 hj hk 0 (by decide) ne
+  have := c.rec_keep st hn lo2 hj hk 0 (by decide) ne
   rwa [z] at this
 
-/-- An old record of any frame other than a twin of the active frame. -/
-theorem MatchAt.rec_plain (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+theorem MatchAt.rec_keep0 (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
+    (hk : k < capacity l j)
+    (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i ∨ (0 : ℕ) ≠ 24)) :
+    t.getMem (recAddr l j k) = s.getMem (recAddr l j k) :=
+  a.toInsertCtx.rec_keep0 st.toInsertExit hn lo2 hj hk ne
+
+theorem InsertCtx.rec_plain (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j) {x : Rec} (r : RecAt s (recAddr l j k) x)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i)) :
@@ -828,26 +956,39 @@ theorem MatchAt.rec_plain (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     rcases ne with h|⟨h1,h2,h3⟩
     · exact .inl h
     · exact .inr ⟨h1,h2,fun i e => .inl (h3 i e)⟩
-  exact r.transfer (rec_span hj hk).1 (a.rec_keep0 st hn lo2 hj hk (ne' 0))
-    (a.rec_keep st hn lo2 hj hk 8 (by decide) (ne' 8))
-    (a.rec_keep st hn lo2 hj hk 16 (by decide) (ne' 16))
-    (a.rec_keep st hn lo2 hj hk 24 (by decide) (ne' 24))
+  exact r.transfer (rec_span hj hk).1 (c.rec_keep0 st hn lo2 hj hk (ne' 0))
+    (c.rec_keep st hn lo2 hj hk 8 (by decide) (ne' 8))
+    (c.rec_keep st hn lo2 hj hk 16 (by decide) (ne' 16))
+    (c.rec_keep st hn lo2 hj hk 24 (by decide) (ne' 24))
 
-theorem MatchAt.rec_twin (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+/-- An old record of any frame other than a twin of the active frame. -/
+theorem MatchAt.rec_plain (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
+    (hk : k < capacity l j) {x : Rec} (r : RecAt s (recAddr l j k) x)
+    (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i)) :
+    RecAt t (recAddr l j k) x :=
+  a.toInsertCtx.rec_plain st.toInsertExit hn lo2 hj hk r ne
+
+theorem InsertCtx.rec_twin (c : InsertCtx l I H s) (st : InsertExit s t n tw)
     (hn : n = H.top.recs.length) {i : ℕ} (e : tw = some i) {x : Rec}
     (r : RecAt s (recAddr l H.active i) x) : RecAt t (recAddr l H.active i) x.flagged := by
-  have hA := a.here.active.2
+  have hA := c.here.active.2
   have il := st.twin_lt e
-  have room := a.room
+  have room := c.room
   have hk : i < capacity l H.active := by omega
   have ne' (off : ℕ) (h : off ≠ 24) :
       H.active ≠ H.active ∨ (H.active = H.active ∧ i < n ∧ ∀ i', tw = some i' → i ≠ i' ∨ off ≠ 24) :=
     .inr ⟨rfl,il,fun _ _ => .inr h⟩
   have tw24 := st.twin i e
-  rw [a.old] at tw24
-  exact r.flag (rec_span hA hk).1 (a.rec_keep0 st hn a.two hA hk (ne' 0 (by decide)))
-    (a.rec_keep st hn a.two hA hk 8 (by decide) (ne' 8 (by decide)))
-    (a.rec_keep st hn a.two hA hk 16 (by decide) (ne' 16 (by decide))) tw24
+  rw [c.old] at tw24
+  exact r.flag (rec_span hA hk).1 (c.rec_keep0 st hn c.two hA hk (ne' 0 (by decide)))
+    (c.rec_keep st hn c.two hA hk 8 (by decide) (ne' 8 (by decide)))
+    (c.rec_keep st hn c.two hA hk 16 (by decide) (ne' 16 (by decide))) tw24
+
+theorem MatchAt.rec_twin (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) {i : ℕ} (e : tw = some i) {x : Rec}
+    (r : RecAt s (recAddr l H.active i) x) : RecAt t (recAddr l H.active i) x.flagged :=
+  a.toInsertCtx.rec_twin st.toInsertExit hn e r
 
 /-- The new record. -/
 theorem MatchAt.new_rec (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
@@ -881,99 +1022,101 @@ theorem MatchAt.new_rec (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
     rw [S] at nf
     exact nf
 
-theorem matchedFrame_length (l : Layer) (H : Heap) (li ri : ℕ) (v : BitVec 256) (tw : Option ℕ) :
-    (matchedFrame l H li ri v tw).recs.length = H.top.recs.length + 1 := by
-  cases tw <;> simp [matchedFrame]
+theorem insertFrame_length (H : Heap) (tw : Option ℕ) (r : Rec) :
+    (insertFrame H tw r).recs.length = H.top.recs.length + 1 := by
+  cases tw <;> simp [insertFrame]
 
-/-- The new heap is realized after the match. -/
-theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
-    (hn : n = H.top.recs.length) (hm : m = LogHeap.modulus l (H.active / 2)) (d4 : 4 ≤ H.active) :
-    Realizes l I (H.matched l li ri v tw) t := by
-  have hA := a.here.active.2
-  have room := a.room
-  have upd (j : ℕ) : (H.matched l li ri v tw).frame j =
-      if j = H.active then matchedFrame l H li ri v tw else H.frame j := by
-    simp only [Heap.matched,Function.update_apply]
-  refine ⟨fun j lo hj => a.static st hn lo hj,?_,?_,?_,?_,?_,?_,?_,?_,?_,a.regs st⟩
+theorem matchedFrame_length (l : Layer) (H : Heap) (li ri : ℕ) (v : BitVec 256) (tw : Option ℕ) :
+    (matchedFrame l H li ri v tw).recs.length = H.top.recs.length + 1 :=
+  insertFrame_length H tw _
+
+theorem InsertCtx.transfer (c : InsertCtx l I H s) (st : InsertExit s t n tw)
+    (hn : n = H.top.recs.length) (d4 : 4 ≤ H.active) {rec0 : Rec}
+    (nr : RecAt t (recAddr l H.active H.top.recs.length) rec0) :
+    Realizes l I (H.inserted tw rec0) t := by
+  have room := c.room
+  have upd (j : ℕ) : (H.inserted tw rec0).frame j =
+      if j = H.active then insertFrame H tw rec0 else H.frame j := by
+    simp only [Heap.inserted,Function.update_apply]
+  refine ⟨fun j lo hj => c.static st hn lo hj,?_,?_,?_,?_,?_,?_,?_,?_,?_,c.regs st rec0⟩
   · intro j lo hj
     rw [upd]
     split_ifs with e
     · subst e
-      rw [matchedFrame_length,← hn]
-      exact a.finish_active st hn
-    · exact (a.finish_other st hn hj e).trans (a.here.real.finish j lo hj)
+      rw [insertFrame_length,← hn]
+      exact c.finish_active st hn
+    · exact (c.finish_other st hn hj e).trans (c.here.real.finish j lo hj)
   · intro j lo hj
-    rw [upd,a.word24 st hn hj 24 (by decide),a.here.real.step j lo hj]
-    split_ifs with e
-    · subst e; rfl
-    · rfl
+    rw [upd,c.word24 st hn hj 24 (by decide),c.here.real.step j lo hj]
+    split_ifs with e <;> rfl
   · intro j lo hj
-    rw [upd,a.word24 st hn hj 28 (by decide),a.here.real.cur j lo hj]
-    split_ifs with e
-    · subst e; rfl
-    · rfl
+    rw [upd,c.word24 st hn hj 28 (by decide),c.here.real.cur j lo hj]
+    split_ifs with e <;> rfl
   · intro j lo hj
     rw [upd]
     split_ifs with e
-    · subst e; rw [matchedFrame_length]; omega
-    · exact a.here.real.room j lo hj
-  · rw [upd,if_neg (by omega)]; exact a.here.real.root
+    · subst e; rw [insertFrame_length]; omega
+    · exact c.here.real.room j lo hj
+  · rw [upd,if_neg (by omega)]; exact c.here.real.root
   · intro j lo hj k hk
     rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk]
     rw [upd] at hk ⊢
     by_cases e : j = H.active
     · subst e
       rw [if_pos rfl] at hk ⊢
-      rw [matchedFrame_length] at hk
+      rw [insertFrame_length] at hk
       rcases Nat.lt_succ_iff_lt_or_eq.1 hk with lt|eq
-      · have r := a.here.real.recs H.active lo hj k lt
+      · have r := c.here.real.recs H.active lo hj k lt
         have cap : k < capacity l H.active := by omega
         have g : (H.frame H.active).recs.get ⟨k,lt⟩ = H.top.recs[k] := rfl
         rw [g] at r
         cases tw with
         | none =>
-          have : (matchedFrame l H li ri v none).recs.getD k ⟨0,0,0,0,0,0⟩ = H.top.recs[k] := by
-            simp only [matchedFrame]
+          have : (insertFrame H none rec0).recs.getD k ⟨0,0,0,0,0,0⟩ = H.top.recs[k] := by
+            simp only [insertFrame]
             rw [List.getD_eq_getElem _ _ (by simp; omega),List.getElem_append_left lt]
           rw [this]
-          exact a.rec_plain st hn lo hj cap r (.inr ⟨rfl,by omega,fun _ e => by cases e⟩)
+          exact c.rec_plain st hn lo hj cap r (.inr ⟨rfl,by omega,fun _ e => by cases e⟩)
         | some i =>
           have len : (H.top.recs.set i (H.top.recs.getD i ⟨0,0,0,0,0,0⟩).flagged).length =
               H.top.recs.length := List.length_set ..
-          have : (matchedFrame l H li ri v (some i)).recs.getD k ⟨0,0,0,0,0,0⟩ =
+          have : (insertFrame H (some i) rec0).recs.getD k ⟨0,0,0,0,0,0⟩ =
               if i = k then (H.top.recs.getD i ⟨0,0,0,0,0,0⟩).flagged else H.top.recs[k] := by
-            simp only [matchedFrame]
+            simp only [insertFrame]
             rw [List.getD_eq_getElem _ _ (by simp; omega),List.getElem_append_left (by rw [len]; exact lt),
               List.getElem_set]
           rw [this]
           split_ifs with ki
           · subst ki
             rw [List.getD_eq_getElem _ _ lt]
-            exact a.rec_twin st hn rfl r
-          · exact a.rec_plain st hn lo hj cap r
+            exact c.rec_twin st hn rfl r
+          · exact c.rec_plain st hn lo hj cap r
               (.inr ⟨rfl,by omega,fun i' e => by cases e; exact fun h => ki h.symm⟩)
-      · have : (matchedFrame l H li ri v tw).recs.getD k ⟨0,0,0,0,0,0⟩ =
-            pairRec l H li ri v (LogHeap.modulus l (H.active / 2)) (if tw.isSome then 1 else 0) := by
+      · have : (insertFrame H tw rec0).recs.getD k ⟨0,0,0,0,0,0⟩ = rec0 := by
           subst eq
-          cases tw <;> simp [matchedFrame]
-        rw [this,← hm]
-        have := a.new_rec st hn hm
-        rw [hn,← eq] at this
-        exact this
+          cases tw <;> simp [insertFrame]
+        rw [this,eq]
+        exact nr
     · rw [if_neg e] at hk ⊢
-      have room' := a.here.real.room j lo hj
-      have r := a.here.real.recs j lo hj k hk
+      have room' := c.here.real.room j lo hj
+      have r := c.here.real.recs j lo hj k hk
       rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk] at r
-      exact a.rec_plain st hn lo hj (by omega) r (.inl e)
+      exact c.rec_plain st hn lo hj (by omega) r (.inl e)
   · intro j hj b hb
     have ne : j ≠ H.active := by omega
     rw [upd,if_neg ne]
-    obtain ⟨d,c⟩ := a.here.real.chains j hj b hb
-    exact ⟨d,a.chains st hn hj (.inl ne) hb c⟩
+    obtain ⟨d,ch⟩ := c.here.real.chains j hj b hb
+    exact ⟨d,c.chains st hn hj (.inl ne) hb ch⟩
   · intro f hf k hk
-    exact (a.source_keep st hn hf hk).trans (a.here.real.triples f hf k hk)
-  · exact st.tree.trans a.here.real.tree
+    exact (c.source_keep st hn hf hk).trans (c.here.real.triples f hf k hk)
+  · exact st.tree.trans c.here.real.tree
 
+/-- The new heap is realized after the match. -/
+theorem MatchAt.transfer (a : MatchAt l I H s li ri) (st : Stored s t v n m tw)
+    (hn : n = H.top.recs.length) (hm : m = LogHeap.modulus l (H.active / 2)) (d4 : 4 ≤ H.active) :
+    Realizes l I (H.matched l li ri v tw) t :=
+  a.toInsertCtx.transfer st.toInsertExit hn d4
+    (by have h := a.new_rec st hn hm; rw [hn,hm] at h; exact h)
 
 /-- The state at the resume word 18 after a nonroot insertion at slot `n` of the active frame. -/
 structure AtResume (l : Layer) (I : Inputs) (H : Heap) (t : MachineState) (n : ℕ) : Prop where

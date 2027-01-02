@@ -33,10 +33,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span loc)
-open Uniform2752.JoinLabel (Fits divisor)
-set_option autoImplicit false
+open LowerFrames (w count addr seekPC)
+open TopSeek (loc)
+open Uniform2752.JoinLabel (divisor)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -276,10 +275,15 @@ theorem twin_of (r : SignerLog.Scan.PathWindow.Ready l n s) (d : Signer.Scan.Att
 
 end Exit
 
-theorem TipAt.old (a : TipAt l I H s) (i : ℕ) :
-    HT3.Matched.old s i = recAddr l H.active i := by
-  rw [HT3.Matched.old,a.here.start]; rfl
+theorem TipAt.toInsertCtx (a : TipAt l I H s) : InsertCtx l I H s :=
+  ⟨a.here,a.two,a.room⟩
 
+theorem TipExit.toInsertExit {v : BitVec 256} {n : ℕ} {lk lab : BitVec 32} {tw : Option ℕ}
+    (st : TipExit l s t v n lk lab tw) : InsertExit s t n tw :=
+  ⟨st.regs,st.veto,st.startEq,st.endEq,st.twinLt,st.twin,st.keep,st.tree⟩
+
+theorem TipAt.old (a : TipAt l I H s) (i : ℕ) :
+    HT3.Matched.old s i = recAddr l H.active i := a.toInsertCtx.old i
 
 theorem TipAt.equal_iff (a : TipAt l I H s) {v : BitVec 256} {i : ℕ}
     (hi : i < H.top.recs.length) :
@@ -291,66 +295,31 @@ theorem TipAt.equal_iff (a : TipAt l I H s) {v : BitVec 256} {i : ℕ}
 
 theorem TipAt.twin_eq (a : TipAt l I H s) {v : BitVec 256} {tw : Option ℕ}
     (first : SignerLog.Scan.PathWindow.TipStore.TipTwin l s v H.top.recs.length tw) :
-    tw = firstTwin H.top.recs (v.extractLsb' 0 64) (Signer.Scan.Attached.Route.LowerCall.Tip.high l v) := by
-  cases tw with
-  | none =>
-    symm
-    rw [firstTwin,List.findIdx?_eq_none_iff]
-    intro r mem
-    obtain ⟨i,hi,e⟩ := List.getElem_of_mem mem
-    have := first i hi
-    rw [a.equal_iff hi,e] at this
-    simpa [Bool.and_eq_true,beq_iff_eq] using this
-  | some i =>
-    obtain ⟨hi,before,hit⟩ := first
-    symm
-    rw [firstTwin,List.findIdx?_eq_some_iff_getElem]
-    refine ⟨hi,?_,?_⟩
-    · have := (a.equal_iff hi).1 hit
-      simp [this.1,this.2]
-    · intro j hj
-      have := before j hj
-      rw [a.equal_iff (by omega)] at this
-      simpa [Bool.and_eq_true,beq_iff_eq] using this
-
-
+    tw = firstTwin H.top.recs (v.extractLsb' 0 64) (Signer.Scan.Attached.Route.LowerCall.Tip.high l v) :=
+  firstTwin_eq (fun hi => a.equal_iff hi) (by cases tw <;> exact first)
 
 /-! ### Transfer -/
 section Transfer
 variable {v : BitVec 256} {n : ℕ} {lk lab : BitVec 32} {tw : Option ℕ}
 
-
 theorem TipExit.x4 (st : TipExit l s t v n lk lab tw) : t.getReg .x4 = s.getReg .x4 :=
-  st.regs .x4 (by decide)
+  st.toInsertExit.x4
 
-theorem TipExit.twin_lt (st : TipExit l s t v n lk lab tw) {i : ℕ} (e : tw = some i) : i < n := by
-  exact st.twinLt i e
+theorem TipExit.twin_lt (st : TipExit l s t v n lk lab tw) {i : ℕ} (e : tw = some i) : i < n :=
+  st.toInsertExit.twin_lt e
 
 theorem TipAt.slotN (a : TipAt l I H s) :
-    (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length := by
-  rw [a.here.slot a.two,rec_toNat a.here.active.2 (by have := a.room; omega)]
+    (TopHash.slot s).toNat = (lists l H.active).toNat + 32 * H.top.recs.length :=
+  a.toInsertCtx.slotN
 
-/-- The basic keep rule, in terms of the logical layout. -/
 theorem TipAt.keepAway (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) (z : Word) (lo : z.toNat < 0x2000 ∨ 0x2060 ≤ z.toNat)
     (nx : z.toNat ≠ (addr H.active).toNat)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
-    t.getMem z = s.getMem z := by
-  have room := a.room
-  refine st.keep z lo (by rw [a.here.frame]; exact fun e => nx (congrArg BitVec.toNat e))
-    (by rw [a.slotN,← hn]; exact out) (fun i e => ?_)
-  have := st.twin_lt e
-  rw [a.old]
-  intro q
-  apply nt i e
-  rw [q,rec_off a.here.active.2 (by omega) (by decide)]
-  rfl
-
-#print axioms TipAt.triple
-#print axioms TipAt.ready
-#print axioms TipAt.keepAway
+    t.getMem z = s.getMem z :=
+  a.toInsertCtx.keepAway st.toInsertExit hn z lo nx out nt
 
 theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) (z : Word) (lo : 0x2060 ≤ z.toNat)
@@ -358,251 +327,85 @@ theorem TipAt.keepAt (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (out : z.toNat < (lists l H.active).toNat + 32 * n ∨
       (lists l H.active).toNat + 32 * n + 32 ≤ z.toNat)
     (nt : ∀ i, tw = some i → z.toNat ≠ (lists l H.active).toNat + 32 * i + 24) :
-    t.getMem z = s.getMem z := by
-  exact a.keepAway st hn z (.inr lo) nx out nt
-
-#print axioms TipAt.keepAt
+    t.getMem z = s.getMem z :=
+  a.toInsertCtx.keepAt st.toInsertExit hn z lo nx out nt
 
 theorem TipAt.searchMemory (a : TipAt l I H s)
-    (st : TipExit l s t v H.top.recs.length lk lab tw) : Traverse.SearchMemory s t := by
-  intro z hz
-  have ha := a.here.active.2
-  have base := lists_low ha.le
-  have ct := LowerFrames.count_le l
-  have room := a.room
-  have bank := Traverse.list_bank (l := l) (j := H.active + 1) ha
-  rw [list_step ha] at bank
-  refine a.keepAway st rfl z (by omega) (by rw [addr_lt ha]; omega) (by omega) ?_
-  intro i e
-  have := st.twinLt i e
-  omega
-
-#print axioms TipAt.searchMemory
+    (st : TipExit l s t v H.top.recs.length lk lab tw) : Traverse.SearchMemory s t :=
+  a.toInsertCtx.searchMemory st.toInsertExit
 
 theorem TipAt.frame_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) {off : Word} (ho : off.toNat < 64)
     (ne : j ≠ H.active ∨ off.toNat ≠ 0) :
-    t.getMem (addr j + off) = s.getMem (addr j + off) := by
-  have e := frame_off (l := l) hj ho
-  have x := addr_lt (l := l) a.here.active.2
-  have low := lists_ge_frames (l := l) (j := H.active) (by have := a.here.active.2; omega)
-  have cl := LowerFrames.count_le l
-  have ne' : j ≠ H.active ∨ off.toNat ≠ 0 := ne
-  refine a.keepAt st hn _ (by omega) (by rw [e,x]; rcases ne' with h|h <;> omega)
-    (.inl (by omega)) (fun i _ => by omega)
-
+    t.getMem (addr j + off) = s.getMem (addr j + off) :=
+  a.toInsertCtx.frame_keep st.toInsertExit hn hj ho ne
 
 theorem TipAt.first_word (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) :
-    extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 := by
-  by_cases e : j = H.active
-  · subst e
-    have := st.startEq
-    rw [TopHash.start,TopHash.start,st.x4,a.here.frame] at this
-    exact ze_inj this
-  · have z : addr j + (0 : Word) = addr j := by simp
-    have := a.frame_keep st hn hj (off := 0) (by decide) (.inl e)
-    rw [z] at this
-    rw [this]
+    extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 :=
+  a.toInsertCtx.first_word st.toInsertExit hn hj
 
 theorem TipAt.static (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (lo : 1 ≤ j) (hj : j < count l) : Static l j t :=
-  (a.here.real.static j lo hj).transfer (addr_span hj).1
-    (fun off m => a.frame_keep st hn hj (frameDwords_spec m).1 (.inr (frameDwords_spec m).2))
-    (a.first_word st hn hj)
+  a.toInsertCtx.static st.toInsertExit hn lo hj
 
 theorem TipAt.word24 (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (off : Word)
     (e : alignToDword off = 24) :
     t.getWord32 (addr j + off) = s.getWord32 (addr j + off) :=
-  w32_keep (addr_span hj).1 off (by rw [e]; exact a.frame_keep st hn hj (by decide) (.inr (by decide)))
+  a.toInsertCtx.word24 st.toInsertExit hn hj off e
 
 theorem TipAt.finish_active (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) :
-    t.getWord32 (addr H.active + 4) = (recAddr l H.active (n+1)).truncate 32 := by
-  have hj := a.here.active.2
-  have room := a.room
-  have fit := lists_fit hj
-  have e := st.endEq
-  rw [a.slotN,TopHash.slot,st.x4,a.here.frame] at e
-  rw [w32_hi (addr_span hj).1]
-  apply BitVec.eq_of_toNat_eq
-  simp only [BitVec.zeroExtend,BitVec.toNat_setWidth] at e
-  rw [BitVec.truncate_eq_setWidth,BitVec.toNat_setWidth,rec_toNat hj (by omega)]
-  have := (extractWord32 (t.getMem (addr H.active)) 1).isLt
-  omega
+    t.getWord32 (addr H.active + 4) = (recAddr l H.active (n+1)).truncate 32 :=
+  a.toInsertCtx.finish_active st.toInsertExit hn
 
 theorem TipAt.finish_other (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j < count l) (ne : j ≠ H.active) :
-    t.getWord32 (addr j + 4) = s.getWord32 (addr j + 4) := by
-  have z : addr j + (0 : Word) = addr j := by simp
-  rw [w32_hi (addr_span hj).1,w32_hi (addr_span hj).1]
-  have := a.frame_keep st hn hj (off := 0) (by decide) (.inl ne)
-  rw [z] at this
-  rw [this]
+    t.getWord32 (addr j + 4) = s.getWord32 (addr j + 4) :=
+  a.toInsertCtx.finish_other st.toInsertExit hn hj ne
 
 theorem TipAt.source_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {f k : ℕ} (hf : f < Alias29.U2752.LogHeap.Logical.leaves l)
-    (hk : k < 9) : t.getMem (source f k) = s.getMem (source f k) := by
-  have lt := source_lt hf hk
-  have ge := source_ge hf hk
-  have x := addr_lt (l := l) a.here.active.2
-  have low := lists_ge_frames (l := l) (j := H.active) (by have := a.here.active.2; omega)
-  refine a.keepAt st hn _ (by omega) (by rw [x]; omega) (.inl (by omega)) (fun i _ => by omega)
+    (hk : k < 9) : t.getMem (source f k) = s.getMem (source f k) :=
+  a.toInsertCtx.source_keep st.toInsertExit hn hf hk
 
 theorem TipAt.regs (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw) :
-    Regs (H.tipped l v tw) t := by
-  have r := a.here.real.regs
-  have k (x : Reg) (h : x ∉ .x1 :: HT3.Matched.changed) : t.getReg x = s.getReg x := st.regs x h
-  refine ⟨(k _ (by decide)).trans r.state,(k _ (by decide)).trans r.control,
-    (k _ (by decide)).trans r.mode,(k _ (by decide)).trans r.root,
-    (k _ (by decide)).trans r.batch,(k _ (by decide)).trans r.packet,
-    (k _ (by decide)).trans r.size,(k _ (by decide)).trans r.output,?_,
-    (k _ (by decide)).trans r.radix⟩
-  rw [st.veto]
-  cases tw <;> simp [Heap.tipped,r.veto]
-
-
+    Regs (H.tipped l v tw) t :=
+  a.toInsertCtx.regs st.toInsertExit _
 
 theorem TipAt.rec_keep (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j) (off : Word) (ho : off.toNat < 32)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → (k ≠ i ∨ off.toNat ≠ 24))) :
-    t.getMem (recAddr l j k + off) = s.getMem (recAddr l j k + off) := by
-  have e := rec_off (l := l) hj hk ho
-  have hA := a.here.active.2
-  have x := addr_lt (l := l) hA
-  have cl := LowerFrames.count_le l
-  have room := a.room
-  have lowj := lists_ge_frames (l := l) (j := j) (by omega)
-  have lowA := lists_ge_frames (l := l) (j := H.active) (by omega)
-  have fitj := lists_fit hj
-  have fitA := lists_fit hA
-  have tl : ∀ i, tw = some i → i < n := fun i q => st.twin_lt q
-  refine a.keepAt st hn _ (by omega) (by rw [e,x]; omega) ?_ ?_
-  · rcases ne with ne|⟨ja,kn,_⟩
-    · rcases Nat.lt_or_gt_of_ne ne with lt|gt
-      · have := lists_before (l := l) lt (by omega); exact .inl (by omega)
-      · have := lists_before (l := l) gt (by omega); exact .inr (by omega)
-    · subst ja; exact .inl (by omega)
-  · intro i q
-    have := tl i q
-    rcases ne with ne|⟨ja,kn,f⟩
-    · rcases Nat.lt_or_gt_of_ne ne with lt|gt
-      · have := lists_before (l := l) lt (by omega); omega
-      · have := lists_before (l := l) gt (by omega); omega
-    · subst ja; rcases f i q with h|h <;> omega
+    t.getMem (recAddr l j k + off) = s.getMem (recAddr l j k + off) :=
+  a.toInsertCtx.rec_keep st.toInsertExit hn lo2 hj hk off ho ne
 
-/-- A bucket chain of a root child survives the match. At the active frame itself this needs
-no twin, which holds at depth one. -/
 theorem TipAt.chains (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j : ℕ} (hj : j = 2 ∨ j = 3) (ne : j ≠ H.active ∨ tw = none)
     {b : ℕ} (hb : b < 128) {d : Word}
     (c : LogHeads.Append.Chain s (cell l j b) (tagged l (H.frame j) j b) d) :
-    LogHeads.Append.Chain t (cell l j b) (tagged l (H.frame j) j b) d := by
-  have hA := a.here.active.2
-  have cl := LowerFrames.count_le l
-  have deep := a.two
-  have c4 : 4 ≤ count l := count_ge l
-  have hjc : j < count l := by omega
-  have cap := cap23 l hj
-  have room := a.here.real.room j (by omega) hjc
-  have fitj := lists_fit hjc
-  have step := list_step (l := l) (j := j) (by omega)
-  have low2 := lists_ge_frames (l := l) (j := j) (by omega)
-  have alj := lists_align (l := l) (j := j) (by omega)
-  have x := addr_lt (l := l) hA
-  have tl : ∀ i, tw = some i → i < n := fun i q => st.twin_lt q
-  have arm := a.room
-  have fitA := lists_fit hA
-  have lowA := lists_ge_frames (l := l) (j := H.active) (by omega)
-  -- the cells of frame j, kept apart from the new slot
-  let G : Word → Prop := fun q => (lists l j).toNat ≤ q.toNat ∧
-    q.toNat < (lists l j).toNat + 72 * capacity l j ∧
-    (j ≠ H.active ∨ (q.toNat < (lists l j).toNat + 32 * n ∨
-      (lists l j).toNat + 32 * capacity l j ≤ q.toNat))
-  have hl := limit_nat (l := l) hjc
-  refine Chain.keep_on c G ?_ ?_ ?_
-  · have : (cell l j b).toNat = (lists l j).toNat + 32 * capacity l j + 4 * b := by
-      rw [cell,heads,BitVec.toNat_add,hl,w,BitVec.toNat_ofNat]
-      omega
-    simp only [G]
-    refine ⟨by omega,by omega,?_⟩
-    by_cases e : j = H.active
-    · exact .inr (.inr (by omega))
-    · exact .inl e
-  · intro p mem
-    obtain ⟨k,hk,e⟩ := tagged_mem mem
-    have r28 := rec_off (l := l) (k := k) (off := 28) hjc (by omega) (by decide)
-    rw [show (28 : Word).toNat = 28 from rfl] at r28
-    subst e
-    simp only [G]
-    rw [r28]
-    refine ⟨by omega,by omega,?_⟩
-    by_cases e : j = H.active
-    · subst e
-      have : (H.frame H.active).recs.length = H.top.recs.length := rfl
-      exact .inr (.inl (by omega))
-    · exact .inl e
-  · intro q ⟨lo,hi,sep⟩
-    have al := alignToDword_toNat q
-    have nx : (alignToDword q).toNat ≠ (addr H.active).toNat := by rw [x,al]; omega
-    by_cases e : j = H.active
-    · have tn : tw = none := by rcases ne with h|h; exact absurd e h; exact h
-      subst e
-      rcases sep with h|h; exact absurd rfl h
-      refine a.keepAt st hn _ (by omega) nx ?_ (fun i e => by rw [tn] at e; cases e)
-      rcases h with h|h
-      · exact .inl (by omega)
-      · exact .inr (by omega)
-    · rcases Nat.lt_or_gt_of_ne e with lt|gt
-      · have := lists_before (l := l) lt (by omega)
-        refine a.keepAt st hn _ (by omega) nx (.inl (by omega)) (fun i e => by have := tl i e; omega)
-      · have := lists_before (l := l) gt (by omega)
-        have stepA := list_step (l := l) (j := H.active) (by omega)
-        refine a.keepAt st hn _ (by omega) nx (.inr (by omega)) (fun i e => by have := tl i e; omega)
-
+    LogHeads.Append.Chain t (cell l j b) (tagged l (H.frame j) j b) d :=
+  a.toInsertCtx.chains st.toInsertExit hn hj ne hb c
 
 theorem TipAt.rec_keep0 (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i ∨ (0 : ℕ) ≠ 24)) :
-    t.getMem (recAddr l j k) = s.getMem (recAddr l j k) := by
-  have z : recAddr l j k + (0 : Word) = recAddr l j k := by simp
-  have := a.rec_keep st hn lo2 hj hk 0 (by decide) ne
-  rwa [z] at this
+    t.getMem (recAddr l j k) = s.getMem (recAddr l j k) :=
+  a.toInsertCtx.rec_keep0 st.toInsertExit hn lo2 hj hk ne
 
-/-- An old record of any frame other than a twin of the active frame. -/
 theorem TipAt.rec_plain (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {j k : ℕ} (lo2 : 2 ≤ j) (hj : j < count l)
     (hk : k < capacity l j) {x : Rec} (r : RecAt s (recAddr l j k) x)
     (ne : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i)) :
-    RecAt t (recAddr l j k) x := by
-  have ne' (off : ℕ) : j ≠ H.active ∨ (j = H.active ∧ k < n ∧ ∀ i, tw = some i → k ≠ i ∨ off ≠ 24) := by
-    rcases ne with h|⟨h1,h2,h3⟩
-    · exact .inl h
-    · exact .inr ⟨h1,h2,fun i e => .inl (h3 i e)⟩
-  exact r.transfer (rec_span hj hk).1 (a.rec_keep0 st hn lo2 hj hk (ne' 0))
-    (a.rec_keep st hn lo2 hj hk 8 (by decide) (ne' 8))
-    (a.rec_keep st hn lo2 hj hk 16 (by decide) (ne' 16))
-    (a.rec_keep st hn lo2 hj hk 24 (by decide) (ne' 24))
+    RecAt t (recAddr l j k) x :=
+  a.toInsertCtx.rec_plain st.toInsertExit hn lo2 hj hk r ne
 
 theorem TipAt.rec_twin (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) {i : ℕ} (e : tw = some i) {x : Rec}
-    (r : RecAt s (recAddr l H.active i) x) : RecAt t (recAddr l H.active i) x.flagged := by
-  have hA := a.here.active.2
-  have il := st.twin_lt e
-  have room := a.room
-  have hk : i < capacity l H.active := by omega
-  have ne' (off : ℕ) (h : off ≠ 24) :
-      H.active ≠ H.active ∨ (H.active = H.active ∧ i < n ∧ ∀ i', tw = some i' → i ≠ i' ∨ off ≠ 24) :=
-    .inr ⟨rfl,il,fun _ _ => .inr h⟩
-  have tw24 := st.twin i e
-  rw [a.old] at tw24
-  exact r.flag (rec_span hA hk).1 (a.rec_keep0 st hn a.two hA hk (ne' 0 (by decide)))
-    (a.rec_keep st hn a.two hA hk 8 (by decide) (ne' 8 (by decide)))
-    (a.rec_keep st hn a.two hA hk 16 (by decide) (ne' 16 (by decide))) tw24
-
+    (r : RecAt s (recAddr l H.active i) x) : RecAt t (recAddr l H.active i) x.flagged :=
+  a.toInsertCtx.rec_twin st.toInsertExit hn e r
 
 /-- The new record. -/
 theorem TipAt.new_rec (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
@@ -621,100 +424,15 @@ theorem TipAt.new_rec (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
   · rw [w32_at al t 28 24 1 (by decide) (by decide),← S]; exact st.newFlag
 
 theorem tipFrame_length (l : Layer) (H : Heap) (v : BitVec 256) (tw : Option ℕ) :
-    (tipFrame l H v tw).recs.length = H.top.recs.length + 1 := by
-  cases tw <;> simp [tipFrame]
+    (tipFrame l H v tw).recs.length = H.top.recs.length + 1 :=
+  insertFrame_length H tw _
 
 /-- The new heap is realized after the tip. -/
 theorem TipAt.transfer (a : TipAt l I H s) (st : TipExit l s t v n lk lab tw)
     (hn : n = H.top.recs.length) (hlk : lk = (w n).truncate 32) (hlab : lab = tipLabel l H v) :
-    Realizes l I (H.tipped l v tw) t := by
-  have hA := a.here.active.2
-  have room := a.room
-  have d4 := a.four
-  have upd (j : ℕ) : (H.tipped l v tw).frame j =
-      if j = H.active then tipFrame l H v tw else H.frame j := by
-    simp only [Heap.tipped,Function.update_apply]
-  refine ⟨fun j lo hj => a.static st hn lo hj,?_,?_,?_,?_,?_,?_,?_,?_,?_,a.regs st⟩
-  · intro j lo hj
-    rw [upd]
-    split_ifs with e
-    · subst e
-      rw [tipFrame_length,← hn]
-      exact a.finish_active st hn
-    · exact (a.finish_other st hn hj e).trans (a.here.real.finish j lo hj)
-  · intro j lo hj
-    rw [upd,a.word24 st hn hj 24 (by decide),a.here.real.step j lo hj]
-    split_ifs with e
-    · subst e; rfl
-    · rfl
-  · intro j lo hj
-    rw [upd,a.word24 st hn hj 28 (by decide),a.here.real.cur j lo hj]
-    split_ifs with e
-    · subst e; rfl
-    · rfl
-  · intro j lo hj
-    rw [upd]
-    split_ifs with e
-    · subst e; rw [tipFrame_length]; omega
-    · exact a.here.real.room j lo hj
-  · rw [upd,if_neg (by omega)]; exact a.here.real.root
-  · intro j lo hj k hk
-    rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk]
-    rw [upd] at hk ⊢
-    by_cases e : j = H.active
-    · subst e
-      rw [if_pos rfl] at hk ⊢
-      rw [tipFrame_length] at hk
-      rcases Nat.lt_succ_iff_lt_or_eq.1 hk with lt|eq
-      · have r := a.here.real.recs H.active lo hj k lt
-        have cap : k < capacity l H.active := by omega
-        have g : (H.frame H.active).recs.get ⟨k,lt⟩ = H.top.recs[k] := rfl
-        rw [g] at r
-        cases tw with
-        | none =>
-          have : (tipFrame l H v none).recs.getD k ⟨0,0,0,0,0,0⟩ = H.top.recs[k] := by
-            simp only [tipFrame]
-            rw [List.getD_eq_getElem _ _ (by simp; omega),List.getElem_append_left lt]
-          rw [this]
-          exact a.rec_plain st hn lo hj cap r (.inr ⟨rfl,by omega,fun _ e => by cases e⟩)
-        | some i =>
-          have len : (H.top.recs.set i (H.top.recs.getD i ⟨0,0,0,0,0,0⟩).flagged).length =
-              H.top.recs.length := List.length_set ..
-          have : (tipFrame l H v (some i)).recs.getD k ⟨0,0,0,0,0,0⟩ =
-              if i = k then (H.top.recs.getD i ⟨0,0,0,0,0,0⟩).flagged else H.top.recs[k] := by
-            simp only [tipFrame]
-            rw [List.getD_eq_getElem _ _ (by simp; omega),List.getElem_append_left (by rw [len]; exact lt),
-              List.getElem_set]
-          rw [this]
-          split_ifs with ki
-          · subst ki
-            rw [List.getD_eq_getElem _ _ lt]
-            exact a.rec_twin st hn rfl r
-          · exact a.rec_plain st hn lo hj cap r
-              (.inr ⟨rfl,by omega,fun i' e => by cases e; exact fun h => ki h.symm⟩)
-      · have : (tipFrame l H v tw).recs.getD k ⟨0,0,0,0,0,0⟩ =
-            tipRec l v ((w H.top.recs.length).truncate 32) (tipLabel l H v) (if tw.isSome then 1 else 0) := by
-          subst eq
-          cases tw <;> simp [tipFrame]
-        rw [this]
-        have := a.new_rec st hn
-        rw [hlk,hlab,hn] at this
-        rw [eq]
-        exact this
-    · rw [if_neg e] at hk ⊢
-      have room' := a.here.real.room j lo hj
-      have r := a.here.real.recs j lo hj k hk
-      rw [List.get_eq_getElem,← List.getD_eq_getElem _ ⟨0,0,0,0,0,0⟩ hk] at r
-      exact a.rec_plain st hn lo hj (by omega) r (.inl e)
-  · intro j hj b hb
-    have ne : j ≠ H.active := by omega
-    rw [upd,if_neg ne]
-    obtain ⟨d,c⟩ := a.here.real.chains j hj b hb
-    exact ⟨d,a.chains st hn hj (.inl ne) hb c⟩
-  · intro f hf k hk
-    exact (a.source_keep st hn hf hk).trans (a.here.real.triples f hf k hk)
-  · exact st.tree.trans a.here.real.tree
-
+    Realizes l I (H.tipped l v tw) t :=
+  a.toInsertCtx.transfer st.toInsertExit hn a.four
+    (by have h := a.new_rec st hn; rw [hlk,hlab,hn] at h; exact h)
 
 /-- The tip, logical side: the exit realizes `H.tipped` with the twin found by `firstTwin`, at the
 resume word. -/

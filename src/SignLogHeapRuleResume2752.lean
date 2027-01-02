@@ -31,9 +31,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span Kept loc word_eq_getWord32)
-set_option autoImplicit false
+open LowerFrames (w count addr)
+open TopSeek (word_eq_getWord32)
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 
@@ -162,15 +161,10 @@ theorem resume_row_head (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4
   obtain ⟨t,pl,mem,out⟩ := resume_row_frame at0 sh d4
   exact ⟨t,pl,mem.1,out⟩
 
-#print axioms resume_row_frame
-
 theorem resume_row (at0 : AtResume l I H s n) (sh : Shape l H (some n)) (d4 : 4 ≤ H.active) :
     ∃ t, Plain l s t 6 ∧ RowAt l I H.popped t 0 := by
   obtain ⟨t,pl,_,out⟩ := resume_row_head at0 sh d4
   exact ⟨t,pl,out⟩
-
-#print axioms resume_row_head
-#print axioms resume_row
 
 theorem popped_next (H : Heap) (st : ℕ) (cu : BitVec 32) :
     RowNext H (H.popped.restate st cu) (H.active / 2) :=

@@ -4,7 +4,7 @@ import SignStartupGuard
 
 /-! See docs/reduction/SignLogCapIssueLoop2752.md. -/
 namespace Alias29.U2752.SignerLog.CapIssue
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.Contest
 open Alias29.U2752.LogCap
@@ -15,7 +15,6 @@ open Uniform2752.Digest (Place Mark)
 open Uniform2752.GiveUp.Phys (selectPhys)
 open Uniform2752.Loop (nonce nonce_index baseOf)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] SaltWire.index SaltWire.hide

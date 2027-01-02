@@ -8,7 +8,6 @@ open Alias29.SignRetry.PaidLoop (room value2752)
 open ShrincsGolfCandidate.S2795.Scheme (compBlocks)
 open scoped BigOperators
 noncomputable section
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option exponentiation.threshold 10000
 
@@ -73,8 +72,5 @@ theorem tree_rate (path : Keygen.Local s b d sk) (fit : b.bound < CYCLE_LIMIT)
       blockRate BUDGET_SIGN ^ 395260 :=
   lower_rate _ ((path.budget_iff fit D cover).mp key)
 
-#print axioms continuation_room
-#print axioms lower_rate
-#print axioms tree_rate
 end
 end Alias29.U2752.LogCap

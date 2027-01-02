@@ -6,7 +6,6 @@ namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
 variable {l : Layer} {I : Inputs} {H : Heap} {s : MachineState} {h : Hash}
@@ -95,9 +94,4 @@ theorem search_det_paid (B : Books l Inv) (h : Hash)
   obtain ⟨n,t,k,dn,mn,o,iv,p,tr,f,b⟩ := search_det_frame B h at0 inv sh
   exact ⟨n,t,k,_,dn,mn,o,iv,p,tr,f,by omega,b⟩
 
-#print axioms step_paid
-#print axioms search_det_paid
-#print axioms search_det_frame
-#print axioms frame_prefix
-#print axioms search_frame_of_rules
 end Alias29.U2752.LogHeap.Logical.Traverse

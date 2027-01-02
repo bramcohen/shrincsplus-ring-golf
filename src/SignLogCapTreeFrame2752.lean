@@ -2,11 +2,10 @@ import SignLogCapTree2752
 
 /-! See docs/reduction/SignLogCapTreeFrame2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan
 open Lower (children)
 open PathWire (words)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 

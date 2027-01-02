@@ -10,7 +10,6 @@ open Signer.Scan.Attached.Route.LowerCall (Trail Again)
 open Signer.Scan.Stores.UpperOffer (Outside)
 open Signer.Scan.Stores.UpperOffer.Callback (Away Unchanged)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -101,8 +100,4 @@ theorem Linked.resume {h : Hash} (a : Linked p l s n q) (go : Again h l s t) :
     rw [eq] at lo
     exact absurd lo (by decide)
 
-#print axioms Linked.unpack
-#print axioms Linked.path
-#print axioms Linked.frame
-#print axioms Linked.resume
 end Alias29.U2752.LogHeap.Meter

@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Contest.SaltWire (Salt)
 open Signer.IssueWire (wire accepts)
 open SignerLog.History (im)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

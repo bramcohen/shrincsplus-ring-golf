@@ -10,14 +10,11 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
 open LogCap.OwnerWalk (Leg)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
-open TopHash (pairState pairWords PairReady)
+open TopHash (pairState PairReady)
 open OwnerMatched (at_entry request)
-open TopTwins (charge endWord)
-open LogHeads (Agree)
 variable {l : Tree} {s t u : MachineState} {n m : Nat} {h : Hash}
 
 open TopHash Uniform2752.JoinLabel
@@ -56,5 +53,4 @@ theorem paidInsert (h : Hash) (pc : s.pc = loc l.seek 90)
   refine ⟨w,run,(headed_pc _ _).trans (append_at l),?_,fr,rc⟩
   exact (headed_x16 data base).trans (by rw [ymod])
 
-#print axioms paidInsert
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

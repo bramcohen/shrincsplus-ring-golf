@@ -5,10 +5,9 @@ import SignLogCapChildTwin2752
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores
-open Signer.OwnerMenu (reply args Result)
+open Signer.OwnerMenu (args Result)
 open Signer.OwnerTip (w read)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 
 theorem lowByte (a : BitVec 256) :
     (Cached.low a &&& 255#64).toNat = (decoded a).val % 256 := by

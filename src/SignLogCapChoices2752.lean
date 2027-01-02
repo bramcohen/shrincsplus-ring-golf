@@ -3,13 +3,12 @@ import SignLogChoicePair2752
 import SignLogCapFrame2752
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry
-open ShrincsGolf OracleComp RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open Alias29.Contest.SaltWire (Salt)
 open Alias29.U2752.Signer.Scan
 open Attached (revealSteps advanceCost)
 open Attached.Route (Request Ring)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1600000
 
@@ -36,5 +35,4 @@ theorem all_choices (req : Request retryExtra old decoded p n k .ht2 w)
     (fun t _ prev => prev.ht0 (first t) le_rfl (by omega))
     (fun t _ prev => prev.choice (last t) le_rfl (by omega)) cost
 
-#print axioms all_choices
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry

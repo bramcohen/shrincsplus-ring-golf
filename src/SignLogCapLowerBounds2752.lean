@@ -11,7 +11,6 @@ open Signer.Scan.Attached (Layer)
 open LowerFrames (count w)
 open TopSeek (Span startAt current displacement)
 open TopSeek.Deep (RowReady)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -83,8 +82,4 @@ theorem Bounds.ready (a : Bounds l j k step r s) : RowReady s (width step-r) := 
   · rw [a.limit,a.cur,pos,record_num a.peer size]
     omega
 
-#print axioms Bounds.current
-#print axioms Bounds.limit
-#print axioms Bounds.position
-#print axioms Bounds.ready
 end Alias29.U2752.LogHeap.Meter

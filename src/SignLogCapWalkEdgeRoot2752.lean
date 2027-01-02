@@ -18,8 +18,7 @@ open Signer.Scan.Attached.Route (height)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Returned)
-open LogHeads.FreshDraw (RootState RootFresh drawChild peerChild)
-set_option autoImplicit false
+open LogHeads.FreshDraw (RootState drawChild peerChild)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -422,15 +421,4 @@ theorem edge_fresh {b : Budget}
   simp only [Cut.isOffer, Bool.false_eq_true, if_false]
   exact regs'
 
-#print axioms draw_frame
-#print axioms peer_frame
-#print axioms ownerTop_eq
-#print axioms limit_word
-#print axioms drawn_nat
-#print axioms root_state
-#print axioms root_tail
-#print axioms drawn_word
-#print axioms edge_back_root
-#print axioms edge_pending
-#print axioms edge_fresh
 end Alias29.U2752.LogCap.OwnerWalk

@@ -15,7 +15,6 @@ open SignerLog.CapIssue (Reaches)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1500000
 
@@ -62,7 +61,4 @@ theorem four_path {post : MachineState → Prop} (r : Row) (pc : s.pc = r.caller
   obtain ⟨t,run,tpc,_,_⟩ := caller_four r s pc four
   exact .steps run (SignerLog.CapIssue.rejectPath tpc)
 
-#print axioms failure_reaches
-#print axioms Back.zero_reaches
-#print axioms four_path
 end Alias29.U2752.LogCap

@@ -14,11 +14,10 @@ open Signer.Scan.Stores.Owner.LogRows (Ready childLayout sourceFields sourceCont
 open Signer.Scan.Stores.OwnerOffer (count)
 open Signer.Scan.Attached.Route (height)
 open LogHeads.Bucket.Site (head)
-open LogHeads.Bucket.Site.ChildInsert (cacheAtSeek slotsF)
+open LogHeads.Bucket.Site.ChildInsert (cacheAtSeek)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Source Start tip_inputs)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -92,5 +91,4 @@ theorem live_at_initial_and_budget_hook
         ready.seek.pass, left, congrArg BitVec.toNat step⟩, ready.seek.node, cursor⟩
   · exact initialBudget (height p) t₀ cnt padZero
 
-#print axioms live_at_initial_and_budget_hook
 end Alias29.U2752.LogCap.OwnerWalk

@@ -4,12 +4,10 @@ import SignOwnerOfferCode
 
 /-! See docs/reduction/SignLogCapChildInsert2752.md, "One recursive extension". -/
 namespace Alias29.U2752.SignerLog.Scan.OwnerWalk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
-open TargetStages.Issue (Prefix TracePrefix ownerStop)
-set_option autoImplicit false
+open TargetStages.Issue (ownerStop)
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
