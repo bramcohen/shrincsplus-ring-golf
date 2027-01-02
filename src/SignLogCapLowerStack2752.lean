@@ -1,5 +1,6 @@
 import SignLogCapLowerCore2752
 import SignLogCapLowerBranch2752
+import SignLogCapPendingSpine2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeap.Meter
@@ -27,36 +28,37 @@ structure Waiting (l : Layer) (a : Account) (s : MachineState) (i step : Nat) : 
   len : Lengths a i step 0
   lower : 2 ≤ i → a.swept i = start step ∧ a.len i < capacity l i
 
-inductive Stack (l : Layer) (a : Account) (s : MachineState) : Nat → Nat → Prop where
-  | root : Stack l a s 1 0
-  | push {i d step : Nat} : Stack l a s i d → Waiting l a s i step →
-      Stack l a s (supplier i step) (d+1)
+open LogCap (PendingSpine)
 
-theorem Stack.bounds (path : Stack l a s i d) :
-    1 ≤ i ∧ i < count l ∧ d ≤ i ∧ (d = 0 ↔ i = 1) := by
-  induction path with
+abbrev Stack (l : Layer) (a : Account) (s : MachineState) (i d : Nat) :=
+  PendingSpine (Waiting l a s) i d
+
+abbrev Stack.root : Stack l a s 1 0 := .root
+
+abbrev Stack.push {i d step : Nat} (path : Stack l a s i d) (wait : Waiting l a s i step) :
+    Stack l a s (supplier i step) (d+1) := PendingSpine.push path wait
+
+theorem Stack.bounds (path : Stack l a s i d) : 1 ≤ i ∧ i < count l ∧ d ≤ i ∧ (d = 0 ↔ i = 1) := by
+  obtain ⟨positive, le, root⟩ := PendingSpine.bounds path
+  refine ⟨positive, ?_, le, root⟩
+  cases path with
   | root => cases l <;> decide
-  | @push j n k _ wait ih =>
-    have := Finset.mem_Ico.mp wait.inner
-    unfold supplier
+  | @push j n k _ wait =>
+    have h := Finset.mem_Ico.mp wait.inner
+    have := adjacent j k
+    unfold supplier at this
     omega
 
 theorem Stack.move (path : Stack l a s i d)
     (mem : ∀ j, j < i → t.getMem (addr j+24) = s.getMem (addr j+24))
     (lens : ∀ j, j/2 < i → b.len j = a.len j)
     (index : ∀ j, j < i → b.swept j = a.swept j) : Stack l b t i d := by
-  induction path with
-  | root => exact .root
-  | @push j n k _ wait ih =>
-    have h := Finset.mem_Ico.mp wait.inner
-    have lt : j < supplier j k := by unfold supplier; omega
-    have earlier := ih (fun z hz => mem z (hz.trans lt))
-      (fun z hz => lens z (hz.trans lt)) (fun z hz => index z (hz.trans lt))
-    refine .push earlier ⟨wait.inner,wait.ctrl.move (mem _ lt),
-      wait.len.retain (fun z hz => lens z (by omega)),?_⟩
-    intro lo
-    rw [index j lt,lens j (by omega)]
-    exact wait.lower lo
+  refine PendingSpine.mapPast path fun j _ lt wait => ?_
+  refine ⟨wait.inner, wait.ctrl.move (mem _ lt),
+    wait.len.retain (fun z hz => lens z (by omega)), ?_⟩
+  intro lo
+  rw [index j lt, lens j (by omega)]
+  exact wait.lower lo
 
 theorem Stack.kept (path : Stack l a s i d) (keep : TopSeek.Kept s t) :
     Stack l a t i d :=

@@ -52,7 +52,7 @@ theorem count_le (h : Height) : h.count ≤ 64 := by cases h <;> decide
 theorem remaining_child (h : Height) {r : Nat} (lo : 1 ≤ r) (e : Nat) (he : e < 2) :
     remaining h (2*r+e) = remaining h r - 1 := by
   unfold remaining
-  rw [show (2*r+e).log2 = r.log2 + 1 by rw [Nat.log2_def, if_pos (by omega)]; congr 2; omega]
+  rw [PendingSpine.log2_child lo he]
   omega
 
 theorem frame24_ne {x r : Nat} (hx : x < 128) (hr : r < 128) (ne : x ≠ r) :

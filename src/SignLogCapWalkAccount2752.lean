@@ -1,5 +1,6 @@
 import SignLogCapWalkStore2752
 import SignLogCapWalkCursor2752
+import SignLogCapPendingSpine2752
 
 /-! The ghost account and the spine of suspended joins of the owner walk.
 See docs/reduction/Carbon3OwnerWalkLive.md, section 1.3 A and B, and the
@@ -151,46 +152,32 @@ structure Waiting (h : Height) (a : Account) (s : MachineState) (r step : Nat) :
   len : Lengths a r step 0
   deep : 2 ≤ r → a.swept r = tested step 0 ∧ a.c r < (childLayout h).cap r
 
-inductive Stack (h : Height) (a : Account) (s : MachineState) : Nat → Nat → Prop where
-  | root : Stack h a s 1 0
-  | push {r depth step : Nat} : Stack h a s r depth → Waiting h a s r step →
-      Stack h a s (supplier r step) (depth+1)
+abbrev Stack (h : Height) (a : Account) (s : MachineState) (r depth : Nat) :=
+  PendingSpine (Waiting h a s) r depth
+
+abbrev Stack.root : Stack h a s 1 0 := .root
+
+abbrev Stack.push {r d k : Nat} (path : Stack h a s r d) (wait : Waiting h a s r k) :
+    Stack h a s (supplier r k) (d+1) := PendingSpine.push path wait
 
 theorem Stack.bounds (path : Stack h a s r depth) :
-    1 ≤ r ∧ depth ≤ r ∧ (depth = 0 ↔ r = 1) := by
-  induction path with
-  | root => omega
-  | @push j n k _ wait ih =>
-    have := wait.inner
-    unfold supplier
-    omega
-
+    1 ≤ r ∧ depth ≤ r ∧ (depth = 0 ↔ r = 1) :=
+  PendingSpine.bounds path
 
 /-- Each push at least doubles the frame number. -/
-theorem Stack.pow (path : Stack h a s r depth) : 2^depth ≤ r := by
-  induction path with
-  | root => exact le_rfl
-  | @push j n k _ _ ih =>
-    rw [pow_succ]
-    unfold supplier
-    omega
+theorem Stack.pow (path : Stack h a s r depth) : 2^depth ≤ r :=
+  (PendingSpine.powerBounds path).1
 
 theorem Stack.move (path : Stack h a s r depth)
     (mem : ∀ x, x < r → t.getMem (framePtr x+24) = s.getMem (framePtr x+24))
     (lens : ∀ x, x/2 < r → b.c x = a.c x)
     (index : ∀ x, x < r → b.swept x = a.swept x) : Stack h b t r depth := by
-  induction path with
-  | root => exact .root
-  | @push j n k _ wait ih =>
-    have hj := wait.inner
-    have lt : j < supplier j k := by unfold supplier; omega
-    have earlier := ih (fun z hz => mem z (hz.trans lt))
-      (fun z hz => lens z (hz.trans lt)) (fun z hz => index z (hz.trans lt))
-    refine .push earlier ⟨wait.inner, wait.ctrl.move (mem _ lt),
-      wait.len.retain (fun z hz => lens z (by omega)), ?_⟩
-    intro lo
-    rw [index j lt, lens j (by omega)]
-    exact wait.deep lo
+  refine PendingSpine.mapPast path fun j _ lt wait => ?_
+  refine ⟨wait.inner, wait.ctrl.move (mem _ lt),
+    wait.len.retain (fun z hz => lens z (by omega)), ?_⟩
+  intro lo
+  rw [index j lt, lens j (by omega)]
+  exact wait.deep lo
 
 theorem Stack.scan (path : Stack h a s r depth) (v : Nat)
     (mem : ∀ x, x < r → t.getMem (framePtr x+24) = s.getMem (framePtr x+24)) :
