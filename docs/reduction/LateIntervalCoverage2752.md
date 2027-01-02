@@ -10,8 +10,9 @@ simpler endpoint arguments.
 
 ## Recurrence comparison across degrees
 
-For a degree n, let xₙ(i) be the original bound
-problem's normalized value on a state i.
+For a degree n, use the positive-sum and exact
+quotient comparison of LateDirectQuotientEnvelope2752.
+Write xₙ(i) for the normalized value on state i.
 Order the states by reverse page number, with
 strictly earlier indices for the continuation
 terms of an affine choice. Define a map πₙ
@@ -69,10 +70,14 @@ explicit uniform coefficient bounds, is needed.
 
 The identity state map over n also fails to
 commute with the existing shift operation.
-For an age-one successor with j = 4 and an
-uncapped last count of 4, the cap min(n−j,4)
-gives 3 at n = 7 and 4 at n = 8. Both last
-counts belong to their shaped supports.
+Take an age-two source with (k,x,y,z) = (0,3,3,0)
+and tags (2,2,0), at n = 7 and n = 8. A low
+index e+l = 4 gives j = 4. The rate list has at
+least four entries and j+x ≤ n at both degrees.
+The depth-one branch applies since j+x+y = 10.
+The uncapped last count is up4(x+y) = 8, so the
+cap min(n−j,8) gives 3 and 4 at the two degrees.
+Both last counts belong to their shaped supports.
 The next state still differs. A common
 envelope can encode the remaining-cap branch
 as a separate argument, or aggregate both
