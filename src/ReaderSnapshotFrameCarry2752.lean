@@ -653,6 +653,45 @@ theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : �
     (show DirectGate.Fixed (r.menu s.menu s.hash) from fixed)
     (paidRow_direct (trace j.val.val hj))).symm
 
+theorem paid_record_of_search_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w before caller out : MachineState} {l : Layer}
+    (launch : Launch x d w)
+    (search : Search x d w l (input x l) before caller out) (one : out.getReg .x10 = 1)
+    {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (c : Fin (newCT (layerNumber l).succ.val)) (target : readTarget caller = c.val)
+    (endpoints : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q) :
+    let tag := tau (bank a Q) (layerNumber l).val (treeNumber x.p l)
+      (shift a Q seed u.posteriorOrdinary)
+    ∃ qs b,
+      paidHit (D := domain a Q) x.p l tag c (seenMap (domain a Q) x.p l x.h qs) b ∧
+      Cylinders.matchesBlock (seenMap (domain a Q) x.p l x.h qs)
+        (fun j => shift a Q seed u.posteriorOrdinary j.val) ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        (result x l).2.2 = (b i).val % newCT (layerNumber l).val := by
+  intro tag
+  obtain ⟨skEq,treeEq,treeBound⟩ := (search.actualStage one).builderInputs
+  obtain ⟨v,bs,_,build,_⟩ := search.entry.commonBuild launch x.h
+  have tagged : TaggedLeaf x.h l caller tag := by
+    have physical := PhysicalTerminal.taggedLeaf_of_builder a Q u seed build skEq coeff sch
+      (by rw [treeEq]; exact treeBound)
+      (fun i j => by simpa only [treeEq] using endpoints i j)
+    simpa only [tag, treeEq] using physical
+  obtain ⟨_,handed⟩ := search.carry (search.tag.mpr one)
+  obtain ⟨_,tree,_⟩ := handed.tree
+  obtain ⟨qs,b,trace,record,outgoing⟩ :=
+    paid_record_with_rows (bank a Q) x.p l tag c launch search.entry rfl target tagged tree.pc
+  refine ⟨qs,b,record,?_,?_⟩
+  · apply (matches_paid_shift_iff a Q u seed x.p l x.h qs).mpr
+    intro j seen
+    exact (direct _ (paidRow_direct (trace j.val.val seen))).symm
+  · intro i hi
+    exact handed.step.1.symm.trans (outgoing i hi)
+
 theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -676,23 +715,12 @@ theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : �
         (fun j => shift a Q seed u.posteriorOrdinary j.val) ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         (result x l).2.2 = (b i).val % newCT (layerNumber l).val := by
-  intro tag
-  obtain ⟨skEq,treeEq,treeBound⟩ := (search.actualStage one).builderInputs
-  obtain ⟨v,bs,_,build,_⟩ := search.entry.commonBuild launch x.h
-  have tagged : TaggedLeaf x.h l caller tag := by
-    have physical := PhysicalTerminal.taggedLeaf_of_builder a Q u seed build skEq coeff sch
-      (by rw [treeEq]; exact treeBound)
-      (fun i j => by simpa only [treeEq] using endpoints i j)
-    simpa only [tag, treeEq] using physical
-  obtain ⟨_,handed⟩ := search.carry (search.tag.mpr one)
-  obtain ⟨_,tree,_⟩ := handed.tree
-  obtain ⟨qs,b,trace,record,outgoing⟩ :=
-    paid_record_with_rows (bank a Q) x.p l tag c launch search.entry rfl target tagged tree.pc
-  refine ⟨qs,b,record,?_,?_⟩
-  · rw [sameHash]
-    exact matches_paid_shift_of_fitted a Q u seed src fit ref fixed qs trace
-  · intro i hi
-    exact handed.step.1.symm.trans (outgoing i hi)
+  have direct (q : Query) (hq : DirectGate.Direct q) : x.h q = u.reference (bank a Q) q := by
+    rw [sameHash,← ref]
+    obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
+    exact DirectGate.read attached keep (bank a Q)
+      (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) hq
+  exact paid_record_of_search_of_direct a Q u seed launch search one coeff sch direct c target endpoints
 
 theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -797,6 +825,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms taggedLeaf_of_reference_endpoints
 #print axioms PhysicalTerminal.taggedLeaf_of_builder
 #print axioms matches_paid_shift_iff
+#print axioms paid_record_of_search_of_direct
 #print axioms paid_record_of_fitted_search
 
 end

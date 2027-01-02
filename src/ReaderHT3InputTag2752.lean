@@ -237,13 +237,14 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
       x (l := 3) (by decide)).tree (t := 0) (by omega) (by decide)
   exact walk_triples x T leaf (htN 3) 0 [] (by decide) listed
 
-theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem reached_paid_clear_carry_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
     {m : Message} {z : Signature size}
     (reached : src.Reached (domain a Q) trial m z)
-    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
+    (fixed : DirectGate.Fixed src.menu)
     (pack : src.menu.chainPacket =
       (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
     (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
@@ -267,14 +268,47 @@ theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   have coeff : CoeffAt r.x.sk src.raw r.x.h := by rwa [atQ.sk, atQ.hash]
   have schedule : Scheduled src.raw src.hash r.x.h := by rwa [atQ.hash]
   obtain ⟨_,_,_,_,_,_,launch,cut,_,_⟩ := r.offer
+  have direct (q : Query) (hq : DirectGate.Direct q) : r.x.h q = u.reference (bank a Q) q := by
+    rw [atQ.hash]
+    have fit := reached.fit
+    obtain ⟨_,_,_,_,_,_,_,f,attached,_,keep⟩ := fit
+    exact (DirectGate.read attached keep (bank a Q)
+      (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) hq).trans (ref q hq)
   have tagged := inputLeaves_eq_shifted_scanInput a Q u seed coeff schedule sameTop
   obtain ⟨b₃,initial,carry₃⟩ :=
-    top_record_of_fitted_launch a Q I u seed src reached.fit ref fixed launch atQ.hash tagged
+    top_record_of_launch_of_direct a Q I u seed launch direct tagged
   obtain ⟨b,selected,clear,carry⟩ :=
-    paid_receipt_cascade a Q I u seed src reached.fit ref fixed launch cut atQ.hash coeff schedule
+    paid_receipt_cascade_of_direct a Q I u seed launch cut coeff schedule direct
       (fun l i j => by simpa only [atQ.place] using sameLower l i j) b₃ initial carry₃
   rw [atQ.place] at selected clear carry
   exact ⟨r,b,atQ,trace,kept,rows,selected,clear,carry⟩
+
+theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    {m : Message} {z : Signature size}
+    (reached : src.Reached (domain a Q) trial m z)
+    (ref : src.hash = u.reference (bank a Q)) (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber (trial.place m z) l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    ∃ (r : ReturnChoice.Source.Receipt) (b : Opp 0),
+      r.At src trial m (issuedKey trial m z) z ∧ ReturnChoice.Source.Traced r ∧ PaidKept r.x ∧ OrdinaryRows r.x r.a ∧
+      rec0 (bank a Q) C (trial.place m z).2 y = some b ∧
+      clearAt (bank a Q) C (trial.place m z) y ∧
+      (ownerCarry (bank a Q) C (trial.place m z) y).val = (result r.x .ht0).2.2 :=
+  reached_paid_clear_carry_of_direct a Q I u seed reached
+    (fun q _ => congrFun ref q) fixed pack sameTop sameLower
 
 private theorem firstHash_unchanged (sk : SecretKey) (m : Message) (h : Hash) :
     firstHash sk m h (h (index (tailEntry sk m) h 0)) = h := by
@@ -538,6 +572,7 @@ theorem bounded_halt_of_owner_offer {x : Paid} {u v t : MachineState} {n : ℕ}
   exact ⟨T,n+k,pre.trans tail,by omega,halt,salt⟩
 
 #print axioms inputLeaves_eq_shifted_scanInput
+#print axioms reached_paid_clear_carry_of_direct
 #print axioms reached_paid_clear_carry
 #print axioms metered_firstShot_ringCut_of_direct_clear
 #print axioms metered_firstShot_ringCut_of_placed_clear

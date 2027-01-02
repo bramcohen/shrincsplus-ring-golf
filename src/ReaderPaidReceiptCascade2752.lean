@@ -74,6 +74,86 @@ theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ
   exact DirectGate.read attached keep (bank a Q)
     (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) hq
 
+theorem paid_receipt_cascade_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {x : Paid} {d w ring : MachineState} (launch : Launch x d w)
+    (cut : RingCut x d w ring)
+    {raw : RawTable} {H : Hash} (coeff : CoeffAt x.sk raw x.h) (sch : Scheduled raw H x.h)
+    (direct : ∀ q, DirectGate.Direct q → x.h q = u.reference (bank a Q) q)
+    (endpoints : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber x.p l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (b₃ : Opp 3)
+    (initial : rec3 (bank a Q) (paidBase (bank a Q) I)
+      (shift a Q seed u.posteriorOrdinary) = some b₃)
+    (launchCarry : readTarget w = (outCarry 3 (by decide) b₃ x.p.2.2.2).val) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    ∃ b : Opp 0,
+      rec0 (bank a Q) C x.p.2 y = some b ∧ clearAt (bank a Q) C x.p y ∧
+        (ownerCarry (bank a Q) C x.p y).val = (result x .ht0).2.2 := by
+  intro y C
+  let hb := bank a Q
+  let c₂ := outCarry 3 (by decide) b₃ x.p.2.2.2
+  obtain ⟨_,s₂,_,search₂,one₂⟩ := ReturnChoice.Source.ringSearches cut .ht2
+  have caller₂ : s₂ = w := search₂.entry.prior
+  have target₂ : readTarget s₂ = c₂.val := (congrArg readTarget caller₂).trans launchCarry
+  obtain ⟨_,b₂,record₂,match₂,output₂⟩ :=
+    paid_record_of_search_of_direct a Q u seed launch search₂ one₂
+      coeff sch direct c₂ target₂ (endpoints .ht2)
+  have sel₂ : (top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select) x.p.2.2.2 y =
+      some b₂ := by
+    have tag₂ : (top hb C).tag hb x.p.2.2.2 y =
+        some (x.p.2.2.2,tau hb 2 x.p.2.2.2.val y,c₂) := by
+      change (rec3 hb C y).map _ = _
+      rw [initial] <;> rfl
+    rw [Step.next, tag₂, Option.bind_some]
+    exact Cylinders.select_of_success _ record₂ match₂
+
+  let c₁ := outCarry 2 (by decide) b₂ x.p.2.2.1
+  obtain ⟨_,s₁,_,search₁,one₁⟩ := ReturnChoice.Source.ringSearches cut .ht1
+  have target₁ : readTarget s₁ = c₁.val := by
+    rcases search₁.entry.target with ⟨impossible,_⟩ | carry
+    · cases impossible
+    · exact carry.trans (output₂ x.p.2.2.1 rfl)
+  obtain ⟨_,b₁,record₁,match₁,output₁⟩ :=
+    paid_record_of_search_of_direct a Q u seed launch search₁ one₁
+      coeff sch direct c₁ target₁ (endpoints .ht1)
+  have sel₁ : (suffix hb C).next hb (fun d t c => ((C.ht1 d).successes t c).select) x.p.2.2 y =
+      some b₁ := by
+    have tag₁ : (suffix hb C).tag hb x.p.2.2 y =
+        some (x.p.2.2,tau hb 1 (treeNumber x.p .ht1) y,c₁) := by
+      change ((top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select)
+        x.p.2.2.2 y).map _ = _
+      rw [sel₂] <;> rfl
+    rw [Step.next, tag₁, Option.bind_some]
+    exact Cylinders.select_of_success _ record₁ match₁
+
+  let c₀ := outCarry 1 (by decide) b₁ x.p.2.1
+  obtain ⟨_,s₀,_,search₀,one₀⟩ := ReturnChoice.Source.ringSearches cut .ht0
+  have target₀ : readTarget s₀ = c₀.val := by
+    rcases search₀.entry.target with ⟨impossible,_⟩ | carry
+    · cases impossible
+    · exact carry.trans (output₁ x.p.2.1 rfl)
+  obtain ⟨_,b₀,record₀,match₀,output₀⟩ :=
+    paid_record_of_search_of_direct a Q u seed launch search₀ one₀
+      coeff sch direct c₀ target₀ (endpoints .ht0)
+  have sel₀ : rec0 hb C x.p.2 y = some b₀ := by
+    have tag₀ : (branch hb C).tag hb x.p.2 y =
+        some (x.p.2,tau hb 0 (treeNumber x.p .ht0) y,c₀) := by
+      change ((suffix hb C).next hb (fun d t c => ((C.ht1 d).successes t c).select)
+        x.p.2.2 y).map _ = _
+      rw [sel₁] <;> rfl
+    rw [rec0, Step.next, tag₀, Option.bind_some]
+    exact Cylinders.select_of_success _ record₀ match₀
+  obtain ⟨clear,owner⟩ := clear_ownerCarry_of_rec0 hb C y x.p sel₀
+  refine ⟨b₀,sel₀,clear,?_⟩
+  change (ownerCarry hb C x.p y).val = _
+  rw [owner]
+  exact (output₀ x.p.1 rfl).symm
+
 theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -97,65 +177,13 @@ theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     ∃ b : Opp 0,
       rec0 (bank a Q) C x.p.2 y = some b ∧ clearAt (bank a Q) C x.p y ∧
         (ownerCarry (bank a Q) C x.p y).val = (result x .ht0).2.2 := by
-  intro y C
-  let hb := bank a Q
-  let c₂ := outCarry 3 (by decide) b₃ x.p.2.2.2
-  obtain ⟨_,s₂,_,search₂,one₂⟩ := ReturnChoice.Source.ringSearches cut .ht2
-  have caller₂ : s₂ = w := search₂.entry.prior
-  have target₂ : readTarget s₂ = c₂.val := (congrArg readTarget caller₂).trans launchCarry
-  obtain ⟨_,b₂,record₂,match₂,output₂⟩ :=
-    paid_record_of_fitted_search a Q u seed src fit ref fixed launch search₂ one₂
-      sameHash coeff sch c₂ target₂ (endpoints .ht2)
-  have sel₂ : (top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select) x.p.2.2.2 y =
-      some b₂ := by
-    have tag₂ : (top hb C).tag hb x.p.2.2.2 y =
-        some (x.p.2.2.2,tau hb 2 x.p.2.2.2.val y,c₂) := by
-      change (rec3 hb C y).map _ = _
-      rw [initial] <;> rfl
-    rw [Step.next, tag₂, Option.bind_some]
-    exact Cylinders.select_of_success _ record₂ match₂
-
-  let c₁ := outCarry 2 (by decide) b₂ x.p.2.2.1
-  obtain ⟨_,s₁,_,search₁,one₁⟩ := ReturnChoice.Source.ringSearches cut .ht1
-  have target₁ : readTarget s₁ = c₁.val := by
-    rcases search₁.entry.target with ⟨impossible,_⟩ | carry
-    · cases impossible
-    · exact carry.trans (output₂ x.p.2.2.1 rfl)
-  obtain ⟨_,b₁,record₁,match₁,output₁⟩ :=
-    paid_record_of_fitted_search a Q u seed src fit ref fixed launch search₁ one₁
-      sameHash coeff sch c₁ target₁ (endpoints .ht1)
-  have sel₁ : (suffix hb C).next hb (fun d t c => ((C.ht1 d).successes t c).select) x.p.2.2 y =
-      some b₁ := by
-    have tag₁ : (suffix hb C).tag hb x.p.2.2 y =
-        some (x.p.2.2,tau hb 1 (treeNumber x.p .ht1) y,c₁) := by
-      change ((top hb C).next hb (fun d t c => ((C.ht2 d).successes t c).select)
-        x.p.2.2.2 y).map _ = _
-      rw [sel₂] <;> rfl
-    rw [Step.next, tag₁, Option.bind_some]
-    exact Cylinders.select_of_success _ record₁ match₁
-
-  let c₀ := outCarry 1 (by decide) b₁ x.p.2.1
-  obtain ⟨_,s₀,_,search₀,one₀⟩ := ReturnChoice.Source.ringSearches cut .ht0
-  have target₀ : readTarget s₀ = c₀.val := by
-    rcases search₀.entry.target with ⟨impossible,_⟩ | carry
-    · cases impossible
-    · exact carry.trans (output₁ x.p.2.1 rfl)
-  obtain ⟨_,b₀,record₀,match₀,output₀⟩ :=
-    paid_record_of_fitted_search a Q u seed src fit ref fixed launch search₀ one₀
-      sameHash coeff sch c₀ target₀ (endpoints .ht0)
-  have sel₀ : rec0 hb C x.p.2 y = some b₀ := by
-    have tag₀ : (branch hb C).tag hb x.p.2 y =
-        some (x.p.2,tau hb 0 (treeNumber x.p .ht0) y,c₀) := by
-      change ((suffix hb C).next hb (fun d t c => ((C.ht1 d).successes t c).select)
-        x.p.2.2 y).map _ = _
-      rw [sel₁] <;> rfl
-    rw [rec0, Step.next, tag₀, Option.bind_some]
-    exact Cylinders.select_of_success _ record₀ match₀
-  obtain ⟨clear,owner⟩ := clear_ownerCarry_of_rec0 hb C y x.p sel₀
-  refine ⟨b₀,sel₀,clear,?_⟩
-  change (ownerCarry hb C x.p y).val = _
-  rw [owner]
-  exact (output₀ x.p.1 rfl).symm
+  have direct (q : Query) (hq : DirectGate.Direct q) : x.h q = u.reference (bank a Q) q := by
+    rw [sameHash,← ref]
+    obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
+    exact DirectGate.read attached keep (bank a Q)
+      (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) hq
+  exact paid_receipt_cascade_of_direct a Q I u seed launch cut coeff sch direct
+    endpoints b₃ initial launchCarry
 
 private theorem record_of_select {J : Type} {l : ℕ} (C : Cylinders J l)
     {v : J → Ans} {b : Opp l} (selected : C.select v = some b) :
@@ -439,6 +467,7 @@ theorem clear_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 #print axioms top_record_of_launch_of_direct
 #print axioms top_record_of_fitted_launch
+#print axioms paid_receipt_cascade_of_direct
 #print axioms paid_receipt_cascade
 #print axioms measured_paid_ringCut
 #print axioms clear_paid_ringCut
