@@ -1472,6 +1472,13 @@ note = "BandRebalance2752.md"
 line_count = 6
 sha256 = "1d33d269098e3fc0eee4a869c3adf4cc07bf35fc519c1d2ecdc055272056570d"
 
+[SieveBinsPilot2752]
+note = "InteriorBandSievePilot2752.md"
+lines = [
+  "main: 34 exports, 306 checked goodE statements",
+  "Data5: 108 rectangles cover 2142 cells once",
+]
+
 [BandSieve2752]
 note = "BandSieve2752.md"
 line_count = 2
@@ -2908,10 +2915,3 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
-
-[SieveBinsPilot2752]
-note = "InteriorBandSievePilot2752.md"
-lines = [
-  "main: 34 exports, 306 checked goodE statements",
-  "Data5: 108 rectangles cover 2142 cells once",
-]
