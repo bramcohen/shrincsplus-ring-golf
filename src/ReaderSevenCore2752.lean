@@ -1,4 +1,5 @@
 import ReaderSevenSaturation2752
+import ReaderFiniteCore2752
 
 /-! ReaderSevenCore2752.md. Remove all copies incident to a fitting key and repeat. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -75,42 +76,42 @@ local notation "wordsAt" => coreWords a Q input b₀ desks
 local notation "withoutKey" => fun (s : Finset I) (k : Key) =>
   s.filter fun i => ¬ ∃ w, edgeAt i (k,w)
 
+local notation "coreEdge" => fun (i : I) (k : Key) (w : Answer) => edgeAt i (k,w)
+local notation "limits" => fun _ : Key => 2^256 * physicalCap 7
+
+theorem seven_active_hit_iff (i : I) (live : i ∈ activeSet) (U : Key → Answer → Prop) :
+    coveredBy U i ↔ FiniteCore.hit coreEdge U i := by
+  have silent : ¬ termAt i := (mem_filter.mp live).2.2
+  constructor
+  · rintro (sig | ⟨l,w,e,h⟩)
+    · exact (silent sig).elim
+    · exact ⟨((family i).tag,l),w,⟨rfl,e⟩,h⟩
+  · rintro ⟨k,w,e,h⟩
+    have tag : (family i).tag = k.1 := e.1
+    refine .inr ⟨k.2,w,e.2,?_⟩
+    rw [tag]
+    exact h
+
+theorem seven_extends_iff (s : Finset I) :
+    extendsAt s ↔ FiniteCore.extendsOn activeSet coreEdge limits s := by
+  have hit := seven_active_hit_iff a Q input b₀ desks d f menu point complete
+  constructor
+  · intro ext U valid
+    obtain ⟨V,hv,h⟩ := ext U valid
+    refine ⟨V,hv,?_⟩
+    intro i live old
+    exact (hit i live V).mp (h i live (old.imp_right (hit i live U).mpr))
+  · intro ext U valid
+    obtain ⟨V,hv,h⟩ := ext U valid
+    refine ⟨V,hv,?_⟩
+    intro i live old
+    exact (hit i live V).mpr (h i live (old.imp_right (hit i live U).mp))
+
 theorem seven_remove_key (s : Finset I) (ext : extendsAt s)
     (k : Key) (fits : FitsRow 7 (wordsAt s k)) :
     extendsAt ((withoutKey) s k) := by
-  intro U valid
-  let W := fun (l : Key) => if l = k then wordsAt s l else U l
-  have ok : Admissible seven W := by
-    intro l
-    by_cases eq : l = k
-    · subst l
-      simpa only [W, if_pos rfl] using fits
-    · simpa only [W, if_neg eq] using valid l
-  obtain ⟨V,hv,keeps⟩ := ext W ok
-  refine ⟨V,hv,?_⟩
-  intro i live h
-  apply keeps i live
-  by_cases inside : i ∈ s
-  · right
-    by_cases touches : ∃ w, edgeAt i (k,w)
-    · obtain ⟨w,edge⟩ := touches
-      refine .inr ⟨k.2,w,edge.2,?_⟩
-      have tag : (family i).tag = k.1 := edge.1
-      rw [tag]
-      change W k w
-      rw [show W k = wordsAt s k from if_pos rfl]
-      exact ⟨i,inside,edge⟩
-    have old := h.resolve_left (fun no => no (mem_filter.mpr ⟨inside,touches⟩))
-    rcases old with signalHit | ⟨l,w,edge,keep⟩
-    · exact .inl signalHit
-    refine .inr ⟨l,w,edge,?_⟩
-    have ne : ((family i).tag,l) ≠ k := by
-      intro eq
-      apply touches
-      rw [← eq]
-      exact ⟨w,rfl,edge⟩
-    simpa only [W, if_neg ne] using keep
-  · exact .inl inside
+  have equiv := seven_extends_iff a Q input b₀ desks d f menu point complete
+  exact (equiv _).mpr (FiniteCore.remove_key activeSet coreEdge limits s ((equiv s).mp ext) k fits)
 
 def sevenCore (s : Finset I) : Prop :=
   s ⊆ activeSet ∧ ∀ k w, wordsAt s k w →
@@ -118,28 +119,8 @@ def sevenCore (s : Finset I) : Prop :=
 
 theorem seven_core_exists :
     ∃ s : Finset I, sevenCore a Q input b₀ desks d f menu point complete s ∧ extendsAt s := by
-  let possible := fun n : ℕ => ∃ s : Finset I, s ⊆ activeSet ∧ extendsAt s ∧ s.card = n
-  have baseCase : ∃ n, possible n := by
-    refine ⟨_,activeSet,Subset.rfl,?_,rfl⟩
-    intro U valid
-    refine ⟨U,valid,?_⟩
-    intro i hi h
-    exact h.resolve_left (fun no => no hi)
-  obtain ⟨s,sub,ext,eq⟩ := Nat.find_spec baseCase
-  refine ⟨s,⟨sub,?_⟩,ext⟩
-  intro k w witness
-  by_contra! fits
-  let t := (withoutKey) s k
-  have small : t ⊂ s := by
-    refine ⟨filter_subset _ _,?_⟩
-    intro incl
-    obtain ⟨i,hi,edge⟩ := witness
-    exact (mem_filter.mp (incl hi)).2 ⟨w,edge⟩
-  have nextExt : extendsAt t :=
-    seven_remove_key a Q input b₀ desks d f menu point complete s ext k fits
-  have opt : Nat.find baseCase ≤ t.card :=
-    Nat.find_min' baseCase ⟨t,fun _ h => sub (small.1 h),nextExt,rfl⟩
-  exact (not_lt_of_ge (eq.le.trans opt)) (card_lt_card small)
+  obtain ⟨s,sub,ext,over⟩ := FiniteCore.exists_core activeSet coreEdge limits
+  exact ⟨s,⟨sub,over⟩,(seven_extends_iff a Q input b₀ desks d f menu point complete s).mpr ext⟩
 
 theorem seven_core_bound :
     ∃ s : Finset I, sevenCore a Q input b₀ desks d f menu point complete s ∧
@@ -238,6 +219,8 @@ theorem seven_population_of_light_key
 
 #print axioms seven_core_budget_iff
 #print axioms seven_population_of_light_key
+#print axioms seven_active_hit_iff
+#print axioms seven_extends_iff
 #print axioms seven_remove_key
 #print axioms seven_core_exists
 #print axioms seven_core_bound

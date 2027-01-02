@@ -1,4 +1,5 @@
 import ReaderWeightedExceptions2752
+import ReaderFiniteClauses2752
 
 /-! ReaderSevenSlack2752.md. Split points only after fixing the common targets. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -57,23 +58,6 @@ local notation "edgeAt" => copyClause a Q input b₀ desks seven
 local notation "countAt" => sevenMissCount a Q input b₀ desks d f menu point complete
 local notation "chosen" => sharedSevenTargets a Q input b₀ desks d f menu point complete
 
-theorem split_grid_card {X : Type} (E : Finset X) (B : ℕ) (δ : ℚ) (nn : 0 ≤ δ) :
-    (E.card : ℚ) ≤ B + δ ↔
-      ∃ L : Finset X, L ⊆ E ∧ L.card ≤ B ∧ ((E \ L).card : ℚ) ≤ δ := by
-  constructor
-  · intro cap
-    by_cases h : E.card ≤ B
-    · refine ⟨E,Subset.rfl,h,?_⟩
-      simpa using nn
-    · have le : B ≤ E.card := by omega
-      obtain ⟨L,sub,sz⟩ := exists_subset_card_eq le
-      refine ⟨L,sub,sz.le,?_⟩
-      rw [card_sdiff_of_subset sub, sz, Nat.cast_sub le]
-      exact sub_le_iff_le_add'.mpr cap
-  · rintro ⟨L,sub,sz,rem⟩
-    rw [card_sdiff_of_subset sub, Nat.cast_sub (card_le_card sub)] at rem
-    exact (sub_le_iff_le_add'.mp rem).trans (add_le_add (Nat.cast_le.mpr sz) le_rfl)
-
 local notation "BaseGrid" => PairGrid (S.P.space (Q - 6))
 local notation "candidate" => launchCandidate a Q input b₀ desks d f menu point complete
 local notation "markedAtGrid" => gridCovered a Q input b₀ desks d f menu point complete seven chosen
@@ -107,7 +91,6 @@ theorem seven_split_candidate (L : Finset BaseGrid) (sub : L ⊆ missed)
   have hz : z ∈ missed := mem.elim (fun m => sub m) (fun m => (mem_sdiff.mp m).1)
   exact (mem_filter.mp hz).2
 
-#print axioms split_grid_card
 #print axioms seven_slack_iff
 #print axioms seven_split_covers
 #print axioms seven_split_candidate
