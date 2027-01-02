@@ -87,6 +87,7 @@ inductive NativeOfferTape (l : Layer) (I : Inputs) (h : Hash) : Heap → List Qu
   | final {H : Heap} (round : NativeOfferRound l I h H) :
       NativeOfferTape l I h H round.reads [round.offer]
   | more {H : Heap} (round : NativeOfferRound l I h H) {rs : List Query} {offers : List (NativeOffer l I)} :
+      screenedRootOffer l h (round.state.getMem 0x18f0).toNat round.state = false →
       NativeOfferTape l I h round.offer.heap rs offers →
       NativeOfferTape l I h H (round.reads ++ rs) (round.offer :: offers)
 
@@ -234,7 +235,8 @@ theorem together_with_judged_offers {P : Query → Prop} {H : Heap} {s : Machine
       have debit := first.smaller
       omega
     refine ⟨tag,calls ++ rs,w,round.offer :: offers,valid,first.append tail,allowJoin ok allowTail,
-      fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),.more round receipts,
+      fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),
+      .more round (act.resume_screened_false mine rfl) receipts,
       .resume round.offer (act.resume_screened_false mine carry) judges,frames,credit,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd

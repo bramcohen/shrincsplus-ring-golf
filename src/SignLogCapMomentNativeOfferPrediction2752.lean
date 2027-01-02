@@ -42,7 +42,7 @@ theorem NativeOfferTape.predicts_common_prefix {ι : Type} {l : Layer} {I : Inpu
     | cons x xs =>
       obtain ⟨read,_⟩ := predicted_round pred round start (frames round.offer (by simp))
       simp [read]
-  | more round tail ih =>
+  | more round _ tail ih =>
     cases indices with
     | nil => simp
     | cons x xs =>

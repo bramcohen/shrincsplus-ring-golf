@@ -1,5 +1,6 @@
 import SignLogCapMomentRootOfferPayloads2752
 import SignLogHeapTraceBound2752
+import SignLogCapMomentScreenedOfferClock2752
 
 /-! Query accounting by exact installed record growth.
 See docs/reduction/SharedNativeTreeCharges2752.md. -/
@@ -7,6 +8,7 @@ See docs/reduction/SharedNativeTreeCharges2752.md. -/
 namespace Alias29.U2752.LogHeap.Logical.Traverse
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
+open SignerLog.Scan.Offers (screenedRootOffer)
 open LowerFrames (count)
 open Finset
 open scoped BigOperators
@@ -216,7 +218,7 @@ theorem NativeOfferTape.realized_query_count {l : Layer} {I : Inputs} {h : Hash}
     obtain ⟨extra,eq,possible⟩ := stop.native_tree_charge seek shape
     exact ⟨_,t,extra,real,by simpa using eq,by rcases possible with zero | ⟨one,_⟩ <;> omega⟩
   | final round => exact ⟨round.offer.heap,round.state,0,round.hit.real,by simpa using round.query_count,by decide⟩
-  | more round rest ih =>
+  | more round _ rest ih =>
     obtain ⟨G,t,extra,real,tail,small⟩ := ih
     have first := round.query_count
     refine ⟨G,t,extra,real,?_,small⟩
@@ -229,11 +231,52 @@ theorem NativeOfferTape.query_count {l : Layer} {I : Inputs} {h : Hash} {H : Hea
   obtain ⟨G,_,extra,_,count,small⟩ := tape.realized_query_count
   exact ⟨G,extra,count,small⟩
 
+/-- On an accepted tape the final charge is at the heap of the last offer. -/
+theorem NativeOfferTape.accepted_end_charge {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    {qs : List Query} {offers : List (NativeOffer l I)} {last : NativeOffer l I}
+    (tape : NativeOfferTape l I h H qs offers) (ending : offers.getLast? = some last)
+    (yes : screenedRootOffer l h (last.state.getMem 0x18f0).toNat last.state = true) :
+    storedQueryCount l H + qs.length = storedQueryCount l last.heap + offers.length := by
+  induction tape with
+  | miss => cases ending
+  | final round =>
+    have same : round.offer = last := Option.some.inj ending
+    rw [← same]
+    exact round.query_count
+  | @more H round rs tail no rest ih =>
+    cases tail with
+    | nil =>
+      have same : round.offer = last := Option.some.inj ending
+      rw [← same] at yes
+      exact False.elim (Bool.noConfusion (no.symm.trans yes))
+    | cons o os =>
+      rw [List.getLast?_cons_cons] at ending
+      have later := ih ending
+      have first := round.query_count
+      rw [List.length_append,List.length_cons]
+      omega
+
+theorem NativeOfferTape.accepted_query_count {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    {qs : List Query} {offers : List (NativeOffer l I)} {carry : ℕ} {tag : Option Heap}
+    (tape : NativeOfferTape l I h H qs offers) (statuses : NativeOfferStatuses l I h carry tag offers)
+    (success : tag.isSome = true) (fixed : ∀ o ∈ offers, (o.state.getMem 0x18f0).toNat = carry) :
+    ∃ last ∈ offers, offers.getLast? = some last ∧
+      storedQueryCount l H + qs.length = storedQueryCount l last.heap + offers.length := by
+  obtain ⟨declined,last,reads,_,yes⟩ := statuses.accepted_prefix success
+  have found : last ∈ offers := by simp [reads]
+  have ending : offers.getLast? = some last := by simp [reads]
+  have native : screenedRootOffer l h (last.state.getMem 0x18f0).toNat last.state = true := by
+    rw [fixed last found]
+    exact yes
+  exact ⟨last,found,ending,tape.accepted_end_charge ending native⟩
+
 #print axioms native_tree_step_charge
 #print axioms native_tree_trail_charge
 #print axioms SeekStop.realized_end
 #print axioms NativeOfferTape.realized_query_count
 #print axioms NativeOfferTape.query_count
+#print axioms NativeOfferTape.accepted_end_charge
+#print axioms NativeOfferTape.accepted_query_count
 
 end
 end Alias29.U2752.LogHeap.Logical.Traverse

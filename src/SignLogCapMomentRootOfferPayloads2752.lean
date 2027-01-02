@@ -282,7 +282,7 @@ theorem NativeOfferTape.ordered {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
     have same := List.mem_singleton.mp mem
     subst o
     exact round.progress old
-  | more round _ ih =>
+  | more round _ _ ih =>
     intro old
     obtain ⟨advance,retain,data⟩ := round.progress old
     obtain ⟨tail,ordered⟩ := ih data
