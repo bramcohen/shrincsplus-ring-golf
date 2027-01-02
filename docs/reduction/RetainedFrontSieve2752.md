@@ -282,3 +282,35 @@ The local kernel build completed the two walk modules, the universal
 menu aggregation module, and the split bound. All four retain their
 public statements. The full front and its consumers need a shared
 queue build of this revision.
+
+### Shared VM result and one-column shard plan
+
+Measured by shared build queue job
+`20270102T112940-Codex-Cedar-front-helpers-validpath` at
+`ff9c00504b83f79d38f083815fe86ccb07dfcb55`: 101 modules built,
+six failed or were skipped, peak 8,988 MiB, zero private imports.
+`Uniform2752FrontSieveColumns` built with exit status 0 and 0.71 seconds
+elapsed in its per-module log. Each of the three seven-column
+`Uniform2752RetainedFrontUnivMenuShard` files hit the 3,600-second module
+limit (exit 124; maximum RSS 1,750,916, 1,752,108 and 1,752,220 KiB for
+shards 0, 1 and 2 respectively, from their per-module `/usr/bin/time` logs);
+`UnivMenuAll` and
+`RetainedFrontSieveFast` were skipped. The earlier estimate of 10–30 seconds
+per seven-column shard in `RetainedTablesFront2752.md` is contradicted by
+this measurement. There is no front-consumer kernel pass from this job.
+
+Approach: materialize each of the 21 universal menu columns in a separate
+module as `eval% computeUnivCol candidates col`, with an equality checked by
+`decide +kernel`. Keep the three seven-column shard names as lightweight
+aggregators of their seven column constants. The defining equation of
+`computeUnivShard` maps `computeUnivCol candidates` over `List.range'`, so a
+shard equality follows by expanding only the seven list constructors and
+rewriting the seven column equalities. `univMenuAll_eq` and its consumers keep
+their statements. The exact computation and the kernel equality for each
+one-column module remain to be measured; a shorter runtime is an estimate,
+not a proof or a measured result. No numerical certificate claim changes.
+
+Measured source plan after writing the one-column modules:
+`Uniform2752RetainedFrontSieveFast` has 127/1,000 source entries and
+493,659/33,554,432 bytes (`python3 tools/build.py --source-size` on the
+working tree). These figures do not establish that any new column passes Lean.
