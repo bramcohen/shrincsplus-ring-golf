@@ -1,0 +1,145 @@
+# The reached shared Owner stage: a cylinder-local joint coupling
+
+This note addresses `CERT.3.2.7.0.u8`. It separates the reusable
+probabilistic argument from the physical replay and defect estimates that
+must be proved for the installed signer. The Owner stage is the final
+stage `n = s.val` of `InstalledSharedFiberPrices`, after all shared HT
+stages. Its successful endpoint is `Issue.Opening.Typed`.
+
+## The exact observed fiber
+
+Fix the cut `i,j`, class `c`, stratum `s`, observation `z`, and a table
+`g0` satisfying `obs s.val g0 = z` and `reach s.val g0`. Let
+
+* `E(g) := obs s.val g = z ∧ reach s.val g`,
+* `S := sharedStageCoords sk top m i (e s.val g0) g0`, and
+* `C(g) := Cyl S (fun q => g0 q.val) g`.
+
+`shared_stage_cylinder` gives `E = C`. In particular, this is a
+conditional statement on the *actual reached fiber*, not a partition
+made from the full future trace. The context equality on `C` fixes
+the selected Owner width by `shared_width_of_ctx`; denote it by `w`.
+The carry at the stage start is fixed as well if it is read from the
+observed machine state. Its needed range is `carry < newCT 0`.
+
+If `E` is empty, both desired weighted expectations are zero. Thus
+all the following work is for a witnessed cylinder of positive mass.
+
+## One-cylinder ordinary moment
+
+Write `R = blockRate BUDGET_SIGN`, `K(g)` for the number of blocks
+between `e s.val g` and `e (s.val+1) g`, and `P(g)` for the final Owner
+pass. Add an independent ideal auxiliary Owner table
+`y : OwnerAux w`. Let `G(g,y)` assert that the physical run and the
+enlarged ideal tape satisfy the good-domain correspondence. This is a
+**joint** predicate: merely projecting it to a predicate on `g` loses
+the request-label coupling.
+
+For this fixed cylinder, a fresh labelled request selector
+
+```lean
+ask : ℕ → List (BitVec 256) →
+  Option (Unread S × InstalledOwnerSite w)
+```
+
+and a finite horizon `T` should enumerate only the physical first
+reads made in the Owner pass. Known or repeated reads are replayed
+from the already observed table or earlier answers. The request
+prefix argument in `SharedOrdinalTapeReplay2752.md` then identifies
+each selected physical answer with its ordinal ideal site after
+`ordinalCouple ask T`.
+
+The required pointwise good-domain implication is, for every unread
+table `z0` and ideal auxiliary table `y`, with
+`g = mergeCyl S v z0` and the exchanged tape `exp_tp`,
+
+```text
+P(g) ∧ G(g,y) ⇒
+  Goodn merkleNodeOf rsd (shape w) exp_tp.1.1
+  ∧ K(g) ≤ ownerFixedBlocks w + 97
+           + needed merkleNodeOf rsd (accept 0 carry screened) exp_tp.1.
+```
+
+The second conjunct counts *every* compression from the actual stage
+start through the first typed Owner return. Any blocks before the
+first Owner request, on rejection, or in a restart belong to `K` and
+must be accounted for in the fixed term or in an explicitly proved
+separate term. The existing `owner_joint_cylinder_le` then yields
+
+```text
+E_{(g,y)}[1_C(g) 1_P(g) 1_G(g,y) R^K(g)]
+  ≤ zWidth(w) · CountScreen.multiplier(0) / 10^10 · Pr(C).
+```
+
+The theorem can be applied with the single cylinder `C`; no global
+disjoint partition is needed. This observation avoids constructing
+future-dependent fibers and keeps the carry fixed before the Owner
+randomness is exchanged.
+
+## Defects and the numerical split
+
+There are two independent defect obligations on the *same* cylinder:
+
+```text
+Pr_{(g,y)}[C(g) ∧ P(g) ∧ ¬G(g,y)]
+  ≤ stageBadQ(0) · Pr(C),
+Pr_g[C(g) ∧ ¬P(g)]
+  ≤ stageFailQ(0) · Pr(C).
+```
+
+The second expectation may equivalently be over `(g,y)`, because its
+indicator ignores `y`. It is **not** implied by the first estimate:
+an execution can fail before any good-tape comparison is attempted.
+
+Independently, the installed machine must give the hard bound
+
+```text
+C(g) ⇒ K(g) ≤ widthBlocks(widthIndex w) + 1250000.
+```
+
+Then `owner_hard_pow_le` bounds `R^K` by
+`zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
+successful moment into `G` and `¬G`, use the ordinary moment on
+the former and hard price times bad probability on the latter. Use
+hard price times failure probability on `¬P`. The resulting two
+coefficients are exactly
+
+```text
+zWidth(w) · ownerCoeffA0Q
+  = zWidth(w) · (CountScreen.multiplier(0)/10^10
+                    + priceQ(1250000) · stageBadQ(0)),
+zWidth(w) · ownerCoeffF0Q
+  = zWidth(w) · priceQ(1250000) · stageFailQ(0).
+```
+
+This is the `stage_joint_succ_fail_split` argument already used for
+fresh Owner, now on the reached shared Owner cylinder. Since both
+coefficients are nonnegative and
+`zWidth(w) ≤ sharedWidthCap`, they imply the exact `sharedBackA s s.val`
+and `sharedBackF s s.val` inequalities. `FailC` is `¬PassC` at the
+first stop, as in the reached HT argument; this equivalence must be
+checked at the final Owner branch too.
+
+This argument proves both `InstalledSharedFiberPrices` clauses at
+`n = s.val` once the physical replay, hard cap, bad mass, and failure
+mass are supplied. The failure continuation quote and final typed
+output price are separate endpoint facts in `SharedReplayStageEnds2752.md`.
+
+## Why the existing ideal bound alone does not close u8
+
+The ideal weighted moment controls `P ∧ G` only. For a one-point
+probability space, let `C` hold, `P` fail, and let `G` be false. The
+ordinary moment is zero regardless of `K`, while the required failure
+moment is `R^K > 0`. Likewise, with `P` true and `G` false, the
+ordinary moment is zero while the successful moment is positive.
+Thus neither requested stage inequality follows from
+`owner_ideal_bound` without the hard cap and the two conditional
+defect bounds. A plain unweighted success probability is also
+insufficient when `K` varies.
+
+The concrete work remaining is to build `ask` from the installed
+Owner request tape and prove that it uses fresh pairs of unread
+physical coordinate and ideal Owner site; establish the good-domain
+block comparison above; prove the hard block bound at the first
+stage stop; and bound both defects on the reached cylinder. These
+are the precise interfaces to be filled before asserting u8 in Lean.
