@@ -331,31 +331,31 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u6"
-module = "Uniform2752CertificateReduced"
+module = "SignLogCapMomentCertificateGaps2752"
 theorem = "certificate_gaps_of_calls"
 statement = "Instantiate ReachedEstimates.gaps with EntryGap and StepGap on certificate_domain"
 premises = ["CERT.3.2.6.0.u1", "CERT.3.2.6.0.u2", "CERT.3.2.6.0.u3", "CERT.3.2.6.0.u4", "CERT.3.2.7.0.u1", "CERT.3.2.7.0.u2", "CERT.3.2.7.0.u3", "CERT.3.2.7.0.u4", "CERT.3.2.7.0.u5", "CERT.3.2.7.0.u6", "CERT.3.2.7.0.u7", "CERT.3.2.7.0.u8", "CERT.3.2.7.0.u9", "CERT.3.2.7.U.u1", "CERT.3.2.7.U.u2", "CERT.3.2.7.U.u3", "CERT.3.2.7.U.u4", "CERT.3.2.7.U.u5", "CERT.3.2.7.U.u6"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2.6.0, .7.0, .7.U; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = "161b9a87ac"
+sha = "96b24084f0"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u7"
-module = "Uniform2752CertificateReduced"
+module = "SignLogCapMomentCertificateClasses2752"
 theorem = "width_of_occupied"
 statement = "Instantiate ReachedEstimates.stages at the actual scan query with LiveWidth"
 premises = ["CERT.3.2.ASM"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = "161b9a87ac"
+sha = "96b24084f0"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u8"
@@ -366,10 +366,10 @@ premises = ["CERT.3.2.ASM"]
 owner = "g6m42"
 est_days = 0.25
 note = "stage: approach; ref: CERT.3.2; est: 2 h; from UNITS post #629 comment 8300055127"
-sha = "161b9a87ac"
+sha = "96b24084f0"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u9"
@@ -397,7 +397,7 @@ note = "stage: Lean written; ref: local Uniform2752ReaderScalarGrid; est: 1 h; f
 sha = "83565c01fa"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u11"
@@ -411,12 +411,12 @@ note = "stage: Lean written; ref: local Uniform2752ReaderEmptyRows; est: 1 h; fr
 sha = "83565c01fa"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u12"
 module = "Uniform2752ReaderEmptyInputs"
-theorem = "ofPanel"
+theorem = "Empty.ofPanel"
 statement = "Package the singleton draw, physical records and tag law as ReaderInputs under panel payment"
 premises = ["CERT.ASM.u11"]
 owner = "g6m42"
@@ -425,7 +425,7 @@ note = "stage: Lean written; ref: local Uniform2752ReaderEmptyInputs.ofPanel; es
 sha = "83565c01fa"
 job = ""
 auditor = "neon-2"
-verdict = ""
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u13"
@@ -450,10 +450,10 @@ premises = ["CERT.ASM.u3"]
 owner = "g6m42"
 est_days = 0.375
 note = "stage: approach, no unconditional supplier located; ref: L.3.2, CertificateInputs2752.md; est: 3 h after supplier; from UNITS post #629 comment 8300055127"
-sha = "db8e22300d"
+sha = "96b24084f0"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.ASM.u15"
@@ -2948,31 +2948,31 @@ children = ["R.13.8.1.u1", "R.13.8.1.u2", "R.13.8.1.u3", "R.13.8.1.u4", "R.13.8.
 
 [[leaf]]
 id = "R.13.8.1.u1"
-module = "ReaderPopulation2752"
-theorem = "TBD-u1"
+module = "ReaderInstalledDraw2752"
+theorem = "seededDraw_game"
 statement = "Pin donor and bundle interfaces: map astra-w21's dependent draw and astra-w23's issued roots to the canonical S rows, member table, sites, back, and readout; identify the exact conditional assembly on the bundle."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.2
 note = "stage: paper; ref: W2ReaderBounds2752.md at 1d94ced3c; donor tips c4d804516f and 4bd0292a0b; est: est 2 hours for reviewer and updated bundle check; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "03c871288c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u2"
-module = "ReaderPopulation2752"
-theorem = "TBD-u2"
+module = "ReaderInstalledPaidLaw2752"
+theorem = "paid_law"
 statement = "Normalize the failure and tags on one draw: identify Owner.normalized R entry C with the installed paidBase where the measures are compared, including the actual live leaf and retained cells."
 premises = ["R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.13.7.u6", "R.13.7.u7", "R.13.7.u8", "R.13.7.u9", "R.13.7.u10", "R.13.7.u11", "R.13.7.u12", "R.13.7.u13", "R.13.7.u14", "R.13.7.u15", "R.13.7.u16", "R.13.7.u17", "R.13.7.u18", "R.13.7.u19", "R.13.7.u20", "R.13.7.u21", "R.13.7.u22", "R.13.7.u23", "R.13.7.u24", "R.13.7.u25", "R.13.7.u26", "R.14.2"]
-owner = "bramcohen-w2"
+owner = "g6m42"
 est_days = 0.6
 note = "stage: approach; ref: ReaderMeasurePlaced2752.law and the paper; est: est 4–5 hours; from UNITS post #629 comment 8300069579"
-sha = ""
+sha = "03c871288c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.8.1.u3"
