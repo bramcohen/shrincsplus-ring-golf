@@ -90,7 +90,7 @@ cannot discharge those semantic equalities by themselves.
 
 ## The fixed canonical-endpoint permutation
 
-This is the endpoint adapter of g6r7's ReaderChainNormalize2752 paper
+This is the endpoint adapter of g6r7's ReaderChainTable2752 paper
 at ba2710f5b6b154c33a2bb4ab019b53755a0e4678 (#680). Use endpoints
 indexed by a layer in Fin 4, a tree in Fin (treesL l), a leaf in
 Fin (leaves l), and j in Fin 3. The class of its q_end is
