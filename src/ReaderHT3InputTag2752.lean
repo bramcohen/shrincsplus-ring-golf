@@ -36,7 +36,7 @@ open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey)
-open Count (Ordered physicalZeros)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (physicalZeros)
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
@@ -569,7 +569,7 @@ theorem bounded_offer_of_ringCut_and_activeObservation (a : Adversary signSub.si
   rw [← sameHash] at keep
   have examined : ∀ o t i, e.present o t i →
       ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
-  have physical := Ordered.activeObserved attach keep (bank a Q)
+  have physical := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved attach keep (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro examined
   have ready := cut.facts.2.1
   obtain ⟨z,leftStart,rightStart,front,rows⟩ := firstSeeksWithRows launch ready
@@ -580,11 +580,11 @@ theorem bounded_offer_of_ringCut_and_activeObservation (a : Adversary signSub.si
       front.pre.trans (pre.trans post),by omega⟩
   · subst m
     have no := front.mixedZero
-      (g := Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h)
-      launch rows left.1 retry start high (Ordered.focusedVector _ _).symm
-      (fun q pub => Ordered.focusedSame _ _ (.inl pub))
-    unfold Ordered.observed at physical
-    obtain ⟨n,ok,_⟩ := Ordered.checkedSome physical
+      (g := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h)
+      launch rows left.1 retry start high (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector _ _).symm
+      (fun q pub => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inl pub))
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed at physical
+    obtain ⟨n,ok,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome physical
     exact (no ⟨n,ok.1⟩).elim
 
 theorem offer_of_ringCut_and_activeObservation (a : Adversary signSub.sizes) (Q : ℕ)
