@@ -370,5 +370,44 @@ theorem eA_of_fibre_hits {L : Type} [Fintype L]
 #print axioms eM_of_fibre_hits
 #print axioms eA_of_fibre_hits
 end LiveFees
+
+namespace LiveFees
+open _root_.Alias29.U2754.Images (request installationSeed)
+open _root_.Uniform2752.Reader.Prep (Tags)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+
+/-- The four hit and first-state bounds on one installed grid (R.13.6.1). -/
+theorem hit_dq_mid_up_j_bounds
+    {V Key Z : Type} [Fintype Z] [DecidableEq Key] {F : Key → Failures}
+    {T : Tags Key Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
+    (rows : Member F T a D R → SignedRow V) (Q : ℕ)
+    [MemberTab (Member F T a D R) D]
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
+    (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D) :
+    let B := SignedRow.installedDraw rows Q sites back
+    let GD := WalkGates.installedGridData rows Q sites back
+    (∀ (ω : {o // B.usable o}) (a' s' : Half),
+      ind (∃ i < Q - 6, HitDQ (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+        (GD.Q ω) (GD.zavail ω) i) ≤ installedD0 B GD ω.1 a' s') ∧
+    (∀ (ω : {o // B.usable o}) (a' s' : Half),
+      ind (∃ i < Q - 6, HitMid (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+        (GD.M ω) (GD.hid ω) i) ≤ installedM B ω.1 a' s') ∧
+    (∀ (ω : {o // B.usable o}) (a' s' : Half),
+      ind (∃ i < Q - 6, HitUp (GD.Δ ω) (B.labels ω) (B.tree ω) (B.suffix ω)
+        (GD.U ω) i) ≤ installedA B GD ω.1 a' s') ∧
+    (∀ ω : {o // B.usable o},
+      (J (states (B.labels ω) (gridServiceP GD.Δ B.suffix ω) (B.tree ω) (Q - 6)) : ℚ) ≤
+        installedJx B GD ω.1) := by
+  let B := SignedRow.installedDraw rows Q sites back
+  let GD := WalkGates.installedGridData rows Q sites back
+  let Tf := WalkGates.installedTf rows Q sites back
+  exact ⟨installed_hD0 B GD,
+    installed_hM B GD Tf
+      (WalkGates.installedGridData_Δ rows Q sites back)
+      (WalkGates.installedGridData_gate rows Q sites back),
+    installed_hA B GD, installed_hJ B GD⟩
+
+#print axioms hit_dq_mid_up_j_bounds
+end LiveFees
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
