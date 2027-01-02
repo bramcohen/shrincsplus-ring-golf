@@ -22,7 +22,7 @@ with the identity embedding of the atom type. The required read
 equation is definitionally true because the abstract answer is
 (Fcirc P). Its conclusion is a physical `Catalog l I F M`
 whose root order starts with the model's prescribed root prefix.
-The prefix can be stated directly using `U.rootSlot w) by the raw
+The prefix can be stated directly using `U.rootSlot w` by the raw
 list equality. All of these conclusions use the same completed hash
 and the same catalogue.
 

@@ -102,6 +102,53 @@ theorem RootModel.complete_events {Q V : Type} {i : Fin 4} (M : RootModel Q V i)
   unfold RootModel.rootOf RootModel.rootSlot RootModel.ovfOf RootModel.ovfSlot
   rw [RootModel.rawPhys_complete]
 
+section Installed
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.LogHeap.Logical (Inputs)
+open Alias29.U2752.LogHeap.Logical.Upper (Catalog Loaded layerNumber load line model_lists)
+open UpperModel (Atom index model number)
+open Uniform2752.Digest (Place)
+
+/-- The completed nondraw hash at the installed packet encoding. -/
+def upperCompletedHash (l : Layer) (I : Inputs) (p : Place)
+    (words : Fin (model (layerNumber l) (number (layerNumber l))).T → Ans)
+    (fallback : Hash) : Hash :=
+  let U := model (layerNumber l) (number (layerNumber l))
+  completePacketWords
+    (fun j w => (U.ask j w).map (Atom.query (load I) (layerNumber l) p)) words fallback
+
+/-- The installed catalogue of the completed hash has the slot model's
+root order as a prefix. The fallback can independently supply offers. -/
+theorem upperCompleted_catalogue {l : Layer} {I : Inputs} {p : Place}
+    (loaded : Loaded l I p)
+    (words : Fin (model (layerNumber l) (number (layerNumber l))).T → Ans)
+    (fallback : Hash) :
+    let k := layerNumber l
+    let U := model k (number k)
+    (U.rootSlot words).Good (index k) → ¬ U.ovfSlot words →
+    ∃ M, Catalog l I (upperCompletedHash l I p words fallback) M ∧
+      (U.rootSlot words).order (index k) <+: (line l M 1).allPairs.map pack := by
+  classical
+  intro k U good safe
+  let F := upperCompletedHash l I p words fallback
+  let packet : Atom ↪ Query := ⟨Atom.query (load I) k p,Atom.query_inj (load I) k p⟩
+  let z : Atom → Ans := fun a => F (packet a)
+  have rawEq := RootModel.rawPhys_packet_complete U packet words fallback
+  change U.rawPhys z = U.rawSlot words at rawEq
+  have rootEq : U.rootOf z = U.rootSlot words := by
+    unfold RootModel.rootOf RootModel.rootSlot
+    rw [rawEq]
+  have ovfEq : U.ovfOf z ↔ U.ovfSlot words := by
+    unfold RootModel.ovfOf RootModel.ovfSlot
+    rw [rawEq]
+  have catalogs := model_lists (h := F) (z := z) loaded (Function.Embedding.refl Atom) (fun _ => rfl)
+  change (U.rootOf z).Good (index k) → ¬ U.ovfOf z → ∃ M,
+    Catalog l I F M ∧ (U.rootOf z).order (index k) <+: (line l M 1).allPairs.map pack at catalogs
+  rw [rootEq,ovfEq] at catalogs
+  exact catalogs good safe
+
+end Installed
+
 theorem calls_on_calls {A : Type} (h f : Hash) (p : OracleComp HashSpec A)
     (agree : ∀ q ∈ calls h p, f q = h q) : calls f p = calls h p := by
   induction p using OracleComp.inductionOn with
@@ -133,6 +180,7 @@ theorem TimedCalls.replay_at_fuel {h f : Hash} {im : Image} {s t : MachineState}
 
 #print axioms RootModel.complete_events
 #print axioms RootModel.rawPhys_packet_complete
+#print axioms upperCompleted_catalogue
 #print axioms TimedCalls.replay_at_fuel
 end
 end Alias29.U2752.LogCap.Price
