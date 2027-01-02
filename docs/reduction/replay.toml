@@ -2908,3 +2908,7 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3ShrincsLiteralCompact2752]
+note = "Carbon3ShrincsLiteralCompact2752.md"
+lines = ["RS15_SAMPLE_OK wide_unshared_ops=445 sample_bytes=1989->1241->132", "RS15_S2_OK reached_mods=224 rs01_s2_cost=453509 tier1_s2_save=216887 tier2_s2_save=388825"]
