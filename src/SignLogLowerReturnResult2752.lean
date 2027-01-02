@@ -10,7 +10,8 @@ open Attached.Route (row cursor Picked HeadTrail Report)
 open Attached.Route.LowerCall (Safe Preserved)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap H₀ shape_zero links_zero leaves)
 open Alias29.U2752.LogHeap.Logical.Traverse (Produced Won FinishAt ValidTag
-  OffersAt together allowJoin heapAllowed treeNumber zeroArchive)
+  OffersAt together_with allowJoin heapAllowed treeNumber zeroArchive judgeIndex)
+open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
 open Issue (Prefix TracePrefix)
 set_option autoImplicit false
@@ -79,15 +80,18 @@ theorem Builder.retained {h : Hash} {l : Layer} {s t : MachineState} {qs : List 
 
 #print axioms Builder.retained
 
-theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s := by
+theorem lowerReturnsClassifiedOfRecords (bounds : RecordBounds x.p l) :
+    LowerReturnsClassified x d w l y u s := by
   intro launch entry f
-  obtain ⟨t,qs,I,build,shared,tree,top,prev,fresh,allow,left,right⟩ :=
-    entry.commonBuild launch f
+  obtain ⟨t,qs,I,build,shared,tree,top,prev,fresh,allow,generic,left,right⟩ :=
+    entry.commonBuildClassified launch f
   obtain ⟨a,j,setup,empty,price,ready⟩ := build.setupSeek shared entry.counts
   obtain ⟨cs,room⟩ := ready.caller shared entry.req.pad
   have permit : OffersAt x.p l a := fun z fr => entry.callbackAllowed (ready.frame.trans fr)
-  obtain ⟨tag,rs,v,valid,run,ok,models⟩ := together f tree ready.seek cs permit (shape_zero l)
-    rfl (links_zero l) .empty zeroArchive
+  obtain ⟨tag,rs,v,valid,run,ok,labelled,models⟩ :=
+    together_with (P := fun q => row2752 q = some (addr (judgeIndex l) x.p))
+      f tree ready.seek cs permit (shape_zero l) rfl (links_zero l) .empty zeroArchive
+      (fun _ e => e) (fun _ fr => (entry.callbackClass (ready.frame.trans fr)).2)
   obtain ⟨b,base⟩ := left.run entry ready models
   obtain ⟨c,chosen⟩ := right.run entry ready models
   have frame := ready.frame.trans run.frame
@@ -100,11 +104,15 @@ theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w
     simpa only [List.nil_append] using buildTrace.trans (empty.trans searchTrace)
   refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),actual,?_,rep,frame,
     (entry.top.move build.retained).extend banks,
-    allowJoin allow ok,aligned⟩
+    allowJoin allow ok,aligned,⟨t,qs,rs,rfl,build,generic,fun q hq => ⟨ok q hq,labelled q hq⟩⟩⟩
   have enough := Retry.request_room x.p l
   unfold Retry.allowance
   omega
 
+theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s :=
+  (lowerReturnsClassifiedOfRecords bounds).project
+
 #print axioms matchModels
+#print axioms lowerReturnsClassifiedOfRecords
 #print axioms lowerReturnsOfRecords
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

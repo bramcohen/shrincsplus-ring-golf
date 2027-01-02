@@ -11,6 +11,7 @@ open Attached.Route (Report)
 open Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
 open Issue (Prefix TracePrefix)
+open Alias29.U2752.LogHeap.Logical.Traverse (HeapRows)
 set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
@@ -22,6 +23,25 @@ def LowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
       i + Retry.allowance x.p l ≤ reportSteps l ∧
       Report retryExtra x.p l s t ∧ Attached.Route.LowerCall.Preserved s t ∧ BankFrom x.old t ∧
       heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs
+
+/-- Separate the builder calls and the genuinely row-labelled tree/offer calls. -/
+def LowerPacketSplit (x : Paid) (l : Layer) (s : MachineState) (f : Hash) (qs : List Query) : Prop :=
+  ∃ (t : MachineState) (pre search : List Query),
+    qs = pre ++ search ∧ Builder f l s t pre ∧ (∀ q ∈ pre, common q) ∧ HeapRows x.p l search
+
+def LowerReturnsClassified (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : Prop :=
+  Launch x d w → Entry x d w l y u s → ∀ f : Hash,
+    ∃ t i qs, Prefix image f (stop l) s t i ∧ TracePrefix f (stop l) s t i qs ∧
+      i + Retry.allowance x.p l ≤ reportSteps l ∧
+      Report retryExtra x.p l s t ∧ Attached.Route.LowerCall.Preserved s t ∧ BankFrom x.old t ∧
+      heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs ∧ LowerPacketSplit x l s f qs
+
+theorem LowerReturnsClassified.project {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (run : LowerReturnsClassified x d w l y u s) : LowerReturns x d w l y u s := by
+  intro launch entry f
+  obtain ⟨t,i,qs,path,reads,cap,report,frame,bank,allowed,aligned,_⟩ := run launch entry f
+  exact ⟨t,i,qs,path,reads,cap,report,frame,bank,allowed,aligned⟩
 
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
 

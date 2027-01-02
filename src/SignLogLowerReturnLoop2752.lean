@@ -8,7 +8,8 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (parent Preserved slots)
 open Signer.Scan.Stores.UpperOffer (query)
-open SignerLog.Scan.TargetStages (permitted)
+open SignerLog.Scan.TargetStages (addr permitted)
+open Alias29.U2752.MaskClasses (row2752)
 open SignerLog.Scan.Offers (rootAction)
 open Uniform2752.Digest (Place)
 set_option autoImplicit false
@@ -45,6 +46,11 @@ def Together (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : Mac
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
+def TogetherWith (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState) (P : Query → Prop) :=
+  ∃ tag qs t, ValidTag l I h tag ∧ FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧ (∀ q ∈ qs, P q) ∧
+    ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
+      ∃ v, FinishRun l I h H b tag qs v
+
 theorem allowJoin (a : heapAllowed p l qs) (b : heapAllowed p l rs) :
     heapAllowed p l (qs ++ rs) := by
   intro q mem
@@ -56,11 +62,13 @@ theorem SearchSpan.hit (r : SearchSpan l I h G qs L M s t k) (one : G.active = 1
   · exact (ne one).elim
   · exact hit
 
-theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
     (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H)
-    (archive : Archive l I h H) :
-    Together p l I h H s := by
+    (archive : Archive l I h H)
+    (fromRow : ∀ q, row2752 q = some (addr (judgeIndex l) p) → P q)
+    (callback : ∀ t, Preserved s t → P (query (parent l) t)) :
+    TogetherWith p l I h H s P := by
   obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
   let start : Config := ⟨H,.seek,L₀⟩
   let last := (succ l I h)^[n] start
@@ -69,12 +77,14 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
       ∃ t k, SearchSpan l I h last.H qs L₀ last.L a t k :=
     charge.realize (books_true l) trivial shape seek caller
   have cost : SearchCost l H last.H L₀ last.L := charge.cost
-  have allow : heapAllowed p l qs := charge.allowed p tree
+  have labels := charge.rows p tree
+  have allow : heapAllowed p l qs := labels.allowed
+  have classified : ∀ q ∈ qs, P q := fun q hq => fromRow q (labels q hq).2
   obtain ⟨t,k,r⟩ := run s at0 cs
   by_cases active : last.H.active = 1
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
-    refine ⟨none,qs,v,trivial,done,allow,?_⟩
+    refine ⟨none,qs,v,trivial,done,allow,classified,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
@@ -87,6 +97,12 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
     have eq := List.mem_singleton.mp mem
     subst q
     exact permit t r.transfer.frame
+  have carryClass : ∀ q ∈ calls, P q := by
+    intro q mem
+    rcases List.mem_append.mp mem with found | offered
+    · exact classified q found
+    · rw [List.mem_singleton.mp offered]
+      exact callback t r.transfer.frame
   have lk : Links l last.H := charge.links
   have mine := (pairedTurn p lk hit hit act act (Side.refl l t)).2.1
   have peer (b : MachineState) (seek : AtSeek l I H b) (cb : Caller l I b) (sd : Side l s b) :
@@ -109,7 +125,7 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
       split_ifs at mode <;> cases mode
       · exact trivial
       · exact ⟨built,saved⟩
-    refine ⟨tag,calls,v,valid,r.finish cost active act mine,ok,?_⟩
+    refine ⟨tag,calls,v,valid,r.finish cost active act mine,ok,carryClass,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -121,9 +137,11 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
     have first := r.repeatAt cost hit act mine
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag,rs,w,valid,tail,allowTail,models⟩ := together h tree first.seek first.caller
-      nextPermit hit.shape active lk built saved
-    refine ⟨tag,calls ++ rs,w,valid,first.append tail,allowJoin ok allowTail,?_⟩
+    obtain ⟨tag,rs,w,valid,tail,allowTail,tailClass,models⟩ := together_with h tree first.seek first.caller
+      nextPermit hit.shape active lk built saved fromRow
+      (fun t fr => callback t (first.frame.trans fr))
+    refine ⟨tag,calls ++ rs,w,valid,first.append tail,allowJoin ok allowTail,
+      fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -135,10 +153,20 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
 termination_by slots s
 decreasing_by exact first.smaller
 
+theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+    (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
+    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H)
+    (archive : Archive l I h H) :
+    Together p l I h H s := by
+  obtain ⟨tag,qs,t,valid,run,allowed,_,peer⟩ := together_with (P := fun _ => True)
+    h tree at0 cs permit shape one links made archive (fun _ _ => trivial) (fun _ _ => trivial)
+  exact ⟨tag,qs,t,valid,run,allowed,peer⟩
+
 #print axioms Produced.last
 #print axioms allowJoin
 #print axioms SearchSpan.hit
 #print axioms ValidTag
 #print axioms Together
+#print axioms together_with
 #print axioms together
 end Alias29.U2752.LogHeap.Logical.Traverse
