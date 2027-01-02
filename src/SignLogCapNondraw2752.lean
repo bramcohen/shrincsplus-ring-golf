@@ -301,7 +301,7 @@ private theorem slotRead_not_nodup_cover {V : Type} {T cap : ℕ}
   exact ⟨(slot i, slot j), mem_image.mpr ⟨(i, j), mem_filter.mpr ⟨mem_univ _, hlt⟩, rfl⟩,
     (hlow _ _ heq).symm⟩
 
-private def mapPairs {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
+def mapPairs {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
     Finset (Fin T2 × Fin T2) :=
   S.image (fun p => (e p.1, e p.2))
 
@@ -310,6 +310,10 @@ private theorem mapPairs_sep {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) {S : Finset (
   intro p hp
   obtain ⟨q, hq, rfl⟩ := mem_image.mp hp
   exact fun heq => hsep q hq (e.injective heq)
+
+theorem mapPairs_card_le {T1 T2 : ℕ} (e : Fin T1 ↪ Fin T2) (S : Finset (Fin T1 × Fin T1)) :
+    #(mapPairs e S) ≤ #S :=
+  card_image_le
 
 private theorem union_sep {T : ℕ} {A B : Finset (Fin T × Fin T)}
     (hA : ∀ p ∈ A, p.1 ≠ p.2) (hB : ∀ p ∈ B, p.1 ≠ p.2) :
