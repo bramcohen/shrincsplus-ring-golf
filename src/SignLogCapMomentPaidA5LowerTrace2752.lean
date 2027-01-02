@@ -32,6 +32,32 @@ theorem a5_report_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ
   exact ⟨t,qs,report,frame,bank,aligned,TimedCalls.of_stopped path reads,allowed,
     fun q hq => permitted_off_message (allowed q hq) x.entry⟩
 
+/-- Keep the actual offer decisions on the tape carried to the successful handoff. -/
+theorem a5_matched_handoff_judged {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
+    ∃ (t v z : MachineState) (qs : List Query), AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs ∧
+      t.getReg .x10 = 1 ∧ heapAllowed x.p l qs ∧ TimedCalls x.h image s z qs ∧
+      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
+      nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
+      Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
+  obtain ⟨r,_,rs,path,reads,allowance,report,frame,bank,allowed,aligned,split⟩ :=
+    lowerReturnsWithOffers x d w l y u s launch entry x.h
+  have product : ProductAt x l y s (fun t qs => AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs) :=
+    productOfReturns_with entry path reads allowance report frame bank allowed aligned ⟨aligned,split⟩
+  obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry product
+  obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,⟨alignment,partition⟩,ordinary,suffix,ready,following,tab⟩ := handoff yes
+  have body := TimedCalls.of_stopped path reads
+  have full : TimedCalls x.h image s z qs := by
+    simpa only [List.append_nil] using body.trans (TimedCalls.of_steps ordinary)
+  have one : t.getReg .x10 = 1 := by
+    rcases alignment with ⟨_,b,j,pre,_,pc,zero,room⟩ | ⟨one,_⟩
+    · exact False.elim ((base_zero pre pc zero room) yes)
+    · exact one
+  exact ⟨t,v,z,qs,alignment,partition,one,allowed,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
+    suffix,ready,following,tab⟩
+
 /-- The native handoff is reached on the exact approved physical tape. -/
 theorem a5_matched_handoff_classified {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y u s)
@@ -42,17 +68,9 @@ theorem a5_matched_handoff_classified {x : Paid} {d w u s : MachineState} {l : L
       Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
       nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
       Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
-  obtain ⟨r,_,rs,path,reads,allowance,report,frame,bank,allowed,aligned,split⟩ :=
-    lowerReturnsClassified x d w l y u s launch entry x.h
-  have product : ProductAt x l y s (fun t qs => AlignedAt x.h x l y s t qs ∧ LowerPacketSplit x l s x.h qs) :=
-    productOfReturns_with entry path reads allowance report frame bank allowed aligned ⟨aligned,split⟩
-  obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry product
-  obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,⟨alignment,partition⟩,ordinary,suffix,ready,following,tab⟩ := handoff yes
-  have body := TimedCalls.of_stopped path reads
-  have full : TimedCalls x.h image s z qs := by
-    simpa only [List.append_nil] using body.trans (TimedCalls.of_steps ordinary)
-  exact ⟨t,v,z,qs,alignment,partition,allowed,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
-    suffix,ready,following,tab⟩
+  obtain ⟨t,v,z,qs,alignment,partition,_,allowed,full,off,suffix,ready,following,tab⟩ :=
+    a5_matched_handoff_judged launch entry yes
+  exact ⟨t,v,z,qs,alignment,partition.classified,allowed,full,off,suffix,ready,following,tab⟩
 
 /-- The native handoff is reached on the exact approved physical tape. -/
 theorem a5_matched_handoff_aligned {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
@@ -81,6 +99,7 @@ theorem a5_matched_handoff_timed {x : Paid} {d w u s : MachineState} {l : Layer}
   exact ⟨v,z,qs,trace,off,suffix,ready,following,tab⟩
 
 #print axioms a5_report_timed
+#print axioms a5_matched_handoff_judged
 #print axioms a5_matched_handoff_classified
 #print axioms a5_matched_handoff_aligned
 #print axioms a5_matched_handoff_timed

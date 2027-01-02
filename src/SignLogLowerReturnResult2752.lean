@@ -10,7 +10,8 @@ open Attached.Route (row cursor Picked HeadTrail Report)
 open Attached.Route.LowerCall (Safe Preserved)
 open Alias29.U2752.LogHeap.Logical (Inputs Heap H₀ shape_zero links_zero leaves)
 open Alias29.U2752.LogHeap.Logical.Traverse (Produced Won FinishAt ValidTag
-  OffersAt together_with allowJoin heapAllowed treeNumber zeroArchive judgeIndex)
+  OffersAt together_with_judged_offers allowJoin heapAllowed treeNumber zeroArchive judgeIndex
+  HeapRows NativeOffer NativeOfferTape NativeOfferStatuses)
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Digest (Place)
 open Issue (Prefix TracePrefix)
@@ -80,16 +81,38 @@ theorem Builder.retained {h : Hash} {l : Layer} {s t : MachineState} {qs : List 
 
 #print axioms Builder.retained
 
-theorem lowerReturnsClassifiedOfRecords (bounds : RecordBounds x.p l) :
-    LowerReturnsClassified x d w l y u s := by
+/-- The classified native search and its judged offers refer to the same report. -/
+def LowerOfferSplit (x : Paid) (l : Layer) (s : MachineState) (f : Hash)
+    (t : MachineState) (qs : List Query) : Prop :=
+  ∃ (b : MachineState) (pre search : List Query) (I : Inputs) (tag : Option Heap)
+      (offers : List (NativeOffer l I)),
+    qs = pre ++ search ∧ Builder f l s b pre ∧ (∀ q ∈ pre, common q) ∧ HeapRows x.p l search ∧
+    NativeOfferTape l I f H₀ search offers ∧ NativeOfferStatuses l I f (readTarget s) tag offers ∧
+    (tag.isSome = true ↔ t.getReg .x10 = 1)
+
+theorem LowerOfferSplit.classified (split : LowerOfferSplit x l s h t qs) :
+    LowerPacketSplit x l s h qs := by
+  obtain ⟨b,pre,search,_,_,_,eq,build,common,rows,_,_,_⟩ := split
+  exact ⟨b,pre,search,eq,build,common,rows⟩
+
+def LowerReturnsWithOffers (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : Prop :=
+  Launch x d w → Entry x d w l y u s → ∀ f : Hash,
+    ∃ t i qs, Prefix image f (stop l) s t i ∧ TracePrefix f (stop l) s t i qs ∧
+      i + Retry.allowance x.p l ≤ reportSteps l ∧ Report retryExtra x.p l s t ∧
+      Preserved s t ∧ BankFrom x.old t ∧ heapAllowed x.p l qs ∧ AlignedAt f x l y s t qs ∧
+      LowerOfferSplit x l s f t qs
+
+theorem lowerReturnsWithOffersOfRecords (bounds : RecordBounds x.p l) :
+    LowerReturnsWithOffers x d w l y u s := by
   intro launch entry f
   obtain ⟨t,qs,I,build,shared,tree,top,prev,fresh,allow,generic,left,right⟩ :=
     entry.commonBuildClassified launch f
   obtain ⟨a,j,setup,empty,price,ready⟩ := build.setupSeek shared entry.counts
   obtain ⟨cs,room⟩ := ready.caller shared entry.req.pad
   have permit : OffersAt x.p l a := fun z fr => entry.callbackAllowed (ready.frame.trans fr)
-  obtain ⟨tag,rs,v,valid,run,ok,labelled,models⟩ :=
-    together_with (P := fun q => row2752 q = some (addr (judgeIndex l) x.p))
+  obtain ⟨tag,rs,v,offers,valid,run,ok,labelled,receipts,judges,models⟩ :=
+    together_with_judged_offers (P := fun q => row2752 q = some (addr (judgeIndex l) x.p))
       f tree ready.seek cs permit (shape_zero l) rfl (links_zero l) .empty zeroArchive
       (fun _ e => e) (fun _ fr => (entry.callbackClass (ready.frame.trans fr)).2)
   obtain ⟨b,base⟩ := left.run entry ready models
@@ -102,17 +125,35 @@ theorem lowerReturnsClassifiedOfRecords (bounds : RecordBounds x.p l) :
   obtain ⟨k,search,searchTrace,cost⟩ := run.path
   have actual : TracePrefix f (stop l) s v ((4+i)+(j+k)) (qs ++ rs) := by
     simpa only [List.nil_append] using buildTrace.trans (empty.trans searchTrace)
+  have flag : tag.isSome = true ↔ v.getReg .x10 = 1 := by
+    have result := run.result
+    cases tag with
+    | none => simp [result.2.1]
+    | some G => simp [result.1.one]
+  have carry : (a.getMem 0x18f0).toNat = readTarget s :=
+    congrArg BitVec.toNat (ready.frame _ (by unfold Safe; decide))
+  rw [carry] at judges
   refine ⟨v,_,qs ++ rs,path.trans (setup.trans search),actual,?_,rep,frame,
     (entry.top.move build.retained).extend banks,
-    allowJoin allow ok,aligned,⟨t,qs,rs,rfl,build,generic,fun q hq => ⟨ok q hq,labelled q hq⟩⟩⟩
+    allowJoin allow ok,aligned,⟨t,qs,rs,I,tag,offers,rfl,build,generic,
+      fun q hq => ⟨ok q hq,labelled q hq⟩,receipts,judges,flag⟩⟩
   have enough := Retry.request_room x.p l
   unfold Retry.allowance
   omega
+
+theorem lowerReturnsClassifiedOfRecords (bounds : RecordBounds x.p l) :
+    LowerReturnsClassified x d w l y u s := by
+  intro launch entry f
+  obtain ⟨t,i,qs,path,reads,cap,report,frame,bank,allowed,aligned,split⟩ :=
+    lowerReturnsWithOffersOfRecords bounds launch entry f
+  exact ⟨t,i,qs,path,reads,cap,report,frame,bank,allowed,aligned,split.classified⟩
 
 theorem lowerReturnsOfRecords (bounds : RecordBounds x.p l) : LowerReturns x d w l y u s :=
   (lowerReturnsClassifiedOfRecords bounds).project
 
 #print axioms matchModels
+#print axioms LowerOfferSplit.classified
+#print axioms lowerReturnsWithOffersOfRecords
 #print axioms lowerReturnsClassifiedOfRecords
 #print axioms lowerReturnsOfRecords
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
