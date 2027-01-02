@@ -666,6 +666,32 @@ theorem execute_through_prefix {image : Image} {h : Hash} {stop : MachineState �
     (whole.exit, whole.state) = (rest.exit, rest.state) at terminal
   simpa only [endpoint.1, endpoint.2, Nat.add_zero, Nat.add_sub_cancel] using terminal
 
+private theorem execute_to_startup (x : Paid) :
+    executeTerminal im x.h CYCLE_LIMIT x.entry =
+      executeTerminal im x.h (CYCLE_LIMIT - LogCap.frontSteps x.sk x.m x.h) x.v := by
+  have startupState : x.v =
+      (evalWithAnswerFn x.h (selfRunUntil im LogCap.scanStop CYCLE_LIMIT x.entry)).1 := by
+    unfold Paid.v startup
+    rw [evalWithAnswerFn_bind,evalWithAnswerFn_pure] <;> rfl
+  rw [startupState]
+  exact execute_through_stopped_run (stop := LogCap.scanStop) (k := CYCLE_LIMIT) le_rfl
+
+theorem execute_at_paid_after_misses {x : Paid} {n : ℕ}
+    (pre : Prefix im x.h (fun _ => False) x.v x.t n) (span : n ≤ 14294188032) :
+    ∃ spent ≤ 18710338032,
+      executeTerminal im x.h CYCLE_LIMIT x.entry =
+        executeTerminal im x.h (CYCLE_LIMIT - spent) x.t := by
+  let front := LogCap.frontSteps x.sk x.m x.h
+  have frontRoom : front ≤ 4416150000 := x.frontSteps_le
+  have total : front+n ≤ 18710338032 := by omega
+  have room := total.trans (show 18710338032 ≤ CYCLE_LIMIT by decide +kernel)
+  have budget : CYCLE_LIMIT - front = (CYCLE_LIMIT - (front+n)) + n := by omega
+  refine ⟨front+n,total,(execute_to_startup x).trans ?_⟩
+  change executeTerminal im x.h (CYCLE_LIMIT - front) x.v =
+    executeTerminal im x.h (CYCLE_LIMIT - (front+n)) x.t
+  rw [budget]
+  exact execute_through_prefix pre (CYCLE_LIMIT - (front+n))
+
 theorem execute_at_first_paid {x : Paid} (origin : x.old = x.v)
     (dispatch : ∃ n c, Steps im (reply x.old x.a) n c x.t ∧ c ≤ 413) :
     ∃ spent ≤ 4416150426,
@@ -675,15 +701,10 @@ theorem execute_at_first_paid {x : Paid} (origin : x.old = x.v)
   have dispatchSteps := scan_steps_le_cycles run
   let front := LogCap.frontSteps x.sk x.m x.h
   have frontRoom : front ≤ 4416150000 := x.frontSteps_le
-  have frontEq : x.old =
-      (evalWithAnswerFn x.h (selfRunUntil im LogCap.scanStop CYCLE_LIMIT x.entry)).1 := by
-    rw [origin]
-    unfold Paid.v startup
-    rw [evalWithAnswerFn_bind, evalWithAnswerFn_pure] <;> rfl
   have start : executeTerminal im x.h CYCLE_LIMIT x.entry =
       executeTerminal im x.h (CYCLE_LIMIT - front) x.old := by
-    rw [frontEq]
-    exact execute_through_stopped_run (stop := LogCap.scanStop) (k := CYCLE_LIMIT) le_rfl
+    rw [origin]
+    exact execute_to_startup x
   let remaining := CYCLE_LIMIT - (front + 13 + n)
   have ceiling : front + 13 + n ≤ 4416150426 := by omega
   have room : front + 13 + n ≤ CYCLE_LIMIT :=
@@ -734,11 +755,11 @@ theorem execute_across_ringCut {x : Paid} {d w v : MachineState} (cut : RingCut 
         rw [show fuel + (n2+n1+n0) = ((fuel+n0)+n1)+n2 by omega,
           step2 ((fuel+n0)+n1),step1 (fuel+n0),step0 fuel]
 
-theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
+theorem paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
     {f n k c : ℕ}
     (first : executeTerminal im x.h CYCLE_LIMIT x.entry =
       executeTerminal im x.h (CYCLE_LIMIT - f) x.t)
-    (bootRoom : f ≤ 4416150426)
+    (bootRoom : f ≤ 18710338032)
     (launch : Steps im x.t n c w) (launchRoom : n ≤ 5833)
     (cut : RingCut x d w v)
     (tail : Prefix SignerLog.image x.h ownerStop v T k) (ownerRoom : k ≤ 700000359)
@@ -747,7 +768,7 @@ theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
       some (readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T) := by
   obtain ⟨j,upperRoom,upper⟩ := execute_across_ringCut cut
   have enough : f+n+j+k+1 ≤ CYCLE_LIMIT := by
-    have limit : 7209157532 ≤ CYCLE_LIMIT := by decide +kernel
+    have limit : 21503345138 ≤ CYCLE_LIMIT := by decide +kernel
     omega
   let fuel := CYCLE_LIMIT - (f+n+j+k)
   have budget : CYCLE_LIMIT - f = ((fuel+k)+j)+n := by
@@ -770,6 +791,20 @@ theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
       CYCLE_LIMIT (initialState SignerLog.sub .sign (x.sk,x.m)))).state = T :=
     congrArg Prod.snd terminal
   rw [Submission.run_output_of_success SignerLog.sub x.h .sign (x.sk,x.m) code,state]
+
+theorem first_paid_output_of_bounded_halt {x : Paid} {d w v T : MachineState}
+    {f n k c : ℕ}
+    (first : executeTerminal im x.h CYCLE_LIMIT x.entry =
+      executeTerminal im x.h (CYCLE_LIMIT - f) x.t)
+    (bootRoom : f ≤ 4416150426)
+    (launch : Steps im x.t n c w) (launchRoom : n ≤ 5833)
+    (cut : RingCut x d w v)
+    (tail : Prefix SignerLog.image x.h ownerStop v T k) (ownerRoom : k ≤ 700000359)
+    (halt : Halt im T) :
+    (evalWithAnswerFn x.h (SignerLog.sub.run .sign (x.sk,x.m))).output =
+      some (readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T) :=
+  paid_output_of_bounded_halt first (bootRoom.trans (by decide +kernel))
+    launch launchRoom cut tail ownerRoom halt
 
 /-- The active observation of this exact first shot gives the actual signing
 output at the original trial key, message, and hash. -/
@@ -868,6 +903,8 @@ theorem fitted_firstPick_available_iff {V : Type} {src : ReturnChoice.Source V}
 #print axioms executeTerminal_steps
 #print axioms executeTerminal_hash
 #print axioms execute_at_first_paid
+#print axioms execute_at_paid_after_misses
+#print axioms paid_output_of_bounded_halt
 #print axioms execute_through_stopped_run
 #print axioms execute_through_prefix
 
