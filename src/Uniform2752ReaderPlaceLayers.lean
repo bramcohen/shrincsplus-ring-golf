@@ -133,6 +133,154 @@ def allTrees (sk : SecretKey) : OracleComp HashSpec Unit := do
   treeSeq sk 1 (treesL 1) 0
   treeSeq sk 0 (treesL 0) 0
 
+section ZeroWalk
+open ShrincsGolfCandidate.S2795.Scheme (evalWithAnswerFn_hQuery)
+
+private def zeroAnswers : Query → BitVec 256 := fun _ => 0
+
+private theorem chain_zero_eval (l n f c st m : ℕ) (ends : List Node) (x : Node) :
+    evalWithAnswerFn zeroAnswers (chainL l n f c ends st m x) =
+      x :: List.replicate m 0 := by
+  induction m generalizing st x with
+  | zero => rfl
+  | succ m ih =>
+    simp only [chainL, evalWithAnswerFn_bind, evalWithAnswerFn_hQuery, evalWithAnswerFn_pure,
+      ih, List.replicate_succ] <;> rfl
+
+private theorem last_zero_replicate (m : ℕ) (x : Node) :
+    (x :: List.replicate (m+1) 0).getLastD 0 = 0 := by
+  induction m generalizing x with
+  | zero => rfl
+  | succ m ih =>
+    change (0 :: List.replicate (m+1) 0).getLastD 0 = 0
+    exact ih 0
+
+private theorem zero_chain_last (l n f c st m : ℕ) (ends : List Node) (x : Node) :
+    (evalWithAnswerFn zeroAnswers (chainL l n f c ends st (m+1) x)).getLastD 0 = 0 := by
+  rw [chain_zero_eval]
+  exact last_zero_replicate m x
+
+private theorem replicate_append_zero (m : ℕ) :
+    List.replicate m (0 : Node) ++ [0] = List.replicate (m+1) 0 := by
+  induction m with
+  | zero => rfl
+  | succ m ih => simp only [List.replicate_succ, List.cons_append, ih]
+
+private theorem chain_zero_queries (l n f c st m : ℕ) (ends : List Node) (x : Node) :
+    queryList zeroAnswers (chainL l n f c ends st (m+1) x) =
+      stepL l n f c st ends x :: queryList zeroAnswers (chainL l n f c ends (st+1) m 0) := by
+  rw [chainL, queryList_cons, queryList_bind]
+  simp only [queryList_pure, List.append_nil] <;> rfl
+
+private theorem chain_step_mem_zero (l n f c : ℕ) (ends : List Node)
+    (k st m : ℕ) (hk : k < m) :
+    stepL l n f c (st+k) ends 0 ∈ queryList zeroAnswers (chainL l n f c ends st m 0) := by
+  induction k generalizing st m with
+  | zero =>
+    cases m with
+    | zero => omega
+    | succ m => rw [chain_zero_queries, Nat.add_zero]; exact List.mem_cons_self
+  | succ k ih =>
+    cases m with
+    | zero => omega
+    | succ m =>
+      rw [chain_zero_queries]
+      apply List.mem_cons_of_mem
+      simpa only [show st + 1 + k = st + (k+1) by omega] using ih (st+1) m (by omega)
+
+private theorem chain_step_mem_pos (l n f c k m : ℕ) (ends : List Node) (x : Node)
+    (pos : 0 < k) (bound : k < m) :
+    stepL l n f c k ends 0 ∈ queryList zeroAnswers (chainL l n f c ends 0 m x) := by
+  cases k with
+  | zero => omega
+  | succ k =>
+    cases m with
+    | zero => omega
+    | succ m =>
+      rw [chain_zero_queries]
+      apply List.mem_cons_of_mem
+      simpa only [show 0 + 1 + k = k+1 by omega] using
+        chain_step_mem_zero l n f c ends k (0+1) m (by omega)
+
+private theorem chains_step_mem (l n f c k : ℕ) (co : List ℕ)
+    (pos : 0 < k) (stopBound : k < widthL l c - 1)
+    (count b : ℕ) (lower : b ≤ c) (upper : c < b + count) :
+    stepL l n f c k (List.replicate c 0) 0 ∈
+      queryList zeroAnswers (chainsLs l n f co count b (List.replicate b 0)) := by
+  induction count generalizing b with
+  | zero => omega
+  | succ count ih =>
+    rw [chainsLs, queryList_bind]
+    apply List.mem_append.mpr
+    by_cases here : b = c
+    · subst b
+      exact .inl (chain_step_mem_pos l n f c k (widthL l c - 1) _ _ pos stopBound)
+    · right
+      rw [queryList_bind]
+      apply List.mem_append.mpr
+      left
+      have width : 1 < widthL l b := by unfold widthL; split_ifs <;> omega
+      have length : widthL l b - 1 = (widthL l b - 2)+1 := by omega
+      have last := zero_chain_last l n f b 0 (widthL l b - 2)
+        (List.replicate b 0) (startOf co f b)
+      rw [← length] at last
+      rw [last, replicate_append_zero]
+      exact ih (b+1) (by omega) (by omega)
+
+private theorem leaf_step_mem (l n f c k : ℕ) (co : List ℕ)
+    (hc : c < chainsL l) (pos : 0 < k) (stopBound : k < widthL l c - 1) :
+    stepL l n f c k (List.replicate c 0) 0 ∈ queryList zeroAnswers (leafL l n f co) :=
+  chains_step_mem l n f c k co pos stopBound (chainsL l) 0 (by omega) (by omega)
+
+private theorem walk_step_mem (sk : SecretKey) (l n f c k : ℕ)
+    (hc : c < chainsL l) (pos : 0 < k) (stopBound : k < widthL l c - 1)
+    (count b : ℕ) (co : List ℕ) (lower : b ≤ f) (upper : f < b+count) :
+    stepL l n f c k (List.replicate c 0) 0 ∈ queryList zeroAnswers (walkL sk l n count b co) := by
+  induction count generalizing b co with
+  | zero => omega
+  | succ count ih =>
+    rw [walkL, queryList_bind]
+    apply List.mem_append.mpr
+    right
+    rw [queryList_bind]
+    apply List.mem_append.mpr
+    by_cases here : b = f
+    · subst b
+      exact .inl (leaf_step_mem l n f c k _ hc pos stopBound)
+    · right
+      rw [queryList_bind]
+      exact List.mem_append.mpr (.inl (ih (b+1) _ (by omega) (by omega)))
+
+private theorem trees_step_mem (sk : SecretKey) (l n f c k : ℕ)
+    (hf : f < htN l) (hc : c < chainsL l) (pos : 0 < k) (stopBound : k < widthL l c - 1)
+    (count b : ℕ) (lower : b ≤ n) (upper : n < b+count) :
+    stepL l n f c k (List.replicate c 0) 0 ∈ queryList zeroAnswers (treeSeq sk l count b) := by
+  induction count generalizing b with
+  | zero => omega
+  | succ count ih =>
+    rw [treeSeq, queryList_bind]
+    apply List.mem_append.mpr
+    by_cases here : b = n
+    · subst b
+      exact .inl (walk_step_mem sk l n f c k hc pos stopBound (htN l) 0 [] (by omega) (by omega))
+    · exact .inr (ih (b+1) (by omega) (by omega))
+
+theorem allTrees_step_zero_mem (sk : SecretKey) (l n f c k : ℕ)
+    (hl : l < 4) (hn : n < treesL l) (hf : f < htN l) (hc : c < chainsL l)
+    (pos : 0 < k) (stopBound : k < widthL l c - 1) :
+    stepL l n f c k (List.replicate c 0) 0 ∈
+      queryList (fun _ => 0) (allTrees sk) := by
+  have hit := trees_step_mem sk l n f c k hf hc pos stopBound (treesL l) 0 (by omega) (by omega)
+  change _ ∈ queryList zeroAnswers (allTrees sk)
+  simp only [allTrees, queryList_bind, List.mem_append]
+  interval_cases l
+  · exact .inr (.inr (.inr hit))
+  · exact .inr (.inr (.inl hit))
+  · exact .inr (.inl hit)
+  · exact .inl hit
+
+end ZeroWalk
+
 /-! ### Classes -/
 
 def clsK : PacketKind → Option ℕ
@@ -319,6 +467,37 @@ theorem allSched_tp (sk : SecretKey) (k : ℕ) (x : Query → BitVec 256) :
     (allSched sk).tp k x = kth cls (stepL 3 0 0 0 0 [] 0) (allTrees sk) k x := by
   unfold allSched ofGood
   exact ofProgram_tp cls _ _ _ _ _ k x
+
+theorem allSched_occurrence (sk : SecretKey) (x : Query → BitVec 256)
+    {q : Query} {k : ℕ} (seen : q ∈ queryList x (allTrees sk))
+    (tag : cls q = some k) : k < total ∧ (allSched sk).tp k x = q := by
+  let L := classified cls (queryList x (allTrees sk))
+  have recorded : q ∈ L := List.mem_filter.mpr ⟨seen,by simp [tag]⟩
+  obtain ⟨i,hi,eq⟩ := List.mem_iff_getElem.mp recorded
+  have atI : L[i]? = some q := by rw [List.getElem?_eq_getElem hi,eq]
+  have clsI := ordered_get cls _ 0 i q (good_all sk x).1 atI
+  rw [tag, Nat.zero_add] at clsI
+  have same : k = i := Option.some.inj clsI
+  subst i
+  constructor
+  · simpa only [L, (good_all sk x).2] using hi
+  · rw [allSched_tp, kth, atI] <;> rfl
+
+theorem allSched_zero_occurs_iff (sk : SecretKey) {q : Query} {k : ℕ}
+    (tag : cls q = some k) :
+    q ∈ queryList (fun _ => 0) (allTrees sk) ↔
+      k < total ∧ (allSched sk).d0 k = q := by
+  constructor
+  · intro seen
+    exact allSched_occurrence sk (fun _ => 0) seen tag
+  · rintro ⟨bound,eq⟩
+    let L := classified cls (queryList (fun _ => 0) (allTrees sk))
+    have hi : k < L.length := by simpa only [L, (good_all sk (fun _ => 0)).2] using bound
+    change (L[k]?).getD (stepL 3 0 0 0 0 [] 0) = q at eq
+    rw [List.getElem?_eq_getElem hi] at eq
+    change L[k] = q at eq
+    have mem : q ∈ L := eq ▸ List.getElem_mem hi
+    exact (List.mem_filter.mp mem).1
 
 /-- After the chain placement, the physical answer at every chain step's true packet (of any
 tree of any layer, computed from the physical table) is the normalized word at the class's

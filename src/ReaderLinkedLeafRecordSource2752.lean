@@ -1,0 +1,304 @@
+import Uniform2752NoncePaidBase
+import Uniform2752NonceGrantMessages
+import SignLogUpperQueries2752
+import HypertreeLeafAnswer
+
+/-! See ReaderLinkedLeafRecordSource2752.md. -/
+namespace Uniform2752.Reuse.Mask.LogRows
+open ShrincsGolf
+open _root_.Alias29.Shortage (Ans)
+open _root_.Alias29.U2754.Images (Bank)
+open _root_.Uniform2752.CountScreen (newCT)
+open Short2755.Primary.RootGame.FitsCert (Tail)
+open scoped Classical
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 3200000
+
+namespace Cylinders
+variable {J : Type} {l : ℕ} (C : Cylinders J l) (v : J → Ans)
+
+def matchedRecord : Option ((J → Option Ans) × Opp l) :=
+  if h : ∃ e : (J → Option Ans) × Opp l, C.success e.1 e.2 ∧ matchesBlock e.1 v
+  then some (Classical.choose h) else none
+
+theorem matchedRecord_eq_some_iff (e : (J → Option Ans) × Opp l) :
+    C.matchedRecord v = some e ↔ C.success e.1 e.2 ∧ matchesBlock e.1 v := by
+  unfold matchedRecord
+  split_ifs with found
+  · let r := Classical.choose found
+    have hr : C.success r.1 r.2 ∧ matchesBlock r.1 v := Classical.choose_spec found
+    constructor
+    · intro eq
+      rw [← Option.some.inj eq]
+      exact hr
+    · rintro ⟨ok, matchE⟩
+      obtain ⟨same, out⟩ := C.common r.1 e.1 r.2 e.2 hr.1 ok
+        (fun j x y hx hy => (hr.2 j x hx).symm.trans (matchE j y hy))
+      exact congrArg some (Prod.ext same out)
+  · constructor
+    · intro absent
+      cases absent
+    · intro hit
+      exact (found ⟨e,hit⟩).elim
+
+#print axioms matchedRecord_eq_some_iff
+end Cylinders
+
+namespace Step
+variable {D : Finset Query} {A : Type} {l : ℕ} {R : RowLayout D A} {H : Set D}
+    (s : Step R H l) (hb : Bank.book ⊆ D) (C : ∀ a, Paid (R.J a) l)
+    (a : A) (y : D → Ans)
+
+def chosenRecord : Option (Tri l × (R.J a → Option Ans) × Opp l) := do
+  let z ← s.tag hb a y
+  let e ← ((C a).successes z.2.1 z.2.2).matchedRecord (fun j => y (R.block a j))
+  pure (z.2.1,e.1,e.2)
+
+theorem chosenRecord_of_success {t : Tri l} {c : Fin (newCT (l + 1))}
+    {r : R.J a → Option Ans} {o : Opp l}
+    (tagged : s.tag hb a y = some (a,t,c))
+    (ok : ((C a).successes t c).success r o) (matchR : Cylinders.matchesBlock r (fun j => y (R.block a j))) :
+    s.chosenRecord hb C a y = some (t,r,o) := by
+  have eq := (((C a).successes t c).matchedRecord_eq_some_iff (fun j => y (R.block a j)) (r,o)).mpr
+    ⟨ok,matchR⟩
+  simp only [chosenRecord, tagged, Option.bind_eq_bind, Option.bind_some, eq, Option.pure_def]
+
+theorem chosenRecord_transfer (y' : D → Ans)
+    (tag : s.tag hb a y = s.tag hb a y')
+    {t : Tri l} {r : R.J a → Option Ans} {o : Opp l}
+    (hit : s.chosenRecord hb C a y = some (t,r,o))
+    (same : ∀ j x, r j = some x → y' (R.block a j) = y (R.block a j)) :
+    s.chosenRecord hb C a y' = some (t,r,o) := by
+  unfold chosenRecord at hit ⊢
+  rw [← tag]
+  cases ht : s.tag hb a y with
+  | none => simp [ht] at hit
+  | some z =>
+    rw [ht] at hit
+    simp only [Option.bind_eq_bind,Option.bind_some] at hit ⊢
+    let B := (C a).successes z.2.1 z.2.2
+    cases he : B.matchedRecord (fun j => y (R.block a j)) with
+    | none =>
+      dsimp only [B] at he
+      simp [he] at hit
+    | some e =>
+      have ok := (B.matchedRecord_eq_some_iff _ e).mp he
+      dsimp only [B] at he
+      rw [he] at hit
+      have eq : (z.2.1,e.1,e.2) = (t,r,o) := Option.some.inj hit
+      have er : e.1 = r := congrArg (fun d => d.2.1) eq
+      have target := (B.matchedRecord_eq_some_iff (fun j => y' (R.block a j)) e).mpr
+        ⟨ok.1,fun j x h => (same j x (er ▸ h)).trans (ok.2 j x h)⟩
+      dsimp only [B] at target
+      rw [target]
+      exact hit
+
+#print axioms chosenRecord_transfer
+#print axioms chosenRecord_of_success
+end Step
+end
+end Uniform2752.Reuse.Mask.LogRows
+
+namespace Uniform2752.Reader.PaidCylinder
+open ShrincsGolf
+open _root_.Alias29.Shortage (Ans)
+open _root_.Alias29.U2752 (legacy2752 LeafAnswer)
+open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (load layerNumber)
+open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
+open _root_.Uniform2752.CountScreen (newCT)
+open _root_.Uniform2752.GiveUp.LogRows.Orders.UpperModel (Atom)
+open _root_.Uniform2752.Digest (Place)
+open _root_.Uniform2752.Reuse.Mask (RowLayout layoutDeep)
+open _root_.Uniform2752.Reuse.Mask.LogRows
+  (Tri Opp leaves Calls Cylinders Step top suffix taggedInputs)
+open Short2755.Primary.RootGame.FitsCert (Tail)
+open scoped Classical
+
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 3500000
+attribute [local irreducible] Bank.book layoutDeep
+
+private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
+    (k : Fin 3) (p : Place) (record : Option (Tri k.val × (R.J a → Option Ans) × Opp k.val))
+    (leaf nonce : ℕ) : Option Query := do
+  let (t,r,_) ← record
+  if h : leaf < 1024 ∧ nonce < 8 then
+    let q := (Atom.first ⟨leaf,h.1⟩ ⟨nonce,h.2⟩).query (load (taggedInputs k p t)) k p
+    if ∃ j : R.J a, (R.block a j).val = q ∧ (r j).isSome then some q else none
+  else none
+
+theorem firstAt_support {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
+    (k : Fin 3) (p : Place) (t : Tri k.val) (r : R.J a → Option Ans) (b : Opp k.val)
+    (leaf nonce : ℕ) (q : Query)
+    (hit : firstAt (R := R) (a := a) k p (some (t,r,b)) leaf nonce = some q) :
+    ∃ j : R.J a, (R.block a j).val = q ∧ ∃ x, r j = some x := by
+  simp only [firstAt,Option.bind_eq_bind,Option.bind_some] at hit
+  split at hit
+  · split at hit
+    · rename_i h
+      obtain ⟨j,hj,hx⟩ := h
+      refine ⟨j,hj.trans (Option.some.inj hit),?_⟩
+      cases he : r j with
+      | none => simp [he] at hx
+      | some x => exact ⟨x,rfl⟩
+    · cases hit
+  · cases hit
+
+#print axioms firstAt_support
+
+private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) (v : PaidCell D p l → Ans) (leaf : ℕ) : Option (BitVec 129) :=
+  if j : leaf < leaves (layerNumber l).val then
+    if hit : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
+      paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 v then
+      some (Classical.choose (paidHit_terminalNode (Classical.choose_spec hit).1 ⟨leaf,j⟩))
+    else none
+  else none
+
+theorem nodeAt_of_terminal {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    {i : Fin (leaves (layerNumber l).val)} {n : BitVec 129}
+    (v : PaidCell D p l → Ans) (terminal : PaidTerminalNode p l t c r b i n)
+    (matched : Cylinders.matchesBlock r v) :
+    nodeAt p l t c v i.val = some n := by
+  have ok : paidHit p l t c r b := by
+    obtain ⟨h,a,G,qs,z,start,run,cov,eq,opp,_⟩ := terminal
+    exact ⟨h,a,G,qs,z,start,run,cov,eq,opp⟩
+  have found : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
+      paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 v := ⟨(r,b),ok,matched⟩
+  rw [nodeAt,dif_pos i.isLt,dif_pos found]
+  have spec := Classical.choose_spec found
+  exact congrArg some (terminal_compatible
+    (Classical.choose_spec (paidHit_terminalNode spec.1 i)) terminal
+    (fun j x y hx hy => (spec.2 j x hx).symm.trans (matched j y hy)))
+
+#print axioms nodeAt_of_terminal
+
+theorem nodeAt_transfer {D : Finset Query} (p : Place) (l : Layer)
+    (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
+    (v v' : PaidCell D p l → Ans) (leaf : ℕ)
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (ok : paidHit p l t c r b) (matchV : Cylinders.matchesBlock r v)
+    (same : ∀ j x, r j = some x → v' j = v j) :
+    nodeAt p l t c v leaf = nodeAt p l t c v' leaf := by
+  have other : Cylinders.matchesBlock r v' :=
+    fun j x h => (same j x h).trans (matchV j x h)
+  let E := (PaidCell D p l → Option Ans) × Opp (layerNumber l).val
+  have atTable : ∀ w : PaidCell D p l → Ans, Cylinders.matchesBlock r w →
+      ∃ e : E, paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 w :=
+    fun _ h => ⟨(r,b),ok,h⟩
+  have unique : ∀ (w : PaidCell D p l → Ans) (h : Cylinders.matchesBlock r w),
+      Classical.choose (atTable w h) = (r,b) := by
+    intro w h
+    have spec := Classical.choose_spec (atTable w h)
+    obtain ⟨hr,hb⟩ := paid_common p l t c _ _ _ _ spec.1 ok
+      (fun j x y hx hy => (spec.2 j x hx).symm.trans (h j y hy))
+    exact Prod.ext hr hb
+  unfold nodeAt
+  by_cases hl : leaf < leaves (layerNumber l).val
+  · rw [dif_pos hl,dif_pos hl,dif_pos (atTable v matchV),dif_pos (atTable v' other)]
+    have congrNode : ∀ (e f : E) (h : paidHit p l t c e.1 e.2)
+        (k : paidHit p l t c f.1 f.2), e = f →
+        Classical.choose (paidHit_terminalNode h ⟨leaf,hl⟩) =
+        Classical.choose (paidHit_terminalNode k ⟨leaf,hl⟩) := by
+      intro e f h k eq
+      cases eq
+      rfl
+    exact congrArg some (congrNode _ _ (Classical.choose_spec (atTable v matchV)).1
+      (Classical.choose_spec (atTable v' other)).1
+      ((unique v matchV).trans (unique v' other).symm))
+  · simp only [dif_neg hl]
+
+#print axioms nodeAt_transfer
+
+variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
+    (y : D → Ans)
+
+private abbrev topRecord (t : Fin 412) :=
+  (top hb (paidBase hb input)).chosenRecord hb (paidBase hb input).ht2 t y
+
+private abbrev suffixRecord (s : Tail) :=
+  (suffix hb (paidBase hb input)).chosenRecord hb (paidBase hb input).ht1 s y
+
+private def suffixAt (tree : ℕ) (ht : tree < 512 * 412) : Tail :=
+  (⟨tree % 512,Nat.mod_lt _ (by decide)⟩,⟨tree / 512,by omega⟩)
+
+def paidLeafFirst (layer tree leaf nonce : ℕ) : Option Query :=
+  if layer = 2 then
+    if ht : tree < 412 then firstAt 2 (0,0,0,⟨tree,ht⟩) (topRecord hb input y ⟨tree,ht⟩) leaf nonce
+    else none
+  else if layer = 1 then
+    if ht : tree < 512 * 412 then
+      let s := suffixAt tree ht
+      firstAt 1 (0,0,s) (suffixRecord hb input y s) leaf nonce
+    else none
+  else none
+
+def paidLeafNode (layer tree leaf : ℕ) : Option (BitVec 129) :=
+  if layer = 2 then
+    if ht : tree < 412 then
+      let d : Fin 412 := ⟨tree,ht⟩
+      ((top hb (paidBase hb input)).tag hb d y).bind fun data =>
+        nodeAt (0,0,0,d) .ht2 data.2.1 data.2.2 (fun j => y j.val) leaf
+    else none
+  else if layer = 1 then
+    if ht : tree < 512 * 412 then
+      let s := suffixAt tree ht
+      ((suffix hb (paidBase hb input)).tag hb s y).bind fun data =>
+        nodeAt (0,0,s) .ht1 data.2.1 data.2.2 (fun j => y j.val) leaf
+    else none
+  else none
+
+theorem leaf_node_of_low (l : Fin 4) (w : BitVec 256) (value : Fin (2 ^ 128))
+    (low : (LeafAnswer.node l w).toNat % 2 ^ 128 = value.val) :
+    BitVec.ofNat 129 value.val = LeafAnswer.node l w := by
+  apply BitVec.eq_of_toNat_eq
+  have fits : (LeafAnswer.node l w).toNat < 2 ^ 128 := by
+    rw [LeafAnswer.node_nat]
+    exact (LeafAnswer.bound l w).1.trans (LeafAnswer.bound l w).2
+  rw [Nat.mod_eq_of_lt fits] at low
+  rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (show value.val < 2 ^ 129 from by
+    have := value.isLt
+    omega)]
+  exact low.symm
+
+#print axioms paidLeafFirst
+#print axioms paidLeafNode
+#print axioms leaf_node_of_low
+end
+end Uniform2752.Reader.PaidCylinder
+
+namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open ShrincsGolf
+open CappedWriter (size)
+open _root_.Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2754.Images (Bank)
+open _root_.Uniform2752.Reader.Prep (Tags)
+open _root_.Uniform2752.Reader.PaidCylinder (paidLeafFirst paidLeafNode)
+open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+
+noncomputable section
+set_option autoImplicit false
+
+variable {J Z R : Type} [Fintype Z] [DecidableEq J] [Fintype R] {F : J → Failures}
+    {T : Tags J Z} {a : Adversary size} {D : Finset Query} [MemberTab (Member F T a D R) D]
+    (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign) (u : Member F T a D R)
+
+def linkedLeafFirst : ℕ → ℕ → ℕ → ℕ → Option Query :=
+  paidLeafFirst hb input (MemberTab.tab u)
+
+def linkedLeafNode : ℕ → ℕ → ℕ → Option (BitVec 129) :=
+  paidLeafNode hb input (MemberTab.tab u)
+
+#print axioms linkedLeafFirst
+#print axioms linkedLeafNode
+end
+end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
