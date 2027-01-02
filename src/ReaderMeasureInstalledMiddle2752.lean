@@ -7,7 +7,7 @@ open ShrincsGolf
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (middle paint candWord)
+  (paint candWord)
 open Uniform2754.Calls.Wire (Ring)
 open Short2755.Primary.RootGame.FitsCert (P)
 open scoped Classical
@@ -196,22 +196,27 @@ private theorem ans_of_candWord {sz : Sizes} (M : MData V) (h : Hash) (cw : Cand
       ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, accept.1, accept.2⟩
     simp [visible, cw r c mem accept.1]
 
+private abbrev installedMiddle :=
+  Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.middle
+
 /-- The measured examined data and the installed middle agree at every
 observable field, including the first unhidden matching reply. -/
 theorem repliesFromInstalled_observations {sz : Sizes} (hid : History sz → V → Prop)
     (es : History sz) (r : Ring) (q : Query) :
     let measured := (e.repliesFromInstalled active h).data active
-    let installed := middle h (e.data active)
+    let installed := installedMiddle h (e.data active)
     measured.decode q = installed.decode q ∧
       (measured.Presc r ↔ installed.Presc r) ∧
       measured.word r = installed.word r ∧
       measured.ans hid es r = installed.ans hid es r ∧
       (measured.Hit hid es r ↔ installed.Hit hid es r) := by
   let measured := (e.repliesFromInstalled active h).data active
-  let installed := middle h (e.data active)
+  let installed := installedMiddle h (e.data active)
   have labels : (measured.cands r).map Prod.fst = (installed.cands r).map Prod.fst :=
     (e.repliesFromInstalled_labels active h r).trans (by
-      simp [installed, middle, paint, List.map_map, Function.comp_def])
+      simp [installed, installedMiddle,
+        Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.middle,
+        paint, List.map_map, Function.comp_def])
   have presc : measured.Presc r ↔ installed.Presc r := by
     rw [presc_iff_labels, presc_iff_labels, labels] <;> rfl
   have visible : visibleLabels measured hid es r ↔ visibleLabels installed hid es r := by
