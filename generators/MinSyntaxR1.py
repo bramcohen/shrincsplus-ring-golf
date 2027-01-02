@@ -480,6 +480,59 @@ def would_join_token(left: str, right: str, following: str = '') -> bool:
     return right in ('*', '+') and left + right in TOKEN_SUFFIXES
 
 
+def _tok_width(t: str) -> int:
+    return sum(2 if ch == '\t' else 1 for ch in t)
+
+
+def _line_indent(line: list[tuple[str, str]]) -> int:
+    ind = 0
+    for k, t in line:
+        if k == 'ws':
+            ind += _tok_width(t)
+        else:
+            break
+    return ind
+
+
+def _break_midline_by_do(raw_lines: list[list[tuple[str, str]]]) -> list[list[tuple[str, str]]]:
+    """Before renaming/tightening, split multiline mid-line `by <tac1>` / `do <item1>`
+    onto a new line at `<tac1>`'s original column so column-aligned following tactics/items
+    share the exact same line-leading indent and survive prefix tightening/renaming/rank-indent."""
+    non_empty = [
+        ln for ln in raw_lines
+        if any(k not in ('ws', 'comment') for k, _ in ln)
+    ]
+    out: list[list[tuple[str, str]]] = []
+    n = len(non_empty)
+    for idx, ln in enumerate(non_empty):
+        next_ind = _line_indent(non_empty[idx + 1]) if idx + 1 < n else 0
+        cur_ind = _line_indent(ln)
+        if next_ind > cur_ind:
+            col = 0
+            cands: list[tuple[int, int]] = []  # (split_idx, tac_col)
+            m = len(ln)
+            for j, (k, t) in enumerate(ln):
+                if k == 'ident' and t in ('by', 'do'):
+                    # Find first non-ws/non-comment token after `by`/`do`
+                    c2 = col + _tok_width(t)
+                    j2 = j + 1
+                    while j2 < m and ln[j2][0] in ('ws', 'comment'):
+                        c2 += _tok_width(ln[j2][1])
+                        j2 += 1
+                    if j2 < m and c2 <= next_ind:
+                        cands.append((j2, c2))
+                col += _tok_width(t)
+            if cands:
+                # Prefer exact column match `tac_col == next_ind`, else deepest `tac_col <= next_ind`
+                exact = [c for c in cands if c[1] == next_ind]
+                split_idx, tac_col = exact[0] if exact else cands[-1]
+                out.append(ln[:split_idx])
+                out.append([('ws', ' ' * tac_col)] + ln[split_idx:])
+                continue
+        out.append(ln)
+    return out
+
+
 def minify_source(
     src: str,
     rename_map: dict[str, str],
@@ -489,26 +542,37 @@ def minify_source(
 ) -> str:
     """Strip comments/blanks, tighten non-layout delimiters, compress safe indents, and apply rename_map."""
     toks = tokenize_lean(src)
-    cleaned = []
+    # Split into raw lines BEFORE renaming/tightening so original columns are exact
+    raw_lines: list[list[tuple[str, str]]] = []
+    cur: list[tuple[str, str]] = []
     for k, t in toks:
-        if k == 'comment':
-            cleaned.append(('ws', ' '))
-            continue
-        if k == 'ident' and t in rename_map:
-            cleaned.append(('ident', rename_map[t]))
-        else:
-            cleaned.append((k, t))
-
-    lines = []
-    cur = []
-    for k, t in cleaned:
         if k == 'nl':
-            lines.append(cur)
+            raw_lines.append(cur)
             cur = []
+        elif k == 'comment' and '\n' in t:
+            parts = t.split('\n')
+            cur.append(('ws', ' ' * _tok_width(parts[0])))
+            for p in parts[1:]:
+                raw_lines.append(cur)
+                cur = [('ws', ' ' * _tok_width(p))] if p else []
         else:
             cur.append((k, t))
     if cur:
-        lines.append(cur)
+        raw_lines.append(cur)
+
+    norm_lines = _break_midline_by_do(raw_lines)
+
+    lines = []
+    for ln in norm_lines:
+        cleaned_ln = []
+        for k, t in ln:
+            if k == 'comment':
+                cleaned_ln.append(('ws', ' '))
+            elif k == 'ident' and t in rename_map:
+                cleaned_ln.append(('ident', rename_map[t]))
+            else:
+                cleaned_ln.append((k, t))
+        lines.append(cleaned_ln)
 
     parsed_lines: list[tuple[int, str]] = []
     for line in lines:

@@ -152,6 +152,44 @@ class TestPack2752V17(unittest.TestCase):
             self.assertNotIn('open DeadNs', root_out)
             self.assertIn('def keep', root_out)
 
+    # ── v18: mid-line `by` / `do` layout preservation ────────────────────────
+    def test_midline_do_and_by_layout_preserved(self):
+        do_src = (
+            'theorem signingOracle_run (a : Nat) :\n'
+            '    x =\n'
+            '      (do let answer ← liftM (programs a)\n'
+            '          pure answer) :=\n'
+            '  rfl\n'
+        )
+        out_do = r1.minify_source(do_src, {})
+        lines_do = out_do.splitlines()
+        let_ln = [l for l in lines_do if 'let answer' in l][0]
+        pure_ln = [l for l in lines_do if 'pure answer' in l][0]
+        self.assertEqual(len(let_ln) - len(let_ln.lstrip()), len(pure_ln) - len(pure_ln.lstrip()))
+
+        by_src = (
+            'theorem powModGo_cast (m : Nat) : P\n'
+            '  | 0, b, e, acc, h => by obtain rfl : e = 0 := by simpa using h\n'
+            '                          simp [powModGo]\n'
+        )
+        out_by = r1.minify_source(by_src, {'powModGo_cast': 'zSU'})
+        lines_by = out_by.splitlines()
+        obt_ln = [l for l in lines_by if 'obtain rfl' in l][0]
+        simp_ln = [l for l in lines_by if 'simp [powModGo]' in l][0]
+        self.assertEqual(len(obt_ln) - len(obt_ln.lstrip()), len(simp_ln) - len(simp_ln.lstrip()))
+
+        nested_by = (
+            'theorem nested (h : P) : Q := by\n'
+            '  have := foo\n'
+            '    (fun i hi => bar h (by push_cast; have : (j : ℕ) ≤ i := by exact_mod_cast hi\n'
+            '                           linarith))\n'
+        )
+        out_nb = r1.minify_source(nested_by, {'bar': 'yVi'})
+        lines_nb = out_nb.splitlines()
+        push_ln = [l for l in lines_nb if 'push_cast' in l][0]
+        lin_ln = [l for l in lines_nb if 'linarith' in l][0]
+        self.assertEqual(len(push_ln) - len(push_ln.lstrip()), len(lin_ln) - len(lin_ln.lstrip()))
+
 
 if __name__ == '__main__':
     unittest.main()
