@@ -460,6 +460,101 @@ theorem paid_common {D : Finset Query} (p : Place) (l : Layer)
     · subst hz1; subst hz2
       exact showsOpp_unique runG₁.result.1 runG₂.result.1 opp₁ opp₂
 
+/-! Selected-side analogue of showsOpp_unique. See ReaderLinkTerminalUnique2752. -/
+private theorem picked_chosen_eq {l : Layer} {p : Place} {z : MachineState}
+    {a b : Lower.Pairs} (pa : Picked p l a z) (pb : Picked p l b z) :
+    Lower.chosen (lower l) (row p l) 0 a = Lower.chosen (lower l) (row p l) 0 b := by
+  have top : a (depth p l) = b (depth p l) :=
+    Prod.ext (pa.left.symm.trans pb.left) (pa.right.symm.trans pb.right)
+  have zero := trail_pairs_eq pa.trail pb.trail top (Lower.depth (lower l) (row p l)) le_rfl
+  rw [Nat.sub_self] at zero
+  unfold Lower.chosen
+  rw [zero]
+
+open Alias29.U2752.LogHeap.Logical
+  (pairsOf trail_pairs trail_move chosen_slot view_words words_eq) in
+private theorem won_chosen_eq {l : Layer} {I : Inputs} {G : Heap} {v x : MachineState}
+    {p : Place} {a b : Lower.Pairs} (first : Won l I G v) (second : Won l I G x)
+    (pa : Picked p l a v) (pb : Picked p l b x) :
+    let u := Lower.chosen (lower l) (row p l) 0 a
+    let w := Lower.chosen (lower l) (row p l) 0 b
+    v.getMem u = x.getMem w ∧ v.getMem (u + 8) = x.getMem (w + 8) := by
+  obtain ⟨t,r₁,vt⟩ := first.view
+  obtain ⟨s,r₂,xs⟩ := second.view
+  obtain ⟨d,pv,px,_⟩ := first.shared second p
+  have tr := trail_pairs p r₁ first.links
+  have moved : Picked p l (pairsOf l p t) v := by
+    have lv : ∀ j, j < depth p l →
+        v.getMem (Lower.chosen (lower l) (row p l) (j+1) (pairsOf l p t) + 16) =
+        t.getMem (Lower.chosen (lower l) (row p l) (j+1) (pairsOf l p t) + 16) := by
+      intro j hj
+      obtain ⟨i,slot⟩ := chosen_slot r₁ first.links p (j := j+1) hj
+      exact (view_words r₁.real vt slot).2.2
+    have tv := trail_move tr vt.1 vt.2.1 lv
+    exact ⟨tv.left,tv.right,tv.trail,first.digits⟩
+  obtain ⟨i,slot⟩ := chosen_slot r₁ first.links p (j := 0) (Nat.zero_le _)
+  have left := view_words r₁.real vt slot
+  have right := view_words r₂.real xs slot
+  have both := words_eq r₁.real r₂.real slot
+  dsimp only
+  rw [picked_chosen_eq pa moved, picked_chosen_eq pb px, picked_chosen_eq pv moved]
+  exact ⟨left.1.trans (both.1.trans right.1.symm),
+    left.2.1.trans (both.2.1.trans right.2.1.symm)⟩
+
+theorem terminal_compatible {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r s : PaidCell D p l → Option Ans} {b e : Opp (layerNumber l).val}
+    {idx : Fin (leaves (layerNumber l).val)} {n m : BitVec 129}
+    (left : PaidTerminalNode p l t c r b idx n) (right : PaidTerminalNode p l t c s e idx m)
+    (compat : ∀ j x y, r j = some x → s j = some y → x = y) : n = m := by
+  obtain ⟨h₁, a₁, G₁, qs₁, z₁, st₁, run₁, cov₁, rfl, opp₁, pairs₁, pick₁, value₁⟩ := left
+  obtain ⟨h₂, a₂, G₂, qs₂, z₂, st₂, run₂, cov₂, rfl, opp₂, pairs₂, pick₂, value₂⟩ := right
+  obtain ⟨x₁, d₁, w₁, u₁, o₁, v₁, y₁, bs₁, launch₁, entry₁, rfl, same₁, carry₁, tleaf₁,
+    build₁, sh₁, ready₁⟩ := st₁
+  obtain ⟨x₂, d₂, w₂, u₂, o₂, v₂, y₂, bs₂, launch₂, entry₂, rfl, same₂, carry₂, tleaf₂,
+    build₂, sh₂, ready₂⟩ := st₂
+  let g := glue x₁.h x₂.h qs₁
+  have hcommon : ∀ q ∈ qs₁, q ∈ qs₂ → x₁.h q = x₂.h q := by
+    intro q hq1 hq2
+    obtain ⟨j, rfl⟩ := cov₁ q hq1
+    exact compat j (x₁.h j.val.val) (x₂.h j.val.val)
+      (by simp [seenMap, hq1]) (by simp [seenMap, hq2])
+  have hag1 : ∀ q ∈ qs₁, g q = x₁.h q := glue_left qs₁
+  have hag2 : ∀ q ∈ qs₂, g q = x₂.h q := glue_right hcommon
+  obtain ⟨cs₁, _⟩ := ready₁.caller sh₁ entry₁.req.pad
+  obtain ⟨cs₂, _⟩ := ready₂.caller sh₂ entry₂.req.pad
+  have hside : Alias29.U2752.LogHeap.Logical.Traverse.Side l a₁ a₂ :=
+    (callSide_of_same entry₁ entry₂ same₁ same₂ carry₁ carry₂).atSeek ready₁ ready₂
+  have htree : (taggedInputs (layerNumber l) p t).tree.toNat = treeNumber x₁.p l :=
+    (taggedInputs_tree p l t).trans (treeNumber_eq_of_same same₁).symm
+  have hperm : Alias29.U2752.LogHeap.Logical.Traverse.PaidOffersAt x₁.p l a₁ :=
+    fun z' fr => entry_callbackPaid entry₁ (ready₁.frame.trans fr)
+  obtain ⟨tag, qsG, zG₁, _, runG₁, _, peer⟩ :=
+    togetherPaid g htree ready₁.seek cs₁ hperm (shape_zero l) rfl (links_zero l) .empty zeroArchive
+  obtain ⟨zG₂, runG₂⟩ := peer a₂ ready₂.seek cs₂ hside
+  have st₁' : startsPaid p l t c x₁.h a₁ :=
+    ⟨x₁, d₁, w₁, u₁, o₁, v₁, y₁, bs₁, launch₁, entry₁, rfl, same₁, carry₁, tleaf₁,
+      build₁, sh₁, ready₁⟩
+  have st₂' : startsPaid p l t c x₂.h a₂ :=
+    ⟨x₂, d₂, w₂, u₂, o₂, v₂, y₂, bs₂, launch₂, entry₂, rfl, same₂, carry₂, tleaf₂,
+      build₂, sh₂, ready₂⟩
+  obtain ⟨hz1, hq1, hne1⟩ := replayed_hit p l t c st₁' run₁ runG₁ hag1
+  obtain ⟨hz2, hq2, _⟩ := replayed_hit p l t c st₂' run₂ runG₂ hag2
+  cases htag : tag with
+  | none => exact absurd htag hne1
+  | some GG =>
+    subst htag
+    subst hz1
+    subst hz2
+    obtain ⟨lo,hi⟩ := won_chosen_eq runG₁.result.1 runG₂.result.1 pick₁ pick₂
+    rw [row_placeAt] at lo hi
+    dsimp only at value₁ value₂
+    rw [value₁,value₂,lo,hi]
+
+#print axioms picked_chosen_eq
+#print axioms won_chosen_eq
+#print axioms terminal_compatible
+
 theorem paidHit.reply_paidRow {D : Finset Query} {p : Place} {l : Layer}
     {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
     {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}

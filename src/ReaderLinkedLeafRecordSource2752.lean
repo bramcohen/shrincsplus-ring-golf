@@ -161,6 +161,26 @@ private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNum
     else none
   else none
 
+theorem nodeAt_of_terminal {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    {i : Fin (leaves (layerNumber l).val)} {n : BitVec 129}
+    (v : PaidCell D p l → Ans) (terminal : PaidTerminalNode p l t c r b i n)
+    (matched : Cylinders.matchesBlock r v) :
+    nodeAt p l t c v i.val = some n := by
+  have ok : paidHit p l t c r b := by
+    obtain ⟨h,a,G,qs,z,start,run,cov,eq,opp,_⟩ := terminal
+    exact ⟨h,a,G,qs,z,start,run,cov,eq,opp⟩
+  have found : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
+      paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 v := ⟨(r,b),ok,matched⟩
+  rw [nodeAt,dif_pos i.isLt,dif_pos found]
+  have spec := Classical.choose_spec found
+  exact congrArg some (terminal_compatible
+    (Classical.choose_spec (paidHit_terminalNode spec.1 i)) terminal
+    (fun j x y hx hy => (spec.2 j x hx).symm.trans (matched j y hy)))
+
+#print axioms nodeAt_of_terminal
+
 theorem nodeAt_transfer {D : Finset Query} (p : Place) (l : Layer)
     (t : Tri (layerNumber l).val) (c : Fin (newCT (layerNumber l).succ.val))
     (v v' : PaidCell D p l → Ans) (leaf : ℕ)
