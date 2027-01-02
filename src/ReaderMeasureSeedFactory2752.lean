@@ -223,6 +223,48 @@ theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplie
     (fun d => (f.record i).reference (bank a Q) d.val) i.2.1.1
     (fun j => (f.reference_kernel i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
 
+private def zeroRank : Rank a Q input :=
+  (Marginal.slots (decoded a Q input) (flat a Q input) 0 (fun _ => 0)
+    ⟨0, (decoded a Q input).hN⟩).2
+
+abbrev SourceIndex := (base (domain a Q) (coin a Q input)).I
+
+section Realign
+
+variable (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (seed : ∀ c, f.seed c = c.1.1)
+
+private def fibrePerm (raw : RawTable × Unit) (c : SeedWords × SaltWords)
+    (x : Tables (domain a Q)) : Equiv.Perm (Rank a Q input) :=
+  rankTransport a Q input f ⟨raw, (c, zeroRank a Q input), x⟩ (seed _)
+
+def realign : Equiv.Perm (SourceIndex a Q input) where
+  toFun i := ⟨i.1, (i.2.1.1, fibrePerm a Q input f seed i.1 i.2.1.1 i.2.2 i.2.1.2), i.2.2⟩
+  invFun i := ⟨i.1, (i.2.1.1, (fibrePerm a Q input f seed i.1 i.2.1.1 i.2.2).symm i.2.1.2), i.2.2⟩
+  left_inv := by rintro ⟨raw, ⟨label, rank⟩, x⟩; simp
+  right_inv := by rintro ⟨raw, ⟨label, rank⟩, x⟩; simp
+
+theorem realign_weight (i : SourceIndex a Q input) :
+    (base (domain a Q) (coin a Q input)).wt (realign a Q input f seed i) =
+      (base (domain a Q) (coin a Q input)).wt i := rfl
+
+theorem realign_decode
+    (independent : ∀ (i : SourceIndex a Q input) (r : Rank a Q input),
+      (f.record ⟨i.1, (i.2.1.1, r), i.2.2⟩).reference (bank a Q) =
+        (f.record i).reference (bank a Q))
+    (i : SourceIndex a Q input) :
+    let j := realign a Q input f seed i
+    decode a Q input j.1.1 (fun d => (f.record j).reference (bank a Q) d.val) j.2.1 =
+      decode a Q input i.1.1 (SeedFactory.normalize a Q i.1.1 i.2.2) i.2.1 := by
+  change decode a Q input i.1.1
+    (fun d => (f.record ⟨i.1, (i.2.1.1, _), i.2.2⟩).reference (bank a Q) d.val)
+    (i.2.1.1, fibrePerm a Q input f seed i.1 i.2.1.1 i.2.2 i.2.1.2) = _
+  rw [independent i _, ← independent i (zeroRank a Q input)]
+  exact rankTransport_decode a Q input f
+    ⟨i.1, (i.2.1.1, zeroRank a Q input), i.2.2⟩ (seed _) i.2.1.2
+
+end Realign
+
 variable (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
     (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
@@ -271,6 +313,8 @@ theorem factory_address
 
 #print axioms decode_label
 #print axioms rankTransport_decode
+#print axioms realign_weight
+#print axioms realign_decode
 #print axioms factory_reference_congr
 #print axioms factory_address
 
