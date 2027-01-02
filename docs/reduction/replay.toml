@@ -1241,6 +1241,11 @@ note = "LateDirectRoundedPool.md"
 needs = ["GMP"]
 lines = ["Cells 66 direct 723140559 total 1197539527 spare 2031417"]
 
+[finalp_column_envelopes_2752]
+note = "FinalPColumnEnvelopes2752.md"
+line_count = 3
+sha256 = "f298198af37510ea76ae80246fcdc7d0ba8961859384523649397825e61e654b"
+
 [late_direct_column_time]
 note = "LateDirectRateCache.md"
 missing = "published reference for the generated Lean output"
