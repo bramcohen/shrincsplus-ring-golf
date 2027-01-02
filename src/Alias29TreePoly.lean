@@ -4,6 +4,7 @@ import Alias29TreeMul
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -130,18 +131,18 @@ private def paA : List (BitVec 32) := polyAtC.take 10
 private def paB : List (BitVec 32) := (polyAtC.drop 10).take 3
 private def paC : List (BitVec 32) := (polyAtC.drop 14).take 2
 private def paD : List (BitVec 32) := (polyAtC.drop 16).take 4
-abbrev paSymA.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r2 := (.bin .add (.reg .x2) (.c 0xffffffffffffffe0#64)), r8 := (.ld (.bin .add (.reg .x11) (.c 0x320#64))), r9 := (.reg .x11), r10 := (.c 0#64), r11 := (.c 0#64), r12 := (.c 0#64), r13 := (.reg .x10) }, [(⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩, (.reg .x9)), (⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩, (.reg .x8)), (⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩, (.reg .x1))], [.ne ⟨(some (.reg .x11)), 0x320#64⟩ ⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩, .ne ⟨(some (.reg .x11)), 0x320#64⟩ ⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩, .ne ⟨(some (.reg .x11)), 0x320#64⟩ ⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩, .valid ⟨(some (.reg .x11)), 0x320#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩ 8]⟩, (.c 0x1028#64), .endOfCode, 10, 10⟩
+abbrev paSymA.res : Result :=
+  ⟨⟨{ RegFile.init with r2 := (zA (zR .x2) (zC 0xffffffffffffffe0)), r8 := (.ld (zA (zR .x11) (zC 0x320))), r9 := (zR .x11), r10 := (zC 0), r11 := (zC 0), r12 := (zC 0), r13 := (zR .x10) }, [((zM .x2 0xfffffffffffffff0), (zR .x9)), ((zM .x2 0xffffffffffffffe8), (zR .x8)), ((zM .x2 0xffffffffffffffe0), (zR .x1))], [.ne (zM .x11 0x320) (zM .x2 0xffffffffffffffe0), .ne (zM .x11 0x320) (zM .x2 0xffffffffffffffe8), .ne (zM .x11 0x320) (zM .x2 0xfffffffffffffff0), zV .x11 0x320, zV .x2 0xfffffffffffffff0, zV .x2 0xffffffffffffffe8, zV .x2 0xffffffffffffffe0]⟩, (zC 0x1028), .endOfCode, 10, 10⟩
 theorem paSymA : (symRun { noAlias := true } paA 0x1000#64 30) = some paSymA.res := by rfl
-abbrev paSymB.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r14 := (.ld (.reg .x8)), r15 := (.ld (.bin .add (.reg .x8) (.c 8#64))), r16 := (.ld (.bin .add (.reg .x8) (.c 16#64))) }, [], [.valid ⟨(some (.reg .x8)), 16#64⟩ 8, .valid ⟨(some (.reg .x8)), 8#64⟩ 8, .valid ⟨(some (.reg .x8)), 0#64⟩ 8]⟩, (.c 0x100c#64), .endOfCode, 3, 3⟩
+abbrev paSymB.res : Result :=
+  ⟨⟨{ RegFile.init with r14 := (.ld (zR .x8)), r15 := (.ld (zA (zR .x8) (zC 8))), r16 := (.ld (zA (zR .x8) (zC 16))) }, [], [zV .x8 16, zV .x8 8, zV .x8 0]⟩, (zC 0x100c), .endOfCode, 3, 3⟩
 theorem paSymB : (symRun {} paB 0x1000#64 30) = some paSymB.res := by rfl
-abbrev paSymC.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 0xffffffffffffffe0#64))
-  ⟨⟨{ RegFile.init with r8 := e0 }, [], []⟩, (.ite .geu e0 (.reg .x9) (.c 0xff0#64) (.c 0x1008#64)), .branch, 2, 2⟩
+abbrev paSymC.res : Result :=
+  let e0 := (zA (zR .x8) (zC 0xffffffffffffffe0))
+  ⟨⟨{ RegFile.init with r8 := e0 }, [], []⟩, (.ite .geu e0 (zR .x9) (zC 0xff0) (zC 0x1008)), .branch, 2, 2⟩
 theorem paSymC : (symRun {} paC 0x1000#64 30) = some paSymC.res := by rfl
-abbrev paSymD.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (.reg .x2)), r2 := (.bin .add (.reg .x2) (.c 32#64)), r8 := (.ld (.bin .add (.reg .x2) (.c 8#64))), r9 := (.ld (.bin .add (.reg .x2) (.c 16#64))) }, [], [.valid ⟨(some (.reg .x2)), 16#64⟩ 8, .valid ⟨(some (.reg .x2)), 8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0#64⟩ 8]⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
+abbrev paSymD.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zR .x2)), r2 := (zA (zR .x2) (zC 32)), r8 := (.ld (zA (zR .x2) (zC 8))), r9 := (.ld (zA (zR .x2) (zC 16))) }, [], [zV .x2 16, zV .x2 8, zV .x2 0]⟩, (zC 0x1010), .endOfCode, 4, 4⟩
 theorem paSymD : (symRun {} paD 0x1000#64 30) = some paSymD.res := by rfl
 private theorem paIndA : allPcIndep paA = true := rfl
 private theorem paIndB : allPcIndep paB = true := rfl

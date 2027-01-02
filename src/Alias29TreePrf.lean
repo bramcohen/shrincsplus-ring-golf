@@ -4,6 +4,7 @@ import Alias29PkCalls
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -43,12 +44,12 @@ theorem joinAns_limb : ∀ (as : List (BitVec 256)) (j i : Nat), j < as.length �
 
 private def cfP1 : List (BitVec 32) := (coefsC.drop 39).take 1
 private def cfP2 : List (BitVec 32) := (coefsC.drop 41).take 5
-abbrev cfSymP1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [(⟨(some (.reg .x16)), 0#64⟩, (.reg .x6))], [.valid ⟨(some (.reg .x16)), 0#64⟩ 8]⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
+abbrev cfSymP1.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x16 0), (zR .x6))], [zV .x16 0]⟩, (zC 0x1004), .endOfCode, 1, 1⟩
 theorem cfSymP1 : (symRun {} cfP1 0x1000#64 30) = some cfSymP1.res := by rfl
-abbrev cfSymP2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x13) (.c 0xffffffffffffffff#64))
-  ⟨⟨{ RegFile.init with r6 := (.bin .add (.reg .x6) (.reg .x7)), r9 := (.bin .add (.reg .x12) (.c 24#64)), r12 := (.bin .add (.reg .x12) (.c 32#64)), r13 := e0 }, [], []⟩, (.ite .ge e0 (.c 0#64) (.c 0xff8#64) (.c 0x1014#64)), .branch, 5, 5⟩
+abbrev cfSymP2.res : Result :=
+  let e0 := (zA (zR .x13) (zC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r6 := (zA (zR .x6) (zR .x7)), r9 := (zA (zR .x12) (zC 24)), r12 := (zA (zR .x12) (zC 32)), r13 := e0 }, [], []⟩, (.ite .ge e0 (zC 0) (zC 0xff8) (zC 0x1014)), .branch, 5, 5⟩
 theorem cfSymP2 : (symRun {} cfP2 0x1000#64 30) = some cfSymP2.res := by rfl
 private theorem cfIndP1 : allPcIndep cfP1 = true := rfl
 private theorem cfIndP2 : allPcIndep cfP2 = true := rfl

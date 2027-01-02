@@ -3,6 +3,7 @@ import Alias29TreePrf
 namespace Alias29.Images.FieldTree
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp OracleSpec
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 set_option maxRecDepth 8000
 set_option linter.unusedSimpArgs false
@@ -76,21 +77,21 @@ private def cfA1 : List (BitVec 32) := coefsC.take 13
 private def cfA2 : List (BitVec 32) := (coefsC.drop 13).take 1
 private def cfA3 : List (BitVec 32) := (coefsC.drop 14).take 25
 private def cfE : List (BitVec 32) := (coefsC.drop 70).take 9
-abbrev cfSymA1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .mul (.reg .x12) (.c 12#64))
-  let e1 : E := (.bin .sub (.reg .x13) e0)
-  ⟨⟨{ RegFile.init with r2 := (.bin .add (.reg .x2) (.c 0xffffffffffffffb0#64)), r5 := (.c 12#64), r6 := e0, r13 := e1 }, [(⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩, (.reg .x23)), (⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩, (.reg .x22)), (⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩, (.reg .x21)), (⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩, (.reg .x20)), (⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩, (.reg .x19)), (⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩, (.reg .x18)), (⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩, (.reg .x9)), (⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 0xfffffffffffffff0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffe0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffd8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffd0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffc0#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xffffffffffffffb0#64⟩ 8]⟩, (.ite .ltu e1 (.c 12#64) (.c 0x1038#64) (.c 0x1034#64)), .branch, 13, 16⟩
+abbrev cfSymA1.res : Result :=
+  let e0 := (zU (zR .x12) (zC 12))
+  let e1 := (zS (zR .x13) e0)
+  ⟨⟨{ RegFile.init with r2 := (zA (zR .x2) (zC 0xffffffffffffffb0)), r5 := (zC 12), r6 := e0, r13 := e1 }, [((zM .x2 0xfffffffffffffff0), (zR .x23)), ((zM .x2 0xffffffffffffffe8), (zR .x22)), ((zM .x2 0xffffffffffffffe0), (zR .x21)), ((zM .x2 0xffffffffffffffd8), (zR .x20)), ((zM .x2 0xffffffffffffffd0), (zR .x19)), ((zM .x2 0xffffffffffffffc8), (zR .x18)), ((zM .x2 0xffffffffffffffc0), (zR .x9)), ((zM .x2 0xffffffffffffffb0), (zR .x1))], [zV .x2 0xfffffffffffffff0, zV .x2 0xffffffffffffffe8, zV .x2 0xffffffffffffffe0, zV .x2 0xffffffffffffffd8, zV .x2 0xffffffffffffffd0, zV .x2 0xffffffffffffffc8, zV .x2 0xffffffffffffffc0, zV .x2 0xffffffffffffffb0]⟩, (.ite .ltu e1 (zC 12) (zC 0x1038) (zC 0x1034)), .branch, 13, 16⟩
 theorem cfSymA1 : (symRun {} cfA1 0x1000#64 30) = some cfSymA1.res := by rfl
-abbrev cfSymA2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r13 := (.reg .x5) }, [], []⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
+abbrev cfSymA2.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (zR .x5) }, [], []⟩, (zC 0x1004), .endOfCode, 1, 1⟩
 theorem cfSymA2 : (symRun {} cfA2 0x1000#64 30) = some cfSymA2.res := by rfl
-abbrev cfSymA3.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x13) (.c 6#64))
-  let e1 : E := (.bin .add (.reg .x14) e0)
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.bin .or (.bin .or (.bin .sll (.reg .x10) (.c 12#64)) (.bin .sll (.reg .x12) (.c 16#64))) (.c 1#64)), r7 := (.c 0x10000000#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x4000#64), r16 := (.c 0x1000#64), r18 := (.c 0x4000#64), r19 := (.reg .x14), r20 := (.bin .add e1 (.c 32#64)) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.c 0#64)), (⟨none, 0x1020#64⟩, (.c 0#64)), (⟨none, 0x1018#64⟩, (.ld (.c 24#64))), (⟨none, 0x1010#64⟩, (.ld (.c 16#64))), (⟨none, 0x1008#64⟩, (.reg .x11)), (⟨(some (.reg .x14)), 0x320#64⟩, e1)], [.ne ⟨none, 24#64⟩ ⟨(some (.reg .x14)), 0x320#64⟩, .ne ⟨none, 16#64⟩ ⟨(some (.reg .x14)), 0x320#64⟩, .valid ⟨(some (.reg .x14)), 0x320#64⟩ 8]⟩, (.c 0x1064#64), .endOfCode, 25, 25⟩
+abbrev cfSymA3.res : Result :=
+  let e0 := (zL (zR .x13) (zC 6))
+  let e1 := (zA (zR .x14) e0)
+  ⟨⟨{ RegFile.init with r5 := (zC 0), r6 := (zO (zO (zL (zR .x10) (zC 12)) (zL (zR .x12) (zC 16))) (zC 1)), r7 := (zC 0x10000000), r10 := (zC 0x1000), r11 := (zC 64), r12 := (zC 0x4000), r16 := (zC 0x1000), r18 := (zC 0x4000), r19 := (zR .x14), r20 := (zA e1 (zC 32)) }, [((zZ 0x1038), (zC 0)), ((zZ 0x1030), (zC 0)), ((zZ 0x1028), (zC 0)), ((zZ 0x1020), (zC 0)), ((zZ 0x1018), (.ld (zC 24))), ((zZ 0x1010), (.ld (zC 16))), ((zZ 0x1008), (zR .x11)), ((zM .x14 0x320), e1)], [.ne (zZ 24) (zM .x14 0x320), .ne (zZ 16) (zM .x14 0x320), zV .x14 0x320]⟩, (zC 0x1064), .endOfCode, 25, 25⟩
 theorem cfSymA3 : (symRun { noAlias := true } cfA3 0x1000#64 30) = some cfSymA3.res := by rfl
-abbrev cfSymE.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (.reg .x2)), r2 := (.bin .add (.reg .x2) (.c 80#64)), r9 := (.ld (.bin .add (.reg .x2) (.c 16#64))), r18 := (.ld (.bin .add (.reg .x2) (.c 24#64))), r19 := (.ld (.bin .add (.reg .x2) (.c 32#64))), r20 := (.ld (.bin .add (.reg .x2) (.c 40#64))), r21 := (.ld (.bin .add (.reg .x2) (.c 48#64))), r22 := (.ld (.bin .add (.reg .x2) (.c 56#64))), r23 := (.ld (.bin .add (.reg .x2) (.c 64#64))) }, [], [.valid ⟨(some (.reg .x2)), 64#64⟩ 8, .valid ⟨(some (.reg .x2)), 56#64⟩ 8, .valid ⟨(some (.reg .x2)), 48#64⟩ 8, .valid ⟨(some (.reg .x2)), 40#64⟩ 8, .valid ⟨(some (.reg .x2)), 32#64⟩ 8, .valid ⟨(some (.reg .x2)), 24#64⟩ 8, .valid ⟨(some (.reg .x2)), 16#64⟩ 8, .valid ⟨(some (.reg .x2)), 0#64⟩ 8]⟩, (.c 0x1024#64), .endOfCode, 9, 9⟩
+abbrev cfSymE.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (zR .x2)), r2 := (zA (zR .x2) (zC 80)), r9 := (.ld (zA (zR .x2) (zC 16))), r18 := (.ld (zA (zR .x2) (zC 24))), r19 := (.ld (zA (zR .x2) (zC 32))), r20 := (.ld (zA (zR .x2) (zC 40))), r21 := (.ld (zA (zR .x2) (zC 48))), r22 := (.ld (zA (zR .x2) (zC 56))), r23 := (.ld (zA (zR .x2) (zC 64))) }, [], [zV .x2 64, zV .x2 56, zV .x2 48, zV .x2 40, zV .x2 32, zV .x2 24, zV .x2 16, zV .x2 0]⟩, (zC 0x1024), .endOfCode, 9, 9⟩
 theorem cfSymE : (symRun {} cfE 0x1000#64 30) = some cfSymE.res := by rfl
 private theorem cfIndA1 : allPcIndep cfA1 = true := rfl
 private theorem cfIndA2 : allPcIndep cfA2 = true := rfl

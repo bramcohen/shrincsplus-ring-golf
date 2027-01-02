@@ -2,6 +2,7 @@ import Alias29RingSetup
 namespace Alias29.Images.Ring
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open ShrincsGolfCandidate.S2795.Machine.Base
 set_option maxHeartbeats 210000
 set_option maxRecDepth 4200
@@ -41,40 +42,40 @@ structure Loaded (s t : MachineState) (hdr serial : Word) (x y : Node) : Prop wh
   frame : MemEqOutside Pk.hashBufRange s t
   regs : RegsPreserved puts s t
 
-abbrev putSeed.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
-  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
-  let e2 : E := (.bin .or e0 e1)
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .sll (.reg .x13) (.c 63#64))), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, (.reg .x28))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x3054#64), .endOfCode, 13, 13⟩
+abbrev putSeed.res : Result :=
+  let e0 := (zG (zR .x14) (zC 1))
+  let e1 := (zL (zR .x15) (zC 63))
+  let e2 := (zO e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((zM .x10 56), e2), ((zM .x10 48), (zO (zG (zR .x13) (zC 1)) (zL (zR .x14) (zC 63)))), ((zM .x10 40), (zL (zR .x13) (zC 63))), ((zM .x10 32), (zC 0)), ((zM .x10 24), (zC 0)), ((zM .x10 8), (zR .x28))], [zV .x10 56, zV .x10 48, zV .x10 40, zV .x10 32, zV .x10 24, zV .x10 8]⟩, (zC 0x3054), .endOfCode, 13, 13⟩
 theorem putSeed : (symRun {} (part 100 13) (pc 100) 60) = some putSeed.res := by rfl
-abbrev putPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
-  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
-  let e2 : E := (.bin .or e0 e1)
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .or (.bin .or (.bin .srl (.reg .x17) (.c 2#64)) (.bin .sll (.reg .x18) (.c 62#64))) (.bin .sll (.reg .x13) (.c 63#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.bin .or (.bin .srl (.reg .x16) (.c 2#64)) (.bin .sll (.reg .x17) (.c 62#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.bin .sll (.reg .x16) (.c 62#64))), (⟨(some (.reg .x10)), 8#64⟩, (.reg .x28))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x3104#64), .endOfCode, 21, 21⟩
+abbrev putPair.res : Result :=
+  let e0 := (zG (zR .x14) (zC 1))
+  let e1 := (zL (zR .x15) (zC 63))
+  let e2 := (zO e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((zM .x10 56), e2), ((zM .x10 48), (zO (zG (zR .x13) (zC 1)) (zL (zR .x14) (zC 63)))), ((zM .x10 40), (zO (zO (zG (zR .x17) (zC 2)) (zL (zR .x18) (zC 62))) (zL (zR .x13) (zC 63)))), ((zM .x10 32), (zO (zG (zR .x16) (zC 2)) (zL (zR .x17) (zC 62)))), ((zM .x10 24), (zL (zR .x16) (zC 62))), ((zM .x10 8), (zR .x28))], [zV .x10 56, zV .x10 48, zV .x10 40, zV .x10 32, zV .x10 24, zV .x10 8]⟩, (zC 0x3104), .endOfCode, 21, 21⟩
 theorem putPair : (symRun {} (part 136 21) (pc 136) 60) = some putPair.res := by rfl
-abbrev putOne.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
-  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
-  let e2 : E := (.bin .or e0 e1)
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .sll (.reg .x13) (.c 63#64))), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, (.reg .x28))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x3168#64), .endOfCode, 13, 13⟩
+abbrev putOne.res : Result :=
+  let e0 := (zG (zR .x14) (zC 1))
+  let e1 := (zL (zR .x15) (zC 63))
+  let e2 := (zO e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((zM .x10 56), e2), ((zM .x10 48), (zO (zG (zR .x13) (zC 1)) (zL (zR .x14) (zC 63)))), ((zM .x10 40), (zL (zR .x13) (zC 63))), ((zM .x10 32), (zC 0)), ((zM .x10 24), (zC 0)), ((zM .x10 8), (zR .x28))], [zV .x10 56, zV .x10 48, zV .x10 40, zV .x10 32, zV .x10 24, zV .x10 8]⟩, (zC 0x3168), .endOfCode, 13, 13⟩
 theorem putOne : (symRun {} (part 169 13) (pc 169) 60) = some putOne.res := by rfl
-abbrev getSeed.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r3 := (.c 135#64), r13 := (.ld (.reg .x12)), r14 := (.ld (.bin .add (.reg .x12) (.c 8#64))), r15 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x3194#64), .jump, 5, 5⟩
+abbrev getSeed.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (zC 135), r13 := (.ld (zR .x12)), r14 := (.ld (zA (zR .x12) (zC 8))), r15 := (zC 0) }, [], [zV .x12 8, zV .x12 0]⟩, (zC 0x3194), .jump, 5, 5⟩
 theorem getSeed : (symRun {} (part 114 5) (pc 114) 60) = some getSeed.res := by rfl
-abbrev getPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .remu e1 (.reg .x3))
-  let e3 : E := (.bin .sll e2 (.c 57#64))
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x3194#64), .jump, 10, 13⟩
+abbrev getPair.res : Result :=
+  let e0 := (zA (zR .x12) (zC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (zR .x3))
+  let e3 := (zL e2 (zC 57))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e3, r13 := (.ld (zR .x12)), r14 := (zO (zG (zL (.ld (zA (zR .x12) (zC 8))) (zC 7)) (zC 7)) e3), r15 := (zG e2 (zC 7)) }, [], [zV .x12 16, zV .x12 8, zV .x12 0]⟩, (zC 0x3194), .jump, 10, 13⟩
 theorem getPair : (symRun {} (part 158 10) (pc 158) 60) = some getPair.res := by rfl
-abbrev getOne.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
-  let e1 : E := (.ld e0)
-  let e2 : E := (.bin .remu e1 (.reg .x3))
-  let e3 : E := (.bin .sll e2 (.c 57#64))
-  ⟨⟨{ RegFile.init with r3 := (.c 131#64), r6 := e2, r7 := e3, r13 := (.ld (.reg .x12)), r14 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) e3), r15 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x3194#64), .endOfCode, 10, 13⟩
+abbrev getOne.res : Result :=
+  let e0 := (zA (zR .x12) (zC 16))
+  let e1 := (.ld e0)
+  let e2 := (.bin .remu e1 (zR .x3))
+  let e3 := (zL e2 (zC 57))
+  ⟨⟨{ RegFile.init with r3 := (zC 131), r6 := e2, r7 := e3, r13 := (.ld (zR .x12)), r14 := (zO (zG (zL (.ld (zA (zR .x12) (zC 8))) (zC 7)) (zC 7)) e3), r15 := (zG e2 (zC 7)) }, [], [zV .x12 16, zV .x12 8, zV .x12 0]⟩, (zC 0x3194), .endOfCode, 10, 13⟩
 theorem getOne : (symRun {} (part 183 10) (pc 183) 60) = some getOne.res := by rfl
 theorem sameCode : part 169 13 = part 100 13 := by decide +kernel
 theorem sameInput : putOne.res.st = putSeed.res.st := rfl
