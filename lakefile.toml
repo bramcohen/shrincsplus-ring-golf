@@ -36812,6 +36812,7 @@ globs = [
   "SignLogCapMomentPaidCanonicalLast2752",
   "SignLogCapMomentPaidInitialBank2752",
   "SignLogCapMomentPaidBankSkip2752",
+  "SignLogCapMomentPaidBankInduction2752",
   "SignLogCapMomentSharedHTNoReady2752",
   "ReaderColumnMaskOnly2752",
   "SignLogCapWalkEdgePair2752",

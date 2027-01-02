@@ -16,7 +16,7 @@ set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 4500000
 
-private theorem issued_has_no_calls {h : Hash} {t : MachineState} (ok : issued t = true) (n : ℕ) :
+theorem issued_has_no_calls {h : Hash} {t : MachineState} (ok : issued t = true) (n : ℕ) :
     calls h (execute image n t) = [] := by
   cases n with
   | zero => rfl

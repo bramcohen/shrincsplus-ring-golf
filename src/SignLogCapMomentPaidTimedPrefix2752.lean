@@ -99,29 +99,36 @@ theorem of_stopped {cut : MachineState → Prop} {n : ℕ}
 
 end TimedCalls
 
-/-- Transfer a paid trace with its exact endpoint to a globally unfinished signer run. -/
-theorem timed_calls_after {D : Finset Query} (sk : SecretKey) (x : Sample D) {a : ℕ}
-    {t : MachineState} {qs : List Query} (live : runOpen SignerLog.sub sk x a)
-    (path : TimedCalls (hashOf x) SignerLog.image (runState SignerLog.sub sk x a) t qs) :
-    ∃ n, runOpen SignerLog.sub sk x (a+n) ∧ runState SignerLog.sub sk x (a+n) = t ∧
-      calls (hashOf x) (execute SignerLog.image n (runState SignerLog.sub sk x a)) = qs := by
-  obtain ⟨n,⟨openEnd,endState⟩,splits⟩ := path
+/-- Transfer the physical endpoint of a local unfinished prefix at its given length. -/
+theorem timed_endpoint_after {D : Finset Query} (sk : SecretKey) (x : Sample D) {a n : ℕ}
+    {t : MachineState} (live : runOpen SignerLog.sub sk x a)
+    (finish : (evalWithAnswerFn (hashOf x)
+      (execute SignerLog.image n (runState SignerLog.sub sk x a))).exit = .unfinished ∧
+      (evalWithAnswerFn (hashOf x)
+      (execute SignerLog.image n (runState SignerLog.sub sk x a))).state = t) :
+    runOpen SignerLog.sub sk x (a+n) ∧ runState SignerLog.sub sk x (a+n) = t := by
   have endRun : runAt SignerLog.sub sk x (a+n) =
       (evalWithAnswerFn (hashOf x) (execute SignerLog.image n (runState SignerLog.sub sk x a))).charge
         (runAt SignerLog.sub sk x a).cycles (runAt SignerLog.sub sk x a).compressions := by
     unfold runAt
     rw [evaluated_execute_split]
     exact if_pos live
+  unfold runOpen runState
+  rw [endRun]
+  exact finish
+
+/-- Transfer a paid trace with its exact endpoint to a globally unfinished signer run. -/
+theorem timed_calls_after {D : Finset Query} (sk : SecretKey) (x : Sample D) {a : ℕ}
+    {t : MachineState} {qs : List Query} (live : runOpen SignerLog.sub sk x a)
+    (path : TimedCalls (hashOf x) SignerLog.image (runState SignerLog.sub sk x a) t qs) :
+    ∃ n, runOpen SignerLog.sub sk x (a+n) ∧ runState SignerLog.sub sk x (a+n) = t ∧
+      calls (hashOf x) (execute SignerLog.image n (runState SignerLog.sub sk x a)) = qs := by
+  obtain ⟨n,finish,splits⟩ := path
+  obtain ⟨endLive,endState⟩ := timed_endpoint_after sk x live finish
   have eq := splits 0
   rw [Nat.zero_add] at eq
   change _ = qs ++ [] at eq
-  refine ⟨n, ?_, ?_, by simpa only [List.append_nil] using eq⟩
-  · change (runAt SignerLog.sub sk x (a+n)).exit = .unfinished
-    rw [endRun]
-    exact openEnd
-  · change (runAt SignerLog.sub sk x (a+n)).state = t
-    rw [endRun]
-    exact endState
+  exact ⟨n,endLive,endState,by simpa only [List.append_nil] using eq⟩
 
 #print axioms TimedCalls.of_stopped
 #print axioms TimedCalls.trans
