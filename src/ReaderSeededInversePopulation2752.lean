@@ -6,6 +6,7 @@ import Uniform2752NonceTapePolicy
 /-! Seed-refined source counts and inverse evidence on one installed population. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
+open Uniform2752.Reader.PM (projection)
 open Uniform2754.Menu.Transport.QueueSite
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
@@ -18,9 +19,12 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ind)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (size)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population (places)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
+  (marked clearIssue drawStars drawMids)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (bank sites)
+  (bank sites trials)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open scoped Classical BigOperators
 noncomputable section
@@ -56,6 +60,27 @@ theorem seededInverseEvidence :
   intro S
   exact S.orderedEvidence (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f) policy rfl
 
+/-- The launch and pointwise marker bounds use the seeded population's own readout. -/
+theorem seededInverseIssueResiduals :
+    let S := seededInversePopulation a Q input desks b₀ d f menu point policy complete
+    letI := S.memberTab
+    let tr := runTrial S.rows Q (sites a Q) S.back (trials a Q)
+    let π := projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+      PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw S.readout.index
+      (bank a Q) (Physical.compute PoolReadout.secret)
+    let Kc := places π (marked π (clearIssue tr))
+    (∑ ω, ∑ i, ∑ j, ind ((tr (ω, i, j)).I)) ≤
+      ((Fintype.card (S.P.space (Q - 6)) : ℚ) * (2 ^ 128 * 2 ^ 128)) / 2 ^ 1500 +
+        119808 * floorQ * (∑ ω, ∑ i, ∑ j, Kc ω i j) ∧
+    (∀ ω, 119808 * (∑ i : Half, ∑ j : Half, Kc ω i j) ≤
+      (∑ i : Half, ∑ j : Half, drawStars S.B ω i j) +
+      119808 * (∑ i : Half, ∑ j : Half, drawMids S.B ω i j) +
+      3115008 * 2 ^ 40 * ((2 ^ 128 : ℕ) * (2 ^ 128) : ℚ) * ind (¬ S.B.usable ω)) := by
+  intro S
+  letI := S.memberTab
+  exact grid_issue_residuals a Q input (seededPinnedData a Q input desks b₀ d menu)
+    (pinnedReads f) policy S.back S.readout (lostMass (F a Q input) (seededTags a Q input)) S.count
+
 theorem seededInverseResiduals :
     let S := seededInversePopulation a Q input desks b₀ d f menu point policy complete
     letI := S.memberTab
@@ -73,6 +98,7 @@ theorem seededInverseResiduals :
 
 #print axioms seededInversePopulation
 #print axioms seededInverseEvidence
+#print axioms seededInverseIssueResiduals
 #print axioms seededInverseResiduals
 
 end
