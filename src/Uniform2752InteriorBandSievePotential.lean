@@ -1,3 +1,4 @@
+import BellmanEnvelope2752
 import Uniform2752InteriorBandSieveUpperRef
 
 /-! Coordinate bounds for the sieve fold. See SievePotentialBridge2752. -/
@@ -136,6 +137,60 @@ theorem mainH_le_potential (q r : Nat) (caps : List Nat) (h col : Nat)
     exact carry_bound _ (step i hi zero active M hM eta he) low e.1 (gap_bound mem) ge
   · simp only [if_neg active, le_refl]
 
+/-! Shared checker specialization. See SieveCheckedRows2752. -/
+open BellmanEnvelope2752
+
+def gapTicks (E : Nat → Nat) (k : Nat) : Nat := E (128 - k)
+
+def gapChoices (i j : Nat) (P : List (Nat × Tail)) (g : Nat) : List Choice :=
+  (if g < 128 then [Choice.carry (128 - (g + 1))] else []) ++
+    (P.filter fun e => decide (e.1 = g)).map fun e =>
+      Choice.terminal ((levels i e.2).getD j 0 : ℚ)
+
+private theorem gap_decode (E : Nat → Nat) {g : Nat} (hg : g < 129) :
+    decode 1 (gapTicks E) (128 - g) = (E g : ℚ) := by
+  simp [decode, gapTicks, show 128 - (128 - g) = g by omega]
+
+private theorem gap_option {E : Nat → Nat} {g : Nat} {cs : List Choice} {c : Choice}
+    (hg : g < 129) (ok : checkRow 1 (gapTicks E) (128 - g) cs = true)
+    (hc : c ∈ cs) : c.value (decode 1 (gapTicks E)) ≤ (E g : ℚ) := by
+  unfold checkRow at ok
+  rw [← gap_decode E hg]
+  exact (checkChoice_sound (List.all_eq_true.mp ok c hc)).2
+
+theorem mainH_le_checked (q r : Nat) (caps : List Nat) (h col : Nat)
+    (E : Nat → Nat → Nat → Nat → Nat)
+    (rows : ∀ i ∈ List.range (1 + min q 33), i ≠ 0 → min i CUT ≤ h →
+      ∀ M < 34, ∀ eta < 3, ∀ g < 129,
+      checkRow 1 (gapTicks (E i M eta)) (128 - g)
+        (gapChoices i (h - min i CUT) (profilesFor q r caps M eta) g) = true) :
+    mainH q r caps h col ≤ mainPotential q r caps h col E := by
+  apply mainH_le_potential
+  · intro i hi pos active M hm eta he e mem
+    have hg := gap_bound mem
+    have ok := rows i hi pos active M hm eta he e.1 hg
+    have upper := gap_option (c := Choice.terminal
+        ((levels i e.2).getD (h - min i CUT) 0 : ℚ)) hg ok (by
+      unfold gapChoices
+      apply List.mem_append.mpr
+      right
+      exact List.mem_map.mpr ⟨e, List.mem_filter.mpr ⟨mem, by simp⟩, rfl⟩)
+    simp only [Choice.value, Choice.terminal, termsValue, add_zero] at upper
+    exact Nat.cast_le.mp upper
+  · intro i hi pos active M hm eta he g hg
+    have bound : g < 129 := by omega
+    have ok := rows i hi pos active M hm eta he g bound
+    have upper := gap_option (c := Choice.carry (128 - (g + 1))) bound ok (by
+      unfold gapChoices
+      apply List.mem_append.mpr
+      left
+      simp [hg])
+    have nextGap : g + 1 < 129 := by omega
+    simp only [Choice.value, Choice.carry, termsValue, one_mul, add_zero, zero_add,
+      gap_decode (E i M eta) nextGap] at upper
+    exact Nat.cast_le.mp upper
+
+#print axioms mainH_le_checked
 #print axioms mainH_le_potential
 #print axioms bestAt_le_potential
 #print axioms partialRef_le_potential
