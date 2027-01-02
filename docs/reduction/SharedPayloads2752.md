@@ -54,3 +54,31 @@ measured raw savings are 22,057 B for the bank and
 189,062 B for the profiles. The separate service-side
 `leanscan.py` and VM forbidden-token scans reported zero
 flags across the five changed files.
+
+## RA-73 — compressed tables and scan binders
+
+The source at `7c4894aebc` has an integration gap.
+`HeavyFinalDate2752` uses `finalWQ_eq`, which disappeared from
+`HeavyFinalWeights2752`. The bundle E repair
+`113d845855c30c702c7f605cd970c442e157c397` restores the original
+proof and axiom print. Both modules still require a clean build.
+
+Run `python3 -IB tools/replay_notes.py table_roundtrip_2752`.
+The script `docs/reduction/scripts/table_roundtrip_2752.py`
+measures the following counts and UTF-8 byte differences against
+each pinned parent, before the repair. Savings are raw source bytes.
+
+| Revision | Files | Bytes saved | Result |
+| --- | ---: | ---: | --- |
+| 8da6eb1616 | 18 | 43,270 | All 1,075 slot triples and 14,688 cells matched in branch order after run expansion. |
+| c4f446779b | 18 | 14,129 | All 748 rows matched after expanding repetitions and truncated natural subtraction in both encodings. |
+| b7b9bf3b82 | 7 | 16,422 | Substituting the binder name `memw` for the repeated tactic text reproduces each new file exactly. |
+| 7c4894aebc | 4 | 19,341 | All 51 numerator and denominator pairs, 18 direct rows, 18 exit rows and 324 keyed pairs matched. |
+
+For each of the seven guard tables, the expression after
+`eval%` is the left side of the same kernel decision theorem
+in both versions. This checks the mask and theorem association
+only. The replay does not recompute guard values or check Lean
+proofs. It compares top-level declaration names at the start
+of lines as a limited check for deletions. Packed size, runtime,
+memory and the axiom reports remain open.
