@@ -300,6 +300,38 @@ def RealS (l : Layer) (I : Inputs) (Offer : Heap → MachineState → Prop)
     (Inv : Heap → Ledger → Prop) (c : Config) (t : MachineState) : Prop :=
   Real l I Offer Inv c t ∧ AtRootOffer Offer c t
 
+/-- The installed frame and capacity bounds for an assigned lower-search ordinal. -/
+def DrawOrdinal.InRange (l : Layer) (o : DrawOrdinal) : Prop :=
+  2 ≤ o.frame ∧ o.frame < count l ∧ o.rank < capacity l o.frame ∧
+    (o.scratch = true → l ≠ .ht0 ∧ count l / 2 ≤ o.frame)
+
+theorem draw_ordinal_in_range {c : Config} {o : DrawOrdinal} (r : RealS l I Offer Inv c s)
+    (member : o ∈ drawOrdinals l c) : o.InRange l := by
+  rcases c with ⟨H, phase, L⟩
+  cases phase with
+  | seek => simp [drawOrdinals] at member
+  | row => simp [drawOrdinals] at member
+  | resume _ => simp [drawOrdinals] at member
+  | stopped => simp [drawOrdinals] at member
+  | matched li ri =>
+    have matched : MatchAt l I H s li ri := r.1.1
+    have output : o = ⟨H.active, H.top.recs.length, false⟩ := by
+      simpa [drawOrdinals] using member
+    subst o
+    exact ⟨matched.deep, matched.here.active.2, matched.room, by simp⟩
+  | tip =>
+    have source : Here l I H s ∧ s.pc = loc (seekPC l) 65 ∧ seekCase l H = .tip := r.1.1
+    have draw := TipAt.of_case source.1 source.2.1 source.2.2
+    obtain ⟨frame, rank⟩ := draw_ordinal_frame_rank l _ member
+    refine ⟨by simpa only [frame] using draw.two, by simpa only [frame] using draw.here.active.2,
+      by simpa only [frame, rank] using draw.room, fun scratch => ?_⟩
+    refine ⟨?_, by simpa only [frame] using draw.tip⟩
+    intro first
+    subst l
+    have output : o = ⟨H.active, H.top.recs.length, false⟩ := by
+      simpa [drawOrdinals] using member
+    simp [output] at scratch
+
 theorem full_ne (hc : seekCase l H = .full) : H.active ≠ 1 := by
   intro h1
   unfold seekCase at hc
@@ -1099,6 +1131,22 @@ theorem drawTrail_nodup (c : Config) (n : ℕ) : (drawTrail l I h c n).Nodup := 
     · rw [drawTrail_nil_of_stopped _ stopped] at laterMem
       cases laterMem
 
+/-- The installed step realizes the next heap, so every assigned prefix ordinal is in range. -/
+theorem drawTrail_in_range (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (n : ℕ) (r : RealS l I Offer Inv c s) {o : DrawOrdinal}
+    (member : o ∈ drawTrail l I h c n) : o.InRange l := by
+  induction n generalizing c s with
+  | zero => simp [drawTrail] at member
+  | succ n ih =>
+    by_cases stopped : c.phase = .stopped
+    · rw [drawTrail_nil_of_stopped _ stopped] at member
+      cases member
+    change o ∈ drawOrdinals l c ++ drawTrail l I h (succ l I h c) n at member
+    rcases List.mem_append.mp member with here | later
+    · exact draw_ordinal_in_range r here
+    · obtain ⟨_, t, _, next, _, _, _, _⟩ := head_step (h := h) B offer c s r stopped
+      exact ih (c := succ l I h c) (s := t) next later
+
 theorem trail_eq (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer H t) (c : Config) (n : ℕ) :
     (detPhases (I := I) (h := h) B offer).trail c n = trail l I h c n := by
   induction n generalizing c with
@@ -1207,6 +1255,8 @@ theorem search_pair (B : Books l Inv) {s₁ s₂ : MachineState} (at₁ : AtSeek
 #print axioms trail_replay_of_agreement
 #print axioms trail_length_drawTrail
 #print axioms drawTrail_nodup
+#print axioms draw_ordinal_in_range
+#print axioms drawTrail_in_range
 #print axioms head_trail_eq
 #print axioms search_det_head
 #print axioms search_det
