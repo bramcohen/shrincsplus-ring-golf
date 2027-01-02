@@ -165,19 +165,23 @@ theorem tree_row (one : q.1 = 0) (tag : w0 q % 256 = 0)
     unfold cw at c
     rw [c]; exact fin _ rfl rfl
 
-theorem top_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+theorem top_row (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
     (lay : w0 q / 4096 % 16 = 2) (tree : w1 q = p.2.2.2.val) :
-    permitted (addr 3 p) q := by
-  apply permitted_of_some (by omega)
+    row2752 q = some (addr 3 p) := by
   rw [tree_row one tag kind (by omega),lay,tree,treeAddr,if_pos rfl,dif_pos p.2.2.2.isLt]
   rfl
 
-theorem suffix_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+theorem top_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
+    (lay : w0 q / 4096 % 16 = 2) (tree : w1 q = p.2.2.2.val) :
+    permitted (addr 3 p) q :=
+  permitted_of_some (by omega) (top_row p one tag kind lay tree)
+
+theorem suffix_row (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
     (lay : w0 q / 4096 % 16 = 1) (tree : w1 q = p.2.2.1.val + 512 * p.2.2.2.val) :
-    permitted (addr 2 p) q := by
-  apply permitted_of_some (by omega)
+    row2752 q = some (addr 2 p) := by
   have c := p.2.2.1.isLt
   have d := p.2.2.2.isLt
   rw [tree_row one tag kind (by omega),lay,tree,treeAddr,if_neg (by decide),if_pos rfl,
@@ -185,12 +189,17 @@ theorem suffix_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
   simp only [addr,Option.some.injEq,Addr.suffix.injEq,Prod.ext_iff,Fin.ext_iff]
   omega
 
-theorem branch_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+theorem suffix_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
+    (lay : w0 q / 4096 % 16 = 1) (tree : w1 q = p.2.2.1.val + 512 * p.2.2.2.val) :
+    permitted (addr 2 p) q :=
+  permitted_of_some (by omega) (suffix_row p one tag kind lay tree)
+
+theorem branch_row (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
     (lay : w0 q / 4096 % 16 = 0)
     (tree : w1 q = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)) :
-    permitted (addr 1 p) q := by
-  apply permitted_of_some (by omega)
+    row2752 q = some (addr 1 p) := by
   have b := p.2.1.isLt
   have c := p.2.2.1.isLt
   have d := p.2.2.2.isLt
@@ -198,6 +207,13 @@ theorem branch_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
     if_pos rfl,dif_pos (by omega)]
   simp only [addr,Option.some.injEq,Addr.branch.injEq,Prod.ext_iff,Fin.ext_iff]
   omega
+
+theorem branch_permitted (p : Place) (one : q.1 = 0) (tag : w0 q % 256 = 0)
+    (kind : w0 q / 256 % 16 = 1 ∨ w0 q / 256 % 16 = 9 ∨ w0 q / 256 % 16 = 2)
+    (lay : w0 q / 4096 % 16 = 0)
+    (tree : w1 q = p.2.1.val + 1024 * (p.2.2.1.val + 512 * p.2.2.2.val)) :
+    permitted (addr 1 p) q :=
+  permitted_of_some (by omega) (branch_row p one tag kind lay tree)
 
 theorem orElse_some {α : Type} (a : α) (f : Unit → Option α) : (some a).orElse f = some a :=
   rfl
@@ -233,14 +249,18 @@ theorem offer_addr (p : Place) (i : Fin 4) (one : q.1 = 0) (h : w0 q ≠ 3)
 
 /-- An offer packet for digit `i` of `p`: word zero `digit * 4096 + 4 + 256 i` and word one the
 upper digits. -/
-theorem offer_permitted (p : Place) (i : Fin 4) (one : q.1 = 0)
+theorem offer_row (p : Place) (i : Fin 4) (one : q.1 = 0)
     (word0 : w0 q = digit p i * 4096 + (4 + 256 * i.val)) (word1 : w1 q = upperDigits p i) :
-    permitted (addr i.val p) q := by
+    row2752 q = some (addr i.val p) := by
   have h : w0 q ≠ 3 := by omega
-  apply permitted_of_some h
   have e3 := offer_addr p i one h (offer_words p i _ _ word0 word1)
   have c := offer_class (w0 q) (w1 q) (by omega)
   rw [row2752,classify_of one h,c,kindRow,ht_offer,orElse_none,e3,orElse_some]
+
+theorem offer_permitted (p : Place) (i : Fin 4) (one : q.1 = 0)
+    (word0 : w0 q = digit p i * 4096 + (4 + 256 * i.val)) (word1 : w1 q = upperDigits p i) :
+    permitted (addr i.val p) q :=
+  permitted_of_some (by omega) (offer_row p i one word0 word1)
 
 /-- The owner position of a place. -/
 def pos (p : Place) : ℕ :=

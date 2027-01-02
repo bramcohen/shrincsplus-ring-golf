@@ -320,7 +320,7 @@ private theorem taggedPrefix (B : Books l Inv) (n : ℕ) (c : Config)
       Prefix SignerLog.image h (SignerLog.Scan.TargetStages.stop l) s t k ∧
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h c n) ∧
       k + c.L.steps ≤ ((succ l I h)^[n] c).L.steps ∧
-      ∀ p : Place, I.tree.toNat = treeNumber p l → heapAllowed p l (trail l I h c n) := by
+      ∀ p : Place, I.tree.toNat = treeNumber p l → HeapRows p l (trail l I h c n) := by
   induction n generalizing c s with
   | zero =>
     exact ⟨s,0,real,Prefix.refl,TracePrefix.refl,by simp,by intro p _ q mem; cases mem⟩
@@ -336,7 +336,7 @@ private theorem taggedPrefix (B : Books l Inv) (n : ℕ) (c : Config)
     refine ⟨t,i+j,out,pre.trans more,tr.trans tail,by omega,?_⟩
     intro p tree q mem
     exact (List.mem_append.mp mem).elim
-      (phaseAllowed p l I h c s tree real.1.1 q) (allowed p tree q)
+      (phaseRows p l I h c s tree real.1.1 q) (allowed p tree q)
 
 theorem taggedSearch :
   ∀ (l : Layer) (I : Inputs) (h : Hash) (Inv : Heap → Ledger → Prop)
@@ -350,7 +350,7 @@ theorem taggedSearch :
       TracePrefix h (SignerLog.Scan.TargetStages.stop l) s t k (trail l I h c n) ∧
       k + L.steps ≤ ((succ l I h)^[n] c).L.steps ∧
       ∀ p : Place, I.tree.toNat = treeNumber p l →
-        heapAllowed p l (trail l I h c n) := by
+        HeapRows p l (trail l I h c n) := by
   intro l I h Inv H L s B at0 inv sh
   let c : Config := ⟨H,.seek,L⟩
   obtain ⟨n,_,_,done,early,_⟩ := search_det (h := h) B at0 inv sh

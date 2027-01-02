@@ -65,6 +65,50 @@ theorem marked_exact (d : ScanKept entry tree h mark fs i j s) (adv : Advanced s
     exact d.1.target.first.symm | (refine Eq.trans ?_ (adv.keep _ ?_); rfl; decide) |
     exact absurd hr (by decide)
 
+theorem failure_native {entry tree s : MachineState} {h : Hash} {mark : Mark}
+    {fs : History Place} {i j : ℕ} {p : Place} {f : Stage}
+    (installed : Windows SignerLog.image) (bank : BankFrom tree s)
+    (site : FailureAt' s p f)
+    (base : s.getReg .x2 = 0x18d0) (live : Active i j) (order : j ≤ i)
+    (ix : s.getMem 0x18d0 = BitVec.ofNat 64 (i+1)) (paid : (s.getMem 0x18d8).toNat = j+1)
+    (len : fs.length = j) (both : Both fs s) (d : Carry entry tree h mark s) :
+    ∃ u n c, Steps SignerLog.image s n c u ∧ c ≤ 50 ∧
+      if Active (i+1) (j+1) then ScanKept entry tree h mark ((p,f)::fs) (i+1) (j+1) u
+      else u.pc = 0x136c := by
+  obtain ⟨k,cap,t,run,pc,sp,ok,mem⟩ :=
+    SignerLog.Scan.write site base both (by have := live.1; omega)
+  have paid' : (t.getMem 0x18d8).toNat = j+1 := by
+    rw [mem _ (fun r => absurd (history_band r) (by decide)),paid]
+  by_cases room : j+1 < 15
+  · have ix' : t.getMem 0x18d0 = BitVec.ofNat 64 (i+1) :=
+      (mem _ (fun r => absurd (history_band r) (by decide))).trans ix
+    have slots := slot_more installed.slots pc sp (by rw [paid']; exact room)
+    have hi : i+1 ≤ 2^25 := by unfold Active at live; omega
+    have resume := resume_steps installed (s := atResume t) rfl sp hi room ix' paid'
+    by_cases more : Active (i+1) (j+1)
+    · rw [guardPC,if_pos more] at resume
+      refine ⟨reenter t,_,_,(run.trans slots).trans resume,by omega,?_⟩
+      rw [if_pos more]
+      have banks : BankFrame s t := by
+        intro x lo _
+        apply mem
+        intro bad
+        have := history_band bad
+        omega
+      have data : Carry entry tree h mark t := d.transfer fun x hx => mem x hx.safe
+      apply SignerLog.Scan.TargetStages.Retry.A5.ScanKept.reenter (bank.extend banks)
+      exact restored_scan sp ix' paid' more (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
+    · let u := (restored (resumed (atResume t))).setPC (guardPC (i+1) (j+1))
+      refine ⟨u,_,_,(run.trans slots).trans resume,by omega,?_⟩
+      rw [if_neg more]
+      change guardPC (i+1) (j+1) = 0x136c
+      exact if_neg more
+  · have more : ¬ Active (i+1) (j+1) := fun a => room a.1
+    refine ⟨retryTarget t,_,_,run.trans (slot_steps installed.slots pc sp),by omega,?_⟩
+    rw [if_neg more]
+    change (if (t.getMem 0x18d8).toNat < 15 then 0x145c else 0x136c) = _
+    rw [paid',if_neg room]
+
 theorem failure_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
     {fs : History Place} {i j : ℕ} {p : Place} {f : Stage}
     (installed : Windows SignerLog.image) (bank : BankFrom tree s)
@@ -75,29 +119,14 @@ theorem failure_exact {entry tree s : MachineState} {h : Hash} {mark : Mark}
     Active (i+1) (j+1) → ∃ u, ExitLink SignerLog.image h s u 50 ∧
       ScanKept entry tree h mark ((p,f)::fs) (i+1) (j+1) u := by
   intro more
-  obtain ⟨k,cap,t,run,pc,sp,ok,mem⟩ :=
-    SignerLog.Scan.write site base both (by have := live.1; omega)
-  have ix' : t.getMem 0x18d0 = BitVec.ofNat 64 (i+1) :=
-    (mem _ (fun r => absurd (history_band r) (by decide))).trans ix
-  have paid' : (t.getMem 0x18d8).toNat = j+1 := by
-    rw [mem _ (fun r => absurd (history_band r) (by decide)),paid]
-  have data : Carry entry tree h mark t := d.transfer fun x hx => mem x hx.safe
-  have slots := slot_more installed.slots pc sp (by rw [paid']; exact more.1)
-  have hi : i+1 ≤ 2^25 := by unfold Active at live; omega
-  have resume := resume_steps installed (s := atResume t) rfl sp hi more.1 ix' paid'
-  rw [guardPC,if_pos more] at resume
-  refine ⟨reenter t,(ExitLink.steps (h := h) ((run.trans slots).trans resume)).weaken (by omega),?_⟩
-  have banks : BankFrame s t := by
-    intro x lo _
-    apply mem
-    intro bad
-    have := history_band bad
-    omega
-  apply SignerLog.Scan.TargetStages.Retry.A5.ScanKept.reenter (bank.extend banks)
-  exact restored_scan sp ix' paid' more (Nat.succ_le_succ order) (congrArg Nat.succ len) ok data
+  obtain ⟨u,_,_,steps,budget,end_⟩ :=
+    failure_native installed bank site base live order ix paid len both d
+  rw [if_pos more] at end_
+  exact ⟨u,(ExitLink.steps (h := h) steps).weaken budget,end_⟩
 
 #print axioms again_exact
 #print axioms direct_exact
 #print axioms marked_exact
+#print axioms failure_native
 #print axioms failure_exact
 end Alias29.U2752.LogCap.KeptSteps

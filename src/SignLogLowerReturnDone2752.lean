@@ -12,6 +12,14 @@ theorem lowerReturns (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
     (u s : MachineState) : LowerReturns x d w l y u s :=
   lowerReturnsOfRecords (recordBounds x.p l)
 
+theorem lowerReturnsClassified (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : LowerReturnsClassified x d w l y u s :=
+  lowerReturnsClassifiedOfRecords (recordBounds x.p l)
+
+theorem lowerReturnsWithOffers (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
+    (u s : MachineState) : LowerReturnsWithOffers x d w l y u s :=
+  lowerReturnsWithOffersOfRecords (recordBounds x.p l)
+
 variable {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
 
 theorem entryProduct (launch : Launch x d w) (entry : Entry x d w l y u s) :
@@ -22,6 +30,8 @@ theorem entryReports (launch : Launch x d w) (entry : Entry x d w l y u s) (f : 
     Reports f x.v s l y x.p (baseAt x.p l) (chosenAt x.p l) (reportSteps l) :=
   reportsAtHash (lowerReturns x d w l y u s) launch entry f
 
+#print axioms lowerReturnsClassified
+#print axioms lowerReturnsWithOffers
 #print axioms lowerReturns
 #print axioms entryProduct
 #print axioms entryReports

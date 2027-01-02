@@ -590,9 +590,20 @@ theorem ht0_resCoords_le : resCoords Uniform2752.Trees.ht0 ≤ 1023 * 21976 := b
 theorem ht1_resCoords_le : resCoords Uniform2752.Trees.ht1 ≤ 1023 * 21976 := by decide
 theorem ht2_resCoords_le : resCoords Uniform2752.Trees.ht2 ≤ 1023 * 21976 := by decide
 
-/-- Generic per-cylinder HT coupling theorem (`ht_good_cost_le` + `expect_cyl_factor` +
-`expect_ordinal_coupled_le` + `ex_tries` + `expect_resTree_density_le` + `levels_root_step_le`). -/
-theorem ht_cylinder_couple_le {D : Finset Query}
+/-- Uniform arrays on the priced summand keep their law after forgetting scratch coordinates. -/
+theorem expect_priced_sum_marginal {I J : Type} [Fintype I] [DecidableEq I] [Fintype J] [DecidableEq J]
+    (f : (I → BitVec 256) → ℝ) :
+    (𝔼 ω : I ⊕ J → BitVec 256, f (fun i => ω (Sum.inl i))) = 𝔼 ω : I → BitVec 256, f ω := by
+  let e : (I ⊕ J → BitVec 256) ≃ (I → BitVec 256) × (J → BitVec 256) :=
+    { toFun := fun ω => (fun i => ω (Sum.inl i),fun j => ω (Sum.inr j))
+      invFun := fun p => Sum.elim p.1 p.2
+      left_inv := by intro ω; funext k; cases k <;> rfl
+      right_inv := by rintro ⟨a,b⟩; rfl }
+  exact (ex_equiv e (fun p => f p.1)).trans (ex_fst f)
+
+/-- The exchange may carry auxiliary answers. The ideal cost uses its uniform priced marginal. -/
+theorem ht_cylinder_couple_projected_le {D : Finset Query} {I : Type}
+    [Fintype I] [DecidableEq I]
     (S_pre : Finset D) (v_pre : S_pre → BitVec 256)
     (succ Good : (D → BitVec 256) → Prop) (cost : (D → BitVec 256) → ℕ)
     {l c setup wt b C O : ℕ} {shL shR : Shape} {A B : List ℕ}
@@ -605,10 +616,14 @@ theorem ht_cylinder_couple_le {D : Finset Query}
     (hR : Levels (blockRate BUDGET_SIGN) wt shR (ordinate B))
     (T_steps : ℕ)
     (stepReq : ℕ → List (BitVec 256) →
-      Option (Unread S_pre × (TreeSite (.join (b + 1) C O shL shR) ⊕ Fin O)))
+      Option (Unread S_pre × I))
+    (project : (I → BitVec 256) → ((TreeSite (.join (b + 1) C O shL shR) ⊕ Fin O) → BitVec 256))
+    (uniform : ∀ f : ((TreeSite (.join (b + 1) C O shL shR) ⊕ Fin O) → BitVec 256) → ℝ,
+      (𝔼 ω : I → BitVec 256, f (project ω)) =
+        𝔼 ω : TreeSite (.join (b + 1) C O shL shR) ⊕ Fin O → BitVec 256, f ω)
     (hcost : ∀ z₀ ω₀,
       let g := mergeCyl S_pre v_pre z₀
-      let ω := (ordinalCouple stepReq T_steps (z₀, ω₀)).2
+      let ω := project (ordinalCouple stepReq T_steps (z₀, ω₀)).2
       let ω_tree := ansTreeEquiv (.join (b + 1) C O shL shR) (fun x => ω (Sum.inl x))
       let ω_off := fun k : Fin O => ω (Sum.inr k)
       let acc := accept l c (fun d => decide ((layer l).Screened d))
@@ -646,7 +661,8 @@ theorem ht_cylinder_couple_le {D : Finset Query}
         if succ (mergeCyl S_pre v_pre z) ∧ Good (mergeCyl S_pre v_pre z) then
           R ^ cost (mergeCyl S_pre v_pre z) else 0) ≤
       𝔼 ω : TreeSite sh ⊕ Fin O → BitVec 256, Ψ ω := by
-    refine expect_ordinal_coupled_le stepReq T_steps _ Ψ fun z₀ ω₀ => ?_
+    rw [← uniform Ψ]
+    refine expect_ordinal_coupled_le stepReq T_steps _ (fun ω => Ψ (project ω)) fun z₀ ω₀ => ?_
     by_cases hsg : succ (mergeCyl S_pre v_pre z₀) ∧ Good (mergeCyl S_pre v_pre z₀)
     · rw [if_pos hsg]
       exact pow_le_pow_right₀ hR1 (hcost z₀ ω₀ hsg.1 hsg.2)
@@ -733,6 +749,42 @@ theorem ht_cylinder_couple_le {D : Finset Query}
           mul_le_mul_of_nonneg_left hgeo_le (pow_nonneg hR0 setup)
     _ = htResidueDensity * (R ^ setup * geo (((hits * (data l).screened : ℕ) : ℝ) / Tt) O (fun t =>
           R ^ t * step R (b + 1) C (ordinate A) (ordinate B) t)) := by ring
+
+/-- Generic per-cylinder HT coupling theorem (`ht_good_cost_le` + `expect_cyl_factor` +
+`expect_ordinal_coupled_le` + `ex_tries` + `expect_resTree_density_le` + `levels_root_step_le`). -/
+theorem ht_cylinder_couple_le {D : Finset Query}
+    (S_pre : Finset D) (v_pre : S_pre → BitVec 256)
+    (succ Good : (D → BitVec 256) → Prop) (cost : (D → BitVec 256) → ℕ)
+    {l c setup wt b C O : ℕ} {shL shR : Shape} {A B : List ℕ}
+    (hl : l < 4) (hc : c < newCT l)
+    (hvl : shL.valid = true) (hvr : shR.valid = true)
+    (hl_out : shL.out = C) (hr_out : shR.out = C)
+    (hmod : modsBounded (.join (b + 1) C O shL shR) = true)
+    (hcnt : resCoords (.join (b + 1) C O shL shR) ≤ 1023 * 21976)
+    (hL : Levels (blockRate BUDGET_SIGN) wt shL (ordinate A))
+    (hR : Levels (blockRate BUDGET_SIGN) wt shR (ordinate B))
+    (T_steps : ℕ)
+    (stepReq : ℕ → List (BitVec 256) →
+      Option (Unread S_pre × (TreeSite (.join (b + 1) C O shL shR) ⊕ Fin O)))
+    (hcost : ∀ z₀ ω₀,
+      let g := mergeCyl S_pre v_pre z₀
+      let ω := (ordinalCouple stepReq T_steps (z₀, ω₀)).2
+      let ω_tree := ansTreeEquiv (.join (b + 1) C O shL shR) (fun x => ω (Sum.inl x))
+      let ω_off := fun k : Fin O => ω (Sum.inr k)
+      let acc := accept l c (fun d => decide ((layer l).Screened d))
+      let t_star := tries acc ω_off (List.finRange O)
+      succ g → Good g →
+      cost g ≤ setup + t_star +
+        WShape wt (.join (b + 1) C O shL shR)
+          (resTreeOf (.join (b + 1) C O shL shR) ω_tree) t_star) :
+    let R := blockRate BUDGET_SIGN
+    (𝔼 g : D → BitVec 256, if Cyl S_pre v_pre g ∧ succ g ∧ Good g then R ^ cost g else 0) ≤
+    (htResidueDensity * (R ^ setup *
+      geo (((hits * (data l).screened : ℕ) : ℝ) / Tt) O (fun t => R ^ t *
+        step R (b + 1) C (ordinate A) (ordinate B) t))) *
+      (𝔼 g : D → BitVec 256, if Cyl S_pre v_pre g then (1 : ℝ) else 0) :=
+  ht_cylinder_couple_projected_le S_pre v_pre succ Good cost hl hc hvl hvr hl_out hr_out
+    hmod hcnt hL hR T_steps stepReq id (fun _ => rfl) hcost
 
 /-- **Theorem 2.8 (`ht0_hcouple_concrete`, `CERT.3.2.6.2`)**: proves `hcouple` for HT0 on any
 event `E` partitioned into disjoint post-setup coordinate cylinders `Cyl (S_pre α) (v_pre α)`
@@ -918,6 +970,8 @@ theorem ht2_hcouple_concrete {D : Finset Query} {α : Type} [Fintype α]
 #print axioms levels_ideal_moment_le
 #print axioms levels_root_step_le
 #print axioms screened_accept_mean
+#print axioms expect_priced_sum_marginal
+#print axioms ht_cylinder_couple_projected_le
 #print axioms ht_cylinder_couple_le
 #print axioms ht0_hcouple_concrete
 #print axioms ht1_hcouple_concrete

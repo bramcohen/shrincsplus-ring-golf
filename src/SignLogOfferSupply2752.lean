@@ -78,15 +78,27 @@ theorem extra_safe (x : Word) (a : LogCap.extra x) : Safe x := by
 def ResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState) :=
   ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) ∧ Report LogCap.extra p l s t
 
+/-- The result retaining the full frame of the same traced endpoint. -/
+def FramedResultAt (h : Hash) (p : Place) (l : Layer) (s : MachineState)
+    (allowed : Query → Prop := fun _ => True) :=
+  ∃ t, Span h l s t (blocks l) (ordinary l) (fuel l) allowed ∧ End p l s t
+
+theorem FramedResultAt.toResultAt {allowed : Query → Prop}
+    (result : FramedResultAt h p l s allowed) : ResultAt h p l s := by
+  obtain ⟨t,span,done⟩ := result
+  exact ⟨t,span.forget_permissions,done.report extra_safe⟩
+
 variable {I : MachineState → Nat → Nat → Prop} {b o c d : Nat}
 
-theorem supply (search : Search h p l I) (first : Span h l s t b o (b+o))
+theorem supply_with_permissions {allowed : Query → Prop}
+    (search : Search h p l I allowed) (first : Span h l s t b o (b+o) allowed)
+    (offer_allowed : ∀ u, ∀ q ∈ offerCalls l u, allowed q)
     (frame : Preserved s t) (env : Environment l t) (slotsEq : slots t = credit l)
     (padEq : pad t = 0) (init : I t c d) (bc : b+c ≤ 2*totalRecords l) (od : o+d ≤ work l) :
-    ResultAt h p l s := by
+    FramedResultAt h p l s allowed := by
   obtain ⟨pos,hb,ho,_⟩ := ceilings l
-  obtain ⟨v,last,done⟩ := loop search init env (by omega) (by omega)
-  refine ⟨v,(first.thenSpan last).weaken ?_ ?_ ?_,(done.pre frame).report extra_safe⟩
+  obtain ⟨v,last,done⟩ := loop_with_permissions search offer_allowed init env (by omega) (by omega)
+  refine ⟨v,(first.thenSpan last).weaken ?_ ?_ ?_,done.pre frame⟩
   · omega
   · unfold reserve
     rw [padEq]
@@ -94,7 +106,22 @@ theorem supply (search : Search h p l I) (first : Span h l s t b o (b+o))
   · unfold fuel
     omega
 
+theorem supply_with_frame (search : Search h p l I) (first : Span h l s t b o (b+o))
+    (frame : Preserved s t) (env : Environment l t) (slotsEq : slots t = credit l)
+    (padEq : pad t = 0) (init : I t c d) (bc : b+c ≤ 2*totalRecords l) (od : o+d ≤ work l) :
+    FramedResultAt h p l s :=
+  supply_with_permissions search first (fun _ _ _ => trivial) frame env slotsEq padEq init bc od
+
+theorem supply (search : Search h p l I) (first : Span h l s t b o (b+o))
+    (frame : Preserved s t) (env : Environment l t) (slotsEq : slots t = credit l)
+    (padEq : pad t = 0) (init : I t c d) (bc : b+c ≤ 2*totalRecords l) (od : o+d ≤ work l) :
+    ResultAt h p l s :=
+  (supply_with_frame search first frame env slotsEq padEq init bc od).toResultAt
+
 #print axioms ceilings
+#print axioms FramedResultAt.toResultAt
+#print axioms supply_with_permissions
+#print axioms supply_with_frame
 #print axioms supply
 
 end Alias29.U2752.SignerLog.Scan.Offers

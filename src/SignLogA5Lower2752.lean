@@ -7,6 +7,7 @@ import SignLogCompareReport2752
 /-! See docs/reduction/SignLogA5Lower2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
 open Attached (Inputs lower Handoff Layer revealSteps advanceCost)
 open Attached.Route (Request Report cursor)
@@ -19,9 +20,10 @@ set_option maxHeartbeats 1800000
 variable {s t u v old decoded : MachineState} {h : Hash} {l : Layer} {p : Place}
     {r k n b : ℕ} {pairs : Lower.Pairs}
 
-theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
+theorem suffixCounted_native (h : Hash) (a : Inputs l r k pairs s)
     (path : Lower.Output (lower l) r k pairs s t) (mid : HT3.PathFrame s t) :
-    ∃ v, Prefix image h (nextStop l) t v (revealSteps l + advanceCost l) ∧
+    ∃ v c, Prefix image h (nextStop l) t v (revealSteps l + advanceCost l) ∧
+      Steps image t (revealSteps l + advanceCost l) c v ∧
       Handoff l r k pairs s v ∧ LowerFrame s t ∧ LowerFrame t v ∧ PathWire.Span t v ∧
       (LogCap.HasCounts v → LogCap.HasCounts t) := by
   obtain ⟨u,copy,here,x2,frame,marks⟩ := a.reveal path
@@ -51,7 +53,8 @@ theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
   have go : ¬ nextStop l t := by
     cases l <;> simp only [nextStop,stop,ownerStop,path.pc] <;> decide
   have first : Direct.inside revealWindows t.pc := by rw [path.pc]; cases l <;> decide
-  refine ⟨v,reveal_prefix safe first go (copy.trans call),out,prev,fr,?_,?_⟩
+  have run := copy.trans call
+  refine ⟨v,_,reveal_prefix safe first go run,Direct.transport reveal_valid first run,out,prev,fr,?_,?_⟩
 
   · intro x lo hi
     have := Attached.mark_bounds l
@@ -63,16 +66,26 @@ theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
     have := Attached.mark_bounds l
     exact ((pad x (by rintro rfl; exact absurd lim (by decide))).trans (frame x (by omega))).symm
 
+theorem suffixCounted (h : Hash) (a : Inputs l r k pairs s)
+    (path : Lower.Output (lower l) r k pairs s t) (mid : HT3.PathFrame s t) :
+    ∃ v, Prefix image h (nextStop l) t v (revealSteps l + advanceCost l) ∧
+      Handoff l r k pairs s v ∧ LowerFrame s t ∧ LowerFrame t v ∧ PathWire.Span t v ∧
+      (LogCap.HasCounts v → LogCap.HasCounts t) := by
+  obtain ⟨v,_,path,_,out,prev,fr,span,count⟩ := suffixCounted_native h a path mid
+  exact ⟨v,path,out,prev,fr,span,count⟩
+
 end Alias29.U2752.SignerLog.Scan.PathWindow
 
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
-open Attached (Layer lower)
-open Attached.Route (Request Report HeadFrame Picked row_eq cursor_eq)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
+open Attached (Layer lower revealSteps advanceCost)
+open Attached.Route (Request Report Following HeadFrame Picked row_eq cursor_eq)
 open Alias29.U2752.LogCap (HasCounts)
-open Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex)
-open Issue (Prefix treeRun)
+open Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex heapAllowed)
+open Issue (Prefix TracePrefix treeRun)
+set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
@@ -120,12 +133,14 @@ structure Entry (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ)
   frame : LowerFrame u s
   target : (l = .ht2 ∧ y = 0) ∨ readTarget s = y
 
-def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState) : Prop :=
+def ProductAt (x : Paid) (l : Layer) (y : ℕ) (s : MachineState)
+    (P : MachineState → List Query → Prop := fun _ _ => True) : Prop :=
   finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
-  ∃ t i, Prefix image x.h (stop l) s t i ∧
+  ∃ t i qs, Prefix image x.h (stop l) s t i ∧
+    TracePrefix x.h (stop l) s t i qs ∧ heapAllowed x.p l qs ∧
     i + (684 * Attached.Route.depth x.p l + 682) ≤ reportSteps l ∧
     Report retryExtra x.p l s t ∧ HasCounts t ∧ BankFrom x.old t ∧
-    MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧
+    MatchReport x.h x.v t l y x.p (baseAt x.p l) (chosenAt x.p l) ∧ P t qs ∧
     (t.getReg .x10 = 1 → nextBank l t ∧ PathWire.Span s t ∧ (HeadFrame s t ∧ Attached.Route.LowerCall.Preserved s t) ∧
       ∃ pairs, Picked x.p l pairs t ∧ (sourceBounds x.p l t pairs ∧ SelectedUpper x.h l t ∧ ArchiveAt x.h x.p l s t) ∧
         PathWire.LowerSiblings x.p (lower l) pairs t)
@@ -151,12 +166,25 @@ theorem entryOfIncoming (launch : Launch x d w) (inc : incoming x d w l y u) :
     exact ⟨z,(banksOfStep step).1,(banksOfStep step).2,⟨y',u',v,y,u,two,step⟩,step.2.2.2.2.1,step.2.2.2.2.2.2.1,
       ⟨346,step.2.2.1,by decide⟩,step.2.2.2.1,.inr step.2.2.2.2.2.1⟩
 
-theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
+/-- The actual report tape ends at the same framed handoff as `nextReady`. -/
+def MatchedHandoff (x : Paid) (d w : MachineState) (l : Layer) (y : ℕ) (s : MachineState)
+    (P : MachineState → List Query → Prop := fun _ _ => True) : Prop :=
+  ∃ (report reveal following : MachineState) (qs : List Query) (i n c : ℕ),
+    Prefix image x.h (stop l) s report i ∧ TracePrefix x.h (stop l) s report i qs ∧
+    heapAllowed x.p l qs ∧ P report qs ∧ Steps image report n c following ∧
+    Prefix image x.h (PathWindow.nextStop l) reveal following (revealSteps l + advanceCost l) ∧
+    nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) reveal ∧
+    Following retryExtra x.old d x.p x.n x.k l following ∧ HasCounts following
+
+theorem lowerBodyFromReport_with_handoff {P : MachineState → List Query → Prop}
+    (a : Entry x d w l y u s) (r : ProductAt x l y s P) :
     finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
     Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
       (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
-      BankFrom x.old (treeRun x.h u l).1 := by
-  obtain ⟨base,t,i,runP,budget,rep,tab,top,matchR,keep⟩ := r
+      BankFrom x.old (treeRun x.h u l).1 ∧
+      ((evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l →
+        MatchedHandoff x d w l y s P) := by
+  obtain ⟨base,t,i,qs,runP,reads,allowed,budget,rep,tab,top,matchR,reportData,keep⟩ := r
   obtain ⟨k,pre,room⟩ := a.pre
   have path := pre.trans runP
   have small : allowance l ≤ CYCLE_LIMIT := by cases l <;> decide
@@ -166,8 +194,8 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
     obtain ⟨bank,span,⟨head,kept⟩,pairs,pick,⟨bounds,call,archive⟩,slots⟩ := keep one
     have prev := a.req.toSaved.move rep.frame rep.base
     have input := pick.inputs prev ((rep.selected one).1.trans a.req.cursor)
-    obtain ⟨v,j,tree,price,out,mid⟩ := PathWindow.cut_framed x.h input rep.back one
-    obtain ⟨z,post,hand,fr,last,reveal,back⟩ := PathWindow.suffixCounted x.h input out mid
+    obtain ⟨v,j,_,tree,native,price,out,mid⟩ := PathWindow.cut_framed_native x.h input rep.back one
+    obtain ⟨z,_,post,suffix,hand,fr,last,reveal,back⟩ := PathWindow.suffixCounted_native x.h input out mid
     have next := PathWindow.following prev hand (fr.trans last)
     have same := eq v j tree price
     have carry : readTarget z = readTarget v := by
@@ -185,25 +213,43 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
     rw [row_eq,cursor_eq] at out
     let stage : PathWire.Stage x.p (lower l) s z :=
       ⟨t,v,pairs,prev.table,span,out,mid,reveal⟩
-    refine ⟨compare_of_paths (fun _ => ?_) (fun no => (no yes).elim) small,?_⟩
-    · exact ⟨sub,v,k+i+j,full,cost,⟨s,z,a.prior,same,tabV,post,last,next,
-        carry.trans same,tabZ,stage,⟨rfl,⟨a.req,kept,call,top,archive⟩,pick⟩,⟨head,hand⟩,bounds,slots,top.extend (fun q lo _ => high q lo),high.next bank⟩,frame⟩
+    have ready : nextReady x d w l
+        (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v :=
+      ⟨s,z,a.prior,same,tabV,post,last,next,carry.trans same,tabZ,stage,
+        ⟨rfl,⟨a.req,kept,call,top,archive,⟨i,runP⟩⟩,pick⟩,⟨head,hand⟩,bounds,slots,
+        top.extend (fun q lo _ => high q lo),high.next bank⟩
+    refine ⟨compare_of_paths (fun _ => ?_) (fun no => (no yes).elim) small,?_,?_,?_⟩
+    · exact ⟨sub,v,k+i+j,full,cost,ready,frame⟩
     · rw [(full.result (cost.trans small)).1]
-      exact ⟨tabV,top.extend (fun q lo _ => treeHigh q lo)⟩
+      exact tabV
+    · rw [(full.result (cost.trans small)).1]
+      exact top.extend (fun q lo _ => treeHigh q lo)
+    · intro _
+      exact ⟨t,v,z,qs,i,_,_,runP,reads,allowed,reportData,native.trans suffix,post,ready,next,tabZ⟩
   · have zero := matchR.2 yes
     have cost : k+i+4 ≤ allowance l := by omega
     obtain ⟨v,pv,fail⟩ := report_miss path a.frame rep zero cost
-    refine ⟨compare_of_paths (fun hit => (yes hit).elim)
-      (fun _ => ⟨v,k+i+4,pv,fail⟩) small,?_⟩
     have pc : t.pc = (lowerRow l).caller := rep.back.trans (by cases l <;> rfl)
     obtain ⟨z,post,last,_,mem⟩ := (lowerRow l).stopped_zero x.h t pc zero
     rw [show (lowerRow l).test = stop l by cases l <;> rfl] at post
     have stopZ : z.pc = missPC l := last.trans (by cases l <;> rfl)
     have endZ := (path.trans post).finish (Or.inl (Or.inr (Or.inl stopZ))) (cost.trans small)
     have state : (treeRun x.h u l).1 = z := congrArg Prod.fst endZ
-    rw [state]
-    have high : highFrame t z := fun q _ => mem q
-    exact ⟨allCounts.preserve tab (fun q _ => mem q),top.extend (fun q lo _ => high q lo)⟩
+    refine ⟨compare_of_paths (fun hit => (yes hit).elim)
+      (fun _ => ⟨v,k+i+4,pv,fail⟩) small,?_,?_,fun hit => (yes hit).elim⟩
+    · rw [state]
+      exact allCounts.preserve tab (fun q _ => mem q)
+    · rw [state]
+      have high : highFrame t z := fun q _ => mem q
+      exact top.extend (fun q lo _ => high q lo)
+
+theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
+    finished x.h (stop l) (addr (judgeIndex l) x.p) (start x.v (baseAt x.p l) y l) ∧
+    Compare x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
+      (nextReady x d w l) (allowance l) ∧ HasCounts (treeRun x.h u l).1 ∧
+      BankFrom x.old (treeRun x.h u l).1 := by
+  obtain ⟨base,compare,count,bank,_⟩ := lowerBodyFromReport_with_handoff a r
+  exact ⟨base,compare,count,bank⟩
 
 #print axioms PathWindow.suffixCounted
 #print axioms highFrame.top
@@ -212,4 +258,5 @@ theorem lowerBodyFromReport (a : Entry x d w l y u s) (r : ProductAt x l y s) :
 #print axioms entryOfIncoming
 #print axioms ProductAt
 #print axioms lowerBodyFromReport
+#print axioms lowerBodyFromReport_with_handoff
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
