@@ -1,6 +1,6 @@
 import SignLogCapMomentWitness2752
 import SignLogHT3LeafReturned2752
-import SignLogA5FirstCut2752
+import SignLogA5JointReturn2752
 import SignLogCapTopBack2752
 import SignLogCapTopStatus2752
 import SignLogMatchedBlocks
@@ -13,13 +13,13 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp Alias29.Contest
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Uniform2752.Asked (calls)
 open SignerLog.HT3Return (LivePath Path topCut top_blocks top_call top_path)
-open SignerLog.HT3Clear (returnedPC)
+open SignerLog.HT3Clear (returnedPC dualTrace)
 open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix observe)
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 22000
 
-theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
+private theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
     {s t : MachineState} {n : Nat} {qs : List Query}
     (live : LivePath SignerLog.image h s t n)
     (pref : Prefix SignerLog.image h cut s t n)
@@ -44,10 +44,6 @@ theorem returnPrefix {h : Hash} {cut : MachineState → Prop}
     rw [tail.1]
     exact ⟨by simpa only [Nat.add_comm 1] using (Prefix.hash go op mode valid).trans p,
       by simpa only [Nat.add_comm 1] using (TracePrefix.hash go op mode valid).trans q⟩
-
-private theorem walk_fuel :
-    31226211 + Top.Mem.SignerHeap.walkBudget ≤ CYCLE_LIMIT := by
-  decide +kernel
 
 private theorem root_none {sk : SecretKey} {h : Hash}
     (miss : evalWithAnswerFn h (topTree sk) = none) :
@@ -81,7 +77,7 @@ private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
 /-- The stopped top trace with the selected pair and boot span on a hit. -/
 theorem top_call_trace_data (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
-    ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
+    ∃ (t : MachineState) (n : Nat), n ≤ 4118992405 ∧ t.pc = 0x1010 ∧
       t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
       calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
       Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
@@ -94,19 +90,27 @@ theorem top_call_trace_data (sk : SecretKey) (m : Message) (h : Hash) :
          | some p => Signer.TopTokens.mark p
          | none => fun _ => 0) t := by
   dsimp only
-  obtain ⟨L, s, d, front, seek, first, hd, _⟩ := Top.Mem.SignerHeap.signer_seek sk m h
+  obtain ⟨L, s, d, front, seek, first, _, _⟩ := Top.Mem.SignerHeap.signer_seek sk m h
   have sim := Top.Mem.SignerHeap.walk_status
     (top_blocks SignerLog.matched_blocks) (top_call SignerLog.top_call_code) seek
-  obtain ⟨t, _, n, out, _, hn, last⟩ :=
+  obtain ⟨t, _, n, out, _, _, last⟩ :=
     top_path h SignerLog.code_length sim (fun _ _ _ result _ => result.pc)
   have all := first.trans last
   rw [← Top.Mem.SignerHeap.calls_root h sk] at all
-  have room := (Nat.add_le_add hd hn).trans walk_fuel
   obtain ⟨p, q⟩ := returnPrefix all.live all.observed all.trace
   have stop : returnedPC t := out.pc
+  obtain ⟨_, _, k, _, back, cap, priced, _⟩ := BootProof.pricedReturn sk m h
+  have pricedPrefix := (dualTrace priced).2.1
+  have actualResult := p.finish (.inl stop) (show d + n ≤ d + n + k by omega)
+  have pricedResult := pricedPrefix.finish (.inl back.2.1) (show k ≤ d + n + k by omega)
+  have lengthEq : d + n = k := congrArg Prod.snd (actualResult.symm.trans pricedResult)
+  have bounded : d + n ≤ 4118992405 := by
+    rw [lengthEq]
+    exact cap
+  have room : d + n ≤ CYCLE_LIMIT := bounded.trans (by decide +kernel)
   have state := congrArg Prod.fst (p.finish (.inl stop) room)
   have queried := q.finish (Steps.refl t) stop room
-  refine ⟨t, d+n, out.pc, state.symm, queried, all,
+  refine ⟨t, d+n, bounded, out.pc, state.symm, queried, all,
     fun miss => out.miss (root_none miss), ?_, top_exit_packed sk m h front out⟩
   intro p picked
   obtain ⟨hit, identity, chosen, kept⟩ := out.toExit.success front picked
@@ -131,7 +135,7 @@ theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
         (match evalWithAnswerFn h (topTree sk) with
          | some p => Signer.TopTokens.mark p
          | none => fun _ => 0) t := by
-  obtain ⟨t, n, pc, same, callsEq, path, miss, success, packed⟩ := top_call_trace_data sk m h
+  obtain ⟨t, n, _, pc, same, callsEq, path, miss, success, packed⟩ := top_call_trace_data sk m h
   refine ⟨t, n, pc, same, callsEq, path, miss, ?_, packed⟩
   intro p picked
   obtain ⟨hit, _, _, seedTrace⟩ := success p picked
@@ -176,7 +180,6 @@ theorem keyed_top_packed (sk : SecretKey) {D : Finset Query} (x : Sample D) :
 #print axioms top_exit_packed
 #print axioms keyed_top_packed
 #print axioms returnPrefix
-#print axioms walk_fuel
 #print axioms top_call_trace_data
 #print axioms top_call_trace_with_boot
 #print axioms top_call_trace

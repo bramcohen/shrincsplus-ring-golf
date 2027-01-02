@@ -1,5 +1,6 @@
 import SignLogBootComplete2752
 import SignLogTraceReplay2752
+import SignLogTopCall2752
 
 /-! Exclude the return PC before the joint cut. See SignLogA5FirstReturn2752.md. -/
 namespace Alias29.U2752.SignerLog.HT3Clear
@@ -13,8 +14,6 @@ set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 
 variable {s : MachineState} {h : Hash} {k : Nat}
-
-def returnedPC (s : MachineState) : Prop := s.pc = 0x1010
 
 def firstCut (s : MachineState) : Prop := either s ∨ returnedPC s
 
