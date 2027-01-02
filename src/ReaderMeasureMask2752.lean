@@ -48,6 +48,16 @@ theorem mem_keep_decisions_iff (x : D → Ans) (p : P) :
   unfold clearAt
   tauto
 
+theorem mem_keep_of_rec0_owner (x : D → Ans) (p : P) {o : Opp 0}
+    (h : rec0 hb C p.2 x = some o)
+    (one : C.ownerExitOne p (outCarry 0 (by decide) o p.1)
+      (fun j => x ((layoutDeep D).leaf.block p j))) :
+    p ∈ Short2755.Primary.RootGame.Alias29.Census.keep
+      (decisions hb C x).leaf (decisions hb C x).branch
+      (decisions hb C x).suffix (decisions hb C x).top := by
+  obtain ⟨clear, carry⟩ := clear_ownerCarry_of_rec0 hb C x p h
+  exact (mem_keep_decisions_iff hb C x p).mpr ⟨clear,carry.symm ▸ one⟩
+
 def failure := productFail (L2752 D)
   (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
     (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
@@ -92,6 +102,7 @@ theorem same_failure (a b : RawTable) (sk tk : SecretKey) :
 #print axioms same_failure
 end Replacement
 #print axioms mem_keep_decisions_iff
+#print axioms mem_keep_of_rec0_owner
 #print axioms at_key
 end
 end Uniform2752.Reuse.Mask.LogRows
