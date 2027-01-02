@@ -31,7 +31,8 @@ end Uniform2754.Compiler.Tape.ReaderService.VisibleDesk.Copy
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open ShrincsGolf
 open _root_.Alias29.U2752 (images2752)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Form tapeAt)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Form rowFee tapeAt)
+open Short2755.Windows (floorQ)
 open CappedWriter (size programs)
 open Uniform2754.Menu.Transport.QueueSite
 open Uniform2754.Menu.Transport.QueueSite.Layout
@@ -41,7 +42,7 @@ open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab opening frame)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
-  (ReaderLeaf row7FeeSet r6ActiveSet row7FeeSet_card_of_matched
+  (ReaderLeaf row7FeeSet r6ActiveSet row7FeeSet_card_of_matched rowFee_opportunity_le_matched
     row7FreeSet snapVisibleKey row7Mark_of_matched_ask)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -123,6 +124,32 @@ theorem installed_grid_fee_count (hQ : 6 ≤ Q)
     (installed_upper_unframed (directRows d hb) Q sites back g.carrier) path matched
     tree' tape digest lookup
 
+theorem installed_grid_opportunity_fee (hQ : 6 ≤ Q)
+    (tagRow : Rows T a D R → Option T.B)
+    (obsHead : Rows T a D R → Starts × DigTab) (game : T.B → Game _root_.Alias29.Digest.Answer)
+    (g : TaggedPaidGrid (Q := Q) (paidGridTemplate (Q := Q) d hb sites) tagRow)
+    (back : LocalPool (Rows T a D (Tp (min 4 (Q - 2)) × R)) D (Q - 6) → Half → Half → Tables D)
+    (leaf : ReaderLeaf) :
+    let x := gridPaidCopy _ tagRow obsHead game g
+    let c := paidCopy d hb Q x
+    let y := gridObs T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val, g.halves)
+    let B := installedDraw (directRows d hb) Q sites back
+    let GD := WalkGates.installedGridData (directRows d hb) Q sites back
+    c.tree = leaf.physical.tree programs a (Q - 2) →
+    c.Matches leaf.desk →
+    rowFee (LiveFees.opportunityRow B GD g.carrier) (Q - 6) ≤
+      ((row7FeeSet leaf.physical a x.game y).card : ℚ) * floorQ := by
+  intro x c y B GD tree matchDesk
+  have len : Q - 6 = (Q - 2) - 4 := by omega
+  let c' : Copy size T.B ((Q - 2) - 4) := len ▸ c
+  obtain ⟨tree', matched, tape, digest, lookup⟩ :=
+    installed_grid_copy_coordinates d hb sites hQ tagRow obsHead game g leaf len tree matchDesk
+  have path (j : ℕ) (_ : j < Q - 6) :
+      c'.path j = Run (gridServiceP GD.Δ B.suffix g.carrier) (B.tree g.carrier) (B.labels g.carrier) j :=
+    (c.run_cast_length len j).trans (gridPaidCopy_run_installed d hb sites tagRow obsHead game g back j)
+  exact rowFee_opportunity_le_matched B GD g.carrier a leaf x.game y c' len.symm
+    path matched tree' tape digest lookup
+
 theorem installed_grid_mark_of_ask (hQ : 6 ≤ Q)
     (tagRow : Rows T a D R → Option T.B)
     (obsHead : Rows T a D R → Starts × DigTab) (game : T.B → Game _root_.Alias29.Digest.Answer)
@@ -164,5 +191,6 @@ theorem installed_grid_mark_of_ask (hQ : 6 ≤ Q)
 #print axioms installed_grid_copy_coordinates
 #print axioms installed_grid_mark_of_ask
 #print axioms installed_grid_fee_count
+#print axioms installed_grid_opportunity_fee
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
