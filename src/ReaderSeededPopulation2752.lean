@@ -6,6 +6,7 @@ import Uniform2752NoncePosteriorMatched
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Finset ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Digest (Answer)
+open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
@@ -15,9 +16,11 @@ open _root_.Uniform2752.Reader.SourceObservation (stripPrefix)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (domain bank)
+  (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.Alias29.External (Game)
+open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (gameAt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -61,6 +64,17 @@ theorem movedRow_proposal (u : SeededMember a Q input) :
   have fresh := movedRow_fresh a Q input u
   obtain ⟨fib, atFiber, _⟩ := row_live_fiber a Q input (movedRow a Q input u) fresh
   exact ⟨_, proposal_of_fiber a Q input (movedRow a Q input u) fib fresh atFiber⟩
+
+theorem movedRow_frame (u : SeededMember a Q input) (b : (seededTags a Q input).B)
+    (selected : proposal a Q input (movedRow a Q input u) = some b) (rm : Salt × Message) :
+    letI := seededMemberTab a Q input
+    (seededRecord a Q input b).selector (rm, (obsHead a Q input (movedRow a Q input u)).2 rm) =
+      ordinaryHash u (msg rm.1 rm.2) := by
+  let e := movedRow a Q input u
+  change (tagData a Q input b).fiber (rm, (obsHead a Q input e).2 rm) =
+    extend (domain a Q) ∅ e.2.2.1 (msg rm.1 rm.2)
+  simpa only [observedWords, extend, dif_pos (messages a Q rm.1 rm.2)] using
+    tagData_observed_word a Q input e b selected rm
 
 theorem movedLabel_eq (u : SeededMember a Q input) :
     DirectColumn.movedLabel (seededTags a Q input) a Q (decoded a Q input)
@@ -135,6 +149,7 @@ theorem seeded_population_ordered (complete : SignerLog.sub.Completeness) :
 
 #print axioms movedRow_fresh
 #print axioms movedRow_proposal
+#print axioms movedRow_frame
 #print axioms movedLabel_eq
 #print axioms seededGame_of_proposal
 #print axioms seeded_ordered_fields

@@ -13,6 +13,7 @@ open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (C F tg
 open _root_.Uniform2752.Reuse.Mask.LogRows (decisions)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab FibTab start)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -70,9 +71,8 @@ theorem targetDecoder_splice (raw : RawTable) (h : Tables (domain a Q))
     targetDecoder a Q input raw (spliceMsg h dummy) = targetDecoder a Q input raw h := by
   simp only [targetDecoder, carry_splice, paidDecisions_spliceMsg]
 
-theorem row_live_fiber (on : rowFresh a Q input e = true) :
-    ∃ fib : FibTab, (rowValue a Q input e).2.2.2.2 = some fib ∧
-      0 < sfWeight (targetDecoder a Q input e.2.1.1 (rowShifted a Q input e)) fib := by
+private theorem row_mass_pos :
+    0 < kernel a Q input e.2.1.1 e.2.2.1 (rowValue a Q input e) := by
   let dk := decoded a Q input
   let x := rowValue a Q input e
   have positive : (0 : ℚ) < Fintype.card {j : Fin dk.N //
@@ -80,9 +80,12 @@ theorem row_live_fiber (on : rowFresh a Q input e = true) :
     letI : Nonempty {j : Fin dk.N // dk.dec e.2.1.1 e.2.2.1 j = x} := ⟨⟨e.2.2.2.2, rfl⟩⟩
     positivity
   rw [dk.count] at positive
-  have mass : 0 < kernel a Q input e.2.1.1 e.2.2.1 x :=
-    pos_of_mul_pos_left positive (by positivity)
-  exact posteriorProductWt_live_fiber _ _ _ x on mass
+  exact pos_of_mul_pos_left positive (by positivity)
+
+theorem row_live_fiber (on : rowFresh a Q input e = true) :
+    ∃ fib : FibTab, (rowValue a Q input e).2.2.2.2 = some fib ∧
+      0 < sfWeight (targetDecoder a Q input e.2.1.1 (rowShifted a Q input e)) fib := by
+  exact posteriorProductWt_live_fiber _ _ _ _ on (row_mass_pos a Q input e)
 
 private theorem coinTicket_pos (c : Tickets (coinSample a).law.wt) :
     0 < (coinSample a).law.wt c.1 := by
@@ -213,6 +216,20 @@ theorem obsHead_eq_iff (b : (seededTags a Q input).B) (tag : TagEvent a Q input 
     rw [table, raw]
   simp only [obsHead, Prod.mk.injEq, decoderEq]
 
+theorem tagData_observed_word (b : (seededTags a Q input).B)
+    (selected : proposal a Q input e = some b) (rm : Salt × Message) :
+    (tagData a Q input b).fiber (rm, (obsHead a Q input e).2 rm) = observedWords a Q e.2.2.1 rm := by
+  let x := rowValue a Q input e
+  let words := observedWords a Q e.2.2.1
+  let dec := fun s => targetDecoder a Q input e.2.1.1 (shift a Q s e.2.2.1)
+  let U := fun s => decide (usable (rowDecisions a Q input e.2.2.1 s))
+  obtain ⟨_, _, table, _, atFiber, _⟩ := (proposal_eq_some_iff a Q input e b).mp selected
+  have live := rowFresh_of_table a Q input e b table
+  have positive : 0 < posteriorWt (dec x.1) words (tagData a Q input b).fiber :=
+    posteriorProductWt_fiber_pos U dec words x _ live atFiber (row_mass_pos a Q input e)
+  exact posteriorWt_observed_word (dec x.1) words _ rm positive
+
+#print axioms tagData_observed_word
 #print axioms seededSelector
 #print axioms row_live_fiber
 #print axioms rowTag
