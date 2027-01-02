@@ -10,7 +10,7 @@ set_option maxRecDepth 20000
 variable {n t h : ℕ} {f : FrameOf} {p : Tapes (Fin n)} {g : ℤ}
 abbrev Family (n : ℕ) := Fin n → Ticket → Prop
 def matched (f : FrameOf) (k : Fin 3) (t : ℕ) (g : ℤ) (z : Spot) (x : Ticket) :=
-  0 ≤ z.2 ∧ z.2 ≤ g*size z.1 ∧ touched f k t z.1 z.2 x
+  0 ≤ z.2 ∧ z.2 ≤ g*size z.1 ∧ f.atSite z.1 ((Event.path k x).site (t+z.1)) (1024+z.2)
 
 def assignedFresh (f : FrameOf) (k : Fin 3) (t : ℕ) (g : ℤ) (H : Family n)
     (s : Finset Spot) (U : Finset (Fin n)) (b : Bucket n) :=

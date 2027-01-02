@@ -28,7 +28,7 @@ theorem freeze {k : Fin 3} {H : Family n}
   rw [q] at hv
   have lim := time a
   rw [q] at lim
-  unfold matched touched
+  unfold matched
   rw [Wide.start k x v b hv lim]
   exact e z ez
 

@@ -71,7 +71,7 @@ theorem freeHeld {A : Family n} (D : Fin n → Option Spot) (h : ∀ i,loose d (
   intro x y e q u
   refine ⟨h i x y e q u.1,?_⟩
   intro z m
-  unfold matched touched
+  unfold matched
   rw [←samePath k e]
   exact u.2 z m
 

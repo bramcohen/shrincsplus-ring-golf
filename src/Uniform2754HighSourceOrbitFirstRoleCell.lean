@@ -12,6 +12,11 @@ namespace Suffix
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 variable {k : Fin 3} {r x : Ticket}
 
+theorem averageSum {X : Type} (s : Finset X) (c : X → Ticket → ℚ) :
+    avg (fun y => ∑ x∈s,c x y) = ∑ x∈s,avg (c x) := by
+  unfold avg
+  rw [sum_comm, sum_div]
+
 structure Cell (n : ℕ) (k : Fin 3) (t : ℕ) where
   Q : Ticket → Prop
   H : Family n
