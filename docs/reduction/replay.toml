@@ -2908,3 +2908,16 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[ReaderFoldScopeAudit2752]
+note = "ReaderFoldScopeAudit2752.md"
+commits = [
+  "7e8b574a24999f9fb3d7d6c597705b9b1317e00d",
+  "71cd7fbe3b9c6e90e820c209bc427010724cd829",
+  "9bcac41550a842d4e17a516f672f1189b9380fa9",
+  "1aac672a7dab871296b68ac87e17e75f8b93ef83",
+]
+lines = [
+  "7e8b574a24 458 160 302 26015 3047 1475 0 319",
+  "9bcac41550 274 69 207 12126 5427 3583 0 280",
+]
