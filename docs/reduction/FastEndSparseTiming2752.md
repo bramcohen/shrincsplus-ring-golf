@@ -43,4 +43,16 @@ All 20 repaired sparse slices compiled. The sum of their measured per-invocation
 
 The original sparse checkout failed during its helper invocation after 11.54 s with 2,283,764 KiB peak RSS. It produced no valid sparse Slice00 timing. With the proof repair, the pilot and the pinned integration build both succeeded.
 
-The parent Slice01 was still running at a measured 3,246 s process-elapsed sample. Its one-hour cgroup unit later expired during that invocation, after two optimized sample builds. Treat the parent result as right-censored. The independent parent Slice00 was still active at a measured 4,022 s process-elapsed sample. Their combined lower bound of 7,268 s exceeds the entire repaired sparse helper/core/slice sum by 6,713.12 s. This is a bound on the serial module-time difference on this runner. Exact parent completion times, x86-64 venue measurements and the full packed replay remain open.
+Both parent controls are right-censored. Slice01 was still running at a
+measured 3,246 s process-elapsed sample when its one-hour cgroup unit later
+expired. That unit also ran two optimized sample builds before the parent
+invocation. Slice00 was still running at a measured 7,181 s process-elapsed
+sample. Its independent two-hour cgroup unit expired while Slice00 was still
+building. The Slice00 unit included prerequisites, so the process sample
+provides the lower bound for that module.
+
+The two observed parent slices together consumed at least 10,427 s of serial
+module elapsed time. This exceeds the entire repaired sparse helper, core and
+20-slice sum by at least 9,872.12 s on this runner. Exact parent completion
+times, x86-64 venue measurements and the full packed replay remain open.
+[Timing records](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295833630).
