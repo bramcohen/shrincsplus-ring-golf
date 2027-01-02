@@ -221,3 +221,40 @@ only tests which side contains the final index. Conversely equal marks
 transfer every pick, so the placed keep service agrees on every splice.
 The argument does not assume that a splice is in a particular conditional
 distribution's support. That support restriction remains a separate gap.
+
+## A posterior using the placed top pair
+
+Approach for the RL-12 consumer check. Keep the measured row decisions,
+liveness and observed words. Supply the normalized placed top pair to
+the existing decoder, and use that same decoder in the posterior weight.
+This defines a separate posterior. The estimate is zero additional
+oracle queries in the finite reindexing. No package-size saving is claimed.
+
+Worked argument. Source constants are measured from Snapshot.reference,
+Snapshot.placed and InstalledPosterior.kernel. Complete the retained
+ordinary table with zero, install the raw bank at secret key zero,
+and apply allSched 0 through total. Normalize the top pair and use
+the existing default pair when normalization returns none. This is
+definitionally the pair of the placed signing source, since completing
+the table a second time with every entry present changes no value.
+Use a singleton coin to present any complete table as a snapshot.
+
+Splicing message coordinates leaves both normalized pairs fixed by
+normalized_top_pairs_eq_of_message_splice, and leaves row decisions
+fixed by rowDecisions_splice. So the only varying argument of the
+posterior product is its observed word table. The equivalence frameWords
+reindexes the sum. Its exact multiplier is the number of 256-bit words
+raised to the cardinality of the salt-message product, as in
+posteriorProductWt_frame_sum. The generic posterior decoder supplies
+normalized weights and the seed and salt marginal for this decoder too.
+
+On a live row the service accepts exactly a pick in keep. The new
+decoder asks for a pick with the same pair and accepts on the same set
+by allowed_iff_usable_keep. Both outputs are either none or that word,
+so equality of success implies equality of outputs. Each decoded slot
+has positive mass because its own fiber contains that slot. Therefore
+posteriorProductWt_live gives the selector at the exact service output,
+simultaneously for every salt and message. The placed keep prefix proof
+is unchanged. The prior on selectors here is the one for this decoder.
+Transferring the remaining installed proof and its cost bounds to this
+posterior is a gap. No equality of posterior distributions is inferred.
