@@ -25,6 +25,8 @@ def parentAt (h : Hash) (hd : Word) (j i n : ℕ) (p : Node × Node) :=
 structure Computed (h : Hash) (s t : MachineState) (j i n : ℕ) : Prop where
   parent : s.getReg .x31 = 0 →
     parentAt h (s.getMem 4096) j i n (labelPair s j i) = labelAt t j i
+  fresh : s.getReg .x31 ≠ 0 → ∃ v, SeedPort s v i j ∧
+    closeAt h (s.getMem 4096) (w (initial i j)) 135 n (seedRegs h v) = labelAt t j i
   read : ∀ m, m ≤ 46 → ∀ k, k ≤ n → target s j m (w (initial i j+256*k)) →
     closeAt h (s.getMem 4096) (w (initial i j)) (capRad s n k) k (atWord t (cell m)) =
       labelAt t j i
@@ -56,12 +58,17 @@ theorem ColumnWay.result (way : ColumnWay h d j i n s t) (hi : i < 2049)
   obtain ⟨a,e,start,f,l,rfl,path⟩ := way.steps
   have site := way.site.keep (f.trans l)
   have run := path pad
-  refine ⟨⟨?_,?_⟩,?_⟩
+  refine ⟨⟨?_,?_,?_⟩,?_⟩
   · intro zero
     have final := run.endValue
     rw [f.mem 4096 (by decide),start.rad zero,cond.pair zero,closePlain,
       start.parent way.site pad zero (cond.pair zero)] at final
     exact final.trans (saveRead site).symm
+  · intro nz
+    obtain ⟨v,port,out⟩ := start.fresh nz
+    have final := run.endValue
+    rw [f.mem 4096 (by decide),start.seed nz,out] at final
+    exact ⟨v,port,final.trans (saveRead site).symm⟩
   · intro m hm k hk hit
     have rad : stepRadix a n k = capRad s n k := by
       by_cases zero : s.getReg .x31 = 0

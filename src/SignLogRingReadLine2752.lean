@@ -57,6 +57,10 @@ theorem PrefixCells.step (prev : PrefixCells h d j n i s u)
         have eq := cur.parent (prev.guard.trans z)
         rw [same,prev.frame 4096 (by decide)] at eq
         exact eq
+      · intro nz
+        obtain ⟨v,p,out⟩ := cur.fresh (fun e => nz (prev.guard.symm.trans e))
+        rw [prev.frame 4096 (by decide)] at out
+        exact ⟨v,⟨p.port,p.base,prev.frame.trans p.frame⟩,out⟩
       · intro m hm k hk hit
         have eq := cur.read m hm k hk (prev.test.mpr hit)
         rw [prev.frame 4096 (by decide),capRad,prev.guard] at eq
@@ -67,6 +71,9 @@ theorem PrefixCells.step (prev : PrefixCells h d j n i s u)
       constructor
       · intro z
         exact (old.parent z).trans same.symm
+      · intro nz
+        obtain ⟨v,p,out⟩ := old.fresh nz
+        exact ⟨v,p,out.trans same.symm⟩
       · intro m hm k hk hit
         have unchanged : atWord t (cell m) = atWord u (cell m) := by
           apply free m hm
