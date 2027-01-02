@@ -49,3 +49,35 @@ with the logical site of this tree before applying
 ordinalCouple_of_replayed_prefix. The inclusion and fairness
 lemmas supply the coordinate types and their joint law,
 including the unused tail ranks.
+
+## Old-priced arrays after projecting the enlarged ranks
+
+For Owner, take the old projection of an installed word array
+and split the disjoint sum ExpandedOwnerSite into three
+function arrays. Reassociate with the independent embedding
+spare so that the OwnerSite array and the spare form one
+input, leaving the Half and Quarter arrays as the other
+input. The two sum-arrow equivalences and the tuple
+reassociation are bijections. Apply fair_embedOwnerTape to
+the first input and the identity to the two bands. By
+Fair.comp and Fair.prod this is exactly uniform on
+Calls.Expanded Node Ans w. This argument uses the original
+old shape for the embedding and can keep the enlarged array
+separately for the installed failure tests.
+
+For HT0, the old projection is an array on
+TreeSite ht0 ⊕ Fin ht0.out. Split the sum and apply
+ansTreeEquiv to the tree array. The result is exactly
+uniform on AnsTree ht0 times the old offer array, by the
+same equivalence and composition laws.
+
+At HT1 and HT2, install TreeSite sh, LeafScratchSite sh and
+the offer ranks as three disjoint factors. Embed the old
+output-and-offer index by keeping the TreeSite component and
+skipping the scratch summand when including offers. Restrict
+with Fair.restrict and apply the same tree/offer equivalence.
+This gives the exact uniform marginal for the price, with
+no extra residue-density exponent for first-hash scratch.
+The statement is about the full coupled arrays. The ordered
+traversal bound must dominate the restricted good-success
+integrand before the integrand is averaged.
