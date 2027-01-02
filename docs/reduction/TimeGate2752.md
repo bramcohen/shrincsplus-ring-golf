@@ -50,20 +50,20 @@ Run a clean venue verifier with exactly two CPUs and the pinned toolchain after 
 
 The source scan of the combined bundle at a466b0d9b90d1145c0b0153420559362e3935010 found zero banned tokens and zero kernel-bypass options in the 15,484 present tracked sources. Mode S2 added 580 kernel-bypass directives during staging. Mode S1 emitted the same package after omitting those directives. It measured 54,394,179 bytes across 583 entries and still exceeded the size gate. Use Mode S1 for kernel-on build measurements. The older split between build and replay is a historical model for its own artifact and must be remeasured for the kernel-on package. [Source-gate and paired staging measurement](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295563495).
 
-The sieve regeneration variants share the same data and appear as alternatives in the time ledger. Measurements below used Lean 4.33.1 on arm64 Linux with one Lean thread per process. The paired Data5Rows probes used identical cached prerequisite objects, clean target outputs, and a cgroup with two CPUs, 24 GiB and zero swap. Elapsed times are GNU time results for completed probes. The running process snapshot provides the censored lower bound for the integrated variant.
+The sieve regeneration variants share the same data and appear as alternatives in the time ledger. Measurements below used Lean 4.33.1 on arm64 Linux with one Lean thread per process. The paired Data5Rows probes used identical cached prerequisite objects, clean target outputs, and a cgroup with two CPUs, 24 GiB and zero swap. Elapsed times are GNU time results for completed probes. The 3,600 s invocation cap provides the censored lower bound for the integrated variant.
 
 | Work | Measured elapsed | Time-forecast treatment |
 |---|---:|---|
 | Data5Rows, literal parent a466b0d9b90d1145c0b0153420559362e3935010 | 3.34 s | Matched data-only baseline |
-| Data5Rows, integrated generator 116bc0ac0b94a1faa9d805c0a6f47b11df8aec06 | At least 1,245 s, still running at the sample | At least +1,241.66 s wall on this module |
+| Data5Rows, integrated generator 116bc0ac0b94a1faa9d805c0a6f47b11df8aec06 | 3,600 s cap, right-censored | Approximately +3,597 s wall on this module |
 | Data5Rows, alternative generator fdbe724fb0ee386d03eaf0c0b26ded172b7425da | 2.33 s after a 3.19 s generator build | Charge the shared generator once. Hold a zero planning delta for this data-only probe. |
 | Certificate widthMask, 198 exact inputs | 5.70 s literals, 4.37 s regenerated | Zero added decoder time at planning precision |
 | Bundle decMask, 198 exact inputs | 4.47 s literals, 2.68 s regenerated | Alternative width-mask row. Count one decoder row. |
 | Certificate rankFields, six exact inputs | 6.91 s literals, 1.42 s regenerated | Zero added decoder time at planning precision |
 
-The isolated width and rank comparisons put both treatments in a single module under the same imports. Separate Lean modules checked every regenerated value by reflexivity. The dependent proof work and the packed replay require separate estimates. The 116bc0ac0b sample adds at least 1,241.66 s on one data-only module. If the sampled elapsed penalty repeats across all 32 data bodies, the planning sensitivity is about 39,733 serial seconds or 19,867 seconds with perfect two-slot balance. The family total remains unmeasured. The full ordinary-bin controls and the effect on the 4,300 s interior and rim allocation remain open. [Sieve and rank timing evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295614582) [Certificate width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295520979) [Bundle width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295569373).
+The isolated width and rank comparisons put both treatments in a single module under the same imports. Separate Lean modules checked every regenerated value by reflexivity. The dependent proof work and the packed replay require separate estimates. The 116bc0ac0b sample adds approximately 3,597 s wall on one data-only module at the cap. Its ordinary-bin controls did not run after that timeout. The rest of this variant, including the full 4,300 s interior and rim allocation, remains unpriced. [Censored result](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296298115). [Sieve and rank timing evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295614582) [Certificate width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295520979) [Bundle width decoder](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295569373).
 
-Two more fdbe724f data-only probes completed. Literal and regenerated wall times were 18.16 and 8.60 s at q=0, and 4.89 and 5.08 s at q=19. Across the three sampled rows the elapsed increments were −9.56, −1.01 and +0.19 s. I allocate an estimated 3–10 s for fdbe724f family regeneration at planning precision, including its shared generator. I use the observed largest positive elapsed difference as a sensitivity, and take zero speedup credit. Neither full Data0 result has finished. [Paired row evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295736172).
+Two more fdbe724f data-only probes completed. Literal and regenerated wall times were 18.16 and 8.60 s at q=0, and 4.89 and 5.08 s at q=19. Across the three sampled rows the elapsed increments were −9.56, −1.01 and +0.19 s. I allocate an estimated 3–10 s for fdbe724f family regeneration at planning precision, including its shared generator. I use the observed largest positive elapsed difference as a sensitivity, and take zero speedup credit. The full Data0 pair is recorded below. [Paired row evidence](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295736172).
 
 | Later regeneration groups | Measured literal wall s | Measured regenerated wall s | Estimated added serial build s |
 |---|---:|---:|---:|
@@ -75,3 +75,16 @@ Two more fdbe724f data-only probes completed. Literal and regenerated wall times
 | Certificate paired boundary/mass/row literals, 129 calls | 12.59 | 15.84 | 3.25 |
 
 The later rows use paired isolated data definitions, with one thread and the same Lean 4.33.1 environment. The estimate adds approximately 22 s of serial decoder work to the regeneration ledger for RS-21 and the paired tables. The certificate's six packed RankCache fields and the bundle's alternative zero-run encoding overlap. A build includes one encoding for those fields. The dependent proof checks, memory-constrained scheduling and packed kernel replay require separate observations. [RS-21, RS-25 and RS-26 measurements](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295941319) [RS-30 and paired data measurements](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8295964692).
+
+The full alternative Data0 timing pair has completed against the literal parent. At a466b0d the literal module took 2,615.52 s wall and 2,489.95 s CPU. At fdbe724f the regenerated module took 2,507.03 s wall and 2,379.46 s CPU. Peak RSS was 7,069,888 and 7,011,844 KiB respectively. Both met the 11 GiB process screen and exceeded the 1,800 s planning target. This one pair adds no full-family time-savings credit.
+
+The 609a99d rim arithmetic replacement also completed four matched kernel-on module pairs.
+
+| Module | Measured parent wall s | Measured regenerated wall s | Measured CPU increase s |
+|---|---:|---:|---:|
+| ScaleSides | 158.32 | 256.92 | 96.60 |
+| ScaleCenter | 91.71 | 241.50 | 147.94 |
+| ScaleOne | 24.58 | 52.08 | 27.71 |
+| ScaleDuo | 116.71 | 137.40 | 22.56 |
+
+I add 295 CPU s for these four edited suppliers. Their measured serial wall increase is 296.58 s. For a planning estimate, two build slots could distribute this to approximately 148–297 wall s, depending on the critical path. Candidate process peaks were all below 3.55 GiB. The other 17 rim changes and packed replay remain unpriced. [Completed kernel-on pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8296134878).
