@@ -61,9 +61,19 @@ theorem Grant.mono {L : Type} {b : L → Ticket} (sub : ∀ h, ∃ l, b l = a h)
     · exact .inr (.inr (.inr (.inl (ih up))))
     · exact .inr (.inr (.inr (.inr ⟨row, cap, ih left, ih right⟩)))
 
+theorem Grant.later {m : ℕ} (g : Grant k a A n j i e) (le : n ≤ m) : Grant k a A m j i e := by
+  induction m with
+  | zero => simpa only [Nat.eq_zero_of_le_zero le] using g
+  | succ m ih =>
+    by_cases same : n = m + 1
+    · simpa only [same] using g
+    · rw [Grant]
+      exact .inl (ih (by omega))
+
 #print axioms degree_le
 #print axioms Grant.sound
 #print axioms Grant.mono
+#print axioms Grant.later
 end Short2755.Primary.RootGame.Alias29.Event
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease
