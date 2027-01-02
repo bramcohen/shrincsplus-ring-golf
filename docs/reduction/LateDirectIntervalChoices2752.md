@@ -13,17 +13,27 @@ Use the positive normalized coefficients at
 N, with the exact denominator. For each
 compatible degree n, build one choice using
 the exact next-state map at n and an invoice
-constant valid at n. Omit coefficients whose
-original (e,l) term cannot occur at n. Identify
-those terms by the same proved bounds on the
-rate list and cut used in the single-degree
-recurrence. Otherwise the index might fail
-the degree-n count invariant. Combining over
-e at fixed e+l is valid when the sum of
-coefficients uses only the allowed e values.
-Alternatively retain the extra coefficients
-with a separately covered destination. Their
-weights are nonnegative.
+constant valid at n. Omit a low total grade
+d when d exceeds that degree's rate-list
+length or fails its cut. Otherwise the index
+could fail the degree-n count invariant.
+For the shaped fine states that length is
+n−k−x. In age one use y = 0 and
+min(1,z)+(z−1) = z. In ages two and three
+the two cohorts contribute y+z and the
+ordinary tail contributes n−k−x−y−z.
+The pooled length is n−k.
+
+For an admitted total d, combine the
+largest-degree coefficients over all e
+with e+l = d. Every such term has the same
+given successor for fixed output coordinates.
+An e that has zero coefficient at degree n
+can contribute more at N without enlarging
+the needed successor set. Thus one grouped
+coefficient vector serves every compatible
+degree and only the grade mask and the
+destination map change.
 
 For a fixed compatible n the normalized
 schedule extension bounds each original
