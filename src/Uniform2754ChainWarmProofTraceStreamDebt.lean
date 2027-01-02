@@ -62,8 +62,8 @@ def b90Step (acc : Nat × List Nat) (c : Char) : Nat × List Nat :=
   let n := c.toNat
   if n == 126 then (0, acc.1 :: acc.2)
   else
-    let d := if n < 92 then n - 35 else n - 36
-    (acc.1 * 90 + d, acc.2)
+    let d := if n < 45 then n - 35 else if n < 92 then n - 36 else n - 37
+    (acc.1 * 89 + d, acc.2)
 
 def b90List (s : String) : List Nat :=
   let r := s.foldl b90Step (0, [])

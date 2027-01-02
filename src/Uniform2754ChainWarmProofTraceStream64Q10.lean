@@ -5,8 +5,8 @@ set_option maxHeartbeats 300000000
 set_option maxRecDepth 35000
 set_option exponentiation.threshold 65536
 
-def fine : List Nat := eval% b90List ":MtR#nvB>Nh6VIR5%,%~%e_{*t7^VFU;^CD_>lF~)stY']W='+FzxgB4Ab~%bolghSC/rRI_q>w[~Msa@y*Xw'80@#VF~%kX_#wPN?`uv(q~~~~~"
-def wild : List Nat := eval% b90List "gLx<D##1c?3)Y+~g.HG`JO*r{NmA.~PhdlsgY-A_?l#K~Bq}U@<{blc{7m-~.OuR6hgi.;,fO@~$R{tZR,YAA?JgI~;:hR;|3u:A1,~z;Q+2KK<[^~%1qQ'RfQ6~/h/&B<t~,@8'F1"
+def fine : List Nat := eval% b90List "@cs;PBN&>AyID9_1F4u~&B'{W`3;yMl3$5w`,+Y~+A9@?yqXKC&xj@2:6k~&81S?hRT'f[$d4aZ1~V1)Q1xD,OAuQv2_~&8bz=d<GM5$@wg~~~~~"
+def wild : List Nat := eval% b90List "s$2CAS^5CqvFvx~r[;9qX[9nDjL5#~XvbGigIvlAc%_f~HpQ&VB7NAN.<ud~1>GJAY'35k]#o[~$iit/uDP`mnP&s~?Jv;{Hgs;za%~$)GR.9dij9N~%DdS%7mqZ~1^,%}<Y~,qXh$;"
 theorem allStages : (List.range 6).all s.test = true := by
   exact List.all_eq_true.mpr (fun i hi => h6.passed i (List.mem_range.mp hi))
 theorem paid : (List.range 11).map (gross (eligible (s.state 6)) 10) = fine := by
