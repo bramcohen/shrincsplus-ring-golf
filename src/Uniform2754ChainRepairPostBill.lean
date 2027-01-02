@@ -8,7 +8,7 @@ set_option maxRecDepth 10000
 variable {H X : Type} [Fintype H] [DecidableEq H] {p : X → Path} {S : H → Finset X}
 section
 section
-    {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
+variable {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
 namespace Post
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 variable {team : Fin 4 → H}
@@ -53,7 +53,7 @@ theorem marksCorrect (old : ∀ j, ∀ x ∈ S j, (p x).site 36=w.site 36 ↔ (g
 end Post
 end
 
-    {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
+variable {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
 namespace Post
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 variable {team : Fin 4 → H}
@@ -116,7 +116,7 @@ theorem selected (old : ∀ j, ∀ x ∈ S j, (p x).site 36=w.site 36 ↔ (g j).
 end Post
 end
 
-    {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
+variable {w : Path} {R : Ranks H} {g : H → Status} {W : H → Bool → ℚ}
 namespace Post
 open _root_.Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.OrbitLimits.Suffix.AnyCut.Coins
 
