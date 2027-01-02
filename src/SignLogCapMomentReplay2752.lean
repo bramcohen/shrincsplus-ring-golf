@@ -205,7 +205,8 @@ theorem shared_of_unread {D : Finset Query} {T : Type} [Fintype T]
     (hs0 : ∀ s, 0 ≤ s_aff s) (hu_aff0 : ∀ s, 0 ≤ u_aff s)
     (hz_cap : ∀ s, z_max s ≤ (6 / 5 : ℝ) * z_bar s)
     (hY_nonneg : ∀ s, 0 ≤ s_aff s * z_max s + u_aff s)
-    (hinv : ∀ c h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
+    (hinv : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) →
+      ∀ h a, τ h = c ↔ τ (Function.update h (q₀ c) a) = c)
     (hconst : ∀ c, (∃ h, τ h = c ∧ t.live i h = some j) → ∀ h, τ h = c → t.live i h = some j)
     (hlive : ∀ c h, τ h = c → t.live i h = some j →
       (fs c).length = j.val ∧ t.fee i h = b₀ c)
@@ -268,7 +269,7 @@ theorem shared_of_unread {D : Finset Query} {T : Type} [Fintype T]
         mul_nonneg (mul_nonneg (mul_nonneg (pow_nonneg hR0 _) hu0) (hD0 s)) (hY_nonneg s)
       have hfib := (hshared_s c s ⟨h₀, hc₀, hl₀⟩).trans
         (mul_le_mul_of_nonneg_left
-          (fiber_shared_le τ c (q₀ c) (hinv c) (mark c) (fs c) s.val) hcoef0)
+          (fiber_shared_le τ c (q₀ c) (hinv c ⟨h₀, hc₀, hl₀⟩) (mark c) (fs c) s.val) hcoef0)
       have hstrat : (((fs c).length * strat s.val : ℚ) : ℝ) ≤
           (j.val : ℝ) * ((acceptance : ℝ) * (mStrat s.val : ℝ)) := by
         rw [hlen]
@@ -348,7 +349,8 @@ theorem replay_of_unread {D : Finset Query} {T T_pref : Type} [Fintype T] [Finty
     (hs0 : ∀ i j s, 0 ≤ s_aff i j s) (hu_aff0 : ∀ i j s, 0 ≤ u_aff i j s)
     (hz_cap : ∀ i j s, z_max i j s ≤ (6 / 5 : ℝ) * z_bar i j s)
     (hY_nonneg : ∀ i j s, 0 ≤ s_aff i j s * z_max i j s + u_aff i j s)
-    (hinv : ∀ i j c h a, τ i j h = c ↔ τ i j (Function.update h (q₀ i j c) a) = c)
+    (hinv : ∀ i j c, (∃ h, τ i j h = c ∧ t.live i h = some j) →
+      ∀ h a, τ i j h = c ↔ τ i j (Function.update h (q₀ i j c) a) = c)
     (hconst : ∀ i j c,
       (∃ h, τ i j h = c ∧ t.live i h = some j) → ∀ h, τ i j h = c → t.live i h = some j)
     (hlive : ∀ i j c h, τ i j h = c → t.live i h = some j →
