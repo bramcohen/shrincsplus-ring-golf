@@ -14,7 +14,8 @@ open Short2755.Primary.RootGame.Alias29.External.Projection (frame)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
 open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.U2754.Digest (Answer)
-open _root_.Alias29.U2752 (images2752 SignerLog legacy2752)
+open _root_.Alias29.U2752 (images2752 legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
 open _root_.Alias29.U2752.Verifier.Reference (Decoded)
 open _root_.Alias29.Contest (machinePrograms)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
@@ -50,7 +51,7 @@ set_option maxRecDepth 24000
 attribute [local irreducible] frame
 namespace Reprice
 variable
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary signSub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
         (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -167,7 +168,7 @@ end Reprice
 /-- Choose the bids and supply the two suffix fields on the very same
 winner population. The row test and nonsuffix inputs remain explicit. -/
 theorem remainingReader_of_joint_rows
-    {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
+    {a : ShrincsGolf.Adversary signSub.sizes} {Q : ℕ}
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q)
