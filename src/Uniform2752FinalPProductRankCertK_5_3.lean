@@ -37,19 +37,16 @@ theorem accumK_5_3 : accumCornersK 152 2824 5 3 0 5 = encS 152 2824 (SK_5_3.getD
   have e4 := blockK_5_3_4
   simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.foldl_append] at e0 e1 e2 e3 e4
   rw [e0, e1, e2, e3, e4]
-#print axioms accumK_5_3
 
 theorem accK_5_3 : checkFromAcc 5 3 0 5 (finishD 3 0 (SK_5_3.getD 29 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 5 3 0 5 = [(0, 0), (0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2), (3, 0), (3, 1), (3, 2), (4, 0), (4, 1), (4, 2), (5, 0), (5, 1), (5, 2)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decide +kernel
-#print axioms accK_5_3
 
 theorem checkK_5_3 : checkFromStoreK 152 2824 5 3 0 5 (SK_5_3.getD 29 default) = true :=
   checkFromStoreK_of 152 2824 5 3 0 5 _ (by decide +kernel) (by decide +kernel)
     (by decide +kernel) accK_5_3
-#print axioms checkK_5_3
 
 theorem sliceK_5_3 : checkShapeSlice 5 3 0 5 = true := by
   refine checkShapeSliceK_sound 152 2824 5 3 0 5 ?_
@@ -57,6 +54,5 @@ theorem sliceK_5_3 : checkShapeSlice 5 3 0 5 = true := by
   rw [accumK_5_3]
   exact checkFromStoreK_sound 152 2824 5 3 0 5 _ checkK_5_3
 
-#print axioms sliceK_5_3
 
 end Uniform2754.ChainDetailed.Product.RankCert

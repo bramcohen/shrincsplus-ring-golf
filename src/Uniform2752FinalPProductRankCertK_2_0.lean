@@ -27,19 +27,16 @@ theorem accumK_2_0 : accumCornersK 120 1896 2 0 0 8 = encS 120 1896 (SK_2_0.getD
   simp only [List.flatMap_cons, List.flatMap_nil, List.append_nil,
     cornersAtK_2_0, cornersAtK_2_1, cornersAtK_2_2, cornersAtK_2_3, cornersAtK_2_4, cornersAtK_2_5, cornersAtK_2_6, cornersAtK_2_7, List.append_assoc, List.foldl_append]
   rw [foldK_2_0_0, foldK_2_0_1, foldK_2_0_2, foldK_2_0_3, foldK_2_0_4, foldK_2_0_5, foldK_2_0_6, foldK_2_0_7]
-#print axioms accumK_2_0
 
 theorem accK_2_0 : checkFromAcc 2 0 0 8 (finishD 0 0 (SK_2_0.getD 7 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 2 0 0 8 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0), (7, 0), (8, 0)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decide +kernel
-#print axioms accK_2_0
 
 theorem checkK_2_0 : checkFromStoreK 120 1896 2 0 0 8 (SK_2_0.getD 7 default) = true :=
   checkFromStoreK_of 120 1896 2 0 0 8 _ (by decide +kernel) (by decide +kernel)
     (by decide +kernel) accK_2_0
-#print axioms checkK_2_0
 
 theorem sliceK_2_0 : checkShapeSlice 2 0 0 8 = true := by
   refine checkShapeSliceK_sound 120 1896 2 0 0 8 ?_
@@ -47,6 +44,5 @@ theorem sliceK_2_0 : checkShapeSlice 2 0 0 8 = true := by
   rw [accumK_2_0]
   exact checkFromStoreK_sound 120 1896 2 0 0 8 _ checkK_2_0
 
-#print axioms sliceK_2_0
 
 end Uniform2754.ChainDetailed.Product.RankCert

@@ -29,19 +29,16 @@ theorem accumK_1_2 : accumCornersK 120 2344 1 2 0 6 = encS 120 2344 (SK_1_2.getD
   have e0 := blockK_1_2_0
   simp only [List.flatten_cons, List.flatten_nil, List.append_nil, List.foldl_append] at e0
   rw [e0]
-#print axioms accumK_1_2
 
 theorem accK_1_2 : checkFromAcc 1 2 0 6 (finishD 2 0 (SK_1_2.getD 7 default).1) = true := by
   rw [checkFromAcc_eq_groups, show groupList 1 2 0 6 = [(0, 0), (1, 0), (2, 0), (3, 0), (4, 0), (5, 0), (6, 0)] from rfl]
   simp only [List.all_cons, List.all_nil, Bool.and_true, Bool.and_eq_true]
   refine ⟨?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
   all_goals decide +kernel
-#print axioms accK_1_2
 
 theorem checkK_1_2 : checkFromStoreK 120 2344 1 2 0 6 (SK_1_2.getD 7 default) = true :=
   checkFromStoreK_of 120 2344 1 2 0 6 _ (by decide +kernel) (by decide +kernel)
     (by decide +kernel) accK_1_2
-#print axioms checkK_1_2
 
 theorem sliceK_1_2 : checkShapeSlice 1 2 0 6 = true := by
   refine checkShapeSliceK_sound 120 2344 1 2 0 6 ?_
@@ -49,6 +46,5 @@ theorem sliceK_1_2 : checkShapeSlice 1 2 0 6 = true := by
   rw [accumK_1_2]
   exact checkFromStoreK_sound 120 2344 1 2 0 6 _ checkK_1_2
 
-#print axioms sliceK_1_2
 
 end Uniform2754.ChainDetailed.Product.RankCert
