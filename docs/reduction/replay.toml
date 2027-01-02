@@ -2934,3 +2934,15 @@ missing = "Needs the external RT-01 R4 staging directory and packer checkout. Co
 [size_dedup_2752]
 note = "SizeShakeAudit2752.md"
 missing = "Needs the unpacked external RT-06 R4 staging directory. Commands in the note."
+
+[size_recode_2752]
+note = "SizeRecode2752.md"
+lines = ["streams 14 324ce1c2e8275b96986821f81a198adae85c087c13338799baaab361acd88ada"]
+
+[size_frame_probe_2752]
+note = "SizeRecode2752.md"
+missing = "Requires the paired original and re-encoded frame sources and the pinned Lean environment."
+
+[size_stream_probe_2752]
+note = "SizeRecode2752.md"
+missing = "Requires the paired original and re-encoded bin and load sources and pinned Lean environment."
