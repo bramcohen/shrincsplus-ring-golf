@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointShiftJoined
 import Uniform2754ChainRadiusProofJointShiftStreamRates
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Radius
 open Finset Contacts Cover Batch Paths
