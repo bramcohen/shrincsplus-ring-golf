@@ -5970,6 +5970,7 @@ globs = [
   "SignLogRingCompared2752",
   "SignLogRingConstants2752",
   "SignLogRingCopy2752",
+  "SignLogRingCopyUncapped2752",
   "SignLogRingCoverage2752",
   "SignLogRingDecode2752",
   "SignLogRingDigitWords2752",

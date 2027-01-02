@@ -13,32 +13,46 @@ variable {s t : MachineState} {h a : Nat} {k p : Word}
 
 def start (s : MachineState) := setup.res.toState s
 
-theorem start_run (pc : s.pc = 0x6cf8) :
-    Steps image s 12 12 (start s) ∧ Cursor .siblings 8288 44 0 (start s) ∧
+theorem start_run_at {im : Image} (block : Installed im)
+    (pc : s.pc = 0x6cf8) :
+    Steps im s 12 12 (start s) ∧ Cursor .siblings 8288 44 0 (start s) ∧
     ∀ p, (start s).getMem p = copy s 8192 0x70018 p := by
-  refine ⟨symRun_sound setup setup_at s pc True.intro, ⟨rfl,rfl,rfl,rfl⟩, ?_⟩
+  refine ⟨symRun_sound setup (CodeAt.sub block 0 12 (by decide)) s pc True.intro, ⟨rfl,rfl,rfl,rfl⟩, ?_⟩
   intro p
   rfl
+
+theorem start_run (pc : s.pc = 0x6cf8) :
+    Steps image s 12 12 (start s) ∧ Cursor .siblings 8288 44 0 (start s) ∧
+    ∀ p, (start s).getMem p = copy s 8192 0x70018 p :=
+  start_run_at code_at pc
 
 def sized (s : MachineState) := size.res.toState s
 
 theorem height_bounds (lo : 4 ≤ h) (hi : h ≤ 6) : 0 < 8*2^h ∧ 8*2^h ≤ 512 := by
   rcases (show h = 4 ∨ h = 5 ∨ h = 6 by omega) with rfl|rfl|rfl <;> decide
 
-theorem size_run (pc : s.pc = 0x6d50) (base : s.getReg .x2 = 0x18d0)
+theorem size_run_at {im : Image} (block : Installed im)
+    (pc : s.pc = 0x6d50) (base : s.getReg .x2 = 0x18d0)
     (height : (s.getMem 4376).toNat = h) (lo : 4 ≤ h) (hi : h ≤ 6)
     (source : s.getReg .x19 = word a) :
-    Steps image s 5 5 (sized s) ∧ Cursor .labels a (8*2^h) 0 (sized s) ∧
+    Steps im s 5 5 (sized s) ∧ Cursor .labels a (8*2^h) 0 (sized s) ∧
     (sized s).getReg .x26 = word (2^h) := by
   have ptr : s.getReg .x2 + 18446744073709549640#64 = 4376 := by rw [base]; decide
-  refine ⟨symRun_sound size size_at s pc ?_, ⟨(if_pos (height_bounds lo hi).1).symm,
-    source, rfl, ?_⟩, ?_⟩
+  refine ⟨symRun_sound size (CodeAt.sub block 22 5 (by decide)) s pc ?_,
+    ⟨(if_pos (height_bounds lo hi).1).symm, source, rfl, ?_⟩, ?_⟩
   · simp only [Result.obligs, size.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, ptr]
     decide
   all_goals
     simp only [sized, Result.toState_getReg, size.res, countReg, RegFile.get, E.eval,
       BinOp.eval, ptr, height]
     rcases (show h = 4 ∨ h = 5 ∨ h = 6 by omega) with rfl|rfl|rfl <;> decide
+
+theorem size_run (pc : s.pc = 0x6d50) (base : s.getReg .x2 = 0x18d0)
+    (height : (s.getMem 4376).toNat = h) (lo : 4 ≤ h) (hi : h ≤ 6)
+    (source : s.getReg .x19 = word a) :
+    Steps image s 5 5 (sized s) ∧ Cursor .labels a (8*2^h) 0 (sized s) ∧
+    (sized s).getReg .x26 = word (2^h) :=
+  size_run_at code_at pc base height lo hi source
 
 /-- The actual write set consists of field one, fields 4 through 47,
 and three words in each of the active row records. -/
@@ -113,14 +127,16 @@ private theorem setup_other (s : MachineState) (away : p.toNat < 0x70018 ∨ 0x7
 
 /-- From `row2` through the exit of `copyrow`. The ordinary ring routine
 must leave an aligned source buffer for the active labels in x19. -/
-theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
+theorem run_at {im : Image} (block : Installed im)
+    (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
     (height : (s.getMem 4376).toNat = h) (lo : 4 ≤ h) (hi : h ≤ 6)
     (work : 0x80000 ≤ (s.getReg .x19).toNat) (aligned : (s.getReg .x19).toNat % 8 = 0)
     (bound : (s.getReg .x19).toNat + 32*(8*2^h) ≤ 2^24) :
-    ∃ t, Steps image s (457+80*2^h) (457+80*2^h) t ∧ Output s t h := by
+    ∃ t, Steps im s (457+80*2^h) (457+80*2^h) t ∧ Output s t h := by
   let a := (s.getReg .x19).toNat
-  obtain ⟨init, cur, first⟩ := start_run pc
-  obtain ⟨u, sib, last, written⟩ := walk 44 (show Input 8288 44 .siblings from ⟨rfl, rfl⟩) rfl cur
+  obtain ⟨init, cur, first⟩ := start_run_at block pc
+  obtain ⟨u, sib, last, written⟩ :=
+    walk_at block 44 (show Input 8288 44 .siblings from ⟨rfl, rfl⟩) rfl cur
   have state : u.getReg .x2 = 0x18d0 := (written.regs .x2 (by decide)).trans base
   have srcEq : u.getReg .x19 = word a := by
     rw [written.regs .x19 (by decide), word,
@@ -129,10 +145,11 @@ theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
   have hu : (u.getMem 4376).toNat = h := by
     rw [sibling_other (p := 4376) written (by decide), first,
       setup_other (p := 4376) _ (by decide), height]
-  obtain ⟨middle, cur', owners⟩ := size_run (last.pc.trans (if_neg (by decide))) state hu lo hi srcEq
+  obtain ⟨middle, cur', owners⟩ :=
+    size_run_at block (last.pc.trans (if_neg (by decide))) state hu lo hi srcEq
   have cap := (height_bounds lo hi).2
   have data : Input a (8*2^h) .labels := ⟨work, aligned, bound, cap⟩
-  obtain ⟨t, rows, done, copied⟩ := walk (8*2^h) data (by omega) cur'
+  obtain ⟨t, rows, done, copied⟩ := walk_at block (8*2^h) data (by omega) cur'
   refine ⟨t, (((init.trans sib).trans middle).trans rows).of_eq (by omega) (by omega),
     done.pc.trans (if_neg (by omega)), (copied.regs .x2 (by decide)).trans state,
     (copied.regs .x26 (by decide)).trans owners, ?_, ?_, ?_, ?_⟩
@@ -168,6 +185,13 @@ theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
     change u.getMem p = _
     rw [written.other p (fun i _ h' k hk e => hp (.inr (.inl ⟨i,h',k,hk,e⟩))), first]
     exact copy_other _ _ _ _ (fun k hk e => hp (.inl ⟨k,hk,e⟩))
+
+theorem run (pc : s.pc = 0x6cf8) (base : s.getReg .x2 = 0x18d0)
+    (height : (s.getMem 4376).toNat = h) (lo : 4 ≤ h) (hi : h ≤ 6)
+    (work : 0x80000 ≤ (s.getReg .x19).toNat) (aligned : (s.getReg .x19).toNat % 8 = 0)
+    (bound : (s.getReg .x19).toNat + 32*(8*2^h) ≤ 2^24) :
+    ∃ t, Steps image s (457+80*2^h) (457+80*2^h) t ∧ Output s t h :=
+  run_at code_at pc base height lo hi work aligned bound
 
 #print axioms Output.keep
 #print axioms run

@@ -23,8 +23,10 @@ def rowCode : List (BitVec 32) :=
   [0x0009b683, 0x00d43023, 0x0089b683, 0x00d43423, 0x0109b683,
    0x00d43823, 0x02098993, 0x02040413, 0xfff38393, 0xfc039ee3]
 
-private theorem code_at :
-    CodeAt image 0x6cf8 (setupCode ++ siblingCode ++ sizeCode ++ rowCode) :=
+abbrev Installed (im : Image) :=
+  CodeAt im 0x6cf8 (setupCode ++ siblingCode ++ sizeCode ++ rowCode)
+
+theorem code_at : Installed image :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
 theorem setup_at : CodeAt image 0x6cf8 setupCode := CodeAt.sub code_at 0 12 (by decide)
@@ -110,15 +112,16 @@ structure Turn (m : Mode) (s t : MachineState) : Prop where
 
 variable {s : MachineState} {m : Mode}
 
-theorem turn (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg (dstReg m))) :
-    ∃ t, Steps image s 10 10 t ∧ Turn m s t := by
+theorem turn_at {im : Image} (block : Installed im)
+    (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg (dstReg m))) :
+    ∃ t, Steps im s 10 10 t ∧ Turn m s t := by
   have a : Lane 0 := .inl rfl
   have b : Lane 8 := .inr (.inl rfl)
   have c : Lane 16 := .inr (.inr rfl)
 
   cases m with
   | siblings =>
-    refine ⟨_, symRun_sound sibling sibling_at s pc ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨_, symRun_sound sibling (CodeAt.sub block 12 10 (by decide)) s pc ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact ⟨safe.write _ c, safe.apart _ _ c a, safe.apart _ _ c b, safe.read _ c,
         safe.write _ b, safe.apart _ _ b a, safe.read _ b, safe.write _ a, safe.read _ a⟩
     · simp only [Result.toState_pc, Result.toState_getReg, sibling.res, countReg,
@@ -134,7 +137,7 @@ theorem turn (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg
         srcReg, dstReg, copy, BitVec.add_zero]
       rfl
   | labels =>
-    refine ⟨_, symRun_sound row row_at s pc ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
+    refine ⟨_, symRun_sound row (CodeAt.sub block 27 10 (by decide)) s pc ?_, ?_, ?_, ?_, ?_, ?_, ?_⟩
     · exact ⟨safe.write _ c, safe.apart _ _ c a, safe.apart _ _ c b, safe.read _ c,
         safe.write _ b, safe.apart _ _ b a, safe.read _ b, safe.write _ a, safe.read _ a⟩
     · simp only [Result.toState_pc, Result.toState_getReg, row.res, countReg,
@@ -149,6 +152,10 @@ theorem turn (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg
       simp only [Result.toState_getMem, row.res, memEval, Addr.eval, E.eval, BinOp.eval,
         srcReg, dstReg, copy, BitVec.add_zero]
       rfl
+
+theorem turn (pc : s.pc = loopPC m) (safe : Safe (s.getReg (srcReg m)) (s.getReg (dstReg m))) :
+    ∃ t, Steps image s 10 10 t ∧ Turn m s t :=
+  turn_at code_at pc safe
 
 #print axioms turn
 end Alias29.U2752.Signer.Scan.Row2
