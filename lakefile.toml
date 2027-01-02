@@ -5885,6 +5885,7 @@ globs = [
   "SignLogPair2752",
   "SignLogPairCall2752",
   "SignLogParent2752",
+  "SignLogPartner2752",
   "SignLogPassAgreement2752",
   "SignLogPath2752",
   "SignLogPathCalls2752",

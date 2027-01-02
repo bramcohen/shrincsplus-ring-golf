@@ -161,6 +161,19 @@ and count until return. This yields the second disjunct of Blocked
 at each ancestor, ending at the root with its strict bound j.
 An interruption before completion cannot have a positive second.
 
+[Partner.search](../../src/SignLogPartner2752.lean) verifies the
+partner test on all three lower seek loops of the capped log image.
+The [seek window](../../src/SignLogHeapSeek2752.lean) includes the
+call at offset 38. The count starts at offset 39, after that call.
+For a bounded row of n remaining partners it takes 4n+5 cycles on exhaustion
+and 4i+9 for the first equal label at zero-based offset i. It records
+the ordered pointers on a match. `Partner.Exit.position` reads back
+the actual STEP and CUR fields. A last-slot match costs the same as
+exhaustion, but saves the end pointer with STEP unchanged. Exhaustion
+clears CUR and writes the incremented count. The caller still has to
+identify the machine row with the corresponding list prefix and
+justify the subsequent resumption.
+
 The argument is conditional on the trace representation. For example
 the abstract OwnerRun fields alone permit second = 1 with physical = 0
 and a valid visit, even at an unflawed p. The new obligation for a
