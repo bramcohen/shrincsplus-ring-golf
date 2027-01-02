@@ -52,18 +52,21 @@ theorem PacketExit.low (p : PacketExit l s t) : (t.getReg .x30).toNat % 4096 = 0
   rw [p.hdr,word,high _ _ 28 (by decide),BitVec.or_comm,high _ _ 16 (by decide)]
   cases l <;> rfl
 
+def builderAllowed (a : Uniform2752.Reuse.Mask.Addr) (q : Query) :=
+  permitted a q ∧ (w0 q % 4096 = 0 ∨ w0 q % 256 = 1)
+
 theorem markAllowed (a : Uniform2752.Reuse.Mask.Addr) (low : (s.getReg .x30).toNat % 4096 = 0) :
-    permitted a (mkQuery 1 le_rfl (LeafMark.packet s)) := by
+    builderAllowed a (mkQuery 1 le_rfl (LeafMark.packet s)) := by
   have eq : w0 (mkQuery 1 le_rfl (LeafMark.packet s)) % 4096 = 0 := by
     rw [w0,query_word 1 le_rfl _ (by decide)]
     simp only [LeafMark.packet,if_true]
     rw [BitVec.or_comm,← BitVec.or_assoc,high _ _ 33 (by decide),
       high _ _ 40 (by decide)]
     exact low
-  exact chain_permitted a rfl (by omega) (by omega)
+  exact ⟨chain_permitted a rfl (by omega) (by omega),.inl eq⟩
 
 def AllowedRun (a : Uniform2752.Reuse.Mask.Addr) (h : Hash) (s t : MachineState) (i : ℕ) (qs : List Query) :=
-  AskedRun h s t i qs ∧ ∀ q ∈ qs, permitted a q
+  AskedRun h s t i qs ∧ ∀ q ∈ qs, builderAllowed a q
 
 theorem marksQueries (a : Uniform2752.Reuse.Mask.Addr) {f1 f2 : Word} {k : Nat} {s1 s2 u1 u2 : MachineState}
     (hd : d < chains l) (n : ℕ) (cap : k+n = rounds l)
@@ -84,7 +87,7 @@ theorem marksQueries (a : Uniform2752.Reuse.Mask.Addr) {f1 f2 : Word} {k : Nat} 
     obtain ⟨last,xs,len,⟨lrun,ok⟩,rrun,_⟩ :=
       ih (k := k+1) (by omega) rest1 rest2 next (by rw [hdr]; exact low)
     have safe := markAllowed (s := w) a (by rw [code]; exact low)
-    have all : ∀ q ∈ [mkQuery 1 le_rfl (LeafMark.packet w)] ++ xs, permitted a q := by
+    have all : ∀ q ∈ [mkQuery 1 le_rfl (LeafMark.packet w)] ++ xs, builderAllowed a q := by
       intro q mem
       rcases List.mem_append.mp mem with m|m
       · rw [List.mem_singleton.mp m]
@@ -125,7 +128,7 @@ def Logged (l : Layer) (h : Hash) (r : Word) (s t : MachineState) (xs : List Que
 
 def Twin (l : Layer) (h : Hash) (a : Uniform2752.Reuse.Mask.Addr) (r z : Word)
     (s t v w : MachineState) (b : ℕ) : Prop :=
-  ∃ xs : List Query, xs.length = b ∧ (∀ q ∈ xs, permitted a q) ∧
+  ∃ xs : List Query, xs.length = b ∧ (∀ q ∈ xs, builderAllowed a q) ∧
     Logged l h r s t xs ∧ Logged l h z v w xs
 
 theorem Logged.complete (pre : Logged l h r s u xs) (inv : Invariant l s)
@@ -286,7 +289,7 @@ def groupList (l : Layer) (seed : BitVec 128) (tree : Word) (g : ℕ) : ℕ → 
 
 theorem groupListFacts (a : Uniform2752.Reuse.Mask.Addr) (l : Layer) (seed : BitVec 128) (tree : Word) (g j n : ℕ) :
     (groupList l seed tree g j n).length = n ∧
-      ∀ q ∈ groupList l seed tree g j n, permitted a q := by
+      ∀ q ∈ groupList l seed tree g j n, builderAllowed a q := by
   induction n generalizing j with
   | zero => exact ⟨rfl,by simp [groupList]⟩
   | succ n ih =>
@@ -295,13 +298,14 @@ theorem groupListFacts (a : Uniform2752.Reuse.Mask.Addr) (l : Layer) (seed : Bit
     refine ⟨rfl,?_⟩
     intro q hq
     rcases List.mem_cons.mp hq with rfl|m
-    · apply prf_permitted a rfl
-      unfold w0 wirePrfHt wirePrf
-      rw [query_word 1 le_rfl _ (by decide)]
-      change (packHdr0 TAG_PRF 0 (layer l) g j 0 0).toNat % 256 = 1
-      rw [packHdr0,BitVec.toNat_ofNat]
-      unfold TAG_PRF
-      omega
+    · have header : w0 (wirePrfHt (layer l) tree.toNat g j seed) % 256 = 1 := by
+        unfold w0 wirePrfHt wirePrf
+        rw [query_word 1 le_rfl _ (by decide)]
+        change (packHdr0 TAG_PRF 0 (layer l) g j 0 0).toNat % 256 = 1
+        rw [packHdr0,BitVec.toNat_ofNat]
+        unfold TAG_PRF
+        omega
+      exact ⟨prf_permitted a rfl header,.inr header⟩
     · exact ok q m
 
 private def storeHeader (l : Layer) (s : MachineState) (g j : Nat) :=
@@ -441,6 +445,20 @@ theorem builderQueries (a : Uniform2752.Reuse.Mask.Addr) (h : Hash) (pc : s.pc =
     (e.trans (seedEq.trans f.symm)) left.1 right.1
   exact ⟨t,w,xs,len,ok,left.trans b,right.trans c⟩
 
+theorem installedHeaders (a : Uniform2752.Reuse.Mask.Addr) (pc : s.pc = base l) (pc' : v.pc = base l)
+    (sp : s.getReg .x2 = 0x18d0) (sp' : v.getReg .x2 = 0x18d0)
+    (treeEq : s.getReg .x11 = v.getReg .x11) (seedEq : seedWords s = seedWords v)
+    {xs ys : List Query} {i k : ℕ}
+    (p : TracePrefix h (stop l) s t i xs) (q : TracePrefix h (stop l) v w k ys)
+    (b : xs.length = All.blocks l) (c : ys.length = All.blocks l) :
+    xs = ys ∧ ∀ x ∈ xs, builderAllowed a x := by
+  obtain ⟨_,_,zs,len,ok,⟨_,_,_,left⟩,_,_,_,right⟩ :=
+    builderQueries a h pc pc' sp sp' treeEq seedEq
+  rw [(resetLink pc).2] at left
+  rw [(resetLink pc').2] at right
+  rw [traceLength p left (b.trans len.symm),traceLength q right (c.trans len.symm)]
+  exact ⟨rfl,ok⟩
+
 theorem installedQueries (a : Uniform2752.Reuse.Mask.Addr) (pc : s.pc = base l) (pc' : v.pc = base l)
     (sp : s.getReg .x2 = 0x18d0) (sp' : v.getReg .x2 = 0x18d0)
     (treeEq : s.getReg .x11 = v.getReg .x11) (seedEq : seedWords s = seedWords v)
@@ -448,13 +466,22 @@ theorem installedQueries (a : Uniform2752.Reuse.Mask.Addr) (pc : s.pc = base l) 
     (p : TracePrefix h (stop l) s t i xs) (q : TracePrefix h (stop l) v w k ys)
     (b : xs.length = All.blocks l) (c : ys.length = All.blocks l) :
     xs = ys ∧ ∀ x ∈ xs, permitted a x := by
-  obtain ⟨_,_,zs,len,ok,⟨_,_,_,left⟩,_,_,_,right⟩ :=
-    builderQueries a h pc pc' sp sp' treeEq seedEq
-  rw [(resetLink pc).2] at left
-  rw [(resetLink pc').2] at right
-  rw [traceLength p left (b.trans len.symm),traceLength q right (c.trans len.symm)]
-  exact ⟨rfl,ok⟩
+  obtain ⟨eq,ok⟩ := installedHeaders a pc pc' sp sp' treeEq seedEq p q b c
+  exact ⟨eq,fun x hx => (ok x hx).1⟩
 end
 
+#print axioms markAllowed
+#print axioms marksQueries
+#print axioms Twin.ends
+#print axioms Twin.trans
+#print axioms chainQueries
+#print axioms viaQueries
+#print axioms resultQueries
+#print axioms batchQueries
+#print axioms groupListFacts
+#print axioms groupQueries
+#print axioms suffixQueries
+#print axioms builderQueries
+#print axioms installedHeaders
 #print axioms installedQueries
 end Alias29.U2752.LowerLeaf
