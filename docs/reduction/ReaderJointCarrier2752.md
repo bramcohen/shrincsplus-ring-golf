@@ -280,3 +280,21 @@ a common issued key. Thus IssuedEvidence holds for the direct
 rows of sharedData at these arguments. It is a statement about
 that exact catalog and accepted set, so using it for a different
 population still requires a comparison of the row constructions.
+
+## Room for the shared catalog
+
+For fixed d and f compare sharedData with orderedData d
+(offerInputs input f), using the same domain, input, raw tickets
+and sites. The only two replaced fields of DirectData are catalog
+and accepted. Their uses in directSource are the two fields
+signing.rows and signing.accepted. Neither is used to build the
+mask or the fixed table of plan. At each member and hidden
+half-pair, these two plan columns agree by reduction pointwise,
+as in winnerMask and winnerFixedTable. The room_iff_of_columns
+lemma then transfers Room between the two row families.
+
+For the seeded application choose pinnedReads f, so the ordered
+family is seededOrderedData. Its Room proof is the ordered
+component of installedPinnedRoom at the same pinned row data.
+Consequently the shared catalog and accepted set can be used
+without any new capacity premise or a different placement law.
