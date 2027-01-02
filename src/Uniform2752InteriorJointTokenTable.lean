@@ -84,6 +84,15 @@ private theorem sumBlocks {α : Type} (M : MaskIn) (l : List α) (w : α → Nat
     apply Nat.add_le_add _ (ih (fun s hs => h s (by simp [hs])))
     exact blockWeight M (T t) (w t) c m (fun r hr => h t (by simp) r (by omega))
 
+theorem tokenWeight_le_volume {α : Type} (M : MaskIn) (l : List α) (w : α → Nat)
+    (T : α → Nat → List Atom) (c m : Nat) (hf : M.force ≤ 4) (ok : Tokens M l w T) :
+    weight (l.flatMap (fun t => block M (T t) (w t) c m)) ≤ volume M c m := by
+  have h := sumBlocks M l w T c m hf ok.capacity
+  rw [ok.total] at h
+  exact h
+
+#print axioms tokenWeight_le_volume
+
 theorem tokenTable {α : Type} (K : Consts) (M : MaskIn) (l : List α) (w : α → Nat)
     (T : α → Nat → List Atom) (hn : 0 < M.n) (hk : 0 < M.k) (hs : 0 < size K M)
     (ha : 0 < M.after) (hf : M.force ≤ 4) (ok : Tokens M l w T) :
@@ -100,9 +109,7 @@ theorem tokenTable {α : Type} (K : Consts) (M : MaskIn) (l : List α) (w : α �
     exact Nat.le_trans (profileSize (T t) (w t) i _ hf (ok.binary t ht _ hf))
       (ok.capacity t ht _ hf)
   · intro c _ m _
-    have h := sumBlocks M l w T c m hf ok.capacity
-    rw [ok.total] at h
-    exact h
+    exact tokenWeight_le_volume M l w T c m hf ok
   · intro c _ m _ i _
     exact List.Perm.refl _
   · intro c _ m _ i hi t ht
