@@ -78,10 +78,14 @@ structure Pass (s t : MachineState) : Prop where
   transfer : Transfer s t
   pad : t.getMem 0x18f8 = s.getMem 0x18f8
 
-def Until (h : Hash) (p : Place) (l : Layer) (I : Invariant) (s : MachineState) (b o : Nat) :=
-  ∃ u c d left rest, FixedSegment SignerLog.image h (fun w => w = u) s c d ∧
+def UntilWith (h : Hash) (p : Place) (l : Layer) (I : Invariant)
+    (path : MachineState → MachineState → Nat → Nat → Prop) (s : MachineState) (b o : Nat) :=
+  ∃ u c d left rest, path s u c d ∧
     c + left ≤ b ∧ d + rest ≤ o ∧ Pass s u ∧ Stop p l u ∧
     ∀ t, Again h l u t → I t left rest
+
+abbrev Until (h : Hash) (p : Place) (l : Layer) (I : Invariant) :=
+  UntilWith h p l I (fun s u => FixedSegment SignerLog.image h (fun w => w = u) s)
 
 variable {h : Hash} {p : Place} {l : Layer} {s t u : MachineState} {I : Invariant}
     {b o c d k n q r : Nat} {a z : Account}
@@ -95,14 +99,21 @@ theorem pass_kept (keep : TopSeek.Kept s t) : Pass s t :=
   ⟨⟨keep.regs _ (by decide),congrFun keep.mem _,congrFun keep.mem _,
     fun _ _ => congrFun keep.mem _⟩,congrFun keep.mem _⟩
 
+theorem UntilWith.pre {path : MachineState → MachineState → Nat → Nat → Prop}
+    (tail : UntilWith h p l I path t k n) (run : path s t c d)
+    (join : ∀ u c' d', path t u c' d' → path s u (c+c') (d+d'))
+    (tr : Pass s t) (cb : c+k ≤ b) (co : d+n ≤ o) : UntilWith h p l I path s b o := by
+  obtain ⟨u,c',d',left,rest,restPath,hb,ho,pass,stop,again⟩ := tail
+  exact ⟨u,c+c',d+d',left,rest,join u c' d' restPath,by omega,by omega,tr.trans pass,stop,again⟩
+
 theorem Until.pre (tail : Until h p l I t k n)
     (run : FixedSegment SignerLog.image h (fun w => w = t) s c d)
     (tr : Pass s t) (cb : c+k ≤ b) (co : d+n ≤ o) : Until h p l I s b o := by
-  obtain ⟨u,c',d',left,rest,path,hb,ho,pass,stop,again⟩ := tail
-  refine ⟨u,c+c',d+d',left,rest,run.bind ?_,by omega,by omega,tr.trans pass,stop,again⟩
-  intro w eq
-  subst w
-  exact path
+  apply UntilWith.pre tail run _ tr cb co
+  intro u b' o' path
+  exact run.bind (fun w eq => by subst w; exact path)
+
+#print axioms UntilWith.pre
 
 theorem Until.pay (tail : Until h p l I t (blocksLeft l z) (remaining l z r))
     (run : FixedSegment SignerLog.image h (fun w => w = t) s c d)

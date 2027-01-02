@@ -147,20 +147,21 @@ private theorem descendSlice_fetch {im : Image} {base : Word} {u : MachineState}
       omega
   next => cases op
 
-private theorem descendSlice_toPrefix
+private theorem descendSlice_toGuarded
     {im : Image} {base : Word} {s t : MachineState} {n cyc : Nat}
     (c : CapSeekWindow im base) (hsh : Hash) (stop : MachineState → Prop)
     (free : ∀ u : MachineState,
       base.toNat ≤ u.pc.toNat → u.pc.toNat < base.toNat + 4 * 18 → ¬ stop u)
     (limit : base.toNat + 4 * 18 < 2 ^ 64)
     (run : Steps (descendSlice base) s n cyc t) :
-    Prefix im hsh stop s t n := by
+    Steps im s n cyc t ∧ Prefix im hsh stop s t n := by
   induction run with
-  | refl => exact Prefix.refl
+  | refl => exact ⟨.refl _, Prefix.refl⟩
   | step op step _ ih =>
     obtain ⟨same, lo, hi⟩ := descendSlice_fetch c limit op
-    simpa [Nat.add_comm] using
-      (Prefix.ordinary (h := hsh) (free _ lo hi) same step).trans ih
+    exact ⟨.step same step ih.1, by
+      simpa only [Nat.add_comm] using
+        (Prefix.ordinary (h := hsh) (free _ lo hi) same step).trans ih.2⟩
 
 /-- 13-step fresh root descent on the punctured 18-word slice `descendSlice base`. -/
 theorem root_fresh_descend_slice
@@ -240,6 +241,25 @@ theorem root_fresh_descend_slice
 
 /-- 13-step PC-bounded fresh root descent ending in a stopped interpreter `Prefix`
 (`base.toNat ≤ u.pc.toNat < base.toNat + 4 * 18` at every visited PC). -/
+theorem root_fresh_descend_guarded
+    {im : Image} {base rootAddr : Word} {s : MachineState} {step : Nat}
+    (c : CapSeekWindow im base) (pc : s.pc = base) (h : RootFresh s rootAddr step)
+    (hsh : Hash) (stop : MachineState → Prop)
+    (free : ∀ u, base.toNat ≤ u.pc.toNat → u.pc.toNat < base.toNat + 4 * 18 → ¬ stop u)
+    (limit : base.toNat + 4 * 18 < 2 ^ 64) :
+    ∃ t, Steps im s 13 13 t ∧ Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Prefix im hsh stop s t 13 ∧
+      t.pc = base ∧
+      t.getReg .x4 = drawChild rootAddr step ∧
+      t.getReg .x9 = drawChild rootAddr step ∧
+      t.getReg .x8 = peerChild rootAddr step ∧
+      t.getReg .x13 = BitVec.ofNat 64 step ∧
+      t.getReg .x14 = BitVec.ofNat 64 (step % 2) ∧
+      t.getReg .x16 = 0 ∧
+      Kept s t ∧ RootState t rootAddr step ∧ word t rootAddr 28 = 0 := by
+  obtain ⟨t, run, rest⟩ := root_fresh_descend_slice c pc h limit
+  obtain ⟨steps,path⟩ := descendSlice_toGuarded c hsh stop free limit run
+  exact ⟨t,steps,path,rest⟩
+
 theorem root_fresh_descend_prefix
     {im : Image} {base rootAddr : Word} {s : MachineState} {step : Nat}
     (c : CapSeekWindow im base) (pc : s.pc = base) (h : RootFresh s rootAddr step)
@@ -255,10 +275,11 @@ theorem root_fresh_descend_prefix
       t.getReg .x14 = BitVec.ofNat 64 (step % 2) ∧
       t.getReg .x16 = 0 ∧
       Kept s t ∧ RootState t rootAddr step ∧ word t rootAddr 28 = 0 := by
-  obtain ⟨t, run, rest⟩ := root_fresh_descend_slice c pc h limit
-  exact ⟨t, descendSlice_toPrefix c hsh stop free limit run, rest⟩
+  obtain ⟨t, _, path, rest⟩ := root_fresh_descend_guarded c pc h hsh stop free limit
+  exact ⟨t,path,rest⟩
 
 #print axioms root_fresh_descend_slice
+#print axioms root_fresh_descend_guarded
 #print axioms root_fresh_descend_prefix
 
 end Alias29.U2752.LogHeads.FreshDraw
