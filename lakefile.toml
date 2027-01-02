@@ -4313,6 +4313,7 @@ globs = [
   "ReaderSignal2752",
   "ReaderSupply2752",
   "ReaderUpperCells2752",
+  "ReaderWalkFee2752",
   "Recover",
   "RecoverFinish",
   "RecoverFinishProcess",
