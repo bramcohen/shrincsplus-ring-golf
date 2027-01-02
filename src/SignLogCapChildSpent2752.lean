@@ -101,4 +101,17 @@ theorem spent_change (lo : 2 ≤ j) (hi : j < 2*h.count)
   rw [← Finset.add_sum_erase r _ hj,← Finset.add_sum_erase r (costAt h s c) hj,
     same,change,Nat.add_right_comm]
 
+theorem spent_root_move (lo : 2 ≤ j) (near : j < 4)
+    (keep : ∀ i, 2 ≤ i → i < h.count →
+      t.getMem (framePtr i+24) = s.getMem (framePtr i+24)) :
+    spent h t (bump c j) = spent h s c + 800 := by
+  have min : 4 ≤ h.count := by cases h <;> decide
+  have hi : j < h.count := by omega
+  refine spent_change lo (by omega) (fun i ne => by simp [bump,ne])
+    (fun i low high _ => keep i low high) ?_
+  simp only [costAt,show bump c j j = c j + 1 by simp [bump],if_pos hi,if_neg (Nat.not_le.mpr near),
+    tested_same (h := h) (keep j lo hi)]
+  omega
+
+#print axioms spent_root_move
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows

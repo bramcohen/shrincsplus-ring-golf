@@ -45,19 +45,10 @@ theorem spentLimit (wait : Waiting h lists v (fun _ => True) s c)
   apply Nat.add_le_add_right
   exact sum_le_sum fun i hi => chargeLimit wait cap (mem_Ico.mp hi).1 (mem_Ico.mp hi).2
 
-theorem spent_root_bump (lo : 2 ≤ j) (near : j < 4) :
-    spent h s (bump c j) = spent h s c + 800 := by
-  have min : 4 ≤ h.count := by cases h <;> decide
-  have hi : j < h.count := by omega
-  refine spent_change lo (by omega) (fun i ne => by simp [bump,ne])
-    (fun _ _ _ _ => rfl) ?_
-  simp only [costAt,show bump c j j = c j + 1 by simp [bump],if_pos hi,if_neg (Nat.not_le.mpr near)]
-  omega
-
 theorem RootHit.limit (hit : RootHit l h g entry lists v j s c)
     (inputs : Inputs h g entry lists v) (lo : 2 ≤ j) (near : j < 4) :
     spent h s c + 800 + 12332*24500 ≤ (initial h.value.toNat).phi := by
-  rw [← spent_root_bump lo near]
+  rw [← spent_root_move (s := s) (t := s) (h := h) (c := c) lo near (fun _ _ _ => rfl)]
   apply spentLimit hit.waiting
   intro i low high
   by_cases eq : i = j

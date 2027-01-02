@@ -74,7 +74,9 @@ theorem RootHit.returnRunning (hit : RootHit l h g entry lists v j s c)
   have frames := ret.framePair side hit.ptr hit.run.frames room filled
   have wait : Waiting h lists v (fun _ => True) t (bump c j) :=
     hit.waiting.same fun _ low high _ => ret.keptCursor low high
-  have cost := ret.spent_next side c
+  have near : j < 4 := by rw [side]; cases b <;> decide
+  have cost := spent_root_move (h := h) (c := c) (s := s) (t := t) lo near
+    (fun _ low high => ret.keptCursor low high)
   obtain ⟨z,u,link,_,cache,fr,_,call,cell,ins,out,fixed,ready,menu⟩ := ret
   obtain ⟨_,_,frozen,ok,choices,_⟩ :=
     afterReady call (childLayout h).pool cell ins out fixed menu cache fr inputs.choices

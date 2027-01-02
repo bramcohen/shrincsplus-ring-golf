@@ -79,17 +79,4 @@ theorem BankReturn.keptCursor (ret : BankReturn h g entry l p veto b n y s t)
     rw [eq,child] at pos
     split at pos <;> omega
 
-theorem BankReturn.spent_next (ret : BankReturn h g entry l p veto b n y s t)
-    (side : j = if b then 2 else 3) (c : Nat → Nat) :
-    spent h t (bump c j) = spent h s c + 800 := by
-  have lo : 2 ≤ j := by rw [side]; cases b <;> decide
-  have near : j < 4 := by rw [side]; cases b <;> decide
-  have min : 4 ≤ h.count := by cases h <;> decide
-  have hi : j < h.count := by omega
-  refine spent_change lo (by omega) (fun i ne => by simp [bump,ne])
-    (fun _ low high _ => ret.keptCursor low high) ?_
-  simp only [costAt,show bump c j j = c j + 1 by simp [bump],if_pos hi,if_neg (Nat.not_le.mpr near),
-    tested_same (h := h) (ret.keptCursor lo hi)]
-  omega
-
 end Alias29.U2752.Signer.Scan.Stores.Owner.LogRows
