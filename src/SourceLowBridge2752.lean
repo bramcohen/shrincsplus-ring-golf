@@ -5,8 +5,8 @@ import SourceFinalCheck2752
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
 open PhysicalSum.ChainRim.PackedRow.MenuDP
 open PhysicalSum.ChainRim.Duty.LatePair.Joint (gridUnit)
-open Radius.Reuse.Later.Walk2752 (naturalDeck)
-open Radius.Reuse.Later.Walk2752.Source2752 (FixedUnit)
+open Radius.Reuse.Later.Walk2752
+open Radius.Reuse.Later.Walk2752.Source2752
 set_option autoImplicit false
 set_option maxHeartbeats 1600000
 set_option maxRecDepth 26000
