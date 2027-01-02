@@ -65,7 +65,7 @@ variable (input : ShrincsGolf.Input legacy2752.sizes .sign) (X : PointOwner)
 
 def offers (r : RawTable) (u : Hash) : PointOwner :=
   { X with
-    start := fun p => ownerStartAt input p (offerCarryOf r u p)
+    start := fun p => jointOwnerStartAt input p (offerCarryOf r u p)
     higher := fun p => ∃ x : Paid, x.p = p ∧ EligiblePaid r u x }
 
 theorem offers_eq (sch : TopReplay.Scheduled raw h g)

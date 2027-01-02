@@ -172,6 +172,28 @@ attribute [local irreducible] Bank.book
 
 open Uniform2752.Reader.ConcreteKernel
 
+/-- Match freshness with the permutation for each fixed raw ticket. -/
+theorem certificate_same_by_raw {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
+    {kernel : RawTable → Tables (domain a Q) → X → ℚ} (dk : DecodedKernel kernel)
+    (seed : X → Y) (shift : RawTable → Y → Equiv.Perm (Tables (domain a Q)))
+    (marginal : ∀ raw h y,
+      (Fintype.card {s : Fin dk.N // seed (dk.dec raw h s) = y} : ℚ) =
+        (dk.N : ℚ) / Fintype.card Y)
+    (b : PosteriorBase a) (l : Bool) :
+    let T := (tg a Q input sel).T
+    let D := domain a Q
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      oldEligible (F a Q input) T a D (Fin dk.N) e = l} =
+    Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
+      decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input)
+        (shift e.2.1.1 (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
+  let good := fun h => decide (usable
+    (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input) h))
+  have old := forward_old_base_card (domain a Q) (bank a Q) (C a Q input) sel a (Fin dk.N) b l
+  simp only [Fintype.card_fin] at old
+  exact old.trans (fresh_decoded_base_card_by_raw (tg a Q input sel).T a (domain a Q)
+    dk seed shift good marginal b l).symm
+
 /-- R.13.2.2. Supply same' for the paid base and the shifted decoder. -/
 theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
     {kernel : RawTable → Tables (domain a Q) → X → ℚ} (dk : DecodedKernel kernel)
@@ -186,14 +208,10 @@ theorem certificate_same {X Y : Type} [Fintype X] [Fintype Y] [Nonempty Y]
       oldEligible (F a Q input) T a D (Fin dk.N) e = l} =
     Fintype.card {e : Rows T a D (Fin dk.N) // rowBase T a D (Fin dk.N) e = b ∧
       decide (usable (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input)
-        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} := by
-  let good := fun h => decide (usable
-    (Uniform2752.Reuse.Mask.LogRows.decisions (bank a Q) (C a Q input) h))
-  have old := forward_old_base_card (domain a Q) (bank a Q) (C a Q input) sel a (Fin dk.N) b l
-  simp only [Fintype.card_fin] at old
-  exact old.trans (fresh_decoded_base_card (tg a Q input sel).T a (domain a Q)
-    dk seed shift good marginal b l).symm
+        (shift (seed (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2)) e.2.2.1))) = l} :=
+  certificate_same_by_raw (input := input) (sel := sel) dk seed (fun _ => shift) marginal b l
 
+#print axioms certificate_same_by_raw
 #print axioms certificate_same
 
 /-- The paid freshness field for the installed posterior, using the seed
@@ -202,7 +220,7 @@ def installedFresh
     (e : Rows (tg a Q input sel).T a (domain a Q)
       (Fin (InstalledPosterior.decoded a Q input).N)) : Bool :=
   let dk := InstalledPosterior.decoded a Q input
-  decide (usable (InstalledPosterior.rowDecisions a Q input e.2.2.1
+  decide (usable (InstalledPosterior.rowDecisions a Q input e.2.1.1 e.2.2.1
     (dk.dec e.2.1.1 e.2.2.1 e.2.2.2.2).1))
 
 /-- The per-base count for the exact decoder and freshness field above. -/
@@ -214,8 +232,8 @@ theorem installedFresh_same (b : PosteriorBase a) (l : Bool) :
       oldEligible (F a Q input) T a D R e = l} =
     Fintype.card {e : Rows T a D R // rowBase T a D R e = b ∧
       installedFresh (input := input) (sel := sel) e = l} :=
-  certificate_same (input := input) (sel := sel)
-    (InstalledPosterior.decoded a Q input) Prod.fst (InstalledPosterior.shift a Q)
+  certificate_same_by_raw (input := input) (sel := sel)
+    (InstalledPosterior.decoded a Q input) Prod.fst (InstalledPosterior.normalizedShift a Q)
     (InstalledPosterior.seed_count a Q input) b l
 
 #print axioms installedFresh

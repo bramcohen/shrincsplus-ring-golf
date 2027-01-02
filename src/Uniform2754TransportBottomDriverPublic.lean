@@ -30,22 +30,40 @@ def run (x : D → Label) : ℕ → S × (D → Bool)
   | 0 => (p.initial,fun _ => false)
   | n+1 => p.step x (run x n)
 
-theorem preserved (x y : D → Label) (j : D) (same : ∀ k, k ≠ j → x k = y k)
-    (n : ℕ) (hidden : (p.run x n).2 j = false) : p.run y n = p.run x n := by
+/-- Compare public runs when only one unreleased coordinate changes. -/
+theorem preserved_of_hidden_step (q : PublicRun D S) (x y : D → Label) (j : D)
+    (same : ∀ k, k ≠ j → x k = y k) (start : q.initial = p.initial)
+    (grants : ∀ m, let s := p.run x m
+      p.merge s j = false → q.grant s.1 = p.grant s.1)
+    (next : ∀ m, let s := p.run x m
+      p.merge s j = false → q.next s.1 (visible x (p.merge s)) = p.next s.1 (visible x (p.merge s)))
+    (n : ℕ) (hidden : (p.run x n).2 j = false) : q.run y n = p.run x n := by
   induction n with
-  | zero => rfl
+  | zero => simp only [run, start]
   | succ n ih =>
-    change p.merge (p.run x n) j = false at hidden
-    have prev : (p.run x n).2 j = false := (Bool.or_eq_false_iff.mp hidden).1
-    have e : visible y (p.merge (p.run x n)) = visible x (p.merge (p.run x n)) := by
+    let s := p.run x n
+    change p.merge s j = false at hidden
+    have prev : s.2 j = false := (Bool.or_eq_false_iff.mp hidden).1
+    have mask : q.merge s = p.merge s := by
+      unfold merge
+      rw [grants n hidden]
+    have view : visible y (p.merge s) = visible x (p.merge s) := by
       funext i
       by_cases hi : i = j
       · subst i
         simp [visible,hidden]
       · rw [visible,visible,same i hi]
     rw [run,run,ih prev]
+    change q.step y s = p.step x s
     unfold step
-    rw [e]
+    rw [mask, view, next n hidden]
+
+theorem preserved (x y : D → Label) (j : D) (same : ∀ k, k ≠ j → x k = y k)
+    (n : ℕ) (hidden : (p.run x n).2 j = false) : p.run y n = p.run x n :=
+  p.preserved_of_hidden_step p x y j same rfl (fun _ _ => rfl) (fun _ _ => rfl) n hidden
+
+#print axioms preserved_of_hidden_step
+#print axioms preserved
 
 def action (n : ℕ) : Action D where
   view x := ((p.run x n).2,p.request (p.run x n).1)
