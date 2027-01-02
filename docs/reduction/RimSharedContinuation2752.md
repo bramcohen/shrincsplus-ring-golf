@@ -60,7 +60,7 @@ kept values. Thus a shared `ReadyFor W u k q A seed` record
 can supply the entire induction, and the two existing names
 can specialize it transparently to their pooled values.
 Using `seed = F 0` lets the common theorem take the record
-directly. The four external objects used by the pooled tariffs
+directly. The parameters specific to the pooled tariffs
 need only occur in the two boundary aliases.
 
 Check constructor and projection call sites before changing
