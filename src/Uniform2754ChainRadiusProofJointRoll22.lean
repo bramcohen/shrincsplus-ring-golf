@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointLaneCoreGeneric
 import Uniform2754ChainWarmProofJoined
 import Uniform2754ChainWarmProofTracePilotRank
 import Uniform2754ChainRadiusProofJointFold22
@@ -402,14 +403,6 @@ theorem back22Eq (m : Fin 16) (big : Bool) (p e a j u : ℕ) (hp : p ≤ 6)
 end Joint
 namespace Joint
 open Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
-
-theorem whenHigh {c : ℕ} (hc : 6 ≤ c) (n k j : ℕ) :
-    sleepy (bare c) n k j = if j=0 then denominator 0 * 2048^n else 0 := by
-  induction n generalizing k j with
-  | zero => simp [sleepy,bare,hc]
-  | succ n ih =>
-    rw [sleepy,ih,ih,if_neg (by omega : j+1 ≠ 0),mul_zero,add_zero,pow_succ]
-    split <;> ring
 
 def slice22 (p D u a j : ℕ) :=
   if 6 ≤ u then if j=0 then denominator 0 * 2048^(22-u-(D+a)) else 0
