@@ -67,6 +67,17 @@ theorem OwnerWalk.prepend {P : MachineState → Prop} (f : OwnerWalk h p s t u v
   rw [f.left.quiet.cost,f.right.quiet.cost] at tail
   exact tail.prepend pl f.left.region.lower f.left.quiet.tables f.left.kept pr (by omega) (by omega)
 
+theorem OwnerBlockRun.prependWalk {P : MachineState → Prop} {B blocks i : ℕ}
+    (tail : OwnerBlockRun P h p u B) (walk : OwnerWalk h p s t u v n)
+    (path : GoodBlocks h ownerStop (.leaf p) s u i blocks) :
+    OwnerBlockRun P h p s (blocks+B) :=
+  tail.prepend path walk.left.region.lower walk.left.quiet.tables walk.left.kept
+
+theorem OwnerBlockRun.prependDry {P : MachineState → Prop} {B i : ℕ}
+    (tail : OwnerBlockRun P h p u B) (walk : OwnerWalk h p s t u v n)
+    (path : Dry h s u i) : OwnerBlockRun P h p s B := by
+  simpa only [Nat.zero_add] using tail.prependWalk walk (GoodBlocks.dry path.1 path.2)
+
 #print axioms StableWords.quiet
 #print axioms StableWords.kept
 #print axioms OwnerWalk.ordinary

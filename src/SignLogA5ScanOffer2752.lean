@@ -50,21 +50,25 @@ theorem ScanCaller.post (a : ScanCaller d s)
     (result.regs .x3 (by unfold scratch; decide)).trans a.ctrl,
     (off _ (by decide)).trans a.link,(result.regs .x2 (by unfold scratch; decide)).trans a.stack⟩
 
-theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
+theorem RootScan.offerDry (f : RootScan h place d c s t u v (p::xs) q)
     (l : ScanCaller d s) (r : ScanCaller d t) (used : Occupied d c s (s.getReg .x20))
     (pass : t.getReg .x7 = s.getReg .x7) (side : t.getReg .x14 = s.getReg .x14)
     (src : t.getReg .x20 = s.getReg .x20) (twins : t.getReg .x26 = s.getReg .x26) :
     OwnerWalk h place u v (atOffer d u) (atOffer d v) 5 ∧
-    Roots d c (atOffer d u) (atOffer d v) ∧
+    Dry h u (atOffer d u) 5 ∧ Roots d c (atOffer d u) (atOffer d v) ∧
     Station (rootTree d) (atOffer d u) ∧ Station (rootTree d) (atOffer d v) := by
   have off : OffCursor s u ∧ OffCursor t v := f.out.off l.scan.root
   obtain ⟨lu,station⟩ := l.post f.out.left off.1
   obtain ⟨rv,station'⟩ := r.post f.out.right off.2
   have pc : u.pc = d.seek+176 := f.pc.trans (if_neg (by simp))
   have unchanged (x : MachineState) : HeapOnly x (atOffer d x) := fun _ _ => rfl
+  have first := offerSteps pc lu
+  have outside : ¬ Direct.inside Issue.OwnerExit.windows (atOffer d u).pc := by
+    change ¬ Direct.inside Issue.OwnerExit.windows (rootTree d).base
+    cases d <;> decide
+  have dry := drySteps (Issue.OwnerExit.stopped h first outside) first
   have walk := OwnerWalk.ordinary h place (unchanged u).stable (unchanged v).stable
-    (offerSteps pc lu) (offerSteps (f.out.pc.trans pc) rv) le_rfl le_rfl
-    (by change ¬ Direct.inside Issue.OwnerExit.windows (rootTree d).base; cases d <;> decide) rfl
+    first (offerSteps (f.out.pc.trans pc) rv) le_rfl le_rfl outside rfl
   have eq : CommonWrite u v (atOffer d u) (atOffer d v) := fun _ a => a
   have inv := eq.frames (unchanged u) (unchanged v) f.frames
   have draw : u.getReg .x20 = s.getReg .x20 := f.out.left.regs .x20 (by unfold scratch; decide)
@@ -78,7 +82,7 @@ theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
     cases i <;> first | exact e | exact absurd rfl a
   have bit := common .x14 (by decide) (by unfold scratch; decide) side
   have source := common .x20 (by decide) (by unfold scratch; decide) src
-  refine ⟨walk,⟨inv,?_,?_,?_,?_,common .x7 (by decide) (by unfold scratch; decide) pass,
+  refine ⟨walk,dry,⟨inv,?_,?_,?_,?_,common .x7 (by decide) (by unfold scratch; decide) pass,
     common .x26 (by decide) (by unfold scratch; decide) twins⟩,station,station'⟩
   · change Occupied d c (atOffer d u) (orderedLeft u)
     rw [orderedLeft,first,BitVec.add_sub_cancel]
@@ -90,6 +94,16 @@ theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
     rw [orderedLeft,orderedLeft,bit,source,first,second]
   · change orderedRight v = orderedRight u
     rw [orderedRight,orderedRight,bit,source,first,second]
+
+theorem RootScan.offer (f : RootScan h place d c s t u v (p::xs) q)
+    (l : ScanCaller d s) (r : ScanCaller d t) (used : Occupied d c s (s.getReg .x20))
+    (pass : t.getReg .x7 = s.getReg .x7) (side : t.getReg .x14 = s.getReg .x14)
+    (src : t.getReg .x20 = s.getReg .x20) (twins : t.getReg .x26 = s.getReg .x26) :
+    OwnerWalk h place u v (atOffer d u) (atOffer d v) 5 ∧
+    Roots d c (atOffer d u) (atOffer d v) ∧
+    Station (rootTree d) (atOffer d u) ∧ Station (rootTree d) (atOffer d v) := by
+  obtain ⟨walk,_,rest⟩ := f.offerDry l r used pass side src twins
+  exact ⟨walk,rest⟩
 
 #print axioms scanFirst
 #print axioms ScanCaller.post

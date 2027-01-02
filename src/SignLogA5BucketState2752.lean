@@ -59,12 +59,13 @@ theorem resumedPositive {l : Tree} (done : Done l s i a) (go : Resume l s i) : c
   | select _ _ back _ => exact False.elim (ne back.1)
   | resume _ more _ => rw [done.debit]; exact more
 
-theorem BucketState.nextWithStep (st : BucketState d c s t (p::xs) q)
+theorem BucketState.nextWithStepDry (st : BucketState d c s t (p::xs) q)
     (scan : RootScan h place d c s t u v (p::xs) q)
     (dl : Done (rootTree d) (atOffer d u) i a) (dr : Done (rootTree d) (atOffer d v) j b)
     (gl : Resume (rootTree d) (atOffer d u) i) (gr : Resume (rootTree d) (atOffer d v) j) :
     field (reload d i) 24 = field s 24 ∧
     OwnerWalk h place i j (reload d i) (reload d j) 19 ∧
+    Dry h i (reload d i) 19 ∧
     (reload d i).getReg .x20 = s.getReg .x20 ∧
     BucketState d c (reload d i) (reload d j) xs q := by
   have root := st.left.caller.scan.root
@@ -95,12 +96,23 @@ theorem BucketState.nextWithStep (st : BucketState d c s t (p::xs) q)
   have right : HeapKept v (reload d j) := callbackHeap dr
   have src : (reload d i).getReg .x20 = s.getReg .x20 := first.source
   have src' : (reload d j).getReg .x20 = t.getReg .x20 := second.source
-  refine ⟨first.step,walk h place first.active second.active,src,keepInventory left right scan.frames,l,r,chain,other,
+  refine ⟨first.step,walk h place first.active second.active,first.active.dry h,src,keepInventory left right scan.frames,l,r,chain,other,
     ?_,?_,src'.trans (st.source.trans src.symm),second.step.trans (st.step.trans first.step.symm),
     second.twins.trans (st.twins.trans first.twins.symm),resumedPositive dl gl⟩
   · rw [src]
     exact (keepOccupied left).mpr (cursorLive off.1 st.drawn)
   · exact fun x hx => (keepOccupied left).mpr (scan.live x (by simp [hx]))
+
+theorem BucketState.nextWithStep (st : BucketState d c s t (p::xs) q)
+    (scan : RootScan h place d c s t u v (p::xs) q)
+    (dl : Done (rootTree d) (atOffer d u) i a) (dr : Done (rootTree d) (atOffer d v) j b)
+    (gl : Resume (rootTree d) (atOffer d u) i) (gr : Resume (rootTree d) (atOffer d v) j) :
+    field (reload d i) 24 = field s 24 ∧
+    OwnerWalk h place i j (reload d i) (reload d j) 19 ∧
+    (reload d i).getReg .x20 = s.getReg .x20 ∧
+    BucketState d c (reload d i) (reload d j) xs q := by
+  obtain ⟨field,walk,_,rest⟩ := st.nextWithStepDry scan dl dr gl gr
+  exact ⟨field,walk,rest⟩
 
 theorem BucketState.nextWithSource (st : BucketState d c s t (p::xs) q)
     (scan : RootScan h place d c s t u v (p::xs) q)

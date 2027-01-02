@@ -44,6 +44,9 @@ theorem walk (h : Hash) (p : Place) (l : Active d s) (r : Active d t) :
   exact OwnerWalk.ordinary h p (keep s).stable (keep t).stable l.run.1 r.run.1 le_rfl le_rfl
     (by rw [l.run.2]; cases d <;> decide) (r.run.2.trans l.run.2.symm)
 
+theorem Active.dry (l : Active d s) (h : Hash) : Dry h s (reload d s) 19 :=
+  drySteps (Issue.OwnerExit.stopped h l.run.1 (by rw [l.run.2]; cases d <;> decide)) l.run.1
+
 theorem advanced (node : s.getReg .x4 = 0x101040) (wr : Write s u (incWord s)) :
     OffCursor s u ∧ field u 24 = ((s.getReg .x13 + 1).truncate 32).zeroExtend 64 ∧
       field u 28 = 0 := by
@@ -60,6 +63,23 @@ theorem advanced (node : s.getReg .x4 = 0x101040) (wr : Write s u (incWord s)) :
     rw [store,(WordMem.extractWord32_replaceWord32_same _ _).2]
     rfl
 
+theorem emptyWalkDry (h : Hash) (p : Place) (inv : PairedInventory d c s t)
+    (pc : s.pc = d.seek+204) (pc' : t.pc = d.seek+204)
+    (node : s.getReg .x4 = 0x101040) (node' : t.getReg .x4 = 0x101040)
+    (same : t.getReg .x13 = s.getReg .x13) :
+    ∃ u v, OwnerWalk h p s t u v 4 ∧ Dry h s u 4 ∧ PairedInventory d c u v ∧ u.pc = d.seek ∧ v.pc = d.seek ∧
+      Write s u (incWord s) ∧ Write t v (incWord t) ∧ field v 24 = field u 24 ∧
+      field u 28 = 0 ∧ field v 28 = 0 := by
+  obtain ⟨u,left,lu,a,_⟩ := advance pc node
+  obtain ⟨v,right,rv,b,_⟩ := advance pc' node'
+  obtain ⟨f,i,zero⟩ := advanced node a
+  obtain ⟨g,j,zero'⟩ := advanced node' b
+  have outside : ¬ Direct.inside Issue.OwnerExit.windows u.pc := by rw [lu]; cases d <;> decide
+  have dry := drySteps (Issue.OwnerExit.stopped h left outside) left
+  exact ⟨u,v,OwnerWalk.ordinary h p (cursorStable f) (cursorStable g) left right le_rfl le_rfl
+    outside (rv.trans lu.symm),dry,off_frames f g inv,lu,rv,
+    a,b,by rw [j,i,same],zero,zero'⟩
+
 theorem emptyWalk (h : Hash) (p : Place) (inv : PairedInventory d c s t)
     (pc : s.pc = d.seek+204) (pc' : t.pc = d.seek+204)
     (node : s.getReg .x4 = 0x101040) (node' : t.getReg .x4 = 0x101040)
@@ -67,13 +87,8 @@ theorem emptyWalk (h : Hash) (p : Place) (inv : PairedInventory d c s t)
     ∃ u v, OwnerWalk h p s t u v 4 ∧ PairedInventory d c u v ∧ u.pc = d.seek ∧ v.pc = d.seek ∧
       Write s u (incWord s) ∧ Write t v (incWord t) ∧ field v 24 = field u 24 ∧
       field u 28 = 0 ∧ field v 28 = 0 := by
-  obtain ⟨u,left,lu,a,_⟩ := advance pc node
-  obtain ⟨v,right,rv,b,_⟩ := advance pc' node'
-  obtain ⟨f,i,zero⟩ := advanced node a
-  obtain ⟨g,j,zero'⟩ := advanced node' b
-  exact ⟨u,v,OwnerWalk.ordinary h p (cursorStable f) (cursorStable g) left right le_rfl le_rfl
-    (by rw [lu]; cases d <;> decide) (rv.trans lu.symm),off_frames f g inv,lu,rv,
-    a,b,by rw [j,i,same],zero,zero'⟩
+  obtain ⟨u,v,walk,_,rest⟩ := emptyWalkDry h p inv pc pc' node node' same
+  exact ⟨u,v,walk,rest⟩
 
 #print axioms Active.scan
 #print axioms walk

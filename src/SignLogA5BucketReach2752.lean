@@ -53,9 +53,9 @@ structure Continuations (P : MachineState → Prop) (x : Paid) (d : Height) (c :
 
 variable {x : Paid} {d : Height} {c : ℕ → ℕ} {q : Word} {s t u v : MachineState}
 
-theorem BucketState.empty (st : BucketState d c s t [] q)
+theorem BucketState.emptyDry (st : BucketState d c s t [] q)
     (scan : RootScan x.h x.p d c s t u v [] q) :
-    ∃ i j, OwnerWalk x.h x.p u v i j 4 ∧ Moved d c u v i j := by
+    ∃ i j, OwnerWalk x.h x.p u v i j 4 ∧ Dry x.h u i 4 ∧ Moved d c u v i j := by
   have pc : u.pc = d.seek+204 := scan.pc.trans (if_pos rfl)
   have node : u.getReg .x4 = 0x101040 :=
     (scan.out.left.regs .x4 (by unfold scratch; decide)).trans st.left.caller.scan.root
@@ -65,9 +65,15 @@ theorem BucketState.empty (st : BucketState d c s t [] q)
     rw [scan.out.left.regs .x13 (by unfold scratch; decide),
       scan.out.right.regs .x13 (by unfold scratch; decide)]
     exact st.right.step.trans (st.step.trans st.left.step.symm)
-  obtain ⟨i,j,walk,inv,a,b,f,g,e,z,w⟩ :=
-    emptyWalk x.h x.p scan.frames pc (scan.out.pc.trans pc) node node' same
-  exact ⟨i,j,walk,inv,a,b,f,g,e,z,w⟩
+  obtain ⟨i,j,walk,dry,inv,a,b,f,g,e,z,w⟩ :=
+    emptyWalkDry x.h x.p scan.frames pc (scan.out.pc.trans pc) node node' same
+  exact ⟨i,j,walk,dry,inv,a,b,f,g,e,z,w⟩
+
+theorem BucketState.empty (st : BucketState d c s t [] q)
+    (scan : RootScan x.h x.p d c s t u v [] q) :
+    ∃ i j, OwnerWalk x.h x.p u v i j 4 ∧ Moved d c u v i j := by
+  obtain ⟨i,j,walk,_,moved⟩ := st.emptyDry (x := x) scan
+  exact ⟨i,j,walk,moved⟩
 
 #print axioms BucketState.empty
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Reload
