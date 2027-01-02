@@ -249,3 +249,14 @@ theorem Cache.selected_eq_of_valid (c d : Cache) (s : Slot)
     (variable : VariableSlot s) (hc : c.valid s) (hd : d.valid s) :
     c.selected s = d.selected s
 ```
+
+For the ordered installed cache, `Count.Ordered.chosenMem` supplies the
+chosen-label membership when `R p = some snapshot`, `snapshot.Covered`, and
+the structural `Block.decode p s` succeeds. Together with activity at `p`,
+it supplies `Cache.valid s` on each side, so the preceding theorem applies
+without equating the two chosen values. The existing
+`SignedRow.TraceData.hidden` and `MenuMatch.slot` compare **other** places
+`r ≠ p`; they cannot be instantiated for the varied owner `p`. The target
+owner therefore needs the salt-snapshot hidden-test argument above and a
+separate covered-slot proof. Using an away-owner congruence at `p` would
+freeze the very label being counted.
