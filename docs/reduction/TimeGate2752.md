@@ -429,8 +429,29 @@ The exact 39,602,894 B control was reproduced through the R6 stage
 with a matching source digest. The unmodified leader verifier at
 a252721c, affined to two arm64 Linux VM CPUs, measured 4.15 s wall
 and 3.06 CPU s before rejecting it on the 32 MiB size limit. The
-run created no Lean project. The same-artifact leader timing
-run can calibrate VM transfer once its build, exports, and replay
-finish. The conditional v13 candidate still needs an eligible,
-buildable artifact for those phase timings.
+run created no Lean project. The conditional v13 candidate still
+needs an eligible, buildable artifact for phase timing.
 [Pinned verifier result](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302443254).
+
+The separate calibration on the accepted leader's exact submission
+used the same unmodified verifier, two VM CPUs, its 24 GiB cgroup
+limit and zero swap. GNU time measured 5:15:24 wall, or 18,924 s,
+before the Linux kernel killed the comparator in a global OOM event
+at 13:19:18 UTC. The verifier reported `rejected` after that exit.
+Its log had already reported `Build completed successfully (3901
+jobs)` for Solution. The Solution `.olean` mtime was 09:17:52 UTC,
+compared with verifier start at 08:03:54 UTC. Those file and process
+timestamps measure about 4,438 s for setup, challenge export and
+the Solution build. The first observed `Building Solution` marker
+was 08:28:49 UTC; output buffering may delay that marker. The
+remaining roughly 14,486 s were spent in comparator replay before
+the kill. Five-second cgroup samples recorded about 23,002 CPU s,
+24 GiB peak memory, and zero swap by the end. The kernel journal
+named `task=comparator` and `global_oom`.
+
+This is a right-censored replay duration. No acceptance verdict or
+completed VM-to-venue transfer factor follows. The official venue
+leader result was 34,056 s, whereas this VM run supplies only an
+18,924 s lower bound under concurrent host load. The candidate
+forecast above remains estimated without speed credit.
+[Censored leader calibration](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8310583170).
