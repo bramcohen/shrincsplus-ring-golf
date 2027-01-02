@@ -131,18 +131,32 @@ private theorem posteriorOptionWt_sum_one (live : Bool) (dec : BitVec 256 → Op
   rw [Fintype.sum_option]
   cases live <;> simp [posteriorOptionWt, posteriorWt_sum_one]
 
+private theorem posterior_factor_pos (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab)
+    (positive : 0 < posteriorWt dec words fib) (key : (Salt × Message) × Option Answer) :
+    0 < posteriorFactor dec words key (fib key) := by
+  by_contra bad
+  have zero := le_antisymm (le_of_not_gt bad) (posteriorFactor_nonneg dec words key (fib key))
+  have allZero : posteriorWt dec words fib = 0 := by
+    unfold posteriorWt
+    exact Finset.prod_eq_zero (mem_univ key) zero
+  exact (ne_of_gt positive) allZero
+
+/-- A positive posterior payload fixes the fiber value at the observed answer. -/
+theorem posteriorWt_observed_word (dec : BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256) (fib : FibTab) (rm : Salt × Message)
+    (positive : 0 < posteriorWt dec words fib) :
+    fib (rm, dec (words rm)) = words rm := by
+  by_contra different
+  have factorPos := posterior_factor_pos dec words fib positive (rm, dec (words rm))
+  simp [posteriorFactor, different] at factorPos
+
 private theorem sfWeight_pos_of_posteriorWt_pos (dec : BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256) (fib : FibTab)
     (positive : 0 < posteriorWt dec words fib) : 0 < sfWeight dec fib := by
   unfold sfWeight
   refine Finset.prod_pos fun key _ => ?_
-  have factorPos : 0 < posteriorFactor dec words key (fib key) := by
-    by_contra bad
-    have zero := le_antisymm (le_of_not_gt bad) (posteriorFactor_nonneg dec words key (fib key))
-    have allZero : posteriorWt dec words fib = 0 := by
-      unfold posteriorWt
-      exact Finset.prod_eq_zero (mem_univ key) zero
-    exact (ne_of_gt positive) allZero
+  have factorPos := posterior_factor_pos dec words fib positive key
   by_cases observed : key.2 = dec (words key.1)
   · have atWord : fib key = words key.1 := by
       by_contra different
@@ -258,6 +272,19 @@ theorem posteriorProductWt_some (U : S → Bool)
       posteriorWt (dec seed) words fib := by
   simp only [posteriorProductWt, posteriorOptionWt, live, if_true]
 
+theorem posteriorProductWt_fiber_pos (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer) (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab) (fib : FibTab)
+    (live : U x.1 = true) (atFiber : x.2.2.2.2 = some fib)
+    (positive : 0 < posteriorProductWt U dec words x) :
+    0 < posteriorWt (dec x.1) words fib := by
+  have productPos :
+      0 < ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
+        (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
+        posteriorWt (dec x.1) words fib := by
+    simpa [posteriorProductWt, posteriorOptionWt, live, atFiber] using positive
+  exact pos_of_mul_pos_left productPos (by positivity)
+
 theorem posteriorProductWt_live_fiber (U : S → Bool)
     (dec : S → BitVec 256 → Option Answer)
     (words : Salt × Message → BitVec 256)
@@ -268,13 +295,8 @@ theorem posteriorProductWt_live_fiber (U : S → Bool)
   | none =>
     simp [posteriorProductWt, posteriorOptionWt, live, fiber] at positive
   | some fib =>
-    have productPos :
-        0 < ((Fintype.card S : ℚ) * (Fintype.card A : ℚ) *
-          (Fintype.card K : ℚ) * (Fintype.card X : ℚ))⁻¹ *
-          posteriorWt (dec x.1) words fib := by
-      simpa [posteriorProductWt, posteriorOptionWt, live, fiber] using positive
-    have posteriorPos := pos_of_mul_pos_left productPos (by positivity)
-    exact ⟨fib, rfl, sfWeight_pos_of_posteriorWt_pos (dec x.1) words fib posteriorPos⟩
+    exact ⟨fib, rfl, sfWeight_pos_of_posteriorWt_pos (dec x.1) words fib
+      (posteriorProductWt_fiber_pos U dec words x fib live fiber positive)⟩
 
 variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
 
@@ -392,6 +414,8 @@ theorem start_table_fiber_fraction (r : Starts) :
 #print axioms posteriorProductWt_sum_one
 #print axioms posteriorWt_observation_mass
 #print axioms posteriorProductWt_some
+#print axioms posteriorProductWt_fiber_pos
+#print axioms posteriorWt_observed_word
 #print axioms posteriorProductWt_live_fiber
 #print axioms start_table_fiber_fraction
 end
