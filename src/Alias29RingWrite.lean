@@ -31,7 +31,7 @@ theorem saveFinal {s : MachineState} {a i w : Nat} {x : Node} (pc0 : s.pc = pc 2
   obtain ⟨v,wb,ib,dt,dd,di⟩ := d
   obtain ⟨v0,v1,v2⟩ := addrAcc v
   have r := run 203 6 commit (by decide) _ pc0 (by
-    rp commit.res
+    simp only [Result.toState_getMem, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, Result.toState_getReg, RegFile.get, memEval, commit.res, and_true, true_and]
     simp only [dt,bv_ofNat_add,BitVec.add_zero,v0,v1,v2,and_self])
   refine ⟨_,r,?_,?_,?_,SymState.regsPreserved rfl s _,valueWrite trivial v ?_⟩
   · change (if (s.getReg .x22+1#64).ult (s.getReg .x21) then pc 91 else pc 209) = _

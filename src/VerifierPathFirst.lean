@@ -21,7 +21,19 @@ private theorem packetAt : CodeAt image 11116 Order.beforeHash :=
 private theorem replyAt : CodeAt image 11212 (parent.drop 37) :=
   CodeAt.of_take (by decide) (by decide) (by decide +kernel) rfl
 
-shrincs_block result := symRun {} (parent.drop 37) 11212 13
+abbrev result.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.c 131#64))
+  let e3 : E := (.bin .sll e2 (.c 56#64))
+  let e4 : E := (.ld (.reg .x12))
+  let e5 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e6 : E := (.ld e5)
+  let e7 : E := (.bin .sll e6 (.c 8#64))
+  let e8 : E := (.bin .srl e7 (.c 8#64))
+  let e9 : E := (.bin .or e8 e3)
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := (.c 131#64), r10 := e4, r11 := e9, r12 := (.c 0#64), r20 := e4, r21 := e9, r28 := (.bin .add (.reg .x28) (.c 1#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x2c00#64), .fuel, 13, 16⟩
+theorem result : (symRun {} (parent.drop 37) 11212 13) = some result.res := by rfl
 
 def request (t : MachineState) := Order.packet.res.st.toState t 11208
 

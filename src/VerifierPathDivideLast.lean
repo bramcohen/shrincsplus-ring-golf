@@ -13,7 +13,15 @@ set_option maxHeartbeats 1600000
 
 variable {s t u v : MachineState} {k : Fin 4} {m x : Nat}
 
-shrincs_block readLast := symRun {} (extract.take 10) 6292 10
+abbrev readLast.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .srl e1 (.c 6#64))
+  let e3 : E := (.bin .sll e2 (.c 3#64))
+  let e4 : E := (.bin .add e3 (.c 80#64))
+  let e5 : E := (.bin .and e1 (.c 63#64))
+  ⟨⟨{ RegFile.init with r19 := e4, r20 := e5, r21 := (.ld (.bin .add (.reg .x12) (.c 16#64))), r22 := (.ld (.bin .add (.reg .x12) (.c 24#64))), r23 := (.ld e4), r24 := (.ld (.bin .add e3 (.c 88#64))) }, [], [.valid ⟨(some e3), 88#64⟩ 8, .valid ⟨(some e3), 80#64⟩ 8, .valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8]⟩, (.ite .eq e5 (.c 0#64) (.c 0x18dc#64) (.c 0x18bc#64)), .branch, 10, 10⟩
+theorem readLast : (symRun {} (extract.take 10) 6292 10) = some readLast.res := by rfl
 
 structure Ready (s t : MachineState) (x : Nat) : Prop where
   pc : t.pc = 6364

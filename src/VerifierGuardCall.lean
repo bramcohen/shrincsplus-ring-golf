@@ -14,9 +14,19 @@ set_option maxHeartbeats 450000
 open OracleComp
 attribute [local irreducible] serial item
 
-shrincs_block decrement := symRun {} (part 108 2) (pc 108) 2
-shrincs_block special := symRun {} (part 110 1) (pc 110) 1
-shrincs_block packet := symRun {} (part 111 14) (pc 111) 14
+abbrev decrement.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x28) (.c 0xffffffffffffff00#64))
+  ⟨⟨{ RegFile.init with r28 := e0 }, [], []⟩, (.ite .ne e0 (.reg .x24) (.c 0x1b1c#64) (.c 0x1b18#64)), .branch, 2, 2⟩
+theorem decrement : (symRun {} (part 108 2) (pc 108) 2) = some decrement.res := by rfl
+abbrev special.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 135#64) }, [], []⟩, (.c 0x1b1c#64), .fuel, 1, 1⟩
+theorem special : (symRun {} (part 110 1) (pc 110) 1) = some special.res := by rfl
+abbrev packet.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
+  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
+  let e2 : E := (.bin .or e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .sll (.reg .x13) (.c 63#64))), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, (.reg .x28))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x1b50#64), .ecall, 13, 13⟩
+theorem packet : (symRun {} (part 111 14) (pc 111) 14) = some packet.res := by rfl
 
 def firstSerial (s : MachineState) :=
   serial s + ((guardDigit s + 12) <<< (8 : Nat))

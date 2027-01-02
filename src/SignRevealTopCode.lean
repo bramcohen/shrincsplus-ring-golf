@@ -21,9 +21,31 @@ def copyCode : List (BitVec 32) :=
   [0x00923823, 0x00441413, 0x00540433, 0x00043483, 0x00923023, 0x00843483,
    0x00923423, 0x00818193, 0x01820213, 0x00461413, 0x008282b3, 0x00261413,
    0x008585b3, 0xfff30313, 0xfa0310e3]
-shrincs_block setup := symRun {} setupCode 0x1d68#64 13
-shrincs_block index := symRun {} indexCode 0x1d9c#64 9
-shrincs_block copy := symRun { noAlias := true } copyCode 0x1dc4#64 15
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff830#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .mul e1 (.c 0x3b1#64))
+  let e3 : E := (.bin .sll e2 (.c 4#64))
+  let e4 : E := (.bin .sll e2 (.c 2#64))
+  ⟨⟨{ RegFile.init with r3 := (.c 0x42000#64), r4 := (.c 0x70a80#64), r5 := (.bin .add e3 (.c 0x830000#64)), r6 := (.c 22#64), r7 := e4, r8 := e3, r11 := (.bin .add e4 (.c 0xe40000#64)) }, [], [.valid ⟨(some (.reg .x2)), 0xfffffffffffff830#64⟩ 8]⟩, (.c 0x1d9c#64), .fuel, 13, 16⟩
+theorem setup : (symRun {} setupCode 0x1d68#64 13) = some setup.res := by rfl
+abbrev index.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 0xffffffffffffffea#64))
+  let e1 : E := (.bin .sltu e0 (.c 1#64))
+  let e2 : E := (.bin .sub (.c 42#64) e1)
+  let e3 : E := (.ld (.reg .x3))
+  let e4 : E := (.bin .sub e2 e3)
+  ⟨⟨{ RegFile.init with r8 := e4, r9 := (.bin .add (.bin .sll e4 (.c 2#64)) (.reg .x11)), r12 := (.bin .add e2 (.c 1#64)) }, [], [.valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.c 0x1dc0#64), .fuel, 9, 9⟩
+theorem index : (symRun {} indexCode 0x1d9c#64 9) = some index.res := by rfl
+abbrev copy.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 0xffffffffffffffff#64))
+  let e1 : E := (.bin .sll (.reg .x12) (.c 2#64))
+  let e2 : E := (.bin .sll (.reg .x8) (.c 4#64))
+  let e3 : E := (.bin .add e2 (.reg .x5))
+  let e4 : E := (.bin .add e3 (.c 8#64))
+  let e5 : E := (.ld e4)
+  ⟨⟨{ RegFile.init with r3 := (.bin .add (.reg .x3) (.c 8#64)), r4 := (.bin .add (.reg .x4) (.c 24#64)), r5 := (.bin .add (.reg .x5) (.bin .sll (.reg .x12) (.c 4#64))), r6 := e0, r8 := e1, r9 := e5, r11 := (.bin .add (.reg .x11) e1) }, [(⟨(some (.reg .x4)), 8#64⟩, e5), (⟨(some (.reg .x4)), 0#64⟩, (.ld e3)), (⟨(some (.reg .x4)), 16#64⟩, (.reg .x9))], [.valid ⟨(some (.reg .x4)), 8#64⟩ 8, .ne ⟨(some e3), 8#64⟩ ⟨(some (.reg .x4)), 16#64⟩, .ne ⟨(some e3), 8#64⟩ ⟨(some (.reg .x4)), 0#64⟩, .valid ⟨(some e3), 8#64⟩ 8, .valid ⟨(some (.reg .x4)), 0#64⟩ 8, .ne ⟨(some e3), 0#64⟩ ⟨(some (.reg .x4)), 16#64⟩, .valid ⟨(some e3), 0#64⟩ 8, .valid ⟨(some (.reg .x4)), 16#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0x1d9c#64) (.c 0x1e00#64)), .branch, 15, 15⟩
+theorem copy : (symRun { noAlias := true } copyCode 0x1dc4#64 15) = some copy.res := by rfl
 
 theorem code_at : CodeAt image 0x1d68 (setupCode ++ indexCode ++ [0x0004e483] ++ copyCode) :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl

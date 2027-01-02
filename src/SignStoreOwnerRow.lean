@@ -23,8 +23,23 @@ def body (leaf : Bool) : Code := common ++
    else [0x00741a13, 0x00da0a33, 0x01422823, 0x03223023, 0x01390933]) ++
   [0x04020213, 0x00140413]
 
-shrincs_block inner := symRun {} (body false) 0x1000#64 23
-shrincs_block lastRow := symRun {} (body true) 0x1000#64 21
+abbrev inner.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.reg .x16))
+  let e1 : E := (.bin .add e0 (.reg .x16))
+  let e2 : E := (.bin .add e1 (.reg .x17))
+  let e3 : E := (.bin .sll (.reg .x8) (.c 7#64))
+  let e4 : E := (.bin .add e3 (.reg .x13))
+  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := (.bin .add (.reg .x8) (.c 1#64)), r9 := (.bin .add e2 (.reg .x17)), r18 := (.bin .add (.reg .x18) (.reg .x19)), r20 := e4 }, [(⟨(some (.reg .x4)), 32#64⟩, (.reg .x18)), (⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.bin (.st .w 4) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.bin .add (.bin .sll (.bin .srl (.reg .x8) (.c 1#64)) (.c 6#64)) (.reg .x13))) e4)), (⟨(some (.reg .x4)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x4)), 8#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 8#64))) e0) (.reg .x15))), (⟨(some (.reg .x4)), 56#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 56#64))) e2)), (⟨(some (.reg .x4)), 48#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 48#64))) e1) e1)), (⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.reg .x4)) (.reg .x9)) (.reg .x9)))], [.valid ⟨(some (.reg .x4)), 32#64⟩ 8, .valid ⟨(some (.reg .x4)), 16#64⟩ 4, .valid ⟨(some (.reg .x4)), 24#64⟩ 8, .valid ⟨(some (.reg .x4)), 20#64⟩ 4, .valid ⟨(some (.reg .x4)), 12#64⟩ 4, .valid ⟨(some (.reg .x4)), 56#64⟩ 4, .valid ⟨(some (.reg .x4)), 52#64⟩ 4, .valid ⟨(some (.reg .x4)), 48#64⟩ 4, .valid ⟨(some (.reg .x4)), 8#64⟩ 4, .valid ⟨(some (.reg .x4)), 4#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 0#64⟩ 4]⟩, (.c 0x105c#64), .fuel, 23, 23⟩
+theorem inner : (symRun {} (body false) 0x1000#64 23) = some inner.res := by rfl
+abbrev lastRow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.reg .x16))
+  let e1 : E := (.bin .add e0 (.reg .x16))
+  let e2 : E := (.bin .add e1 (.reg .x17))
+  let e3 : E := (.bin .srl (.reg .x8) (.c 1#64))
+  let e4 : E := (.bin .sll e3 (.c 6#64))
+  let e5 : E := (.bin .add e4 (.reg .x13))
+  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := (.bin .add (.reg .x8) (.c 1#64)), r9 := (.bin .add e2 (.reg .x17)), r14 := (.bin .add (.reg .x14) (.c 1#64)), r20 := e5 }, [(⟨(some (.reg .x4)), 40#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 40#64))) (.reg .x14))), (⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.bin (.st .w 4) (.ld (.bin .add (.reg .x4) (.c 16#64))) e5) (.c 0#64))), (⟨(some (.reg .x4)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x4)), 8#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 8#64))) e0) (.reg .x15))), (⟨(some (.reg .x4)), 56#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 56#64))) e2)), (⟨(some (.reg .x4)), 48#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 48#64))) e1) e1)), (⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.reg .x4)) (.reg .x9)) (.reg .x9)))], [.valid ⟨(some (.reg .x4)), 40#64⟩ 4, .valid ⟨(some (.reg .x4)), 16#64⟩ 4, .valid ⟨(some (.reg .x4)), 24#64⟩ 8, .valid ⟨(some (.reg .x4)), 20#64⟩ 4, .valid ⟨(some (.reg .x4)), 12#64⟩ 4, .valid ⟨(some (.reg .x4)), 56#64⟩ 4, .valid ⟨(some (.reg .x4)), 52#64⟩ 4, .valid ⟨(some (.reg .x4)), 48#64⟩ 4, .valid ⟨(some (.reg .x4)), 8#64⟩ 4, .valid ⟨(some (.reg .x4)), 4#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 0#64⟩ 4]⟩, (.c 0x1054#64), .fuel, 21, 21⟩
+theorem lastRow : (symRun {} (body true) 0x1000#64 21) = some lastRow.res := by rfl
 
 def framePtr (i : Nat) : Word := atByte (0x101000 + 64*i)
 

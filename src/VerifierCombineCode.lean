@@ -14,12 +14,28 @@ set_option maxHeartbeats 800000
 
 def part (i n : Nat) := (combine.drop i).take n
 
-shrincs_block test64 := symRun {} (part 0 2) 4096 2
-shrincs_block bodyWide := symRun {} (part 2 9) 4096 9
-shrincs_block test0 := symRun {} (part 11 1) 4096 1
-shrincs_block bodyTop := symRun {} (part 12 7) 4096 7
-shrincs_block bodyNonce := symRun {} (part 19 3) 4096 3
-shrincs_block stores := symRun {} (part 22 6) 4096 6
+abbrev test64.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 64#64) }, [], []⟩, (.ite .ltu (.reg .x21) (.c 64#64) (.c 0x102c#64) (.c 0x1008#64)), .branch, 2, 2⟩
+theorem test64 : (symRun {} (part 0 2) 4096 2) = some test64.res := by rfl
+abbrev bodyWide.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sub (.c 128#64) (.reg .x21))
+  let e1 : E := (.bin .sub (.reg .x21) (.reg .x5))
+  let e2 : E := (.bin .sll (.reg .x17) e1)
+  ⟨⟨{ RegFile.init with r6 := e0, r7 := e2, r24 := (.bin .or (.bin .srl (.bin .sll (.reg .x24) e0) e0) e2), r25 := (.bin .srl (.reg .x17) e0) }, [], []⟩, (.c 0x1050#64), .jump, 9, 9⟩
+theorem bodyWide : (symRun {} (part 2 9) 4096 9) = some bodyWide.res := by rfl
+abbrev test0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x21) (.c 0#64) (.c 0x1020#64) (.c 0x1004#64)), .branch, 1, 1⟩
+theorem test0 : (symRun {} (part 11 1) 4096 1) = some test0.res := by rfl
+abbrev bodyTop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x17) (.c 62#64))
+  ⟨⟨{ RegFile.init with r6 := e0, r23 := (.bin .or (.bin .srl (.bin .sll (.reg .x23) (.c 2#64)) (.c 2#64)) e0), r24 := (.bin .srl (.reg .x17) (.c 2#64)), r25 := (.c 0#64) }, [], []⟩, (.c 0x1028#64), .jump, 7, 7⟩
+theorem bodyTop : (symRun {} (part 12 7) 4096 7) = some bodyTop.res := by rfl
+abbrev bodyNonce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r23 := (.reg .x17), r24 := (.c 0#64), r25 := (.c 0#64) }, [], []⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+theorem bodyNonce : (symRun {} (part 19 3) 4096 3) = some bodyNonce.res := by rfl
+abbrev stores.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r12 := (.bin .add (.reg .x12) (.c 32#64)), r13 := (.bin .add (.reg .x13) (.c 32#64)) }, [(⟨(some (.reg .x13)), 24#64⟩, (.reg .x22)), (⟨(some (.reg .x13)), 16#64⟩, (.reg .x25)), (⟨(some (.reg .x13)), 8#64⟩, (.reg .x24)), (⟨(some (.reg .x13)), 0#64⟩, (.reg .x23))], [.valid ⟨(some (.reg .x13)), 24#64⟩ 8, .valid ⟨(some (.reg .x13)), 16#64⟩ 8, .valid ⟨(some (.reg .x13)), 8#64⟩ 8, .valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.c 0x1018#64), .fuel, 6, 6⟩
+theorem stores : (symRun {} (part 22 6) 4096 6) = some stores.res := by rfl
 
 def width (s : MachineState) := (s.getReg .x21).toNat
 

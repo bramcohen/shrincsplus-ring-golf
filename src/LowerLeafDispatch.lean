@@ -28,12 +28,27 @@ private theorem advance_at (l : Layer) : CodeAt Signer.image (tailPC l + 84) (ad
 private theorem tail_at (l : Layer) : CodeAt Signer.image (tailPC l + 88) (tailCode l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block advance0 := symRun {} (advanceCode .ht0) (tailPC .ht0 + 84) 1
-shrincs_block advance1 := symRun {} (advanceCode .ht1) (tailPC .ht1 + 84) 1
-shrincs_block advance2 := symRun {} (advanceCode .ht2) (tailPC .ht2 + 84) 1
-shrincs_block next0 := symRun {} (tailCode .ht0) (tailPC .ht0 + 88) 2
-shrincs_block next1 := symRun {} (tailCode .ht1) (tailPC .ht1 + 88) 2
-shrincs_block next2 := symRun {} (tailCode .ht2) (tailPC .ht2 + 88) 2
+abbrev advance0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x27) (.reg .x7) (.c 0x3efc#64) (.c 0x4128#64)), .branch, 1, 1⟩
+theorem advance0 : (symRun {} (advanceCode .ht0) (tailPC .ht0 + 84) 1) = some advance0.res := by rfl
+abbrev advance1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x27) (.reg .x7) (.c 0x4a14#64) (.c 0x4c54#64)), .branch, 1, 1⟩
+theorem advance1 : (symRun {} (advanceCode .ht1) (tailPC .ht1 + 84) 1) = some advance1.res := by rfl
+abbrev advance2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x27) (.reg .x7) (.c 0x5518#64) (.c 0x5744#64)), .branch, 1, 1⟩
+theorem advance2 : (symRun {} (advanceCode .ht2) (tailPC .ht2 + 84) 1) = some advance2.res := by rfl
+abbrev next0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x4) (.c 0x200#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x3e24#64) (.c 0x4130#64)), .branch, 2, 2⟩
+theorem next0 : (symRun {} (tailCode .ht0) (tailPC .ht0 + 88) 2) = some next0.res := by rfl
+abbrev next1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x4) (.c 0x3e0#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x4938#64) (.c 0x4c5c#64)), .branch, 2, 2⟩
+theorem next1 : (symRun {} (tailCode .ht1) (tailPC .ht1 + 88) 2) = some next1.res := by rfl
+abbrev next2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x4) (.c 0x200#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x543c#64) (.c 0x574c#64)), .branch, 2, 2⟩
+theorem next2 : (symRun {} (tailCode .ht2) (tailPC .ht2 + 88) 2) = some next2.res := by rfl
 
 def testLeaf : Layer → Result | .ht0 => advance0.res | .ht1 => advance1.res | .ht2 => advance2.res
 def testGroup : Layer → Result | .ht0 => next0.res | .ht1 => next1.res | .ht2 => next2.res

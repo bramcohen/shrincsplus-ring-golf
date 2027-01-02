@@ -65,7 +65,13 @@ structure Request (s t : MachineState) (serial : Word) : Prop where
   exact : hashInput t = query (s.getMem 4096) serial (node s)
   kept : Kept s t
 
-shrincs_block packet := symRun {} (part 151 15) (pc 151) 15
+abbrev packet.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
+  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
+  let e2 : E := (.bin .or e0 e1)
+  let e3 : E := (.bin .add (.reg .x28) (.c 0xffffffffffffff00#64))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1, r28 := e3 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .sll (.reg .x13) (.c 63#64))), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, e3)], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x1bf4#64), .ecall, 14, 14⟩
+theorem packet : (symRun {} (part 151 15) (pc 151) 15) = some packet.res := by rfl
 
 theorem prepare (a : Cursor s i w (n+1)) :
     ∃ t, Steps image s 14 14 t ∧ Request s t (tag i w n) := by

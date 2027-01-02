@@ -11,9 +11,18 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 1100000
 
-shrincs_block choose := symRun {} (part 176 5) (pc 176) 5
-shrincs_block swap := symRun {} (part 181 6) (pc 181) 6
-shrincs_block back := symRun {} (part 187 4) (pc 187) 4
+abbrev choose.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x8))
+  let e1 : E := (.un (.ld .bu 4) e0)
+  ⟨⟨{ RegFile.init with r6 := e1, r16 := (.reg .x20), r17 := (.reg .x21), r18 := (.reg .x22) }, [], [.align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 4#64⟩ 1]⟩, (.ite .ne e1 (.c 0#64) (.c 0x1c4c#64) (.c 0x1c34#64)), .branch, 5, 5⟩
+theorem choose : (symRun {} (part 176 5) (pc 176) 5) = some choose.res := by rfl
+abbrev swap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x20), r14 := (.reg .x21), r15 := (.reg .x22), r16 := (.reg .x13), r17 := (.reg .x14), r18 := (.reg .x15) }, [], []⟩, (.c 0x1c4c#64), .fuel, 6, 6⟩
+theorem swap : (symRun {} (part 181 6) (pc 181) 6) = some swap.res := by rfl
+abbrev back.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x9) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r8 := (.bin .add (.reg .x8) (.c 0xfffffffffffffff8#64)), r9 := e0, r19 := (.bin .add (.reg .x19) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.ite .ge e0 (.c 0#64) (.c 0x1a64#64) (.c 0x1c5c#64)), .branch, 4, 4⟩
+theorem back : (symRun {} (part 187 4) (pc 187) 4) = some back.res := by rfl
 
 def orderCost (w : Word) := if direction w = 0 then 15 else 9
 def rightLabel (w : Word) (owner sib : Label) := if direction w = 0 then sib else owner

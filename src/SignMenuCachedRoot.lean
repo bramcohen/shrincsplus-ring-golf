@@ -23,8 +23,30 @@ def rootCode : List (BitVec 32) :=
 theorem root_at : CodeAt image 0x6f60 rootCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block header := symRun {} (rootCode.take 6) 0x6f60#64 6
-shrincs_block packet := symRun {} (rootCode.drop 8) 0x6f80#64 16
+abbrev header.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x9) (.c 48#64))
+  let e1 : E := (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .or e2 e0)
+  ⟨⟨{ RegFile.init with r6 := e0, r7 := e3 }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 8#64⟩, e3)], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8]⟩, (.c 0x6f78#64), .fuel, 6, 6⟩
+theorem header : (symRun {} (rootCode.take 6) 0x6f60#64 6) = some header.res := by rfl
+abbrev packet.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x6) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll e1 (.c 40#64))
+  let e3 : E := (.bin .add (.reg .x7) (.c 16#64))
+  let e4 : E := (.ld e3)
+  let e5 : E := (.bin .sll e4 (.c 41#64))
+  let e6 : E := (.bin .or e2 e5)
+  let e7 : E := (.bin .or e6 (.c 0x500#64))
+  let e8 : E := (.ld (.reg .x6))
+  let e9 : E := (.bin .add (.reg .x6) (.c 8#64))
+  let e10 : E := (.ld e9)
+  let e11 : E := (.ld (.reg .x7))
+  let e12 : E := (.bin .add (.reg .x7) (.c 8#64))
+  let e13 : E := (.ld e12)
+  ⟨⟨{ RegFile.init with r6 := e7, r13 := e8, r14 := e10, r15 := e2, r16 := e11, r17 := e13, r18 := e5 }, [(⟨(some (.reg .x10)), 40#64⟩, e13), (⟨(some (.reg .x10)), 32#64⟩, e11), (⟨(some (.reg .x10)), 24#64⟩, e10), (⟨(some (.reg .x10)), 16#64⟩, e8), (⟨(some (.reg .x10)), 0#64⟩, e7)], [.valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8, .valid ⟨(some (.reg .x7)), 16#64⟩ 8, .valid ⟨(some (.reg .x7)), 8#64⟩ 8, .valid ⟨(some (.reg .x7)), 0#64⟩ 8, .valid ⟨(some (.reg .x6)), 16#64⟩ 8, .valid ⟨(some (.reg .x6)), 8#64⟩ 8, .valid ⟨(some (.reg .x6)), 0#64⟩ 8]⟩, (.c 0x6fbc#64), .ecall, 15, 15⟩
+theorem packet : (symRun {} (rootCode.drop 8) 0x6f80#64 16) = some packet.res := by rfl
 
 variable {s t u : MachineState} {g : Args} {i : Nat}
 
@@ -224,8 +246,24 @@ def replyCode : List (BitVec 32) :=
 theorem reply_at : CodeAt image 0x6fc0 replyCode :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block reduce := symRun {} (replyCode.take 12) 0x6fc0#64 12
-shrincs_block restore := symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14
+abbrev reduce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x12))
+  let e1 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e2 : E := (.ld e1)
+  let e3 : E := (.bin .sll e2 (.c 8#64))
+  let e4 : E := (.bin .srl e3 (.c 8#64))
+  let e5 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e6 : E := (.ld e5)
+  let e7 : E := (.bin .remu e6 (.reg .x3))
+  let e8 : E := (.bin .sll e7 (.c 56#64))
+  let e9 : E := (.bin .or e4 e8)
+  ⟨⟨{ RegFile.init with r13 := e0, r14 := e9, r15 := e0, r16 := e9 }, [(⟨(some (.reg .x20)), 8#64⟩, e9), (⟨(some (.reg .x20)), 0#64⟩, e0)], [.valid ⟨(some (.reg .x20)), 8#64⟩ 8, .valid ⟨(some (.reg .x20)), 0#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x6ff0#64), .fuel, 12, 15⟩
+theorem reduce : (symRun {} (replyCode.take 12) 0x6fc0#64 12) = some reduce.res := by rfl
+abbrev restore.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x2) (.c 88#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r1 := e1, r3 := (.ld (.bin .add (.reg .x2) (.c 96#64))), r4 := (.ld (.bin .add (.reg .x2) (.c 104#64))), r6 := (.ld (.bin .add (.reg .x2) (.c 112#64))), r7 := (.ld (.bin .add (.reg .x2) (.c 120#64))), r8 := (.ld (.bin .add (.reg .x2) (.c 128#64))), r9 := (.ld (.bin .add (.reg .x2) (.c 136#64))), r28 := (.ld (.bin .add (.reg .x2) (.c 144#64))), r29 := (.ld (.bin .add (.reg .x2) (.c 152#64))), r30 := (.ld (.bin .add (.reg .x2) (.c 160#64))), r31 := (.ld (.bin .add (.reg .x2) (.c 168#64))) }, [(⟨(some (.reg .x10)), 8#64⟩, (.ld (.bin .add (.reg .x2) (.c 0xfffffffffffff810#64))))], [.ne ⟨(some (.reg .x2)), 168#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 168#64⟩ 8, .ne ⟨(some (.reg .x2)), 160#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 160#64⟩ 8, .ne ⟨(some (.reg .x2)), 152#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 152#64⟩ 8, .ne ⟨(some (.reg .x2)), 144#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 144#64⟩ 8, .ne ⟨(some (.reg .x2)), 136#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 136#64⟩ 8, .ne ⟨(some (.reg .x2)), 128#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 128#64⟩ 8, .ne ⟨(some (.reg .x2)), 120#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 120#64⟩ 8, .ne ⟨(some (.reg .x2)), 112#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 112#64⟩ 8, .ne ⟨(some (.reg .x2)), 104#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 104#64⟩ 8, .ne ⟨(some (.reg .x2)), 96#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 96#64⟩ 8, .ne ⟨(some (.reg .x2)), 88#64⟩ ⟨(some (.reg .x10)), 8#64⟩, .valid ⟨(some (.reg .x2)), 88#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8, .valid ⟨(some (.reg .x2)), 0xfffffffffffff810#64⟩ 8]⟩, (.bin .and e1 (.c 0xfffffffffffffffe#64)), .jump, 14, 14⟩
+theorem restore : (symRun {noAlias := true} (replyCode.drop 12) 0x6ff0#64 14) = some restore.res := by rfl
 
 def low (a : BitVec 256) := a.extractLsb' 0 64
 def high (a : BitVec 256) :=

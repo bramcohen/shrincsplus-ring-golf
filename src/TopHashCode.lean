@@ -20,11 +20,52 @@ theorem keygen : CodeAt (images2752.image .keygen) 0x1480 code :=
 theorem signer : CodeAt (images2752.image .sign) 0x5b40 code :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-shrincs_block tip := symRun {noAlias := true} (code.take 30) 4096 30
-shrincs_block pair := symRun {noAlias := true} ((code.drop 35).take 12) 4096 12
-shrincs_block tipTail := symRun {} ((code.drop 31).take 3) 4096 3
-shrincs_block pairTail := symRun {} ((code.drop 48).take 1) 4096 1
-shrincs_block reduce := symRun {} ((code.drop 49).take 10) 4096 10
+abbrev tip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x4) (.c 40#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.un (.ld .wu 0) e1)
+  let e3 : E := (.bin .add (.reg .x4) (.c 32#64))
+  let e4 : E := (.ld e3)
+  let e5 : E := (.ld (.reg .x4))
+  let e6 : E := (.un (.ld .wu 4) e5)
+  let e7 : E := (.un (.ld .wu 0) e5)
+  let e8 : E := (.bin .sub e6 e7)
+  let e9 : E := (.bin .srl e8 (.c 5#64))
+  let e10 : E := (.bin .sll e9 (.c 33#64))
+  let e11 : E := (.bin .or e4 e10)
+  let e12 : E := (.bin .add e2 (.c 16#64))
+  let e13 : E := (.ld e12)
+  let e14 : E := (.bin .sll e13 (.c 40#64))
+  let e15 : E := (.bin .or e11 e14)
+  let e16 : E := (.bin .add e2 (.c 40#64))
+  let e17 : E := (.ld e16)
+  let e18 : E := (.bin .sll e17 (.c 41#64))
+  let e19 : E := (.bin .or e15 e18)
+  let e20 : E := (.bin .add e2 (.c 64#64))
+  let e21 : E := (.ld e20)
+  let e22 : E := (.bin .sll e21 (.c 42#64))
+  let e23 : E := (.bin .or e19 e22)
+  ⟨⟨{ RegFile.init with r8 := e2, r9 := e23, r13 := e22, r17 := e9, r18 := e10 }, [(⟨(some (.reg .x10)), 0#64⟩, e23), (⟨(some (.reg .x10)), 56#64⟩, (.ld (.bin .add e2 (.c 56#64)))), (⟨(some (.reg .x10)), 48#64⟩, (.ld (.bin .add e2 (.c 48#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.ld (.bin .add e2 (.c 32#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.ld (.bin .add e2 (.c 24#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.bin .add e2 (.c 8#64)))), (⟨(some (.reg .x10)), 16#64⟩, (.ld e2))], [.valid ⟨(some (.reg .x10)), 0#64⟩ 8, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .ne ⟨(some e2), 64#64⟩ ⟨(some (.reg .x10)), 56#64⟩, .valid ⟨(some e2), 64#64⟩ 8, .valid ⟨(some (.reg .x10)), 56#64⟩ 8, .ne ⟨(some e2), 56#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 56#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some e2), 56#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e2), 56#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .ne ⟨(some e2), 56#64⟩ ⟨(some (.reg .x10)), 48#64⟩, .valid ⟨(some e2), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .ne ⟨(some e2), 48#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 48#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some e2), 48#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e2), 48#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .valid ⟨(some e2), 48#64⟩ 8, .ne ⟨(some e2), 40#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 40#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some e2), 40#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .ne ⟨(some e2), 40#64⟩ ⟨(some (.reg .x10)), 40#64⟩, .valid ⟨(some e2), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some e2), 32#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 32#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some e2), 32#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some e2), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .ne ⟨(some e2), 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 24#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some e2), 24#64⟩ 8, .ne ⟨(some e2), 16#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some e2), 16#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some e2), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨(some e2), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some e2), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some e2), 0#64⟩ 8, .valid ⟨(some (.reg .x4)), 0#64⟩ 4, .valid ⟨(some (.reg .x4)), 4#64⟩ 4, .valid ⟨(some (.reg .x4)), 32#64⟩ 8, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 40#64⟩ 4]⟩, (.c 0x1078#64), .fuel, 30, 30⟩
+theorem tip : (symRun {noAlias := true} (code.take 30) 4096 30) = some tip.res := by rfl
+abbrev pair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x18) (.c 8#64))
+  let e1 : E := (.ld e0)
+  ⟨⟨{ RegFile.init with r8 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, e1), (⟨(some (.reg .x10)), 32#64⟩, (.ld (.reg .x18))), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.bin .add (.reg .x17) (.c 8#64)))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.reg .x17))), (⟨(some (.reg .x10)), 0#64⟩, (.ld (.bin .add (.reg .x4) (.c 32#64))))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some (.reg .x18)), 8#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x18)), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x18)), 8#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some (.reg .x18)), 8#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some (.reg .x18)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .ne ⟨(some (.reg .x18)), 0#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x18)), 0#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x18)), 0#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some (.reg .x18)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨(some (.reg .x17)), 8#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x17)), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x17)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .ne ⟨(some (.reg .x17)), 0#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .valid ⟨(some (.reg .x17)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8, .valid ⟨(some (.reg .x4)), 32#64⟩ 8]⟩, (.c 0x1030#64), .fuel, 12, 12⟩
+theorem pair : (symRun {noAlias := true} ((code.drop 35).take 12) 4096 12) = some pair.res := by rfl
+abbrev tipTail.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r18 := (.c 0#64), r19 := (.c 56#64) }, [], []⟩, (.c 0x1048#64), .jump, 3, 3⟩
+theorem tipTail : (symRun {} ((code.drop 31).take 3) 4096 3) = some tipTail.res := by rfl
+abbrev pairTail.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r19 := (.c 56#64) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+theorem pairTail : (symRun {} ((code.drop 48).take 1) 4096 1) = some pairTail.res := by rfl
+abbrev reduce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sub (.c 64#64) (.reg .x19))
+  let e3 : E := (.bin .sll e1 e2)
+  let e4 : E := (.bin .srl e3 e2)
+  ⟨⟨{ RegFile.init with r13 := (.ld (.reg .x12)), r14 := e4, r15 := (.bin .or (.bin .sll (.bin .remu (.ld (.bin .add (.reg .x12) (.c 16#64))) (.reg .x27)) (.reg .x19)) e4), r16 := e2 }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1028#64), .fuel, 10, 13⟩
+theorem reduce : (symRun {} ((code.drop 49).take 10) 4096 10) = some reduce.res := by rfl
 
 /-- A source region of the tree, aligned and disjoint from the packet
 and reply at 0x2000..0x205f. -/

@@ -14,10 +14,33 @@ variable {s t : MachineState}
 
 variable {d j : Nat}
 
-shrincs_block power := symRun {} (part 63 6) (pc 63) 6
-shrincs_block clamp := symRun {} (part 69 1) (pc 69) 1
-shrincs_block config := symRun {} (part 70 14) (pc 70) 14
-shrincs_block top := symRun {} (part 84 7) (pc 84) 7
+abbrev power.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x10) (.c 0x118#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .add e1 (.reg .x9))
+  let e3 : E := (.bin .add e2 (.c 1#64))
+  let e4 : E := (.bin .sll (.c 1#64) e3)
+  ⟨⟨{ RegFile.init with r21 := e4, r22 := (.c 1#64) }, [], [.valid ⟨(some (.reg .x10)), 0x118#64⟩ 8]⟩, (.ite .ltu e4 (.reg .x23) (.c 0x6aa8#64) (.c 0x6aa4#64)), .branch, 6, 6⟩
+theorem power : (symRun {} (part 63 6) (pc 63) 6) = some power.res := by rfl
+abbrev clamp.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r21 := (.reg .x23) }, [], []⟩, (.c 0x6aa8#64), .fuel, 1, 1⟩
+theorem clamp : (symRun {} (part 69 1) (pc 69) 1) = some clamp.res := by rfl
+abbrev config.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x8))
+  let e1 : E := (.un (.ld .hu 2) e0)
+  let e2 : E := (.bin .sll (.reg .x9) (.c 26#64))
+  ⟨⟨{ RegFile.init with r6 := (.c 45#64), r22 := (.c 0#64), r24 := (.bin .sll (.un (.ld .bu 5) e0) (.c 8#64)), r25 := e1, r27 := (.bin .add e2 (.c 0x100#64)), r29 := (.bin .add (.bin .add (.bin .add (.bin .sll e1 (.c 14#64)) e2) (.c 0x100#64)) (.bin .sll (.un (.ld .bu 6) e0) (.c 8#64))), r31 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x8)), 6#64⟩ 1, .valid ⟨(some (.reg .x8)), 2#64⟩ 2, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 5#64⟩ 1]⟩, (.ite .ne (.reg .x9) (.c 45#64) (.c 0x6afc#64) (.c 0x6ae0#64)), .branch, 14, 14⟩
+theorem config : (symRun {} (part 70 14) (pc 70) 14) = some config.res := by rfl
+abbrev top.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x10) (.c 0x428#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.un (.ld .bu 6) e1)
+  let e3 : E := (.bin .add e2 (.c 13#64))
+  let e4 : E := (.bin .sll e3 (.c 8#64))
+  let e5 : E := (.ld (.reg .x8))
+  let e6 : E := (.un (.ld .hu 0) e5)
+  ⟨⟨{ RegFile.init with r6 := e4, r26 := e6, r31 := (.bin .add (.bin .add (.bin .sll e6 (.c 14#64)) (.reg .x27)) e4) }, [], [.align8 (.reg .x10), .valid ⟨(some (.reg .x10)), 0x42e#64⟩ 1, .align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 0#64⟩ 2]⟩, (.c 0x6afc#64), .fuel, 7, 7⟩
+theorem top : (symRun {} (part 84 7) (pc 84) 7) = some top.res := by rfl
 
 private def proposed (s : MachineState) : Word :=
   1#64 <<< ((s.getMem (s.getReg .x10 + 280#64) + s.getReg .x9 + 1#64).toNat % 64)
