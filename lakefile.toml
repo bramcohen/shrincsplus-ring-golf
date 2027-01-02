@@ -36714,6 +36714,8 @@ globs = [
   "Uniform2752CertificateWalk",
   "Uniform2752InteriorPairBridge2752",
   "Uniform2752NoncePaidProjection",
+  "Uniform2752NonceMatchedProjection",
+  "Uniform2752NonceTagProjection",
   "SignLogCapMomentSharedTail2752",
   "SignLogCapMomentSkipTables2752",
   "SignLogCapMomentReplayKeys2752",
