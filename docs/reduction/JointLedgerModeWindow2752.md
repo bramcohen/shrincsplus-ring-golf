@@ -168,6 +168,50 @@ the tail occurrence aggregation, that would supply the in-window
 `Fits` premise of `canonical_raw_window_iff`. Neither list partition nor
 `RawPaid` is yet a Lean theorem on this branch.
 
+### Core fold invariant and filter partition
+
+The next approach is a structural invariant of `Core.core`, independent of
+the numerical success proof. For a list of core rows `out`, let `Good out`
+mean that each `(a,z,t,row)` in `out` satisfies `a < C.k`, `z ≤ C.after`,
+and `t ≤ 1`.
+The outer `foldlM` starts at `[]`, which is good. Its current `a` belongs to
+`List.range C.k`. The inner `foldlM` starts with the previously good output.
+At each exit `z`, its membership in
+`List.range (min (a + forced + active) (C.after + 1))` gives
+`z ≤ C.after`. Failure returns `none`; success appends zero, one, or two
+rows, and the only possible appended rows are `(a,z,0,fields K ...)` and
+`(a,z,1,fields K ...)`. Both are good because `a < C.k` and
+`z ≤ C.after`. Thus success of
+the inner fold preserves `Good`, and success of the outer fold does too.
+The `Option.getD []` in `buildMatIn` preserves the result: a failed core
+has no rows, while a successful core has only good rows. Since
+`(buildMatIn ...).k = bookK b = (buildCoreIn ...).k`, every canonical core
+row has `a < M.k`, `z ≤ bookAfter b`, and `t ≤ 1`. This argument uses no site cap; the site
+cap proves success separately.
+
+For the fee sum, fix `n,h,m` and abbreviate `parts r = coreParts mk M r`.
+The list `coreEntries M n` is the second projection of the `parts` lists,
+filtered to entering coordinate `n`. The definition of `coreParts` either
+returns `[]` or one pair whose first coordinate is precisely the row's
+`a`. Hence filtering the flattened list on `p.1 == n` is equivalent to
+filtering the core rows on `a == n`, then flattening their `parts` and
+discarding that coordinate. The `localFee` fold is additive under list
+append by the existing `Dated.localAppend` argument, so it is the sum over the matching core rows
+of `localFee den n h m (parts r)`. Applying `coreFee` to each row is valid
+by the invariant above. Its gate discards all rows except those with
+`h = min z M.l` and `m.toNat = t`. The remaining quiet and loud terms are
+the terms of `rawCoreStep` after boundary scaling, as calculated above;
+one must sum them over all exits `z` with `min z M.l = h`. The invariant
+places every contributing core row in `Finset.range (bookAfter b + 1)`.
+The exact finite sum exchange and its Lean range proof are gaps. Together they would
+give the desired core equality at every in-window cell.
+
+Estimated Lean work for this bridge is one structural fold lemma in a
+small core-only module and two list-filter/additivity lemmas in the joint
+fee module; no finite table is needed. The proof has not been transcribed
+or kernel checked. The exact Lean statements and the tail aggregation
+remain gaps, and this section does not establish `RawPaid`.
+
 ## Tail-payment package split
 
 Approach: move the existing constant `mk` from `Uniform2752InteriorJointDated`,
