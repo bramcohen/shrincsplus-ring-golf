@@ -4,6 +4,7 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.
 open Finset Contacts Batch _root_.Short2755.Primary.RootGame.Alias29.Geometry
 open _root_.Alias29.Digest (Ticket)
 open scoped Classical
+private abbrev rb := ShrinkFieldTags2752.readB90 49
 noncomputable section
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 25000
@@ -170,73 +171,73 @@ set_option maxRecDepth 25000
 
 set_option maxHeartbeats 100000000
 def wholeRow : ℕ → ℕ
-  | 0 => (eval% ShrinkFieldTags2752.readB90 49 67 "$)%8pu8y`r+4+e[J$;}v8&7NhLc*>")
-  | 1 => (eval% ShrinkFieldTags2752.readB90 49 67 "$)%8pu8y`r+4+e[J$;}v7N=rr2&~W")
-  | 2 => (eval% ShrinkFieldTags2752.readB90 49 67 "$)%8pu8y`r+4+e[J$;}v7N>Yd%)v4")
-  | 3 => (eval% ShrinkFieldTags2752.readB90 49 67 "$)%8pu8y`r+4+e[J$;}v7N?p?:pRM")
-  | 4 => (eval% ShrinkFieldTags2752.readB90 49 67 "=g:4cM3J1<<w9oYq=p_d2rhR(%(UMvLSVS/8t8MnNe^XeDf9QQZ")
-  | 5 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]:;aj`=|+Z}d5Q7&{>R_o0pdl~a_k8EkF?_koTw{8UJ{")
-  | 6 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]:;aSrWcIdyrK(qD>O@juyJPQr%k:S_'V}__3=Zg]=#@")
-  | 7 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]:;`Ubmt^hS5{p^/#w`@OX4MxkX3heamUCiJ|~=AxH$l")
-  | 8 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}{zD9i~mvh#ss3<}p@b(XMz|Ox;A8~{n2Ic/(bdWoPeHalNK#:h*|V^)F")
-  | 9 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]:;K{}jD&x(0[gb*i~@OKFqN]xJrz;B|6=NeqyRz6}mE")
-  | 10 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]::g>`pr@$9nJ1bbnsqV$u+*CSDAUXzN}=$PBM_0Y1<o")
-  | 11 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}{zD9i~mFcwUm1c*9hpBUc;pcoV411?c=A;1R5o&3{{Jc0Zid>zvwc_Zj")
-  | 12 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]:*`WmJWx`:~OIn.SR*T;G_IrrJmVyWstKaST{fxaH<s")
-  | 13 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3]9X]4*9X9a<^ViOhh'6nfN>a&Gx[ieIT6'?h@knIQ$i'")
-  | 14 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}{zD9i~JX:ZGg>/kG)VH)oylcq=fs$F+j9H4%K<HgU5dcx2H>>cR}[~N*")
-  | 15 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@uo4gP05m5~Q9fI2}Q~2?TMLCV6ADS*EM)|^xVf:)zs}U=qWi`rA.4%yFNuv=Y<2ZBi")
-  | 16 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3[i1a29AT&;e^<x+gia:[?SCPDmLG*8}jb%@A2gU5E`]]")
-  | 17 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3Z?x#/^DfV*By/hzc/Cn^z+1GoLdjXwgkl'dkj~Q9?nIH")
-  | 18 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@uo4gP05_A$HN6Ea6i3G(*;9zV~+Yw{<]6vg8^jNSEWr%og*Q)='vWZ1+1z~]qRaeja")
-  | 19 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM3=;~{Y4[>vU4F@x0/L=*3XSSJkb3H]$2Bp.w;}E#d}Vl<")
-  | 20 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjM2;[D$m|*hxY+S}$#X9':ArQr6cQ$y.TK0T?l143/Apt;<")
-  | 21 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@uo4gP0)^(@'EwG|PPkz?R6SeTz'@ZcgQB;3_r>F}l;zYau(g7ax=?b1V+MxkPd<cD]")
-  | 22 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjLw<[d0+#wW$7XVdhl_Wu5(UhY^(^1`8RAy@W.D;cvFKDTy")
-  | 23 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjL37CBLBI7G+Q5~_bS6Z~+dIy>}xsnh1m5*9u}Sb>?^MT6H")
-  | 24 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUjI1{c;RJ6Y`u6Q=v)(&Kna'i{17^}%~W<`I:6Pu48{#C{x8")
-  | 25 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}{zAy6(?'Z)&IIFT>{0x=c(6~O~G#*N(;A6{)u39<`Y<Es}Hw)oku%;>/")
-  | 26 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aUiftiqgp|kmEukum==cn]|'Su.f2jzB#fYox>CsIK?2KCu~S")
-  | 27 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@uo4gJs4}kLHb^d7r#Mu5rYU4|CI{6S|*FEO|C~:(7?Oo&o:f9j:vJd{S?_Lgd@U2On")
-  | 28 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}{xd4DFuBz)5=eGog4*q6}@/&]WSpBt4v~j@:1pU}ik|/w7wd6S#R`A_H")
-  | 29 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6aU;:OLBSoL+Bfnzc)wr'=s>jBM6=|^pb]X7d*^7rT(]]ILa>V")
-  | 30 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@uo4cde+E?.4?XY*5VAua62s@]fKpwZZ{<tK$SX=iUa*F=|uc6q?A'3vn1pgn=Dus=H")
-  | 31 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}zi^K'3YQiUVZgxD8m6}1|c`m7%%rH>Dip&K~1MmI/Q$PzB~9M>xz2OBO")
-  | 32 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}w7_7XYNX:$}%DauZ_ky:w5oMor|&rU0<yVJy?ME0f=G_BSiDq4YhZXOJ")
-  | 33 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF6`'p=(O/Z>Dt4@~%4MW4EZJLu)YDG@]_./7:Jp(*ATUQI)8T?I")
-  | 34 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@}.xEY:iqR4{AlR)>.H}cU)k>Z[;UuRIS<bH@c|a_rFH4SDC$LoJN5:>Kg")
-  | 35 => (eval% ShrinkFieldTags2752.readB90 49 67 "wx}x5r(wXc%nxS4Q$je3.lG|`N'<}6OE#QXIifd;mpPuz%pC|'`2P$?mCDX%8S792{M9bcO~&`'N<_u2n")
-  | 36 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UF5Z%QRFV@{mC<KZQwcFBun(^Db_q`'D)z:D|}[}]v6JyJ;XdStA")
-  | 37 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc@FCG`?Y*0_C*)f4?xKaXC2_2nEaU>Hpl+)r9R.upQPVPC%B$]s{^GaQ5)2")
-  | 38 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpc>Tg8b2E$Af&{@Vok5TMizc2O`qlVda9]wan`G1*tNq*~]Vrmmw8w0pXpVM")
-  | 39 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+UEK)9]GSI+$n7jrRG|xoF7'j=zy)KS?lMA9+/:b1a08B%8&/^rpT")
-  | 40 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$Jpbsl+blKr`:NUz3s:|ZNS>ABfIh.6dIaS3[`Tk?FC.@xO~SMjEN%@}unZn[]")
-  | 41 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv@_JoMNp)GJh7qUy~nSaTKBpS6$Q:G=TSIinOJ.ti`/{Tq$6.o~mqS2.XnMw)|'V)7Y$")
-  | 42 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+Tn}A#.Fw_uqRU8}8%Og^]c'FiHam:v@z0<$96gAOyNZ$DY@b3vfF")
-  | 43 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$JpF4GpFQe#qEY*l]#TgzN~p0?bc7FO}m^Jz@p'mMpnQC|L&W5x|}>B@i1zT>b")
-  | 44 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{lv1.8j2'{JHv%)[yq'}+rwSWKLh|gu]Vs9zp~^iZNU]aWmt9dB{Ea>*nv_aYy1)|C*TnC")
-  | 45 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1+1wvh@a>^.<Td?P8to`_]Ot:I$X#MH0uQ6+[[L^(fm+l?e?2qOA_'")
-  | 46 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$JF$J[K2NYIh|GPUGA2vrCy`ZMlW2p0nJn>ymp?x+Pw}Y+|ol6p.I&L=SQTr?Dn/D")
-  | 47 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M1%5olEs=+#k0^|c:|+VT=PjeY+j%;ZE<UoQ;]*?JXuYd/)aCo3~LK}")
-  | 48 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M0n1.Vi|1dIT5<4o^5BOKd}zXpeX}l2_z8[oJSNcmGrSP&8jJ^0.s4M")
-  | 49 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&M/{(?}eS97F;_ivpMGw;|'Xz{@Afx@K<g<6M+>V}]xwlsI4}zSe~1DM")
-  | 50 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@{daqSuKfGzHS@skYZaV>Eg[h;[1H$<IOTs;:]QZQ<]ZE`VSwq8xS=^Hb'4{YvAqv));g[7")
-  | 51 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&Lxwei{7(BG8<QLpz61NF+AXM05C;|'Utlyq>:3niWBtS1%.'V~fRR#D")
-  | 52 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&LAo:D%)MbX@ZiR9M20[>dWKw*#/g`Rso7sw[^wn&]G9&CIz`oqG*>NF")
-  | 53 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky@utT:*$pYwU~[_;:p::F~z=k^vIs.9z70Ip#&M8<+<;~2C_8<DcrX$kCzS`EV^F3UQD`UX@")
-  | 54 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl&@7J7W@Nc9B;>]MSbb.n)'^+SD#Fxc@(3|ngNYtncn~r3.edS>a+O>4:")
-  | 55 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tl%tRdu+6_kNyHdIL/6qob0vj}XX=MK[2^lM^T9XDLWS%}ha+N'i:2sp%>")
-  | 56 => (eval% ShrinkFieldTags2752.readB90 49 67 ")Ky<j]'xg@)t[WIQ::pd.&}>Pdaw;<<jajrVqVFyrp^A2}j%4nkNpJ@P6{Y&RwtH?bfTf|sjSP")
-  | 57 => (eval% ShrinkFieldTags2752.readB90 49 67 "R$I(|@;*UEWJ9~/>_[ZZ5N&540Hg$tgcTSNvVD]~RK{rqY&N;NZ'+(zuK>?L9Zg3;f")
-  | 58 => (eval% ShrinkFieldTags2752.readB90 49 67 "&Tk^rtYg>E<iIJjURg}8R9@T9WFR}/[Bs`~PGDxo0]YNV3d(87?B]eW5(Sl")
-  | 59 => (eval% ShrinkFieldTags2752.readB90 49 67 ")KvHTNh~iG%9;/0'I7LGhwV:qpDR?4`%NoTs6qYibfUGDQlDPN2_%[Yh|k&Y@piX>RZ43wr+o/")
-  | 60 => (eval% ShrinkFieldTags2752.readB90 49 67 "R#SsSj#.wnsI<?|P_KHsIy.CUCOUu.;GPjX+`Pu{@)73YGK{e8D/+wB$LzPZT?|WM)")
-  | 61 => (eval% ShrinkFieldTags2752.readB90 49 67 "&TRi@&0s:&r7O;{.((#t%_x6ET|.ISSU(U9{3cSafWl/^g)?z/]8OaDh0?B")
-  | 62 => (eval% ShrinkFieldTags2752.readB90 49 67 ")J#Q%@MUaHSdZ/BxpSkL}^*Icra.+$K$'VU;Nx$P<Mix_?ONubQIV9'$7&)u}}geff[H&6v)>_")
-  | 63 => (eval% ShrinkFieldTags2752.readB90 49 67 "QM.Y.`w+czu<Vl{c3.n7i5e%(IQ6gs*TaU9S&Y4.PT#f^h:eNg?r]jqiRj@hmNlka~")
-  | 64 => (eval% ShrinkFieldTags2752.readB90 49 67 ")0k_266kj:D+&z7N'CUkYo>|hY_cuy8X8<6gZ3nDv%T(iAef^NJW5R1n@dlosrE|^gjZYi[6qQ")
-  | 65 => (eval% ShrinkFieldTags2752.readB90 49 67 "%s.uMPaCjs.G9g*#4/ZFY:?[^l22QSbh2:X&L(R)o]hUhe.Vk|[|SO/Y8h1")
-  | 66 => (eval% ShrinkFieldTags2752.readB90 49 67 "/tD$y[0.O)pEgTyV*g'_NBVtY;Q<3EEI}_jY9ZTL2tAH<+QOt(4b$J?9&J2PpFNxy^")
+  | 0 => eval% rb 67 "$)%8pu8y`r+4+e[J$;}v8&7NhLc*>"
+  | 1 => eval% rb 67 "$)%8pu8y`r+4+e[J$;}v7N=rr2&~W"
+  | 2 => eval% rb 67 "$)%8pu8y`r+4+e[J$;}v7N>Yd%)v4"
+  | 3 => eval% rb 67 "$)%8pu8y`r+4+e[J$;}v7N?p?:pRM"
+  | 4 => eval% rb 67 "=g:4cM3J1<<w9oYq=p_d2rhR(%(UMvLSVS/8t8MnNe^XeDf9QQZ"
+  | 5 => eval% rb 67 "&Tl&M1+UF6aUjM3]:;aj`=|+Z}d5Q7&{>R_o0pdl~a_k8EkF?_koTw{8UJ{"
+  | 6 => eval% rb 67 "&Tl&M1+UF6aUjM3]:;aSrWcIdyrK(qD>O@juyJPQr%k:S_'V}__3=Zg]=#@"
+  | 7 => eval% rb 67 "&Tl&M1+UF6aUjM3]:;`Ubmt^hS5{p^/#w`@OX4MxkX3heamUCiJ|~=AxH$l"
+  | 8 => eval% rb 67 "R$JF$Jpc@}{zD9i~mvh#ss3<}p@b(XMz|Ox;A8~{n2Ic/(bdWoPeHalNK#:h*|V^)F"
+  | 9 => eval% rb 67 "&Tl&M1+UF6aUjM3]:;K{}jD&x(0[gb*i~@OKFqN]xJrz;B|6=NeqyRz6}mE"
+  | 10 => eval% rb 67 "&Tl&M1+UF6aUjM3]::g>`pr@$9nJ1bbnsqV$u+*CSDAUXzN}=$PBM_0Y1<o"
+  | 11 => eval% rb 67 "R$JF$Jpc@}{zD9i~mFcwUm1c*9hpBUc;pcoV411?c=A;1R5o&3{{Jc0Zid>zvwc_Zj"
+  | 12 => eval% rb 67 "&Tl&M1+UF6aUjM3]:*`WmJWx`:~OIn.SR*T;G_IrrJmVyWstKaST{fxaH<s"
+  | 13 => eval% rb 67 "&Tl&M1+UF6aUjM3]9X]4*9X9a<^ViOhh'6nfN>a&Gx[ieIT6'?h@knIQ$i'"
+  | 14 => eval% rb 67 "R$JF$Jpc@}{zD9i~JX:ZGg>/kG)VH)oylcq=fs$F+j9H4%K<HgU5dcx2H>>cR}[~N*"
+  | 15 => eval% rb 67 ")Ky@{lv@uo4gP05m5~Q9fI2}Q~2?TMLCV6ADS*EM)|^xVf:)zs}U=qWi`rA.4%yFNuv=Y<2ZBi"
+  | 16 => eval% rb 67 "&Tl&M1+UF6aUjM3[i1a29AT&;e^<x+gia:[?SCPDmLG*8}jb%@A2gU5E`]]"
+  | 17 => eval% rb 67 "&Tl&M1+UF6aUjM3Z?x#/^DfV*By/hzc/Cn^z+1GoLdjXwgkl'dkj~Q9?nIH"
+  | 18 => eval% rb 67 ")Ky@{lv@uo4gP05_A$HN6Ea6i3G(*;9zV~+Yw{<]6vg8^jNSEWr%og*Q)='vWZ1+1z~]qRaeja"
+  | 19 => eval% rb 67 "&Tl&M1+UF6aUjM3=;~{Y4[>vU4F@x0/L=*3XSSJkb3H]$2Bp.w;}E#d}Vl<"
+  | 20 => eval% rb 67 "&Tl&M1+UF6aUjM2;[D$m|*hxY+S}$#X9':ArQr6cQ$y.TK0T?l143/Apt;<"
+  | 21 => eval% rb 67 ")Ky@{lv@uo4gP0)^(@'EwG|PPkz?R6SeTz'@ZcgQB;3_r>F}l;zYau(g7ax=?b1V+MxkPd<cD]"
+  | 22 => eval% rb 67 "&Tl&M1+UF6aUjLw<[d0+#wW$7XVdhl_Wu5(UhY^(^1`8RAy@W.D;cvFKDTy"
+  | 23 => eval% rb 67 "&Tl&M1+UF6aUjL37CBLBI7G+Q5~_bS6Z~+dIy>}xsnh1m5*9u}Sb>?^MT6H"
+  | 24 => eval% rb 67 "&Tl&M1+UF6aUjI1{c;RJ6Y`u6Q=v)(&Kna'i{17^}%~W<`I:6Pu48{#C{x8"
+  | 25 => eval% rb 67 "R$JF$Jpc@}{zAy6(?'Z)&IIFT>{0x=c(6~O~G#*N(;A6{)u39<`Y<Es}Hw)oku%;>/"
+  | 26 => eval% rb 67 "&Tl&M1+UF6aUiftiqgp|kmEukum==cn]|'Su.f2jzB#fYox>CsIK?2KCu~S"
+  | 27 => eval% rb 67 ")Ky@{lv@uo4gJs4}kLHb^d7r#Mu5rYU4|CI{6S|*FEO|C~:(7?Oo&o:f9j:vJd{S?_Lgd@U2On"
+  | 28 => eval% rb 67 "R$JF$Jpc@}{xd4DFuBz)5=eGog4*q6}@/&]WSpBt4v~j@:1pU}ik|/w7wd6S#R`A_H"
+  | 29 => eval% rb 67 "&Tl&M1+UF6aU;:OLBSoL+Bfnzc)wr'=s>jBM6=|^pb]X7d*^7rT(]]ILa>V"
+  | 30 => eval% rb 67 ")Ky@{lv@uo4cde+E?.4?XY*5VAua62s@]fKpwZZ{<tK$SX=iUa*F=|uc6q?A'3vn1pgn=Dus=H"
+  | 31 => eval% rb 67 "R$JF$Jpc@}zi^K'3YQiUVZgxD8m6}1|c`m7%%rH>Dip&K~1MmI/Q$PzB~9M>xz2OBO"
+  | 32 => eval% rb 67 "R$JF$Jpc@}w7_7XYNX:$}%DauZ_ky:w5oMor|&rU0<yVJy?ME0f=G_BSiDq4YhZXOJ"
+  | 33 => eval% rb 67 "&Tl&M1+UF6`'p=(O/Z>Dt4@~%4MW4EZJLu)YDG@]_./7:Jp(*ATUQI)8T?I"
+  | 34 => eval% rb 67 "R$JF$Jpc@}.xEY:iqR4{AlR)>.H}cU)k>Z[;UuRIS<bH@c|a_rFH4SDC$LoJN5:>Kg"
+  | 35 => eval% rb 67 "wx}x5r(wXc%nxS4Q$je3.lG|`N'<}6OE#QXIifd;mpPuz%pC|'`2P$?mCDX%8S792{M9bcO~&`'N<_u2n"
+  | 36 => eval% rb 67 "&Tl&M1+UF5Z%QRFV@{mC<KZQwcFBun(^Db_q`'D)z:D|}[}]v6JyJ;XdStA"
+  | 37 => eval% rb 67 "R$JF$Jpc@FCG`?Y*0_C*)f4?xKaXC2_2nEaU>Hpl+)r9R.upQPVPC%B$]s{^GaQ5)2"
+  | 38 => eval% rb 67 "R$JF$Jpc>Tg8b2E$Af&{@Vok5TMizc2O`qlVda9]wan`G1*tNq*~]Vrmmw8w0pXpVM"
+  | 39 => eval% rb 67 "&Tl&M1+UEK)9]GSI+$n7jrRG|xoF7'j=zy)KS?lMA9+/:b1a08B%8&/^rpT"
+  | 40 => eval% rb 67 "R$JF$Jpbsl+blKr`:NUz3s:|ZNS>ABfIh.6dIaS3[`Tk?FC.@xO~SMjEN%@}unZn[]"
+  | 41 => eval% rb 67 ")Ky@{lv@_JoMNp)GJh7qUy~nSaTKBpS6$Q:G=TSIinOJ.ti`/{Tq$6.o~mqS2.XnMw)|'V)7Y$"
+  | 42 => eval% rb 67 "&Tl&M1+Tn}A#.Fw_uqRU8}8%Og^]c'FiHam:v@z0<$96gAOyNZ$DY@b3vfF"
+  | 43 => eval% rb 67 "R$JF$JpF4GpFQe#qEY*l]#TgzN~p0?bc7FO}m^Jz@p'mMpnQC|L&W5x|}>B@i1zT>b"
+  | 44 => eval% rb 67 ")Ky@{lv1.8j2'{JHv%)[yq'}+rwSWKLh|gu]Vs9zp~^iZNU]aWmt9dB{Ea>*nv_aYy1)|C*TnC"
+  | 45 => eval% rb 67 "&Tl&M1+1wvh@a>^.<Td?P8to`_]Ot:I$X#MH0uQ6+[[L^(fm+l?e?2qOA_'"
+  | 46 => eval% rb 67 "R$JF$J[K2NYIh|GPUGA2vrCy`ZMlW2p0nJn>ymp?x+Pw}Y+|ol6p.I&L=SQTr?Dn/D"
+  | 47 => eval% rb 67 "&Tl&M1%5olEs=+#k0^|c:|+VT=PjeY+j%;ZE<UoQ;]*?JXuYd/)aCo3~LK}"
+  | 48 => eval% rb 67 "&Tl&M0n1.Vi|1dIT5<4o^5BOKd}zXpeX}l2_z8[oJSNcmGrSP&8jJ^0.s4M"
+  | 49 => eval% rb 67 "&Tl&M/{(?}eS97F;_ivpMGw;|'Xz{@Afx@K<g<6M+>V}]xwlsI4}zSe~1DM"
+  | 50 => eval% rb 67 ")Ky@{daqSuKfGzHS@skYZaV>Eg[h;[1H$<IOTs;:]QZQ<]ZE`VSwq8xS=^Hb'4{YvAqv));g[7"
+  | 51 => eval% rb 67 "&Tl&Lxwei{7(BG8<QLpz61NF+AXM05C;|'Utlyq>:3niWBtS1%.'V~fRR#D"
+  | 52 => eval% rb 67 "&Tl&LAo:D%)MbX@ZiR9M20[>dWKw*#/g`Rso7sw[^wn&]G9&CIz`oqG*>NF"
+  | 53 => eval% rb 67 ")Ky@utT:*$pYwU~[_;:p::F~z=k^vIs.9z70Ip#&M8<+<;~2C_8<DcrX$kCzS`EV^F3UQD`UX@"
+  | 54 => eval% rb 67 "&Tl&@7J7W@Nc9B;>]MSbb.n)'^+SD#Fxc@(3|ngNYtncn~r3.edS>a+O>4:"
+  | 55 => eval% rb 67 "&Tl%tRdu+6_kNyHdIL/6qob0vj}XX=MK[2^lM^T9XDLWS%}ha+N'i:2sp%>"
+  | 56 => eval% rb 67 ")Ky<j]'xg@)t[WIQ::pd.&}>Pdaw;<<jajrVqVFyrp^A2}j%4nkNpJ@P6{Y&RwtH?bfTf|sjSP"
+  | 57 => eval% rb 67 "R$I(|@;*UEWJ9~/>_[ZZ5N&540Hg$tgcTSNvVD]~RK{rqY&N;NZ'+(zuK>?L9Zg3;f"
+  | 58 => eval% rb 67 "&Tk^rtYg>E<iIJjURg}8R9@T9WFR}/[Bs`~PGDxo0]YNV3d(87?B]eW5(Sl"
+  | 59 => eval% rb 67 ")KvHTNh~iG%9;/0'I7LGhwV:qpDR?4`%NoTs6qYibfUGDQlDPN2_%[Yh|k&Y@piX>RZ43wr+o/"
+  | 60 => eval% rb 67 "R#SsSj#.wnsI<?|P_KHsIy.CUCOUu.;GPjX+`Pu{@)73YGK{e8D/+wB$LzPZT?|WM)"
+  | 61 => eval% rb 67 "&TRi@&0s:&r7O;{.((#t%_x6ET|.ISSU(U9{3cSafWl/^g)?z/]8OaDh0?B"
+  | 62 => eval% rb 67 ")J#Q%@MUaHSdZ/BxpSkL}^*Icra.+$K$'VU;Nx$P<Mix_?ONubQIV9'$7&)u}}geff[H&6v)>_"
+  | 63 => eval% rb 67 "QM.Y.`w+czu<Vl{c3.n7i5e%(IQ6gs*TaU9S&Y4.PT#f^h:eNg?r]jqiRj@hmNlka~"
+  | 64 => eval% rb 67 ")0k_266kj:D+&z7N'CUkYo>|hY_cuy8X8<6gZ3nDv%T(iAef^NJW5R1n@dlosrE|^gjZYi[6qQ"
+  | 65 => eval% rb 67 "%s.uMPaCjs.G9g*#4/ZFY:?[^l22QSbh2:X&L(R)o]hUhe.Vk|[|SO/Y8h1"
+  | 66 => eval% rb 67 "/tD$y[0.O)pEgTyV*g'_NBVtY;Q<3EEI}_jY9ZTL2tAH<+QOt(4b$J?9&J2PpFNxy^"
   | _ => 0
 
 def wholeFee (b p : ℕ) : ℕ :=
