@@ -88,122 +88,6 @@ theorem own_not_writes_w {i j c c' : Nat} (hi : i < 824) (hj : j < 824) (ne : i 
   · exact na (Or.inl e)
   · exact na (Or.inr (Or.inr ⟨a1, by omega⟩))
 
-theorem partner_step_w (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24)
-    {P t k : Nat}
-    (hP : 1 ≤ P) (hP2 : P < 412) (h : HaveB s P t k) {X Y tX tY : List Ent}
-    {lX lY : Nat → Ent → Nat × Nat} {cX cY : Nat}
-    (nX : Node s (2 * P) (X ++ tX) lX cX) (nY : Node s (2 * P + 1) (Y ++ tY) lY cY)
-    (fX : compOf s (2 * P) = (lists (2 * P)).toNat + 32 * X.length)
-    (fY : compOf s (2 * P + 1) = (lists (2 * P + 1)).toNat + 32 * Y.length)
-    (dX : X.length ≤ HT3.Frames.capacity (2 * P)) (dY : Y.length ≤ HT3.Frames.capacity (2 * P + 1))
-    (ht : t < 2^20) (hk : k ≤ partners t)
-    (hk' : k ≤ (if t % 2 = 0 then Y.length else X.length)) :
-    ∃ u n, Steps im s n n u ∧ n ≤ 20 + 4 * (partners t - k) ∧ u.getReg .x4 = addr P ∧
-      RegsPreserved TopSeek.scratch s u ∧
-      (∀ p, p ≠ frameAt P 24 → u.getMem p = s.getMem p) ∧
-      (((newP P X Y t).filter (fun p => decide (k ≤ partnerIdx t p)) = [] ∧ u.pc = base ∧
-          stepOf u P = t + 1 ∧ curOf u P = 0) ∨
-        ∃ p q', (newP P X Y t).filter (fun p => decide (k ≤ partnerIdx t p)) = p :: q' ∧
-          p.1 < X.length ∧ p.2 < Y.length ∧ partnerIdx t p < partners t ∧
-          partnerIdx t p < (if t % 2 = 0 then Y.length else X.length) ∧
-          u.pc = loc base 99 ∧ stepOf u P = stepOf s P ∧
-          curOf u P = (slotAt (partnerFrame P t) (partnerIdx t p + 1)).toNat ∧
-          u.getReg .x17 = slotAt (2 * P) p.1 ∧ u.getReg .x18 = slotAt (2 * P + 1) p.2 ∧
-          q' = (newP P X Y t).filter
-            (fun p' => decide (partnerIdx t p + 1 ≤ partnerIdx t p'))) := by
-  have bX : X.length ≤ cX := by have := nX.bound; simp only [List.length_append] at this; omega
-  have bY : Y.length ≤ cY := by have := nY.bound; simp only [List.length_append] at this; omega
-  have hP2' : (2 * P) / 2 = P := by omega
-  have hP1' : (2 * P + 1) / 2 = P := by omega
-  rcases Nat.mod_two_eq_zero_or_one t with e | e
-  · have eD : 2 * P + t % 2 = 2 * P := by omega
-    have eO : partnerFrame P t = 2 * P + 1 := by rw [partnerFrame, if_pos e]
-    have c1 : ¬ (t % 2 = 1) := by omega
-    have pt : partners t = t / 2 := by unfold partners; omega
-    rw [if_pos e] at hk'
-    obtain ⟨u, n, run, hn, u4, regs, mem, res⟩ := scan_run_b (nD := X.length) (nO := Y.length)
-      c pc hP hP2 h (by rw [eD]; exact nX.start) (by rw [eO]; exact nY.start)
-      (by rw [eD]; exact fX) (by rw [eO]; exact fY) (by rw [eD]; omega) (by rw [eO]; omega)
-      ht hk hk'
-    simp only [eD, eO, c1, if_false] at res
-    have kB : k ≤ bound t k X.length Y.length := by unfold bound; split <;> omega
-    have bP : bound t k X.length Y.length ≤ partners t ∨ bound t k X.length Y.length = k := by
-      unfold bound; split <;> omega
-    have live (m : Nat) (a : k ≤ m) (b : m < bound t k X.length Y.length) :
-        t / 2 < X.length ∧ m < Y.length ∧ m < partners t := by
-      unfold bound at b; split at b <;> omega
-    have lab (m : Nat) (a : k ≤ m) (b : m < bound t k X.length Y.length) :
-        half s (slotAt (2 * P + 1) m + 24) 0 = half s (slotAt (2 * P) (t / 2) + 24) 0 ↔
-          agree P (X.getD (t / 2) default).v (Y.getD m default).v = true := by
-      obtain ⟨hX, hmY, -⟩ := live m a b
-      rw [(nY.slots m (by simp only [List.length_append]; omega)).label,
-        (nX.slots (t / 2) (by simp only [List.length_append]; omega)).label,
-        List.getElem_append_left hmY, List.getElem_append_left hX, hP2', hP1', agree,
-        List.getD_eq_getElem _ _ hmY, List.getD_eq_getElem _ _ hX, beq_iff_eq]
-      exact eq_comm
-    have q0 := queue_even_b (j := P) (c := k) (X := X) (Y := Y) e
-    refine ⟨u, n, run, by clear res; omega, u4, regs, mem, ?_⟩
-    rcases res with ⟨upc, no, st, cu⟩ | ⟨i, h1, h2, hit, no, upc, st, cu, u17, u18⟩
-    · refine Or.inl ⟨?_, upc, st, cu⟩
-      rw [q0, scanList_skip (i := bound t k X.length Y.length) kB (fun m a b =>
-        Bool.eq_false_iff.mpr (fun hgm => no m a b ((lab m a b).2 hgm))), scanList_ge le_rfl,
-        List.map_nil]
-    · obtain ⟨hX, hiY, hiP⟩ := live i h1 h2
-      have gi := (lab i h1 h2).1 hit
-      have sk := scanList_skip (B := bound t k X.length Y.length) h1 (fun m a b =>
-        Bool.eq_false_iff.mpr (fun hgm => no m a b ((lab m a (by omega)).2 hgm)))
-      rw [scanList_step h2, if_pos gi] at sk
-      have bEq : bound t (i + 1) X.length Y.length = bound t k X.length Y.length := by
-        unfold bound; rw [if_pos hX, if_pos hX]
-      refine Or.inr ⟨(t / 2, i), _, by rw [q0, sk, List.map_cons], hX, hiY,
-        by simp [partnerIdx, e]; omega, by simp [partnerIdx, e]; omega, upc, st, ?_, u17, u18, ?_⟩
-      · rw [cu, eO]; simp [partnerIdx, e]
-      · have : partnerIdx t (t / 2, i) = i := by simp [partnerIdx, e]
-        rw [this, queue_even_b e, bEq]
-  · have eD : 2 * P + t % 2 = 2 * P + 1 := by omega
-    have eO : partnerFrame P t = 2 * P := by rw [partnerFrame, if_neg (by omega)]
-    have c0 : ¬ (t % 2 = 0) := by omega
-    have pt : partners t = t / 2 + 1 := by unfold partners; omega
-    rw [if_neg c0] at hk'
-    obtain ⟨u, n, run, hn, u4, regs, mem, res⟩ := scan_run_b (nD := Y.length) (nO := X.length)
-      c pc hP hP2 h (by rw [eD]; exact nY.start) (by rw [eO]; exact nX.start)
-      (by rw [eD]; exact fY) (by rw [eO]; exact fX) (by rw [eD]; omega) (by rw [eO]; omega)
-      ht hk hk'
-    simp only [eO, e, if_true] at res
-    have kB : k ≤ bound t k Y.length X.length := by unfold bound; split <;> omega
-    have bP : bound t k Y.length X.length ≤ partners t ∨ bound t k Y.length X.length = k := by
-      unfold bound; split <;> omega
-    have live (m : Nat) (a : k ≤ m) (b : m < bound t k Y.length X.length) :
-        t / 2 < Y.length ∧ m < X.length ∧ m < partners t := by
-      unfold bound at b; split at b <;> omega
-    have lab (m : Nat) (a : k ≤ m) (b : m < bound t k Y.length X.length) :
-        half s (slotAt (2 * P) m + 24) 0 = half s (slotAt (2 * P + 1) (t / 2) + 24) 0 ↔
-          agree P (X.getD m default).v (Y.getD (t / 2) default).v = true := by
-      obtain ⟨hY, hmX, -⟩ := live m a b
-      rw [(nX.slots m (by simp only [List.length_append]; omega)).label,
-        (nY.slots (t / 2) (by simp only [List.length_append]; omega)).label,
-        List.getElem_append_left hmX, List.getElem_append_left hY, hP2', hP1', agree,
-        List.getD_eq_getElem _ _ hmX, List.getD_eq_getElem _ _ hY, beq_iff_eq]
-    have q0 := queue_odd_b (j := P) (c := k) (X := X) (Y := Y) e
-    refine ⟨u, n, run, by clear res; omega, u4, regs, mem, ?_⟩
-    rcases res with ⟨upc, no, st, cu⟩ | ⟨i, h1, h2, hit, no, upc, st, cu, u17, u18⟩
-    · refine Or.inl ⟨?_, upc, st, cu⟩
-      rw [q0, scanList_skip (i := bound t k Y.length X.length) kB (fun m a b =>
-        Bool.eq_false_iff.mpr (fun hgm => no m a b ((lab m a b).2 hgm))), scanList_ge le_rfl,
-        List.map_nil]
-    · obtain ⟨hY, hiX, hiP⟩ := live i h1 h2
-      have gi := (lab i h1 h2).1 hit
-      have sk := scanList_skip (B := bound t k Y.length X.length) h1 (fun m a b =>
-        Bool.eq_false_iff.mpr (fun hgm => no m a b ((lab m a (by omega)).2 hgm)))
-      rw [scanList_step h2, if_pos gi] at sk
-      have bEq : bound t (i + 1) Y.length X.length = bound t k Y.length X.length := by
-        unfold bound; rw [if_pos hY, if_pos hY]
-      refine Or.inr ⟨(i, t / 2), _, by rw [q0, sk, List.map_cons], hiX, hY,
-        by simp [partnerIdx, e]; omega, by simp [partnerIdx, e]; omega, upc, st, ?_, u17, u18, ?_⟩
-      · rw [cu, eO]; simp [partnerIdx, e]
-      · have : partnerIdx t (i, t / 2) = i := by simp [partnerIdx, e]
-        rw [this, queue_odd_b e, bEq]
-
 structure HeldW (T : Leaves) (P : Nat) (K : Ch) (m : MachineState) (es : List Ent) : Prop where
   env : Env m T P
   node : Node m P es (joinLR P) (capAt P)
@@ -495,7 +379,6 @@ theorem claim0w_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch
 
 #print axioms own_area_w
 #print axioms own_not_writes_w
-#print axioms partner_step_w
 #print axioms HeldW.keep24
 #print axioms HeldW.ins
 #print axioms full_exit_w

@@ -63,11 +63,8 @@ theorem askB_blocks (j : Nat) (le re : List Ent) (p : Nat × Nat) :
 
 /-! ### The first pass -/
 
-/-- A child step in blocks: counted blocks, kept caps. -/
 def CountedB (S : Shape) (n : St → OracleComp HashSpec (Bool × St)) : Prop :=
-  ∀ st, St.Capped S st →
-    compBlocks h (n st) + st.size = (evalWithAnswerFn h (n st)).2.size ∧
-    St.Capped S (evalWithAnswerFn h (n st)).2
+  CountedBy h (fun _ => compBlocks h) S n
 
 theorem fillP_blocks (j : Nat) (sl sr : Shape) (nl nr : St → OracleComp HashSpec (Bool × St))
     (cl : CountedB h sl nl) (cr : CountedB h sr nr) :
@@ -76,94 +73,13 @@ theorem fillP_blocks (j : Nat) (sl sr : Shape) (nl nr : St → OracleComp HashSp
         (evalWithAnswerFn h (fillP j nl nr f x)).2.l.size +
           (evalWithAnswerFn h (fillP j nl nr f x)).2.r.size ∧
       St.Capped sl (evalWithAnswerFn h (fillP j nl nr f x)).2.l ∧
-      St.Capped sr (evalWithAnswerFn h (fillP j nl nr f x)).2.r
-  | 0, x, hl, hr => ⟨by simp [fillP], hl, hr⟩
-  | f + 1, x, hl, hr => by
-    unfold fillP
-    split
-    · exact ⟨by simp, hl, hr⟩
-    · split
-      · rw [compBlocks_bind, evalWithAnswerFn_bind]
-        obtain ⟨c1, k1⟩ := cl x.l hl
-        generalize evalWithAnswerFn h (nl x.l) = y at c1 k1
-        split
-        · obtain ⟨c2, k2, k3⟩ := fillP_blocks j sl sr nl nr cl cr f
-            ⟨y.2, x.r, x.s + 1, newP j y.2.es x.r.es x.s⟩ k1 hr
-          refine ⟨?_, k2, k3⟩
-          simp only at c2
-          omega
-        · refine ⟨?_, k1, hr⟩
-          simp only [compBlocks_pure, evalWithAnswerFn_pure]
-          omega
-      · rw [compBlocks_bind, evalWithAnswerFn_bind]
-        obtain ⟨c1, k1⟩ := cr x.r hr
-        generalize evalWithAnswerFn h (nr x.r) = y at c1 k1
-        split
-        · obtain ⟨c2, k2, k3⟩ := fillP_blocks j sl sr nl nr cl cr f
-            ⟨x.l, y.2, x.s + 1, newP j x.l.es y.2.es x.s⟩ hl k1
-          refine ⟨?_, k2, k3⟩
-          simp only at c2
-          omega
-        · refine ⟨?_, hl, k1⟩
-          simp only [compBlocks_pure, evalWithAnswerFn_pure]
-          omega
+      St.Capped sr (evalWithAnswerFn h (fillP j nl nr f x)).2.r :=
+  fillP_countedBy h (fun _ => compBlocks h) (fun p k => compBlocks_bind h p k)
+    (fun a => compBlocks_pure h a) j sl sr nl nr cl cr
 
-theorem nextP_blocks : ∀ S : Shape, CountedB h S (nextP T S)
-  | .tip j => by
-    intro st hs
-    cases st with
-    | join es l r s q => exact absurd hs (by simp [St.Capped])
-    | tip es =>
-      unfold nextP
-      split
-      · rename_i hlen
-        rw [compBlocks_bind, tipP_blocks, evalWithAnswerFn_bind]
-        simp only [compBlocks_pure, evalWithAnswerFn_pure]
-        refine ⟨?_, ?_⟩
-        · show 1 + 0 + es.length = (es ++ [_]).length
-          rw [List.length_append, List.length_singleton]; omega
-        · show (es ++ [_]).length ≤ 5
-          rw [List.length_append, List.length_singleton]; omega
-      · exact ⟨by simp, hs⟩
-  | .join j tl tr => by
-    have cl := nextP_blocks tl
-    have cr := nextP_blocks tr
-    intro st hs
-    cases st with
-    | tip es => exact absurd hs (by simp [St.Capped])
-    | join es l r s q =>
-      obtain ⟨hc, hl, hr⟩ := hs
-      unfold nextP
-      split
-      · rename_i hlen
-        rw [compBlocks_bind, evalWithAnswerFn_bind]
-        obtain ⟨c1, k1, k2⟩ := fillP_blocks h j tl tr (nextP T tl) (nextP T tr) cl cr
-          (tl.cap + tr.cap) ⟨l, r, s, q⟩ hl hr
-        generalize evalWithAnswerFn h (fillP j (nextP T tl) (nextP T tr) (tl.cap + tr.cap)
-          ⟨l, r, s, q⟩) = x at c1 k1 k2
-        obtain ⟨bb, y⟩ := x
-        cases bb with
-        | false =>
-          refine ⟨?_, hc, k1, k2⟩
-          simp only [compBlocks_pure, evalWithAnswerFn_pure, St.size] at c1 ⊢
-          omega
-        | true =>
-          cases hq : y.q with
-          | nil =>
-            simp only
-            refine ⟨?_, hc, k1, k2⟩
-            simp only [compBlocks_pure, evalWithAnswerFn_pure, St.size] at c1 ⊢
-            omega
-          | cons p q' =>
-            simp only
-            rw [compBlocks_bind, askP_blocks, evalWithAnswerFn_bind]
-            simp only [compBlocks_pure, evalWithAnswerFn_pure]
-            refine ⟨?_, ?_, k1, k2⟩
-            · simp only [St.size, List.length_append, List.length_singleton] at c1 ⊢
-              omega
-            · show (es ++ [_]).length ≤ capAt j
-              rw [List.length_append, List.length_singleton]; omega
-      · exact ⟨by simp, ⟨hc, hl, hr⟩⟩
+theorem nextP_blocks : ∀ S : Shape, CountedB h S (nextP T S) :=
+  nextP_countedBy h T (fun _ => compBlocks h) (fun p k => compBlocks_bind h p k)
+    (fun a => compBlocks_pure h a) (tipP_blocks h T) (askP_blocks h)
 
 /-! ### The recovery step at one node -/
 
@@ -477,106 +393,22 @@ theorem root_nodes :
       have := Nat.div_le_self k (2 ^ t)
       exact ⟨by omega, nodes_lt 9 3 k (by omega) hk⟩
 
-theorem sum_on (a b c : Nat) (_hab : a ≤ b) (hc : ∀ k, a ≤ k → k < b → bnd k = c) :
-    ∑ k ∈ Finset.Ico a b, bnd k = (b - a) * c := by
-  rw [Finset.sum_congr rfl fun k hk => hc k (Finset.mem_Ico.mp hk).1 (Finset.mem_Ico.mp hk).2,
-    Finset.sum_const, Nat.card_Ico, smul_eq_mul]
-
 theorem sum_cut (a b c : Nat) (hab : a ≤ b) (hbc : b ≤ c) :
     ∑ k ∈ Finset.Ico a c, bnd k = ∑ k ∈ Finset.Ico a b, bnd k + ∑ k ∈ Finset.Ico b c, bnd k :=
   (Finset.sum_Ico_consecutive _ hab hbc).symm
 
-theorem bnd_eq (k : Nat) : bnd k = if 412 ≤ k then 5 else 2 * (Uniform2752.Top.row k).target := by
-  unfold bnd capAt Uniform2752.Top.cap
-  by_cases e : 412 ≤ k
-  · rw [if_pos e, if_pos e]
-  · rw [if_neg e, if_neg e, if_pos (by omega)]
+private def subBnd : Nat → Nat
+  | 0 => 0
+  | n + 1 => subBnd n + bnd (n + 2)
 
-theorem bnd_run1 : ∑ k ∈ Finset.Ico 2 4, bnd k = (4 - 2) * 14366 :=
-  sum_on 2 4 14366 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_pos (by omega)]
-    rfl
+private theorem subBnd_eq (n : Nat) : subBnd n = ∑ k ∈ Finset.Ico 2 (n + 2), bnd k := by
+  induction n with
+  | zero => simp [subBnd]
+  | succ n ih => rw [subBnd, ih, Finset.sum_Ico_succ_top (by omega : 2 ≤ n + 2)]
 
-theorem bnd_run2 : ∑ k ∈ Finset.Ico 4 8, bnd k = (8 - 4) * 2984 :=
-  sum_on 4 8 2984 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run3 : ∑ k ∈ Finset.Ico 8 16, bnd k = (16 - 8) * 1086 :=
-  sum_on 8 16 1086 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run4 : ∑ k ∈ Finset.Ico 16 32, bnd k = (32 - 16) * 526 :=
-  sum_on 16 32 526 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run5 : ∑ k ∈ Finset.Ico 32 64, bnd k = (64 - 32) * 360 :=
-  sum_on 32 64 360 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run6 : ∑ k ∈ Finset.Ico 64 103, bnd k = (103 - 64) * 288 :=
-  sum_on 64 103 288 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run7 : ∑ k ∈ Finset.Ico 103 128, bnd k = (128 - 103) * 288 :=
-  sum_on 103 128 288 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run8 : ∑ k ∈ Finset.Ico 128 206, bnd k = (206 - 128) * 280 :=
-  sum_on 128 206 280 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run9 : ∑ k ∈ Finset.Ico 206 256, bnd k = (256 - 206) * 28 :=
-  sum_on 206 256 28 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_pos (by omega)]
-    rfl
-
-theorem bnd_run10 : ∑ k ∈ Finset.Ico 256 412, bnd k = (412 - 256) * 26 :=
-  sum_on 256 412 26 (by omega) fun k h1 h2 => by
-    rw [bnd_eq, if_neg (by omega)]
-    unfold Uniform2752.Top.row
-    rw [if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega), if_neg (by omega)]
-    rfl
-
-theorem bnd_run11 : ∑ k ∈ Finset.Ico 412 824, bnd k = (824 - 412) * 5 :=
-  sum_on 412 824 5 (by omega) fun k h1 _ => by rw [bnd_eq, if_pos h1]
-
+set_option maxRecDepth 8000 in
 theorem bnd_total : ∑ k ∈ Finset.Ico 2 824, bnd k = 117080 := by
-  rw [sum_cut 2 4 824 (by omega) (by omega),
-    sum_cut 4 8 824 (by omega) (by omega),
-    sum_cut 8 16 824 (by omega) (by omega),
-    sum_cut 16 32 824 (by omega) (by omega),
-    sum_cut 32 64 824 (by omega) (by omega),
-    sum_cut 64 103 824 (by omega) (by omega),
-    sum_cut 103 128 824 (by omega) (by omega),
-    sum_cut 128 206 824 (by omega) (by omega),
-    sum_cut 206 256 824 (by omega) (by omega),
-    sum_cut 256 412 824 (by omega) (by omega),
-    bnd_run1, bnd_run2, bnd_run3, bnd_run4, bnd_run5, bnd_run6, bnd_run7, bnd_run8, bnd_run9, bnd_run10, bnd_run11]
+  rw [← subBnd_eq 822]; decide +kernel
 
 theorem root_tips : ∀ j ∈ rootShapes.1.tips ++ rootShapes.2.tips, 412 ≤ j :=
   fun j hj => (shape_tips j hj).1

@@ -1,21 +1,5 @@
 import Top2752ScanTip
 
-/-!
-# A matched pair as one simulation of `askP`
-
-Status: proves the first-pass join step from `matched` at any represented nonroot join with room,
-for any answer of the hash; not shown: how the scan reaches `matched` (the partner part).
-
-Statement (`pair_step`). Let frame `j` (`2 ≤ j < 412`) hold a represented list `es`
-(`Node s j es (joinLR j) (capAt j)`, length `n < capAt j`), with its own and its parent's static
-words, tree word 0, the HASH ports, x4 = frame `j`, x6 = frame 1, x7 = 0 and pc at `matched`.
-Let x17, x18 point to slot `li` of list `2j` and slot `ri` of list `2j + 1`, holding the words of
-`l.at' li` and `r.at' ri` (both below `131·2^120`). Then the machine simulates
-`askP j l r (li, ri)` in at most `43 + (7n + 8)` steps. For every answer, the run ends at
-`resume` (`loc b 159`) with `Inserted s t j (capAt j) (joinLR j) es e`, where
-`e = ⟨merkleNodeOf a, li, ri⟩`, at cost `⟨43 + k, 190 + k, 1, 1⟩` with `k ≤ 7n + 8`.
--/
-
 namespace Alias29.U2752.Top.Mem
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -27,7 +11,7 @@ open Alias29.U2752.HT3.Frames (addr lists)
 set_option autoImplicit false
 
 private theorem lists_facts' : ∀ i, i < 824 → 0xc0000 ≤ (lists i).toNat ∧
-    (lists i).toNat % 8 = 0 ∧ (lists i).toNat + 32 * HT3.Frames.capacity i ≤ 2^24 := by
+    (lists i).toNat % 8 = 0 ∧ (lists i).toNat + 64 * HT3.Frames.capacity i ≤ 2^24 := by
   decide +kernel
 
 theorem nodeHiBit_small {x : FieldTree.Node} (h : InMerkle x) : nodeHiBit x = 0 := by
@@ -44,13 +28,14 @@ theorem hiMask_small {x y : FieldTree.Node} (hx : InMerkle x) (hy : InMerkle y) 
 
 variable {im : Image} {b : Word} {s : MachineState} {j : Nat} {es : List Ent}
 
-theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
+theorem pair_idx (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
     (pc : s.pc = TopCombine.loc b 240)
-    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (mode : s.getReg .x7 = 0)
-    (ports : TopHash.Ports s) (node : Node s j es (joinLR j) (capAt j))
-    (len : es.length < capAt j) (st : Static s j) (sp : Static s (j / 2))
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) {md : Word} (mode : s.getReg .x7 = md)
+    (ports : TopHash.Ports s) {cc : Nat} (hc : (lists j).toNat + 32 * cc ≤ 2^24)
+    (node : Node s j es (joinLR j) cc) (len : es.length < cc) (st : Static s j)
+    (sp : Static s (j / 2))
     (tree : s.getMem 0x2008 = 0) (l r : St) {li ri : Nat}
-    (hli : li < HT3.Frames.capacity (2 * j)) (hri : ri < HT3.Frames.capacity (2 * j + 1))
+    (hli : li < 2 * HT3.Frames.capacity (2 * j)) (hri : ri < 2 * HT3.Frames.capacity (2 * j + 1))
     (p17 : s.getReg .x17 = slotAt (2 * j) li) (p18 : s.getReg .x18 = slotAt (2 * j + 1) ri)
     (hx : InMerkle (l.at' li)) (hy : InMerkle (r.at' ri))
     (lx0 : s.getMem (slotAt (2 * j) li) = nodeLo0 (l.at' li))
@@ -58,15 +43,14 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
     (ry0 : s.getMem (slotAt (2 * j + 1) ri) = nodeLo0 (r.at' ri))
     (ry1 : s.getMem (slotAt (2 * j + 1) ri + 8) = nodeLo1 (r.at' ri)) :
     SimRun im s (askP j l r (li, ri)) (43 + (7 * es.length + 8))
-      (fun t e cost => t.pc = TopCombine.loc b 159 ∧
-        Inserted s t j (capAt j) (joinLR j) es e ∧
+      (fun t e cost => t.pc = HT3.Matched.destination b md ∧
+        Inserted s t j cc (joinLR j) es e ∧ t.getReg .x8 = slotAt j es.length ∧
+        e.li = li ∧ e.ri = ri ∧
         ∃ k ≤ 7 * es.length + 8, cost = ⟨43 + k, 190 + k, 1, 1⟩) := by
   set n := es.length with hn
   obtain ⟨L1, L2, L3⟩ := lists_facts' j (by omega)
   obtain ⟨A1, -, A3⟩ := lists_facts' (2 * j) (by omega)
   obtain ⟨B1, -, B3⟩ := lists_facts' (2 * j + 1) (by omega)
-  have capj : HT3.Frames.capacity j = capAt j := capacity_eq hj
-  rw [capj] at L3
   have j2 : 1 ≤ j / 2 ∧ j / 2 < 412 := ⟨by omega, by omega⟩
   have slotN (d : Nat) (hd : d < 32) (i : Nat) (hi : i ≤ n) :
       (slotAt j i + BitVec.ofNat 64 d).toNat = (lists j).toNat + 32 * i + d :=
@@ -78,7 +62,6 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
     simpa using slot_nat (j := 2 * j) (i := li) (d := 0) (by omega) (by decide)
   have rgt : (slotAt (2 * j + 1) ri).toNat = (lists (2 * j + 1)).toNat + 32 * ri := by
     simpa using slot_nat (j := 2 * j + 1) (i := ri) (d := 0) (by omega) (by decide)
-  -- fields of frame j
   have startE : TopHash.start s = slotAt j 0 := by
     rw [TopHash.start, p4, ← frameAt_zero, zext_half, ← startOf, node.start, slotAt,
       Nat.mul_zero, Nat.add_zero]
@@ -105,8 +88,12 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
       have := congrArg BitVec.toNat e
       rw [HT3.Frames.addr_nat (by omega), HT3.Frames.addr_nat (by omega)] at this
       omega
-    · rw [p17]; exact span _ _ (by omega) (by omega) (by rw [lft]; have := lists_facts' (2 * j) (by omega); omega)
-    · rw [p18]; exact span _ _ (by omega) (by omega) (by rw [rgt]; have := lists_facts' (2 * j + 1) (by omega); omega)
+    · rw [p17]
+      exact span _ _ (by omega) (by omega)
+        (by rw [lft]; have := lists_facts' (2 * j) (by omega); omega)
+    · rw [p18]
+      exact span _ _ (by omega) (by omega)
+        (by rw [rgt]; have := lists_facts' (2 * j + 1) (by omega); omega)
   have table : HT3.Matched.Table s n (modulus (j / 2)) := by
     refine ⟨⟨by rw [p4]; exact span_addr (by omega), by rw [parentE]; exact span_addr (by omega),
       by rw [slotE]; exact span _ _ (by omega) (by omega) (by omega), ?_, ?_⟩, ?_, ?_, ?_,
@@ -127,13 +114,13 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
   rw [model]
   refine (SimRun.map _ run).conseq le_rfl ?_
   rintro t e cost ⟨a, ⟨ins, k, hk, rfl⟩, rfl⟩ _
-  refine ⟨by rw [ins.pc, mode]; rfl, ?_, k, hk, rfl⟩
+  refine ⟨by rw [ins.pc, mode], ?_, ins.record.trans slotE, rfl, rfl, k, hk, rfl⟩
   obtain ⟨u, fresh, exit⟩ := ins.scan
   obtain ⟨pp, parsed, pslot, entry⟩ := fresh.saved
   have x4u : u.getReg .x4 = addr j := fresh.frame.trans p4
   have x16u : u.getReg .x16 = slotAt j 0 := fresh.cursor.trans startE
   have x8u : u.getReg .x8 = slotAt j n := fresh.record.trans slotE
-  obtain ⟨w, out, x26w, (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)⟩ := exit.scan
+  obtain ⟨w, out, x26w, memw⟩ := exit.scan
   have memp (q : Word) (h : 0x2060 ≤ q.toNat) : pp.getMem q = s.getMem q :=
     parsed.mem q (.inr h)
   have oldU : ∀ i (h : i < es.length), Slot u (slotAt j i) (modulus (j / 2)) es[i]
@@ -168,11 +155,12 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
     omega
   have toT (i : Nat) (hi : i ≤ n) {md : Nat} {e : Ent} {l r tw : Nat}
       (h : Slot w (slotAt j i) md e l r tw) : Slot t (slotAt j i) md e l r tw :=
-    slot_congr (fun d hd => (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ (ne4 i hi (8 * d) (by omega))) h
+    slot_congr (fun d hd => memw _ (ne4 i hi (8 * d) (by omega))) h
   have addrBig : 0x2060 ≤ (addr j).toNat := by rw [HT3.Frames.addr_nat (by omega)]; omega
   have start4 : extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 := by
     have e := exit.start
-    rw [x4u, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; have := addr_lt (j := j) (by omega); omega)),
+    rw [x4u, entry.mem _ (.inl (by
+        rw [pslot, slotE, slot0]; have := addr_lt (j := j) (by omega); omega)),
       memp _ addrBig] at e
     exact e
   have startT : startOf t j = (lists j).toNat := by
@@ -200,7 +188,7 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
         congrArg BitVec.toNat e
       rw [slotN 24 (by decide) i hi] at h2
       simp at h2; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
+    rw [memw _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
       parsed.tree]
   · intro q hq
     simp only [Writes, not_or, not_and, not_lt] at hq
@@ -221,8 +209,50 @@ theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
       by_cases h : 0x2000 ≤ q.toNat
       · right; exact hbuf h
       · left; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf]
+    rw [memw _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf]
 
-#print axioms pair_step
+theorem pair_any (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
+    (pc : s.pc = TopCombine.loc b 240)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) {md : Word} (mode : s.getReg .x7 = md)
+    (ports : TopHash.Ports s) (node : Node s j es (joinLR j) (capAt j))
+    (len : es.length < capAt j) (st : Static s j) (sp : Static s (j / 2))
+    (tree : s.getMem 0x2008 = 0) (l r : St) {li ri : Nat}
+    (hli : li < HT3.Frames.capacity (2 * j)) (hri : ri < HT3.Frames.capacity (2 * j + 1))
+    (p17 : s.getReg .x17 = slotAt (2 * j) li) (p18 : s.getReg .x18 = slotAt (2 * j + 1) ri)
+    (hx : InMerkle (l.at' li)) (hy : InMerkle (r.at' ri))
+    (lx0 : s.getMem (slotAt (2 * j) li) = nodeLo0 (l.at' li))
+    (lx1 : s.getMem (slotAt (2 * j) li + 8) = nodeLo1 (l.at' li))
+    (ry0 : s.getMem (slotAt (2 * j + 1) ri) = nodeLo0 (r.at' ri))
+    (ry1 : s.getMem (slotAt (2 * j + 1) ri + 8) = nodeLo1 (r.at' ri)) :
+    SimRun im s (askP j l r (li, ri)) (43 + (7 * es.length + 8))
+      (fun t e cost => t.pc = HT3.Matched.destination b md ∧
+        Inserted s t j (capAt j) (joinLR j) es e ∧
+        ∃ k ≤ 7 * es.length + 8, cost = ⟨43 + k, 190 + k, 1, 1⟩) := by
+  have hc : (lists j).toNat + 32 * capAt j ≤ 2^24 := by
+    have := (lists_facts' j (by omega)).2.2; rw [capacity_eq hj] at this; omega
+  exact (pair_idx c hj hj2 pc p4 p6 (md := md) mode ports (cc := capAt j) hc node len st sp tree l r
+    (li := li) (ri := ri) (by omega) (by omega) p17 p18 hx hy lx0 lx1 ry0 ry1).conseq le_rfl
+    fun _ _ _ ⟨h1, h2, _, _, _, h3⟩ _ => ⟨h1, h2, h3⟩
+
+theorem pair_step (c : HT3.Matched.Blocks im b) (hj : 2 ≤ j) (hj2 : j < 412)
+    (pc : s.pc = TopCombine.loc b 240)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (mode : s.getReg .x7 = 0)
+    (ports : TopHash.Ports s) (node : Node s j es (joinLR j) (capAt j))
+    (len : es.length < capAt j) (st : Static s j) (sp : Static s (j / 2))
+    (tree : s.getMem 0x2008 = 0) (l r : St) {li ri : Nat}
+    (hli : li < HT3.Frames.capacity (2 * j)) (hri : ri < HT3.Frames.capacity (2 * j + 1))
+    (p17 : s.getReg .x17 = slotAt (2 * j) li) (p18 : s.getReg .x18 = slotAt (2 * j + 1) ri)
+    (hx : InMerkle (l.at' li)) (hy : InMerkle (r.at' ri))
+    (lx0 : s.getMem (slotAt (2 * j) li) = nodeLo0 (l.at' li))
+    (lx1 : s.getMem (slotAt (2 * j) li + 8) = nodeLo1 (l.at' li))
+    (ry0 : s.getMem (slotAt (2 * j + 1) ri) = nodeLo0 (r.at' ri))
+    (ry1 : s.getMem (slotAt (2 * j + 1) ri + 8) = nodeLo1 (r.at' ri)) :
+    SimRun im s (askP j l r (li, ri)) (43 + (7 * es.length + 8))
+      (fun t e cost => t.pc = TopCombine.loc b 159 ∧
+        Inserted s t j (capAt j) (joinLR j) es e ∧
+        ∃ k ≤ 7 * es.length + 8, cost = ⟨43 + k, 190 + k, 1, 1⟩) :=
+  (pair_any c hj hj2 pc p4 p6 (md := 0) mode ports node len st sp tree l r
+    (li := li) (ri := ri) hli hri p17 p18 hx hy lx0 lx1 ry0 ry1).conseq le_rfl
+    fun _ _ _ ⟨hpc, ins, hk⟩ _ => ⟨by simpa [HT3.Matched.destination] using hpc, ins, hk⟩
 
 end Alias29.U2752.Top.Mem

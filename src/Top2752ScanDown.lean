@@ -40,16 +40,6 @@ set_option autoImplicit false
 
 variable {im : Image} {b : Word}
 
-private theorem bind_flat {s : MachineState} {α β : Type}
-    {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
-    {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
-    {Q : MachineState → β → ExecCost → Prop}
-    (h₁ : SimRun im s ideal₁ m₁ P₁)
-    (h₂ : ∀ t a c₁, P₁ t a c₁ → c₁.steps ≤ m₁ →
-      SimRun im t (ideal₂ a) m₂ (fun u b c₂ => Q u b (c₁.add c₂))) :
-    SimRun im s (ideal₁ >>= ideal₂) (m₁ + m₂) Q :=
-  (h₁.bind h₂).conseq le_rfl (by rintro u b c ⟨_, _, _, _, _, _, hq, _, rfl⟩ _; exact hq)
-
 structure DownAt (b : Word) (T : Leaves) (A H : Heap) (j : Nat) (m : MachineState) : Prop where
   pc : m.pc = TopCombine.loc b 141
   frame : m.getReg .x4 = addr j
@@ -267,7 +257,7 @@ theorem down_run (c : HT3.Matched.Blocks im b) :
   | 0, h0, _, _, _, _ => absurd h0 (by decide)
   | 1, _, _, m, H, h => by
     rw [downSteps_one, show joinSteps2 2 = joinSteps2 2 + 0 from rfl]
-    refine bind_flat (down_root c h) fun t H' c₁ hp _ => ?_
+    refine sim_bind_flat (down_root c h) fun t H' c₁ hp _ => ?_
     refine (SimRun.of_steps_val H' (Steps.refl t)).conseq le_rfl ?_
     rintro _ _ _ ⟨rfl, rfl, rfl⟩ -
     refine ⟨hp.1, by simpa only [ExecCost.add, Nat.add_zero] using hp.2.1, ?_⟩
@@ -284,7 +274,7 @@ theorem down_run (c : HT3.Matched.Blocks im b) :
       split
       · exact down_tip c (by omega) (by omega) h
       · exact down_join c (by omega) (by omega) h
-    refine bind_flat step fun t H' c₁ hp _ => (ih t H' hp.1).conseq le_rfl ?_
+    refine sim_bind_flat step fun t H' c₁ hp _ => (ih t H' hp.1).conseq le_rfl ?_
     rintro u H'' c₂ ⟨root, fair, blk⟩ -
     refine ⟨root, Fair.add hp.2.1 fair, ?_⟩
     have := hp.2.2

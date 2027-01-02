@@ -40,16 +40,6 @@ set_option autoImplicit false
 
 variable {im : Image} {b : Word}
 
-private theorem bind_flat {s : MachineState} {α β : Type}
-    {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
-    {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
-    {Q : MachineState → β → ExecCost → Prop}
-    (h₁ : SimRun im s ideal₁ m₁ P₁)
-    (h₂ : ∀ t a c₁, P₁ t a c₁ → c₁.steps ≤ m₁ →
-      SimRun im t (ideal₂ a) m₂ (fun u b c₂ => Q u b (c₁.add c₂))) :
-    SimRun im s (ideal₁ >>= ideal₂) (m₁ + m₂) Q :=
-  (h₁.bind h₂).conseq le_rfl (by rintro u b c ⟨_, _, _, _, _, _, hq, _, rfl⟩ _; exact hq)
-
 /-- The slot labels of a finished frame. -/
 def lrOf (i : Nat) : Nat → Ent → Nat × Nat := if 412 ≤ i then tipLR else joinLR i
 
@@ -225,10 +215,70 @@ private theorem half_keep {u s : MachineState} {p : Word} (e : u.getMem p = s.ge
     (k : Nat) : half u p k = half s p k := by
   rw [half, e, ← half]
 
-theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {s : MachineState}
+def joinSteps2 (P : Nat) : Nat :=
+  completeSteps P + (11 + (8 * (HT3.Frames.capacity (2 * P) *
+    (HT3.Frames.capacity (2 * P + 1) + 1)) + hitB P * HT3.Frames.capacity P) +
+    (8 * HT3.Frames.capacity P + 10))
+
+structure JoinStep2 (b : Word) (T : Leaves) (P : Nat) (F : List Ent) (u t : MachineState)
+    (r : List Ent × List Nat) (cost : ExecCost) : Prop where
+  pc : t.pc = if P = 2 then TopBatch.combine (TopCombine.loc b 300)
+    else TopBatch.seek (TopCombine.loc b 300)
+  frame : t.getReg .x4 = addr (P - 1)
+  mode : t.getReg .x7 = if P = 2 then 2 else 1
+  env : Env t T (P - 1)
+  kid : Kid t P r.1 (joinLR P) (2 * HT3.Frames.capacity P) (loneB r.1 r.2)
+  comp : compOf t P = (lists P).toNat + 32 * F.length
+  bound : F.length ≤ min (HT3.Frames.capacity P) r.1.length
+  regs : RegsPreserved entryRegs u t
+  mem : ∀ p, Away P p → t.getMem p = u.getMem p
+  fair : Fair cost
+  blocks : cost.blocks ≤ HT3.Frames.capacity P
+
+theorem join_step2 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {u : MachineState}
+    {F le re : List Ent} {lx ly : Nat → Ent → Nat × Nat} {cx cy : Nat} {Lu Ru : List Nat}
+    (pc : u.pc = TopCombine.loc b 300) (h : JoinAt1 T P F le re lx ly cx cy Lu Ru u) :
+    SimRun im u (useB P le re F ((pairsB P le re Lu Ru).take (capAt P)) F [])
+      (11 + (8 * turns Lu Ru 0 0 + hitB P * HT3.Frames.capacity P) +
+        (8 * HT3.Frames.capacity P + 10))
+      (fun t r cost => JoinStep2 b T P F u t r cost) := by
+  have P8 : P < 824 := by omega
+  obtain ⟨L1, L2, L3, L4, L5, L6, L7, L8, L9, L10⟩ := lay_facts hP2
+  refine (use_entry2 c hP hP2 pc h).then_steps_var fun v r c1 ⟨eo, hb⟩ _ => ?_
+  obtain ⟨t, k, run, budget, done⟩ := use_finish c hP hP2 eo.pc eo.comb
+  have c40 : t.getMem (frameAt P 40) = v.getMem (frameAt P 40) :=
+    done.mem _ (by rw [frame_nat P8 (by decide)]; omega)
+      (by rw [frame_nat P8 (by decide)]; omega)
+  have comp : compOf t P = (lists P).toNat + 32 * F.length := by
+    rw [compOf, half, c40, ← half, ← frame_read v P8 (show 40 < 64 by decide) rfl 1 (by decide)
+      (x := 0x92000 + 64 * P + 44) (by omega)]
+    exact eo.comb.head.comp
+  have dj : ∀ r ∈ portRegs, r ∉ ([.x4, .x7, .x8, .x9, .x13, .x14, .x15] : List Reg) := by
+    decide
+  have env : Env t T (P - 1) :=
+    eo.comb.env.keep le_rfl (fun r hr => done.regs r (dj r hr))
+      (fun p lo hi => done.mem p (by omega) (by omega))
+      (fun i _ hi h3 off ho => done.mem _
+        (by have := frame_nat h3 (show off < 64 by simp at ho; omega); simp at ho; omega)
+        (by have := frame_nat h3 (show off < 64 by simp at ho; omega); simp at ho; omega))
+      ((done.mem _ (by simp; omega) (by simp; omega)).trans eo.comb.env.tree)
+  refine ⟨k, k, t, budget, run, done.pc, done.frame, done.mode, env, done.kid, comp,
+    Nat.le_min.mpr ⟨eo.comb.fcap, eo.comb.pre.length_le⟩,
+    eo.regs.trans done.regs (fun _ e => e) (by decide), fun p hp => ?_,
+    Fair.add eo.fair (fair_steps run), ?_⟩
+  swap
+  · have := eo.comb.size
+    simp only [ExecCost.add]
+    omega
+  have w := hp
+  obtain ⟨-, w1, w2⟩ := w
+  exact (done.mem p (by omega) w2).trans (eo.mem p hp)
+
+theorem join_batch2 (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {s : MachineState}
     (h : JoinPre b T P H s) :
-    SimRun im s (batchNode T P H) (joinSteps P)
-      (fun u H' cost => JoinBatchOut b T P s u H' cost ∧ Completed H P H') := by
+    SimRun im s (batchNode T P H) (joinSteps2 P)
+      (fun u H' cost => (JoinBatchOut b T P s u H' cost ∧
+        cost.blocks ≤ 2 * HT3.Frames.capacity P) ∧ Completed H P H') := by
   have P8 : P < 824 := by omega
   obtain ⟨L1, L2, L3, L4, L5, L6, L7, L8, L9, L10⟩ := lay_facts hP2
   have xl := chOf_X H P h.left.done_le
@@ -239,15 +289,14 @@ theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) 
       HT3.Frames.capacity (2 * P) * (HT3.Frames.capacity (2 * P + 1) + 1) := by
     unfold turns
     exact (Nat.sub_le _ _).trans (Nat.mul_le_mul sl (by omega))
-  have t2 := Nat.mul_le_mul_right (turnB P) t1
   refine SimRun.inv ?_ (batchNode_completed T P H)
   rw [batchNode_join hP2 (by rw [xl, yl])]
   have run1 := (complete_w_bound c hP hP2 h.pc h.frame h.mode h.held h.cursor h.draws).inv
     (runB_smallLR _ hP2 h.held h.cursor h.small)
-  refine (bind_flat run1 (m₂ := 11 + turns (H (2 * P)).use (H (2 * P + 1)).use 0 0 * turnB P +
-      (8 * HT3.Frames.capacity P + 10) + 0) fun u F c1 hp _ => ?_).conseq
-    (by unfold joinSteps; omega) (fun _ _ _ hq _ => hq)
-  obtain ⟨⟨lo, fair1, -, -⟩, -, smallF⟩ := hp
+  refine (sim_bind_flat run1 (m₂ := 11 + (8 * turns (H (2 * P)).use (H (2 * P + 1)).use 0 0 +
+      hitB P * HT3.Frames.capacity P) + (8 * HT3.Frames.capacity P + 10) + 0)
+      fun u F c1 hp _ => ?_).conseq (by unfold joinSteps2; omega) (fun _ _ _ hq _ => hq)
+  obtain ⟨⟨lo, fair1, -, blk1⟩, -, smallF⟩ := hp
   obtain ⟨kl, kr⟩ := h.kids hP hP2 lo.mem
   have keepF (off k : Nat) (ho : off < 64) (al : off % 8 = 0) (ne : off ≠ 24)
       (n0 : 0 < off) (hk : k < 2)
@@ -283,11 +332,11 @@ theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) 
       used := (keepF 48 1 (by decide) rfl (by decide) (by decide) (by decide) _
         (by omega)).trans h.used
       small := smallF }
-  refine bind_flat (m₂ := 0) (join_step c hP hP2 lo.pc ja) fun t r c2 js _ => ?_
+  refine sim_bind_flat (m₂ := 0) (join_step2 c hP hP2 lo.pc ja) fun t r c2 js _ => ?_
   refine (SimRun.of_steps_val (setH H P ⟨r.1, (H P).s, (H P).q, F.length, loneB r.1 r.2⟩)
     (Steps.refl t)).conseq le_rfl ?_
   rintro _ _ _ ⟨rfl, rfl, rfl⟩ -
-  refine ⟨js.pc, js.frame, js.mode, js.env, ?_, ?_, fun p hp => ?_, ?_⟩
+  refine ⟨⟨js.pc, js.frame, js.mode, js.env, ?_, ?_, fun p hp => ?_, ?_⟩, ?_⟩
   · show FinishedFrame _ P (setH H P _ P)
     rw [setH, if_pos rfl]
     have n412 : ¬ 412 ≤ P := by omega
@@ -302,10 +351,23 @@ theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) 
     · exact .inr (.inl a)
     · exact .inr (.inr ⟨a1, by have := capAt_le hP; omega⟩)
   · simpa only [ExecCost.add, Nat.add_zero] using Fair.add fair1 (Fair.add js.fair fair_zero)
+  · have := js.blocks
+    have e : capAt P = HT3.Frames.capacity P := (capacity_eq hP).symm
+    simp only [ExecCost.add]
+    omega
 
-#print axioms batchNode_join
-#print axioms JoinPre.kids
-#print axioms join_step
-#print axioms join_batch
+private theorem pairSteps2_le : ∀ P, P < 412 → 2 ≤ P →
+    8 * (HT3.Frames.capacity (2 * P) * (HT3.Frames.capacity (2 * P + 1) + 1)) +
+      hitB P * HT3.Frames.capacity P ≤
+    HT3.Frames.capacity (2 * P) * (HT3.Frames.capacity (2 * P + 1) + 1) * turnB P := by
+  decide +kernel
+
+theorem join_batch (c : HT3.Matched.Blocks im b) (hP : 2 ≤ P) (hP2 : P < 412) {s : MachineState}
+    (h : JoinPre b T P H s) :
+    SimRun im s (batchNode T P H) (joinSteps P)
+      (fun u H' cost => JoinBatchOut b T P s u H' cost ∧ Completed H P H') := by
+  have hle := pairSteps2_le P hP2 hP
+  exact (join_batch2 c hP hP2 h).conseq (by unfold joinSteps2 joinSteps; omega)
+    fun _ _ _ hq _ => ⟨hq.1.1, hq.2⟩
 
 end Alias29.U2752.Top.Mem

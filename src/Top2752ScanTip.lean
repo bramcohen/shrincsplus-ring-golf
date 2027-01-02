@@ -2,26 +2,6 @@ import Top2752ScanInsert
 import Top2752ScanPackets
 import HT3Matched2752
 
-/-!
-# A tip draw as one simulation of `tipP`
-
-Status: proves the first-pass tip step at any represented tip with room, for any answer of the
-hash; not shown: the join steps and the induction over the shape (later parts).
-
-Statement (`tip_step`). Let frame `j` (`412 ≤ j < 824`) be a tip whose list `es` (length
-`n < 5`) is represented (`Node s j es tipLR 5`), with its own and its parent's static words, the
-leaf's three endpoints at `TRIPLES + 72·leafOf j`, tree word 0, the HASH ports, x4 = frame `j`,
-x6 = frame 1, x7 = 0 and pc at seek. Then the machine simulates `tipP T j n` in at most
-`6 + 62 + (7n + 8)` steps. For every answer `a`, with `e = ⟨merkleNodeOf a, 0, 0⟩`, the run ends
-at `resume` (`loc b 159`), and `Inserted s t j 5 tipLR es e` holds:
-* x4 = frame `j`, and only the registers in `tipRegs` changed;
-* `Node t j (es ++ [e]) tipLR 5`;
-* x26 = 1 if `e.v` was already in the list, otherwise unchanged;
-* the tree word is unchanged, and so is every word outside `Writes j 5`: the HASH buffer
-  `[0x2000, 0x2060)`, frame `j`'s START/END word and the slots of list `j`.
-The cost is `⟨6,6,0,0⟩ + ⟨62,209,1,1⟩ + ⟨k,k,0,0⟩` with `k ≤ 7n + 8`.
--/
-
 namespace Alias29.U2752.Top.Mem
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
@@ -32,10 +12,8 @@ open Alias29.Images.FieldTree (nodeLo0 nodeLo1 InMerkle merkleNodeOf packHdr0)
 open Alias29.U2752.HT3.Frames (addr lists)
 set_option autoImplicit false
 
-/-- Registers a list insertion may change. -/
 def tipRegs : List Reg := TopSeek.scratch ++ TopHash.clobber ++ [.x26]
 
-/-- Words a list insertion into frame `j` with cap `c` may change. -/
 def Writes (j c : Nat) (p : Word) : Prop :=
   (0x2000 ≤ p.toNat ∧ p.toNat < 0x2060) ∨ p = addr j ∨
   ((lists j).toNat ≤ p.toNat ∧ p.toNat < (lists j).toNat + 32 * c)
@@ -48,8 +26,6 @@ structure Inserted (s t : MachineState) (j c : Nat) (lr : Nat → Ent → Nat ×
   twins : t.getReg .x26 = if e.v ∈ es.map Ent.v then 1 else s.getReg .x26
   tree : t.getMem 0x2008 = s.getMem 0x2008
   mem : ∀ p, ¬ Writes j c p → t.getMem p = s.getMem p
-
-/-! ### Numbers of the installed heap -/
 
 private theorem lists_facts : ∀ i, i < 824 → 0xc0000 ≤ (lists i).toNat ∧
     (lists i).toNat % 8 = 0 ∧ (lists i).toNat + 32 * HT3.Frames.capacity i ≤ 2^24 := by
@@ -74,19 +50,17 @@ theorem span_addr {j : Nat} (hj : j < 824) : TopHash.Span (addr j) 64 := by
   have := HT3.Frames.addr_nat (j := j) (by omega)
   exact ⟨by omega, by rw [show MEMORY_BYTES = 16777216 from rfl]; omega, by omega⟩
 
-/-! ### The tip step -/
-
 variable {im : Image} {b : Word} {s : MachineState} {j : Nat} {es : List Ent}
 
-theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × FieldTree.Node × FieldTree.Node))
+theorem tip_any (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × FieldTree.Node × FieldTree.Node))
     (hj : 412 ≤ j) (hj' : j < 824) (pc : s.pc = TopCombine.loc b 141)
-    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (mode : s.getReg .x7 = 0)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) {md : Word} (mode : s.getReg .x7 = md)
     (ports : TopHash.Ports s) (node : Node s j es tipLR 5) (len : es.length < 5)
     (st : Static s j) (sp : Static s (j / 2))
     (leaf : Signer.HT3Marks.Triple s (leafOf j) (T.getD (leafOf j) default))
     (tree : s.getMem 0x2008 = 0) :
     SimRun im s (tipP T j es.length) (6 + (62 + (7 * es.length + 8)))
-      (fun t e cost => t.pc = TopCombine.loc b 159 ∧ Inserted s t j 5 tipLR es e ∧
+      (fun t e cost => t.pc = HT3.Matched.destination b md ∧ Inserted s t j 5 tipLR es e ∧
         ∃ k ≤ 7 * es.length + 8,
           cost = (ExecCost.mk 6 6 0 0).add ((ExecCost.mk 62 209 1 1).add ⟨k, k, 0, 0⟩)) := by
   set n := es.length with hn
@@ -95,7 +69,6 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
     rw [capacity_eq (by omega), Uniform2752.Top.cap, if_neg (by omega)]
   rw [capj] at L3
   have j2 : 1 ≤ j / 2 ∧ j / 2 < 412 := ⟨by omega, by omega⟩
-  -- the seek
   obtain ⟨t1, run, pc1, x41, k1⟩ :=
     seek_tip c.scan pc hj hj' p4 p6 st node.finish len
   have mem1 (q : Word) : t1.getMem q = s.getMem q := congrFun k1.mem q
@@ -104,7 +77,6 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
   have pcH : t1.pc = TopCombine.loc b 206 := by
     rw [pc1, TopSeek.loc, TopCombine.loc, TopCombine.loc, TopCombine.off, TopCombine.off,
       BitVec.add_assoc]; rfl
-  -- fields of frame j as the HASH code reads them
   have startE : TopHash.start t1 = slotAt j 0 := by
     rw [TopHash.start, x41, ← frameAt_zero, zext_half, half1, ← startOf, node.start, slotAt,
       Nat.mul_zero, Nat.add_zero]
@@ -174,9 +146,8 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
     rw [Packets.tip_packet (n := n) (by omega) leaf1 tree1 nonceE headerE tripleE,
       Packets.tip_query]
   rw [query] at saved
-  -- the twin scan and the END update
   have sim := SimRun.then_steps_var (M := 7 * n + 8) saved
-    (Q := fun t a cost => t.pc = TopCombine.loc b 159 ∧
+    (Q := fun t a cost => t.pc = HT3.Matched.destination b md ∧
       Inserted s t j 5 tipLR es ⟨merkleNodeOf a, 0, 0⟩ ∧
       ∃ k ≤ 7 * n + 8, cost = (ExecCost.mk 62 209 1 1).add ⟨k, k, 0, 0⟩) ?_
   · have both := SimRun.steps_then run sim
@@ -198,7 +169,7 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
   have x4u : u.getReg .x4 = addr j := (entry.kept _ (by decide)).trans x4p
   have x16u : u.getReg .x16 = slotAt j 0 := entry.scan.trans startP
   have x8u : u.getReg .x8 = slotAt j n := entry.out.trans (pslot.trans slotE)
-  have x7u : u.getReg .x7 = 0 :=
+  have x7u : u.getReg .x7 = md :=
     ((entry.kept _ (by decide)).trans ((parsed.regs _ (by decide)).trans (reg1 _ (by decide)))).trans mode
   have upc' : u.pc = TopCombine.loc b 283 := by
     rw [upc, TopCombine.loc, TopCombine.loc, TopCombine.off, TopCombine.off, BitVec.add_assoc]; rfl
@@ -212,9 +183,8 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
     · rw [x4u, x16u, s0]; have := addr_lt hj'; omega
   obtain ⟨t, k, steps, hk, exit⟩ := layout.run c.twins upc'
   refine ⟨k, k, t, hk, steps, ?_, ?_, k, hk, rfl⟩
-  · rw [exit.pc, x7u, HT3.Matched.target]; rfl
-  obtain ⟨w, out, x26w, (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl)⟩ := exit.scan
-  -- the old and new slots in u
+  · rw [exit.pc, x7u, HT3.Matched.target]
+  obtain ⟨w, out, x26w, memw⟩ := exit.scan
   have oldU : ∀ i (h : i < es.length), Slot u (slotAt j i) (modulus (j / 2)) es[i]
       (tipLR i es[i]).1 (tipLR i es[i]).2 (flag (es.map Ent.v) es[i].v) := by
     intro i hi
@@ -246,8 +216,7 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
     omega
   have toT (i : Nat) (hi : i ≤ n) {md : Nat} {e : Ent} {l r tw : Nat}
       (h : Slot w (slotAt j i) md e l r tw) : Slot t (slotAt j i) md e l r tw :=
-    slot_congr (fun d hd => (repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ (ne4 i hi (8 * d) (by omega))) h
-  -- assembling
+    slot_congr (fun d hd => memw _ (ne4 i hi (8 * d) (by omega))) h
   have start4 : extractWord32 (t.getMem (addr j)) 0 = extractWord32 (s.getMem (addr j)) 0 := by
     have e := exit.start
     rw [x4u, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; have := addr_lt hj'; omega)),
@@ -280,7 +249,7 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
       have h2 : (0x2008 : Word).toNat = (slotAt j i + BitVec.ofNat 64 24).toNat := congrArg BitVec.toNat e
       rw [slotN 24 (by decide) i hi] at h2
       simp at h2; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
+    rw [memw _ n1, memW _ n2, entry.mem _ (.inl (by rw [pslot, slotE, slot0]; simp; omega)),
       parsed.tree, mem1]
   · intro q hq
     simp only [Writes, not_or, not_and, not_lt] at hq
@@ -301,8 +270,20 @@ theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × Fiel
       by_cases h : 0x2000 ≤ q.toNat
       · right; exact hbuf h
       · left; omega
-    rw [(repeat first | (refine Eq.trans (if_pos ?_) ?_; focus (apply BitVec.eq_of_toNat_eq; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES]; (try omega); done)) | (refine Eq.trans (if_neg ?_) ?_; focus (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)); try rfl) _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf, mem1]
+    rw [memw _ n1, memW _ n2, entry.mem _ far, parsed.mem _ buf, mem1]
 
-#print axioms tip_step
+theorem tip_step (c : HT3.Matched.Blocks im b) (T : List (FieldTree.Node × FieldTree.Node × FieldTree.Node))
+    (hj : 412 ≤ j) (hj' : j < 824) (pc : s.pc = TopCombine.loc b 141)
+    (p4 : s.getReg .x4 = addr j) (p6 : s.getReg .x6 = addr 1) (mode : s.getReg .x7 = 0)
+    (ports : TopHash.Ports s) (node : Node s j es tipLR 5) (len : es.length < 5)
+    (st : Static s j) (sp : Static s (j / 2))
+    (leaf : Signer.HT3Marks.Triple s (leafOf j) (T.getD (leafOf j) default))
+    (tree : s.getMem 0x2008 = 0) :
+    SimRun im s (tipP T j es.length) (6 + (62 + (7 * es.length + 8)))
+      (fun t e cost => t.pc = TopCombine.loc b 159 ∧ Inserted s t j 5 tipLR es e ∧
+        ∃ k ≤ 7 * es.length + 8,
+          cost = (ExecCost.mk 6 6 0 0).add ((ExecCost.mk 62 209 1 1).add ⟨k, k, 0, 0⟩)) :=
+  (tip_any c T hj hj' pc p4 p6 (md := 0) mode ports node len st sp leaf tree).conseq le_rfl
+    fun _ _ _ ⟨hpc, ins, hk⟩ _ => ⟨by simpa [HT3.Matched.destination] using hpc, ins, hk⟩
 
 end Alias29.U2752.Top.Mem

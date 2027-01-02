@@ -26,16 +26,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
 set_option autoImplicit false
 
-private theorem bind_flat {im : Image} {s : MachineState} {α β : Type}
-    {ideal₁ : OracleComp HashSpec α} {ideal₂ : α → OracleComp HashSpec β}
-    {m₁ m₂ : Nat} {P₁ : MachineState → α → ExecCost → Prop}
-    {Q : MachineState → β → ExecCost → Prop}
-    (h₁ : SimRun im s ideal₁ m₁ P₁)
-    (h₂ : ∀ t a c₁, P₁ t a c₁ → c₁.steps ≤ m₁ →
-      SimRun im t (ideal₂ a) m₂ (fun u b c₂ => Q u b (c₁.add c₂))) :
-    SimRun im s (ideal₁ >>= ideal₂) (m₁ + m₂) Q :=
-  (h₁.bind h₂).conseq le_rfl (by rintro u b c ⟨_, _, _, _, _, _, hq, _, rfl⟩ _; exact hq)
-
 def retrySteps : Nat := downSteps 822 + rootSteps
 
 def retryBlocks : Nat := downBlocks 822
@@ -57,7 +47,7 @@ theorem retry_run {T : Leaves} {x : Half} {w : MachineState} (h : RetryAt T x w)
       TopCall.Terminal 0x1148 z (o.map (KeygenTie.narrow ∘ scanFull.pair)) ∧
       TopCall.Saved z 0x1020) := by
   show SimRun _ w (batchDown T 822 (retryHeap x) >>= fun H => pure (rootPick H)) _ _
-  refine bind_flat (h.down idx) fun t H' c₁ hp s₁ => (root_pick hp.1).conseq le_rfl ?_
+  refine sim_bind_flat (h.down idx) fun t H' c₁ hp s₁ => (root_pick hp.1).conseq le_rfl ?_
   rintro z o c₂ ⟨term, saved, zero, fair⟩ s₂
   have f := Fair.add hp.2.1 fair
   have b₁ := hp.2.2

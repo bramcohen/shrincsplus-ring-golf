@@ -85,13 +85,14 @@ theorem queue_odd_b {j t c : Nat} {X Y : List Ent} (ht : t % 2 = 1) :
 `(newP P X Y t).filter (k ≤ partnerIdx t ·)`. It reaches seek exactly when the queue is empty, and
 otherwise reaches `matched` with x17, x18 the slots of its head `p` and CUR past `p`; the rest of
 the queue is the filter from `partnerIdx t p + 1`. -/
-theorem partner_step_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {P t k : Nat}
+theorem partner_step_w (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24)
+    {P t k : Nat}
     (hP : 1 ≤ P) (hP2 : P < 412) (h : HaveB s P t k) {X Y tX tY : List Ent}
     {lX lY : Nat → Ent → Nat × Nat} {cX cY : Nat}
     (nX : Node s (2 * P) (X ++ tX) lX cX) (nY : Node s (2 * P + 1) (Y ++ tY) lY cY)
     (fX : compOf s (2 * P) = (lists (2 * P)).toNat + 32 * X.length)
     (fY : compOf s (2 * P + 1) = (lists (2 * P + 1)).toNat + 32 * Y.length)
-    (capX : cX ≤ HT3.Frames.capacity (2 * P)) (capY : cY ≤ HT3.Frames.capacity (2 * P + 1))
+    (dX : X.length ≤ HT3.Frames.capacity (2 * P)) (dY : Y.length ≤ HT3.Frames.capacity (2 * P + 1))
     (ht : t < 2^20) (hk : k ≤ partners t)
     (hk' : k ≤ (if t % 2 = 0 then Y.length else X.length)) :
     ∃ u n, Steps im s n n u ∧ n ≤ 20 + 4 * (partners t - k) ∧ u.getReg .x4 = addr P ∧
@@ -105,7 +106,8 @@ theorem partner_step_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 2
           u.pc = loc base 99 ∧ stepOf u P = stepOf s P ∧
           curOf u P = (slotAt (partnerFrame P t) (partnerIdx t p + 1)).toNat ∧
           u.getReg .x17 = slotAt (2 * P) p.1 ∧ u.getReg .x18 = slotAt (2 * P + 1) p.2 ∧
-          q' = (newP P X Y t).filter (fun p' => decide (partnerIdx t p + 1 ≤ partnerIdx t p'))) := by
+          q' = (newP P X Y t).filter
+            (fun p' => decide (partnerIdx t p + 1 ≤ partnerIdx t p'))) := by
   have bX : X.length ≤ cX := by have := nX.bound; simp only [List.length_append] at this; omega
   have bY : Y.length ≤ cY := by have := nY.bound; simp only [List.length_append] at this; omega
   have hP2' : (2 * P) / 2 = P := by omega
@@ -198,6 +200,31 @@ theorem partner_step_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 2
       · rw [cu, eO]; simp [partnerIdx, e]
       · have : partnerIdx t (i, t / 2) = i := by simp [partnerIdx, e]
         rw [this, queue_odd_b e, bEq]
+
+theorem partner_step_b (c : CodeAt im base TopSeek.code) (pc : s.pc = loc base 24) {P t k : Nat}
+    (hP : 1 ≤ P) (hP2 : P < 412) (h : HaveB s P t k) {X Y tX tY : List Ent}
+    {lX lY : Nat → Ent → Nat × Nat} {cX cY : Nat}
+    (nX : Node s (2 * P) (X ++ tX) lX cX) (nY : Node s (2 * P + 1) (Y ++ tY) lY cY)
+    (fX : compOf s (2 * P) = (lists (2 * P)).toNat + 32 * X.length)
+    (fY : compOf s (2 * P + 1) = (lists (2 * P + 1)).toNat + 32 * Y.length)
+    (capX : cX ≤ HT3.Frames.capacity (2 * P)) (capY : cY ≤ HT3.Frames.capacity (2 * P + 1))
+    (ht : t < 2^20) (hk : k ≤ partners t)
+    (hk' : k ≤ (if t % 2 = 0 then Y.length else X.length)) :
+    ∃ u n, Steps im s n n u ∧ n ≤ 20 + 4 * (partners t - k) ∧ u.getReg .x4 = addr P ∧
+      RegsPreserved TopSeek.scratch s u ∧
+      (∀ p, p ≠ frameAt P 24 → u.getMem p = s.getMem p) ∧
+      (((newP P X Y t).filter (fun p => decide (k ≤ partnerIdx t p)) = [] ∧ u.pc = base ∧
+          stepOf u P = t + 1 ∧ curOf u P = 0) ∨
+        ∃ p q', (newP P X Y t).filter (fun p => decide (k ≤ partnerIdx t p)) = p :: q' ∧
+          p.1 < X.length ∧ p.2 < Y.length ∧ partnerIdx t p < partners t ∧
+          partnerIdx t p < (if t % 2 = 0 then Y.length else X.length) ∧
+          u.pc = loc base 99 ∧ stepOf u P = stepOf s P ∧
+          curOf u P = (slotAt (partnerFrame P t) (partnerIdx t p + 1)).toNat ∧
+          u.getReg .x17 = slotAt (2 * P) p.1 ∧ u.getReg .x18 = slotAt (2 * P + 1) p.2 ∧
+          q' = (newP P X Y t).filter (fun p' => decide (partnerIdx t p + 1 ≤ partnerIdx t p'))) := by
+  have bX := nX.bound; have bY := nY.bound
+  simp only [List.length_append] at bX bY
+  exact partner_step_w c pc hP hP2 h nX nY fX fY (by omega) (by omega) ht hk hk'
 
 /-! ### Into `have` in batch mode -/
 
