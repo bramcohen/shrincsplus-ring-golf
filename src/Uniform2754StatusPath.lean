@@ -18,10 +18,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.Services.StatusClasses (Avoids)
 
-/-- Every query on `h`'s answer path through `p` satisfies `P`. -/
-def PathAll (h : Hash) (P : Query → Prop) {α : Type} (p : OracleComp HashSpec α) : Prop :=
-  OracleComp.construct (fun _ => True) (fun q _ next => P q ∧ next (h q)) p
-
 theorem pathAll_eval {α : Type} (h k : Hash) (P : Query → Prop) (p : OracleComp HashSpec α)
     (hp : PathAll h P p) (agree : ∀ q, P q → h q = k q) :
     evalWithAnswerFn h p = evalWithAnswerFn k p := by
@@ -72,11 +68,6 @@ theorem machine_avoids (s : Submission) (sk : SecretKey) (Var : Query → Prop)
   exact ⟨hp h, trivial⟩
 
 /-! ## The clean twin of `Runs` -/
-
-/-- From `s`, `k` steps reach `t`, and a clean continuation from `t` makes the run from `s`
-clean. -/
-def CleanRuns (im : Image) (h : Hash) (P : Query → Prop) (s t : MachineState) (k : Nat) : Prop :=
-  ∀ fuel, PathAll h P (Riscv.execute im fuel t) → PathAll h P (Riscv.execute im (fuel + k) s)
 
 theorem CleanRuns.trans {im : Image} {h : Hash} {P : Query → Prop} {s t u : MachineState} {a b : Nat}
     (x : CleanRuns im h P s t a) (y : CleanRuns im h P t u b) : CleanRuns im h P s u (a + b) := by
