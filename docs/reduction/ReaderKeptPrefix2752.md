@@ -162,3 +162,32 @@ agreement holds without comparing any token. The same criterion for
 every frame follows by universal quantification. Establishing these
 equalities on the actual observed support remains a gap for a decoder
 whose carry is computed from the reference table.
+
+## Every live frame admits an off-window discrepancy for Wins
+
+Approach. Supply both missing words to the off-window splice of
+ReaderSnapshotFrameOutcome2752. The estimate is zero additional
+queries. This is a statement about possible snapshot tables, with
+no lower bound on the probability of the splice.
+
+The following constants are measured from Alias29Masks.usable,
+Uniform2752DigestLayout.good and the salt window in
+exists_off_window_frame_mismatch. Usability gives a surviving
+raw mass of at least 29 × 2787157849860. Expanding live_eq, if no
+place survived then each summand would be zero. Fix a surviving
+place. Its multiplicity is one of 745, 820 and 828 by Alias29Map,
+so all auxiliary fields admit zero. Give the packet those fields
+and the exact reference mark. Invert layout. The resulting word
+is good and picks that place. The live decoder therefore returns
+the word. Conversely, for the all-ones word, the measured integer
+quotient (2^50 − 1) / (39 × 135 × 255^3), rounded down, equals
+12896, violating the strict cutoff in good.
+
+For each message the existing splice places the accepted word at
+one salt outside the first 2^25 trials and puts the invalid word
+everywhere else. It keeps the raw table, private coin, both normalized
+pairs and frame liveness fixed. The signing service based on Wins
+returns none at the selected coordinate and the decoder succeeds.
+Thus liveness alone cannot give unrestricted readback on all tables,
+even when the two original pairs agree. This does not rule out an
+argument restricted to reached observations or the separate keep mask.
