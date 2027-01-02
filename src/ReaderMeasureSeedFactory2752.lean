@@ -1,6 +1,6 @@
 import ReaderMeasureSeedFootprint2752
 import ReaderMeasureSnapshotPosterior2752
-import ReaderMeasureMatch2752
+import ReaderMeasureAccept2752
 import ReaderMeasurePlaced2752
 import SignLogInstalledGridCapacity2752
 
@@ -14,6 +14,7 @@ open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
 open Alias29.U2754.Images (Address Bank RawTable gather gather_bij scatter select)
 open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.PlaceLayers (allSched cls total)
 open Uniform2752.Reader.FocusedOwner (E)
 open Uniform2752.Reader.FocusedFoot (focusedFoot focusedFoot_same focused_replace)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -232,12 +233,59 @@ theorem overlay_observations (i : f.direct.pad.Index) (z : Tables (domain a Q)) 
   rw [f.written_overlay i z (fun _ => 0)] at ok
   exact ok
 
+theorem old_word (i : f.direct.pad.Index) (d : ↥(domain a Q)) (q : Query)
+    (send : f.placement.send (f.direct.drop i) d = some q) :
+    f.placement.routes.old i q = i.1.2.2 d := by
+  have linkSend : (f.placement.routes.link i).send (.inl d) = some q := send
+  have slot := ((f.placement.routes.link i).inverse (.inl d) q).mp linkSend
+  simp only [Direct.Routes.old, Pairing.read, slot, Option.map_some, Option.getD_some] <;> rfl
+
+theorem chain_send (i : f.direct.Index) (d : ↥(domain a Q))
+    (k : ℕ) (hk : k < total) (hq : cls d.val = some k)
+    (unused : ¬ f.retained i.1.1.1 i.1.2.1 i.1.2.2 d)
+    (align : (f.service (f.record i.1)).rebase ((f.record i.1).moved (bank a Q) d) =
+      (f.record i.1).moved (bank a Q) d) :
+    f.placement.send i d = some ((f.record i.1).moved (bank a Q) d).val := by
+  have ne : d.val ≠ (allSched 0).d0 k :=
+    fun eq => unused (.inl (.inl (.inr ⟨k, hk, eq.symm⟩)))
+  exact (f.core.sent (f.record i.1) i.2.1 d _).mpr
+    ⟨if_neg unused, (f.core.chain_domain (f.record i.1) i.2.1 d k hk hq).mpr ne,
+      congrArg Subtype.val align⟩
+
+theorem chain_old_word (i : f.direct.pad.Index) (d : ↥(domain a Q))
+    (k : ℕ) (hk : k < total) (hq : cls d.val = some k)
+    (unused : ¬ f.retained i.1.1.1 i.1.2.1 i.1.2.2 d)
+    (align : (f.service (f.record i.1)).rebase ((f.record i.1).moved (bank a Q) d) =
+      (f.record i.1).moved (bank a Q) d) :
+    f.placement.routes.old i ((f.record i.1).moved (bank a Q) d).val = i.1.2.2 d :=
+  f.old_word i d _ (f.chain_send (f.direct.drop i) d k hk hq unused align)
+
+theorem retained_old_spare (i : f.direct.pad.Index) (d : ↥(domain a Q))
+    (keep : f.retained i.1.1.1 i.1.2.1 i.1.2.2 d) (q : ↥f.direct.pool)
+    (free : q.val ∈ f.direct.book.space.cells (f.direct.drop i))
+    (address : ((f.service (f.record i.1)).rebase ((f.record i.1).moved (bank a Q) d)).val = q.val) :
+    f.placement.routes.old i q.val = i.2.2 (.inr q) := by
+  let j := f.direct.drop i
+  have no : ¬ ∃ e, f.placement.send j e = some q.val := by
+    rintro ⟨e, sent⟩
+    have eQ := ((f.core.sent (f.record i.1) j.2.1 e q.val).mp sent).2.2
+    have ed := (f.core.address (f.record i.1)).injective (Subtype.ext (eQ.trans address.symm))
+    subst e
+    exact Option.noConfusion (sent.symm.trans (f.protects j d keep))
+  have sent : (f.placement.routes.link i).send (.inr (.inr q)) = some q.val :=
+    (Pairing.spare_iff (J := ↥(domain a Q)) f.direct.pool
+      (f.direct.book.space.cells j) (f.placement.send j) q q.val).mpr ⟨⟨free, no⟩, rfl⟩
+  have slot := ((f.placement.routes.link i).inverse (.inr (.inr q)) q.val).mp sent
+  simp only [Direct.Routes.old, Pairing.read, slot, Option.map_some, Option.getD_some] <;> rfl
+
 #print axioms record_eq
 #print axioms ordinary_kernel
 #print axioms reference_kernel
 #print axioms paidRows
 #print axioms written_observations
 #print axioms overlay_observations
+#print axioms chain_old_word
+#print axioms retained_old_spare
 
 end SeedFactory
 end
