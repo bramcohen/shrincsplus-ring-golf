@@ -857,3 +857,30 @@ remains reachable from the full roots. Two additions contribute
 14,935 B and the common paths shrink by 1,562 B. All 120 Heavy
 paths totaling 312,777 B remain. The smaller evaluator closure
 alone gives no credit against the package cap.
+
+The replay also emits a separate header projection from the
+control, before applying Cedar's front changes. It selects the
+246 files with newly added inferred-type theorem headers in the
+67b2aa14f to c405ed2e7 diff, changes the 844 affected headers
+to abbrev and changes the two length defaults to use by rfl.
+This follows the candidate discussed on #629. There is no
+claim that these substitutions will elaborate.
+
+Measured with the same extra Reader roots as before, the control
+at d495f8e947 has R4 52,178,271 B, R1 43,934,829 B and a final
+39,103,691 B in 578 entries, up 423 B from 9e222c91ca. The
+projection has R4 52,177,469 B, R1 43,934,027 B and a final
+39,104,505 B in 578 entries. Both fail only the size check.
+The 802 B saving at R1 persists through R5c. The subsequent
+lemma pass makes 66,401 rewrites in the projection instead of
+67,209, giving up 1,616 B. Post-shortening saves the same
+260,239 B on both sides, leaving the projection 814 B larger.
+
+For the separate front measurement use 53a7cd7a32a1047f0fc343c4a6b2b9a6a9df8565
+and 3a57f83040b818001c550f02bf566b85ab405c3d from the replay.
+With the same Reader roots and Heavy installed, the measured
+front package reaches 52,190,308 B at R4 and 43,942,129 B at R1,
+then 39,110,005 B in 578 entries. Its only checker error is size.
+This adds 12,037 B at R4, 7,300 B at R1 and 6,314 B packed
+relative to the control. The 58-file front diff and the
+248-file header experiment are separate comparisons.

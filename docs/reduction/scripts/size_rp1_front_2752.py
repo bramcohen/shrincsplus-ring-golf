@@ -1,6 +1,7 @@
 """Replay the post-D1 RP-1 and front source comparisons without editing the checkout."""
 from functools import lru_cache
 import os
+import re
 from pathlib import Path
 import subprocess
 import sys
@@ -10,6 +11,7 @@ sys.path.insert(0, str(Path(__file__).parent))
 from size_rp1_closing_2752 import header_imports
 from size_signer_joint_2752 import ALT, CONTROL
 
+PRIOR = "67b2aa14f06284452d3ff3cbed9b126e04490182"
 CERT = "c405ed2e7afccde9384fca29cbc6f64ece9d6d5d"
 LATE = "d495f8e9472d8c28cd465693013f74269a6f9bc1"
 FRONT = "7b3f0fd6707309adb67fef97bd57562153695df7"
@@ -56,6 +58,33 @@ def overlay(base, paths, change, env):
     return git("write-tree", env=env).decode().strip(), len(entries)
 
 
+def header_projection(base, env):
+    paths = set()
+    pattern = re.compile(r"^theorem ([^ :]+) :=", re.M)
+    for line in git("diff", "--no-color", "-U0", PRIOR, CERT, "--", "src").decode().splitlines():
+        if line.startswith("+++ b/"):
+            path = line[6:]
+        elif line.startswith("+") and pattern.match(line[1:]):
+            paths.add(path)
+    assert len(paths) == 246
+    defaults = {"src/Uniform2754ChainWarmProofTrace" + s + ".lean"
+                for s in ("Flat", "Quote")}
+    changed = 0
+
+    def replace(path, text):
+        nonlocal changed
+        if path in defaults:
+            assert text.count("q + 1 := rfl)") == 1
+            return text.replace("q + 1 := rfl)", "q + 1 := by rfl)")
+        result, n = pattern.subn(r"abbrev \1 :=", text)
+        changed += n
+        return result
+
+    tree, count = overlay(base, paths | defaults, replace, env)
+    assert count == 248 and changed == 844
+    print("projection", tree, count, changed)
+
+
 def trees(env):
     merged = git("merge-tree", "--write-tree", CERT, LATE).decode().strip()
     files = git("diff", "--name-only", FOLD+"^", FOLD, "--", "src").decode().splitlines()
@@ -66,6 +95,7 @@ def trees(env):
     front = git("write-tree", env=env).decode().strip()
     assert git("diff", "--binary", base, front, "--", "src") == patch
     print("trees", merged, base, front)
+    header_projection(base, env)
     return base, front
 
 
