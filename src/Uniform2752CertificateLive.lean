@@ -47,7 +47,7 @@ theorem images2752_certificate_of_live
     LogCap.Reserve.termination_of_walk KeygenTie.keyEvidence
       (LogCap.OwnerWalk.walk_with_initial offer)
   have laws := fun sk => certificate_live_stages sk done (x sk)
-  exact certificate_reduced sheet15Flow installedSegments setup_certificate_live
+  exact certificate_of_segments sheet15Flow installedSegments setup_certificate_live
     (fun sk m => (laws sk m).1.skip)
     (fun sk m => (laws sk m).1.ht2)
     (fun sk m => (laws sk m).2) reader data pairs offer

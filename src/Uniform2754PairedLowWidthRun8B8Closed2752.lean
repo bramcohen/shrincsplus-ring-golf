@@ -7,7 +7,7 @@ set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def raw := trimStage Profile17B9.data 8 8 8 WidthRun8B9.result
-def mask : Nat := eval% MaskColumns.decMask "++')''$'*';$$#O$*$$#*#)8#)*#8''$'$$S#$#9$$#$#T<(#=&8'&&%$(O%&%&(g%8$%g(#''$#$((g%:iOl%(#(jPt''$)$$($O$:#(#$$##((#8**O;$$($((R#<(#^?)8#)**Q*9#8*8#*#B*8#*Sl*mH&%:($#%;#(P(9hP#(i%0#(#(SE(v''$*$$(O$:(#Q##(#B$$T(#MA%%(9P00#(#:(#=((TM|g#jRj(l?(|K0("
+def mask : Nat := (eval% MaskColumns.widthMask "TxE*9)UGWc:0yHH$SweghKRXKrgazMc%U;OtnordU!|wU{`J*P@9RETq<?w*J%Z86S|EZM`;KMv:7P;H!ZLR4#=Pl:d20Q~$JGN!CA1@a2w;Z56}K*3WYfWfjAB?|AT*n_)|_<>4;Z$`Y5Sk4OT^p66_8us*Y@Cg2a^jG0O;uR5!hHAyS6kJI;VI:h5")
 def result := mkRes 8 mask raw
 theorem ok : Ok 8 mask raw := ok_of 8 mask raw
 end Alias29.PairLite.Tape.P1.Compact.WidthRun8B8

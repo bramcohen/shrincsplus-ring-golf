@@ -1,3 +1,4 @@
+import SignLogCapWalkEdgeOffer2752
 import SignLogCapTotalTermination2752
 import SignLogCapWalkInit2752
 import SignLogCapWalkEdgePair2752
@@ -86,6 +87,15 @@ theorem walk_with_initial (offer : OfferEdge) :
     ∀ h x, Reserve.WalkAtTop h x :=
   walk_at_top_of_edges (fun src st => live_at_initial_and_budget_hook src st) offer
 
+theorem installed_offer_edge : OfferEdge := by
+  intro z tree entry u h mark fs i j step p a b xs cursor table degree phys ret regs cut ok
+  exact edge_atOffer_paid_and_empty table degree phys ret regs cut ok
+
+theorem installed_owner_walk : ∀ h x, Reserve.WalkAtTop h x :=
+  walk_with_initial installed_offer_edge
+
+#print axioms installed_offer_edge
+#print axioms installed_owner_walk
 #print axioms walk_at_top_of_edges
 #print axioms walk_with_initial
 end Alias29.U2752.LogCap.OwnerWalk

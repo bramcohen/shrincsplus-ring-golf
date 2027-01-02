@@ -17,6 +17,24 @@ def runs(name, length):
     return blocks
 
 
+def encode_runs(blocks):
+    """Emit low six-bit digits with a single character for each zero run."""
+    alphabet = ''.join(chr(i) for i in range(35, 127) if i not in (44, 45, 92))
+    x = int(''.join(blocks), 16)
+    chars = []
+    while x:
+        x, digit = divmod(x, 64)
+        if digit == 0:
+            count = 1
+            while count < 26 and x % 64 == 0:
+                x //= 64
+                count += 1
+            if count > 1:
+                digit = 62 + count
+        chars.append(alphabet[digit])
+    return ''.join(chars)
+
+
 def module():
     parts = [f"""import Uniform2754IncompleteD1RankExpand
 import Uniform2754IncompleteD1RankPacked
@@ -31,7 +49,7 @@ set_option exponentiation.threshold 400000"""]
     for b, (name, length) in enumerate(ALPHABETS):
         blocks = runs(name, length)
         print(name, length, "rows in", len(blocks), "runs")
-        parts.append(f"""def runData{b} : Nat := 0x{''.join(blocks)}
+        parts.append(f"""def runData{b} : Nat := eval% decZ6 "{encode_runs(blocks)}"
 def runCount{b} : Nat := {len(blocks)}
 
 theorem runDataEq{b} :

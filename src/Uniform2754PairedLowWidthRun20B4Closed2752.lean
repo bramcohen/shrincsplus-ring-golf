@@ -7,7 +7,7 @@ set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def raw := trimStage Profile28B7.data 20 8 4 WidthRun20B5.result
-def mask : Nat := eval% MaskColumns.decMask "11+/+9'P;'++')+'9/8#/)9+;'8O')+''$$P9$T$'$*+'$$O$##33.+.8&&.;&Q&'.&8%++'*+''$$..&&.&8%P'&8g.&:%$(..&%&$P&&%$Oh++')+'9P'U)''$8//)#)**##++'9$8P*'$$((''$:(#Q'($#P(($#9/4/2/)9/8)T)#)*)**25##2#9//))/))**/)*#)**##)O*U#)#R##*i..&&.&9U%&;%%$..&$&%&$Q9%8.&&$&%%$$&&%90(#P$&$$gO((%((O11')+'9++''P$Q*'$9))*#)#*##++'8$9''$#'($##P:R#$#(P$#P9..&9%8V&&%:(#P(&$%gP:(Q(%((g%%(P#8&O#%#9%%g(l$.&&$$i.%%Oh(&$$##''(#$#9..g&$$((g(#%#hP($#9%%##S$o%&%%g&8Q((O((%((gP#%iOh((Qi9%%##(Z(("
+def mask : Nat := (eval% MaskColumns.widthMask "xR}r8|Lg|5Vw0UQ7E|S?qMdeu`0$N~~5stobTfWxz5ym{?(M)%*U7i|3S4N;6fscLV4z(*g_5%5yr%#shLQa(Rh`Ecu|5MoMfPmegMp2_tWTGjrTMu6)7Ter1}|`t@q@h(h$4zQu6{#rFU!wR87S#dx%q$mVCV0mS5ZVty$%_$}PVedI(lRv+!XGWB1ll&B~YGd&UBIQ`qHFKuYe#B|m#>(iQVoUNA=j8M2NBjVZr$~v1|+fhr5eKEXppM8zhf!y:`*W|5B_97pWi=F>`cRJ&0Of3&Eu}2!koiO~Df2A}@xnuS~0encZoJv~bT=:NlCEa*KT;_+1UUeaXUt=+8EY=jN?K_4`Mhd4QF:C62z>{Y3?Hol#n6l_u<w")
 def result := mkRes 20 mask raw
 theorem ok : Ok 20 mask raw := ok_of 20 mask raw (hf := M (M (M (M (M (K mask raw 0 1) (K mask raw 1 1)) (K mask raw 2 2)) (K mask raw 4 1)) (K mask raw 5 2)) (K mask raw 7 2))
 end Alias29.PairLite.Tape.P1.Compact.WidthRun20B4

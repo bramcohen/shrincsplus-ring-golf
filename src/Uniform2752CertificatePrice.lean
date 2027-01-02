@@ -1,3 +1,5 @@
+import SignLogCapMomentReplayPrice2752
+import SignLogCapMomentSharedConcrete2752
 import SignLogCapMomentSetup2752
 import SignLogCapMomentLift2752
 import Top2752KeygenTieFull
@@ -85,6 +87,43 @@ theorem price_of_sheet (p : Sheet)
     exact ownerCost_sheetInner p t.fee t.live t.kind
 
 #print axioms price_of_sheet
+
+namespace FreshCut
+
+open SignerLog (sub)
+
+/-- The live facts and reached shared stops for the installed keyed trace. -/
+structure ReachedEstimates (sk : SecretKey) {D : Finset Query} where
+  gaps : ∀ m i, i < 2^25 → ∀ j h,
+    (onTables (D := D) sk (treeF sk) (markF sk) m).live i h = some j →
+    EntryGap sk (Top.root Top.scanFull sk) m (treeF sk) (markF sk) h ∧
+    StepGap sk (Top.root Top.scanFull sk) m (treeF sk) (markF sk) h
+  stages : ∀ m i, i < 2^25 → ∀ j h,
+    (onTables (D := D) sk (treeF sk) (markF sk) m).live i h = some j →
+    ∀ q : D, (q : Query) = scanQuery sub sk i ((m,h) : Sample D) →
+    ∀ w, LiveWidth sk (Top.root Top.scanFull sk) m (treeF sk) (markF sk) i j h q w
+  reached : ∀ m i, i < 2^25 → ∀ j, ReachedInputs (D := D) sk m (treeF sk) (markF sk) i j
+
+def ReachedEstimates.live {D : Finset Query} {sk : SecretKey}
+    (x : ReachedEstimates sk (D := D)) :
+    LiveEstimates (D := D) sk (treeF sk) (markF sk) where
+  entry m i hi j h hl := (x.gaps m i hi j h hl).1
+  step m i hi j h hl := (x.gaps m i hi j h hl).2
+  stages := x.stages
+  shared m i hi j := shared_of_reached sk m (treeF sk) (markF sk) i j (x.reached m i hi j)
+
+end FreshCut
+
+theorem price_of_reached (done : images2752.Termination)
+    (x : ∀ sk, FreshCut.ReachedEstimates sk (D := certificate_domain sk)) :
+    ∀ sk : SecretKey, (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ) ^ 16 := by
+  intro sk
+  refine FreshCut.sign_price_of_live_estimates (D := certificate_domain sk) sk done ?_ ?_ (x sk).live
+  · exact fun m _ h => Finset.mem_union.mpr (.inr (Finset.mem_biUnion.mpr ⟨m, Finset.mem_univ m, h⟩))
+  · exact fun _ h => Finset.mem_union.mpr (.inl h)
+
+#print axioms FreshCut.ReachedEstimates.live
+#print axioms price_of_reached
 
 end
 end Alias29.U2752.LogCap.Price

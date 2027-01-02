@@ -1,9 +1,40 @@
+import Mathlib.Tactic.Eval
 import Uniform2754IncompleteD1RankExpand
 namespace Uniform2754.SideEval.Wide.RankColumn
 open Finset
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 10000
 set_option Elab.async false
+
+private def rankDigits : Array Nat := Id.run do
+  let alphabet := "!#$%&'()*+,./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~".toUTF8
+  let mut digits := Array.replicate 256 90
+  for i in [:alphabet.size] do
+    digits := digits.set! alphabet[i]!.toNat i
+  return digits
+
+private def rankRead (b : ByteArray) (start len : Nat) : Nat := Id.run do
+  let mut x := 0
+  for i in [:len] do
+    x := 90*x + rankDigits[b[start+len-1-i]!.toNat]!
+  return x
+
+/-- Decode sorted keys and values before reducing the existing verify goals. -/
+def rankFields (s : String) : Nat := Id.run do
+  let b := s.toUTF8
+  let mut pos := 0
+  let mut key := 0
+  let mut result := 0
+  for j in [:b.size] do
+    if pos == b.size then break
+    let tag := rankDigits[b[pos]!.toNat]!
+    pos := pos+1
+    key := key + rankRead b pos (tag%6)
+    pos := pos + tag%6
+    let value := rankRead b pos (tag/6)
+    pos := pos + tag/6
+    result := result ||| (((key <<< 96) + value) <<< (128*j))
+  return result
 
 /-- Each field stores a 32-bit key above a 96-bit value. A miss falls back
 to the original function, so validity imposes no ordering or coverage assumption. -/

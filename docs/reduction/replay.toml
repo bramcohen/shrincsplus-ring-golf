@@ -2903,3 +2903,28 @@ missing = "Requires the RoleComparison module report and count inventory"
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
+[width_run_packing]
+note = "WidthRunPacking2752.md"
+lines = ["5178e343a7ca6ce05c490b12b3474011f7553b07b5ae6ccede30119a4978cadc", "198 masks, 37955 payload bytes, 4599 dictionary bytes"]
+
+[low_table_runs]
+note = "LowTableRuns2752.md"
+lines = ["23 nodes, 58287 rows, 650 runs, longest 1531", "2022101 compact row bytes, 1882 run-list bytes"]
+
+[product_cell_boundaries]
+note = "ProductCellBoundaries2752.md"
+commits = ["27a27266fd559fc0e69faf16868556efc6853f16"]
+lines = ["raw B 1199397 290730 426681 1948354", "312 modules 297 imports 279 blocks 544 groups 3996 leaves"]
+
+[reader_scalar_source]
+note = "ReaderScalarSource2752.md"
+commits = ["fd9c27ff721fab7e5b86e1c5c6ff03b93525a128", "27a27266fd559fc0e69faf16868556efc6853f16"]
+git_input = "17953096b66545ace60eec520c5f2be8699db627:tools/decl_shake.py"
+lines = ["R4 bytes 60472004 64319435 63074246 60835263 60861960 60865767", "growth 3847431 2602242 363259 389956 393763"]
+
+[signer_consumer_cuts]
+note = "SignerConsumerCuts2752.md"
+commits = ["fd9c27ff721fab7e5b86e1c5c6ff03b93525a128", "27a27266fd559fc0e69faf16868556efc6853f16"]
+git_input = "17953096b66545ace60eec520c5f2be8699db627:tools/decl_shake.py"
+lines = ["providers 229/965719 65/329612 64/290541 562/2326001 1011/4724800 129/620153 1694/7323691", "variants 0/0 733/3247267 1355/5407818 362/1316940 227/1087896 868/3607921 486/2054030 562/2326001 68/333711 1/3888 78/542675 7/27656 32/116985 57/218824 171/713348 236/1042960 21/78363 78/297187 10/38282 67/257106 32/116985 33/121675"]

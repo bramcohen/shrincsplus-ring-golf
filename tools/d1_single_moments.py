@@ -6,6 +6,7 @@ from fractions import Fraction
 from math import factorial
 
 from d1_rank_columns import SRC
+from pooled_loads import read_bank
 
 
 def amplitude(k):
@@ -62,8 +63,7 @@ def inputs(k, last):
 
 def pooled_loads(k):
     bank = (SRC / "Alias29Pooled.lean").read_text()
-    pooled = list(map(int, re.search(rf"if k = {k} then \[([0-9, ]+)\]", bank)[1].split(",")))
-    return pooled
+    return read_bank(bank, k)
 
 
 def module(k, loads, last, prices=None):

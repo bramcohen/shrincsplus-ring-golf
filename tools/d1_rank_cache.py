@@ -54,6 +54,31 @@ def entries(b):
     return sorted(entries)
 
 
+DIGITS = "!#$%&'()*+,./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[]^_abcdefghijklmnopqrstuvwxyz{|}~"
+
+
+def encoded_fields(fields):
+    """One length tag followed by the key increment and value, low digits first."""
+    def digits(n):
+        out = ""
+        while n:
+            n, i = divmod(n, 90)
+            out += DIGITS[i]
+        return out
+
+    previous = 0
+    out = []
+    for field in fields:
+        key, value = divmod(int(field, 16), 1 << 96)
+        if not previous <= key < 1 << 32:
+            raise ValueError("rank keys must be ordered and fit 32 bits")
+        delta = digits(key - previous)
+        data = digits(value)
+        out.append(DIGITS[len(delta) + 6 * len(data)] + delta + data)
+        previous = key
+    return "".join(out)
+
+
 def cache_module(b, fields, dependency, generator, oracle, prefix, limit):
     size = len(fields)
     depth = (size-1).bit_length()
@@ -69,20 +94,15 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 80000000
 set_option exponentiation.threshold 400000
 
-def {prefix}Data{b} : Nat := 0x{''.join(reversed(fields))}"""]
+def {prefix}Data{b} : Nat := (eval% rankFields "{encoded_fields(fields)}")"""]
 
-    def split(start, n, d):
+    def split(n):
         if n <= limit:
-            data = ''.join(reversed(fields[start:start+n]))
-            name = f"checked{b}_{start}"
-            parts.append(f"private theorem {name} : verify ({oracle} {b}) {d} {n}\n"
-                         f"    0x{data} = true := by decide +kernel")
-            return [f"  exact {name}"]
+            return ["  decide +kernel"]
         k = n//2
-        return ([f"  refine verifyJoin (n := {n}) (by decide) ?_ ?_"]
-                + split(start, k, d-1) + split(start+k, n-k, d-1))
+        return [f"  refine verifyJoin (n := {n}) (by decide) ?_ ?_"] + split(k) + split(n-k)
 
-    proof = "\n".join(split(0, size, depth))
+    proof = "\n".join(split(size))
     parts.append(f"""theorem {prefix}Valid{b} :
     verify ({oracle} {b}) {depth} {size} {prefix}Data{b} = true := by
 {proof}

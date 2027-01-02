@@ -7,7 +7,7 @@ set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def raw := trimStage Profile17B7.data 13 8 3 WidthRun13B4.result
-def mask : Nat := eval% MaskColumns.decMask "11##1#+#+8O+W'#'//O/#/#)++O+#+#''P'#'P']$'$O$#$##..O.#.#.V&&O&#&#&'+O'#'#'&&O&#&#&]%#%Q%P$%%Q(g++O+#+#+S'#'8O'P$))O)#)#)''O'#'#'S$#$8O$Y(Q(#9//O/#/#/V))O)#)#)#2O2#9)/O)#)#)*)Q*#*)U8O*#9V..O.#&#&8O&W%#%S&U%O%P%R%S(S(O0(O(i++O+#+#+'R'#'8O'#$#$**O*#*#*''O'#'#'$$O$#$#$V(P(#9(h;&&O&#&#&S%#%8O%#0#0S%#$U%S(#(00O(#9((OD&.O.oP$j$#$($O$#(##n((O(#9$$TH&&O&i%R%O(0O(#9((Ti0#(#("
+def mask : Nat := (eval% MaskColumns.widthMask "5ava`R~Qtl$=`Cf!t=Gc1@bf0}eyJ|=`oD5ftjSbCwf*n(&Kc=mkA3n(slc{e8o>wU?@A0u_q?V5gV}OKNu:VX0)5}xq6~2K71yH2s}pXb66qvSMl0={+^BR(_aS:MSvpAjTs3e93Py^>6HaI!o5^J;7Sxm^qS?p#{xk}7lcBu4dAPSip=LX*SXeu%8&X2#E6")
 def result := mkRes 13 mask raw
 theorem ok : Ok 13 mask raw := ok_of 13 mask raw (hf := M (M (K mask raw 0 2) (K mask raw 2 3)) (K mask raw 5 4))
 end Alias29.PairLite.Tape.P1.Compact.WidthRun13B3

@@ -6,7 +6,7 @@ set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
 def raw := trimStage Profile17B9.data 10 8 10 (memo (fastFinish 10))
-def mask : Nat := eval% MaskColumns.decMask "'8)''$$#O$'$R$$*$$#8))*#*#9'$:S#$#9$(#<$$T(#=&&%'%&g(&%:(g%%($0i$8#$(P%%0%0S(#(i0m%U?$8*$$#(P($T##(#9**O;$(#(U<(#^?))*#**S9P**gD**TMC%;((P0%0%#O00#((i%%(#R00#(j0(|A$8#$(R((R($#E$(TMC%0(9P00#(#C((TM|%(#(R(#M#(|K(("
+def mask : Nat := (eval% MaskColumns.widthMask "1OkYxg<J%zkSRU104)8}`(A}$xX^:B}VIL=G#ge66KsvE7DWzFO^6mDq2JddFFuM8k)5PvO+d`^1mN!l5T+4i=O71i3O:L`KNUap*dNFTB%onvIv=nz5BLy9KE?qH?w|Mf7WxkmwB^;gdH~DbJ:=wYHiwc")
 def result := mkRes 10 mask raw
 theorem ok : Ok 10 mask raw := ok_of 10 mask raw
 end Alias29.PairLite.Tape.P1.Compact.WidthRun10B10

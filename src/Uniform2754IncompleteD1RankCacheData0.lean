@@ -9,7 +9,7 @@ set_option maxRecDepth 16000
 set_option maxHeartbeats 80000000
 set_option exponentiation.threshold 400000
 
-def cacheData0 : Nat := eval% decZ6 "e&w^G>q'h5/K$pEiBW$q&hYR>q5hEIAq5$h4Y$q)i_rAh5(K$q%hXW$q.h=**qMiX&qU%hOW$q1hU^rYiL&qE&x4hE:T($o'$g5#];'oE+hD6=%pXhI<Z($o5'gEHQ+$o59h'c=%p:$gY5_.p=)gE4;$pUBhP^?6p+%g^N%7p'.g5*7Kp5KhG$C'pG%gEX@.pM/gEQ<'pUQh`X(qa%h2L.pU1gUL<+p5YhY>(qB&gUe:q^3wUehYRVTXo6'gA:Q_3&n+GgU@4P]oU1&g@>?QXo'6g50UMWo'6$fE/G&J$n59(gW2<D&o::gASVR3o=K$fEK[HpUB*g0=USXo+GhKPHVo'6%fEW]TH$n5I.gD0&C&o>Kg^TU.Vo+G%fENM1G$nEM/g?bT>&oOOg=AQ?$o1X%gM%U$oUQ0gE`>%paSgU2)43oU1&fUVX::o5'2g>$^1p6]hW#.pYB&fETNIpEa3wee"
+def cacheData0 : Nat := (eval% rankFields "/p$6#^7%6#X7%0#Fv6#X9%0#;v0#_w0#/,6#D7%0#]v0#{u0#m,0#Sv0#*,0#;,##<$q9;(<4n&;(64.!r<4N#<(<0y%]#6&,Br64.'u64?f$<4bj:(<+G|Z#6*6Jr<+;]Y#6*{@q6+Wp*6*My$64^jr6'Tx36/wf$64;k$#4B5,Tu70C%%FgG70=%%:I)uC%%f_b60C<$/OA8%BeY}BZ#<&/l?u=%%'l_y7%%sQmC%%PPR70CR#g].2%CI#EiMX#<*V=qtCR#ixl/%CI#w$9V#<*=,>s=R#al0*=I#K[Q$6*mor=%%aUvv<jz]cA=/$0c[&6/Owm7%%A/o$%%")
 
 theorem cacheValid0 :
     verify (evalKey 0) 6 61 cacheData0 = true := by

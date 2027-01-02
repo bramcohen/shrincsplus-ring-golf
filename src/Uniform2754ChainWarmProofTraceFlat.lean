@@ -58,11 +58,18 @@ def flatChecks (a b : Book) (q : Nat) : List Nat → Bool
 
 theorem flatLayer_aux {a b : Book} (ha : flat a = true) (hb : flat b = true) (q : Nat) :
     ∀ (vs : List Nat), flatChecks a b q vs = true →
-      allBefore (fun n row => rowOK (init a b) q n row = true) vs.length (flatSheet vs)
-  | [], _ => nilOK _ _
-  | v :: vs, h => by
+      allBefore (fun n row => rowOK (init a b) q n row = true) vs.length (flatSheet vs) := by
+  intro vs
+  induction vs with
+  | nil =>
+    intro _ n hn
+    exact False.elim (Nat.not_lt_zero n hn)
+  | cons v vs ih =>
+    intro h
     simp only [flatChecks, Bool.and_eq_true] at h
-    exact addOK (flatRow ha hb q vs.length v h.1) (flatLayer_aux ha hb q vs h.2)
+    exact addOK (P := fun n row => rowOK (init a b) q n row = true)
+      (k := vs.length) (x := fun _ => v) (v := flatSheet vs)
+      (flatRow ha hb q vs.length v h.1) (ih h.2)
 
 theorem flatLayer {a b : Book} (ha : flat a = true) (hb : flat b = true)
     (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1)
@@ -73,7 +80,7 @@ theorem flatLayer {a b : Book} (ha : flat a = true) (hb : flat b = true)
   exact flatLayer_aux ha hb q vs hok
 
 theorem flatLayerOK {a b : Book} (ha : flat a = true) (hb : flat b = true)
-    (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1 := rfl)
+    (q : Nat) (vs : List Nat) (hlen : vs.length = q + 1 := by rfl)
     (hok : flatChecks a b q vs = true := by decide +kernel) :
     layerOK (init a b) q (flatSheet vs) := flatLayer ha hb q vs hlen hok
 

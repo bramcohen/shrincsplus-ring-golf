@@ -1,7 +1,7 @@
 import Uniform2752CertificateLow
 import Uniform2752CertificatePrice
 import Uniform2752CertificateJoint
-import Uniform2752CertificateWalk
+import Uniform2752CertificateOwnerWalk
 
 /-! Full-table certificate from the remaining supplier inputs. See CertificateInputs2752. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History
@@ -27,7 +27,7 @@ set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 3500000
 
-theorem certificate_reduced (p : Sheet)
+theorem certificate_of_segments (p : Sheet)
     (segments : ∀ sk, Message → CertificateSegments (certificate_domain sk → BitVec 256))
     -- CERT.3.2.2 and CERT.3.2.8
     (setup : ∀ sk, SetupTrace images2752 sk KeygenTie.plan
@@ -54,6 +54,19 @@ theorem certificate_reduced (p : Sheet)
   certificate_of_final_rows (price_of_sheet p (fun sk m => (segments sk m).trace) setup
     (fun sk m i _ => (segments sk m).frozen p i) skip fresh replay) reader
     (certificate_joint data pairBound_all_75) (LogCap.OwnerWalk.walk_with_initial offer)
+
+#print axioms certificate_of_segments
+
+/-- The installed walk supplies termination for the keyed price argument as well. -/
+theorem certificate_reduced
+    (x : ∀ sk, FreshCut.ReachedEstimates sk (D := certificate_domain sk))
+    (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
+      380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
+    (data : CertificateSources) :
+    ShrincsGolf.Certificate images2752 502029 :=
+  certificate_of_final_rows
+    (price_of_reached LogCap.OwnerWalk.installed_walk_termination x) reader
+    (certificate_joint data certificate_pairs) LogCap.OwnerWalk.installed_owner_walk
 
 #print axioms certificate_reduced
 end Uniform2752Certificate2752

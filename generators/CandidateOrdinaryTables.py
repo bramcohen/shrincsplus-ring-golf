@@ -13,6 +13,7 @@ import re
 import subprocess
 import sys
 
+from tools.pooled_loads import read_bank
 from . import CandidateProduct, CandidateProductRows
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -26,13 +27,7 @@ ALIGNED = set(GRID) - PRODUCT
 @cache
 def bank(t):
     source = (ROOT / "src/Alias29Pooled.lean").read_text(encoding="utf-8")
-    rows = re.findall(rf"if k = {t} then \[([0-9, ]+)\]", source)
-    if len(rows) != 1:
-        raise ValueError(f"expected one pooled bank for t={t}")
-    values = list(map(int, rows[0].split(",")))
-    if len(values) < 29 or values[0] != 0:
-        raise ValueError(f"expected leading zero and loads 1–28 for t={t}")
-    return values
+    return read_bank(source, t)
 
 
 def weight(u, q):

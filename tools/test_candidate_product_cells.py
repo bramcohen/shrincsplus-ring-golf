@@ -26,6 +26,31 @@ def parse_emitted_raw_rad(defs_txt, q, u):
     return out
 
 
+def parse_packed_rad(defs_txt):
+    """Decode independently using the character ranges of the Lean decoder."""
+    def number(word):
+        if not word:
+            raise ValueError("empty radius field")
+        n = 0
+        for c in map(ord, word):
+            if c in (44, 45, 92) or not 35 <= c <= 126:
+                raise ValueError("invalid radius digit")
+            n = 89 * n + c - (35 if c < 44 else 37 if c < 92 else 38)
+        return n
+
+    fields = defs_txt.split('eval% buildRawRadBank "', 1)[1].split('"', 1)[0].split(',')
+    idx = 0
+    table = {}
+    for delta, value in zip(fields[::2], fields[1::2], strict=True):
+        idx += number(delta)
+        jk, m = divmod(idx, 32)
+        j, k = divmod(jk, 9)
+        if j > 10 or (j, k, m) in table:
+            raise ValueError("invalid radius coordinate")
+        table[j, k, m] = number(value)
+    return table
+
+
 class TestCandidateProductCells(unittest.TestCase):
     def test_batch_coverage_and_active_manifest(self):
         # Verify BATCH_SPECS a46..a52 partition all 39 remaining Product cells and loads 7..27.
@@ -92,6 +117,17 @@ class TestCandidateProductCells(unittest.TestCase):
             )
             for rel, content in fast_mods.items():
                 self.assertEqual(content, latest_mods[rel], f"fast/full emit mismatch in {rel}")
+            stem = f"src/Uniform2752FinalPProductCell{q_chk}_{u_chk}"
+            self.assertNotIn(stem + "StepG.lean", fast_mods)
+            self.assertNotIn(stem + "StepF1.lean", fast_mods)
+            self.assertIn(f"src/Uniform2752FinalPProductGBankQ{q_chk}Guard.lean", latest_mods)
+            if u_chk == 32:
+                defs = fast_mods[stem + "Defs.lean"].decode()
+                self.assertIn(f"if 4 ≤ j then Cell{q_chk}_16.rad{q_chk}_16 j k m", defs)
+                self.assertIn(f"buildRadBankLowFromValT fullLow valTBank{q_chk}_32 {q_chk} 32", defs)
+                for step in ("C", "D1", "D", "E1", "E", "F"):
+                    self.assertNotIn(stem + f"Step{step}.lean", fast_mods)
+                    self.assertIn(f"src/Uniform2752FinalPProductCell{q_chk}_16Step{step}.lean", latest_mods)
 
         # Every latest-batch cell module must be committed on disk; any prior-batch module present
         # on disk (e.g. on main after landing active batches) must also match byte-for-byte.
@@ -159,13 +195,30 @@ class TestCandidateProductCells(unittest.TestCase):
                     f"missing discarded rad entry {k3} at ({q}, {u})",
                 )
 
-            # 2. Generated Defs.lean must contain radBank and the exact hex literal for m >= 5.
+            # 2. Check the literal emission before C1 synthesis as well as the final bank.
             cell_mods = (
                 pcells.emit_cell_modules_v2(store) if q >= 9 else pcells.emit_cell_modules(store)
             )
             defs_txt = cell_mods[f"src/Uniform2752FinalPProductCell{q}_{u}Defs.lean"].decode("utf-8")
+            if pcells.uses_shared_guard(q, u):
+                tag = f"{q}_{u}"
+                self.assertIn(f"def valTBank{tag} : NatBank := eval% buildValTBank fullLow {q} {u}", defs_txt)
+                low = "Low" if u == 32 else ""
+                suffix = "_low" if u == 32 else ""
+                self.assertIn(
+                    f"def radBank{tag}{suffix} : NatBank := eval% buildRadBank{low}FromValT fullLow valTBank{tag} {q} {u}",
+                    defs_txt,
+                )
+                self.assertIn(f"radBank{tag}{suffix}.get ((j * 9 + k) * 32 + m)", defs_txt)
+                # The checked evaluator replaces these literal cases in the delivered modules.
+                # Still parse every original coordinate and run the discarded-query checks.
+                raw = pcells._emit_cell_modules_v2_raw(store)
+                defs_txt = raw[f"src/Uniform2752FinalPProductCell{tag}Defs.lean"].decode()
             self.assertIn(f"def radBank{q}_{u} : NatBank :=", defs_txt)
             sample_k3, sample_val = nz_m_ge_5[0]
+            if "eval% buildRawRadBank" in defs_txt:
+                self.assertEqual(parse_packed_rad(defs_txt), emitted)
+                defs_txt = "\n".join(pcells._literal_rad_cases(f"{q}_{u}", emitted))
             self.assertIn(f"| {sample_k3[2]} => 0x{sample_val:x}", defs_txt)
             self.assertEqual(parse_emitted_raw_rad(defs_txt, q, u), emitted)
 

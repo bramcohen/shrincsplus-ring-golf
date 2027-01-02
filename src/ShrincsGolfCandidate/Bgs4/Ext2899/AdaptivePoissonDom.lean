@@ -3,6 +3,7 @@ import Mathlib.Algebra.Polynomial.Coeff
 import Mathlib.Algebra.Polynomial.Eval.Degree
 import Mathlib.Algebra.Polynomial.BigOperators
 import Mathlib.Data.Nat.Choose.Bounds
+import Mathlib.Tactic.FieldSimp
 
 /-!
 # EXT-2: adaptive early hits against counter-mode short `R` are Poisson dominated (`AdaptivePoissonDom.lean`)
