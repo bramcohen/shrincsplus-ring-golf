@@ -2,8 +2,9 @@ import Uniform2754RimArithmeticScalePair
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Pool.ScaleDirect
 
-theorem unique_bank {H : ℕ} (B : Bank H) : B = initial H :=
-  Subtype.ext B.property
+theorem unique_bank {H : ℕ} (B : Bank H) : B = initial H := by
+  rcases B with ⟨_, rfl⟩
+  rfl
 #print axioms unique_bank
 
 def bank9 : Bank 9 := initial 9
