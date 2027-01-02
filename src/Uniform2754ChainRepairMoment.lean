@@ -16,9 +16,8 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
 namespace Coins
 namespace Visits
-open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
+open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket uncovered started charge bucketHit StatePrice)
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -71,7 +70,6 @@ end
 
 section
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def offsets (f : StatePrice) : ℕ → StatePrice
@@ -109,7 +107,6 @@ theorem decompose (f : StatePrice) :
 #print axioms decompose
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -159,7 +156,6 @@ theorem applyBasis (j : Fin 11) (x : Word4) (fresh : Bool) (S : Set4) (g : ℕ �
 end
 
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -212,7 +208,6 @@ theorem columnsEqual (j : Fin 11) (x : Rank8 j) (S : Set4) :
 end
 
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -257,7 +252,6 @@ end
 
 section
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def openMask (A : Finset (Fin n)) (r : Fin n → Run) :=
@@ -311,7 +305,6 @@ theorem atInsert (a : i∉A) (m : r∈traces A) {z : Run} {fresh : Bool} (q : z�
 #print axioms atInsert
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def directSum (A K : Finset (Fin n)) (f : StatePrice) :=
@@ -384,7 +377,6 @@ theorem counted (h : K⊆A) (f : StatePrice) :
 end
 
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 theorem liveStart (m : r∈incomingRuns A K) :
@@ -442,7 +434,6 @@ end
 
 section
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -489,7 +480,6 @@ theorem twoAverages (N : ℕ) (P : Ask) (j : Fin 11) (A K : Finset (Fin n)) :
 #print axioms twoAverages
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -531,7 +521,6 @@ theorem closing (j : Fin 11) (mid : j.val=7 ∨ j.val=8) (c : ℕ) (q z : ℕ)
 end
 
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def march (a b : ℚ) (g : ℕ → ℚ) (j : ℕ) := a*g j+b*g (j+1)
@@ -581,7 +570,6 @@ theorem marchStep (j : Fin 11) (x : Word4) (fresh : Bool) (S : Set4) (W : Chart)
 #print axioms marching
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
