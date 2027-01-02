@@ -22,15 +22,14 @@ set_option exponentiation.threshold 550
 namespace Uniform2752.Reader.FocusedFoot
 open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open Alias29.Shortage (Ans)
-open Alias29.U2754.Images (RawTable Bank)
+open Alias29.U2754.Images (RawTable)
 open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2752.CountScreen (newCT)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows
 open Uniform2752.Reader.Prep.Measure
 open Uniform2752.Reader.Program (queryList queryList_cons)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (TopReplay)
+
 open scoped Classical
 attribute [local irreducible] layoutDeep
 noncomputable section
@@ -208,24 +207,24 @@ theorem queryList_and_eval_eq {β : Type} (p : OracleComp HashSpec β) (x y : Qu
 /-- Agreement on the top-leaf queries (under `mixed r`) and on `TopReplay.keptScan r h`
 preserves both `TopReplay.normalized r` and `TopReplay.keptScan r`. -/
 theorem extra_scan_fixed {r : RawTable} {h g : Hash}
-    (leavesSame : ∀ q ∈ queryList (TopReplay.mixed r h)
+    (leavesSame : ∀ q ∈ queryList (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed r h)
         (Uniform2752.Reader.PlaceLayers.layerLeaves 0 3 0),
-      TopReplay.mixed r h q = TopReplay.mixed r g q)
-    (held : ∀ q, TopReplay.keptScan r h q → h q = g q) :
-    TopReplay.normalized r h = TopReplay.normalized r g ∧
-    TopReplay.keptScan r h = TopReplay.keptScan r g := by
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed r h q = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed r g q)
+    (held : ∀ q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.keptScan r h q → h q = g q) :
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.normalized r h = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.normalized r g ∧
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.keptScan r h = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.keptScan r g := by
   have hleaves := (queryList_and_eval_eq
     (Uniform2752.Reader.PlaceLayers.layerLeaves 0 3 0)
-    (TopReplay.mixed r h) (TopReplay.mixed r g) leavesSame).2
-  have hscan : TopReplay.scan r h = TopReplay.scan r g := by
-    unfold TopReplay.scan
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed r h) (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed r g) leavesSame).2
+  have hscan : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan r h = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan r g := by
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan
     rw [hleaves]
-  have hrun := queryList_and_eval_eq (TopReplay.scan r h) h g held
+  have hrun := queryList_and_eval_eq (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan r h) h g held
   constructor
-  · unfold TopReplay.normalized
+  · unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.normalized
     rw [← hscan, hrun.2]
   · funext q
-    unfold TopReplay.keptScan
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.keptScan
     rw [← hscan, hrun.1]
 
 #print axioms local_checked

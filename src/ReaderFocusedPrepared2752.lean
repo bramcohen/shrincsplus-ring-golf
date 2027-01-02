@@ -12,7 +12,7 @@ namespace Uniform2752.Reader.FocusedOwner
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
 open Alias29.SearchCost (lost)
-open Alias29.U2754.Images (Bank)
+
 open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
@@ -41,7 +41,7 @@ open Uniform2752.Reader.PM (Zeros Nonces packets siteIndex)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
   (isQuarter packed owners ring_inj)
-open Uniform2754.Calls (Wire)
+
 open ShrincsGolfCandidate.S2795.Wire (query_word unpackWord)
 open scoped Classical
 set_option autoImplicit false
@@ -68,7 +68,7 @@ theorem TreeModel.evalPhys_region {Q V : Type} [DecidableEq Q] (T : TreeModel Q 
 def zeroMenu (p : Place) : Zeros p := fun _ => (0, 0)
 
 def E (p : Place) (q : Query) : Prop :=
-  (¬ ∃ r : Wire.Ring, isQuarter r ∧ ringQuery r = q) ∨
+  (¬ ∃ r : _root_.Uniform2754.Calls.Wire.Ring, isQuarter r ∧ ringQuery r = q) ∨
   (∃ j : Nonces p, ringQuery (packets p (zeroMenu p) j) = q)
 
 def focus {D : Finset Query} (E : Place → Query → Prop) (p : Place)
@@ -185,7 +185,7 @@ private theorem height_count_cases (p : Place) :
 private theorem atom_ring_eq (p : Place) (r : Fin 2) (site : Fin 256) (deg : Fin 8)
     (nonce : Fin 5) (x y : Uniform2752.GiveUp.LogRows.Orders.OwnerModel.Endpoint) :
     (Atom.ring r site deg nonce x y).query p =
-      ringQuery ⟨Wire.widen (packed p), r, site, deg, nonce, x, y⟩ := by
+      ringQuery ⟨_root_.Uniform2754.Calls.Wire.widen (packed p), r, site, deg, nonce, x, y⟩ := by
   unfold Atom.query ringQuery
   rw [Atom.code, position_eq_packed]
 
@@ -200,14 +200,14 @@ theorem focused_port_in_E (p : Place) (i : Ports (height p).count) :
     have eq := congrArg (fun q : Query => q.2.toNat) hr
     rw [Atom.read, Atom.code] at eq
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound] at eq
-    exact Wire.separate r ⟨Wire.widen (position p), o, x, y⟩ eq
+    exact _root_.Uniform2754.Calls.Wire.separate r ⟨_root_.Uniform2754.Calls.Wire.widen (position p), o, x, y⟩ eq
   | merge h j x y =>
     left
     rintro ⟨r, _, hr⟩
     have eq := congrArg (fun q : Query => q.2.toNat) hr
     rw [Atom.read, Atom.code] at eq
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound] at eq
-    exact Wire.upper_ring (position p) (.merge h j) _ _ r eq.symm
+    exact _root_.Uniform2754.Calls.Wire.upper_ring (position p) (.merge h j) _ _ r eq.symm
   | ring r site deg nonce x y =>
     by_cases hq : r.val = 1 ∧ deg.val = 7
     · right
@@ -333,7 +333,7 @@ theorem first_of_prepared {ι : Type} {g : Hash} {s : MachineState}
 private theorem extend_focus_eq_read {D : Finset Query} (C : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) (p : Place) (x : D → Ans)
     (v : Uniform2752.Reader.Prep.Measure.Owner.Row D p) {q : Query} (hq : E p q)
-    (hb : Bank.book ⊆ D) :
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) :
     let A : Basis D :=
       ⟨ownerCarry hb C, focusedEntry input, fun _ _ => Equiv.Perm.refl _,
        ownerCarry_hi hb C, fun _ _ _ _ => rfl⟩
@@ -364,12 +364,12 @@ private theorem extend_focus_eq_read {D : Finset Query} (C : Calls D)
     unfold Basis.read
     rw [dif_neg hmem]
 
-def focusedOwnerFacts {D : Finset Query} (hb : Bank.book ⊆ D)
+def focusedOwnerFacts {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (C : Calls D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (x : D → Ans) :
     OwnerFacts (Uo₀ hb (focusedCalls C E (focusedEntry input))) p x := by
   let C' := focusedCalls C E (focusedEntry input)
-  let one : ∀ q : Query, q.1 = 0 → q ∈ D := fun _ h => hb (Bank.included h)
+  let one : ∀ q : Query, q.1 = 0 → q ∈ D := fun _ h => hb (_root_.Alias29.U2754.Images.Bank.included h)
   let hdr : Header D 0 p (digit p 0) (upperDigits p 0) :=
     header (p := p) (i := 0) (fun _ => one _ rfl)
   let A : Basis D :=

@@ -7,8 +7,8 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2752.Reader.PM
 open Uniform2754.Calls.Wire (widen)
 open Physical (packed)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted)
+
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open scoped Classical
 noncomputable section
@@ -31,18 +31,18 @@ theorem readsOff (ne : z ≠ p) (agree : ∀ u ∈ D, Away p u → q u = g u) :
   exact ne (Uniform2752.Reuse.Mask.Addr.leaf.inj (ok.2 _ e)).symm
 
 theorem replayAt (hb : Bank.book ⊆ D) (same : LocalReads D p q g)
-    (tag : Chain.Header p f.header) (e : ℕ) (he : e ≤ 7) :
+    (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p f.header) (e : ℕ) (he : e ≤ 7) :
     f.node q e = f.node g e := by
   refine Fill.node_eq q f g ?_ e he
   intro j _
   unfold Fill.input
-  split <;> exact same _ (hb (Bank.included rfl)) (Chain.allowed tag)
+  split <;> exact same _ (hb (Bank.included rfl)) (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.allowed tag)
 
 theorem AtSite.chainHeader {r : Fin 2} {s : Fin 256} (site : AtSite f p r s) :
-    Chain.Header p f.header := by
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p f.header := by
   have h := site.header
   simp only [widen,packed] at h
-  unfold Chain.Header Packets.pos
+  unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos
   omega
 
 theorem AtRank.transfer (atI : AtRank q zeros o t i f)

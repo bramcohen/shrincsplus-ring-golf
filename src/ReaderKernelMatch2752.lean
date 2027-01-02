@@ -22,7 +22,7 @@ set_option exponentiation.threshold 550
 
 namespace Uniform2752.Reader.KernelMatch
 open Finset ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog)
+
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -131,7 +131,7 @@ theorem match_rows {E B : Type} [Fintype E] (base : E → B)
 section RowsMatch
 variable {J Z : Type} [Fintype Z] [DecidableEq J]
   (F : J → Failures) (T : Tags J Z)
-  (a : Adversary SignerLog.sub.sizes) (D : Finset Query) (R : Type)
+  (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (D : Finset Query) (R : Type)
 
 /-- The base projection on `Rows T a D R`, preserving both the raw-table ticket `e.2.1`
 and the private-coin ticket `e.2.2.2.1`. -/

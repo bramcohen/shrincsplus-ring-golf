@@ -8,8 +8,8 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2752.Reader.PM
 open Uniform2754.Calls.Wire (widen)
 open Physical (packed)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+
+
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill quarterFill halfFill)
 noncomputable section
 set_option autoImplicit false
@@ -19,13 +19,13 @@ set_option maxRecDepth 16000
 variable {p : P} {o : Owner p} {t : Fin 6} {i : Rank p t} {zeros : Zeros p}
   {H ptr : BitVec 64} {s a : MachineState} {child : Bool → Fill} {q : Hash}
 
-theorem physicalHeader (tag : Chain.Header p H) :
+theorem physicalHeader (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p H) :
     H.toNat = 231 + (widen (packed p)).val * 2^8 := by
-  unfold Chain.Header Packets.pos at tag
+  unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos at tag
   simp only [widen,packed]
   omega
 
-theorem halfRank (h : t.val < 2) (tag : Chain.Header p H)
+theorem halfRank (h : t.val < 2) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p H)
     (each : ∀ b, QuarterAt zeros (branchCell o h i b) (child b))
     (left : (halfFill s H o.val ⟨t.val,h⟩ ptr).left = (child false).node q 0)
     (right : (halfFill s H o.val ⟨t.val,h⟩ ptr).right = (child true).node q 0) :
@@ -39,7 +39,7 @@ def quarterAtRank (a : MachineState) (H : BitVec 64) (o : Owner p) (h : 2 ≤ t.
     (i : Rank p t) : Fill :=
   quarterFill a H o.val ⟨(t.val-2)/2,by omega⟩ ⟨(t.val-2)%2,by omega⟩ (cell o h i).2
 
-theorem quarterRank (h : 2 ≤ t.val) (tag : Chain.Header p H)
+theorem quarterRank (h : 2 ≤ t.val) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p H)
     (small : (quarterAtRank a H o h i).right.hi.toNat < 2)
     (left : projectTriple (quarterAtRank a H o h i).left = (zeros (cell o h i).1).1)
     (right : projectTriple (quarterAtRank a H o h i).right = (zeros (cell o h i).1).2) :

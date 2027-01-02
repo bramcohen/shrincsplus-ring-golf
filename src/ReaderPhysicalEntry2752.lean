@@ -9,7 +9,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame_msg)
 open Uniform2752.Reader.PM (Away)
 open Uniform2752.Reuse.Mask (Addr)
-open Uniform2752.SignRows (Stages)
+
 open Uniform2752.Asked (eval_on_calls)
 open Uniform2752.GiveUp.Phys.LogCapPrefix (active_i_lt)
 open Uniform2752.GiveUp.Phys.LogCapTail (seed_row)
@@ -18,7 +18,7 @@ open _root_.Alias29.U2752.LogCap (answer saltAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages
   (Clean ownerStart startup tailLoaded)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid launchVisit model ReturnedOffer Payment)
+  (Paid launchVisit model ReturnedOffer)
 open Installed (framedAway)
 noncomputable section
 set_option autoImplicit false
@@ -71,19 +71,19 @@ theorem entryWords (key : x.sk = y.sk) (message : x.m = y.m) (idx : x.i = y.i) :
     exact same _ (framedAway p _ (by rw [frame_msg]; rfl))
 
 theorem ownerCarryAway (out : ReturnedOffer x v t)
-    (stagesEq : Payment.stages x = Payment.stages y) (place : x.p = y.p) :
-    Payment.result x .ht0 = Payment.result y .ht0 := by
+    (stagesEq : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages y) (place : x.p = y.p) :
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result x .ht0 = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result y .ht0 := by
   obtain ⟨_,_,_,_,_,_,launch,cut,_⟩ := out
   have reached := (launchVisit launch).1
-  have early : ((Payment.stages x).r3 x.h x.p).2.1 = true ∧
-      ((Payment.stages x).r2 x.h x.p).2.1 = true := cut.facts.2.2.1
-  have top : (Payment.stages x).r3 x.h x.p = (Payment.stages x).r3 y.h x.p :=
+  have early : ((_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r3 x.h x.p).2.1 = true ∧
+      ((_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r2 x.h x.p).2.1 = true := cut.facts.2.2.1
+  have top : (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r3 x.h x.p = (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r3 y.h x.p :=
     cleanUpper same (by intro e; cases e) reached.top
-  have mid : (Payment.stages x).r2 x.h x.p = (Payment.stages x).r2 y.h x.p := by
-    rw [Stages.r2,Stages.r2,← top]
+  have mid : (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r2 x.h x.p = (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r2 y.h x.p := by
+    rw [_root_.Uniform2752.SignRows.Stages.r2,_root_.Uniform2752.SignRows.Stages.r2,← top]
     exact cleanUpper same (by intro e; cases e) (reached.middle early.1)
-  change (Payment.stages x).r1 x.h x.p = (Payment.stages y).r1 y.h y.p
-  rw [← stagesEq,← place,Stages.r1,Stages.r1,← mid]
+  change (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x).r1 x.h x.p = (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages y).r1 y.h y.p
+  rw [← stagesEq,← place,_root_.Uniform2752.SignRows.Stages.r1,_root_.Uniform2752.SignRows.Stages.r1,← mid]
   exact cleanUpper same (by intro e; cases e) (reached.bottom early.1 early.2)
 
 theorem modelEntryAway (out : ReturnedOffer x v t)
@@ -91,8 +91,8 @@ theorem modelEntryAway (out : ReturnedOffer x v t)
     (idx : x.i = y.i) (place : x.p = y.p) :
     modelEntry x = modelEntry y := by
   obtain ⟨state,salt,digest⟩ := entryWords same key message idx
-  have stagesEq : Payment.stages x = Payment.stages y := by
-    unfold Payment.stages
+  have stagesEq : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages x = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages y := by
+    unfold _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.stages
     rw [state,salt,digest]
   have target := ownerCarryAway same out stagesEq place
   unfold modelEntry model

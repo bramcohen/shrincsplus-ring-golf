@@ -10,7 +10,7 @@ open MenuRisk (Width)
 open _root_.Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open _root_.Alias29.U2752.Signer.Scan.Reveal.Opening (Row)
 open _root_.Alias29.U2752.Signer.MenuChain (load)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache
   (Fill History Slot quarterSlot halfSlot addrOf quarterFill halfFill)
 open scoped Classical
@@ -61,7 +61,7 @@ def Operands (zeros : Zeros p) : Prop :=
     f.right.hi.toNat < 2 ∧ projectTriple f.left = (zeros (cell o h i).1).1 ∧
       projectTriple f.right = (zeros (cell o h i).1).2
 
-theorem readQuarter (tag : Chain.Header p r.header)
+theorem readQuarter (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p r.header)
     (hist : History q p r.before r.kept r.after)
     (o : Owner p) {t : Fin 6} (h : 2 ≤ t.val) (i : Rank p t)
     (mem : r.quarter o h i ∈ r.kept) :
@@ -70,7 +70,7 @@ theorem readQuarter (tag : Chain.Header p r.header)
   unfold quarter at mem
   exact (hist.quarterStored tag mem).1
 
-theorem readRank (tag : Chain.Header p r.header)
+theorem readRank (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p r.header)
     (hist : History q p r.before r.kept r.after) (ops : r.Operands zeros)
     (o : Owner p) (t : Fin 6) (i : Rank p t) (mem : r.present o t i) :
     AtRank q zeros o t i (r.readFill o t i) := by
@@ -104,7 +104,7 @@ def block (success : Prop) (pick : (o : Owner p) → (t : Fin 6) → Option (Ran
   fill := r.readFill
   chosen := pick
 
-theorem filled (tag : Chain.Header p r.header)
+theorem filled (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header p r.header)
     (hist : History q p r.before r.kept r.after) (ops : r.Operands zeros)
     {blocks : ∀ z, Block z} (u : Block.Requests q blocks)
     {ok : Prop} {pick : (o : Owner p) → (t : Fin 6) → Option (Rank p t)}

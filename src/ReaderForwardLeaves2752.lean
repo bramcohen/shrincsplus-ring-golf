@@ -24,7 +24,7 @@ set_option exponentiation.threshold 550
 namespace Uniform2752.Reader.ForwardLeaves
 open Finset ShrincsGolf
 open Alias29.Shortage (Ans)
-open Alias29.U2754.Images (RawTable Bank unpackCoefficients)
+open Alias29.U2754.Images (RawTable unpackCoefficients)
 open Short2755.Primary.RootGame.Alias29.External (Experiment)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (TagInputs)
 open Uniform2752.Reuse.Mask
@@ -139,15 +139,15 @@ theorem forwardLeavesOf_pos (D : Finset Query) (coin : Draw)
   Root.positive unpackCoefficients coin tree z
 
 /-- Concrete forward pre-selector leaf law for `(D, hb, C)`. -/
-def forwardLeaves (D : Finset Query) (_hb : Bank.book ⊆ D) (_C : Calls D) :
+def forwardLeaves (D : Finset Query) (_hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (_C : Calls D) :
     Σ (Z : Type) (_ : Fintype Z), Leaves (RawTable × Experiment.Seed D) Z :=
   forwardLeavesOf D unitDraw (fun _ _ => Block.finish (D → Ans))
 
-theorem forwardLeaves_rep (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D) :
+theorem forwardLeaves_rep (D : Finset Query) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D) :
     (forwardLeaves D hb C).2.2.Represents (avgKeys nu (Experiment.original D)) :=
   forwardLeavesOf_rep D unitDraw (fun _ _ => Block.finish (D → Ans))
 
-theorem forwardLeaves_pos (D : Finset Query) (hb : Bank.book ⊆ D) (C : Calls D)
+theorem forwardLeaves_pos (D : Finset Query) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D)
     (z : (forwardLeaves D hb C).1) :
     0 < (forwardLeaves D hb C).2.2.p z :=
   forwardLeavesOf_pos D unitDraw (fun _ _ => Block.finish (D → Ans)) z
@@ -172,14 +172,14 @@ def tagInputsOf (coin : Draw) (tree : RawTable × SecretKey → coin.I → Block
   rep := TagLaw.represents D coin tree
 
 /-- Construct `TagInputs` directly from `forwardLeaves D hb C` and any selector `sel`. -/
-def tagInputs2752 (hb : Bank.book ⊆ D) (C : Calls D)
+def tagInputs2752 (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D)
     (sel : (forwardLeaves D hb C).2.2.LiveLeaf
       (fun k => Alias29.Shortage.usable (productFail (L2752 D) (W2752 Ut Us Ub Uo) k)) → Draw) :
     TagInputs D Ut Us Ub Uo :=
   tagInputsOf D Ut Us Ub Uo unitDraw (fun _ _ => Block.finish (D → Ans)) sel
 
 /-- Inhabited `TagInputs` instance using the trivial one-point selector `unitDraw`. -/
-def tagInputs2752_unit (hb : Bank.book ⊆ D) (C : Calls D) :
+def tagInputs2752_unit (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : Calls D) :
     TagInputs D Ut Us Ub Uo :=
   tagInputs2752 D Ut Us Ub Uo hb C (fun _ => unitDraw)
 

@@ -29,9 +29,9 @@ open Alias29.U2752.Top
 open Uniform2752.Asked (calls eval_on_calls calls_subset_footprint)
 open Uniform2752.KeyTreeSep (QAll qall_bind qall_query qall_pure footprint_of_qall)
 open RiscvZkvm.Rv64
-open Alias29.U2752.Signer.Scan (HT3)
+
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves answer_root label_eq_of_fullPass)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -281,9 +281,9 @@ theorem topRead_glue {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3) (h₁
 
 /-- Successful HT3 top-scan cylinder witness (`ReaderTopCylinder2752.md` §2). -/
 def topHit {D : Finset Query} (t : Tri 3) (r : J_HT3 D → Option Ans) (b : Opp 3) : Prop :=
-  ∃ (x : A5.Paid) (d w : MachineState), A5.Launch x d w ∧
+  ∃ (x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid) (d w : MachineState), _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d w ∧
     inputLeaves x.h x.sk = scanInput t ∧ r = topRead t x.h ∧
-    ∀ i, (b i).val = HT3.label d i.val
+    ∀ i, (b i).val = _root_.Alias29.U2752.Signer.Scan.HT3.label d i.val
 
 /-- Unconditional commonality of `topHit` (`ReaderTopCylinder2752.md` §2, `4.2.1.2.1.1.7`). -/
 theorem top_common {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
@@ -308,22 +308,22 @@ theorem top_common {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
 def topCyl {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3) : Cylinders (J_HT3 D) 3 :=
   ⟨topHit t, top_common hb t⟩
 
-private theorem ht3_label_lt (d : MachineState) (r : ℕ) : HT3.label d r < 2 ^ 128 := by
-  unfold HT3.label HT3.value
-  have h1 := (d.getMem (HT3.ptr (HT3.sibling r 0))).isLt
-  have h2 := (d.getMem (HT3.ptr (HT3.sibling r 0) + 8)).isLt
+private theorem ht3_label_lt (d : MachineState) (r : ℕ) : _root_.Alias29.U2752.Signer.Scan.HT3.label d r < 2 ^ 128 := by
+  unfold _root_.Alias29.U2752.Signer.Scan.HT3.label _root_.Alias29.U2752.Signer.Scan.HT3.value
+  have h1 := (d.getMem (_root_.Alias29.U2752.Signer.Scan.HT3.ptr (_root_.Alias29.U2752.Signer.Scan.HT3.sibling r 0))).isLt
+  have h2 := (d.getMem (_root_.Alias29.U2752.Signer.Scan.HT3.ptr (_root_.Alias29.U2752.Signer.Scan.HT3.sibling r 0) + 8)).isLt
   omega
 
 /-- Unconditional physical selection for HT3 (`ReaderTopCylinder2752.md` §3, `4.2.1.2.1.1.8`). -/
 theorem top_covers {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
-    {x : A5.Paid} {d w : MachineState} (launch : A5.Launch x d w)
+    {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d w : MachineState} (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d w)
     (tagged : inputLeaves x.h x.sk = scanInput t)
     (v : J_HT3 D → Ans)
     (agree : ∀ j, j.val.val ∈ calls x.h (fullPass (scanInput t)) →
       v j = x.h j.val.val) :
     ∃ b, (topCyl hb t).select v = some b ∧
       (w.getMem 0x18f0).toNat = (b x.p.2.2.2).val % 55304 := by
-  let b : Opp 3 := fun i => ⟨HT3.label d i.val, ht3_label_lt d i.val⟩
+  let b : Opp 3 := fun i => ⟨_root_.Alias29.U2752.Signer.Scan.HT3.label d i.val, ht3_label_lt d i.val⟩
   have hok : (topCyl hb t).success (topRead t x.h) b :=
     ⟨x, d, w, launch, tagged, rfl, fun _ => rfl⟩
   have hmatch : Cylinders.matchesBlock (topRead t x.h) v := by
@@ -334,7 +334,7 @@ theorem top_covers {D : Finset Query} (hb : Bank.book ⊆ D) (t : Tri 3)
       exact agree j hmem
     · cases h
   refine ⟨b, (topCyl hb t).select_of_success hok hmatch, ?_⟩
-  rw [launch.top.target, HT3.word, BitVec.toNat_ofNat]
+  rw [launch.top.target, _root_.Alias29.U2752.Signer.Scan.HT3.word, BitVec.toNat_ofNat]
   exact Nat.mod_eq_of_lt ((Nat.mod_lt _ (by decide)).trans (by decide : 55304 < 2 ^ 64))
 
 #print axioms tip_in

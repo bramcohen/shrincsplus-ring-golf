@@ -39,7 +39,7 @@ open _root_.Alias29.U2752.LogCap (tailEntry answer saltAt)
 open _root_.Alias29.U2752.Top (root scanFull)
 open _root_.Alias29.U2752.Signer.TopTokens (mark)
 open _root_.Alias29.Images.FieldTree (Node)
-open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Images (request installationSeed)
 open Uniform2752.Digest (Place pick)
 open Uniform2752.Digest.Payment (held)
 open scoped Classical
@@ -56,7 +56,7 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {R : Type} [Fintype R] {D : Finset Query}
 
 /-- Canonical `ReturnChoice.Source` attached to an installed member of `directRows d hb`. -/
-def sourceOfDirect (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+def sourceOfDirect (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     [MemberTab (Member F T a D R) D] (Q : ℕ) (mem : Member F T a D R) :
     ReturnChoice.Source Supplier.Var where
   menu := (compiled (directRows d hb) Q mem).menu
@@ -68,7 +68,7 @@ def sourceOfDirect (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
 
 /-- Every usable triple on `directRows d hb` with an active signing step satisfies
 `(sourceOfDirect d hb Q mem).Fits D w`. Unconditional (zero open census premises). -/
-theorem fitted_of_direct (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+theorem fitted_of_direct (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     [MemberTab (Member F T a D R) D] (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
@@ -89,7 +89,7 @@ theorem fitted_of_direct (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆
   let w := runTrial (directRows d hb) Q sites back inside z
   have scan := directScan d hb Q sites back ω z.2.1 z.2.2
   have x := runMatch (directRows d hb) Q sites back ω z.2.1 z.2.2 inside hb scan
-    (fun m => hb (Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
+    (fun m => hb (_root_.Alias29.U2754.Images.Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
   have top : evalWithAnswerFn w.h (root scanFull w.sk) = some (sourceOfDirect d hb Q mem).pair :=
     activeTop act sign scan
   exact ReturnChoice.Source.fitted x rfl rfl
@@ -100,7 +100,7 @@ by composing `directFixed`, `fitted_of_direct`, `TracedReceipt.tracedOf` (`place
 `hlive_of_kept`, and `CatalogMatch.issuedAt_of_routed`.
 Premises: `h_catalog` (`4.5.4`), `h_act_sub` (`4.5.7` / Catch C1), `h_excl` (`4.5.7` /
 `8.2.7.5.2.5`), `h_prod` (`4.5.4` / `5.7.2–4`). -/
-theorem issuedEvidence_of_direct (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
+theorem issuedEvidence_of_direct (d : DirectData (Member F T a D R)) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     [MemberTab (Member F T a D R) D] (Q : ℕ)
     (sites : ∀ sk b, request (installationSeed sk) b ∈ D)
     (back : LocalPool (Rows T a D R) D (Q - 6) → Half → Half → Tables D)
@@ -125,7 +125,7 @@ theorem issuedEvidence_of_direct (d : DirectData (Member F T a D R)) (hb : Bank.
   intro t _ _ act sign
   have scan := directScan d hb Q sites back ω z.2.1 z.2.2
   have x := runMatch (directRows d hb) Q sites back ω z.2.1 z.2.2 inside hb scan
-    (fun m => hb (Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
+    (fun m => hb (_root_.Alias29.U2754.Images.Bank.included (saltWire (key z.2.1 z.2.2) m).1.1)) messages
   have fit : s.Fits D w := fitted_of_direct d hb Q sites back inside messages z u act sign
   have hsub : ∀ q, w.kept q → (directRows d hb mem).signing.accepted q :=
     fun q hq => h_act_sub mem q (x.active ▸ hq)

@@ -21,7 +21,7 @@ namespace Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.L
 open ShrincsGolf Finset
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
-open _root_.Alias29.U2752 (SignerLog)
+
 open _root_.Uniform2752.Reader.Prep (Tags)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.Channel (real)
@@ -100,7 +100,7 @@ column gate of `P.expanded n back` satisfies `Place` with the same common backgr
 layer, tree, labels, and suffix (`1.1.1.13.9.1`, `9.1.1.2`). -/
 theorem Template.expanded_place_bg
     {J Z K V : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
-    {T : Tags J Z} {a : Adversary SignerLog.sub.sizes} {D : Finset Query}
+    {T : Tags J Z} {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {D : Finset Query}
     {R : Type} [Fintype R] (P : Template K V (eligible F T a D R))
     (n : ℕ) (back : LocalPool (Rows T a D R) D n → Half → Half → Tables D)
     (ω : {w // (P.expanded n back).usable w}) (i j : Half) :

@@ -7,7 +7,7 @@ open Short2755.Primary.RootGame.FitsCert (P)
 open Uniform2752.Reader.PM (Away)
 open Uniform2754.Calls.Wire (widen)
 open Physical (packed Slot)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain)
+
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Fill)
 open scoped Classical
 noncomputable section
@@ -25,18 +25,18 @@ theorem Snapshot.fillHeader (r : Snapshot z) (o : Owner z) (t : Fin 6) (i : Rank
 
 theorem physicalHeaderAt (pick : PointerChoice z) (o : Owner z) (t : Fin 6) (i : Rank z t)
     (mem : i ∈ (physicalBlock sk D q z pick).live o t) :
-    Chain.Header z ((physicalBlock sk D q z pick).fill o t i).header := by
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header z ((physicalBlock sk D q z pick).fill o t i).header := by
   by_cases ex : ∃ r, retainedAt sk D q z r
   · obtain ⟨_,_,real,_⟩ := ex.choose_spec
     rw [physicalBlock,Block.ofRetained,dif_pos ex]
-    change Chain.Header z (ex.choose.readFill o t i).header
+    change _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header z (ex.choose.readFill o t i).header
     rw [Snapshot.fillHeader]
     exact real.1
   · rw [physicalBlock,Block.ofRetained,dif_neg ex] at mem
     exact False.elim (Finset.notMem_empty i mem)
 
 theorem Block.liveLabels (b : Block z) (hb : Bank.book ⊆ D) (same : LocalReads D z q g)
-    (tag : ∀ o t i, i ∈ b.live o t → Chain.Header z (b.fill o t i).header)
+    (tag : ∀ o t i, i ∈ b.live o t → _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Header z (b.fill o t i).header)
     (o : Owner z) (t : Fin 6) (d : Fin 8) :
     b.values q o t d = b.values g o t d ∧ b.selected q o t d = b.selected g o t d := by
   have labels (i : Rank z t) (hi : i ∈ b.live o t) :
