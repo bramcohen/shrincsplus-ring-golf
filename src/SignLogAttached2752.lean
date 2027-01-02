@@ -9,6 +9,7 @@ statements are main's with `im` in place of `image`.
 
 * `Stores.save_run'`, `pay_run'`, `profile_run'`, `enter_decode'`, `decode'`, `to_attached'`,
   `attached_eq'`, `attached_frame'`, `decoded'`: main's lemmas, on `im`.
+* `Ready.attached'`: this prefix from the selected digest, state pointer and paid count.
 * `Live.attached'`: main's `Live.attached`, selected by `selectPhys`. The entry to the tree walk
   holds after 310 steps on `im`.
 * `AttachedOnly'`, `AttachedOnly'.paidOnly`: main's reduction of `PaidOnly` to the continuation at
@@ -319,28 +320,33 @@ private theorem Ready.salt (ready : Ready entry h (2^25 - (n+1)) s) (a : BitVec 
   exact ⟨lo, hi⟩
 
 
+/-- The decoder and profile use the scan state, its state pointer and paid count,
+and the selected digest's arguments. The invariant for prior visits is unnecessary. -/
+theorem Ready.attached' (ready : Ready entry h (2^25 - (n+1)) s) (fuel : n < 2^25)
+    (state : s.getReg .x2 = 0x18d0) (slots : (s.getMem 0x18d8).toNat + (k+1) = 26)
+    (pick : Digest.pick mark a = some p) (pay : Paying s t (2^25 - (n+1)) a p) :
+    ∃ u, Steps im t 310 424 u ∧ AttachedEntry entry h s u n k a p := by
+  have base := (pay.keep .x2 (by decide)).trans state
+  obtain ⟨u,run,_,pc,ub,row,pair,bit,ix,paid,lo,hi⟩ := Stores.to_attached' pay.pc base
+  have raw : t.getMem 4160 = a.extractLsb' 0 64 :=
+    (pay.memory _).trans (ready.call.answer a 0 (by decide))
+  obtain ⟨low, high⟩ := ready.salt a
+  refine ⟨u,run,pc,ub,row.trans pay.row,pair.trans pay.pair,bit.trans pay.bit,?_,?_,
+    ⟨lo.trans ((pay.memory _).trans low), hi.trans ((pay.memory _).trans high)⟩,
+    Stores.decoded' pay.pc base run pay.args pick raw,
+    fun x hx => (Stores.attached_frame' pay.pc base run x hx).trans (pay.memory x)⟩
+  · rw [ix, pay.counter, show 2^25 - (n+1) + 1 = 2^25 - n by omega]
+  · rw [paid, pay.outside _ (by unfold Outside; decide), BitVec.toNat_add,
+      show (1 : Word).toNat = 1 from rfl]
+    omega
+
 /-- The actual visit prefix. The paid counter increment cannot wrap,
 including when there is no slot left for a retry. -/
 theorem Live.attached' (live : Live entry h mark inv (n+1) (k+1) st s)
     (select : Phys.selectPhys mark st.1 a = some p)
     (pay : Paying s t (2^25 - (n+1)) a p) :
-    ∃ u, Steps im t 310 424 u ∧ AttachedEntry entry h s u n k a p := by
-  have base := (pay.keep .x2 (by decide)).trans live.target.state
-  obtain ⟨u,run,_,pc,ub,row,pair,bit,ix,paid,lo,hi⟩ := Stores.to_attached' pay.pc base
-  have raw : t.getMem 4160 = a.extractLsb' 0 64 :=
-    (pay.memory _).trans (live.ready.call.answer a 0 (by decide))
-  have pick := (Phys.selectPhys_some select).1
-  obtain ⟨low, high⟩ := live.ready.salt a
-  refine ⟨u,run,pc,ub,row.trans pay.row,pair.trans pay.pair,bit.trans pay.bit,?_,?_,
-    ⟨lo.trans ((pay.memory _).trans low), hi.trans ((pay.memory _).trans high)⟩,
-    Stores.decoded' pay.pc base run pay.args pick raw,
-    fun x hx => (Stores.attached_frame' pay.pc base run x hx).trans (pay.memory x)⟩
-  · have bound := live.fuel.2
-    rw [ix, pay.counter, show 2^25 - (n+1) + 1 = 2^25 - n by omega]
-  · have bound := live.paid
-    rw [paid, pay.outside _ (by unfold Outside; decide), BitVec.toNat_add,
-      show (1 : Word).toNat = 1 from rfl]
-    omega
+    ∃ u, Steps im t 310 424 u ∧ AttachedEntry entry h s u n k a p :=
+  live.ready.attached' live.fuel.2 live.target.state live.paid (Phys.selectPhys_some select).1 pay
 
 /-- Only the continuation at 0x1b48 remains for a selected answer.
 The scan has already paid one compression for the digest. -/
@@ -365,6 +371,7 @@ theorem AttachedOnly'.paidOnly {loop : PaidLoop St (BitVec 256)}
 
 #print axioms Stores.to_attached'
 #print axioms Stores.decoded'
+#print axioms Ready.attached'
 #print axioms Live.attached'
 #print axioms AttachedOnly'.paidOnly
 

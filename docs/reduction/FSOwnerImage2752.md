@@ -371,7 +371,20 @@ reaches 0x13c0 with the row, pair and bit registers of `Paying`.
 `history_comparison` keeps the single query on both paths.
 `HistoryExit.issued` identifies it as the whole `jobPhys` trace on a skip.
 On selection the rest of the model trace is the chosen visit's ordered
-calls. Relating those later calls to the machine remains separate.
+calls.
+
+[SignLogSaltAttached2752](../../src/SignLogSaltAttached2752.lean)
+continues the selected path for 310 ordinary instructions (424 cycles)
+to the tree walk at 0x1b48. `attached_comparison` reaches the same
+state on both refreshes. Only the scan HASH has been issued. The
+[paid prologue](../../src/SignLogAttached2752.lean) needs the state
+pointer and paid count alongside the scan and selected arguments.
+The bitmap, coordinate limits and all 27 log words survive its stores.
+
+`attached_issued` identifies the two salt words at 0x70000 and 0x70008
+and the four digest words at 4160 with the salt and digest supplied to
+the model's visit. Its suffix of calls still needs a machine trace
+starting at the tree walk.
 
 ```lean
 theorem feeSkip (none : select' mark st.1 a = none) :

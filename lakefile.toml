@@ -6024,6 +6024,7 @@ globs = [
   "SignLogRowReached2752",
   "SignLogRowRegions2752",
   "SignLogRun2752",
+  "SignLogSaltAttached2752",
   "SignLogSaltFrame2752",
   "SignLogSaltHistory2752",
   "SignLogSaltParse2752",
