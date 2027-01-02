@@ -3051,3 +3051,27 @@ needs = ["git"]
 commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
 line_count = 4
 sha256 = "3e231e6c052368c92c8a055029c45984dda198db3f21a57dae1bc1f926680aed"
+
+[size_provider_overlap_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["fd9c27ff721fab7e5b86e1c5c6ff03b93525a128"]
+line_count = 34
+sha256 = "e4608db43087ca7efb968b8c42f15e4061d1f4a9d2009009749047f8d2904460"
+
+[size_late_precision_2752]
+note = "SizeLateExact2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 24
+sha256 = "35505ba33dae1e1fa50b99c751d0c18819d624f3730f7df82ad8962d4f33a7bf"
+
+[size_late_tags_2752]
+note = "SizeLateExact2752.md"
+line_count = 7
+sha256 = "2ef45ebf299dba6532fa3ee1f773d28c2c6931e596e3ed9ea5961721e542dd8a"
+
+[size_late_work_2752]
+note = "SizeLateExact2752.md"
+line_count = 12
+sha256 = "2b4b101d683c66517b67f7dad29c5e1c1c5a3e26d2f1c0e39298dba384cd46f2"
