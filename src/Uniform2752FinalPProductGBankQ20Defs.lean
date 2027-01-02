@@ -17,133 +17,41 @@ namespace Uniform2754.ChainDetailed.Product.GBankQ20
 set_option Elab.async false
 open Uniform2754.ChainDetailed.Product.CellCommon
 
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_0 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 0 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_1 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 1 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_2 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 2 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_3 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 3 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_4 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 4 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_5 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 5 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_6 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 6 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_7 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 7 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_8 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 8 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_9 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 9 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_10 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 10 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_11 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 11 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_12 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 12 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_13 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 13 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_14 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 14 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_15 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 15 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_16 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 16 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_17 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 17 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_18 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 18 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_19 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 19 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_20 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 20 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_21 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 21 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_22 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 22 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_23 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 23 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_24 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 24 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_25 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 25 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_26 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 26 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_27 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 27 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_28 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 28 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_29 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 29 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_30 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 30 32
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 1000000 in
-def gSub_31 : NatBank := eval% NatBank.build (guardFeeLeaf 20) 7 31 32
+set_option maxHeartbeats 0
+set_option maxRecDepth 1000000
+private abbrev B (i : ℕ) := NatBank.build (guardFeeLeaf 20) 7 i 32
+def gSub_0 : NatBank := eval% B 0
+def gSub_1 : NatBank := eval% B 1
+def gSub_2 : NatBank := eval% B 2
+def gSub_3 : NatBank := eval% B 3
+def gSub_4 : NatBank := eval% B 4
+def gSub_5 : NatBank := eval% B 5
+def gSub_6 : NatBank := eval% B 6
+def gSub_7 : NatBank := eval% B 7
+def gSub_8 : NatBank := eval% B 8
+def gSub_9 : NatBank := eval% B 9
+def gSub_10 : NatBank := eval% B 10
+def gSub_11 : NatBank := eval% B 11
+def gSub_12 : NatBank := eval% B 12
+def gSub_13 : NatBank := eval% B 13
+def gSub_14 : NatBank := eval% B 14
+def gSub_15 : NatBank := eval% B 15
+def gSub_16 : NatBank := eval% B 16
+def gSub_17 : NatBank := eval% B 17
+def gSub_18 : NatBank := eval% B 18
+def gSub_19 : NatBank := eval% B 19
+def gSub_20 : NatBank := eval% B 20
+def gSub_21 : NatBank := eval% B 21
+def gSub_22 : NatBank := eval% B 22
+def gSub_23 : NatBank := eval% B 23
+def gSub_24 : NatBank := eval% B 24
+def gSub_25 : NatBank := eval% B 25
+def gSub_26 : NatBank := eval% B 26
+def gSub_27 : NatBank := eval% B 27
+def gSub_28 : NatBank := eval% B 28
+def gSub_29 : NatBank := eval% B 29
+def gSub_30 : NatBank := eval% B 30
+def gSub_31 : NatBank := eval% B 31
 
 def gBankQ20 : NatBank := (.bit (.bit (.bit (.bit (.bit gSub_0 gSub_16) (.bit gSub_8 gSub_24)) (.bit (.bit gSub_4 gSub_20) (.bit gSub_12 gSub_28))) (.bit (.bit (.bit gSub_2 gSub_18) (.bit gSub_10 gSub_26)) (.bit (.bit gSub_6 gSub_22) (.bit gSub_14 gSub_30)))) (.bit (.bit (.bit (.bit gSub_1 gSub_17) (.bit gSub_9 gSub_25)) (.bit (.bit gSub_5 gSub_21) (.bit gSub_13 gSub_29))) (.bit (.bit (.bit gSub_3 gSub_19) (.bit gSub_11 gSub_27)) (.bit (.bit gSub_7 gSub_23) (.bit gSub_15 gSub_31)))))
 end Uniform2754.ChainDetailed.Product.GBankQ20
