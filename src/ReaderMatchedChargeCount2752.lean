@@ -9,14 +9,15 @@ open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.Contest (machinePrograms)
 open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (frame opening)
+open Short2755.Windows (floorQ)
 open Uniform2754.Compiler.Tape
 open ReaderService ReaderService.VisibleDesk
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Run gridServiceP GridData)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Ask Run gridServiceP GridData rowFee)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (chargeAsk_of_r6)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.LiveFees
-  (r6Kind opportunityKind opportunity_eligible_ask)
-open scoped Classical
+  (r6Kind opportunityKind opportunityRow opportunity_eligible_ask)
+open scoped Classical BigOperators
 
 noncomputable section
 set_option autoImplicit false
@@ -74,7 +75,7 @@ theorem row7FeeSet_card_of_matched {Ω V BTag : Type} [Fintype Ω] {Q q : ℕ} {
   have lt := Finset.mem_range.mp bounded
   exact ⟨lt, chargeAsk_of_r6 B GD ω ⟨j, lt⟩ upper active⟩
 
-theorem row7FeeSet_card_of_opportunity {Ω V BTag : Type} [Fintype Ω] {Q q : ℕ} {D : Finset Query}
+theorem rowFee_opportunity_le_matched {Ω V BTag : Type} [Fintype Ω] {Q q : ℕ} {D : Finset Query}
     (B : Draw Ω Empty V (Q - 6) D)
     (GD : GridData images2752.sizes Empty V {ω : Ω // B.usable ω}) (ω : {ω : Ω // B.usable ω})
     (a : Adversary images2752.sizes) (leaf : ReaderLeaf) (g : Game Answer) (u : ReaderAtom q)
@@ -86,17 +87,31 @@ theorem row7FeeSet_card_of_opportunity {Ω V BTag : Type} [Fintype Ω] {Q q : �
     (tapeEq : Panel.suffix u.2.2 = c.tape)
     (digestEq : u.2.1 = c.digest)
     (lookupEq : opening (config g) u.1 u.2.1 = c.lookup) :
-    ((Finset.range (Q - 6)).filter fun j => (opportunityKind B GD ω j).isSome).card ≤
-      (row7FeeSet leaf.physical a g u).card := by
-  refine matched_fee_indices B GD ω a leaf g u c horizon _ ?_
-    source hMatches treeEq tapeEq digestEq lookupEq
-  intro j hj
-  obtain ⟨bounded, active⟩ := Finset.mem_filter.mp hj
-  obtain ⟨k, chosen⟩ := Option.isSome_iff_exists.mp active
-  exact ⟨Finset.mem_range.mp bounded, opportunity_eligible_ask B GD ω j k chosen⟩
+    rowFee (opportunityRow B GD ω) (Q - 6) ≤
+      ((row7FeeSet leaf.physical a g u).card : ℚ) * floorQ := by
+  let active := (Finset.range (Q - 6)).filter fun j => (opportunityKind B GD ω j).isSome
+  have counts : active.card ≤ (row7FeeSet leaf.physical a g u).card := by
+    refine matched_fee_indices B GD ω a leaf g u c horizon active ?_
+      source hMatches treeEq tapeEq digestEq lookupEq
+    intro j hj
+    obtain ⟨bounded, present⟩ := Finset.mem_filter.mp hj
+    obtain ⟨k, chosen⟩ := Option.isSome_iff_exists.mp present
+    exact ⟨Finset.mem_range.mp bounded, opportunity_eligible_ask B GD ω j k chosen⟩
+  have bill : rowFee (opportunityRow B GD ω) (Q - 6) ≤ (active.card : ℚ) * floorQ := by
+    have eq : (active.card : ℚ) * floorQ = ∑ j ∈ Finset.range (Q - 6),
+        if (opportunityKind B GD ω j).isSome then floorQ else 0 := by
+      unfold active
+      rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
+    rw [eq]
+    unfold rowFee
+    refine Finset.sum_le_sum fun j _ => ?_
+    cases h : opportunityKind B GD ω j with
+    | none => simp [opportunityRow, h, row0_fee_eq_zero]
+    | some k => simpa [opportunityRow, h] using liveKind_fee_le_floorQ k
+  exact bill.trans (mul_le_mul_of_nonneg_right (Nat.cast_le.mpr counts) (by unfold floorQ; positivity))
 
 #print axioms matched_fee_indices
 #print axioms row7FeeSet_card_of_matched
-#print axioms row7FeeSet_card_of_opportunity
+#print axioms rowFee_opportunity_le_matched
 end
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
