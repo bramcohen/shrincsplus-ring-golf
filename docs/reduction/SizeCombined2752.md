@@ -306,3 +306,47 @@ v8 matcher diagnostic, gives a difference of 557327 bytes. These
 comparisons share the same v9 result. They cannot be added.
 Neither package has been verified here by full elaboration and
 comparison.
+
+## RT-14c with v10
+
+Repeat the RT-14c command above with a fresh OUTPUT for each
+run, using the unmodified packer checkout
+`cc253bda981003a207fd69483d4787321c634b51` and adding
+`--post-shorten-names`. The first run keeps the previous
+802e893575 source as a control. For the second, set `--git-ref`
+to `6c4b9025e86ca74709ea88e0232226e6e2f048dc`, the tip of
+bramcohen/bundle-0101e when the v10 request arrived. No separate
+credit for earlier compactions is included.
+
+| Measured stage | Control B | Updated B |
+|---|---:|---:|
+| R4 | 53,283,668 | 52,857,366 |
+| R3 | 53,212,614 | 52,786,312 |
+| R1 | 44,718,960 | 44,410,641 |
+| R2 with venue files | 41,781,821 | 41,549,222 |
+| R5c with venue files | 40,082,043 | 39,883,993 |
+| Adjacent opens with venue files | 40,082,043 | 39,883,993 |
+| R5b with venue files | 39,941,059 | 39,743,575 |
+| R6 with venue files | 39,619,019 | 39,434,927 |
+
+The pinned checker measured 553 and 549 entries respectively.
+The only error in either run was the 33,554,432-byte limit,
+exceeded by 6,064,587 and 5,880,495 bytes. The packer change
+alone saved 160,337 bytes against v9. The new source saved a
+further 184,092 bytes with the same packer.
+
+R6 checked exact equality of the 801-byte root statement before
+and after shortening in each run. The control digest is unchanged
+from v9. The updated digest is
+`016a690fb8424c28c28f0d2e90062232402ff1f4187efaae427005c533a78008`.
+Comparing the theorem headers in P549 and P545 up to the
+certificate conclusion shows nine distinct identifier substitutions
+between the two runs. The statement still has hypotheses. Neither
+run establishes elaboration or comparator acceptance.
+
+These v10 results are for sizing only. As reported on #603,
+moving a scoped option past a bare open can change the scope
+of that open. The lead cleared the pinned input for this size
+measurement. The general v10 rewrite still needs replacement
+before landing. R6 statement equality does not check option
+handling in earlier stages.

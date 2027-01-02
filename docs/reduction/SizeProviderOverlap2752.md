@@ -706,3 +706,89 @@ more modules (1,854 bytes) leave. Lag has already been charged there.
 The larger shared saving therefore cannot be added to this plan.
 These alternatives assume unchanged caps (estimated +0 μG). Proof
 closure, packed replacement sizes and kernel costs remain gaps.
+
+### RT-14c with v10 and the updated bundle
+
+Run `python3 -IB docs/reduction/scripts/size_provider_v10_2752.py`.
+Use the 6c4b9025e8 source and cc253bda98 packer pins from
+SizeCombined2752. The measured graph contains 15,307 modules
+and 62,290,045 raw bytes. The S2 control includes both certificate
+and image roots. The following comparisons use the same graph
+even when the hypothetical replacement needs only part of it.
+
+Start with the closure after H, L, B, K and C have been removed.
+Compute two further differences independently. One splits the
+front and retains its four imports. The other removes WarmFour,
+ShiftDeck and the Lag total, keeping edge price and interior cell.
+The replay checks that these differences are disjoint and that
+the joint surviving set is exactly the intersection of the two
+surviving sets. It then restores SweepDonor and checks whether
+the set it brings back matches the one measured in isolation.
+
+For g6r7's generic Owner option remove JointOwnerGrid22, retaining
+the Joint modules HotPaid, Bulk, Upper, Tensor, Mini and Group.
+The replay compares the module sets lost with this change alone,
+after the narrow union and after the five broad cuts. It also
+checks the cost of returning those imports after Warm has gone.
+
+| Hypothetical cuts | Measured modules lost | Measured R1 body bytes lost |
+|---|---:|---:|
+| H | 438 | 1,317,033 |
+| L | 969 | 5,273,832 |
+| B | 1,016 | 1,722,318 |
+| K | 261 | 1,230,774 |
+| C | 548 | 1,223,858 |
+| Five together | 3,953 | 12,821,993 |
+| Increment from front split | 643 | 1,571,649 |
+| Increment from Warm including Lag and Deck | 671 | 1,509,116 |
+| Five with both increments | 5,267 | 15,902,758 |
+| Same with SweepDonor kept | 4,833 | 14,364,211 |
+| Same with SweepDonor, Low345, Low6 and Narrow kept | 3,694 | 9,936,380 |
+
+SweepDonor returns exactly the same 434 modules and 1,538,547
+body bytes as in the isolated test. Against the original five
+with no Sweep commitment this leaves an increment of just 33,102
+body bytes for the front split after Sweep returns. It would be
+incorrect to charge the full split increment while using the
+original H row and keeping Sweep.
+
+Owner loses the same 83 modules and 64,269 body bytes in each
+of the first three tests. After the five, front split and Warm,
+it loses none. Adding the six generic imports in that scenario
+would instead restore 375 modules and 960,688 body bytes.
+The narrow union itself loses 893 modules and 3,341,592 body
+bytes. The measured Lag and window component is now 589,430
+body bytes. The other three components and the suffix payload
+are unchanged from v9.
+
+### What the replacements can cost
+
+For 6c4b9025e8, convert estimated gross R1 savings by the measured
+ratio 39,434,927 / 44,410,641 and round down before each packed
+allowance. The shared pool above the five individual cuts is
+2,054,178 body bytes. The same low, middle and high fractions
+and replacement costs as v9 give estimated savings of 1,790,272,
+4,091,682 and 6,301,890 bytes. The midpoint leaves 1,788,813
+bytes before assembly growth.
+
+At the midpoint, Warm at full removal less 600,000 adds an
+estimated 740,036 bytes. Taking 62.5% of the front increment
+less 20,000 adds an estimated 852,227 if Sweep can leave.
+The remaining gap is 196,550 bytes. This caps the total cost
+of the five replacements at 2,353,450 packed bytes less any
+assembly growth, compared with the assumed 2,550,000.
+
+If Sweep stays, apply the 62.5% to the 33,102-byte difference
+instead, retaining the same allowance. The front change then
+costs an estimated 1,630 bytes net relative to the original
+five-cut model. The gap grows to 1,050,407 and the corresponding
+replacement ceiling falls to 1,499,593 bytes before assembly.
+This scenario assumes that the five providers can still be
+replaced without the other three returned imports.
+
+Using the narrow assumptions from v9 instead gives an estimated
+2,364,792 bytes saved with the suffix. Owner at full removal
+less 10,000 adds 47,068. That leaves 3,468,635 bytes before
+assembly. All these models keep the existing caps (estimated
++0 μG). Proving the replacements and measuring their kernel
+costs remain gaps.

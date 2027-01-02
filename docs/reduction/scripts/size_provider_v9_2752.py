@@ -10,7 +10,7 @@ PACKER = "c1dd2c8baa4ad05336a7c5bb18f679ff57dfc750"
 SOURCE = "802e8935756ad70416af909034c2728daa70eaa7"
 
 
-def alternatives(edges, raw, bodies, source):
+def alternatives(edges, raw, bodies, source, *, combined=False):
     from decl_shake import SourceLoader
     old = inventory.old
 
@@ -95,6 +95,36 @@ def alternatives(edges, raw, bodies, source):
     row("sweep-packing", live - reach(sweep, cut | {packing}))
     boxes = [name("S1bBoxesK0"), name("S1bBoxesK2")]
     row("sweep-boxes", live - reach(sweep+boxes, cut | {packing}))
+
+    if combined:
+        five = set().union(*old.PROVIDERS.values())
+        core = reach(roots, five)
+        split = five | {name("Uniform2752S1bCheckFast")}
+        no_front = reach(roots+support, split)
+        no_warm = reach(roots+lag, five | warm)
+        joint = reach(roots+support+lag, split | warm)
+        assert joint == no_front & no_warm
+        assert not (core - no_front) & (core - no_warm)
+        row("all-split-warm", full - joint)
+        restored = reach(sweep+lag, split | warm)
+        row("all-sweep", full - restored)
+        row("all-sweep-return", restored - joint)
+        assert restored - joint == live - reach(roots+support, cut)
+        keep = [name("Uniform2752LateDirectLow345"), name("Uniform2752LateDirectLow6"), old.NARROW]
+        row("all-sweep-keeps", full - reach(sweep+lag+keep, split | warm))
+
+        owner = {name("JointOwnerGrid22")}
+        generic = [name("RadiusProofJoint"+s) for s in ("HotPaid", "Bulk", "Upper", "Tensor", "Mini", "Group")]
+        alone = full - reach(roots+generic, owner)
+        small = (full - union) - reach(starts+generic, blocked | owner, low)
+        assert small == alone == core - reach(roots+generic, five | owner)
+        assert not recipes.keys() & small
+        row("owner-alone", alone)
+        row("owner-small", small)
+        row("owner-five", core - reach(roots+generic, five | owner))
+        joint_owner = reach(roots+support+lag+generic, split | warm | owner)
+        row("owner-joint", joint - joint_owner)
+        row("owner-restored", joint_owner - joint)
 
 
 if __name__ == "__main__":
