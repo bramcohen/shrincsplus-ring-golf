@@ -155,3 +155,22 @@ carry. Keep rowDecoder directly on the ordinary table and
 use this equality when reindexing by normalizedShift.
 The old raw-independent count lemmas specialize the
 new raw-dependent versions with a constant raw argument.
+
+## Projected triples at the paid tree indices
+
+For l : Fin 4 and n : Fin (treesL l), form physicalTau by applying
+project to feedAt at each endpoint class of (l,n,i,j).
+Function extensionality in i and j and normalizedShift_endpoint
+give tau of the normalized shifted table equal to physicalTau.
+
+The actual paid row steps use indices in these ranges. HT3 uses
+n = 0. The top step uses d < 412. For the suffix step,
+s.1 + 512*s.2 < 512*412 from the two component bounds.
+For the branch step,
+b.1 + 1024*(b.2.1 + 512*b.2.2) < 1024*512*412:
+the first component is below 992, hence below 1024, and the
+inner pair obeys the suffix bound. These are the respective
+values of treesL for layers 3, 2, 1 and 0. The generic
+Replacement.endpoints congruence has a different purpose and
+can stay stated for every n. The physical comparison here
+only uses the scheduled indices.
