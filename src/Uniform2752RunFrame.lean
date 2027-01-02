@@ -1,8 +1,5 @@
-import Uniform2752RunCovers
-
-/-! Section 3.2. The comparison frame with the address obligation on the run. These are the
-analogues of `Free.step` and `eqFrame` with `RunCovers` in place of `Covers`: the repaint may
-leave alone every outside coordinate that the run of the selected visit does not call. -/
+import RefreshFrame2752
+import Uniform2752AskedFootprint
 
 namespace Uniform2752.Refresh
 open ShrincsGolf OracleComp RiscvZkvm.Rv64
@@ -14,6 +11,28 @@ open scoped Classical
 noncomputable section
 set_option autoImplicit false
 attribute [local irreducible] message seed index stream msg footprint
+
+
+section
+variable {D : Finset Query} {s : MachineState} {m : Message} {N n : ℕ} [NeZero N]
+    {Pl Out : Type} {J : Job Pl Out} {fs : History Pl}
+    {x y : Env D N} {locked : Set D} {h t : Hash}
+
+/-- As `Covers`, for the calls of the selected visit under `h` instead of its footprint. -/
+structure RunCovers (J : Job Pl Out) (s : MachineState) (n : ℕ) (fs : History Pl)
+    (x : Env D N) (allowed : Set D) (h : Hash) : Prop where
+  seed_ok : Kept allowed (seed s)
+  reads : ∀ p, J.select fs (x.2 (pos N n)) = some p → ∀ q,
+    q ∈ Uniform2752.Asked.calls h (J.visit (nonce (baseOf s (extend D ∅ x.1)) N n)
+      (x.2 (pos N n)) p) →
+    (q ∈ Set.range (message s) → ∃ i : Fin N, i.val < N - n ∧ q = index s (extend D ∅ x.1) i.val) ∧
+    (q ∉ Set.range (message s) → Kept allowed q)
+
+/-- The footprint obligation implies the run obligation at every hash. -/
+theorem Covers.run (ok : Covers J s n fs x locked) (h : Hash) : RunCovers J s n fs x locked h :=
+  ⟨ok.seed_ok, fun p pick q hq =>
+    ok.reads p pick q (Uniform2752.Asked.calls_subset_footprint h _ q hq)⟩
+end
 
 variable {D : Finset Query} {s : MachineState} {m : Message} {N n : ℕ} [NeZero N]
     {Pl Out : Type} {J : Job Pl Out} {fs : History Pl}
@@ -64,7 +83,5 @@ theorem eqFrame_run {keep : BitVec 256 → Set D} {o : Fresh D}
   exact ((refresh_agree safe n x o).step_run full read ok loaded len hn).trans
     (full.step loaded len hn J fs)
 
-#print axioms Free.step_run
-#print axioms eqFrame_run
 end
 end Uniform2752.Refresh

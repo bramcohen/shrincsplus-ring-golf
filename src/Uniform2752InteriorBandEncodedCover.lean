@@ -1,13 +1,28 @@
-import Uniform2752InteriorBandMonLive
+import Uniform2752InteriorBandFirstLists
 import Uniform2752InteriorBandListCover
 
-/-! Physical coverage using the same encoded monomials and
-coefficients as in the upper payment. -/
 namespace Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstLists
 open Finset Large
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
+
+
+section
+variable {ι : Type} {J : Finset ι} {n : ℕ} {x : ι → Arc} (a : FirstLists ι J x n)
+  {A : Finset Arc}
+
+theorem mon_live (seen : ι → Prop) (large : ∀ i ∈ a.fixed A, seen i)
+    (q : Fin (a.k A) → Marker)
+    (small : ∀ t, seen (a.enc.index (a.len A) (a.fixed A) q t)) :
+    ∀ i ∈ a.mon A q, seen i := by
+  classical
+  intro i hi
+  rcases Finset.mem_union.mp hi with h|h
+  · exact large i h
+  obtain ⟨t,_,rfl⟩ := Finset.mem_image.mp h
+  exact small t
+end
 
 variable {ι : Type} {J : Finset ι} {n : ℕ} {x : ι → Arc} (a : FirstLists ι J x n)
   {H : Type} [Fintype H] {p : Tapes H} {f : FrameOf} {A : Finset Arc}
@@ -37,6 +52,5 @@ theorem physical (j : ℕ) (hj : j ≤ 27)
     (fun t => small _ _ ((ordered_distinct ord).1 t) _ _ (interior t))
   rw [if_pos live,a.coeff_eq ha q,value,cells,den]
 
-#print axioms physical
 end
 end Short2755.Primary.RootGame.Alias29.Contacts.Sieve.Small.FirstLists
