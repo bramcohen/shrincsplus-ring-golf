@@ -36701,6 +36701,7 @@ globs = [
   "SignLogCapMomentSharedOutput2752",
   "SignLogCapMomentSharedStages2752",
   "SignLogCapMomentSharedEnds2752",
+  "SignLogCapMomentSharedCyl2752",
   "ReaderColumnMaskOnly2752",
   "SignLogCapWalkEdgePair2752",
   "SignLogCapWalkEdgeSeekTip2752",

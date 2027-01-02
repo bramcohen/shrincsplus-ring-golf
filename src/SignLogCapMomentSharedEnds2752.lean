@@ -35,13 +35,7 @@ theorem sharedNext_iff_stageEnd {g : D → BitVec 256} {n : ℕ} (hn : n < s.val
         (keyedView mark0 top (m, g)) i j.val (layerOfNat (s.val - n - 1)) v := by
   unfold sharedNext
   rw [if_pos hn]
-  have seed := seed_agree sk top m i r0 g
-  have index := index_agree sk top m i r0 g
-  constructor
-  · rintro ⟨fs, old, d, p, scan, sel, following, tables⟩
-    exact ⟨fs, old, d, p, scanAt_congr seed.symm scan, by rw [index]; exact sel, following, tables⟩
-  · rintro ⟨fs, old, d, p, scan, sel, following, tables⟩
-    exact ⟨fs, old, d, p, scanAt_congr seed scan, by rw [← index]; exact sel, following, tables⟩
+  exact stageEnd_congr (seed_agree sk top m i r0 g).symm (index_agree sk top m i r0 g).symm
 
 /-- Output bound at the last pass of the installed shared stage schedule. -/
 theorem shared_tail_owner_price {g : D → BitVec 256}
