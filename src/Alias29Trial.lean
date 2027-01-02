@@ -11,7 +11,7 @@ def Ready (s : MachineState) :=
 abbrev initPC := 0x1144#64
 def preload := window packed 81 29
 theorem preloadAt : CodeAt Sign.image initPC preload :=
-  codeWindow Sign.image initPC packed 3322 81 29 (by simp only [Sign.image, Sign.code, packed]) rfl (by decide) (by decide)
+  codeWindow Sign.image initPC packed 3322 81 29 hotWords rfl (by decide) (by decide)
 shrincs_block boot := symRun {} preload initPC 30
 theorem setup (s : MachineState) (h : s.pc = initPC) :
     Steps Sign.image s 29 29 (boot.res.toState s) ∧ Ready (boot.res.toState s) :=
