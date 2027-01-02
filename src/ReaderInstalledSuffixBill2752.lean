@@ -643,9 +643,25 @@ def winnerDirectSpecOfRelease
     famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
     h_machine UsE hUsE hL_off Nonterm PairEv hcovL hntL hpairL
 
-/-- Assemble the reader on the winner population using release on its readout
-and local paths on exactly its usable exteriors. Release, the installed paths,
-and the remaining fee, tag and machine inputs are still hypotheses. -/
+/-- Supply the direct input used by certificate bounds from release on the winner
+readout and local paths on exactly its usable exteriors. -/
+def winnerDirectSpecOfPaths
+    (rel : let V := S.winnerSpec f ordered
+           letI := V.memberTab
+           ReleaseOnBase V.d (bank a Q) Q (sites a Q) V.back V.readout)
+    (paths : LinkReadout.Paths (S.winnerSpec f ordered).B.usable L_ev) :
+    ConcreteDirectSpec a Q low hi input sel proj (S.winnerSpec f ordered) :=
+  winnerDirectSpecOfRelease (low := low) (hi := hi) (proj := proj)
+    S f ordered famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
+    h_machine (LinkReadout.Exterior (S.winnerSpec f ordered).B.usable)
+    (fun _ d hu => ⟨d, hu⟩) hL_off
+    (fun e i j => (paths e i j).nonterm) (fun e i j => (paths e i j).pairEvent)
+    (fun e i j => (paths e i j).cover)
+    (fun e i j => (paths e i j).nonterm_bound) (fun e i j => (paths e i j).pair_bound)
+    rel
+
+/-- Assemble the reader on the same winner population. Release, the installed
+paths, and the remaining fee, tag and machine inputs are still hypotheses. -/
 def remainingReaderHypotheses_of_winnerPaths
     (rel : let V := S.winnerSpec f ordered
            letI := V.memberTab
@@ -653,20 +669,16 @@ def remainingReaderHypotheses_of_winnerPaths
     (paths : LinkReadout.Paths (S.winnerSpec f ordered).B.usable L_ev) :
     RemainingReaderHypotheses a Q input sel proj (S.winnerSpec f ordered) :=
   remainingReaderHypotheses_of_spec
-    (winnerDirectSpecOfRelease (low := low) (hi := hi) (proj := proj)
+    (winnerDirectSpecOfPaths (low := low) (hi := hi) (proj := proj)
       S f ordered famD famM famA η_ev L_ev h_usable_tag h_η_off h_suffix_fee h_suffix_hit
-      h_machine (LinkReadout.Exterior (S.winnerSpec f ordered).B.usable)
-      (fun _ d hu => ⟨d, hu⟩) hL_off
-      (fun e i j => (paths e i j).nonterm) (fun e i j => (paths e i j).pairEvent)
-      (fun e i j => (paths e i j).cover)
-      (fun e i j => (paths e i j).nonterm_bound) (fun e i j => (paths e i j).pair_bound)
-      rel)
+      h_machine hL_off rel paths)
 
 end WinnerInputs
 
 #print axioms winnerIssuedInput
 #print axioms winnerDirectSpec
 #print axioms winnerDirectSpecOfRelease
+#print axioms winnerDirectSpecOfPaths
 #print axioms remainingReaderHypotheses_of_spec
 #print axioms remainingReaderHypotheses_of_winner
 #print axioms remainingReaderHypotheses_of_winnerPaths
