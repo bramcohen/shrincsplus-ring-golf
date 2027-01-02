@@ -36,16 +36,29 @@ theorem lost_cast :
   unfold lostMass castQ
   rw [Rat.cast_sum, ENNReal.ofReal_sum_of_nonneg (fun z _ => Rat.cast_nonneg.mpr (T.p_nn z))]
 
+theorem lostMass_event (rep : T.Represents keys) :
+    Pr[fun k => ¬usable (F k) | keys] = castQ (lostMass F T) := by
+  rw [probEvent_eq_ev_ind, T.toLeaves.ev_eq rep, lost_cast F T, sum_filter]
+  refine sum_congr rfl fun z _ => ?_
+  by_cases hz : ¬usable (F (T.key z))
+  · rw [ind_of hz, if_pos hz, mul_one]
+  · rw [ind_of_not hz, if_neg hz, mul_zero]
+
+theorem lostMass_eq_of_rep {Z' : Type} [Fintype Z'] (T' : Tags K Z')
+    (rep : T.Represents keys) (rep' : T'.Represents keys) :
+    lostMass F T = lostMass F T' := by
+  have eq := (lostMass_event F T rep).symm.trans (lostMass_event F T' rep')
+  unfold castQ at eq
+  exact le_antisymm
+    (Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff
+      (Rat.cast_nonneg.mpr (lost_nn F T'))).mp eq.le))
+    (Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff
+      (Rat.cast_nonneg.mpr (lost_nn F T))).mp eq.ge))
+
 theorem lost_small (rep : T.Represents keys) (law : Laws keys F) :
     lostMass F T ≤ 1/2^160 := by
   have h := usableMass keys F law
-  have eq : Pr[fun k => ¬usable (F k) | keys] = castQ (lostMass F T) := by
-    rw [probEvent_eq_ev_ind, T.toLeaves.ev_eq rep, lost_cast F T, sum_filter]
-    refine sum_congr rfl fun z _ => ?_
-    by_cases hz : ¬usable (F (T.key z))
-    · rw [ind_of hz, if_pos hz, mul_one]
-    · rw [ind_of_not hz, if_neg hz, mul_zero]
-  rw [eq] at h
+  rw [lostMass_event F T rep] at h
   exact Rat.cast_le.mp ((ENNReal.ofReal_le_ofReal_iff
     (show (0:ℝ) ≤ ((1/2^160 : ℚ) : ℝ) by positivity)).mp h)
 
@@ -172,4 +185,7 @@ theorem prepared_top (rep : T.Represents keys) (hu : ∀ k, T.live k → usable 
     transfer path (source_average F T Q z rep hu full (by omega) paid).symm.le
 
 end
+#print axioms lostMass_event
+#print axioms lostMass_eq_of_rep
+
 end Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
