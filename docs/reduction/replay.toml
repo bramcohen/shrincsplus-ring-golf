@@ -3108,3 +3108,8 @@ needs = ["git"]
 commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
 line_count = 25
 sha256 = "d3d849ff0598fd6454843fcc19ef778f9e8337b3e0c8cb3b0a1ff53ccadaeda1"
+
+[size_late_triangles_2752]
+note = "SizeLateExact2752.md"
+line_count = 24
+sha256 = "15595e5744a0f03f16d68e414663bb82181a5da85f9393341e0a7d0c8fc3dadb"

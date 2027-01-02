@@ -459,3 +459,79 @@ extension. A dense 56-byte value layout would use an estimated
 page. These exclude the two value pages, indices and object
 overhead. Kernel reuse, the scaled representation, the lookup
 proof and the cost of constructing the triangles remain gaps.
+
+## Building the rate triangle once per suffix
+
+Run `python3 -IB docs/reduction/scripts/size_late_triangles_2752.py`.
+The child table above takes a separate rate triangle as input.
+Equal rate lists give the same triangle, even across input flags.
+At fixed load, stage, width and k, consume the list from its end.
+The common old-rate runs come first in this order. Use the
+prefix tree of these reversed lists and keep the triangle at a
+branch point while processing all its children. The estimate
+assumes grouped traversal, without a serialized index. A repeated
+terminal list is processed once and may itself have children.
+
+### Worked update
+
+Let h = 10−k, w be a positive digit width and B = 2^w. Choose w
+as the maximum bit length of the product of (1+a+b) over all
+complete rate lists in the group, using (a,b) for a rate pair.
+Each partial product is at most the corresponding full product.
+The formal polynomial is the product of (1+aX+bY). Its coefficients
+are nonnegative, and their sum is its value at X = Y = 1, below B.
+
+Store degree d and X count e in slot (h+1)d+e for d through h.
+To extend a node P by (a,b), compute
+
+    (P + B^(h+1) (b + a B) P) mod B^((h+1)^2).
+
+Start with 1. The two shifted copies raise total degree once
+and increase e by zero and one respectively. A retained degree
+has e at most h, so the slots are distinct. All terms above the
+cut begin at or beyond the modulus. No carry can enter a kept
+slot by the bound on the coefficient sum. This proves the update
+by induction. Processing from the back leaves the polynomial
+unchanged by commutativity. Equating these coefficients with
+the digits at slot n d e of Packed.packed requires the same
+polynomial evaluated at X = base L and Y = (base L)^(n+1).
+That encoding also has distinct slots since the list has length
+at most n and its base exceeds the sum of coefficients. This
+bridge, the schedule and the storage bounds still need Lean proofs.
+
+### Measured counts and limits
+
+Using the same stages and widths as the child table, the replay
+checks every packed result against the scalar triangle in original
+order, including zero padding. Measured across loads 7 through 28
+there are 405970 distinct lists counted separately per group,
+625119 nonempty suffix nodes and 19067552 terminal coefficient
+digits. Load 28 accounts for 25395 lists, 50201 nodes and 1244075
+digits. This is a comparison on the generated rate lists and
+depends on the shaped domain. It does not validate the bank.
+
+For one node of length m put c = min(m,h). Each nonzero component
+of its rate pair requires at most c(c+1)/2 scalar terms to update
+all retained coefficients. The measured total on this schedule
+is 34798160, split into 522400 by one, 23382665 by other powers
+of two and 10893095 by other integers. The packed alternative
+uses one large multiplication per node before shifts and masking.
+Split that multiplication into two scaled copies instead and the
+nonzero components comprise 729390 powers of two including one
+and 337635 other integers. Their operand lengths matter.
+
+The maximum measured digit width is 309 bits. The largest
+reserved packed word has 37389 bits. A depth-first traversal
+holding one fixed-width result per prefix, including the root,
+reserves at most 1084281 bits by summing these capacities along
+a path. This is an estimated 135536 bytes with end padding only.
+It excludes temporary products, tree construction, bucket indices
+and the child tables. To form triangles only once across both
+input flags, keep both sets of child results for a fixed k.
+The separate 241808-byte estimate then doubles. Alternatively
+traverse the same tree twice and keep one flag's child results.
+
+The proposed traversal would consume the coefficients for each
+terminal list immediately. The Python cross-check retains the
+whole group for comparison. No fast lookup theorem, Lean runtime
+measurement or additive source saving follows from these counts.
