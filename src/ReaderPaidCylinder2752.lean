@@ -14,8 +14,8 @@ noncomputable section
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
-open Alias29.U2754.Images (Bank)
-open Alias29.U2752 (legacy2752 SignerLog)
+
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
 open Alias29.U2752.Signer.Scan.Attached.Route (Picked row cursor depth)
@@ -289,12 +289,12 @@ private theorem taggedInputs_bit {l : Layer} {p : Place} {t : Tri (layerNumber l
     omega
   exact (Nat.mod_le _ _).trans_lt hdiv
 
-private theorem paidCell_of_paidRow {D : Finset Query} (hb : Bank.book ⊆ D)
+private theorem paidCell_of_paidRow {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {p y : Place} {l : Layer}
     (same : addr (rowIndex l).val y = addr (rowIndex l).val p)
     {q : Query} (hq : PaidRow y l q) :
     ∃ j : PaidCell D p l, j.val.val = q := by
-  have hmem : q ∈ D := hb (Bank.included hq.1)
+  have hmem : q ∈ D := hb (_root_.Alias29.U2754.Images.Bank.included hq.1)
   have hrow : row2752 q = some (addr (index (layerNumber l)).val p) := by
     rw [hq.2, judgeIndex_eq_rowIndex, index_eq_rowIndex, same]
   exact ⟨⟨⟨q, hmem⟩, hrow⟩, rfl⟩
@@ -313,7 +313,7 @@ private theorem build_inputs_of_won {p : Place} {l : Layer} {t : Tri (layerNumbe
   have won : Won l (taggedInputs (layerNumber l) p t) G z := run.result.1
   obtain ⟨pairs, pick, _, _⟩ := won.shared won x.p
   have fr : Attached.Route.LowerCall.Preserved o z := ready.frame.trans run.frame
-  have saved := entry.req.toSaved.move (fr.frame SignerLog.Scan.Offers.extra_safe) won.base
+  have saved := entry.req.toSaved.move (fr.frame _root_.Alias29.U2752.SignerLog.Scan.Offers.extra_safe) won.base
   have cur : z.getMem 0x1908 = HT3.dst (cursor x.p l) :=
     (fr 0x1908 (by unfold Attached.Route.LowerCall.Safe; decide)).trans entry.req.cursor
   exact ⟨pairs, pick.inputs saved cur, pick⟩
@@ -617,15 +617,15 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     subst htag
     obtain ⟨pairs₂, args₂, _⟩ := build_inputs_of_won entry₂ ready₂ runG₂
     obtain ⟨zEnd, jCut, treeCut, capCut, _⟩ :=
-      SignerLog.Scan.PathWindow.cut x₂.h args₂ runG₂.result.1.pc runG₂.result.1.one
+      _root_.Alias29.U2752.SignerLog.Scan.PathWindow.cut x₂.h args₂ runG₂.result.1.pc runG₂.result.1.one
     obtain ⟨kPre, preEntry, roomEntry⟩ := entry₂.pre
     obtain ⟨kBuild, preBuild, _, capBuild⟩ := build₂.path
     obtain ⟨kRun, preRun, _, capRun⟩ := runG₂.path
     have full : TreePath x₂.h l u₂ zEnd (kPre + (4 + kBuild) + jSetup + kRun + jCut) :=
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
     have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
-      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x₂.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
+      have hreq := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.request_room x₂.p l
+      have hall : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega
@@ -638,7 +638,7 @@ theorem builder_unclassified {x : Paid} {d w u o v : MachineState} {l : Layer} {
     {bs : List Query} (entry : Entry x d w l y u o) (build : Builder x.h l o v bs)
     {q : Query} (mem : q ∈ bs) : row2752 q = none := by
   obtain ⟨t,r,rs,i,b,lead,_,inner⟩ :=
-    SignerLog.Scan.TargetStages.Retry.A5.buildOne x.h entry.req.pc entry.req.base entry.req.link
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.buildOne x.h entry.req.pc entry.req.base entry.req.link
   obtain ⟨_,_,tr₁,_⟩ := build.path
   obtain ⟨_,_,tr₂,_⟩ := b.path
   have eq := Alias29.U2752.LowerLeaf.traceLength tr₁ tr₂ (build.length.trans b.length.symm)
@@ -680,7 +680,7 @@ def reportNode (l : Layer) (r : ℕ) (pairs : Lower.Pairs) (z : MachineState) :=
   let ptr := Lower.chosen (lower l) r 0 pairs
   BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
 
-theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_result {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -690,11 +690,11 @@ theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
     (hit : (treeRun x.h u l).1.pc = successPC l) :
     ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
       (∃ a z n m, Prefix image x.h (stop l) u a n ∧ TracePrefix x.h (stop l) a z m qs ∧
-        n + m ≤ SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
+        n + m ≤ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
       (∀ q ∈ callerReads x.h l o, row2752 q ≠ none →
         ∃ j : PaidCell D p l, j.val.val = q ∧ seenMap D p l x.h qs j = some (x.h q)) ∧
       (∀ z n, Prefix image x.h (stop l) o z n →
-        Attached.Route.Report SignerLog.Scan.retryExtra x.p l o z → z.getReg .x10 = 1 →
+        Attached.Route.Report _root_.Alias29.U2752.SignerLog.Scan.retryExtra x.p l o z → z.getReg .x10 = 1 →
         ∀ pairs, Picked x.p l pairs z →
         ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
           PaidTerminalNode p l t c (seenMap D p l x.h qs) b i (reportNode l i.val pairs z)) ∧
@@ -726,8 +726,8 @@ theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
     have fullMiss := ((preEntry.trans preBuild).trans preSetup).trans preMiss
     have endMiss : Endpoint image (stop l) zMiss := Or.inl (Or.inr (Or.inl miss))
     have hroom : kPre + (4 + kBuild) + jSetup + (kRun + 4) ≤ CYCLE_LIMIT := by
-      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
+      have hreq := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.request_room x.p l
+      have hall : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega
@@ -749,17 +749,17 @@ theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
     obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
     refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_, ?_, ?_, ?_⟩
     · refine ⟨a,z,_,_,(preEntry.trans preBuild).trans preSetup,trRun,?_⟩
-      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
+      have hreq := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.request_room x.p l
       omega
     · intro q mem hasRow
       have room : 4 + kBuild + jSetup + kRun ≤ CYCLE_LIMIT := by
-        have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
+        have hall : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
           cases l <;> decide
-        have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
+        have hreq := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.request_room x.p l
         omega
       have tr := (trBuild.trans trSetup).trans trRun
       rw [List.append_nil] at tr
-      have calls := SignerLog.Scan.TargetStages.Issue.through_result tr args
+      have calls := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.through_result tr args
         run.result.1.pc run.result.1.one room
       rw [callerReads,calls,List.mem_append] at mem
       have seen := mem.resolve_left (fun h => hasRow (builder_unclassified entry build h))
@@ -785,22 +785,22 @@ theorem paid_record_with_result {D : Finset Query} (hb : Bank.book ⊆ D)
       exact ⟨x.h,a,G,qs,z,hst,run,hcov,rfl,hshows,ps,lift,rfl⟩
     intro i hi
     obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
-      SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
+      _root_.Alias29.U2752.SignerLog.Scan.PathWindow.cut x.h args run.result.1.pc run.result.1.one
     have full : TreePath x.h l u zEnd (kPre + (4 + kBuild) + jSetup + kRun + jCut) :=
       ⟨(((preEntry.trans preBuild).trans preSetup).trans preRun).trans treeCut.path, treeCut.pc⟩
     have hroom : kPre + (4 + kBuild) + jSetup + kRun + jCut ≤ CYCLE_LIMIT := by
-      have hreq := SignerLog.Scan.TargetStages.Retry.request_room x.p l
-      have hall : SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
+      have hreq := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.request_room x.p l
+      have hall : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l ≤ CYCLE_LIMIT := by
         cases l <;> decide
       unfold depth at hreq
       omega
     have heq := (full.result hroom).1
-    rw [heq, SignerLog.Scan.TargetStages.path_target out, hi,
+    rw [heq, _root_.Alias29.U2752.SignerLog.Scan.TargetStages.path_target out, hi,
       ← hshows x.p i hi pairs pick]
     have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
     rw [hdiv]
 
-theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_trace {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -810,7 +810,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     (hit : (treeRun x.h u l).1.pc = successPC l) :
     ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
       (∃ a z n m, Prefix image x.h (stop l) u a n ∧ TracePrefix x.h (stop l) a z m qs ∧
-        n + m ≤ SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
+        n + m ≤ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l) ∧
       (∀ q ∈ callerReads x.h l o, row2752 q ≠ none →
         ∃ j : PaidCell D p l, j.val.val = q ∧ seenMap D p l x.h qs j = some (x.h q)) ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
@@ -819,7 +819,7 @@ theorem paid_record_with_trace {D : Finset Query} (hb : Bank.book ⊆ D)
     paid_record_with_result hb p l t c launch entry same carry tag hit
   exact ⟨qs,b,paid,ok,trace,reads,target⟩
 
-theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_rows {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -834,7 +834,7 @@ theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     paid_record_with_trace hb p l t c launch entry same carry tag hit
   exact ⟨qs,b,paid,ok,target⟩
 
-theorem paidHit.entry_success_of_match {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paidHit.entry_success_of_match {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {p : Place} {l : Layer} {t : Tri (layerNumber l).val}
     {c : Fin (newCT (layerNumber l).succ.val)}
     {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
@@ -859,7 +859,7 @@ theorem paidHit.entry_success_of_match {D : Finset Query} (hb : Bank.book ⊆ D)
     (fun j a b ha hb => (matches j a ha).symm.trans (physicalMatch j b hb))).2
   exact ⟨win,by simpa only [words] using next⟩
 
-theorem paidHit.caller_support {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paidHit.caller_support {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {p : Place} {l : Layer} {t : Tri (layerNumber l).val}
     {c : Fin (newCT (layerNumber l).succ.val)}
     {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
@@ -881,7 +881,7 @@ theorem paidHit.caller_support {D : Finset Query} (hb : Bank.book ⊆ D)
   rw [eq]
   exact support q mem rowQ
 
-theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -895,7 +895,7 @@ theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
   obtain ⟨qs,b,_,record,target⟩ := paid_record_with_rows hb p l t c launch entry same carry tag hit
   exact ⟨qs,b,record,target⟩
 
-theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_covers {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -942,28 +942,28 @@ theorem paidFocusedCalls_visits {D : Finset Query} (base : Calls D)
   branch _ _ _ _ z := z
 
 /-- Unconditional `Reader.ft` on the shared `paidFocusedCalls`. -/
-def reader_ft {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_ft {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (t : Fin 412) (x : D → Ans) :
     UpperFacts (Ut₀ hb (paidFocusedCalls base input)) t x 3 :=
   recordedTop _ hb (paidFocusedCalls_visits base input).records t x
 
 /-- Unconditional `Reader.fs` on the shared `paidFocusedCalls`. -/
-def reader_fs {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fs {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (s : Tail) (x : D → Ans) :
     UpperFacts (Us₀ hb (paidFocusedCalls base input)) s x 2 :=
   recordedSuffix _ hb (paidFocusedCalls_visits base input).records s x
 
 /-- Unconditional `Reader.fb` on the shared `paidFocusedCalls`. -/
-def reader_fb {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fb {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (b : Branch) (x : D → Ans) :
     UpperFacts (Ub₀ hb (paidFocusedCalls base input)) b x 1 :=
   recordedBranch _ hb (paidFocusedCalls_visits base input).records b x
 
 /-- Unconditional `Reader.fo` on the exact same shared `paidFocusedCalls`. -/
-def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
+def reader_fo {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (base : Calls D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (p : Place) (x : D → Ans) :
     OwnerFacts (Uo₀ hb (paidFocusedCalls base input)) p x := by

@@ -116,7 +116,7 @@ end Uniform2752.Reader.ConcreteKernel.Marginal
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -135,7 +135,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3000000
 set_option maxRecDepth 24000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def posteriorCoin : Draw :=
@@ -242,8 +242,8 @@ theorem posteriorSourceWith_reachedObservation {coin : Draw}
 
 def posteriorRowWith {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   let source := posteriorSourceWith a Q input u payload owner baseMenu
   let shell := match payload.2.2.2.2 with
@@ -268,8 +268,8 @@ def posteriorSource (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 
 def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) :
     SignedRow Supplier.Var :=
   posteriorRowWith a Q input u (posteriorPayload a Q input u)
     owner baseMenu game shell tree rule

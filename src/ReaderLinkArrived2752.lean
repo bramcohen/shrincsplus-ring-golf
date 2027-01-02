@@ -33,7 +33,7 @@ variable (h : Hash)
 
 open VerifierRelease (PrefixCalls)
 open _root_.Alias29.U2752.SignerLog.CapIssue (Arrived)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 
 theorem arrived_calls (past : Arrived s h t) : ∃ qs, PrefixCalls h im s t qs := by
@@ -77,11 +77,11 @@ theorem issued_admitted {sig : Signature sub.sizes}
     (sub.run_output_isSome_iff h .sign (sk,m)).mp (congrArg Option.isSome result)
   exact arrived_admitted h (by rw [ok]; decide) past K
 
-theorem chain_admitted {x : A5.Paid} {d w before : MachineState} {l : Layer}
+theorem chain_admitted {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d w before : MachineState} {l : Layer}
     {sig : Signature sub.sizes}
     (out : evalWithAnswerFn x.h (machinePrograms sub .sign (x.sk,x.m)) = some sig)
-    (past : Arrived x.entry x.h x.t) (chain : A5.Payment.Chain x d w l before) :
-    Admitted x.h x.sk x.m before (A5.allowance l) :=
+    (past : Arrived x.entry x.h x.t) (chain : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.Chain x d w l before) :
+    Admitted x.h x.sk x.m before (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.allowance l) :=
   issued_admitted x.h out (SignerLog.CapIssue.Payment.join past chain.facts.1) _
 
 #print axioms arrived_calls

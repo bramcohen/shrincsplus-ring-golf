@@ -28,7 +28,7 @@ variable {p : Place} {zeros : Zeros p} {q : Query}
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Reuse.Mask (Addr)
 variable {A : Addr}
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (QueryFuel noOfferRead)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (noOfferRead)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.LinkReadout.Exposure
   (noKey)
@@ -80,7 +80,7 @@ theorem signer_no_key {sk : SecretKey} {m : Message} {h : Hash} {pair : Node × 
   have plain : (unpackWord q.2 0).toNat ≠ 3 := by
     intro e
     exact key (word_no_key (by rw [e]; decide) (by rw [e]; decide))
-  have last := QueryFuel.signer_key_payment top plain key seen
+  have last := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel.signer_key_payment top plain key seen
   obtain ⟨x,_,_,_,bank,_,read,no⟩ := last
   obtain ⟨d,w,n,c,steps,_,_,launch⟩ := LogCap.BootProof.physicalLaunchGoal x bank
   rcases Payment.keyChain launch (.steps steps (.next rfl)) key (throughSteps steps read)

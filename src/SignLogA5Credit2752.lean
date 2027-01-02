@@ -16,7 +16,7 @@ open Stores.OwnerOffer.Callback (Done status Away Back drawn)
 open SignerLog (image)
 open SignerLog.Scan
 open TargetStages.Issue (ownerStop)
-open TargetStages.Retry.A5 (OfferAt Chain good goodTrans Dry drySteps countFrame highFrame)
+open TargetStages.Retry.A5 (OfferAt good goodTrans Dry drySteps countFrame highFrame)
 open Uniform2752.Digest (Place)
 variable {l : Tree} {s t : MachineState} {h : Hash} {p : Place}
 
@@ -99,7 +99,7 @@ def response (l : Tree) (s t : MachineState) (a : BitVec 256) : Prop :=
   ((status s a = 0 ∨ status s a = 1) ∧ Done l s t a)
 
 theorem Ready.listedTotal (ready : Ready l s) (loc : OfferAt p s) (h : Hash) :
-    ∃ t j, Chain.Listed p h s t j [query s] ∧ j ≤ 12265 ∧
+    ∃ t j, _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Listed p h s t j [query s] ∧ j ≤ 12265 ∧
       (¬ drawn s (h (query s)) → j ≤ 138) ∧
       offerFrame s t ∧ t.getReg .x2 = 0x18d0 ∧ response l s t (h (query s)) := by
   obtain ⟨v,i,path,bound,cheap,r⟩ := ready.goodBody loc h
@@ -111,11 +111,11 @@ theorem Ready.listedTotal (ready : Ready l s) (loc : OfferAt p s) (h : Hash) :
   · obtain ⟨t,j,last,cost,done⟩ := ordinary_return r ready.link ready.pair ordinary
     have pre := stopped_return h last done
     obtain ⟨_,steps⟩ := last
-    exact ⟨t,_,path.trans (Chain.Listed.empty pre (drySteps pre steps).2),
+    exact ⟨t,_,path.trans (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Listed.empty pre (drySteps pre steps).2),
       by omega,fun no => by have := cheap no; omega,done.frame,done.base,.inr ⟨ordinary,done⟩⟩
   have link := (r.frame 0x100000 (by unfold Away Outside; decide)).trans ready.link
   obtain ⟨t,tail,back,stack,mem⟩ := dryRefused h r.pc (r.result.trans four) link
-  refine ⟨t,_,path.trans (Chain.Listed.empty tail.1 tail.2),
+  refine ⟨t,_,path.trans (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Listed.empty tail.1 tail.2),
     by omega,fun no => by have := cheap no; omega,?_,stack.trans r.state,.inl ⟨four,back⟩⟩
   intro q away _
   exact (show t.getMem q = v.getMem q by rw [MachineState.getMem,mem]; rfl).trans (r.frame q away)

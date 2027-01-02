@@ -3,8 +3,8 @@ import ReaderPaidCylinder2752
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Shortage (Ans)
-open Alias29.U2754.Images (Bank)
-open Alias29.U2752 (legacy2752 SignerLog)
+
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
 open Alias29.U2752.Signer.Scan.Attached.Route (Picked row cursor depth)
@@ -97,7 +97,7 @@ theorem builder_no_key {x : Paid} {d w u o v : MachineState} {l : Layer} {y : �
     {bs : List Query} (entry : Entry x d w l y u o) (build : Builder x.h l o v bs)
     {q : Query} (mem : q ∈ bs) : noKey q := by
   obtain ⟨t,r,rs,i,b,lead,_,inner⟩ :=
-    SignerLog.Scan.TargetStages.Retry.A5.buildOne x.h entry.req.pc entry.req.base entry.req.link
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.buildOne x.h entry.req.pc entry.req.base entry.req.link
   obtain ⟨_,_,tr₁,_⟩ := build.path
   obtain ⟨_,_,tr₂,_⟩ := b.path
   have eq := Alias29.U2752.LowerLeaf.traceLength tr₁ tr₂ (build.length.trans b.length.symm)

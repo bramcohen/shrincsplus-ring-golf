@@ -3,7 +3,7 @@ import ReaderLinkSigner2752
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (usable)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -19,7 +19,7 @@ open scoped Classical
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -34,7 +34,7 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 
@@ -67,7 +67,7 @@ open _root_.Uniform2752.Reader.Program (queryList)
 
 
 open _root_.Alias29.U2752.Verifier.Leaf (Packet)
-open _root_.Alias29.U2752 (LeafAnswer)
+
 
 theorem lower_stage (ag : S.linkReplay w i j) {q : Query} {v : BitVec 256}
     (seen : S.linkSeen w i j q) (value : S.linkHash w i j q = v)
@@ -94,11 +94,11 @@ theorem lower_stage (ag : S.linkReplay w i j) {q : Query} {v : BitVec 256}
 
 theorem lower_order (ag : S.linkReplay w i j) (off : ¬ S.exteriorL w.val i j)
     (p : Packet) (x y : BitVec 256) (hl : p.layer.val < 3)
-    (width : LeafAnswer.width p.layer = 119)
+    (width : _root_.Alias29.U2752.LeafAnswer.width p.layer = 119)
     (seen₁ : S.linkSeen w i j p.query) (ans₁ : S.linkHash w i j p.query = x)
     (seen₂ : S.linkSeen w i j (p.repeatQuery x)) (ans₂ : S.linkHash w i j (p.repeatQuery x) = y)
     (node : (S.paidAt w i j).node p.layer.val p.tree.toNat (p.leaf % 4096) =
-      some (LeafAnswer.node p.layer y))
+      some (_root_.Alias29.U2752.LeafAnswer.node p.layer y))
     (first : S.signerAt w i j p.query →
       (S.paidAt w i j).slot p = some p.query ∧ x = (S.paidAt w i j).W p.query)
     (second : S.signerAt w i j (p.repeatQuery x) →

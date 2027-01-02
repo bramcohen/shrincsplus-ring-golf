@@ -12,8 +12,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -38,7 +38,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -53,12 +53,12 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open RiscvZkvm.Rv64 ShrincsGolf.Riscv
 set_option synthInstance.maxSize 35000
 variable (w : {w // S.B.usable w}) (i j : Half)
@@ -112,7 +112,7 @@ open _root_.Alias29.U2752.LogHeap.Logical.Traverse (judgeIndex)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel (signer_last)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
 
-theorem signer_called {x : A5.Paid} (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+theorem signer_called {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
     {q : Query} (plain : (unpackWord q.2 0).toNat ≠ 3)
     (rowQ : row2752 q = some (.top x.p.2.2.2) ∨ row2752 q = some (.suffix x.p.2.2))
     (sign : S.signerAt w i j q) : S.calledOn w i j x.p.2.2 q := by
@@ -122,14 +122,14 @@ theorem signer_called {x : A5.Paid} (hash : x.h = S.finalHash w i j) (sk : x.sk 
   have last := signer_last (m := m) roots plain (by rcases rowQ with r|r <;> rw [r] <;> simp) mem
   rcases rowQ with r|r
   · obtain ⟨v,d,u,k,g,launch,L,b,o,chain,entry,seen,eq⟩ :=
-      A5.payment_origin r (fun _ h => by cases h) last
+      _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.payment_origin r (fun _ h => by cases h) last
     refine ⟨v,d,u,b,o,launch,g,k,?_⟩
-    cases L <;> simp [judgeIndex,SignerLog.Scan.TargetStages.addr] at eq
+    cases L <;> simp [judgeIndex,_root_.Alias29.U2752.SignerLog.Scan.TargetStages.addr] at eq
     exact .inl ⟨eq.symm,entry,seen⟩
   · obtain ⟨v,d,u,k,g,launch,L,b,o,chain,entry,seen,eq⟩ :=
-      A5.payment_origin r (fun _ h => by cases h) last
+      _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.payment_origin r (fun _ h => by cases h) last
     refine ⟨v,d,u,b,o,launch,g,k,?_⟩
-    cases L <;> simp [judgeIndex,SignerLog.Scan.TargetStages.addr] at eq
+    cases L <;> simp [judgeIndex,_root_.Alias29.U2752.SignerLog.Scan.TargetStages.addr] at eq
     exact .inr ⟨eq.symm,chain,entry,seen⟩
 
 #print axioms signer_called

@@ -5,7 +5,7 @@ import ReaderPaidReceiptCascade2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.SignerLog.Scan.TargetStages (readTarget)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid Launch)
@@ -52,7 +52,7 @@ open Uniform2752.Digest (Place)
 open Uniform2752.Reader.PaidCylinder (PaidCell paid_record_with_rows matches_seenMap)
 open Uniform2752.Reuse.Mask.LogRows (paidVisit fullBlock)
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w : MachineState}
     (launch : Launch x d w)

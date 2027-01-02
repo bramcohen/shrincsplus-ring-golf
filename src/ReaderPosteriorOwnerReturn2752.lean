@@ -5,14 +5,14 @@ import ReaderFocusedOwnerPublic2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.MaskClasses (row2752)
 open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
-open Alias29.U2754.Images (Bank request untouched)
+open Alias29.U2754.Images (request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
@@ -32,13 +32,13 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DC
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered vectorAt physicalZeros)
+  (vectorAt physicalZeros)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (publicAt canonical atOne)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
@@ -58,7 +58,7 @@ open Alias29.U2752.SignerLog.CapIssue (Arrived)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut)
 
 
-theorem returnedOffer_of_active_observation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem returnedOffer_of_active_observation (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w u : MachineState} (launch : Launch x d w) (cut : RingCut x d w u)
@@ -71,10 +71,10 @@ theorem returnedOffer_of_active_observation (a : Adversary SignerLog.sub.sizes) 
   rw [← sameHash] at kept
   have seen' : ∀ o t i, e.present o t i →
       ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
-  have physical := Ordered.activeObserved att kept (bank a Q)
+  have physical := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved att kept (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro seen'
-  unfold Ordered.observed at physical
-  obtain ⟨n,checked,_⟩ := Ordered.checkedSome physical
+  unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.observed at physical
+  obtain ⟨n,checked,_⟩ := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.checkedSome physical
   obtain ⟨_,ready,_,_⟩ := cut.facts
   obtain ⟨b,i,j,front,rows⟩ := firstSeeksWithRows launch ready
   obtain ⟨t,v,_,_,left,_,alt⟩ := front.receipts launch ready rows
@@ -82,13 +82,13 @@ theorem returnedOffer_of_active_observation (a : Adversary SignerLog.sub.sizes) 
   · exact ⟨q,t,d,w,u,b,i,j,launch,cut,front,n₁,m,pre,post,sel⟩
   · subst k
     have no := front.mixedZero (input := input)
-      (g := Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h)
+      (g := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focused x.p (physicalZeros x.sk x.h x.p) x.h)
       launch rows left.1 stopAt start high
-      (Ordered.focusedVector _ _).symm (fun _ pub => Ordered.focusedSame _ _ (.inl pub))
+      (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedVector _ _).symm (fun _ pub => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.focusedSame _ _ (.inl pub))
     exact (no ⟨n,checked.1⟩).elim
 
 theorem posterior_active_of_eligible
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     {x : Paid} (eligible : ReturnChoice.Source.EligiblePaid u.raw (u.reference (bank a Q)) x) :
@@ -100,7 +100,7 @@ theorem posterior_active_of_eligible
 #print axioms posterior_active_of_eligible
 
 theorem posterior_active_of_cut
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     {trial : Trial Empty} {x : Paid} {d w v : MachineState}
@@ -136,7 +136,7 @@ theorem posterior_active_of_cut
   exact posterior_active_of_eligible a Q I u payload owner baseMenu eligible active
 
 theorem posterior_returned_of_keep_active
-    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
     (words : ∀ k < total, u.reference (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))) =

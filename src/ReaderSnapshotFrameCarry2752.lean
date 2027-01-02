@@ -14,11 +14,11 @@ import Uniform2752NonceMemberCarry
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
-open Alias29.U2752 (legacy2752 SignerLog Top)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.Contest (extend)
 open Alias29.Images.Tree (seed128 htN)
-open Alias29.U2754.Images (Address Bank RawTable install request untouched)
+open Alias29.U2754.Images (Address RawTable install request untouched)
 open Uniform2752.Reader.PlaceLayers
   (cls clsK cls_none cls_prfL idxL treesL treesL_le chainsL widthL plainL allSched
     allSched_occurrence allSched_zero_occurs_iff allSched_tp allSched_cls total allTrees all_placed allTrees_step_zero_mem
@@ -97,7 +97,7 @@ theorem normalized_install {D : Finset Query} (sd : BitVec 128)
   refine (extra_scan_fixed (r := raw) (h := H) (g := G)
     (fun q _ => congrFun leaf q) ?_).1
   intro q mem
-  have k := treeList (scan raw H) H (Top.scan_queries scanTags _) q mem
+  have k := treeList (scan raw H) H (_root_.Alias29.U2752.Top.scan_queries scanTags _) q mem
   have tag := (class_cell (q := q) (.inr k.1)).2
   have low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 :=
     tag.elim (fun l => .inl l.1) (fun r => .inr r.1)
@@ -107,7 +107,7 @@ theorem normalized_install {D : Finset Query} (sd : BitVec 128)
   omega
 
 theorem reference_eq_extend {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) :
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) :
     u.reference hb =
       extend D ∅ (install (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary) := by
   funext q
@@ -118,7 +118,7 @@ private theorem request_kind (sd : BitVec 128) (z : Address) :
   classify_prf false z.1.1.val z.1.2.1.val z.1.2.2.val z.2.val sd
 
 private theorem reference_off_requests {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (q : ↥D)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (q : ↥D)
     (off : ∀ z, request (seed128 0) z ≠ q.val) :
     u.reference hb q.val = u.posteriorOrdinary q := by
   rw [u.reference_eq_extend hb, extend, dif_pos q.property]
@@ -132,12 +132,12 @@ structure ReaderAgreement (H h : Hash) : Prop where
 theorem ReaderAgreement.refl (H : Hash) : ReaderAgreement H H :=
   ⟨fun _ _ => rfl, fun _ _ _ => rfl⟩
 
-theorem undo_agreement {D : Finset Query} (hb : Bank.book ⊆ D) (raw : RawTable) (H : Hash) :
+theorem undo_agreement {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (raw : RawTable) (H : Hash) :
     ReaderAgreement H ((Uniform2752.Reader.PM.UpperWalk.undo raw H D).reference hb) := by
   let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
   have read (q : Query) (zero : q.1 = 0) (low : q.2.toNat % 256 ≠ 1)
       (off : cls q = none) : H q = u.reference hb q := by
-    let d : ↥D := ⟨q,hb (Bank.included zero)⟩
+    let d : ↥D := ⟨q,hb (_root_.Alias29.U2754.Images.Bank.included zero)⟩
     have away : ∀ b, request (seed128 0) b ≠ d.val := by
       intro b eq
       change request (seed128 0) b = q at eq
@@ -160,7 +160,7 @@ theorem undo_agreement {D : Finset Query} (hb : Bank.book ⊆ D) (raw : RawTable
 #print axioms undo_agreement
 
 theorem reference_on_row {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) (q : ↥D) {a : Uniform2752.Reuse.Mask.Addr}
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (q : ↥D) {a : Uniform2752.Reuse.Mask.Addr}
     (row : row2752 q.val = some a) : u.reference hb q.val = u.posteriorOrdinary q := by
   apply u.reference_off_requests hb q
   intro z eq
@@ -268,7 +268,7 @@ theorem terminal_placed (sk : SecretKey) (l n : ℕ)
     (endpoint_zero_occurs sk l n hl hn i j) seen tag
 
 theorem placed_mixed_walk_of_trueReplies {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (H : Hash)
     (words : ∀ k < total, H ((allSched 0).tp k (u.placed hb)) =
       u.placed hb ((allSched 0).tp k (u.placed hb))) :
     queryList (u.placed hb) (allTrees 0) = queryList (mixed u.raw H) (allTrees 0) := by
@@ -287,13 +287,13 @@ theorem placed_mixed_walk_of_trueReplies {D : Finset Query} {coin : Draw}
       using Uniform2752.Reader.PM.UpperWalk.placedAt u hb addr
 
 theorem placed_mixed_walk {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) :
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) :
     queryList (u.placed hb) (allTrees 0) =
       queryList (mixed u.raw (u.placed hb)) (allTrees 0) :=
   placed_mixed_walk_of_trueReplies u hb (u.placed hb) (fun _ _ => rfl)
 
 theorem packet_eq_undo_of_trueReplies {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (H : Hash)
     (words : ∀ k < total, H ((allSched 0).tp k (u.placed hb)) =
       u.placed hb ((allSched 0).tp k (u.placed hb))) :
     u.packet hb = (Uniform2752.Reader.PM.UpperWalk.undo u.raw H D).packet hb := by
@@ -309,7 +309,7 @@ theorem packet_eq_undo_of_trueReplies {D : Finset Query} {coin : Draw}
     rw [placed_mixed_walk_of_trueReplies u hb H words]
 
 theorem placed_eq_reference_of_unclassified {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query} (off : cls q = none) :
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) {q : Query} (off : cls q = none) :
     u.placed hb q = u.reference hb q := by
   rw [Snapshot.placed,(allSched 0).placed_off]
   intro k _ hit
@@ -317,12 +317,12 @@ theorem placed_eq_reference_of_unclassified {D : Finset Query} {coin : Draw}
   cases hit
 
 theorem placed_eq_reference_of_direct {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query} (direct : DirectGate.Direct q) :
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) {q : Query} (direct : DirectGate.Direct q) :
     u.placed hb q = u.reference hb q :=
   placed_eq_reference_of_unclassified u hb direct.2.2
 
 theorem undo_trueReplies_distinguished {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (H : Hash)
     (words : ∀ k < total, H ((allSched 0).tp k (u.placed hb)) =
       u.placed hb ((allSched 0).tp k (u.placed hb))) (k : ℕ) (bound : k < total) :
     (Uniform2752.Reader.PM.UpperWalk.undo u.raw H D).reference hb
@@ -339,13 +339,13 @@ theorem undo_trueReplies_distinguished {D : Finset Query} {coin : Draw}
     _ = u.reference hb ((allSched 0).d0 k) := all_placed 0 (u.reference hb) k bound
 
 theorem undo_placed_distinguished {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (k : ℕ) (bound : k < total) :
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (k : ℕ) (bound : k < total) :
     (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.placed hb) D).reference hb
         ((allSched 0).d0 k) = u.reference hb ((allSched 0).d0 k) :=
   undo_trueReplies_distinguished u hb (u.placed hb) (fun _ _ => rfl) k bound
 
 theorem undo_trueReplies_endpoint {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (H : Hash)
     (words : ∀ k < total, H ((allSched 0).tp k (u.placed hb)) =
       u.placed hb ((allSched 0).tp k (u.placed hb))) (l n : ℕ)
     (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3) :
@@ -357,14 +357,14 @@ theorem undo_trueReplies_endpoint {D : Finset Query} {coin : Draw}
   exact undo_trueReplies_distinguished u hb H words _ bound
 
 theorem undo_placed_endpoint {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (l n : ℕ)
+    (u : Snapshot D coin) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (l n : ℕ)
     (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3) :
     (Uniform2752.Reader.PM.UpperWalk.undo u.raw (u.placed hb) D).reference hb
         (q_end l n i j) = u.reference hb (q_end l n i j) :=
   undo_trueReplies_endpoint u hb (u.placed hb) (fun _ _ => rfl) l n hl hn i j
 
 theorem scheduled_terminal_of_placed {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) {physical : Hash}
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) {physical : Hash}
     (sch : Scheduled u.raw (u.placed hb) physical)
     (l n : ℕ) (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
     {q : Query} (seen : q ∈ queryList (mixed u.raw (u.placed hb)) (allTrees 0))
@@ -375,7 +375,7 @@ theorem scheduled_terminal_of_placed {D : Finset Query} {coin : Draw} (u : Snaps
   exact (sch q seen _ tag).trans
     (terminal_placed 0 l n hl hn i j (u.reference hb) q onPlaced tag)
 
-theorem scheduled_terminal_of_undo {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem scheduled_terminal_of_undo {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {raw : RawTable} {H physical : Hash} (sch : Scheduled raw H physical)
     (l n : ℕ) (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
     {q : Query} (seen : q ∈ queryList (mixed raw H) (allTrees 0))
@@ -391,7 +391,7 @@ theorem scheduled_terminal_of_undo {D : Finset Query} (hb : Bank.book ⊆ D)
     _ = u.reference hb (q_end l n i j) :=
       terminal_placed 0 l n hl hn i j (u.reference hb) q onPlaced tag
 
-theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem shift_endpoint_eq_reference (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     (l n : ℕ) (hl : l < 4) (i : Fin (leaves l)) (j : Fin 3) :
     shift a Q s u.posteriorOrdinary (endpoint (bank a Q) l n i j) =
@@ -418,7 +418,7 @@ theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ
   rw [request_kind, kind] at impossible
   cases impossible
 
-theorem tau_shift_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem tau_shift_eq_reference (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     (l n : ℕ) (hl : l < 4) :
     tau (bank a Q) l n (shift a Q s u.posteriorOrdinary) =
@@ -426,7 +426,7 @@ theorem tau_shift_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   funext i j
   exact congrArg project (shift_endpoint_eq_reference a Q u s l n hl i j)
 
-theorem taggedLeaf_of_reference_endpoints (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem taggedLeaf_of_reference_endpoints (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     {l : Layer} (n : ℕ) {H : Hash} {o b v : MachineState}
     (lead : Alias29.U2752.LowerFrames.Leaf l (resultPC l) o b)
@@ -521,7 +521,7 @@ theorem stored_endpoint_packet {l : Layer} {H physical : Hash} {o v : MachineSta
   change X = chainNodeOf (mixed raw H q) at node
   exact ⟨q,seen,clsQ,by rw [triple, node, keep, chainNodeOf_nat]⟩
 
-theorem stored_endpoint_of_scheduled {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem stored_endpoint_of_scheduled {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     {l : Layer} {H physical : Hash} {o v : MachineState}
     {qs : List Query} {raw : RawTable} {sk : SecretKey}
     (build : Builder physical l o v qs) (seed : seedWords o = seed128 sk)
@@ -538,7 +538,7 @@ theorem stored_endpoint_of_scheduled {D : Finset Query} (hb : Bank.book ⊆ D)
     nBound i j seen tag
   rw [stored, ← sch q seen _ tag, reply]
 
-theorem taggedLeaf_of_builder (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem taggedLeaf_of_builder (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     {l : Layer} {H physical : Hash} {o v : MachineState}
     {qs : List Query} {raw : RawTable} {sk : SecretKey}
@@ -568,7 +568,7 @@ private theorem paidCell_off_quarter {D : Finset Query} {p : Place} {l : Layer}
   have impossible := Option.some.inj row
   cases l <;> cases impossible
 
-theorem shift_paidCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem shift_paidCell_eq_reference (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     {p : Place} {l : Layer} (j : PaidCell (domain a Q) p l) :
     shift a Q s u.posteriorOrdinary j.val = u.reference (bank a Q) j.val.val := by
@@ -576,7 +576,7 @@ theorem shift_paidCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ
   rw [phiShift_off_quarter _ _ _ _ _ (paidCell_off_quarter j)]
   exact (u.reference_on_row (bank a Q) j.val j.property).symm
 
-theorem matches_paid_shift_iff (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem matches_paid_shift_iff (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     (p : Place) (l : Layer) (H : Hash) (qs : List Query) :
     Cylinders.matchesBlock (seenMap (domain a Q) p l H qs)
@@ -652,7 +652,7 @@ theorem topCell_direct {D : Finset Query} (j : J_HT3 D) :
     simp [e, treeKind] at tree)
   exact ⟨mode,low.elim (fun h => .inl h.1) (fun h => .inr h.1),noChain⟩
 
-theorem shift_topCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem shift_topCell_eq_reference (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
     (j : J_HT3 (domain a Q)) :
     shift a Q s u.posteriorOrdinary j.val = u.reference (bank a Q) j.val.val := by
@@ -672,7 +672,7 @@ theorem shift_topCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   rw [← eq, request_low] at low
   omega
 
-theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem matches_paid_shift_of_fitted (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (s : ReturnChoice.Source V) {w : Trial Empty}
     (fit : s.Fits (domain a Q) w)
@@ -688,7 +688,7 @@ theorem matches_paid_shift_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : �
     (show DirectGate.Fixed (r.menu s.menu s.hash) from fixed)
     (paidRow_direct (trace j.val.val hj))).symm
 
-theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem paid_record_of_fitted_search (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (ref : ReaderAgreement src.hash (u.reference (bank a Q)))
@@ -729,7 +729,7 @@ theorem paid_record_of_fitted_search (a : Adversary SignerLog.sub.sizes) (Q : �
   · intro i hi
     exact handed.step.1.symm.trans (outgoing i hi)
 
-theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem fitted_entry_success_of_matched (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w before caller : MachineState} {p : Place} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y before caller)
@@ -761,7 +761,7 @@ theorem fitted_entry_success_of_matched (a : Adversary SignerLog.sub.sizes) (Q :
   exact (direct _ (paidRow_direct paid)).trans
     ((shift_paidCell_eq_reference a Q u seed j).symm.trans (matches j value reply))
 
-theorem fitted_entry_record_of_noMiss (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem fitted_entry_record_of_noMiss (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w before caller : MachineState} {p : Place} {l : Layer} {y : ℕ}
     (launch : Launch x d w) (entry : Entry x d w l y before caller)
@@ -802,19 +802,19 @@ theorem fitted_entry_record_of_noMiss (a : Adversary SignerLog.sub.sizes) (Q : �
   exact ⟨_,b,record,(matches_seenMap _ _ _).2 (fun j _ => all j),win,out⟩
 
 theorem clean_pair_reference {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
-    (hb : Bank.book ⊆ D) :
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) :
     normalized u.raw (extend D ∅ (cleanTab u.posteriorOrdinary)) =
       normalized u.raw (u.reference hb) := by
   rw [SignedRow.clean_normalized, u.reference_eq_extend hb]
   exact (normalized_install (seed128 0) (Snapshot.cover hb 0) u.raw u.posteriorOrdinary).symm
 
-theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem source_pair_carry (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign) {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
     (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var) :
     carryOfTop u.raw u.posteriorOrdinary = fun s _ _ _ _ =>
-      ⟨Top.markFor (posteriorSourceWith a Q input u payload owner menu).pair s.2.2.2.val,
-        Top.token_lt _⟩ := by
+      ⟨_root_.Alias29.U2752.Top.markFor (posteriorSourceWith a Q input u payload owner menu).pair s.2.2.2.val,
+        _root_.Alias29.U2752.Top.token_lt _⟩ := by
   rw [carryOfTop_eq_pair, u.clean_pair_reference (bank a Q)] <;> rfl
 
 #print axioms paidCell_direct

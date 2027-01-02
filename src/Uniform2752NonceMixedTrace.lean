@@ -9,7 +9,7 @@ open Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open Uniform2752.Digest (Place)
 open Uniform2752.Reader.Prep.Measure.Owner (reads)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered vectorAt Snapshot)
+  (vectorAt Snapshot)
 open Issue (Prefix TracePrefix ownerStop)
 open Cache (Slot Hot)
 set_option autoImplicit false
@@ -21,7 +21,7 @@ def GoodAt (p : Place) (g : Hash) {h : Height} (K : Slot h → Prop)
   Prefix image g ownerStop s t n ∧
   ∃ qs, TracePrefix g ownerStop s t n qs ∧ ∀ q ∈ qs,
     permitted (.leaf p) q ∧
-    Ordered.tracked (vectorAt p (Ordered.canonical p) g) K q
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.tracked (vectorAt p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical p) g) K q
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
@@ -71,14 +71,14 @@ theorem dry (a : Dry g s t n) : GoodAt p g K s t n :=
 theorem hash (go : ¬ ownerStop s) (op : fetch image s = some (.base .ECALL))
     (mode : s.getReg .x5 = 0) (valid : hashArgumentsValid s = true)
     (ok : permitted (.leaf p) (hashInput s))
-    (hit : Ordered.tracked (vectorAt p (Ordered.canonical p) g) K (hashInput s)) :
+    (hit : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.tracked (vectorAt p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical p) g) K (hashInput s)) :
     GoodAt p g K s (writeHash s (g (hashInput s))) 1 :=
   ⟨Prefix.hash go op mode valid,[hashInput s],TracePrefix.hash go op mode valid,
     by simpa using And.intro ok hit⟩
 
 theorem atRead (a : GoodAt p g K s t n) (m : ℕ) (le : m ≤ n) (q : Query)
     (mem : q ∈ reads g s m) :
-    Ordered.tracked (vectorAt p (Ordered.canonical p) g) K q := by
+    _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.tracked (vectorAt p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical p) g) K q := by
   obtain ⟨_,qs,tr,all⟩ := a
   have eq := tr 0
   rw [Nat.zero_add] at eq
@@ -92,8 +92,8 @@ theorem valid {sk : SecretKey} {q : Hash} {r e : Snapshot p} {v : MachineState}
     (a : GoodAt p g (Hot (d := r.height) v) s t n)
     (real : r.Realized sk q) (ret : r.Returns v) (same : r.present = e.present) :
     ∀ j ≤ n, ∀ x ∈ reads g s j,
-      Ordered.allowed (vectorAt p (Ordered.canonical p) g) e x :=
-  fun j le x mem => Ordered.trackedAllowed real ret same (a.atRead j le x mem)
+      _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.allowed (vectorAt p (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.canonical p) g) e x :=
+  fun j le x mem => _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.trackedAllowed real ret same (a.atRead j le x mem)
 
 #print axioms forget
 #print axioms mono

@@ -11,8 +11,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -37,7 +37,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -52,7 +52,7 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 
@@ -61,7 +61,7 @@ open Short2755.Windows (floorQ)
 open LinkReadout
 open Exposure
 open _root_.Alias29.U2752.Verifier.Leaf (Packet)
-open _root_.Alias29.U2752 (LeafAnswer)
+
 open _root_.Alias29.Images
 set_option synthInstance.maxSize 35000
 
@@ -107,8 +107,8 @@ open _root_.Uniform2752.Reader.PM
 
 
 open _root_.Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
-open _root_.Alias29.U2752 (Top)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
+
 open _root_.Uniform2752.Reader.Prep.Measure.Snapshot (topCell_direct)
 open _root_.Uniform2752.Asked (calls)
 open _root_.Uniform2752.Reuse.Mask.LogRows (scanInput rec3 J_HT3 top Step)
@@ -144,7 +144,7 @@ variable (v : {v // S.B.usable v}) (k l : Half)
 include eq in
 theorem inverse_scan_word (d : J_HT3 (domain a Q))
     (seen : d.val.val ∈ calls (S.finalHash w i j)
-      (Top.fullPass (inputLeaves (S.finalHash w i j) (key i j)))) :
+      (_root_.Alias29.U2752.Top.fullPass (inputLeaves (S.finalHash w i j) (key i j)))) :
     S.inverseAt v k l d.val = S.finalHash w i j d.val.val := by
   letI := S.memberTab
   have vis := frame_visible (Q := Q) (Y := S.B) S.readout (w.val,i,j) (v.val,k,l) eq
@@ -164,7 +164,7 @@ theorem inverse_scan_word (d : J_HT3 (domain a Q))
       ((S.final_cell v k l d.val).symm.trans swap.symm)))
 
 include eq in
-theorem inverse_rec3 {x : A5.Paid} {d u : MachineState} (launch : A5.Launch x d u)
+theorem inverse_rec3 {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u : MachineState} (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u)
     (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j) :
     rec3 (bank a Q) (paidBase (bank a Q) input) (S.inverseAt w i j) =
       rec3 (bank a Q) (paidBase (bank a Q) input) (S.inverseAt v k l) := by
@@ -182,7 +182,7 @@ theorem inverse_rec3 {x : A5.Paid} {d u : MachineState} (launch : A5.Launch x d 
   rw [bb,cc,same]
 
 include eq in
-theorem inverse_top_tag {x : A5.Paid} {d u : MachineState} (launch : A5.Launch x d u)
+theorem inverse_top_tag {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u : MachineState} (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u)
     (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j) (z : Fin 412) :
     (top (bank a Q) (paidBase (bank a Q) input)).tag (bank a Q) z (S.inverseAt w i j) =
       (top (bank a Q) (paidBase (bank a Q) input)).tag (bank a Q) z (S.inverseAt v k l) := by

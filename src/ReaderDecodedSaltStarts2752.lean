@@ -6,7 +6,7 @@ import ReaderPosteriorFrameSplice2752
 namespace Uniform2752.Reader.Prep.Measure.DecodedSaltStarts
 
 open ShrincsGolf Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2754.Images (RawTable Address install request)
 open Uniform2752.Reuse.Mask (runDomain2752)
 open Uniform2752.Reader.QuarterShift (phiShiftEquiv)
@@ -51,7 +51,7 @@ theorem actual_starts_mean (G : Starts → ℚ) :
       rw [prodMean]
       exact ignoreMean _
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 theorem decoded_seed_word_mean (raw : RawTable) (h : Tables (domain a Q))

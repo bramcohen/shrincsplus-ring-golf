@@ -12,7 +12,7 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open ShrincsGolfCandidate.S2795.Wire (query_word)
 open Alias29.U2752.SignerLog
 open Alias29.U2752.SignerLog.Scan (retryExtra packed_pos)
-open Alias29.U2752.SignerLog.Scan.TargetStages (Packets)
+
 open Alias29.U2752.SignerLog.Scan.TargetStages.RowWindow (Charge short_run window verified)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (good goodTrans goodHash checkedRing drySteps goodRefl)
@@ -23,7 +23,7 @@ set_option maxHeartbeats 2000000
 variable {s t u : MachineState} {h : Hash} {b c d o n : ℕ}
 
 def RowHeader (s : MachineState) (p : Place) : Prop :=
-  (s.getMem 4096).toNat = 256 * Packets.pos p + 231
+  (s.getMem 4096).toNat = 256 * _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231
 
 structure Stamped (h : Hash) (s t : MachineState) (b o : ℕ) : Prop where
   bill : Charge h s t b o
@@ -76,27 +76,27 @@ theorem Stamped.hash (h : Hash) (op : fetch Signer.image s = some (.base .ECALL)
   have packet := hashInput_eq_mkQuery s 4096 1 le_rfl words port.input port.len
     (by decide) (by decide) (fun _ _ => rfl)
   rw [packet]
-  refine checkedRing (Packets.ring_permitted p rfl ?_ ?_) ?_
+  refine checkedRing (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.ring_permitted p rfl ?_ ?_) ?_
   all_goals
-    simp only [Packets.w0,query_word 1 le_rfl words (by decide)]
-    have eq : (words 0).toNat = 256 * Packets.pos p + 231 := hdr
+    simp only [_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.w0,query_word 1 le_rfl words (by decide)]
+    have eq : (words 0).toNat = 256 * _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p + 231 := hdr
     rw [eq]
     omega
 
 theorem installedHeader {p : Place} (hdr : Stores.RingMeta.Ordinary s t)
-    (pos : (s.getMem 4320).toNat = Packets.pos p) : RowHeader t p := by
-  have lim := Packets.pos_lt p
+    (pos : (s.getMem 4320).toNat = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p) : RowHeader t p := by
+  have lim := _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos_lt p
   rw [RowHeader,hdr.head,Stores.RingMeta.header,BitVec.toNat_or,
     BitVec.toNat_shiftLeft,Nat.shiftLeft_eq,pos,Nat.mod_eq_of_lt (by omega)]
-  change (Packets.pos p * 2^8 ||| 231) = _
+  change (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p * 2^8 ||| 231) = _
   rw [← Nat.shiftLeft_eq,← Nat.shiftLeft_add_eq_or_of_lt (show 231 < 2^8 by decide),
     Nat.shiftLeft_eq]
   omega
 
 theorem ringPosition {old dec : MachineState} {p : Place} {k : ℕ}
     (ring : Attached.Route.Ring retryExtra old dec p n k s) :
-    (s.getMem 4320).toNat = Packets.pos p := by
-  rw [ring.fields 4320 (.inl (by decide)),packed_pos ring.coords,SignerLog.Keys.pos,Packets.pos]
+    (s.getMem 4320).toNat = _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos p := by
+  rw [ring.fields 4320 (.inl (by decide)),packed_pos ring.coords,SignerLog.Keys.pos,_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets.pos]
   omega
 
 private theorem Stamped.callRun {q t : MachineState} {i1 n1 n2 c2 : ℕ}

@@ -11,7 +11,7 @@ import ReaderWriterReceipt2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv OracleComp
-open Alias29.U2752 (Top Signer SignerLog legacy2752)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived firstHash HasOffer ReturnedOffer observedOffer)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
@@ -28,12 +28,12 @@ open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey Count)
-open Count (Ordered)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (issuedKey)
+
 open Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
 open Alias29.Images.FieldTree (Node chainNodeOf startOf)
 open Alias29.Images.Tree (htN)
-open Alias29.U2754.Images (Bank RawTable)
+open Alias29.U2754.Images (RawTable)
 open Uniform2752.Reader.PlaceLayers
   (allTrees chainL chainsL chainsLs cls cls_step idxL layerLeaves leafL refreshL stepL walkL widthL)
 open Uniform2752.Reader.Program (queryList)
@@ -126,10 +126,10 @@ private theorem digit_terminal_packet (x : Hash) (f : ℕ) (co : List ℕ) (hf :
       exact ih (d+1) gap (ends ++ [m.getLastD 0]) (by omega) (by omega) listed.parts.2.parts.1
 
 private theorem getD_endpoints (m : List (List Node)) (k : ℕ) :
-    (Top.endpoints m).getD k 0 = (m.getD k []).getLastD 0 := by
+    (_root_.Alias29.U2752.Top.endpoints m).getD k 0 = (m.getD k []).getLastD 0 := by
   induction m generalizing k with
   | nil => cases k <;> rfl
-  | cons head tail ih => cases k <;> simp [Top.endpoints, ih]
+  | cons head tail ih => cases k <;> simp [_root_.Alias29.U2752.Top.endpoints, ih]
 
 private theorem chainNode_project (w : BitVec 256) :
     chainNodeOf w = BitVec.ofNat 129 (project w).val := by
@@ -139,7 +139,7 @@ private theorem chainNode_project (w : BitVec 256) :
 
 private theorem leavesEval_scheduled {raw : RawTable} {H physical : Hash} {sk : SecretKey}
     (coeff : CoeffAt sk raw physical) (sch : Scheduled raw H physical) :
-    evalWithAnswerFn physical (Top.leaves sk) =
+    evalWithAnswerFn physical (_root_.Alias29.U2752.Top.leaves sk) =
       evalWithAnswerFn (mixed raw H) (layerLeaves 0 3 0) := by
   rw [leavesEval coeff]
   symm
@@ -153,10 +153,10 @@ private theorem leavesEval_scheduled {raw : RawTable} {H physical : Hash} {sk : 
 
 private theorem walk_triples (x : Hash) (T : Fin (leaves 3) → Node × Node × Node)
     (leaf : ∀ (f : Fin (leaves 3)) co, Listed x (leafL 3 0 f.val co) →
-      Top.triple (evalWithAnswerFn x (leafL 3 0 f.val co)) = T f)
+      _root_.Alias29.U2752.Top.triple (evalWithAnswerFn x (leafL 3 0 f.val co)) = T f)
     (count first : ℕ) (co : List ℕ) (bound : first+count ≤ leaves 3)
     (listed : Listed x (walkL 0 3 0 count first co)) :
-    Top.triples (evalWithAnswerFn x (walkL 0 3 0 count first co)) =
+    _root_.Alias29.U2752.Top.triples (evalWithAnswerFn x (walkL 0 3 0 count first co)) =
       List.ofFn (fun i : Fin count => T ⟨first+i.val,by omega⟩) := by
   induction count generalizing first co with
   | zero => rfl
@@ -171,7 +171,7 @@ private theorem walk_triples (x : Hash) (T : Fin (leaves 3) → Node × Node × 
         evalWithAnswerFn x (leafL 3 0 first co') ::
           evalWithAnswerFn x (walkL 0 3 0 count (first+1) co') := by
       simp only [walkL, evalWithAnswerFn_bind, evalWithAnswerFn_pure, co']
-    rw [step, Top.triples, List.map_cons, List.ofFn_succ]
+    rw [step, _root_.Alias29.U2752.Top.triples, List.map_cons, List.ofFn_succ]
     simp only [Fin.val_zero, Nat.add_zero]
     rw [h₀]
     apply congrArg (List.cons (T ⟨first,by omega⟩))
@@ -183,7 +183,7 @@ private theorem walk_triples (x : Hash) (T : Fin (leaves 3) → Node × Node × 
     change first+1+i.val = first+(i.val+1)
     omega
 
-theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem inputLeaves_eq_shifted_scanInput (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {raw : RawTable} {H physical : Hash} {sk : SecretKey}
     (coeff : CoeffAt sk raw physical) (sch : Scheduled raw H physical)
@@ -197,7 +197,7 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
     (BitVec.ofNat 129 (tag i 0).val, BitVec.ofNat 129 (tag i 1).val, BitVec.ofNat 129 (tag i 2).val)
   let x := mixed raw H
   have leaf (i : Fin (leaves 3)) (co : List ℕ) (listed : Listed x (leafL 3 0 i.val co)) :
-      Top.triple (evalWithAnswerFn x (leafL 3 0 i.val co)) = T i := by
+      _root_.Alias29.U2752.Top.triple (evalWithAnswerFn x (leafL 3 0 i.val co)) = T i := by
     have digit (j : Fin 3) :
         ((evalWithAnswerFn x (leafL 3 0 i.val co)).getD (19+j.val) []).getLastD 0 =
           BitVec.ofNat 129 (tag i j).val := by
@@ -222,7 +222,7 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
       rw [show ((evalWithAnswerFn x (leafL 3 0 i.val co)).getD (19+j.val) []).getLastD 0 =
         chainNodeOf (x q) from node, repl, chainNode_project]
       rfl
-    simp only [Top.triple, getD_endpoints, T]
+    simp only [_root_.Alias29.U2752.Top.triple, getD_endpoints, T]
     exact Prod.ext (digit 0) (Prod.ext (digit 1) (digit 2))
   rw [inputLeaves, leavesEval_scheduled coeff sch]
   have listed : Listed x (walkL 0 3 0 (htN 3) 0 []) :=
@@ -230,7 +230,7 @@ theorem inputLeaves_eq_shifted_scanInput (a : Adversary SignerLog.sub.sizes) (Q 
       x (l := 3) (by decide)).tree (t := 0) (by omega) (by decide)
   exact walk_triples x T leaf (htN 3) 0 [] (by decide) listed
 
-theorem reached_paid_clear_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem reached_paid_clear_carry (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
@@ -277,7 +277,7 @@ private theorem firstHash_unchanged (sk : SecretKey) (m : Message) (h : Hash) :
     exact reveal_here _ _ _ _
   · exact reveal_other _ same
 
-theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem firstShot_ringCut_of_clear (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) (trial : Trial Empty)
@@ -337,7 +337,7 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     rwa [sameHash,shot.key]
   exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,by simpa only [shot.place] using carry⟩
 
-theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem offer_of_ringCut_and_activeObservation (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {d w v : MachineState} (launch : Launch x d w) (cut : RingCut x d w v)
@@ -349,7 +349,7 @@ theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.size
   rw [← sameHash] at keep
   have examined : ∀ o t i, e.present o t i →
       ExaminedRank (f.menu src.menu src.hash) src.seed src.hash x.p o t i := seen
-  have physical := Ordered.activeObserved attach keep (bank a Q)
+  have physical := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.activeObserved attach keep (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro examined
   exact observedOffer launch cut start high rfl (fun _ _ => rfl) physical
 
@@ -357,17 +357,17 @@ theorem offer_has_finite_signature_halt {x : Paid} {v t : MachineState}
     (offer : ReturnedOffer x v t) (past : Arrived x.entry x.h x.t) :
     ∃ n (z : Signature size),
       let run := evalWithAnswerFn x.h (Riscv.execute im n x.entry)
-      run.exit = .success ∧ readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign run.state = z ∧
-        Signer.IssueWire.wire.salt z = x.r := by
+      run.exit = .success ∧ readOutput _root_.Alias29.U2752.SignerLog.sub.sizes _root_.Alias29.U2752.SignerLog.sub.layout .sign run.state = z ∧
+        _root_.Alias29.U2752.Signer.IssueWire.wire.salt z = x.r := by
   have owner := offer.offer
-  obtain ⟨path,typed,_,_,_⟩ := Signer.Scan.PathWire.Selected.witness owner
+  obtain ⟨path,typed,_,_,_⟩ := _root_.Alias29.U2752.Signer.Scan.PathWire.Selected.witness owner
   have sig : TypedSig t _ (owner.ok.head.attach path) := typed
   obtain ⟨T,tail,halt,_⟩ := sig.halt x.h
   have before := past.trans offer.arrived
   have reached := before.trans tail
   obtain ⟨_,_,_,_,salt⟩ := from_offer reached halt before owner
   obtain ⟨n,done,state⟩ := success_at reached (fun _ eq => eq ▸ halt)
-  exact ⟨n,readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T,done,by rw [state],salt⟩
+  exact ⟨n,readOutput _root_.Alias29.U2752.SignerLog.sub.sizes _root_.Alias29.U2752.SignerLog.sub.layout .sign T,done,by rw [state],salt⟩
 
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry

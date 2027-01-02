@@ -13,7 +13,7 @@ open ShrincsGolf
 open Alias29.Shortage (Ans)
 open Alias29.U2752 (legacy2752)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
-open Alias29.U2754.Images (Bank)
+
 open Uniform2752.Digest (Place)
 open Uniform2752.Reuse.Mask
 open Uniform2752.Reuse.Mask.LogRows
@@ -29,7 +29,7 @@ attribute [local irreducible] layoutDeep
 
 /-- Erased reads of a live focused owner already have zero value in the
 full row, on tables where its upper rows are clear. -/
-def paidReadAgreement {D : Finset Query} (hb : Bank.book ⊆ D)
+def paidReadAgreement {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) : Prop :=
   ∀ (x : D → Ans) (p : Place), clearAt hb (paidBase hb input) p x →
     let v : Owner.Row D p := fun j => x ((layoutDeep D).leaf.block p j)
@@ -38,7 +38,7 @@ def paidReadAgreement {D : Finset Query} (hb : Bank.book ⊆ D)
     ∀ i, Owner.Live Owner.zeroExit h s i →
       ∀ q ∈ Owner.reads h s i, ¬ E p q → Owner.extend p v q = 0
 
-theorem failure_normalized_paidBase_of_readAgreement {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem failure_normalized_paidBase_of_readAgreement {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) (readsAgree : paidReadAgreement hb input) :
     failure hb (Owner.normalized Owner.zeroExit (focusedEntry input) (paidBase hb input)) =
       failure hb (paidBase hb input) := by
@@ -115,7 +115,7 @@ end Uniform2752.Reader.Prep.Measure.Factory
 namespace Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec
 
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw)
 open _root_.Uniform2752.Reader.Prep.Measure (Factory LocalRows active discarded fullTree prepared projected tags)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves)
@@ -133,11 +133,11 @@ set_option maxRecDepth 24000
 set_option synthInstance.maxHeartbeats 200000
 set_option synthInstance.maxSize 35000
 
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
     {sel : (forwardLeaves (domain a Q) (bank a Q) (C a Q input)).2.2.LiveLeaf
       (fun k => usable (F a Q input k)) → Draw}
-    {panels : (tg a Q input sel).T.B → PhysicalTag SignerLog.sub.sizes Empty}
+    {panels : (tg a Q input sel).T.B → PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
 
 private theorem placedIssuedDiscarded_of_failure (S : ConcretePopulationSpec a Q input sel panels)
     {coin : Draw} {V : Type} (f : Factory (domain a Q) coin V) (n : ℕ)

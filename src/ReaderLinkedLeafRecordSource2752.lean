@@ -7,7 +7,7 @@ import HypertreeLeafAnswer
 namespace Uniform2752.Reuse.Mask.LogRows
 open ShrincsGolf
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2754.Images (Bank)
+
 open _root_.Uniform2752.CountScreen (newCT)
 open Short2755.Primary.RootGame.FitsCert (Tail)
 open scoped Classical
@@ -49,7 +49,7 @@ end Cylinders
 
 namespace Step
 variable {D : Finset Query} {A : Type} {l : ℕ} {R : RowLayout D A} {H : Set D}
-    (s : Step R H l) (hb : Bank.book ⊆ D) (C : ∀ a, Paid (R.J a) l)
+    (s : Step R H l) (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (C : ∀ a, Paid (R.J a) l)
     (a : A) (y : D → Ans)
 
 def chosenRecord : Option (Tri l × (R.J a → Option Ans) × Opp l) := do
@@ -105,8 +105,8 @@ end Uniform2752.Reuse.Mask.LogRows
 namespace Uniform2752.Reader.PaidCylinder
 open ShrincsGolf
 open _root_.Alias29.Shortage (Ans)
-open _root_.Alias29.U2752 (legacy2752 LeafAnswer)
-open _root_.Alias29.U2754.Images (Bank)
+open _root_.Alias29.U2752 (legacy2752)
+
 open _root_.Alias29.U2752.LogHeap.Logical.Upper (load layerNumber)
 open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
 open _root_.Uniform2752.CountScreen (newCT)
@@ -122,7 +122,7 @@ noncomputable section
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3500000
-attribute [local irreducible] Bank.book layoutDeep
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book layoutDeep
 
 private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     (k : Fin 3) (p : Place) (record : Option (Tri k.val × (R.J a → Option Ans) × Opp k.val))
@@ -233,7 +233,7 @@ theorem nodeAt_transfer {D : Finset Query} (p : Place) (l : Layer)
 
 #print axioms nodeAt_transfer
 
-variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
     (y : D → Ans)
 
 private abbrev topRecord (t : Fin 412) :=
@@ -415,12 +415,12 @@ theorem agree_suffix (s : Tail) (t : Tri 1) (c : Fin (newCT 2))
 end RowAgreement
 
 theorem leaf_node_of_low (l : Fin 4) (w : BitVec 256) (value : Fin (2 ^ 128))
-    (low : (LeafAnswer.node l w).toNat % 2 ^ 128 = value.val) :
-    BitVec.ofNat 129 value.val = LeafAnswer.node l w := by
+    (low : (_root_.Alias29.U2752.LeafAnswer.node l w).toNat % 2 ^ 128 = value.val) :
+    BitVec.ofNat 129 value.val = _root_.Alias29.U2752.LeafAnswer.node l w := by
   apply BitVec.eq_of_toNat_eq
-  have fits : (LeafAnswer.node l w).toNat < 2 ^ 128 := by
-    rw [LeafAnswer.node_nat]
-    exact (LeafAnswer.bound l w).1.trans (LeafAnswer.bound l w).2
+  have fits : (_root_.Alias29.U2752.LeafAnswer.node l w).toNat < 2 ^ 128 := by
+    rw [_root_.Alias29.U2752.LeafAnswer.node_nat]
+    exact (_root_.Alias29.U2752.LeafAnswer.bound l w).1.trans (_root_.Alias29.U2752.LeafAnswer.bound l w).2
   rw [Nat.mod_eq_of_lt fits] at low
   rw [BitVec.toNat_ofNat, Nat.mod_eq_of_lt (show value.val < 2 ^ 129 from by
     have := value.isLt
@@ -437,7 +437,7 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf
 open CappedWriter (size)
 open _root_.Alias29.U2752 (legacy2752)
-open _root_.Alias29.U2754.Images (Bank)
+
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.PaidCylinder (paidLeafFirst paidLeafNode)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
@@ -448,7 +448,7 @@ set_option autoImplicit false
 
 variable {J Z R : Type} [Fintype Z] [DecidableEq J] [Fintype R] {F : J → Failures}
     {T : Tags J Z} {a : Adversary size} {D : Finset Query} [MemberTab (Member F T a D R) D]
-    (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign) (u : Member F T a D R)
+    (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (input : Input legacy2752.sizes .sign) (u : Member F T a D R)
 
 def linkedLeafFirst : ℕ → ℕ → ℕ → ℕ → Option Query :=
   paidLeafFirst hb input (MemberTab.tab u)

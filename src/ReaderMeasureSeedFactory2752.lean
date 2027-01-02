@@ -10,9 +10,9 @@ namespace Uniform2752.Reader.Prep.Measure
 open ShrincsGolf
 open Alias29.Shortage (Ans)
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry)
-open Alias29.U2754.Images (Address Bank RawTable gather gather_bij scatter select)
+open Alias29.U2754.Images (Address RawTable gather gather_bij scatter select)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.PlaceLayers (allSched cls total)
 open Uniform2752.Reader.FocusedOwner (E)
@@ -32,7 +32,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3600000
 set_option maxRecDepth 28000
 
-structure SeedFactory (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+structure SeedFactory (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign) (coin : Draw) (V : Type) where
   seed : coin.I → SeedWords
   extra : coin.I → ↥(domain a Q) → Prop
@@ -43,11 +43,11 @@ def Snapshot.posteriorOrdinary {D : Finset Query} {coin : Draw} (u : Snapshot D 
   fun d => (u.retained d).getD 0
 
 namespace SeedFactory
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {input : Input legacy2752.sizes .sign} {coin : Draw} {V : Type}
     (f : SeedFactory a Q input coin V)
 
-abbrev normalize (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (raw : RawTable) (x : Tables (domain a Q)) : Tables (domain a Q) :=
+abbrev normalize (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (raw : RawTable) (x : Tables (domain a Q)) : Tables (domain a Q) :=
   Alias29.U2754.Images.install (seed128 0) (domain a Q) (Snapshot.cover (bank a Q) 0) raw x
 
 private theorem normalize_at (raw : RawTable) (x y : Tables (domain a Q)) (d : ↥(domain a Q))
@@ -71,7 +71,7 @@ private theorem normalize_at (raw : RawTable) (x y : Tables (domain a Q)) (d : �
       Alias29.U2754.Images.untouched _ _ _ raw y d off]
     exact same off
 
-private def paidPolicy (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+private def paidPolicy (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign) : Policy (domain a Q) :=
   ⟨bank a Q, paidBase (bank a Q) input, Owner.zeroExit, focusedEntry input, fun _ => False⟩
 
@@ -295,7 +295,7 @@ namespace Uniform2752.Reader.Prep.Measure.SeedSaltBook
 
 open ShrincsGolf
 open Alias29.Shortage (Ans)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2754.Images (RawTable)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Bid Entry Panel)
@@ -314,7 +314,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 28000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 abbrev Rank := Fin ((decoded a Q input).N / (Fintype.card SeedWords * Fintype.card SaltWords))
@@ -399,8 +399,8 @@ theorem realign_decode
 end Realign
 
 variable (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (game : Game _root_.Alias29.Digest.Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
 
 def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
   let payload := decode a Q input u.raw u.posteriorOrdinary u.privateCoin
@@ -408,7 +408,7 @@ def row (u : Snapshot (domain a Q) (coin a Q input)) : SignedRow Supplier.Var :=
 
 def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry _root_.Alias29.U2752.SignerLog.sub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q)) :
     SeedFactory a Q input (coin a Q input) Supplier.Var where
@@ -422,7 +422,7 @@ def factory (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
 theorem factory_reference_congr
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry _root_.Alias29.U2752.SignerLog.sub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (i : (base (domain a Q) (coin a Q input)).I) (r : Rank a Q input) :
@@ -433,7 +433,7 @@ theorem factory_reference_congr
 theorem factory_ordinary_congr
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry _root_.Alias29.U2752.SignerLog.sub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (i : (base (domain a Q) (coin a Q input)).I) (r : Rank a Q input) :
@@ -444,7 +444,7 @@ theorem factory_ordinary_congr
 theorem factory_address
     (extra : (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry _root_.Alias29.U2752.SignerLog.sub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (u : Snapshot (domain a Q) (coin a Q input)) :

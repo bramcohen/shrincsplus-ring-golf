@@ -4,14 +4,14 @@ import ReaderPosteriorPrefixMask2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.MaskClasses (row2752)
 open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
-open Alias29.U2754.Images (Bank request untouched)
+open Alias29.U2754.Images (request untouched)
 open Alias29.Images.Tree (seed128)
 open Alias29.Contest (extend)
 open Uniform2752.Digest (Place)
@@ -31,13 +31,13 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DC
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu.Transport.QueueSite (Loc)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
-  (Ordered vectorAt physicalZeros)
+  (vectorAt physicalZeros)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (publicAt canonical atOne)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
@@ -61,7 +61,7 @@ open Uniform2752.Reuse.Mask.LogRows (tau J_HT3)
 open ReturnChoice.Source (RingBackground EligiblePaid firstVector lowAway byteAway)
 
 open Uniform2752.Reader.PM.UpperWalk (undo)
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {V : Type} (src : ReturnChoice.Source V)
 
 def undoKeep (p : Place) : Prop :=
@@ -164,7 +164,7 @@ theorem undo_prefixMask : src.PrefixMask (domain a Q) (undoKeep a Q I src) := by
   obtain ⟨x,first⟩ := makeShot top hit m
   have win := undo_hasOffer_of_first a Q I src fixed pack recorded observe reach first
     (by rw [first.place]; exact mem)
-  have success := (normalizedShot first top hit x.r).mp ((Count.shot_iff first.place).mp win)
+  have success := (normalizedShot first top hit x.r).mp ((_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.shot_iff first.place).mp win)
   exact notBlocked hit success blocked
 
 #print axioms undo_prefixMask

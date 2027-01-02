@@ -44,7 +44,7 @@ variable (service : Ω → Service size K)
 
 open _root_.Alias29.Images
 open _root_.Alias29.U2752.Verifier.Leaf (Packet)
-open _root_.Alias29.U2752 (LeafAnswer)
+
 
 variable (w : {w // Y.usable w}) (i j : Half)
     (off : ¬ shared u service paid (w.val,i,j))
@@ -62,12 +62,12 @@ include off in
 theorem double_order (k l : Fin (Q-6)) (p : Packet) (x y : BitVec 256)
     (first : wholeRead u service (w.val,i,j) k p.query x)
     (second : wholeRead u service (w.val,i,j) l (p.repeatQuery x) y)
-    (width : LeafAnswer.width p.layer = 119)
+    (width : _root_.Alias29.U2752.LeafAnswer.width p.layer = 119)
     (fixed : ∀ R, candidate u paid (fullFrame u (w.val,i,j)) R →
       R.node p.layer.val p.tree.toNat (p.leaf % 4096) =
       (paid w i j).node p.layer.val p.tree.toNat (p.leaf % 4096))
     (target : (paid w i j).node p.layer.val p.tree.toNat (p.leaf % 4096) =
-      some (LeafAnswer.node p.layer y)) : k < l := by
+      some (_root_.Alias29.U2752.LeafAnswer.node p.layer y)) : k < l := by
   by_contra bad
   exact off ⟨w.property,fun R h => .inr (.inl
     ⟨k,l,p,x,y,_,first,second,bad,width,(fixed R h).trans target,rfl⟩)⟩

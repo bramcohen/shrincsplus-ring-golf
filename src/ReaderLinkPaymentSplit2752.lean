@@ -27,7 +27,7 @@ variable {p : Place} {zeros : Zeros p} {q : Query}
 open Alias29.U2752.MaskClasses (row2752)
 open Uniform2752.Reuse.Mask (Addr)
 variable {A : Addr}
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (QueryFuel noOfferRead)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (noOfferRead)
 theorem callerRing (launch : Launch x d w) (cut : RingCut x d w u)
     (rowQ : row2752 q = some A) (upper : ∀ p, A ≠ .leaf p)
     (pre : Prefix image x.h ownerStop u z 359) (read : recurs image x.h q z) :
@@ -57,7 +57,7 @@ theorem callerRing (launch : Launch x d w) (cut : RingCut x d w u)
 
 theorem payment_origin {sk : SecretKey} {m : Message} {h : Hash}
     (rowQ : row2752 q = some A) (upper : ∀ p, A ≠ .leaf p)
-    (last : QueryFuel.LastPayment sk m h q) :
+    (last : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel.LastPayment sk m h q) :
     ∃ (x : Paid) (d w : MachineState), x.sk = sk ∧ x.h = h ∧ Launch x d w ∧
       Payment.AtCaller x d w q A := by
   obtain ⟨x,key,_,hash,bank,_,read,no⟩ := last

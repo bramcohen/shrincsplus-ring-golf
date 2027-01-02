@@ -11,8 +11,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -37,7 +37,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -52,12 +52,12 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open RiscvZkvm.Rv64 ShrincsGolf.Riscv
 set_option synthInstance.maxSize 35000
 variable (w : {w // S.B.usable w}) (i j : Half)
@@ -103,9 +103,9 @@ open _root_.Uniform2752.Reader.PaidCylinder (RowAgreement agree_top agree_suffix
 theorem issued_agreement (v : {v // S.B.usable v}) (k l : Half)
     (eq : fullFrame (Q := Q) (Y := S.B) S.readout (w.val,i,j) =
       fullFrame (Q := Q) (Y := S.B) S.readout (v.val,k,l))
-    {x : A5.Paid} {d u z : MachineState} {sig : Signature SignerLog.sub.sizes}
-    (launch : A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
-    (out : evalWithAnswerFn x.h (machinePrograms SignerLog.sub .sign (x.sk,x.m)) = some sig)
+    {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u z : MachineState} {sig : Signature _root_.Alias29.U2752.SignerLog.sub.sizes}
+    (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+    (out : evalWithAnswerFn x.h (machinePrograms _root_.Alias29.U2752.SignerLog.sub .sign (x.sk,x.m)) = some sig)
     (past : Arrived x.entry x.h x.t) (cut : RingCut x d u z) :
     RowAgreement (bank a Q) input (S.inverseAt w i j) (S.inverseAt v k l) 2 x.p.2.2.2.val ∧
     RowAgreement (bank a Q) input (S.inverseAt w i j) (S.inverseAt v k l) 1
@@ -120,10 +120,10 @@ theorem issued_agreement (v : {v // S.B.usable v}) (k l : Half)
     agree_suffix (bank a Q) input _ _ x.p.2.2 _ c₁ r₁ b₁ tag₁ other₁ ok₁
     (S.covered_match w i j w i j rfl ok₁ cov₁) (S.covered_match w i j v k l eq ok₁ cov₁)⟩
 
-theorem issued_candidate {x : A5.Paid} {d u z : MachineState}
-    {sig : Signature SignerLog.sub.sizes}
-    (launch : A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
-    (out : evalWithAnswerFn x.h (machinePrograms SignerLog.sub .sign (x.sk,x.m)) = some sig)
+theorem issued_candidate {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u z : MachineState}
+    {sig : Signature _root_.Alias29.U2752.SignerLog.sub.sizes}
+    (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+    (out : evalWithAnswerFn x.h (machinePrograms _root_.Alias29.U2752.SignerLog.sub .sign (x.sk,x.m)) = some sig)
     (past : Arrived x.entry x.h x.t) (cut : RingCut x d u z)
     (p : Packet)
     (rowP : (p.layer.val = 2 ∧ p.tree.toNat = x.p.2.2.2.val) ∨

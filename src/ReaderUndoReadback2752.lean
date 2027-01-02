@@ -3,7 +3,7 @@ import ReaderUndoDecoder2752
 /-! ReaderUndoDecoder2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.U2754.Images (RawTable)
@@ -36,7 +36,7 @@ set_option maxHeartbeats 2200000
 set_option exponentiation.threshold 10000
 
 open Uniform2752.Reader.PM.UpperWalk (undo)
-open Uniform2752.Reader.Prep.Measure.Snapshot (FrameDigest)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (Signing SignedRow Menu)
 open Short2755.Primary.RootGame.Alias29.External.Projection (screened)
@@ -66,13 +66,13 @@ private theorem digest_shape {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
     · exact Or.inr rfl
     · exact Or.inl rfl
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 theorem inverse_digest (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
     {V : Type} (r : Signing) (menu : Menu V)
     (pair : r.pair = (normalized raw (extend (domain a Q) ∅ h)).getD (0,0))
     (accepted : ∀ p, r.accepted p ↔
-      p ∈ FrameDigest.keep (rowDecisions a Q input (inverseTable a Q raw h) s))
+      p ∈ _root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.keep (rowDecisions a Q input (inverseTable a Q raw h) s))
     (on : inverseLive a Q input raw h s = true) (k : Salt × Message) :
     r.digest menu (extend (domain a Q) ∅ h) k =
       inverseDecoder a Q input raw h s (observedWords a Q h k) := by
@@ -83,14 +83,14 @@ theorem inverse_digest (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords
     simpa only [inverseLive,frameLive,decide_eq_true_eq] using on
   have word : H (msg k.1 k.2) = w := by
     simp only [H,w,observedWords,extend,dif_pos (messages a Q k.1 k.2)]
-  have carry : carryOfTop raw h = FrameDigest.pairCarry r.pair := by
+  have carry : carryOfTop raw h = _root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.pairCarry r.pair := by
     rw [pair,carryOfTop_eq_pair,SignedRow.clean_normalized] <;> rfl
   have same : (r.digest menu H k).isSome = (inverseDecoder a Q input raw h s w).isSome := by
-    rw [FrameDigest.eq_true_iff_eq,FrameDigest.signing_isSome_iff_pick,word,
-      inverseDecoder,carry,FrameDigest.decoder_isSome_iff_pick]
-    apply (FrameDigest.agree_iff_at_pick _ _).mpr
+    rw [_root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.eq_true_iff_eq,_root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.signing_isSome_iff_pick,word,
+      inverseDecoder,carry,_root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.decoder_isSome_iff_pick]
+    apply (_root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.agree_iff_at_pick _ _).mpr
     intro p _
-    rw [FrameDigest.allowed_iff_usable_keep,accepted]
+    rw [_root_.Uniform2752.Reader.Prep.Measure.Snapshot.FrameDigest.allowed_iff_usable_keep,accepted]
     exact ⟨fun yes => ⟨ok,yes⟩,And.right⟩
   have hs := digest_shape r menu H k
   rw [word] at hs

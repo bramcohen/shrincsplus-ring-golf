@@ -17,7 +17,7 @@ open _root_.Uniform2752.Reader.PlaceLayers (cls treesL allTrees)
 open _root_.Uniform2752.Reader.Prep.Measure.Snapshot (cls_endpoint endpointClass scheduled_terminal_of_undo)
 open _root_.Uniform2752.Reader.Program (queryList)
 open _root_.Uniform2752.Reuse.Mask.LogRows (tau leaves q_end project endpoint)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.Shortage (Ans)
 namespace Inverse
 open _root_.Uniform2752.Reader.Prep.Measure.Snapshot
@@ -25,9 +25,9 @@ open _root_.Uniform2752.Reader.Prep.Measure.Snapshot
 open _root_.Uniform2752.Reuse.Mask.LogRows (scanInput rec3 Opp J_HT3 topCyl topRead)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Alias29.U2752.Top.Mem.SignerHeap (inputLeaves)
-open _root_.Alias29.U2752 (Top SignerLog legacy2752)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
-open _root_.Alias29.U2752.Signer.Scan (HT3)
+open _root_.Alias29.U2752 (legacy2752)
+
+
 open _root_.Uniform2752.Reader.Program (queryList_bind)
 open _root_.Uniform2752.Asked (calls)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (map_calls)
@@ -36,7 +36,7 @@ open RiscvZkvm.Rv64 OracleComp
 set_option synthInstance.maxSize 35000
 set_option maxRecDepth 24000
 
-theorem scan_input (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem scan_input (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (r : RawTable) (H : Hash) (sk : SecretKey) (y : domain a Q → Ans)
     (coeff : TopReplay.CoeffAt sk r H) :
     inputLeaves H sk = scanInput (tau (bank a Q) 3 0 (inverseTable (bank a Q) r H y)) := by
@@ -49,29 +49,29 @@ theorem scan_input (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   exact (at_endpoint (bank a Q) r H y 3 0 (by decide) (by decide) i j).symm
 
 theorem scan_calls (H : Hash) (sk : SecretKey) {q : Query}
-    (seen : q ∈ calls H (Top.fullPass (inputLeaves H sk))) :
+    (seen : q ∈ calls H (_root_.Alias29.U2752.Top.fullPass (inputLeaves H sk))) :
     q ∈ queryList H (Exposure.diagnose sk) := by
   rw [Exposure.diagnose,queryList_bind,List.mem_append]
   left
-  rw [Top.root,queryList_bind,List.mem_append]
+  rw [_root_.Alias29.U2752.Top.root,queryList_bind,List.mem_append]
   right
   rw [map_calls]
   exact seen
 
-theorem scan_label {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem scan_label {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D)
     (input : ShrincsGolf.Input legacy2752.sizes .sign) (y : D → Ans)
-    {x : A5.Paid} {d w : MachineState} (launch : A5.Launch x d w)
+    {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d w : MachineState} (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d w)
     (tag : inputLeaves x.h x.sk = scanInput (tau hb 3 0 y))
-    (agree : ∀ j : J_HT3 D, j.val.val ∈ calls x.h (Top.fullPass (inputLeaves x.h x.sk)) →
+    (agree : ∀ j : J_HT3 D, j.val.val ∈ calls x.h (_root_.Alias29.U2752.Top.fullPass (inputLeaves x.h x.sk)) →
       y j.val = x.h j.val.val) :
     ∃ b : Opp 3, rec3 hb (paidBase hb input) y = some b ∧
-      ∀ i, (b i).val = HT3.label d i.val := by
-  have lt (n : ℕ) : HT3.label d n < 2^128 := by
-    unfold HT3.label HT3.value
-    have h₁ := (d.getMem (HT3.ptr (HT3.sibling n 0))).isLt
-    have h₂ := (d.getMem (HT3.ptr (HT3.sibling n 0) + 8)).isLt
+      ∀ i, (b i).val = _root_.Alias29.U2752.Signer.Scan.HT3.label d i.val := by
+  have lt (n : ℕ) : _root_.Alias29.U2752.Signer.Scan.HT3.label d n < 2^128 := by
+    unfold _root_.Alias29.U2752.Signer.Scan.HT3.label _root_.Alias29.U2752.Signer.Scan.HT3.value
+    have h₁ := (d.getMem (_root_.Alias29.U2752.Signer.Scan.HT3.ptr (_root_.Alias29.U2752.Signer.Scan.HT3.sibling n 0))).isLt
+    have h₂ := (d.getMem (_root_.Alias29.U2752.Signer.Scan.HT3.ptr (_root_.Alias29.U2752.Signer.Scan.HT3.sibling n 0) + 8)).isLt
     omega
-  let b : Opp 3 := fun i => ⟨HT3.label d i.val,lt _⟩
+  let b : Opp 3 := fun i => ⟨_root_.Alias29.U2752.Signer.Scan.HT3.label d i.val,lt _⟩
   let t := tau hb 3 0 y
   have hit : (topCyl hb t).success (topRead t x.h) b :=
     ⟨x,d,w,launch,tag,rfl,fun _ => rfl⟩

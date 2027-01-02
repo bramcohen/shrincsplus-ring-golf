@@ -6,7 +6,7 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
 open Alias29.U2754.Images (request untouched)
@@ -23,7 +23,7 @@ open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Menu Supplier ReturnChoice msg_low)
+  (Signing SignedRow Menu msg_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (seedEq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
@@ -43,23 +43,23 @@ set_option autoImplicit false
 set_option maxHeartbeats 2600000
 set_option maxRecDepth 23000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 open FrameDigest (pairCarry)
 
 def posteriorKeepRow {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule) : SignedRow Supplier.Var :=
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule) : SignedRow _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var :=
   let r := posteriorRowWith a Q input u x owner menu game shell tree rule
   let f := rowDecisions a Q input u.posteriorOrdinary x.1
   {r with signing := {r.signing with accepted := fun p => p ∈ FrameDigest.keep f}}
 
 theorem posteriorKeepRow_prefix {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (words : ∀ k < total, u.reference (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))) =
       u.placed (bank a Q) ((allSched 0).tp k (u.placed (bank a Q)))) :
     let r := posteriorKeepRow a Q input u x owner menu game shell tree rule
@@ -67,9 +67,9 @@ theorem posteriorKeepRow_prefix {coin : Draw} (u : Snapshot (domain a Q) coin)
   posterior_prefixMask a Q input u x owner menu words
 
 theorem posteriorKeepRow_digest {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message) (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let r := posteriorKeepRow a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
@@ -92,9 +92,9 @@ theorem posteriorKeepRow_digest {coin : Draw} (u : Snapshot (domain a Q) coin)
 
 theorem posteriorKeepRow_read {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary ((decoded a Q input).dec u.raw u.posteriorOrdinary i).1 = true) :
     let x := (decoded a Q input).dec u.raw u.posteriorOrdinary i

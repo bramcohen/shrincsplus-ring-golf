@@ -73,14 +73,14 @@ theorem repeat_at_slot {R : Records} (stores : Stores R p l t r)
   exact ⟨k.val.val,slot,by rw [ans,go]⟩
 
 open _root_.Alias29.Contest (extend)
-open _root_.Alias29.U2754.Images (Bank)
+
 open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase paidLeafFirst stored_top stored_suffix)
 open _root_.Uniform2752.Reuse.Mask.LogRows (top suffix Cylinders)
 open Short2755.Primary.RootGame.FitsCert (Tail)
-attribute [local irreducible] Bank.book
+attribute [local irreducible] _root_.Alias29.U2754.Images.Bank.book
 
-variable (hb : Bank.book ⊆ D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
+variable (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (input : ShrincsGolf.Input legacy2752.sizes .sign)
   (y : D → Ans) (R : Records) (fields : R.first = paidLeafFirst hb input y)
   (words : R.W = extend D ∅ y)
 

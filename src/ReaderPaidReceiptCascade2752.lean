@@ -5,7 +5,7 @@ import ReaderMeasureDescent2752
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
 open Alias29.U2752.Signer.Scan.Attached.Route (row)
 open Alias29.U2752.SignerLog.Scan.TargetStages (readTarget successPC missPC rowIndex)
@@ -38,7 +38,7 @@ set_option autoImplicit false
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3300000
 
-theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem top_record_of_fitted_launch (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -61,7 +61,7 @@ theorem top_record_of_fitted_launch (a : Adversary SignerLog.sub.sizes) (Q : ℕ
     launch tagged (fun j => y j.val) (fun j _ => agree j)
   exact ⟨b,selected,carry⟩
 
-theorem paid_receipt_cascade (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem paid_receipt_cascade (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
@@ -171,7 +171,7 @@ private theorem physical_handoff_of_tree_success
     cases l <;> exact absurd impossible (by decide))
   exact search.carry bit
 
-private theorem physicalLayer_of_selected (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+private theorem physicalLayer_of_selected (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w before : MachineState} {p : Place} {l : Layer}
     (launch : Launch x d w) (incoming : Chain x d w l before)
@@ -201,7 +201,7 @@ private theorem physicalLayer_of_selected (a : Adversary SignerLog.sub.sizes) (Q
   obtain ⟨z,hand⟩ := physical_handoff_of_tree_success launch incoming search pc
   exact ⟨s,t,z,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
 
-private theorem physicalLayer_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+private theorem physicalLayer_of_clear (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w before : MachineState} {p : Place} {l : Layer}
     (launch : Launch x d w) (incoming : Chain x d w l before)
@@ -233,7 +233,7 @@ private theorem physicalLayer_of_clear (a : Adversary SignerLog.sub.sizes) (Q : 
   obtain ⟨z,hand⟩ := physical_handoff_of_tree_success launch incoming search pc
   exact ⟨b,r,s,t,z,found,matches,hand,fun i hi => hand.step.1.symm.trans (out i hi)⟩
 
-theorem measured_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem measured_paid_ringCut (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w : MachineState} (launch : Launch x d w) (arrived : Arrived x.t x.h w)
@@ -316,7 +316,7 @@ theorem measured_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   rw [carry]
   exact (out₀ x.p.1 rfl).symm
 
-theorem clear_paid_ringCut (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem clear_paid_ringCut (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {x : Paid} {d w : MachineState} (launch : Launch x d w) (arrived : Arrived x.t x.h w)

@@ -7,7 +7,7 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
 open Alias29.U2754.Images (request untouched)
@@ -24,7 +24,7 @@ open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Menu Supplier ReturnChoice msg_low)
+  (Signing SignedRow Menu msg_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (seedEq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
@@ -214,7 +214,7 @@ private theorem digest_shape {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
     · exact Or.inr rfl
     · exact Or.inl rfl
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 theorem reference_frame {coin : Draw} (u : Snapshot (domain a Q) coin) (k : Salt × Message) :
@@ -262,9 +262,9 @@ theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coi
 open FrameDigest (allowed pairCarry picked)
 
 theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
@@ -283,9 +283,9 @@ theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact FrameDigest.agree_iff_at_pick _ _
 
 theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
@@ -302,9 +302,9 @@ theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) c
   simp only [FrameDigest.allowed_iff_usable_keep, ok, true_and]
 
 theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
@@ -322,9 +322,9 @@ theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a
   simp only [rowDecisions, FrameDigest.keep, mem_keep_decisions_iff]
 
 theorem digest_live_frame_eq_of_success {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
@@ -352,9 +352,9 @@ theorem digest_live_frame_eq_of_success {coin : Draw} (u : Snapshot (domain a Q)
   exact (digest_frame_iff a Q input u r.signing r.menu x.1 k).2 (hit.trans decoder.symm)
 
 theorem digest_live_frame_iff_reverse_reach {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
@@ -372,9 +372,9 @@ theorem digest_live_frame_iff_reverse_reach {coin : Draw} (u : Snapshot (domain 
 
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var)
+    (game : Game Answer) (shell : Panel _root_.Alias29.U2752.SignerLog.sub.sizes Empty)
+    (tree : Raw _root_.Alias29.U2752.SignerLog.sub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary ((decoded a Q input).dec u.raw u.posteriorOrdinary i).1 = true)
     (guards :

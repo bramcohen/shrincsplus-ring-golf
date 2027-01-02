@@ -11,8 +11,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -37,7 +37,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -52,12 +52,12 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open RiscvZkvm.Rv64 ShrincsGolf.Riscv
 set_option synthInstance.maxSize 35000
 variable (w : {w // S.B.usable w}) (i j : Half)
@@ -93,9 +93,9 @@ open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (Chain Se
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.QueryFuel
   (chain_admitted)
 
-theorem ring_chain_search {x : A5.Paid} {d u z : MachineState}
+theorem ring_chain_search {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u z : MachineState}
     (cut : RingCut x d u z) (L : Layer) :
-    ∃ a b t, Chain x d u L a ∧ Search x d u L (A5.Payment.input x L) a b t ∧
+    ∃ a b t, Chain x d u L a ∧ Search x d u L (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.input x L) a b t ∧
       t.getReg .x10 = 1 := by
   obtain ⟨_,_,_,_,c₀,h₀⟩ := cut
   cases c₀ with
@@ -107,12 +107,12 @@ theorem ring_chain_search {x : A5.Paid} {d u z : MachineState}
       | ht1 => exact ⟨_,_,_,.mid c₂ h₂,h₁.search,h₁.one⟩
       | ht0 => exact ⟨_,_,_,.low (.mid c₂ h₂) h₁,h₀.search,h₀.one⟩
 
-theorem inverse_search {x : A5.Paid} {d u before caller stopAt : MachineState}
-    {sig : Signature SignerLog.sub.sizes} {L : Layer}
-    (launch : A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
-    (out : evalWithAnswerFn x.h (machinePrograms SignerLog.sub .sign (x.sk,x.m)) = some sig)
+theorem inverse_search {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u before caller stopAt : MachineState}
+    {sig : Signature _root_.Alias29.U2752.SignerLog.sub.sizes} {L : Layer}
+    (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+    (out : evalWithAnswerFn x.h (machinePrograms _root_.Alias29.U2752.SignerLog.sub .sign (x.sk,x.m)) = some sig)
     (past : Arrived x.entry x.h x.t) (chain : Chain x d u L before)
-    (search : Search x d u L (A5.Payment.input x L) before caller stopAt)
+    (search : Search x d u L (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.input x L) before caller stopAt)
     (one : stopAt.getReg .x10 = 1) (p : Place)
     (same : addr (rowIndex L).val x.p = addr (rowIndex L).val p)
     (c : Fin (newCT (layerNumber L).succ.val)) (target : readTarget caller = c.val) :
@@ -120,7 +120,7 @@ theorem inverse_search {x : A5.Paid} {d u before caller stopAt : MachineState}
     ∃ (r : PaidCell (domain a Q) p L → Option Ans) b, paidHit p L t c r b ∧
       S.coveredRecord w i j r ∧
       ∀ f : Fin (leaves (layerNumber L).val), row x.p L = f.val →
-        (A5.Payment.result x L).2.2 = (b f).val % newCT (layerNumber L).val := by
+        (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result x L).2.2 = (b f).val % newCT (layerNumber L).val := by
   intro t
   have tagged := S.inverse_builder w i j launch hash sk search.entry
   obtain ⟨_,hand⟩ := search.carry (search.tag.mpr one)

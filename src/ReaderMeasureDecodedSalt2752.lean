@@ -6,7 +6,7 @@ import Uniform2752NonceTopCoeff
 namespace Uniform2752.Reader.Prep.Measure.SeedFactory
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.U2754.Images (untouched)
 open Uniform2752.Reader.PM (replaceAt at_entry)
@@ -25,7 +25,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2400000
 set_option maxRecDepth 23000
 
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {input : Input legacy2752.sizes .sign} {coin : Draw} {V : Type}
     (f : SeedFactory a Q input coin V)
 
@@ -67,10 +67,10 @@ end Uniform2752.Reader.Prep.Measure.SeedFactory
 namespace Uniform2752.Reader.Prep.Measure.PrivateCoinBook
 
 open ShrincsGolf
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Uniform2754.Compiler.Tape.ReaderService (Entry Bid)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (saltQuery Supplier)
+  (saltQuery)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope (domain)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -79,7 +79,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.Ca
 noncomputable section
 set_option autoImplicit false
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 def snapshotSalt (u : Snapshot (domain a Q) (coin a Q input)) : SaltWords :=
@@ -88,11 +88,11 @@ def snapshotSalt (u : Snapshot (domain a Q) (coin a Q input)) : SaltWords :=
 def saltFactory (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs)
     (extra : Ticket a → (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
-    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
+    (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry _root_.Alias29.U2752.SignerLog.sub.sizes) → Query → Bid)
     (complete : Snapshot (domain a Q) (coin a Q input) → Column →
       Tables (domain a Q) → Tables (domain a Q))
     (cover : ∀ sk m, saltQuery sk m ∈ domain a Q) :
-    SeedFactory a Q input (coin a Q input) Supplier.Var :=
+    SeedFactory a Q input (coin a Q input) _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier.Var :=
   (factory a Q input rows extra target bid complete).withSalt cover (snapshotSalt a Q input)
 
 #print axioms SeedFactory.book_salt

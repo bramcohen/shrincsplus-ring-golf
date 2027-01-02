@@ -5,7 +5,7 @@ import ReaderMeasureAtoms2752
 namespace Uniform2752.Reader.Prep.Measure.SeedFactory
 
 open ShrincsGolf Alias29.Shortage Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.U2754.Images (RawTable)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
@@ -17,7 +17,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 2300000
 set_option maxRecDepth 23000
 
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
     {input : Input legacy2752.sizes .sign} {coin : Draw} {V : Type}
     (f : SeedFactory a Q input coin V)
 

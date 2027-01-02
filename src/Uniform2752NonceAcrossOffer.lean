@@ -12,7 +12,7 @@ open Stores.OwnerOffer (Tree query)
 open Stores.OwnerOffer.Callback (Done)
 open Cache (Slot Paired Hot)
 open Uniform2752.Digest (Place)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
+
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
@@ -20,7 +20,7 @@ set_option maxHeartbeats 2200000
 variable {p : Place} {g : Hash} {h : Height} {s t i j : MachineState} {n : ℕ}
 
 theorem GoodAt.singleton {K : Slot h → Prop} {q : Query}
-    (path : Chain.Listed p g t j n [q]) (pub : Ordered.publicAt p q) :
+    (path : Chain.Listed p g t j n [q]) (pub : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt p q) :
     GoodAt p g K t j n := by
   refine ⟨path.1,[q],path.2.1,?_⟩
   intro a mem
@@ -31,7 +31,7 @@ theorem GoodAt.offerHit {L : Finset (Slot h)} {l : Tree} {ans : BitVec 256}
     (pair : Paired L s t) (done : Done l s i ans) (loc : OfferAt p t)
     (path : Chain.Listed p g t j n [query t]) :
     (∀ z ∈ L, Hot i z) ∧ GoodAt p g (Hot (d := h) i) t j n := by
-  refine ⟨?_,GoodAt.singleton path (Ordered.publicOffer loc)⟩
+  refine ⟨?_,GoodAt.singleton path (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicOffer loc)⟩
   intro z mem
   unfold Hot
   rw [(Cache.Keep.offer L done.frame).flags]
@@ -47,7 +47,7 @@ open Alias29.U2752.Signer.Scan
 open Alias29.U2752.LogCap.OwnerPass (slots credit pad Ready creditResume)
 open Stores.OwnerOffer (Tree count query)
 open Stores.OwnerOffer.Callback (Done Back Resume)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (Ordered)
+
 set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2800000
@@ -64,7 +64,7 @@ private theorem backOne {l : Tree} {s t : MachineState} {a : BitVec 256}
 theorem acrossOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineState}
     {y L R : ℕ} {h : Stores.Owner.Height} {c : ℕ → ℕ}
     (f : Front x d w y u z a b₀) (launch : Launch x d w) (start : LocalSeek x.p y b)
-    (publicEq : ∀ Q, Ordered.publicAt x.p Q → oracle Q = x.h Q)
+    (publicEq : ∀ Q, _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicAt x.p Q → oracle Q = x.h Q)
     (k : Held a b s t) (p : Roots h c s t)
     (l : Station x.caller s) (r : Station x.caller t) (more : count s ≠ 0)
     (ml : 84845 ≤ L) (mr : 84845 ≤ R)
@@ -88,7 +88,7 @@ theorem acrossOffer {x : Paid} {oracle : Hash} {a b b₀ d w u z s t : MachineSt
   have rr := right.reserve small'
   obtain ⟨i,m,path,li,cheap,_,_,first⟩ := left.goodTotal (f.offers.1.move k.left) x.h
   obtain ⟨j,n,other,rj,cheap',_,_,second⟩ := right.goodTotal loc oracle
-  rw [publicEq _ (Ordered.publicOffer loc)] at second cheap'
+  rw [publicEq _ (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered.publicOffer loc)] at second cheap'
   rcases agree.pairedBack first second with ⟨one,two⟩ | ⟨dn,dn',hit | resume⟩
   · exact ⟨i,j,m,n,path,other,.inl ⟨one,two,by omega,by omega⟩⟩
   · obtain ⟨⟨v,_⟩,cert⟩ := select i j dn dn' hit.1 hit.2

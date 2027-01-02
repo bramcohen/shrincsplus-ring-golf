@@ -18,10 +18,10 @@ open _root_.Uniform2752.Reader.PlaceLayers (cls treesL allTrees)
 open _root_.Uniform2752.Reader.Prep.Measure.Snapshot (cls_endpoint endpointClass scheduled_terminal_of_undo)
 open _root_.Uniform2752.Reader.Program (queryList)
 open _root_.Uniform2752.Reuse.Mask.LogRows (tau leaves q_end project endpoint)
-open _root_.Alias29.U2754.Images (Bank RawTable)
+open _root_.Alias29.U2754.Images (RawTable)
 open _root_.Alias29.Shortage (Ans)
 namespace Inverse
-variable {D : Finset Query} (hb : Bank.book ⊆ D) (r : RawTable) (H G : Hash)
+variable {D : Finset Query} (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) (r : RawTable) (H G : Hash)
 
 def inverseTable (y : D → Ans) (d : D) : Ans :=
   if (cls d.val).isSome then (undo r H D).reference hb d.val else y d

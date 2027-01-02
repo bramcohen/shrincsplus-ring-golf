@@ -12,8 +12,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -38,7 +38,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -53,12 +53,12 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open RiscvZkvm.Rv64 ShrincsGolf.Riscv
 set_option synthInstance.maxSize 35000
 variable (w : {w // S.B.usable w}) (i j : Half)
@@ -107,13 +107,13 @@ open _root_.Uniform2752.Reuse.Mask (treeAddr)
 
 
 
-open _root_.Alias29.U2752 (LeafAnswer)
+
 open _root_.Alias29.U2752.PacketClassifier (classifyQuery)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (treeKind)
 
-theorem issued_order {x : A5.Paid} {d u z : MachineState} {sig : Signature SignerLog.sub.sizes}
-    (launch : A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
-    (out : evalWithAnswerFn x.h (machinePrograms SignerLog.sub .sign (x.sk,x.m)) = some sig)
+theorem issued_order {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d u z : MachineState} {sig : Signature _root_.Alias29.U2752.SignerLog.sub.sizes}
+    (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u) (hash : x.h = S.finalHash w i j) (sk : x.sk = key i j)
+    (out : evalWithAnswerFn x.h (machinePrograms _root_.Alias29.U2752.SignerLog.sub .sign (x.sk,x.m)) = some sig)
     (past : Arrived x.entry x.h x.t) (cut : RingCut x d u z)
     (ag : S.linkReplay w i j) (off : ¬ S.inverseL w.val i j)
     (p : Packet) (a₀ b₀ : Ans)
@@ -122,7 +122,7 @@ theorem issued_order {x : A5.Paid} {d u z : MachineState} {sig : Signature Signe
     (seen₁ : S.linkSeen w i j p.query) (ans₁ : S.linkHash w i j p.query = a₀)
     (seen₂ : S.linkSeen w i j (p.repeatQuery a₀)) (ans₂ : S.linkHash w i j (p.repeatQuery a₀) = b₀)
     (node : (S.inverseRecords w i j).node p.layer.val p.tree.toNat (p.leaf % 4096) =
-      some (LeafAnswer.node p.layer b₀))
+      some (_root_.Alias29.U2752.LeafAnswer.node p.layer b₀))
     (first : S.signerAt w i j p.query → S.calledOn w i j x.p.2.2 p.query)
     (second : S.signerAt w i j (p.repeatQuery a₀) → S.calledOn w i j x.p.2.2 (p.repeatQuery a₀)) :
     ((S.inverseRecords w i j).slot p = some p.query ∧ a₀ = (S.inverseRecords w i j).W p.query) ∨
@@ -130,7 +130,7 @@ theorem issued_order {x : A5.Paid} {d u z : MachineState} {sig : Signature Signe
         S.exteriorRead w.val i j m (p.repeatQuery a₀) b₀ := by
   letI := S.memberTab
   have small : p.layer.val < 3 := by omega
-  have width : LeafAnswer.width p.layer = 119 := by
+  have width : _root_.Alias29.U2752.LeafAnswer.width p.layer = 119 := by
     rcases rowP with ⟨l,_⟩ | ⟨l,_⟩
     · rw [show p.layer = 2 from Fin.ext l]
       decide +kernel

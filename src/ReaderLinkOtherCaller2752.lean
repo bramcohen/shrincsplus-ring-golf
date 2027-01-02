@@ -11,8 +11,8 @@ open Short2755.Windows (castQ biasFactor)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
-open _root_.Alias29.U2754.Images (RawTable Bank)
-open _root_.Alias29.U2752 (SignerLog legacy2752)
+open _root_.Alias29.U2754.Images (RawTable)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask (productFail L2752 W2752)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
@@ -37,7 +37,7 @@ open scoped ENNReal Classical BigOperators
 noncomputable section
 
 namespace ConcretePopulationSpec
-variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
+variable {a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
   {sel : (forwardLeaves (domain a Q) (bank a Q)
       (paidBase (bank a Q) input)).2.2.LiveLeaf
@@ -52,12 +52,12 @@ variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
       (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+    PhysicalTag _root_.Alias29.U2752.SignerLog.sub.sizes Empty}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (key)
 open _root_.Alias29.Contest (machinePrograms)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open RiscvZkvm.Rv64 ShrincsGolf.Riscv
 set_option synthInstance.maxSize 35000
 variable (w : {w // S.B.usable w}) (i j : Half)
@@ -106,11 +106,11 @@ open _root_.Uniform2752.Reuse.Mask (treeAddr)
 
 
 def calledOn (s : Tail) (q : Query) :=
-  ∃ (x : A5.Paid) (d u start o : MachineState),
-    A5.Launch x d u ∧ x.h = S.finalHash w i j ∧ x.sk = key i j ∧
-    ((x.p.2.2.2 = s.2 ∧ A5.Entry x d u .ht2 0 start o ∧ q ∈ callerReads x.h .ht2 o) ∨
+  ∃ (x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid) (d u start o : MachineState),
+    _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d u ∧ x.h = S.finalHash w i j ∧ x.sk = key i j ∧
+    ((x.p.2.2.2 = s.2 ∧ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Entry x d u .ht2 0 start o ∧ q ∈ callerReads x.h .ht2 o) ∨
       (x.p.2.2 = s ∧ Chain x d u .ht1 start ∧
-        A5.Entry x d u .ht1 (A5.Payment.input x .ht1) start o ∧ q ∈ callerReads x.h .ht1 o))
+        _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Entry x d u .ht1 (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.input x .ht1) start o ∧ q ∈ callerReads x.h .ht1 o))
 
 theorem other_caller {s : Tail}
     (upper : S.topCover w i j s.2) (lower : S.suffixCover w i j s)

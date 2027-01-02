@@ -10,7 +10,7 @@ open Uniform2754.Calls.Wire (Ring widen unary half)
 open Physical (packed)
 open _root_.Alias29.U2752.Signer.Scan.Stores.Owner (Height)
 open _root_.Alias29.U2752.Signer.MenuChain (load initial)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Chain GoodAt)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (GoodAt)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (Slot Fill)
 set_option autoImplicit false
 set_option maxHeartbeats 2600000
@@ -63,12 +63,12 @@ theorem rankPacket (a : AtRank g (Ordered.canonical p) o t i f)
       rfl
 
 private theorem remainingInput (f : Fill) (g : Hash) (n : ℕ) (le : n ≤ 7) (q : Query)
-    (mem : q ∈ Chain.remaining g f.header f.base n (f.node g n)) :
+    (mem : q ∈ _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.remaining g f.header f.base n (f.node g n)) :
     ∃ e, e ≤ 7 ∧ q = f.input g e := by
   induction n with
-  | zero => simp [Chain.remaining] at mem
+  | zero => simp [_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.remaining] at mem
   | succ n ih =>
-    rw [Chain.remaining,List.mem_cons,← Fill.node_next g f (by omega : n < 7)] at mem
+    rw [_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.remaining,List.mem_cons,← Fill.node_next g f (by omega : n < 7)] at mem
     rcases mem with eq|tail
     · exact ⟨n,by omega,by rw [Fill.input,if_neg (by omega : n ≠ 7)]; exact eq⟩
     · exact ih (by omega) tail
@@ -81,10 +81,10 @@ def InsertCalls {p : P} {h : Height} (g : Hash) (z : Slot h)
 theorem insertCalls {h : Height} {z : Slot h} {s : MachineState}
     (a : AtRank g (Ordered.canonical p) o t i f) (born : Birth o t i z)
     (left : load s (s.getReg .x6) = f.left) (right : load s (s.getReg .x7) = f.right) :
-    InsertCalls (p := p) g z (Chain.requests g s f.header f.base f.nonce) := by
+    InsertCalls (p := p) g z (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.requests g s f.header f.base f.nonce) := by
   intro q mem
   have existsInput : ∃ e, e ≤ 7 ∧ q = f.input g e := by
-    rw [Chain.requests,List.mem_cons,initial,left,right] at mem
+    rw [_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.requests,List.mem_cons,initial,left,right] at mem
     rcases mem with eq|tail
     · exact ⟨7,le_rfl,by rw [Fill.input,if_pos rfl]; exact eq⟩
     · apply remainingInput f g 7 le_rfl q
@@ -96,7 +96,7 @@ theorem insertCalls {h : Height} {z : Slot h} {s : MachineState}
 
 theorem listedAt {h : Height} {K : Slot h → Prop} {z : Slot h} {s u : MachineState}
     {xs : List Query} {n : ℕ} (calls : InsertCalls (p := p) g z xs) (live : K z)
-    (path : Chain.Listed p g s u n xs) : GoodAt p g K s u n := by
+    (path : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Chain.Listed p g s u n xs) : GoodAt p g K s u n := by
   refine ⟨path.1,_,path.2.1,?_⟩
   intro q mem
   obtain ⟨o,t,i,k,born,eq⟩ := calls q mem

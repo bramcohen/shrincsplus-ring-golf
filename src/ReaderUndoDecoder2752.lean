@@ -5,7 +5,7 @@ import Uniform2752NonceCleanPair
 /-! ReaderUndoDecoder2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
-open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
+open _root_.Alias29.U2752 (legacy2752)
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.FieldTree (Node)
 open _root_.Alias29.U2754.Images (RawTable)
@@ -38,14 +38,14 @@ set_option maxHeartbeats 2200000
 set_option exponentiation.threshold 10000
 
 open Uniform2752.Reader.PM.UpperWalk (undo)
-open Uniform2752.Reader.Prep.Measure.Snapshot (FrameDigest)
+
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (Signing SignedRow Menu)
 open Short2755.Primary.RootGame.Alias29.External.Projection (screened)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
   (Tables)
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ) (input : Input legacy2752.sizes .sign)
 
 def inverseTable (raw : RawTable) (h : Tables (domain a Q)) : Tables (domain a Q) :=
   (undo raw (extend (domain a Q) ∅ h) (domain a Q)).posteriorOrdinary

@@ -5,7 +5,7 @@ import ReaderMeasureDecodedSeed2752
 namespace Uniform2752.Reader.Prep.Measure.DecodedColumnLaw
 
 open ShrincsGolf Finset
-open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2752.PacketClassifier (classify_msg)
 open Alias29.U2754.Images (RawTable Address install request untouched)
 open Uniform2752.Reuse.Mask (runDomain2752)
@@ -34,7 +34,7 @@ set_option autoImplicit false
 set_option maxHeartbeats 3500000
 set_option maxRecDepth 24000
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
     (sk : SecretKey) (adv : Adversary Alias29.U2752.images2752.sizes)
     (hd : runDomain2752 adv ⊆ domain a Q) (outside : Query → BitVec 256)

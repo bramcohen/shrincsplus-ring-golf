@@ -5,14 +5,14 @@ import ReaderMeasureFoot2752
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 
 open ShrincsGolf
-open Alias29.U2752 (SignerLog legacy2752)
+open Alias29.U2752 (legacy2752)
 open Alias29.U2754.Images (RawTable)
 open Alias29.Contest (extend)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.FocusedOwner (E)
 open Uniform2752.Reader.FocusedFoot (focusedFoot focusedFoot_same focused_replace
   extra_scan_fixed queryList_and_eval_eq)
-open Uniform2752.Reader.Prep.Measure (Policy Owner)
+open Uniform2752.Reader.Prep.Measure (Policy)
 open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.QuarterShift (cellSwap deepZeros)
 open Uniform2752.Reader.Program (queryList)
@@ -105,11 +105,11 @@ private theorem cleanTopFoot_of_agree (raw : RawTable) {h g : Tables D}
     rw [trace, scan]
   · exact carry_on_queries raw h g leaves keeps
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary _root_.Alias29.U2752.SignerLog.sub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 private def guardedPaid (extra : ↥(domain a Q) → Prop) : Policy (domain a Q) :=
-  (⟨bank a Q, paidBase (bank a Q) input, Owner.zeroExit, focusedEntry input, extra⟩ :
+  (⟨bank a Q, paidBase (bank a Q) input, _root_.Uniform2752.Reader.Prep.Measure.Owner.zeroExit, focusedEntry input, extra⟩ :
     Policy (domain a Q)).guard
 
 /-- The ordinary and shifted paid reads, with the address, top and

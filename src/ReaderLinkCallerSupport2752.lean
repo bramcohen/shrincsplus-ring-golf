@@ -45,22 +45,22 @@ variable {D : Finset Query} {p : Place} {l : Layer}
 
 
 
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry (A5)
+
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (readTarget rowIndex)
 open _root_.Alias29.U2752.MaskClasses (row2752 kindRow htOfKind)
-open _root_.Alias29.U2754.Images (Bank)
+
 open _root_.Uniform2752.GiveUp.LogRows (addr)
 open _root_.Uniform2752.Reuse.Mask (treeAddr)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Cylinders)
 open _root_.Uniform2752.Reader.PaidCylinder (callerReads)
 open RiscvZkvm.Rv64
 
-theorem caller_pair (hb : Bank.book ⊆ D) {R : Records} (stores : Stores R p l t r)
+theorem caller_pair (hb : _root_.Alias29.U2754.Images.Bank.book ⊆ D) {R : Records} (stores : Stores R p l t r)
     (record : paidHit p l t c r b)
-    {x : A5.Paid} {d w u o : MachineState} {y : ℕ}
-    (launch : A5.Launch x d w) (entry : A5.Entry x d w l y u o)
+    {x : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Launch x d w) (entry : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Entry x d w l y u o)
     (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
-    (carry : readTarget o = c.val) (tag : A5.TaggedLeaf x.h l o t)
+    (carry : readTarget o = c.val) (tag : _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.TaggedLeaf x.h l o t)
     (matched : Cylinders.matchesBlock r (fun j => x.h j.val.val))
     (P : Packet) (a : Ans) (valid : treeAddr P.layer.val P.tree.toNat ≠ none) :
     (P.query ∈ callerReads x.h l o → R.slot P = some P.query ∧ x.h P.query = R.W P.query) ∧

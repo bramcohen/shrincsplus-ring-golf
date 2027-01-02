@@ -132,12 +132,12 @@ namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.
 open ShrincsGolf RiscvZkvm.Rv64
 open Short2755.Primary.RootGame.FitsCert (P)
 open _root_.Alias29.U2752.SignerLog (image)
-open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (Issue permitted)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages (permitted)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-  (Paid PeerView ModelRun model Payment ReturnedOffer)
+  (Paid PeerView ModelRun model ReturnedOffer)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Cache (halfSlot)
-open Issue (Prefix TracePrefix ownerStop)
-open Issue.Opening (Typed)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerStop)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Issue.Opening (Typed)
 noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2400000
@@ -169,7 +169,7 @@ theorem Snapshot.peerReturn (real : r.Realized sk q) :
 
 #print axioms Snapshot.ForPaid.peer
 
-def modelEntry (x : Paid) := model x (Payment.result x .ht0).2.2
+def modelEntry (x : Paid) := model x (_root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment.result x .ht0).2.2
 
 structure ModelTrace (a : Reading p) (start : MachineState) (qs : List Query) : Prop where
   origin : ∃ x : Paid, x.sk = a.1 ∧ x.h = a.2.1 ∧ x.p = p ∧ start = modelEntry x ∧
