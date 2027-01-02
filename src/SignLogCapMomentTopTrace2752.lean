@@ -7,6 +7,7 @@ import SignLogTraceReplay2752
 import SignLogBootTop2752
 import SignLogCapEntry2752
 import SignLogCapMomentReach2752
+import SignLogIndexedBootFrame2752
 
 /-! Ordered calls of the installed signer top run and the initial setup fee.
 See docs/reduction/SignLogSetupCut2752.md. -/
@@ -81,12 +82,16 @@ private theorem top_exit_packed (sk : SecretKey) (m : Message) (h : Hash)
     exact BootProof.packed_of_top_back back (fun _ => ⟨same, e, span⟩)
 
 /-- The stopped signer path retains every top-tree query in order, including on a miss. -/
-theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
+theorem top_call_trace_with_boot (sk : SecretKey) (m : Message) (h : Hash) :
     let z := initialState SignerLog.sub .sign (sk, m)
     ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
       t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
       calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
       Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      (evalWithAnswerFn h (topTree sk) = none → t.getReg .x10 = 0) ∧
+      (∀ p, evalWithAnswerFn h (topTree sk) = some p →
+        t.getReg .x10 ≠ 0 ∧
+          ∃ u k, TracePrefix h topCut (t.setPC 0x1018) u k [SaltWire.seed z]) ∧
       PackedTopBack z t
         (match evalWithAnswerFn h (topTree sk) with
          | some p => Signer.TopTokens.mark p
@@ -104,9 +109,28 @@ theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
   have stop : returnedPC t := out.pc
   have state := congrArg Prod.fst (p.finish (.inl stop) room)
   have queried := q.finish (Steps.refl t) stop room
-  refine ⟨t, d+n, out.pc, ?_, ?_, all, top_exit_packed sk m h front out⟩
-  · exact state.symm
-  · exact queried
+  refine ⟨t, d+n, out.pc, state.symm, queried, all,
+    fun miss => out.miss (root_none miss), ?_, top_exit_packed sk m h front out⟩
+  intro p picked
+  obtain ⟨hit, identity, chosen, kept⟩ := out.toExit.success front picked
+  obtain ⟨back, span⟩ := BootProof.top_of_front out.pc chosen kept
+  obtain ⟨_, _, log, words⟩ := back.hit hit
+  obtain ⟨u, k, _, _, trace, _, _⟩ :=
+    BootProof.from_choice (input := (sk, m)) h chosen identity log words span
+  exact ⟨hit, u, k + 3619, trace⟩
+
+theorem top_call_trace (sk : SecretKey) (m : Message) (h : Hash) :
+    let z := initialState SignerLog.sub .sign (sk, m)
+    ∃ (t : MachineState) (n : Nat), t.pc = 0x1010 ∧
+      t = (evalWithAnswerFn h (BootProof.topCall sk m)).1 ∧
+      calls h (BootProof.topCall sk m) = calls h (topTree sk) ∧
+      Path h topCut (Signer.Entry.treeState z) t n (calls h (topTree sk)) ∧
+      PackedTopBack z t
+        (match evalWithAnswerFn h (topTree sk) with
+         | some p => Signer.TopTokens.mark p
+         | none => fun _ => 0) t := by
+  obtain ⟨t, n, pc, same, queried, path, _, _, packed⟩ := top_call_trace_with_boot sk m h
+  exact ⟨t, n, pc, same, queried, path, packed⟩
 
 theorem topCall_calls_eq (sk : SecretKey) (m : Message) (h : Hash) :
     calls h (BootProof.topCall sk m) = calls h (topTree sk) := by
@@ -240,6 +264,7 @@ theorem keyed_setup_trace (sk : SecretKey) {D : Finset Query}
 #print axioms keyed_top_packed
 #print axioms returnPrefix
 #print axioms walk_fuel
+#print axioms top_call_trace_with_boot
 #print axioms top_call_trace
 #print axioms topCall_calls_eq
 #print axioms keyed_top_state
