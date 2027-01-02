@@ -118,6 +118,24 @@ def allowed (f : Failures) (t : Carry point2752) (p : Place) : Prop :=
   else if z : usable f then p ∈ Search.bare.allowed ∧ p ∈ (Wide.data z).s
   else False
 
+abbrev keep (f : Failures) : Finset Place :=
+  Census.keep f.leaf f.branch f.suffix f.top
+
+theorem allowed_iff_usable_keep (f : Failures) (t : Carry point2752) (p : Place) :
+    allowed f t p ↔ usable f ∧ p ∈ keep f := by
+  by_cases h : strong f
+  · have z : usable f :=
+      ⟨h.1, h.2.1.trans (by decide), h.2.2.1.trans (by decide),
+        h.2.2.2.trans (by decide)⟩
+    rw [allowed, dif_pos h]
+    change p ∈ keep f ↔ usable f ∧ p ∈ keep f
+    exact ⟨fun hp => ⟨z,hp⟩, And.right⟩
+  · by_cases z : usable f
+    · rw [allowed, dif_neg h, dif_pos z]
+      change (p ∈ Search.bare.allowed ∧ p ∈ keep f) ↔ usable f ∧ p ∈ keep f
+      exact ⟨fun hp => ⟨z,hp.2⟩, fun hp => ⟨Search.anyPlace p,hp.2⟩⟩
+    · simp [allowed, h, z]
+
 private theorem isSome_screened {A : Type} (f : A → Bool) (x : A) :
     (screened f x).isSome = f x := by
   cases e : f x <;> simp [screened,e]
@@ -258,6 +276,25 @@ theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
     carry_shift, carry, FrameDigest.decoder_isSome_iff_pick]
   exact FrameDigest.agree_iff_at_pick _ _
 
+theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let r := posteriorRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    r.signing.digest r.menu (u.reference (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p →
+        (r.signing.accepted p ↔ p ∈ FrameDigest.keep f) := by
+  intro r w f
+  have ok : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+    simpa only [frameLive, decide_eq_true_eq] using on
+  rw [digest_frame_iff_at_pick a Q input u x owner menu game shell tree rule k]
+  simp only [FrameDigest.allowed_iff_usable_keep, ok, true_and]
+
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
@@ -286,7 +323,7 @@ theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact read k
 
 #print axioms digest_frame_iff
-#print axioms digest_frame_iff_at_pick
+#print axioms digest_live_frame_iff_at_pick
 #print axioms service_candidate_frame
 
 end
