@@ -211,3 +211,28 @@ after the revert, and the current ledger assigns zero added time to
 that reverted body. Full proof builds and packed replay remain open.
 [Sweep and ratio pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299028383)
 [Gaps diagnostic and revert](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299072054).
+
+The following data-only probes used Lean 4.33.1 on arm64 macOS, one thread,
+kernel checking enabled, and BSD time. The fixtures used the original
+declaration bodies with the data types and pure helpers they require.
+The ExitData and Weights alternatives were compiled as individual data
+declarations.
+
+| Source and data group | Measured literal CPU s | Measured regenerated CPU s | Estimated added serial CPU s |
+|---|---:|---:|---:|
+| fa682edc, 35 calls in Isolated, PairTable, PairNumbers and TopAllowanceRows | 5.24 | 4.78 | 1 |
+| 9531309c, 8 CompactWindowBank rows | 10.65 | 2.36 | 0 |
+| 9b6dcd1a, 7 RootGuardCertTables lists | 2.13 | 1.55 | 0 |
+| 9b6dcd1a, 21 calls in ExitData, Weights and HeavyFinalWeights2752 | 3.27 | 2.90 | 0 |
+
+The fa682edc allowance rounds up the largest observed module increase
+of 0.22 CPU s. The later fixtures passed kernel reflexivity checks
+for all eight compact-window rows, seven root-guard lists, twenty exit
+and weight lists, and 51 rational HeavyFinal entries. These timings
+carry zero schedule savings. The HeavyFinalDate2752 supplier at
+9b6dcd1a still needs the removed finalWQ_eq theorem that connects the
+table to W. The fixture only checks equality with the earlier table.
+[fa682edc data pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299126081)
+[Compact-window equality](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299251792)
+[9b6dcd1a data pairs](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299295896)
+[HeavyFinal proof gap](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8299260698).
