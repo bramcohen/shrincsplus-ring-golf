@@ -108,7 +108,7 @@ end TagSection
 state `i` rules out `Diff` at `Run p t x i`. -/
 theorem not_diff_of_agree_step {sz : ShrincsGolf.Sizes} {K : Type}
     {pg : _root_.Alias29.Contest.Programs sz} {sk : ShrincsGolf.SecretKey} {h : ShrincsGolf.Hash}
-    {p : Uniform2754.Compiler.Tape.Channel.Service sz (K × Coord)}
+    {p : Uniform2754.Compiler.Service sz (K × Coord)}
     {t : Raw sz Bool} {x : K × Coord → Label} {i : ℕ}
     (same : real pg sk h p t i = Run p t x i)
     (next : real pg sk h p t (i + 1) = Run p t x (i + 1)) :
