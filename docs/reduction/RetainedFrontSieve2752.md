@@ -256,3 +256,17 @@ The cached gap table also equals the literal table on bundle
 `1aac672a7dab871296b68ac87e17e75f8b93ef83`. The equality passed
 `decide +kernel` with zero axiom dependencies and took 14.65 seconds
 wall time measured with `/usr/bin/time` under the pinned build driver.
+
+Index 5 has 108 rectangle checks, counted from its three bands,
+12 size blocks and three column blocks. These checks share the proof
+wrapper in `Uniform2752InteriorBandSieveBinsData5Rows`. Each exported
+rectangle theorem keeps the original Boolean comparison, and the
+wrapper transports the corresponding kernel-checked cached result
+through `cachedGoodRect_eq`. Summing the file sizes across the
+12 check modules and the row module measured 21,487 source bytes
+with individual rewrites and 11,680 bytes with the wrapper.
+All 12 rectangle modules built with the pinned driver. The assembled
+`Uniform2752InteriorBandSieveBinsData5.rows_good` and the shared
+`checkRect` theorem report only `propext` and `Quot.sound`.
+With the rectangle imports cached, the final assembly and axiom
+audit took 29.44 seconds wall time measured with `/usr/bin/time`.
