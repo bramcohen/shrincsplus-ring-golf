@@ -74,10 +74,16 @@ variable {J Z : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
     {xs : I → PaidCopy (Member F T a D R) B (Q - 6)} {tags : B → TagRecord D}
     (d : DirectData (Member F T a D R)) (hb : Bank.book ⊆ D)
 
+theorem ordinaryRule_of_ungated (x : PaidCopy (Member F T a D R) B (Q - 6))
+    (es : History size) (q : Query) (zero : q.2.toNat % 256 ≠ 0)
+    (four : q.2.toNat % 256 ≠ 4) (ring : q.2.toNat % 256 ≠ 231) :
+    (paidCopy d hb Q x).ruleAt es q = some (ordinaryHash x.member q) :=
+  Menu.rule_off_gate_headers _ _ _ _ _ _ zero four ring
+
 theorem ordinaryRule_off_headers (x : PaidCopy (Member F T a D R) B (Q - 6))
     (es : History size) {q : Query} (off : ¬ EditedOrGatedHeader q) :
     (paidCopy d hb Q x).ruleAt es q = some (ordinaryHash x.member q) :=
-  Menu.rule_off_gate_headers _ _ _ _ _ _ (fun e => off (.inl e))
+  ordinaryRule_of_ungated d hb x es q (fun e => off (.inl e))
     (fun e => off (.inr (.inr (.inl e)))) (fun e => off (.inr (.inr (.inr e))))
 
 theorem hash_off_headers (aligned : MemberAlignment Q xs tags)
@@ -114,6 +120,7 @@ theorem paidWords_of_headers (aligned : MemberAlignment Q xs tags)
   · exact remaining b E q h
   · exact words_of_optional _ _ _ _ (optionalWords_off_headers d hb aligned b E h)
 
+#print axioms ordinaryRule_of_ungated
 #print axioms ordinaryRule_off_headers
 #print axioms hash_off_headers
 #print axioms optionalWords_off_headers
