@@ -5,7 +5,7 @@ import tomllib
 
 NOTE = Path(__file__).resolve().parents[1] / "SignerMomentBuild2752.md"
 AUDIT = "5051c1de8b29e2decace029414ad4035a3c19ab0"
-GREEN = "683e1fa935612c8373bb79e5f7c6e7489508eaaf"
+GREEN = "9c7975826b594d64631b161e307e03a9a6fec2b9"
 OPEN_FIXES = {
     "SignLogCapMomentCutQueries2752": "calls calls_map calls_query_bind",
     "SignLogCapMomentPaidBankInduction2752": "calls calls_map",
@@ -35,7 +35,12 @@ if units != expected:
     raise ValueError(units ^ expected)
 lake = tomllib.loads(read(GREEN, "lakefile.toml").decode())
 lib, = (x for x in lake["lean_lib"] if x["name"] == "Uniform2754")
-for module in sorted(modules):
+boot = {
+    "SignLogCapMomentPaidCanonicalBoot2752",
+    "SignLogCapMomentSeedLive2752",
+    "SignLogCapMomentTopTrace2752",
+}
+for module in sorted(modules | boot):
     path = f"src/{module}.lean"
     original = read(AUDIT, path)
     if module in OPEN_FIXES:
@@ -43,9 +48,15 @@ for module in sorted(modules):
         if original.count(old) != 1:
             raise ValueError(f"unexpected open in {module}")
         original = original.replace(old, b"open Uniform2752.Asked (calls)\n")
+    if module == "SignLogCapMomentTopTrace2752":
+        old = b"import SignLogHT3LeafEntry2752\n"
+        if original.count(old) != 1:
+            raise ValueError("unexpected boot import")
+        original = original.replace(old, b"import SignLogHT3LeafReturned2752\n")
     if original != read(GREEN, path):
         raise ValueError(f"source mismatch in {module}")
     if lib["globs"].count(module) != 1:
         raise ValueError(f"registration mismatch in {module}")
 
 print("units", len(units), "modules", len(modules), "open fixes", len(modules & OPEN_FIXES.keys()))
+print("boot dependencies", len(boot))
