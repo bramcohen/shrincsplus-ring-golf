@@ -1,5 +1,6 @@
 import SignLogUpperBandMixed2752
 import SignLogCapMomentPaidTimedPrefix2752
+import SignLogInstalledUpper2752
 
 /-! Complete scheduled packet answers and replay a consumed signing prefix.
 See docs/reduction/SharedHTCatalogueCompletion2752.md. -/
@@ -147,6 +148,97 @@ theorem upperCompleted_catalogue {l : Layer} {I : Inputs} {p : Place}
   rw [rootEq,ovfEq] at catalogs
   exact catalogs good safe
 
+open Alias29.U2752.OfferClass (packet words)
+open Alias29.U2752.InstalledRows (replies)
+open Alias29.U2752.SignerLog.Scan.TargetStages (rowIndex)
+open Uniform2752.GiveUp.LogRows (digit upperDigits payload packet_inj)
+open ShrincsGolfCandidate.S2795.Wire (unpackWord query_word)
+
+def completedOfferPacket (l : Layer) (p : Place) (x : Index) : Query :=
+  let i := rowIndex l
+  packet i.val (digit p i) (upperDigits p i) (payload x)
+
+theorem completedOfferPacket_injective (l : Layer) (p : Place) :
+    Function.Injective (completedOfferPacket l p) :=
+  (packet_inj _ _ _).comp payload.injective
+
+private def lowPacketByte (q : Query) : ℕ := (unpackWord q.2 0).toNat % 256
+
+private theorem completedOfferPacket_byte (l : Layer) (p : Place) (x : Index) :
+    lowPacketByte (completedOfferPacket l p x) = 4 := by
+  unfold lowPacketByte completedOfferPacket packet
+  rw [query_word 1 (by decide) _ (by decide : 0 < 8 * 1)]
+  simp only [words,BitVec.toNat_ofNat]
+  rw [Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^64)]
+  omega
+
+private theorem upperAtom_byte (l : Layer) (I : Inputs) (p : Place) (a : Atom) :
+    lowPacketByte (a.query (load I) (layerNumber l) p) = 0 := by
+  have low : (unpackWord (a.query (load I) (layerNumber l) p).2 0).toNat =
+      a.word (load I) (layerNumber l) := by
+    simp only [unpackWord,Nat.mul_zero,BitVec.extractLsb'_toNat,Nat.shiftRight_zero]
+    rw [a.read]
+    exact (a.parts (load I) (layerNumber l) p).1
+  unfold lowPacketByte
+  rw [low]
+  exact (a.fields (load I) (layerNumber l)).2.1
+
+theorem upperAtom_ne_completedOffer (l : Layer) (I : Inputs) (p : Place) (a : Atom) (x : Index) :
+    a.query (load I) (layerNumber l) p ≠ completedOfferPacket l p x := by
+  intro equal
+  have bad := congrArg lowPacketByte equal
+  rw [upperAtom_byte,completedOfferPacket_byte] at bad
+  omega
+
+/-- Assign words to distinct priced keys, with all other packets
+delegated to the caller's fallback. -/
+def offerCompletedHash (l : Layer) (p : Place) (keys : List Index)
+    (answers : Fin keys.length → Ans) (fallback : Hash) : Hash :=
+  completePacketWords (fun t _ => some (completedOfferPacket l p (keys[t.val]'t.isLt)))
+    answers fallback
+
+theorem offerCompletedHash_at (l : Layer) (p : Place) (keys : List Index)
+    (answers : Fin keys.length → Ans) (fallback : Hash) (unique : keys.Nodup) (k : Fin keys.length) :
+    offerCompletedHash l p keys answers fallback (completedOfferPacket l p (keys[k.val]'k.isLt)) =
+      answers k := by
+  let issued := fun t : Fin keys.length => completedOfferPacket l p (keys[t.val]'t.isLt)
+  have inj : Function.Injective issued := by
+    intro a b eq
+    apply Fin.ext
+    exact (List.Nodup.getElem_inj_iff unique).mp (completedOfferPacket_injective l p eq)
+  unfold offerCompletedHash
+  apply completePacketWords_at
+  · intro t q h
+    refine ⟨h,fun u earlier same => ?_⟩
+    have eq := inj (Option.some.inj (same.trans h.symm))
+    exact (Nat.ne_of_lt earlier) (congrArg Fin.val eq)
+  · rfl
+
+/-- The same completed hash has the data catalogue and all priced
+offer values, since their packet sets are disjoint. -/
+theorem upperCompleted_offer_at (l : Layer) (I : Inputs) (p : Place)
+    (dataWords : Fin (model (layerNumber l) (number (layerNumber l))).T → Ans)
+    (keys : List Index) (offerWords : Fin keys.length → Ans) (fallback : Hash)
+    (unique : keys.Nodup) (k : Fin keys.length) :
+    replies (rowIndex l) p
+      (upperCompletedHash l I p dataWords (offerCompletedHash l p keys offerWords fallback))
+      (keys[k.val]'k.isLt) = offerWords k := by
+  let U := model (layerNumber l) (number (layerNumber l))
+  let q := completedOfferPacket l p (keys[k.val]'k.isLt)
+  let f := offerCompletedHash l p keys offerWords fallback
+  change upperCompletedHash l I p dataWords f q = offerWords k
+  unfold upperCompletedHash
+  have outside (t : Fin U.T) :
+      (U.ask t dataWords).map (Atom.query (load I) (layerNumber l) p) ≠ some q := by
+    intro e
+    cases h : U.ask t dataWords with
+    | none => simp [h] at e
+    | some a =>
+      have same : a.query (load I) (layerNumber l) p = q := by simpa [h] using e
+      exact upperAtom_ne_completedOffer l I p a (keys[k.val]'k.isLt) same
+  rw [completePacketWords_outside _ _ _ _ outside]
+  exact offerCompletedHash_at l p keys offerWords fallback unique k
+
 end Installed
 
 theorem calls_on_calls {A : Type} (h f : Hash) (p : OracleComp HashSpec A)
@@ -181,6 +273,7 @@ theorem TimedCalls.replay_at_fuel {h f : Hash} {im : Image} {s t : MachineState}
 #print axioms RootModel.complete_events
 #print axioms RootModel.rawPhys_packet_complete
 #print axioms upperCompleted_catalogue
+#print axioms upperCompleted_offer_at
 #print axioms TimedCalls.replay_at_fuel
 end
 end Alias29.U2752.LogCap.Price
