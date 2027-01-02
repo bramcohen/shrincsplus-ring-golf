@@ -41,7 +41,7 @@ private theorem fixed_off_msg (d : ↥D) (held : d ∈ (layoutDeep D).fixed) :
   rw [← eq, classify_msg] at held
   exact held
 
-private theorem row_off_msg {q : Query} {addr : Addr}
+theorem row_off_msg {q : Query} {addr : Addr}
     (row : row2752 q = some addr) :
     q ∉ msgCoordinates := by
   intro member
@@ -85,6 +85,7 @@ theorem paidDecisions_spliceMsg (hb : Bank.book ⊆ D)
     focused_replace (posteriorPaidPolicy hb input) FocusedOwner.E h (spliceMsg h dummy) same
   exact replaced.mask_eq.symm
 
+#print axioms row_off_msg
 #print axioms posteriorPaidFoot_off_msg
 #print axioms paidDecisions_spliceMsg
 end

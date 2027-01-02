@@ -184,23 +184,26 @@ private theorem direct_of_offer {q : Query} {o : _root_.Alias29.U2752.OfferClass
     exact Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate.offer (not_not.mp single) fields.1
   · contradiction
 
+theorem row_unclassified {q : Query} {v : Addr} (row : row2752 q = some v) :
+    cls q = none := by
+  cases ck : cls q with
+  | none => rfl
+  | some k =>
+    have classified : (clsK (classifyQuery q)).isSome = true := by
+      change (cls q).isSome = true
+      rw [ck]
+      rfl
+    have chain := parsedK (classifyQuery q) classified
+    have fixed : q ∈ _root_.Alias29.U2752.MaskClasses.G2752 := by
+      change inG (classifyQuery q)
+      cases kind : classifyQuery q <;> simp_all [chainKind, inG]
+    have absent := hG q fixed
+    rw [row] at absent
+    contradiction
+
 theorem upper_row_direct {q : Query} {v : Addr} (positive : 0 < v.rank)
     (row : row2752 q = some v) : Direct q := by
-  have off : cls q = none := by
-    cases ck : cls q with
-    | none => rfl
-    | some k =>
-      have classified : (clsK (classifyQuery q)).isSome = true := by
-        change (cls q).isSome = true
-        rw [ck]
-        rfl
-      have chain := parsedK (classifyQuery q) classified
-      have fixed : q ∈ _root_.Alias29.U2752.MaskClasses.G2752 := by
-        change inG (classifyQuery q)
-        cases kind : classifyQuery q <;> simp_all [chainKind, inG]
-      have absent := hG q fixed
-      rw [row] at absent
-      contradiction
+  have off := row_unclassified row
   unfold row2752 kindRow at row
   cases tree : htOfKind (classifyQuery q) with
   | some u =>
@@ -423,6 +426,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms normalizedCarry_splice
 #print axioms normalizedShift_top_block
 #print axioms top_block_direct
+#print axioms row_unclassified
 #print axioms upper_row_direct
 #print axioms paid_block_direct
 #print axioms normalizedShift_direct
