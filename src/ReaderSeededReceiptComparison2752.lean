@@ -6,6 +6,7 @@ import ReaderReceiptBytesAssembly2752
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Contest (extend)
+open _root_.Alias29.U2754.Images (installationSeed request)
 open _root_.Alias29.U2752 (SignerLog Top legacy2752 images2752)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
@@ -14,25 +15,27 @@ open _root_.Uniform2752.Reader.PM.UpperWalk (mix rawRef)
 open _root_.Uniform2752.Reader.PlaceLayers (cls)
 open _root_.Uniform2752.Reader.QuarterShift (phiShift)
 open Uniform2754.Calls.Wire (Ring)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (DCell deepQuery ringQuery ring_low)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (DCell Tp deepQuery ringQuery ring_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (actualUpper class_cell)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Menu U labels_eq ordinaryZeros operands)
+  (Menu U labels_eq ordinaryZeros operands trialSites)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier (Var)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate (Direct)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
-  (bank domain)
+  (bank domain messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (Scheduled keptScan mixed normalized scan scanTags treeList)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (EligiblePaid eligiblePaid_iff_of_schedule offerCarryOf offerCarryOf_congr)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (DirectData OwnerInputs ReceiptAgreement SharedKeyBytes jointOwnerStartAt offerCarry offerInputs orderedTable
-   ordinaryVector sharedKeyBytes_of_receiptAgreement)
+  (DirectData IssuedEvidence OwnerInputs ReceiptAgreement SharedKeyBytes directRows
+   issuedEvidence_of_sharedTests jointOwnerStartAt offerCarry offerInputs orderedTable ordinaryVector
+   sharedData sharedKeyBytes_of_receiptAgreement)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (vectorAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
   (focused observed)
 open Short2755.Primary.RootGame.FitsCert (P)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Half)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open scoped Classical
 noncomputable section
@@ -211,6 +214,23 @@ theorem seededSharedKeyBytes :
     f (bank a Q) Q (seededPaidTag a Q input b₀)
     (seededReceiptAgreement a Q input b₀ desks d f menu)
 
+theorem seededIssuedEvidence
+    (sites : ∀ sk b, request (installationSeed sk) b ∈ domain a Q)
+    (back : LocalPool (Rows (seededTags a Q input) a (domain a Q)
+      (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N)) (domain a Q) (Q-6) →
+      Half → Half → Tables (domain a Q))
+    (inside : trialSites a Q ⊆ domain a Q) :
+    letI := seededMemberTab a Q input
+    IssuedEvidence (directRows (sharedData input (seededPinnedData a Q input desks b₀ d menu) f
+      (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)) (bank a Q))
+      Q sites back inside := by
+  letI := seededMemberTab a Q input
+  exact issuedEvidence_of_sharedTests input (seededPinnedData a Q input desks b₀ d menu) f
+    (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input) sites back inside
+    (messages a Q) (seededSharedKeyBytes a Q input b₀ desks d f menu)
+    (seededSharedTests a Q input b₀ desks d f menu sites back inside)
+
+#print axioms seededIssuedEvidence
 #print axioms seededPaidTag_same_words
 #print axioms seededReceiptAgreement
 #print axioms seededSharedKeyBytes
