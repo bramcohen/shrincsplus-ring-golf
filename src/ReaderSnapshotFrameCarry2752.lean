@@ -1,6 +1,8 @@
 import ReaderMeasureSeedFactory2752
 import Uniform2752NonceCleanPair
 import SignLogInstalledGridBackground2752
+import ReaderPaidCylinder2752
+import Uniform2752NonceAwayVector
 
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
@@ -12,10 +14,23 @@ open Alias29.Contest (extend)
 open Alias29.Images.Tree (seed128)
 open Alias29.U2754.Images (Address Bank RawTable install request untouched)
 open Uniform2752.Reader.PlaceLayers (cls cls_prfL)
+open Uniform2752.Reader.PlaceTop (classify_prf)
+open Alias29.U2752.MaskClasses (row2752 G2752 inG hG)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open Uniform2752.Digest (Place)
+open Uniform2752.GiveUp.LogRows (addr)
+open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
+open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap)
+open Uniform2752.Reuse.Mask.LogRows (Cylinders)
+open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
+open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
 open Uniform2752.Reader.ConcreteKernel (cleanTab)
-open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (Payload carryOfTop carryOfTop_eq_pair)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (Payload carryOfTop carryOfTop_eq_pair shift)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (ringRowAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (SignedRow Menu Supplier)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
@@ -25,6 +40,8 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
   (request_low)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
+  (SeedWords)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -72,6 +89,48 @@ theorem reference_eq_extend {D : Finset Query} {coin : Draw} (u : Snapshot D coi
   funext q
   simp [Snapshot.reference, Snapshot.installed, Snapshot.posteriorOrdinary, Proposal.input, fillFree, extend]
 
+theorem reference_on_row {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
+    (hb : Bank.book ⊆ D) (q : ↥D) {a : Uniform2752.Reuse.Mask.Addr}
+    (row : row2752 q.val = some a) : u.reference hb q.val = u.posteriorOrdinary q := by
+  rw [u.reference_eq_extend hb, extend, dif_pos q.property]
+  refine untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q ?_
+  intro z eq
+  have kind : _root_.Alias29.U2752.PacketClassifier.classifyQuery (request (seed128 0) z) = .prf :=
+    classify_prf false z.1.1.val z.1.2.1.val z.1.2.2.val z.2.val (seed128 0)
+  have g : request (seed128 0) z ∈ G2752 := by
+    simp [G2752, kind, inG]
+  have no := hG _ g
+  rw [eq, row] at no
+  cases no
+
+private theorem paidCell_off_quarter {D : Finset Query} {p : Place} {l : Layer}
+    (j : PaidCell D p l) :
+    ¬ ∃ r, isQuarter r ∧ ringQuery r = j.val.val := by
+  rintro ⟨r,⟨⟨p',fit⟩,_,_⟩,eq⟩
+  have row := j.property
+  change row2752 j.val.val = some (addr (index (layerNumber l)).val p) at row
+  rw [← eq, ringRowAt r fit.1] at row
+  have impossible := Option.some.inj row
+  cases l <;> cases impossible
+
+theorem shift_paidCell_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    {p : Place} {l : Layer} (j : PaidCell (domain a Q) p l) :
+    shift a Q s u.posteriorOrdinary j.val = u.reference (bank a Q) j.val.val := by
+  change phiShift (domain a Q) (quarter_book (bank a Q)) s u.posteriorOrdinary j.val = _
+  rw [phiShift_off_quarter _ _ _ _ _ (paidCell_off_quarter j)]
+  exact (u.reference_on_row (bank a Q) j.val j.property).symm
+
+theorem matches_paid_shift_iff (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    (p : Place) (l : Layer) (H : Hash) (qs : List Query) :
+    Cylinders.matchesBlock (seenMap (domain a Q) p l H qs)
+      (fun j => shift a Q s u.posteriorOrdinary j.val) ↔
+      ∀ j : PaidCell (domain a Q) p l, j.val.val ∈ qs →
+        u.reference (bank a Q) j.val.val = H j.val.val := by
+  rw [matches_seenMap]
+  simp only [shift_paidCell_eq_reference]
+
 theorem clean_pair_reference {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) :
     normalized u.raw (extend D ∅ (cleanTab u.posteriorOrdinary)) =
@@ -90,6 +149,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 #print axioms normalized_install
 #print axioms source_pair_carry
+#print axioms matches_paid_shift_iff
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot
