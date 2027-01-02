@@ -6,7 +6,7 @@ namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Late
 
 
 open Rank
-variable {v : Node} {s u : State} {t : ℕ} {r : Row}
+variable {v : Rank.Node} {s u : State} {t : ℕ} {r : Row}
   {f : State → ℚ} {F : State → ℕ → ℚ}
 
 def Reach (r : Row) (t : ℕ) (s : State) (w : Move) :=
@@ -46,7 +46,7 @@ theorem step_upper (cert : Certificate) (ht : t < 44)
     rw [←ready.marks] at ha
     have h := quoted_bound cert ht ready (shape.valid ctx ha) shape.last shape.pair
       (pos w hw') (ih _ w hw')
-    unfold Node.split at h
+    unfold Rank.Node.split at h
     rw [ready.marks] at h
     exact h
 
