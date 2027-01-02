@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import VerifierRingPairStart
 
 /-! The binary HASH input. The right child begins at bit 254 and
@@ -13,11 +12,11 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 750000
 
-abbrev sendPair.res : Result :=
-  let e0 := (bR (eR .x14) (eC 1))
-  let e1 := (bL (eR .x15) (eC 63))
-  let e2 := (bO e0 e1)
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [((mA .x10 56), e2), ((mA .x10 48), (bO (bR (eR .x13) (eC 1)) (bL (eR .x14) (eC 63)))), ((mA .x10 40), (bO (bO (bR (eR .x17) (eC 2)) (bL (eR .x18) (eC 62))) (bL (eR .x13) (eC 63)))), ((mA .x10 32), (bO (bR (eR .x16) (eC 2)) (bL (eR .x17) (eC 62)))), ((mA .x10 24), (bL (eR .x16) (eC 62))), ((mA .x10 8), (eR .x7))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .valid (mA .x10 8) 8]⟩, (eC 0x1ae8), .ecall, 21, 21⟩
+abbrev sendPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .srl (.reg .x14) (.c 1#64))
+  let e1 : E := (.bin .sll (.reg .x15) (.c 63#64))
+  let e2 : E := (.bin .or e0 e1)
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := e1 }, [(⟨(some (.reg .x10)), 56#64⟩, e2), (⟨(some (.reg .x10)), 48#64⟩, (.bin .or (.bin .srl (.reg .x13) (.c 1#64)) (.bin .sll (.reg .x14) (.c 63#64)))), (⟨(some (.reg .x10)), 40#64⟩, (.bin .or (.bin .or (.bin .srl (.reg .x17) (.c 2#64)) (.bin .sll (.reg .x18) (.c 62#64))) (.bin .sll (.reg .x13) (.c 63#64)))), (⟨(some (.reg .x10)), 32#64⟩, (.bin .or (.bin .srl (.reg .x16) (.c 2#64)) (.bin .sll (.reg .x17) (.c 62#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.bin .sll (.reg .x16) (.c 62#64))), (⟨(some (.reg .x10)), 8#64⟩, (.reg .x7))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 8#64⟩ 8]⟩, (.c 0x1ae8#64), .ecall, 21, 21⟩
 theorem sendPair : (symRun {} (part 77 22) (pc 77) 22) = some sendPair.res := by rfl
 
 def words (header stamp : Word) (left right : Label) : Nat → Word

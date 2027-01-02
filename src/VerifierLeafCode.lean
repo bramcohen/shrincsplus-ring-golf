@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import VerifierLayerDraw2752
 import VerifierWireFixed2752
 import VerificationLeafRun
@@ -18,22 +17,22 @@ set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1450000
 
-abbrev setup.res : Result :=
-  let e0 := (bA (eR .x25) (eC 0xfffffffffffffffd))
-  let e1 := (bR (eR .x24) e0)
-  let e2 := (bL e1 (eC 40))
-  let e3 := (bL (eR .x1) (eC 5))
-  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := e2, r8 := (eR .x1), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1010), r23 := (eR .x1) }, [(⟨none, 0x1038#64⟩, (.ld (bA (eR .x20) (eC 40)))), (⟨none, 0x1030#64⟩, (.ld (bA (eR .x20) (eC 32)))), (⟨none, 0x1028#64⟩, (.ld (bA (eR .x20) (eC 24)))), (⟨none, 0x1020#64⟩, (.ld (bA (eR .x20) (eC 16)))), (⟨none, 0x1018#64⟩, (.ld (bA (eR .x20) (eC 8)))), (⟨none, 0x1010#64⟩, (.ld (eR .x20))), (⟨none, 0x1008#64⟩, (eR .x27)), (⟨none, 0x1000#64⟩, (bO (bA (bO (bO (bL (.ld (bA e3 (eC 0x30a0))) (eC 33)) (bL (eR .x1) (eC 12))) (bL (eR .x26) (eC 16))) (eC 0x100)) e2))], [.ne (mA .x20 40) ⟨none, 0x1000#64⟩, .ne (mA .x20 40) ⟨none, 0x1008#64⟩, .ne (mA .x20 40) ⟨none, 0x1010#64⟩, .ne (mA .x20 40) ⟨none, 0x1018#64⟩, .ne (mA .x20 40) ⟨none, 0x1020#64⟩, .ne (mA .x20 40) ⟨none, 0x1028#64⟩, .ne (mA .x20 40) ⟨none, 0x1030#64⟩, .valid (mA .x20 40) 8, .ne (mA .x20 32) ⟨none, 0x1000#64⟩, .ne (mA .x20 32) ⟨none, 0x1008#64⟩, .ne (mA .x20 32) ⟨none, 0x1010#64⟩, .ne (mA .x20 32) ⟨none, 0x1018#64⟩, .ne (mA .x20 32) ⟨none, 0x1020#64⟩, .ne (mA .x20 32) ⟨none, 0x1028#64⟩, .valid (mA .x20 32) 8, .ne (mA .x20 24) ⟨none, 0x1000#64⟩, .ne (mA .x20 24) ⟨none, 0x1008#64⟩, .ne (mA .x20 24) ⟨none, 0x1010#64⟩, .ne (mA .x20 24) ⟨none, 0x1018#64⟩, .ne (mA .x20 24) ⟨none, 0x1020#64⟩, .valid (mA .x20 24) 8, .ne (mA .x20 16) ⟨none, 0x1000#64⟩, .ne (mA .x20 16) ⟨none, 0x1008#64⟩, .ne (mA .x20 16) ⟨none, 0x1010#64⟩, .ne (mA .x20 16) ⟨none, 0x1018#64⟩, .valid (mA .x20 16) 8, .ne (mA .x20 8) ⟨none, 0x1000#64⟩, .ne (mA .x20 8) ⟨none, 0x1008#64⟩, .ne (mA .x20 8) ⟨none, 0x1010#64⟩, .valid (mA .x20 8) 8, .ne (mA .x20 0) ⟨none, 0x1000#64⟩, .ne (mA .x20 0) ⟨none, 0x1008#64⟩, .valid (mA .x20 0) 8, .valid ⟨(some e3), 0x30a0#64⟩ 8]⟩, (eC 0x2a9c), .fuel, 34, 34⟩
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x25) (.c 0xfffffffffffffffd#64))
+  let e1 : E := (.bin .srl (.reg .x24) e0)
+  let e2 : E := (.bin .sll e1 (.c 40#64))
+  let e3 : E := (.bin .sll (.reg .x1) (.c 5#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := e2, r8 := (.reg .x1), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1010#64), r23 := (.reg .x1) }, [(⟨none, 0x1038#64⟩, (.ld (.bin .add (.reg .x20) (.c 40#64)))), (⟨none, 0x1030#64⟩, (.ld (.bin .add (.reg .x20) (.c 32#64)))), (⟨none, 0x1028#64⟩, (.ld (.bin .add (.reg .x20) (.c 24#64)))), (⟨none, 0x1020#64⟩, (.ld (.bin .add (.reg .x20) (.c 16#64)))), (⟨none, 0x1018#64⟩, (.ld (.bin .add (.reg .x20) (.c 8#64)))), (⟨none, 0x1010#64⟩, (.ld (.reg .x20))), (⟨none, 0x1008#64⟩, (.reg .x27)), (⟨none, 0x1000#64⟩, (.bin .or (.bin .add (.bin .or (.bin .or (.bin .sll (.ld (.bin .add e3 (.c 0x30a0#64))) (.c 33#64)) (.bin .sll (.reg .x1) (.c 12#64))) (.bin .sll (.reg .x26) (.c 16#64))) (.c 0x100#64)) e2))], [.ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1008#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1010#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1018#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1020#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1028#64⟩, .ne ⟨(some (.reg .x20)), 40#64⟩ ⟨none, 0x1030#64⟩, .valid ⟨(some (.reg .x20)), 40#64⟩ 8, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1008#64⟩, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1010#64⟩, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1018#64⟩, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1020#64⟩, .ne ⟨(some (.reg .x20)), 32#64⟩ ⟨none, 0x1028#64⟩, .valid ⟨(some (.reg .x20)), 32#64⟩ 8, .ne ⟨(some (.reg .x20)), 24#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 24#64⟩ ⟨none, 0x1008#64⟩, .ne ⟨(some (.reg .x20)), 24#64⟩ ⟨none, 0x1010#64⟩, .ne ⟨(some (.reg .x20)), 24#64⟩ ⟨none, 0x1018#64⟩, .ne ⟨(some (.reg .x20)), 24#64⟩ ⟨none, 0x1020#64⟩, .valid ⟨(some (.reg .x20)), 24#64⟩ 8, .ne ⟨(some (.reg .x20)), 16#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 16#64⟩ ⟨none, 0x1008#64⟩, .ne ⟨(some (.reg .x20)), 16#64⟩ ⟨none, 0x1010#64⟩, .ne ⟨(some (.reg .x20)), 16#64⟩ ⟨none, 0x1018#64⟩, .valid ⟨(some (.reg .x20)), 16#64⟩ 8, .ne ⟨(some (.reg .x20)), 8#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 8#64⟩ ⟨none, 0x1008#64⟩, .ne ⟨(some (.reg .x20)), 8#64⟩ ⟨none, 0x1010#64⟩, .valid ⟨(some (.reg .x20)), 8#64⟩ 8, .ne ⟨(some (.reg .x20)), 0#64⟩ ⟨none, 0x1000#64⟩, .ne ⟨(some (.reg .x20)), 0#64⟩ ⟨none, 0x1008#64⟩, .valid ⟨(some (.reg .x20)), 0#64⟩ 8, .valid ⟨(some e3), 0x30a0#64⟩ 8]⟩, (.c 0x2a9c#64), .fuel, 34, 34⟩
 theorem setup : (symRun { noAlias := true } (LayerDraw.part 649 34) 10772 34) = some setup.res := by rfl
-abbrev finish.res : Result :=
-  let e0 := (bA (eR .x12) (eC 16))
-  let e1 := (.ld e0)
-  let e2 := (.bin .remu e1 (eC 131))
-  let e3 := (bA (eR .x4) (eC 96))
-  let e4 := (.ld e3)
-  let e5 := (bL e2 e4)
-  let e6 := (bS (eC 0) e4)
-  ⟨⟨{ RegFile.init with r6 := e5, r7 := e4, r8 := e6, r20 := (.ld (eR .x12)), r21 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) e6) e6) e5) }, [], [.valid (mA .x4 96) 8, .valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x2b00), .fuel, 11, 14⟩
+abbrev finish.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.c 131#64))
+  let e3 : E := (.bin .add (.reg .x4) (.c 96#64))
+  let e4 : E := (.ld e3)
+  let e5 : E := (.bin .sll e2 e4)
+  let e6 : E := (.bin .sub (.c 0#64) e4)
+  ⟨⟨{ RegFile.init with r6 := e5, r7 := e4, r8 := e6, r20 := (.ld (.reg .x12)), r21 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) e6) e6) e5) }, [], [.valid ⟨(some (.reg .x4)), 96#64⟩ 8, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x2b00#64), .fuel, 11, 14⟩
 theorem finish : (symRun {} (LayerDraw.part 697 11) 10964 11) = some finish.res := by rfl
 
 theorem dispatch : CodeAt image 10908 LeafDispatch.code :=

@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignLogAppendSite2752
 import SignRouteTipSlot
 import SignLogSlice2752
@@ -27,23 +26,23 @@ set_option autoImplicit false
 set_option maxRecDepth 8500
 set_option maxHeartbeats 1600000
 
-abbrev storeHead.res : Result :=
-  let e0 := (.ld (eR .x4))
-  let e1 := (.un (.ld .wu 4) e0)
-  let e2 := (bA (eR .x4) (eC 16))
-  let e3 := (.ld e2)
-  let e4 := (.un (.ld .wu 4) e3)
-  let e5 := (bA e4 (eC 8))
-  let e6 := (.ld e5)
-  let e7 := (.un (.ld .wu 4) e6)
-  let e8 := (.bin .remu (eC 0xffffffffffffffff) e7)
-  let e9 := (bA e8 (eC 1))
-  let e10 := (.bin .remu e9 e7)
-  let e11 := (bM e10 (eR .x14))
-  let e12 := (.bin .remu (eR .x13) e7)
-  let e13 := (bA e11 e12)
-  let e14 := (.bin .remu e13 e7)
-  ⟨⟨{ RegFile.init with r8 := e1, r9 := e7, r16 := e14, r19 := e12 }, [(⟨(some e1), 24#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA e1 (eC 24))) e14) (eC 0))), (⟨(some e1), 16#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA e1 (eC 16))) (eR .x17)) (eR .x18))), (⟨(some e1), 8#64⟩, (eR .x15)), (⟨(some e1), 0#64⟩, (eR .x13))], [.valid ⟨(some e1), 28#64⟩ 4, .valid ⟨(some e1), 24#64⟩ 4, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 16#64⟩, .align8 e4, .valid ⟨(some e4), 12#64⟩ 4, .ne (mA .x4 16) ⟨(some e1), 0#64⟩, .ne (mA .x4 16) ⟨(some e1), 8#64⟩, .ne (mA .x4 16) ⟨(some e1), 16#64⟩, .valid (mA .x4 20) 4, .valid ⟨(some e1), 20#64⟩ 4, .align8 e1, .valid ⟨(some e1), 16#64⟩ 4, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8, .align8 (eR .x4), .valid (mA .x4 4) 4]⟩, (eC 0x1044), .fuel, 17, 32⟩
+abbrev storeHead.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x4))
+  let e1 : E := (.un (.ld .wu 4) e0)
+  let e2 : E := (.bin .add (.reg .x4) (.c 16#64))
+  let e3 : E := (.ld e2)
+  let e4 : E := (.un (.ld .wu 4) e3)
+  let e5 : E := (.bin .add e4 (.c 8#64))
+  let e6 : E := (.ld e5)
+  let e7 : E := (.un (.ld .wu 4) e6)
+  let e8 : E := (.bin .remu (.c 0xffffffffffffffff#64) e7)
+  let e9 : E := (.bin .add e8 (.c 1#64))
+  let e10 : E := (.bin .remu e9 e7)
+  let e11 : E := (.bin .mul e10 (.reg .x14))
+  let e12 : E := (.bin .remu (.reg .x13) e7)
+  let e13 : E := (.bin .add e11 e12)
+  let e14 : E := (.bin .remu e13 e7)
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e7, r16 := e14, r19 := e12 }, [(⟨(some e1), 24#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add e1 (.c 24#64))) e14) (.c 0#64))), (⟨(some e1), 16#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add e1 (.c 16#64))) (.reg .x17)) (.reg .x18))), (⟨(some e1), 8#64⟩, (.reg .x15)), (⟨(some e1), 0#64⟩, (.reg .x13))], [.valid ⟨(some e1), 28#64⟩ 4, .valid ⟨(some e1), 24#64⟩ 4, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some e4), 8#64⟩ ⟨(some e1), 16#64⟩, .align8 e4, .valid ⟨(some e4), 12#64⟩ 4, .ne ⟨(some (.reg .x4)), 16#64⟩ ⟨(some e1), 0#64⟩, .ne ⟨(some (.reg .x4)), 16#64⟩ ⟨(some e1), 8#64⟩, .ne ⟨(some (.reg .x4)), 16#64⟩ ⟨(some e1), 16#64⟩, .valid ⟨(some (.reg .x4)), 20#64⟩ 4, .valid ⟨(some e1), 20#64⟩ 4, .align8 e1, .valid ⟨(some e1), 16#64⟩ 4, .valid ⟨(some e1), 8#64⟩ 8, .valid ⟨(some e1), 0#64⟩ 8, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 4#64⟩ 4]⟩, (.c 0x1044#64), .fuel, 17, 32⟩
 theorem storeHead : (symRun {noAlias := true} ((code.drop 59).take 17) 4096 17) = some storeHead.res := by rfl
 
 def headed (s : MachineState) (b : Word) := storeHead.res.st.toState s (b+304)

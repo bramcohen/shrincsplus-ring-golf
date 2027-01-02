@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignStoreOwner
 
 /-! A miss reloads the owner's saved link and takes the retry branch.
@@ -18,14 +17,14 @@ def exitCode : Code := [0x00000513, 0x0001b083, 0x00008067]
 def rejectTest : Code := [0x00400313, 0x00651463]
 def retryTest : Code := [0x00051463]
 
-abbrev miss.res : Result :=
-  ⟨⟨{ RegFile.init with r10 := (eC 0) }, [], []⟩, (eC 0x1004), .fuel, 1, 1⟩
+abbrev miss.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.c 0#64) }, [], []⟩, (.c 0x1004#64), .fuel, 1, 1⟩
 theorem miss : (symRun {} [0x00000513] 0x1000#64 1) = some miss.res := by rfl
-abbrev load.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (.ld (eR .x3)) }, [], [.valid (mA .x3 0) 8]⟩, (eC 0x1004), .fuel, 1, 1⟩
+abbrev load.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.ld (.reg .x3)) }, [], [.valid ⟨(some (.reg .x3)), 0#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
 theorem load : (symRun {} [0x0001b083] 0x1000#64 1) = some load.res := by rfl
-abbrev testStop.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (eC 4) }, [], []⟩, (.ite .ne (eR .x10) (eC 4) (eC 0x100c) (eC 0x1008)), .branch, 2, 2⟩
+abbrev testStop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 4#64) }, [], []⟩, (.ite .ne (.reg .x10) (.c 4#64) (.c 0x100c#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem testStop : (symRun {} rejectTest 0x1000#64 2) = some testStop.res := by rfl
 abbrev testMiss.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x10) (.c 0#64) (.c 0x1008#64) (.c 0x1004#64)), .branch, 1, 1⟩

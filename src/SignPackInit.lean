@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignPackClear
 
 /-! Profile gate and clearing of the two destination strips. -/
@@ -12,14 +11,14 @@ set_option maxHeartbeats 2500000
 
 variable {s t u : MachineState} {pc : Word} {n : Nat}
 
-abbrev gate.res : Result :=
-  ⟨⟨{ RegFile.init with r9 := (eC 4) }, [], []⟩, (.ite .geu (eR .x10) (eC 4) (eC 0x16c0) (eC 0x1008)), .branch, 2, 2⟩
+abbrev gate.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r9 := (.c 4#64) }, [], []⟩, (.ite .geu (.reg .x10) (.c 4#64) (.c 0x16c0#64) (.c 0x1008#64)), .branch, 2, 2⟩
 theorem gate : (symRun {} (words 0x621c 2) 4096 2) = some gate.res := by rfl
-abbrev setup.res : Result :=
-  ⟨⟨{ RegFile.init with r3 := (eC 0x710c8), r4 := (eC 0x5228), r5 := (eC 0x72000), r8 := (eC 0x720d0), r11 := (eC 80), r12 := (eC 0xb10) }, [], []⟩, (eC 0x1024), .fuel, 9, 9⟩
+abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r3 := (.c 0x710c8#64), r4 := (.c 0x5228#64), r5 := (.c 0x72000#64), r8 := (.c 0x720d0#64), r11 := (.c 80#64), r12 := (.c 0xb10#64) }, [], []⟩, (.c 0x1024#64), .fuel, 9, 9⟩
 theorem setup : (symRun {} (words 0x6224 9) 4096 9) = some setup.res := by rfl
-abbrev accum.res : Result :=
-  ⟨⟨{ RegFile.init with r11 := (eC 0x72000), r12 := (eC 0x720d0) }, [], []⟩, (eC 0x100c), .fuel, 3, 3⟩
+abbrev accum.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r11 := (.c 0x72000#64), r12 := (.c 0x720d0#64) }, [], []⟩, (.c 0x100c#64), .fuel, 3, 3⟩
 theorem accum : (symRun {} (words 0x6254 3) 4096 3) = some accum.res := by rfl
 
 theorem gateSteps (p : s.pc = 0x621c) :

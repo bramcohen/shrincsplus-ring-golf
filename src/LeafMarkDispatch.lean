@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import LeafMarkExit
 import LeafMarkEnd
 import LeafMarkStore
@@ -39,13 +38,13 @@ theorem leafK : (symRun {} (moreLeaf .keygen) 6752 1) = some leafK.res := by rfl
 abbrev leafS.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x27) (.reg .x7) (.c 0x5efc#64) (.c 0x6158#64)), .branch, 1, 1⟩
 theorem leafS : (symRun {} (moreLeaf .sign) 24916 1) = some leafS.res := by rfl
-abbrev groupK.res : Result :=
-  let e0 := (.bin .sltu (eR .x4) (eC 0x19c))
-  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x1760) (eC 0x1a6c)), .branch, 2, 2⟩
+abbrev groupK.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x4) (.c 0x19c#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x1760#64) (.c 0x1a6c#64)), .branch, 2, 2⟩
 theorem groupK : (symRun {} (moreGroup .keygen) 6756 2) = some groupK.res := by rfl
-abbrev groupS.res : Result :=
-  let e0 := (.bin .sltu (eR .x4) (eC 0x19c))
-  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (eC 0) (eC 0x5e20) (eC 0x6160)), .branch, 2, 2⟩
+abbrev groupS.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sltu (.reg .x4) (.c 0x19c#64))
+  ⟨⟨{ RegFile.init with r20 := e0 }, [], []⟩, (.ite .ne e0 (.c 0#64) (.c 0x5e20#64) (.c 0x6160#64)), .branch, 2, 2⟩
 theorem groupS : (symRun {} (moreGroup .sign) 24920 2) = some groupS.res := by rfl
 
 def testLeaf : Mode → Result | .keygen => leafK.res | .sign => leafS.res

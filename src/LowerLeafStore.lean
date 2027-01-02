@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import LowerLeafFirstMark
 
 /-! Only the selected leaf advances the lower signer's mark buffer.
@@ -28,8 +27,8 @@ def markDispatch : Layer → List (BitVec 32)
 theorem stores_at (l : Layer) : CodeAt Signer.image (markPC l) (saves ++ markDispatch l) := by
   cases l <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
 
-abbrev store.res : Result :=
-  ⟨⟨{ RegFile.init with r24 := (bA (eR .x24) (eC 24)) }, [((mA .x24 16), (eR .x15)), ((mA .x24 8), (eR .x14)), ((mA .x24 0), (eR .x13))], [.valid (mA .x24 16) 8, .valid (mA .x24 8) 8, .valid (mA .x24 0) 8]⟩, (eC 0x1010), .fuel, 4, 4⟩
+abbrev store.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r24 := (.bin .add (.reg .x24) (.c 24#64)) }, [(⟨(some (.reg .x24)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x24)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x24)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x24)), 16#64⟩ 8, .valid ⟨(some (.reg .x24)), 8#64⟩ 8, .valid ⟨(some (.reg .x24)), 0#64⟩ 8]⟩, (.c 0x1010#64), .fuel, 4, 4⟩
 theorem store : (symRun {} (saves.drop 1) 4096#64 4) = some store.res := by rfl
 
 variable {l : Layer} {s t : MachineState} {flag : Word} {i d k : Nat}

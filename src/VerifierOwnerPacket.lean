@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import VerifierRow2752
 
 /-! Owner-root packet of the 2,752-byte verifier. The last ring row
@@ -46,12 +45,12 @@ structure Request (s t : MachineState) : Prop where
   regs : RegsPreserved changed s t
   mem : ∀ p : Word, p.toNat < 4096 ∨ 4160 ≤ p.toNat → t.getMem p = s.getMem p
 
-abbrev build.res : Result :=
-  let e0 := (bL (eR .x18) (eC 1))
-  let e1 := (bO e0 (eR .x15))
-  let e2 := (bL e1 (eC 40))
-  let e3 := (bO e2 (eC 0x500))
-  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eC 0x1000), r7 := e3, r8 := (eC 0x1000), r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040), r13 := (eR .x14), r14 := (eR .x15), r15 := (eR .x16), r16 := (eR .x17), r17 := (eR .x18) }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eR .x17)), (⟨none, 0x1020#64⟩, (eR .x16)), (⟨none, 0x1018#64⟩, (eR .x14)), (⟨none, 0x1010#64⟩, (eR .x13)), (⟨none, 0x1008#64⟩, (bO (.ld (eC 0x10e0)) (bL (.ld (eC 0x1110)) (eC 48)))), (⟨none, 0x1000#64⟩, e3)], []⟩, (eC 0x1cd0), .ecall, 29, 29⟩
+abbrev build.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x18) (.c 1#64))
+  let e1 : E := (.bin .or e0 (.reg .x15))
+  let e2 : E := (.bin .sll e1 (.c 40#64))
+  let e3 : E := (.bin .or e2 (.c 0x500#64))
+  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x1000#64), r7 := e3, r8 := (.c 0x1000#64), r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64), r13 := (.reg .x14), r14 := (.reg .x15), r15 := (.reg .x16), r16 := (.reg .x17), r17 := (.reg .x18) }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x17)), (⟨none, 0x1020#64⟩, (.reg .x16)), (⟨none, 0x1018#64⟩, (.reg .x14)), (⟨none, 0x1010#64⟩, (.reg .x13)), (⟨none, 0x1008#64⟩, (.bin .or (.ld (.c 0x10e0#64)) (.bin .sll (.ld (.c 0x1110#64)) (.c 48#64)))), (⟨none, 0x1000#64⟩, e3)], []⟩, (.c 0x1cd0#64), .ecall, 29, 29⟩
 theorem build : (symRun {} (part 191 30) (pc 191) 30) = some build.res := by rfl
 
 theorem prepare {s : MachineState} (hp : s.pc = 7260) :

@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignRingHash2752
 
 /-! Save selected outputs before testing whether another unary call
@@ -22,8 +21,8 @@ theorem putPath : (symRun {} (part 194 3) (pc 194) 3) = some putPath.res := by r
 abbrev cmpGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x28) (.reg .x31) (.c 0x6cb8#64) (.c 0x6ca8#64)), .branch, 1, 1⟩
 theorem cmpGuard : (symRun {} (part 197 1) (pc 197) 1) = some cmpGuard.res := by rfl
-abbrev putGuard.res : Result :=
-  ⟨⟨{ RegFile.init with r6 := (eC 0x2000) }, [(⟨none, 0x2010#64⟩, (eR .x15)), (⟨none, 0x2008#64⟩, (eR .x14)), (⟨none, 0x2000#64⟩, (eR .x13))], []⟩, (eC 0x6cb8), .fuel, 4, 4⟩
+abbrev putGuard.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r6 := (.c 0x2000#64) }, [(⟨none, 0x2010#64⟩, (.reg .x15)), (⟨none, 0x2008#64⟩, (.reg .x14)), (⟨none, 0x2000#64⟩, (.reg .x13))], []⟩, (.c 0x6cb8#64), .fuel, 4, 4⟩
 theorem putGuard : (symRun {} (part 198 4) (pc 198) 4) = some putGuard.res := by rfl
 abbrev cmpLoop.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ltu (.reg .x4) (.reg .x28) (.c 0x6c30#64) (.c 0x6cbc#64)), .branch, 1, 1⟩

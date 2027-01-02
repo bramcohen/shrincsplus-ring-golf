@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import Alias29Query
 import Alias29StartBase
 
@@ -156,25 +155,25 @@ def body (row : Option Word) : List (BitVec 32) := pack ++ [0x73] ++ answer row
 def update := answer none
 def code := body none
 
-abbrev pre.res : Result :=
-  let e0 := (bA (eR .x10) (eC 0xfffffffffffffff8))
-  let e1 := (.ld e0)
-  let e2 := (bL (eR .x31) (eC 40))
-  let e3 := (bO e1 e2)
-  let e4 := (bO (eR .x13) e3)
-  ⟨⟨{ RegFile.init with r17 := e4, r28 := e2 }, [((mA .x10 24), (eR .x7)), ((mA .x10 16), (eR .x6)), ((mA .x10 0), e4)], [.valid (mA .x10 24) 8, .valid (mA .x10 16) 8, .valid (mA .x10 0) 8, .valid (mA .x10 0xfffffffffffffff8) 8]⟩, (eC 0x101c), .endOfCode, 7, 7⟩
+abbrev pre.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x10) (.c 0xfffffffffffffff8#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll (.reg .x31) (.c 40#64))
+  let e3 : E := (.bin .or e1 e2)
+  let e4 : E := (.bin .or (.reg .x13) e3)
+  ⟨⟨{ RegFile.init with r17 := e4, r28 := e2 }, [(⟨(some (.reg .x10)), 24#64⟩, (.reg .x7)), (⟨(some (.reg .x10)), 16#64⟩, (.reg .x6)), (⟨(some (.reg .x10)), 0#64⟩, e4)], [.valid ⟨(some (.reg .x10)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 0xfffffffffffffff8#64⟩ 8]⟩, (.c 0x101c#64), .endOfCode, 7, 7⟩
 theorem pre : (symRun {} pack 0x1000#64 8) = some pre.res := by rfl
-abbrev post.res : Result :=
-  let e0 := (bA (eR .x12) (eC 16))
-  let e1 := (.ld e0)
-  let e2 := (.bin .remu e1 (eR .x29))
-  ⟨⟨{ RegFile.init with r6 := (.ld (eR .x12)), r7 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) (bL e2 (eC 57))), r13 := (bA (eR .x13) (eR .x30)), r16 := (bA (eR .x16) (eC 0xffffffffffffffff)), r17 := e2, r31 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+abbrev post.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (.reg .x12)), r7 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) (.bin .sll e2 (.c 57#64))), r13 := (.bin .add (.reg .x13) (.reg .x30)), r16 := (.bin .add (.reg .x16) (.c 0xffffffffffffffff#64)), r17 := e2, r31 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 14⟩
 theorem post : (symRun {} update 0x1000#64 12) = some post.res := by rfl
-abbrev post2.res : Result :=
-  let e0 := (bA (eR .x12) (eC 16))
-  let e1 := (.ld e0)
-  let e2 := (.bin .remu e1 (eR .x29))
-  ⟨⟨{ RegFile.init with r6 := (.ld (eR .x12)), r7 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 7)) (eC 7)) (bL e2 (eC 57))), r13 := (bA (eR .x13) (eR .x30)), r16 := (bA (eR .x16) (eC 0xfffffffffffffffe)), r17 := e2, r31 := (bR e2 (eC 7)) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x102c), .endOfCode, 11, 14⟩
+abbrev post2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.reg .x29))
+  ⟨⟨{ RegFile.init with r6 := (.ld (.reg .x12)), r7 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 7#64)) (.c 7#64)) (.bin .sll e2 (.c 57#64))), r13 := (.bin .add (.reg .x13) (.reg .x30)), r16 := (.bin .add (.reg .x16) (.c 0xfffffffffffffffe#64)), r17 := e2, r31 := (.bin .srl e2 (.c 7#64)) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x102c#64), .endOfCode, 11, 14⟩
 theorem post2 : (symRun {} (answer (some 0)) 0x1000#64 12) = some post2.res := by rfl
 
 /-- Share the symbolic state for the ten instructions before ADDI.

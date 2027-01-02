@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignLogSeekRowRun2752
 
 /-!
@@ -32,11 +31,11 @@ variable {l : Layer} {s : MachineState}
 abbrev sideTest.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .ne (.reg .x14) (.c 0#64) (.c 0x1010#64) (.c 0x1004#64)), .branch, 1, 1⟩
 theorem sideTest : (symRun {} (TopSeek.part 44 1) 0x1000 1) = some sideTest.res := by rfl
-abbrev leftPair.res : Result :=
-  ⟨⟨{ RegFile.init with r17 := (eR .x20), r18 := (bA (eR .x16) (eC 0xffffffffffffffe0)) }, [], []⟩, (eC 0x1008), .fuel, 2, 2⟩
+abbrev leftPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r17 := (.reg .x20), r18 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
 theorem leftPair : (symRun {} (TopSeek.part 45 2) 0x1000 2) = some leftPair.res := by rfl
-abbrev rightPair.res : Result :=
-  ⟨⟨{ RegFile.init with r17 := (bA (eR .x16) (eC 0xffffffffffffffe0)), r18 := (eR .x20) }, [], []⟩, (eC 0x1008), .fuel, 2, 2⟩
+abbrev rightPair.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r17 := (.bin .add (.reg .x16) (.c 0xffffffffffffffe0#64)), r18 := (.reg .x20) }, [], []⟩, (.c 0x1008#64), .fuel, 2, 2⟩
 theorem rightPair : (symRun {} (TopSeek.part 48 2) 0x1000 2) = some rightPair.res := by rfl
 
 theorem scanPC_eq (l : Layer) : LogHeads.scanPC l = loc (seekPC l) 38 := by cases l <;> decide

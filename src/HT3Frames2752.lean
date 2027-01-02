@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import HT3FrameInstall2752
 
 /-! Initialize all 823 frame records in heap order, then install the
@@ -10,18 +9,18 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1200000
 
-abbrev beginHeap.res : Result :=
-  ⟨⟨{ RegFile.init with r4 := (eC 0x92040), r6 := (eC 0x92040), r8 := (eC 1), r9 := (eC 0xc0000), r13 := (eC 1), r14 := (eC 8) }, [], []⟩, (eC 0x101c), .fuel, 7, 7⟩
+abbrev beginHeap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.c 0x92040#64), r6 := (.c 0x92040#64), r8 := (.c 1#64), r9 := (.c 0xc0000#64), r13 := (.c 1#64), r14 := (.c 8#64) }, [], []⟩, (.c 0x101c#64), .fuel, 7, 7⟩
 theorem beginHeap : (symRun {} (part 0 7) (pc 0) 7) = some beginHeap.res := by rfl
-abbrev checkDepth.res : Result :=
-  let e0 := (bL (eR .x13) (eC 1))
-  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ne (eR .x8) e0 (eC 0x102c) (eC 0x1024)), .branch, 2, 2⟩
+abbrev checkDepth.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .sll (.reg .x13) (.c 1#64))
+  ⟨⟨{ RegFile.init with r15 := e0 }, [], []⟩, (.ite .ne (.reg .x8) e0 (.c 0x102c#64) (.c 0x1024#64)), .branch, 2, 2⟩
 theorem checkDepth : (symRun {} (part 7 2) (pc 7) 2) = some checkDepth.res := by rfl
-abbrev newDepth.res : Result :=
-  ⟨⟨{ RegFile.init with r13 := (eR .x15), r14 := (bA (eR .x14) (eC 0xffffffffffffffff)) }, [], []⟩, (eC 0x102c), .fuel, 2, 2⟩
+abbrev newDepth.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x15), r14 := (.bin .add (.reg .x14) (.c 0xffffffffffffffff#64)) }, [], []⟩, (.c 0x102c#64), .fuel, 2, 2⟩
 theorem newDepth : (symRun {} (part 9 2) (pc 9) 2) = some newDepth.res := by rfl
-abbrev seek.res : Result :=
-  ⟨⟨{ RegFile.init with r4 := (eR .x6), r7 := (eC 0), r26 := (eC 0), r27 := (eC 131), r28 := (eC 0x9edc0) }, [], []⟩, (eC 0x1200), .fuel, 6, 6⟩
+abbrev seek.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r4 := (.reg .x6), r7 := (.c 0#64), r26 := (.c 0#64), r27 := (.c 131#64), r28 := (.c 0x9edc0#64) }, [], []⟩, (.c 0x1200#64), .fuel, 6, 6⟩
 theorem seek : (symRun {} (part 122 6) (pc 122) 6) = some seek.res := by rfl
 
 def origin (j : Nat) := w (2 ^ Nat.log2 j)

@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import LeafLimb2752
 
 /-! Convert the HT3 group answer buffer to coefficient triples. -/
@@ -33,12 +32,12 @@ def OutsideCoeffs (a : Word) := OutsideAnswers a ∧ (a.toNat < 0x5000 ∨ 0x525
 
 private def clearCode := (coefCode false).take 4
 private def storeCode := ((coefCode false).drop 9).take 6
-abbrev clearPart.res : Result :=
-  ⟨⟨{ RegFile.init with r13 := (eC 0), r14 := (eC 0), r15 := (eC 0), r28 := (eR .x12) }, [], []⟩, (eC 0x1010), .fuel, 4, 4⟩
+abbrev clearPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.c 0#64), r14 := (.c 0#64), r15 := (.c 0#64), r28 := (.reg .x12) }, [], []⟩, (.c 0x1010#64), .fuel, 4, 4⟩
 theorem clearPart : (symRun {} clearCode 0x1000 4) = some clearPart.res := by rfl
-abbrev storePart.res : Result :=
-  let e0 := (bA (eR .x30) (eC 0xffffffffffffffff))
-  ⟨⟨{ RegFile.init with r8 := (bA (eR .x8) (eC 24)), r30 := e0 }, [((mA .x8 16), (eR .x15)), ((mA .x8 8), (eR .x14)), ((mA .x8 0), (eR .x13))], [.valid (mA .x8 16) 8, .valid (mA .x8 8) 8, .valid (mA .x8 0) 8]⟩, (.ite .ne e0 (eC 0) (eC 0xfdc) (eC 0x1018)), .branch, 6, 6⟩
+abbrev storePart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x30) (.c 0xffffffffffffffff#64))
+  ⟨⟨{ RegFile.init with r8 := (.bin .add (.reg .x8) (.c 24#64)), r30 := e0 }, [(⟨(some (.reg .x8)), 16#64⟩, (.reg .x15)), (⟨(some (.reg .x8)), 8#64⟩, (.reg .x14)), (⟨(some (.reg .x8)), 0#64⟩, (.reg .x13))], [.valid ⟨(some (.reg .x8)), 16#64⟩ 8, .valid ⟨(some (.reg .x8)), 8#64⟩ 8, .valid ⟨(some (.reg .x8)), 0#64⟩ 8]⟩, (.ite .ne e0 (.c 0#64) (.c 0xfdc#64) (.c 0x1018#64)), .branch, 6, 6⟩
 theorem storePart : (symRun {} storeCode 0x1000 6) = some storePart.res := by rfl
 
 variable {sign : Bool} {site : Site} {s : MachineState} {i n k : Nat}

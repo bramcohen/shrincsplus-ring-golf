@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignHT3Select
 import Alias29StartDiv
 
@@ -14,25 +13,25 @@ set_option autoImplicit false
 set_option maxRecDepth 14000
 set_option maxHeartbeats 1300000
 
-abbrev mode.res : Result :=
-  let e0 := (bA (eR .x12) (eC 0xffffffffffffffff))
-  let e1 := (bN e0 (eR .x12))
-  ⟨⟨{ RegFile.init with r23 := e1 }, [], []⟩, (.ite .eq e1 (eC 0) (eC 0x1c00) (eC 0x1bf4)), .branch, 3, 3⟩
+abbrev mode.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 0xffffffffffffffff#64))
+  let e1 : E := (.bin .and e0 (.reg .x12))
+  ⟨⟨{ RegFile.init with r23 := e1 }, [], []⟩, (.ite .eq e1 (.c 0#64) (.c 0x1c00#64) (.c 0x1bf4#64)), .branch, 3, 3⟩
 theorem mode : (symRun {} (part 40 3) 0x1be8 3) = some mode.res := by rfl
-abbrev strip.res : Result :=
-  ⟨⟨{ RegFile.init with r11 := (bR (bL (eR .x11) (eC 8)) (eC 8)), r24 := (bR (eR .x11) (eC 56)) }, [], []⟩, (eC 0x1c00), .fuel, 3, 3⟩
+abbrev strip.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r11 := (.bin .srl (.bin .sll (.reg .x11) (.c 8#64)) (.c 8#64)), r24 := (.bin .srl (.reg .x11) (.c 56#64)) }, [], []⟩, (.c 0x1c00#64), .fuel, 3, 3⟩
 theorem strip : (symRun {} (part 43 3) 0x1bf4 3) = some strip.res := by rfl
-abbrev callDiv.res : Result :=
-  ⟨⟨{ RegFile.init with r1 := (eC 0x1c04) }, [], []⟩, (eC 0x151c), .jump, 1, 1⟩
+abbrev callDiv.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r1 := (.c 0x1c04#64) }, [], []⟩, (.c 0x151c#64), .jump, 1, 1⟩
 theorem callDiv : (symRun {} (part 46 1) 0x1c00 1) = some callDiv.res := by rfl
 abbrev branch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
   ⟨⟨RegFile.init, [], []⟩, (.ite .eq (.reg .x23) (.c 0#64) (.c 0x1c28#64) (.c 0x1c08#64)), .branch, 1, 1⟩
 theorem branch : (symRun {} (part 47 1) 0x1c04 1) = some branch.res := by rfl
-abbrev scale.res : Result :=
-  let e0 := (bM (eR .x10) (eC 131))
-  let e1 := (bA e0 (eR .x24))
-  let e2 := (.bin .sltu e1 (eR .x24))
-  ⟨⟨{ RegFile.init with r6 := e2, r7 := (eC 131), r10 := e1, r11 := (bA (bA (bM (eR .x11) (eC 131)) (.bin .mulhu (eR .x10) (eC 131))) e2) }, [], []⟩, (eC 0x1c28), .fuel, 8, 17⟩
+abbrev scale.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .mul (.reg .x10) (.c 131#64))
+  let e1 : E := (.bin .add e0 (.reg .x24))
+  let e2 : E := (.bin .sltu e1 (.reg .x24))
+  ⟨⟨{ RegFile.init with r6 := e2, r7 := (.c 131#64), r10 := e1, r11 := (.bin .add (.bin .add (.bin .mul (.reg .x11) (.c 131#64)) (.bin .mulhu (.reg .x10) (.c 131#64))) e2) }, [], []⟩, (.c 0x1c28#64), .fuel, 8, 17⟩
 theorem scale : (symRun {} (part 48 8) 0x1c08 8) = some scale.res := by rfl
 
 theorem divide_at : CodeAt image 0x151c CODE_divmod_128_64 :=

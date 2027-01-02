@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import SignLowerPacket
 import SignRingRun2752
 
@@ -49,13 +48,13 @@ private theorem code_at (more : l ≠ .ht0) : CodeAt image (tipPC l + 124) secon
   · exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
   · exact (more rfl).elim
 
-abbrev extra.res : Result :=
-  let e0 := (bA (eR .x12) (eC 24))
-  let e1 := (.ld e0)
-  let e2 := (bL (eR .x9) (eC 24))
-  let e3 := (bR e2 (eC 24))
-  let e4 := (bA e3 (eC 0x800))
-  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), e1), ((mA .x10 32), (.ld (bA (eR .x12) (eC 16)))), ((mA .x10 24), (.ld (bA (eR .x12) (eC 8)))), ((mA .x10 16), (.ld (eR .x12))), ((mA .x10 0), e4)], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .ne (mA .x12 24) (mA .x10 0), .ne (mA .x12 24) (mA .x10 16), .ne (mA .x12 24) (mA .x10 24), .ne (mA .x12 24) (mA .x10 32), .valid (mA .x12 24) 8, .valid (mA .x10 32) 8, .ne (mA .x12 16) (mA .x10 0), .ne (mA .x12 16) (mA .x10 16), .ne (mA .x12 16) (mA .x10 24), .valid (mA .x12 16) 8, .valid (mA .x10 24) 8, .ne (mA .x12 8) (mA .x10 0), .ne (mA .x12 8) (mA .x10 16), .valid (mA .x12 8) 8, .valid (mA .x10 16) 8, .ne (mA .x12 0) (mA .x10 0), .valid (mA .x12 0) 8, .valid (mA .x10 0) 8]⟩, (eC 0x45e4), .ecall, 15, 15⟩
+abbrev extra.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 24#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .sll (.reg .x9) (.c 24#64))
+  let e3 : E := (.bin .srl e2 (.c 24#64))
+  let e4 : E := (.bin .add e3 (.c 0x800#64))
+  ⟨⟨{ RegFile.init with r8 := e1, r9 := e4 }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, e1), (⟨(some (.reg .x10)), 32#64⟩, (.ld (.bin .add (.reg .x12) (.c 16#64)))), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.bin .add (.reg .x12) (.c 8#64)))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.reg .x12))), (⟨(some (.reg .x10)), 0#64⟩, e4)], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .ne ⟨(some (.reg .x12)), 24#64⟩ ⟨(some (.reg .x10)), 32#64⟩, .valid ⟨(some (.reg .x12)), 24#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .ne ⟨(some (.reg .x12)), 16#64⟩ ⟨(some (.reg .x10)), 24#64⟩, .valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .ne ⟨(some (.reg .x12)), 8#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x10)), 16#64⟩ 8, .ne ⟨(some (.reg .x12)), 0#64⟩ ⟨(some (.reg .x10)), 0#64⟩, .valid ⟨(some (.reg .x12)), 0#64⟩ 8, .valid ⟨(some (.reg .x10)), 0#64⟩ 8]⟩, (.c 0x45e4#64), .ecall, 15, 15⟩
 theorem extra : (symRun {noAlias := true} secondCode (tipPC .ht1 + 124) 16) = some extra.res := by rfl
 
 def pack (l : Layer) := { extra.res with pc := .c (tipPC l + 184) }

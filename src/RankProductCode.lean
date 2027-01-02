@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import RankProductMath
 
 /-! §3.4. Public RV64 reference scan of a pair of 436-word tables.
@@ -79,23 +78,23 @@ def finish : List (BitVec 32) := [0x408686b3, 0x40970733, 0x0036d693, 0x00375713
 
 def code := setup ++ test ++ [0x0115ee63] ++ skip ++ gate ++ [0xfc971ae3] ++ finish
 
-abbrev setupRun.res : Result :=
-  ⟨⟨{ RegFile.init with r13 := (eR .x8), r14 := (bA (eR .x9) (eR .x6)) }, [], []⟩, (eC 0x1034), .jump, 3, 3⟩
+abbrev setupRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.reg .x8), r14 := (.bin .add (.reg .x9) (.reg .x6)) }, [], []⟩, (.c 0x1034#64), .jump, 3, 3⟩
 theorem setupRun : (symRun {} setup 0x1000#64 4) = some setupRun.res := by rfl
-abbrev testRun.res : Result :=
-  let e0 := (.ld (eR .x13))
-  let e1 := (bM e0 (eR .x12))
-  let e2 := (.bin .sltu (eR .x10) e1)
-  ⟨⟨{ RegFile.init with r15 := e0, r16 := e1, r17 := (bA (.bin .mulhu e0 (eR .x12)) e2), r18 := e2 }, [], [.valid (mA .x13 0) 8]⟩, (eC 0x1014), .endOfCode, 5, 11⟩
+abbrev testRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.ld (.reg .x13))
+  let e1 : E := (.bin .mul e0 (.reg .x12))
+  let e2 : E := (.bin .sltu (.reg .x10) e1)
+  ⟨⟨{ RegFile.init with r15 := e0, r16 := e1, r17 := (.bin .add (.bin .mulhu e0 (.reg .x12)) e2), r18 := e2 }, [], [.valid ⟨(some (.reg .x13)), 0#64⟩ 8]⟩, (.c 0x1014#64), .endOfCode, 5, 11⟩
 theorem testRun : (symRun {} test 0x1000#64 6) = some testRun.res := by rfl
-abbrev skipRun.res : Result :=
-  ⟨⟨{ RegFile.init with r10 := (bS (eR .x10) (eR .x16)), r11 := (bS (eR .x11) (eR .x17)), r13 := (bA (eR .x13) (eC 8)), r14 := (bA (eR .x14) (eC 0xfffffffffffffff8)) }, [], []⟩, (eC 0x1010), .endOfCode, 4, 4⟩
+abbrev skipRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r10 := (.bin .sub (.reg .x10) (.reg .x16)), r11 := (.bin .sub (.reg .x11) (.reg .x17)), r13 := (.bin .add (.reg .x13) (.c 8#64)), r14 := (.bin .add (.reg .x14) (.c 0xfffffffffffffff8#64)) }, [], []⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
 theorem skipRun : (symRun {} skip 0x1000#64 5) = some skipRun.res := by rfl
-abbrev gateRun.res : Result :=
-  ⟨⟨{ RegFile.init with r12 := (.ld (eR .x14)) }, [], [.valid (mA .x14 0) 8]⟩, (eC 0x1004), .endOfCode, 1, 1⟩
+abbrev gateRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r12 := (.ld (.reg .x14)) }, [], [.valid ⟨(some (.reg .x14)), 0#64⟩ 8]⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
 theorem gateRun : (symRun {} gate 0x1000#64 2) = some gateRun.res := by rfl
-abbrev finishRun.res : Result :=
-  ⟨⟨{ RegFile.init with r13 := (bR (bS (eR .x13) (eR .x8)) (eC 3)), r14 := (bR (bS (eR .x14) (eR .x9)) (eC 3)) }, [], []⟩, (eC 0x1010), .endOfCode, 4, 4⟩
+abbrev finishRun.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.bin .srl (.bin .sub (.reg .x13) (.reg .x8)) (.c 3#64)), r14 := (.bin .srl (.bin .sub (.reg .x14) (.reg .x9)) (.c 3#64)) }, [], []⟩, (.c 0x1010#64), .endOfCode, 4, 4⟩
 theorem finishRun : (symRun {} finish 0x1000#64 5) = some finishRun.res := by rfl
 
 def clobber : List Reg := [.x10,.x11,.x12,.x13,.x14,.x15,.x16,.x17,.x18]

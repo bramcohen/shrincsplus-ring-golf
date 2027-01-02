@@ -1,4 +1,3 @@
-import SymIrAbbrev2752
 import VerifierOwnerPacket
 
 /-! The owner's one-block call has the 120-bit Merkle reduction
@@ -23,12 +22,12 @@ structure Reduced (s t : MachineState) (ans : BitVec 256) : Prop where
   regs : RegsPreserved changed s t
   mem : ∀ p, Away p → t.getMem p = s.getMem p
 
-abbrev reduce.res : Result :=
-  let e0 := (bA (eR .x12) (eC 16))
-  let e1 := (.ld e0)
-  let e2 := (.bin .remu e1 (eC 131))
-  let e3 := (bL e2 (eC 56))
-  ⟨⟨{ RegFile.init with r6 := e3, r7 := (eC 131), r10 := (.ld (eR .x12)), r11 := (bO (bR (bL (.ld (bA (eR .x12) (eC 8))) (eC 8)) (eC 8)) e3), r12 := (eC 0) }, [], [.valid (mA .x12 16) 8, .valid (mA .x12 8) 8, .valid (mA .x12 0) 8]⟩, (eC 0x1cfc), .fuel, 10, 13⟩
+abbrev reduce.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  let e0 : E := (.bin .add (.reg .x12) (.c 16#64))
+  let e1 : E := (.ld e0)
+  let e2 : E := (.bin .remu e1 (.c 131#64))
+  let e3 : E := (.bin .sll e2 (.c 56#64))
+  ⟨⟨{ RegFile.init with r6 := e3, r7 := (.c 131#64), r10 := (.ld (.reg .x12)), r11 := (.bin .or (.bin .srl (.bin .sll (.ld (.bin .add (.reg .x12) (.c 8#64))) (.c 8#64)) (.c 8#64)) e3), r12 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x12)), 16#64⟩ 8, .valid ⟨(some (.reg .x12)), 8#64⟩ 8, .valid ⟨(some (.reg .x12)), 0#64⟩ 8]⟩, (.c 0x1cfc#64), .fuel, 10, 13⟩
 theorem reduce : (symRun {} (part 221 10) (pc 221) 10) = some reduce.res := by rfl
 
 variable {s t u : MachineState} {ans : BitVec 256}
