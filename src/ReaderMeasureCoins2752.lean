@@ -106,13 +106,13 @@ structure RowInputs where
   tree : Raw SignerLog.sub.sizes Bool
   rule : ReturnChoice.Source.ReceiptRule
 
-def row (rows : Coins → RowInputs) (u : Snapshot (domain a Q) (coin a Q input)) :
+def row (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs) (u : Snapshot (domain a Q) (coin a Q input)) :
     SignedRow Supplier.Var :=
-  let args := rows ((coinSample a).out u.privateCoin.1.1)
+  let args := rows u ((coinSample a).out u.privateCoin.1.1)
   let payload := SeedSaltBook.decode a Q input u.raw u.posteriorOrdinary u.privateCoin.2
   Snapshot.posteriorRowWith a Q input u payload args.owner args.menu args.game args.shell args.tree args.rule
 
-def factory (rows : Coins → RowInputs)
+def factory (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs)
     (extra : Ticket a → (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
     (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
@@ -125,7 +125,7 @@ def factory (rows : Coins → RowInputs)
     (row a Q input rows u) (u.reference (bank a Q))
     ((u.moved (bank a Q)).symm.trans (target u)) (bid u) (complete u)
 
-theorem factory_ordinary_congr (rows : Coins → RowInputs)
+theorem factory_ordinary_congr (rows : Snapshot (domain a Q) (coin a Q input) → Coins → RowInputs)
     (extra : Ticket a → (SeedWords × SaltWords) → ↥(domain a Q) → Prop)
     (target : Snapshot (domain a Q) (coin a Q input) → Equiv.Perm (↥(domain a Q)))
     (bid : Snapshot (domain a Q) (coin a Q input) → List (Entry SignerLog.sub.sizes) → Query → Bid)
