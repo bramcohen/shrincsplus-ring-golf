@@ -59,16 +59,16 @@ theorem joinRun (r : Live o i k hdr s) (hp : s.pc = pc 61)
 theorem call (q : Hash) (tag : Chain.Header p hdr)
     (r : Live o i k hdr s) (hp : s.pc = pc 61)
     (hd : degree s 0 ≤ 7) (cx : Cell o i x) (cy : Cell o i y) (pts : Points o i k s x y) :
-    ∃ u t, good q ownerStop (.leaf p) s t 254 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧
+    ∃ u t, GoodBlocks q ownerStop (.leaf p) s t 254 8 ∧ t.pc = 0x6f50 ∧ Hold o i s t ∧
       Points o i k t x y ∧ u.mem = s.mem ∧ u.getReg .x6 = x ∧ u.getReg .x7 = y ∧
       Alias29.U2752.Signer.MenuChain.Done u t hdr (half o i k) (Alias29.U2752.Signer.MenuChain.spec q u hdr (parent o i) (degree s 0) 0) := by
   obtain ⟨u,run,hold,ready,l,r',mem,ret⟩ := joinRun r hp hd cx cy pts
-  have pre := QuarterPath.quiet p q run (by rw [hp]; decide +kernel) (by rw [ready.pc]; decide)
-  obtain ⟨t,post,out⟩ := Chain.run q ready tag (by rw [Chain.Link,ret]; decide)
+  have pre := QuarterPath.quietBlocks p q run (by rw [hp]; decide +kernel) (by rw [ready.pc]; decide)
+  obtain ⟨t,post,out⟩ := Chain.runBlocks q ready tag (by rw [Chain.Link,ret]; decide)
   have c := half_cell r.ho r.hi r.hk
   have link : t.getMem (links o i k) = s.getMem (links o i k) :=
     out.links.trans (congrFun mem _)
-  exact ⟨u,t,goodTrans _ _ _ _ _ _ _ _ pre post,out.pc.trans ret,
+  exact ⟨u,t,pre.trans post,out.pc.trans ret,
     hold.trans (after_call c ready.ports out),by rw [Points,link]; exact pts,mem,l,r',out⟩
 end Join
 
@@ -80,7 +80,7 @@ theorem complete (q : Hash) (tag : Chain.Header p hdr)
     (pcA : s.pc = pc 61) (pcB : t.pc = pc 61) (hd : degree s 0 ≤ 7)
     (hl : quarterSlot o i 0 l ∈ L) (hr : quarterSlot o i 1 r ∈ L)
     (ptsA : Linked o i k l r s) (ptsB : Linked o i k l r t) :
-    ∃ u v, good q ownerStop (.leaf p) s u 254 ∧ good q ownerStop (.leaf p) t v 254 ∧
+    ∃ u v, GoodBlocks q ownerStop (.leaf p) s u 254 8 ∧ GoodBlocks q ownerStop (.leaf p) t v 254 8 ∧
       Paired (insert (halfSlot o i k) L) u v ∧ u.pc = 0x6f50 ∧ v.pc = 0x6f50 ∧
       Hold o.val i.val s u ∧ Hold o.val i.val t v ∧ Linked o i k l r u ∧ Linked o i k l r v ∧
       u.getMem (half o.val i.val k.val+56) = 131 ∧ v.getMem (half o.val i.val k.val+56) = 131 := by

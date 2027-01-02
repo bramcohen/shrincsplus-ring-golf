@@ -28,7 +28,7 @@ structure Begin (o i k : ℕ) (s t : MachineState) : Prop where
 
 theorem beginRun {a b c : ℕ} (q : Hash) (p : Place) (hp : s.pc = pc 0)
     (r : Input a b c s) (key : s.getReg .x8 = w c) :
-    ∃ t, good q ownerStop (.leaf p) s t 9 ∧ Begin a b c s t := by
+    ∃ t, GoodBlocks q ownerStop (.leaf p) s t 9 0 ∧ Begin a b c s t := by
   have a := symRun_sound Signer.MenuMiss.init (here 0 9 (by decide)) s hp (by
     simp only [Result.obligs,Signer.MenuMiss.init.res,Oblig.all,Oblig.holds,Addr.eval,E.eval,r.state,r.src]
     decide)
@@ -38,7 +38,7 @@ theorem beginRun {a b c : ℕ} (q : Hash) (p : Place) (hp : s.pc = pc 0)
     simp only [t,Result.toState_getMem,Signer.MenuMiss.init.res,memEval,Addr.eval,E.eval,BinOp.eval,r.state,r.src,header]
     rfl
   have endPC : t.pc = pc 9 := rfl
-  have pre := QuarterPath.quiet p q a (by rw [hp]; decide +kernel) (by change ¬ Direct.inside Issue.OwnerExit.windows t.pc; rw [endPC]; decide)
+  have pre := QuarterPath.quietBlocks p q a (by rw [hp]; decide +kernel) (by change ¬ Direct.inside Issue.OwnerExit.windows t.pc; rw [endPC]; decide)
   refine ⟨t,pre,rfl,⟨⟨r.ho,r.hi,r.hk,r.state,r.radix,r.mode,r.owner,r.src,r.len,r.dst,
     r.base,r.side,r.ptr⟩,?_,?_,?_⟩,SymState.regsPreserved rfl _ _,?_,?_⟩
   · change (s.getReg .x8 <<< (1:Nat)) + w 0xffb400 = _
@@ -67,13 +67,15 @@ private theorem finishedHalf {a b c : ℕ} (first : Begin a b c s t)
   intro z hz
   exact (holds.reg z (fun h => hz (List.mem_cons_of_mem _ h))).trans (first.regs z hz)
 
-theorem fillBoth (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
+theorem fillBothBlocks (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     (cold : halfSlot o i k ∉ L) (a : Input o.val i.val k.val s) (b : Input o.val i.val k.val t)
     (pcA : s.pc = 0x6e30) (pcB : t.pc = 0x6e30)
     (keyA : s.getReg .x8 = w k.val) (keyB : t.getReg .x8 = w k.val)
     (localA : OfferAt p s) (localB : OfferAt p t)
     (hn : ∀ j < 2, nonce s k.val j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
-    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+    ∃ u v len M blocks,
+      GoodBlocks q ownerStop (.leaf p) s u len blocks ∧ GoodBlocks q ownerStop (.leaf p) t v len blocks ∧
+      Cache.blockCredit M + blocks = Cache.blockCredit L ∧
       Paired M u v ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
       Filled o.val i.val k.val s u ∧ Filled o.val i.val k.val t v := by
   obtain ⟨x,pre,A⟩ := beginRun q p pcA a keyA
@@ -86,7 +88,7 @@ theorem fillBoth (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
   rw [equal] at rb
   let m : Fin 5 := ⟨nonce s k.val 0,hn 0 (by decide)⟩
   let n : Fin 5 := ⟨nonce s k.val 1,hn 1 (by decide)⟩
-  obtain ⟨c,d,len,N,one,two,mid,sub,hl,hr,free,cost,pcC,pcD,hc,he,lc,ld⟩ :=
+  obtain ⟨c,d,len,N,children,one,two,childDebit,mid,sub,hl,hr,free,cost,pcC,pcD,hc,he,lc,ld⟩ :=
     linkBoth (l := m) (r := n) q tag same stage cold A.live rb A.pcAt B.pcAt
       (A.frame.nonce_eq a.ho a.hk (by decide)) (A.frame.nonce_eq a.ho a.hk (by decide))
       (by rw [A.frame.degree_eq]; exact hd 1 (by decide))
@@ -95,14 +97,28 @@ theorem fillBoth (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
     complete q tag next mid free (A.live.keep hc) (rb.keep he) pcC pcD
       (by rw [hc.mem.degree_eq,A.frame.degree_eq]; exact hd 0 (by decide)) hl hr lc ld
   have price := Cache.consume free
-  refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre one) post,
-    goodTrans _ _ _ _ _ _ _ _ (goodTrans _ _ _ _ _ _ _ _ pre' two) post',
+  have halfDebit := Cache.blockCredit_consume free
+  refine ⟨u,v,9+len+254,insert (halfSlot o i k) N,children+8,
+    by simpa only [Nat.zero_add] using (pre.trans one).trans post,
+    by simpa only [Nat.zero_add] using (pre'.trans two).trans post',by omega,
     cert,fun _ hx => Finset.mem_insert.mpr (.inr (sub hx)),Finset.mem_insert_self _ _,by omega,
     finishedHalf A (hc.trans hu) pu lu fu,finishedHalf B (he.trans hv) pv ?_ fv⟩
   rw [left,right,commonNonce data.high k.isLt (show 0 < 2 by decide),
     commonNonce data.high k.isLt (show 1 < 2 by decide)]
   exact lv
+
+theorem fillBoth (q : Hash) (data : MenuData h s t) (cache : Paired L s t)
+    (cold : halfSlot o i k ∉ L) (a : Input o.val i.val k.val s) (b : Input o.val i.val k.val t)
+    (pcA : s.pc = 0x6e30) (pcB : t.pc = 0x6e30)
+    (keyA : s.getReg .x8 = w k.val) (keyB : t.getReg .x8 = w k.val)
+    (localA : OfferAt p s) (localB : OfferAt p t)
+    (hn : ∀ j < 2, nonce s k.val j < 5) (hd : ∀ j < 2, degree s j ≤ 7) :
+    ∃ u v len M, good q ownerStop (.leaf p) s u len ∧ good q ownerStop (.leaf p) t v len ∧
+      Paired M u v ∧ L ⊆ M ∧ halfSlot o i k ∈ M ∧ len + credit M ≤ 72 + credit L ∧
+      Filled o.val i.val k.val s u ∧ Filled o.val i.val k.val t v := by
+  obtain ⟨u,v,len,M,_,path,other,_,rest⟩ :=
+    fillBothBlocks q data cache cold a b pcA pcB keyA keyB localA localB hn hd
+  exact ⟨u,v,len,M,path.good,other.good,rest⟩
 
 #print axioms beginRun
 #print axioms Begin.cache
