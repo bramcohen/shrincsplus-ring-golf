@@ -40956,6 +40956,7 @@ globs = [
   "Uniform2752InteriorJointStride",
   "Uniform2752InteriorJointSupportedRuns",
   "Uniform2752InteriorJointSwap",
+  "Uniform2752InteriorJointTailCountsFit",
   "Uniform2752InteriorJointTailEmit",
   "Uniform2752InteriorJointTailExact",
   "Uniform2752InteriorJointTailFits",
