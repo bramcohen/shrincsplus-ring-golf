@@ -8,9 +8,9 @@ def cached2Grid : Proposal.Grid := eval% Proposal.stageGrid 32 12 1 131151976539
 def cached2 : Bank := Proposal.retrieve cached2Grid
 def r2 := patch s.q (s.rank 2 w2) cached2
 def w3 := clip s.late r2
-def kept2 : List Nat := eval% b90List "+B8pZvLRku=vGXc>1JXbp=>?Bl~yz]cGW;H*H[h@}>+0E-.L3RBp~%IbbyV7t@e]EA|_|>VmNX-ORg~$.iJaSvD,)t$6=Db->&B<'Ql~9I[8>&YG9Mp#3>L]myC{&P~%x8$*U-$4ck,2VRAum]Qd~9W`T+540gz;SjbXBgD^~$?JANDSl6+2{oQYPu&~'hq@PzhR8Ag+MUOa~.R)|Ws^I'zeV/O~~~"
-def low2 : List Nat := eval% b90List "FKx'd.1zfGtfq~KoJi?XYZ>=gy0~R:JM+$o7KliOw~a*/P2Lnnw%'_|~$J'JK_v6majZwZ~$a7rY;j%QEZ/M$~h?F+RehSyRL5%~Z-,D|E6ukb2Rt~1C,nE&HAb]-v}~$2_pJi-6>6h+]~~~"
-def wild3 : List Nat := eval% b90List "&]5Aw{sxh|U&a8,D@6~$R]g.L6aBFCbj*:V4w~/:U)bdB@04$*L<a2g~$.qgVs#eO|pza'Dl-~2NOY_Z6JP#1:So+0~%%h1Lsg%S_t^@--k~4*D=6be=^g)E9iH~$,rXKMVKtN}z+8r~'Ehv'TsuwERtf/~-ZRbxWg3,W0]V~+n75Zt:PPv[q~47)j^cza,1~2&.=Q;{8"
+def kept2 : List Nat := eval% b90List "/&=xzidA1RONfF5_yL9E_9?Nql~$;Ga|g{'h4MFTOHe8mo}Wws7:b~&3jN`^Od.<cJvo:iA5j5YMGC7~$M/aJYqmKS$6}Kx@.vh7sgR{~@D+KBk#ik<3outG.^/M5rc~&`ee_o|<>H)U=X<3Gb?G}~?Zr|S[=c[:Hw=?L=.|I~$X[<>|xfT>>|'3M0)3~(]N@s_W2SklhRXjG~1@sL:CX'aRE5c6~~~"
+def low2 : List Nat := eval% b90List "LT9?&U><;$QcL~Rc,odfS6>h4)+~Z&c#^;Wy6H`/A~jp'.wO1Mp{+AC~$_VChH{o=;1#m^~$xwsTd]dz1B'][~s.MUq:K@WQrX>~d$jAc?Vm</@]k~4I*xu+xxM]3e}~$BO'EcW>U9RQ:~~~"
+def wild3 : List Nat := eval% b90List "'G:W6MYei{=$Y4Q?G9~$pX'P,]+gh6GwQ{9U&~2_vG&(]gMaP?eONdt~$CL)dMVFl]h5)/7Q<~6?Kv{qh>QI^*};e8~%GcSTc;0]{2Ot6[5~7{d4i^:?1o6tq*2~$>O?hWK+P]&F)8*~()HA7{b?c_i4a/~00Oq$7UMrB|vM~,|.)VHSkT{&U~7'$++VOy7T~4:yIXw;["
 def bill2 := pin s 2 w2 r2 d2 kept2 low2
 def d3 := cache bill2 s.q wild3
 theorem fineAt2 : (List.range (s.q+1)).map (gross (eligible w2) s.q) = kept2 := by decide +kernel
