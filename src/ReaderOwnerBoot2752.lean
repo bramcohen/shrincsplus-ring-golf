@@ -3,6 +3,8 @@ import SignHalfTable2752
 import SignLogOwnerPrimed2752
 import SignLogRingLegal2752
 import SignLogA5Choices2752
+import SignUpperStartup
+import SignLogCapTables2752
 
 /-! R3oOwner2752 §2. One table and legal inputs at arbitrary addresses. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
@@ -24,6 +26,7 @@ structure FixedBoot (input : ShrincsGolf.Input legacy2752.sizes .sign)
   table : Signer.HalfDecode.Table v
   frame : ∀ q : Word, 0x40000 ≤ q.toNat →
     v.getMem q = (initialState legacy2752 .sign input).getMem q
+  counts : LogCap.HasCounts v
 
 theorem initialZero (input : ShrincsGolf.Input legacy2752.sizes .sign)
     (q : Word) (lo : 80 ≤ q.toNat) (hi : q.toNat < 0xff6000) :
@@ -36,9 +39,12 @@ theorem initialZero (input : ShrincsGolf.Input legacy2752.sizes .sign)
 theorem fixedBoot (input : ShrincsGolf.Input legacy2752.sizes .sign) :
     ∃ v, FixedBoot input v := by
   let s := (initialState legacy2752 .sign input).setPC 4332
-  obtain ⟨v,_,_,_,_,_,done⟩ := Signer.Counts.run (s := s) rfl
+  obtain ⟨u,_,_,_,_,_,done⟩ := Signer.Counts.run (s := s) rfl
     (fun q lo hi => initialZero input q (by omega) (by omega))
-  exact ⟨v,Signer.HalfDecode.from_counts done.ht0,fun q lo => done.frame q (.inr lo)⟩
+  obtain ⟨v,_,row⟩ := Signer.Narrow.run done.pc
+  exact ⟨v, Signer.HalfDecode.from_counts (row.tables done.ht3 done.ht0).2,
+    fun q lo => (row.frame q (by omega)).trans (done.frame q (.inr lo)),
+    allCounts.from_rows done row (fun _ _ => rfl)⟩
 
 theorem dummyPick (p : Place) :
     ∃ a, Uniform2752.Digest.pick (fun _ => 0) a = some p := by

@@ -59,7 +59,7 @@ structure Signing where
 namespace Signing
 variable (r : Signing) {V : Type} (d : Menu V) (h : Hash)
 
-def digest : DigTab := fun key =>
+def digest (d : Menu V) (h : Hash) : DigTab := fun key =>
   let y := h (msg key.1 key.2)
   (pick (mark r.pair) y).bind fun p => if held r.accepted p then some y.toFin else none
 
@@ -67,7 +67,7 @@ theorem digest_eq_of_accepted_eq_active (same : r.accepted = d.active) :
     r.digest d h = fun key =>
       let y := h (msg key.1 key.2)
       (pick (mark r.pair) y).bind fun p => if held d.active p then some y.toFin else none := by
-  rw [same]; rfl
+  unfold digest; rw [same]
 
 def issue (m : Message) : Option (Signature size) :=
   (opening (config r.game) (starts r.salt) (r.digest d h) m).bind

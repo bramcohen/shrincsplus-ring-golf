@@ -127,9 +127,9 @@ theorem idle_of_perm {K V : Type} [Nonempty R']
     (hdead : ∀ e, fresh' e = false → tagRow_fresh e = none)
     (i : PairGrid (P.space (Q - 6)))
     (hnu : ¬ (P.expanded (Q - 6) back).usable i.1) :
-    gridTag T a D Q R' P (tagRow_of_perm F T a D R' fresh' same' tagRow_fresh) i = none := by
+    gridTag (F := F) T a D Q R' P (tagRow_of_perm F T a D R' fresh' same' tagRow_fresh) i = none := by
   apply hdead
-  have hspec := (matchedPerm2752_spec F T a D R' fresh' same' (gridRow T a D Q R' P i.1)).2
+  have hspec := (matchedPerm2752_spec F T a D R' fresh' same' (gridRow (F := F) T a D Q R' P i.1)).2
   rw [hspec, oldEligible, decide_eq_false_iff_not]
   exact hnu
 
