@@ -14,9 +14,8 @@ variable {n B s : ℕ} {a w : Contacts.Path} {k : Fin 3} {r x : Ticket}
 
 namespace Coins
 namespace Visits
-open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket
+open _root_.Uniform2754.Transition (centeredMenu arrivalMenu byRuns byVisits many bucket uncovered started charge bucketHit StatePrice)
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths _root_.Alias29.Alphabet
@@ -74,7 +73,6 @@ end
 section
 section
 section
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def flags : Set4 ≃ Masks.Mask where
@@ -144,7 +142,6 @@ theorem deltaTwice (g : ℕ → ℚ) (a b : ℕ) :
 
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 open Paths
@@ -190,7 +187,6 @@ theorem deltaKernel (j : Fin 11) (X : Fare) (k h a : ℕ) :
 
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def unitFee (a b : ℕ) : ℚ := if a+b≤4 then merged a b else 0
@@ -233,7 +229,6 @@ theorem twoKernels (k h : ℕ) :
 
 end
 
-   uncovered started charge bucketHit StatePrice)
 variable {A K U : Finset (Fin n)} {r : Fin n → Run} {i : Fin n} {f : StatePrice}
 
 def quote (c : ℕ) (X : Fare) (k h : ℕ) :=
