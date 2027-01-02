@@ -31,8 +31,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
   (isQuarter packed position_inj ring_inj)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (U locator)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-  (Tables)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open scoped Classical
 noncomputable section
 
