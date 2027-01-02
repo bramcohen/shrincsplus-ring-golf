@@ -262,8 +262,14 @@ def _split_plain_open(line: str) -> list[str]:
 _DECL_NAME_RE = re.compile(
     r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*'
     r'(?:def|theorem|lemma|abbrev|structure|class|inductive|coinductive|opaque|instance)\s+'
-    r'([A-Za-z_][A-Za-z0-9_\'.]*)'
+    r'((?:«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*)(?:\.(?:«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*))*)'
 )
+_NAME_SEG_RE = re.compile(r'«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*')
+
+
+def _extract_name_segs(raw: str) -> list[str]:
+    return [seg[1:-1] if seg.startswith('«') and seg.endswith('»') else seg
+            for seg in _NAME_SEG_RE.findall(raw)]
 
 
 def _open_nonroot_roots(line: str) -> set[str]:
@@ -279,26 +285,27 @@ def _open_nonroot_roots(line: str) -> set[str]:
     roots: set[str] = set()
     for tok in rest.split():
         if not tok.startswith('_root_.'):
-            roots.add(tok.split('.', 1)[0])
+            segs = _extract_name_segs(tok)
+            if segs:
+                roots.add(segs[0])
     return roots
 
 
 def _created_ns_roots(nodes) -> set[str]:
     """Over-approximate every namespace segment that declarations inside `nodes`
-    could create (any `namespace`, `structure`, `inductive`, `class`, `def`, etc.)."""
+    could create (any `namespace`, `structure`, `inductive`, `class`, `def`, etc.,
+    including «...» quoted identifiers)."""
     out: set[str] = set()
     for n in nodes:
         if n[0] == 'ns':
-            out.add(n[1])
+            out.update(_extract_name_segs(n[1]))
             out.update(_created_ns_roots(n[2]))
         elif n[0] == 'line':
             s = n[1].lstrip()
             if m := _DECL_NAME_RE.match(s):
-                for seg in m.group(1).split('.'):
-                    out.add(seg)
+                out.update(_extract_name_segs(m.group(1)))
             elif s.startswith('namespace '):
-                for seg in s[10:].strip().split('.'):
-                    out.add(seg)
+                out.update(_extract_name_segs(s[10:].strip()))
         elif n[0] != 'mutual':
             out.update(_created_ns_roots(n[2]))
     return out
@@ -784,6 +791,22 @@ def self_check() -> None:
     )
     out7, _ = coalesce(s7)
     assert out7.count("open Nat") == 2, out7
+
+    # 8. v14 regression: `inductive «Nat»` also blocks hoisting `open Nat`
+    s8 = (
+        "namespace ScopeProbe.QIdentHere\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "inductive «Nat» | z\n"
+        "end ScopeProbe.QIdentHere\n"
+        "namespace ScopeProbe.QIdentHere\n"
+        "open Nat\n"
+        "open scoped Classical\n"
+        "def g := z\n"
+        "end ScopeProbe.QIdentHere\n"
+    )
+    out8, _ = coalesce(s8)
+    assert out8.count("open Nat") == 2, out8
 
 
 if __name__ == '__main__':

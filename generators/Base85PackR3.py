@@ -68,6 +68,49 @@ def _in_pure_nat_decl(src: str, pos: int) -> bool:
     return False
 
 
+def _unsafe_numeral_pos(src: str, pos: int) -> bool:
+    """Return True if `pos` is in a syntactic position where replacing a numeral
+    literal with `(q_ "...")` is invalid (set_option values, match patterns before `=>`,
+    or `@[...]` attribute arguments)."""
+    line_start = src.rfind('\n', 0, pos) + 1
+    line_end = src.find('\n', pos)
+    if line_end == -1:
+        line_end = len(src)
+    before = src[line_start:pos]
+    after = src[pos:line_end]
+    s_before = before.lstrip()
+    # 1. `set_option` value position (e.g. `set_option maxHeartbeats 0x...`)
+    if re.search(r'\bset_option\b', before):
+        return True
+    # 2. Match / equation pattern position: `| ... <num> ... =>`
+    last_arrow = before.rfind('=>')
+    tail = before[last_arrow + 2:] if last_arrow != -1 else before
+    if (s_before.startswith('|') and last_arrow == -1) or (
+        re.search(r'(?:^|\bwith\b|;)\s*\|(?!\|)', tail) and ':=' not in tail
+    ):
+        return True
+    # Multi-line match arm continuation before `=>`
+    if '=>' in after:
+        idx_arrow = after.find('=>')
+        if ':=' not in after[:idx_arrow] and not re.search(r'\bfun\b', before):
+            prev_end = line_start - 1
+            for _ in range(3):
+                if prev_end <= 0:
+                    break
+                prev_start = src.rfind('\n', 0, prev_end) + 1
+                pline = src[prev_start:prev_end].lstrip()
+                if pline.startswith('|') and '=>' not in pline:
+                    return True
+                if pline and not pline.startswith('--'):
+                    break
+                prev_end = prev_start - 1
+    # 3. Attribute argument `@[...]`
+    last_at = before.rfind('@[')
+    if last_at != -1 and ']' not in before[last_at:]:
+        return True
+    return False
+
+
 def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = 'q_') -> tuple[str, int, int]:
     """Replace hex literals with >= min_hex_digits hex chars outside comments/strings."""
     # Only replace when the replacement is strictly shorter than the original literal.
@@ -111,7 +154,12 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = '
             i = j
         elif c == '0' and i + 2 < n and src[i + 1] in 'xX':
             m = HEX_RE.match(src, i)
-            if m and len(m.group(1)) >= min_hex_digits and (m.end() == n or src[m.end()] != '#'):
+            if (
+                m
+                and len(m.group(1)) >= min_hex_digits
+                and (m.end() == n or src[m.end()] != '#')
+                and not _unsafe_numeral_pos(src, i)
+            ):
                 orig = m.group(0)
                 val = int(m.group(1), 16)
                 enc = encode_b85(val)
@@ -129,7 +177,12 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 16, codec_call: str = '
                 i += 1
         elif allow_dec and '1' <= c <= '9' and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in '_.')):
             m = DEC_RE.match(src, i)
-            if m and (m.end() == n or not (src[m.end()].isalnum() or src[m.end()] in '_.#')) and _in_pure_nat_decl(src, i):
+            if (
+                m
+                and (m.end() == n or not (src[m.end()].isalnum() or src[m.end()] in '_.#'))
+                and not _unsafe_numeral_pos(src, i)
+                and _in_pure_nat_decl(src, i)
+            ):
                 orig = m.group(0)
                 val = int(orig)
                 enc = encode_b85(val)

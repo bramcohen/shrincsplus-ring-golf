@@ -8,7 +8,10 @@ Preserves:
 - Structure fields, constructors, named arguments, dot projections, and syntax providers
 """
 import argparse
+from functools import lru_cache
 import re
+import shutil
+import subprocess
 from collections import Counter
 from pathlib import Path
 
@@ -211,6 +214,105 @@ def short_ns_gen(used: set[str]):
                     yield cand
 
 
+_EXT_DECL_RE = re.compile(
+    r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial|local|scoped)\s+)*'
+    r'(?:def|theorem|lemma|abbrev|structure|class|inductive|coinductive|opaque|axiom|instance|alias)\s+'
+    r'((?:«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*)(?:\.(?:«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*))*)',
+    re.M,
+)
+_EXT_CTOR_RE = re.compile(r'^\s*\|\s*(«[^»]*»|[A-Za-z_][A-Za-z0-9_\']*)(?:\s*[:(]|\s*$)', re.M)
+_EXT_EXPORT_RE = re.compile(r'^\s*export\s+\S+\s*\(([^)]+)\)', re.M)
+
+
+def _find_lean_src_dir() -> Path | None:
+    lean_bin = shutil.which('lean')
+    if lean_bin:
+        try:
+            prefix = Path(subprocess.check_output([lean_bin, '--print-prefix'], text=True, timeout=10).strip())
+            src_dir = prefix / 'src' / 'lean'
+            if src_dir.is_dir():
+                return src_dir
+        except Exception:
+            pass
+    elan_tc = Path.home() / '.elan' / 'toolchains'
+    if elan_tc.is_dir():
+        for tc in sorted(elan_tc.iterdir(), reverse=True):
+            src_dir = tc / 'src' / 'lean'
+            if src_dir.is_dir():
+                return src_dir
+    return None
+
+
+@lru_cache(maxsize=8)
+def _scan_dir_decl_leaves(root_dir: str) -> frozenset[str]:
+    leaves: set[str] = set()
+    p = Path(root_dir)
+    if not p.is_dir():
+        return frozenset()
+    for f in p.rglob('*.lean'):
+        try:
+            txt = f.read_text(encoding='utf-8', errors='ignore')
+        except OSError:
+            continue
+        for m in _EXT_DECL_RE.finditer(txt):
+            leaf = m.group(1).rsplit('.', 1)[-1]
+            if leaf.startswith('«') and leaf.endswith('»'):
+                leaf = leaf[1:-1]
+            leaves.add(leaf)
+        for m in _EXT_CTOR_RE.finditer(txt):
+            leaf = m.group(1)
+            if leaf.startswith('«') and leaf.endswith('»'):
+                leaf = leaf[1:-1]
+            leaves.add(leaf)
+        for m in _EXT_EXPORT_RE.finditer(txt):
+            for tok in m.group(1).split():
+                leaf = tok.rsplit('.', 1)[-1]
+                if leaf.startswith('«') and leaf.endswith('»'):
+                    leaf = leaf[1:-1]
+                if leaf:
+                    leaves.add(leaf)
+    return frozenset(leaves)
+
+
+def _collect_external_decl_leaves(files: dict[str, str]) -> set[str]:
+    """Conservatively collect declaration leaf names from Init/Std/Lean and any
+    imported external packages present in `.lake/packages`."""
+    ext_leaves: set[str] = set()
+    lean_src = _find_lean_src_dir()
+    if lean_src is not None:
+        ext_leaves.update(_scan_dir_decl_leaves(str(lean_src)))
+
+    # Collect top-level external module roots imported by `files`
+    ext_roots: set[str] = set()
+    for src in files.values():
+        for raw_line in src.splitlines():
+            s = raw_line.strip()
+            if s.startswith('import '):
+                for mod in s[7:].split():
+                    if mod not in files:
+                        ext_roots.add(mod.split('.', 1)[0])
+
+    if ext_roots:
+        # Locate `.lake/packages` walking up from script dir and cwd
+        seen_pkg_dirs: set[Path] = set()
+        for start in (Path(__file__).resolve().parent, Path.cwd()):
+            for anc in (start, *start.parents):
+                pkg_dir = anc / '.lake' / 'packages'
+                if pkg_dir.is_dir() and pkg_dir not in seen_pkg_dirs:
+                    seen_pkg_dirs.add(pkg_dir)
+                    for pkg in pkg_dir.iterdir():
+                        if not pkg.is_dir():
+                            continue
+                        for root in ext_roots:
+                            cand = pkg / root
+                            if cand.is_dir():
+                                ext_leaves.update(_scan_dir_decl_leaves(str(cand)))
+                            cand_file = pkg / f'{root}.lean'
+                            if cand_file.is_file():
+                                ext_leaves.update(_scan_dir_decl_leaves(str(pkg)))
+    return ext_leaves
+
+
 def collect_rename_map(
     files: dict[str, str],
     frozen_symbols: set[str],
@@ -222,7 +324,7 @@ def collect_rename_map(
     candidates = set()
     ns_candidates = set()
     decl_names = set()
-    forbidden = set(LEAN_KEYWORDS) | set(frozen_symbols)
+    forbidden = set(LEAN_KEYWORDS) | set(frozen_symbols) | _collect_external_decl_leaves(files)
     all_idents = Counter()
     used_idents = set()
 
@@ -233,11 +335,14 @@ def collect_rename_map(
                 all_idents[t] += 1
                 used_idents.add(t)
             elif k == 'qident':
-                # v13: reserve every identifier segment inside any «...» quoted ident
+                # v13/v14: reserve every identifier segment inside any «...» quoted ident
+                # in both `forbidden` and `used_idents` so no rename collides with «z0».
                 inner = t[1:-1] if t.startswith('«') and t.endswith('»') else t
                 forbidden.add(inner)
+                used_idents.add(inner)
                 for seg in re.findall(r"[A-Za-z_][A-Za-z0-9_']*", inner):
                     forbidden.add(seg)
+                    used_idents.add(seg)
 
         # Scan lines for declarations & forbidden contexts
         for raw_line in src.splitlines():
