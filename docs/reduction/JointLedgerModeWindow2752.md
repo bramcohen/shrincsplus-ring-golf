@@ -269,10 +269,46 @@ The worked argument is the existing induction on the left list of entries:
 `fees den h m (xs ++ ys)` splits into the `plus` of the two fee folds;
 the induction step uses `Gather.plusAssoc`. The `localFee` equation then
 follows by distributing `filter` and `map` over append. No mathematical
-statement or proof obligation changes. Its use in the core-row filter
-partition still requires a separate list identity and finite sum exchange.
+statement or proof obligation changes. A direct core-row filter
+partition would still require a list identity and finite sum exchange;
+the occurrence-cover route below supplies the list identity already.
 
 Measured after the move with the same source-size command in the working
 tree: `FeeCore` still has 10/1,000 entries and now has 46,006/33,554,432
 bytes. This is a static source measurement; the shared VM kernel check is
 pending.
+
+### Reuse the occurrence cover for the core payment
+
+The first core-row plan above can avoid an extra filter/flat-map theorem.
+Approach: use the already existing `Dated.crossOccurrences` with the core
+occurrence list `xs = M.core` and map `C = id`. Its `cx` equation is
+`List.map_id`; the tail occurrence list and `ty` equation are supplied by
+`Exact.occurrencesRows`. The theorem itself calls `sumFits` and
+`localAppend`, so it already partitions the whole fee fold into local
+core and tail pieces.
+
+For a core row `r = (a,z,t,row)`, take its price pair to be
+`atKey n h m a (min z M.l) t (corePair foldDen M a z row)`.
+The new row-bounds corollary supplies `t ≤ 1`. The existing `coreFee`
+equation then makes this pair fit its single `coreParts` fee: when the
+gate is false the price and fee are both zero, and when it is true the
+quiet and loud entries agree exactly and their sum fills the total
+allowance. No `splitMono` assumption is needed because the physical and
+fee rows are the same canonical row.
+
+Inside the window, unfolding `aCore`, `coreEntries`, and `localFee`
+identifies the core allowance with the `localFee` of the flattened
+`coreParts` list by definition. Therefore `sumFits` can assemble the
+core payment directly. The separate core cover comparison for
+`crossOccurrences` still needs to identify that sum of `atKey` pairs
+with the boundary-scaled `rawCoreStep` terms. This requires the finite
+exit sum exchange and the row bounds from `core_row_bounds`; it has not
+been proved in Lean. The tail occurrence comparison and the final
+`RawPaid` instantiation also remain gaps.
+
+Estimated work for this route is a small per-row `Fits` lemma and one
+finite core cover lemma, followed by the already required tail cover.
+The estimate is in proof obligations, not a build-time or source-size
+measurement. The exact list identities in `crossOccurrences` are existing
+Lean theorems; this argument does not change their statements.
