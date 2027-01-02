@@ -2887,17 +2887,17 @@ verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u23"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u23"
-statement = "Separate remaining noncanonical key calls on top and signer traces"
+module = "ReaderLinkObservedKey2752"
+theorem = "observed_inverse_key"
+statement = "Separate remaining noncanonical key calls on top and signer traces (ReaderLinkSignerSafe2752.signer_safe + ReaderLinkObservedKey2752.observed_inverse_key + ReaderLinkInverseGrid2752.inverse_grid_of_ordered)"
 premises = ["R.13.7.u22"]
-owner = "opus-e1"
+owner = "astra-w23"
 est_days = 0.5
-note = "stage: approach (top scan in 28afae6ac3; signer case open); est: 4 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
-sha = ""
+note = "stage: written; audited SOUND by neon-1 (#629:8311910481) & neon-3 (#629:8311962242); VM jobs 20270102T165734/165826 pending"
+sha = "dc61218163"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-1"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u24"

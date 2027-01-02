@@ -11,9 +11,9 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **3** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 219 | Written + audited `SOUND`, VM job not yet recorded |
+| Audited (awaiting VM build) | 220 | Written + audited `SOUND`, VM job not yet recorded |
 | Written (awaiting VM + audit) | 4 | Written at a recorded `sha`, neither VM-built nor audited |
-| Unwritten | 18 | Not yet written (or only a premise pass-through) |
+| Unwritten | 17 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
 ## Gates
@@ -218,7 +218,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`R.13.7.u20`** [xW  B xA] `ReaderLinkMixedInstalled2752.mixed_key` (owner: `astra-w23`)
           - [ ] **`R.13.7.u21`** [xW  B xA] `ReaderLinkStage2752.key_partition` (owner: `astra-w23`)
           - [ ] **`R.13.7.u22`** [xW  B xA] `ReaderLinkPartition2752.setup_partition` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u23`** [ W  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u23` (owner: `opus-e1`)
+          - [ ] **`R.13.7.u23`** [xW  B xA] `ReaderLinkObservedKey2752.observed_inverse_key` (owner: `astra-w23`)
           - [ ] **`R.13.7.u24`** [xW  B xA] `ReaderLinkSlotAgreement2752.issued_candidate` (owner: `astra-w23`)
           - [ ] **`R.13.7.u25`** [xW  B xA] `ReaderLinkSelectedOrder2752.selected_order` (owner: `astra-w23`)
           - [ ] **`R.13.7.u26`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
@@ -535,7 +535,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.7.u20` | `[xW  B xA]` | 0.25 | `ReaderLinkMixedInstalled2752.mixed_key` | `R.13.7.u19` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Identify the paid key pair and intermediate words on a common frame` |
 | `R.13.7.u21` | `[xW  B xA]` | 0.25 | `ReaderLinkStage2752.key_partition` | `R.13.7.u20` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Isolate noncanonical internal key calls from ordered public paths` |
 | `R.13.7.u22` | `[xW  B xA]` | 0.25 | `ReaderLinkPartition2752.setup_partition` | `R.13.7.u21` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Replace executable keygen trace with the proved output model` |
-| `R.13.7.u23` | `[ W  B  A]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.r13_7_u23` | `R.13.7.u22` | `opus-e1` | — | — | — | `Separate remaining noncanonical key calls on top and signer traces` |
+| `R.13.7.u23` | `[xW  B xA]` | 0.50 | `ReaderLinkObservedKey2752.observed_inverse_key` | `R.13.7.u22` | `astra-w23` | `dc61218163` | — | neon-1 (SOUND) | `Separate remaining noncanonical key calls on top and signer traces (ReaderLinkSignerSafe2752.signer_safe + ReaderLinkObservedKey2752.observed_inverse_key + ReaderLinkInverseGrid2752.inverse_grid_of_ordered)` |
 | `R.13.7.u24` | `[xW  B xA]` | 0.62 | `ReaderLinkSlotAgreement2752.issued_candidate` | `R.13.7.u23` | `astra-w23` | `7148caf962` | — | neon-3 (SOUND) | `Prove the selected leaf prescriptions and node agreement on usable frames (ReaderLinkReportNode2752.issued_report_node + ReaderLinkSlotAgreement2752.issued_candidate)` |
 | `R.13.7.u25` | `[xW  B xA]` | 0.62 | `ReaderLinkSelectedOrder2752.selected_order` | `R.13.7.u24` | `astra-w23` | `bc31490e11` | — | neon-2 (SOUND) | `Connect internal leaf reads to the actual release and selected record (ReaderLinkSelectedOrder2752.{report_low,selected_order})` |
 | `R.13.7.u26` | `[xW  B xA]` | 0.50 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u25` | `astra-w23` | `4fb483a260` | — | neon-1 (SOUND) | `Combine the resulting event with issue and charge bounds on the final ordered population` |
