@@ -17,7 +17,6 @@ PLAIN_OPEN = re.compile(rf"open (?P<names>{NAMESPACE}(?: {NAMESPACE})*)\n")
 
 
 def compact(source):
-    lines = source.splitlines(keepends=True)
     # Quoted syntax and raw strings need parser-aware handling beyond this screen.
     if (
         "\r" in source
@@ -27,6 +26,7 @@ def compact(source):
         or '"' * 3 in source
     ):
         return source, 0
+    lines = [line + "\n" for line in source[:-1].split("\n")]
     # Supply no candidate lines from inside literals, comments or quoted names.
     opaque_lines = set()
     last_token_by_line = {}
@@ -94,7 +94,7 @@ def self_check():
     assert compact(continued) == (continued, 0)
     commented = "/-\nopen First\nopen Second\n-/\n"
     assert compact(commented) == (commented, 0)
-    quoted = 'def s := "first line\nopen First\nopen Second\n"\n'
+    quoted = 'def s := "first line\u2028\nopen First\nopen Second\n"\n'
     assert compact(quoted) == (quoted, 0)
     print("Adjacent open replay: 6 cases passed")
 
