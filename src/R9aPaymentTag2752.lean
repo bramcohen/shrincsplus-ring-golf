@@ -4,7 +4,8 @@ import R9aPaymentHandoff2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
-open Attached (Layer lower)
+open Attached (Layer lower revealSteps advanceCost)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Attached.Route (Report Picked HeadWord HeadFrame)
 open Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
@@ -54,19 +55,27 @@ theorem Search.tag (r : Search x d w l (input x l) u s t) :
   by_contra miss
   exact absurd ((r.compare.2 miss).symm.trans one) (by decide)
 
-theorem Search.carry (r : Search x d w l (input x l) u s t)
+theorem Search.carryWithSteps (r : Search x d w l (input x l) u s t)
     (hit : (result x l).2.1 = true) :
-    ∃ z, HandedAt x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z := by
+    ∃ z, HandedAt x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z ∧
+      (∃ n c, Steps image t n c (treeRun x.h u l).1) ∧
+      (∃ c, Steps image (treeRun x.h u l).1 (revealSteps l + advanceCost l) c z) := by
   cases l with
   | ht2 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun c => (0,0,c,x.p.2.2.2)) 0 x.p.2.2.1 .ht2 0 r.pass hit).1
+      (fun c => (0,0,c,x.p.2.2.2)) 0 x.p.2.2.1 .ht2 0 r.passWithSteps hit).1
   | ht1 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun b => (0,b,x.p.2.2)) 0 x.p.2.1 .ht1 (input x .ht1) r.pass hit).1
+      (fun b => (0,b,x.p.2.2)) 0 x.p.2.1 .ht1 (input x .ht1) r.passWithSteps hit).1
   | ht0 =>
     exact (Issue.Pass.transfer (v := x.v) (h := x.h) (w := u)
-      (fun a => (a,x.p.2)) 0 x.p.1 .ht0 (input x .ht0) r.pass hit).1
+      (fun a => (a,x.p.2)) 0 x.p.1 .ht0 (input x .ht0) r.passWithSteps hit).1
+
+theorem Search.carry (r : Search x d w l (input x l) u s t)
+    (hit : (result x l).2.1 = true) :
+    ∃ z, HandedAt x d w l (input x l) u s t (result x l).2.2 (treeRun x.h u l).1 z := by
+  obtain ⟨z,hand,_,_⟩ := r.carryWithSteps hit
+  exact ⟨z,hand⟩
 
 /-- The comparison applies to the very caller where the physical search stops. -/
 theorem compared (launch : Launch x d w) (inc : incoming x d w l (input x l) u) :
@@ -83,6 +92,7 @@ theorem compared (launch : Launch x d w) (inc : incoming x d w l (input x l) u) 
 #print axioms leafFlag
 #print axioms flag
 #print axioms Search.tag
+#print axioms Search.carryWithSteps
 #print axioms Search.carry
 #print axioms compared
 end

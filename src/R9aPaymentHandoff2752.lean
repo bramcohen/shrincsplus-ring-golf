@@ -5,7 +5,8 @@ import SignLogIssueStages2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.U2752.Signer.Scan
-open Attached (Layer lower)
+open Attached (Layer lower revealSteps advanceCost)
+open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Attached.Route (Report Picked HeadWord HeadFrame)
 open Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
@@ -50,16 +51,18 @@ theorem HandedAt.next {target : ℕ} {v z : MachineState}
     (a : HandedAt x d w l y u s t target v z) : nextReady x d w l target v :=
   ⟨s,z,a.search.entry.prior,a.step⟩
 
-theorem Search.pass (r : Search x d w l y u s t) :
+theorem Search.passWithSteps (r : Search x d w l y u s t) :
     Issue.Pass x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
-      (fun target v => ∃ z, HandedAt x d w l y u s t target v z) (allowance l) := by
+      (fun target v => ∃ z, HandedAt x d w l y u s t target v z ∧
+        (∃ n c, Steps image t n c v) ∧
+        (∃ c, Steps image v (revealSteps l + advanceCost l) c z)) (allowance l) := by
   intro rep pick actual yes
   obtain ⟨one,sub,eq⟩ := r.compare.1 yes
   obtain ⟨bank,span,head,pairs,picked,⟨bounds,call,archive⟩,slots⟩ := r.selected one
   have prev := r.entry.req.toSaved.move r.report.frame r.report.base
   have input := picked.inputs prev ((r.report.selected one).1.trans r.entry.req.cursor)
-  obtain ⟨v,j,tree,price,out,mid⟩ := PathWindow.cut_framed x.h input r.report.back one
-  obtain ⟨z,post,hand,fr,last,reveal,back⟩ := PathWindow.suffixCounted x.h input out mid
+  obtain ⟨v,j,tree,price,out,mid,⟨c,toPath⟩⟩ := PathWindow.cut_framed_steps x.h input r.report.back one
+  obtain ⟨z,post,hand,fr,last,reveal,back,toNext⟩ := PathWindow.suffixCountedSteps x.h input out mid
   have same := eq v j tree price
   have carry : readTarget z = readTarget v := by
     unfold readTarget
@@ -80,12 +83,21 @@ theorem Search.pass (r : Search x d w l y u s t) :
   refine ⟨sub,?_,?_⟩
   · dsimp only [actual]
     rw [result.1]
-    exact ⟨z,r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
+    refine ⟨z,?_,⟨j,c,toPath⟩,toNext⟩
+    exact ⟨r,one,⟨j,tree,len⟩,⟨same,back tab,post,last,next,carry.trans same,tab,
       stage,⟨rfl,⟨r.entry.req,r.kept,call,r.top,archive⟩,picked⟩,⟨head,hand⟩,bounds,slots,
       r.top.extend (fun q lo _ => high q lo),high.next bank⟩,
       stage,rfl,rfl,⟨head,hand⟩,bounds,slots⟩
   · exact result.2.le.trans cost
 
+theorem Search.pass (r : Search x d w l y u s t) :
+    Issue.Pass x.h x.v u l y (baseAt x.p l) (chosenAt x.p l)
+      (fun target v => ∃ z, HandedAt x d w l y u s t target v z) (allowance l) := by
+  intro rep pick actual yes
+  obtain ⟨covered,⟨z,hand,_,_⟩,cap⟩ := r.passWithSteps yes
+  exact ⟨covered,⟨z,hand⟩,cap⟩
+
+#print axioms Search.passWithSteps
 #print axioms protectedBanks
 #print axioms HandedAt.next
 #print axioms Search.pass
