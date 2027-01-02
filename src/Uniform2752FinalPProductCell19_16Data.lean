@@ -85,13 +85,14 @@ theorem roundOffers_Oe19_16 : roundOffers Oe19_16 = O19_16 :=
 
 theorem receipt0_19_16 : Receipt 19 V19_16 O19_16 G19_16 :=
   receiptOfCellChecks rfl checkRankInv9_ok wf_ok_all step_ok_all guard_ok
+private abbrev r0 := r0
 
 theorem hOe19_16 : OffersOK 19 Oe19_16 :=
-  offersOK_of_receipt (receipt0_19_16 : Receipt 19 V19_16 (offersOf 19 16 rad19_16 quota19_16 sharedEBank) G19_16)
+  offersOK_of_receipt r0
 
 /-- Complete exact-pinned `Receipt` instance for Product cell `(q, u) = (19, 16)`. -/
 theorem receipt19_16 : Receipt 19 V19_16 (roundOffers Oe19_16) G19_16 :=
-  receiptExactOf (receipt0_19_16 : Receipt 19 V19_16 (offersOf 19 16 rad19_16 quota19_16 sharedEBank) G19_16)
+  receiptExactOf r0
 
 /-- Generic `Reentry.CellTableCV2 0 18` for Product cell `(19, 16)`,
     parameterized by `(C, ν, Z, hZ)` and the status-(c) OPEN scalar root bound
@@ -101,14 +102,14 @@ def cellTableV2_19_16Of {C : Type} [Fintype C]
     (Z : Fin 19 → C → ℚ) (hZ : ∀ j c, 0 ≤ Z j c)
     (hscalar : ScalarRootBound 0 ν Z L19_16) :
     Reentry.CellTableCV2 0 18 :=
-  cellTableV2Ge9OfReceipt 0 18 scalar0_19_16 (receipt0_19_16 : Receipt 19 V19_16 (offersOf 19 16 rad19_16 quota19_16 sharedEBank) G19_16) ν Z hZ hscalar
+  cellTableV2Ge9OfReceipt 0 18 scalar0_19_16 r0 ν Z hZ hscalar
 
 /-- Concrete `Reentry.CellTableCV2 0 18` for Product cell `(19, 16)`,
     taking status-(c) OPEN `hscalar : ScalarRootBound 0 (νCell 0) (ZCell 0) L19_16`. -/
 def cellTableV2_19_16
     (hscalar : ScalarRootBound 0 (νCell 0) (ZCell 0) L19_16) :
     Reentry.CellTableCV2 0 18 :=
-  cellTableV2Ge9FromReceipt 0 18 scalar0_19_16 (receipt0_19_16 : Receipt 19 V19_16 (offersOf 19 16 rad19_16 quota19_16 sharedEBank) G19_16) hscalar
+  cellTableV2Ge9FromReceipt 0 18 scalar0_19_16 r0 hscalar
 
 /-- Projected `Reentry.CellTableC 0 18` with `Cst := CstPhysV2 0 19 Oe19_16`. -/
 def cellTable19_16
@@ -116,12 +117,5 @@ def cellTable19_16
     Reentry.CellTableC 0 18 :=
   (cellTableV2_19_16 hscalar).toC
 
-#print axioms step_ok_all
-#print axioms roundOffers_Oe19_16
-#print axioms hOe19_16
-#print axioms receipt19_16
-#print axioms cellTableV2_19_16Of
-#print axioms cellTableV2_19_16
-#print axioms cellTable19_16
 end
 end Uniform2754.ChainDetailed.Product.Cell19_16

@@ -65,9 +65,5 @@ def cellTable8_16Of {C : Type} [Fintype C]
 def cellTable8_16 (Cst : Reentry.PPage) : Reentry.CellTableC 0 7 :=
   cellTableLe8FromReceipt 0 7 (by decide) receipt8_16 Cst
 
-#print axioms step_ok_all
-#print axioms receipt8_16
-#print axioms cellTable8_16Of
-#print axioms cellTable8_16
 end
 end Uniform2754.ChainDetailed.Product.Cell8_16
