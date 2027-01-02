@@ -36,8 +36,8 @@ theorem reportsAtHash (out : LowerReturns x d w l y u s)
 
 theorem LowerReturns.product (out : LowerReturns x d w l y u s)
     (launch : Launch x d w) (entry : Entry x d w l y u s) : ProductAt x l y s := by
-  obtain ⟨t,i,qs,path,_,cost,rep,keep,top,allowed,both⟩ := out launch entry x.h
-  exact productOfReturns entry path cost rep keep top allowed both
+  obtain ⟨t,i,qs,path,reads,cost,rep,keep,top,allowed,both⟩ := out launch entry x.h
+  exact productOfReturns entry path reads cost rep keep top allowed both
 
 #print axioms reportsAtHash
 #print axioms LowerReturns.product

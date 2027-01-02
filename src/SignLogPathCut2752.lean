@@ -24,9 +24,9 @@ def nextStop : Layer → MachineState → Prop
   | .ht1 => stop .ht0
   | .ht0 => ownerStop
 
-theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
+theorem cut_framed_native (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :
-    ∃ t j, TreePath h l s t j ∧ j ≤ 684*Lower.depth (lower l) r+682 ∧
+    ∃ t j c, TreePath h l s t j ∧ Steps image s j c t ∧ j ≤ 684*Lower.depth (lower l) r+682 ∧
       Lower.Output (lower l) r k pairs s t ∧ HT3.PathFrame s t := by
   let u := Attached.out s (pathPC l)
   have up : u.pc = Lower.entry (lower l) := by cases l <;> rfl
@@ -35,8 +35,16 @@ theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l
     a.left a.right trail a.table
   have here : Inside u := start (by rw [up]; cases l <;> decide)
   have last : t.pc = successPC l := res.pc
-  exact ⟨t,3+j,⟨(selected_both h pc hit).2.trans (before_reveal here run last),last⟩,
-    by omega,⟨res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩,mid⟩
+  obtain ⟨dispatch,stopped⟩ := selected_both h pc hit
+  exact ⟨t,3+j,3+c,⟨stopped.trans (before_reveal here run last),last⟩,
+    dispatch.trans (transport here run),by omega,⟨res.pc,res.base,res.strip,res.lo,res.hi,res.target,res.leafNonce,res.path,res.frame⟩,mid⟩
+
+theorem cut_framed (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
+    (hit : s.getReg .x10 = 1) :
+    ∃ t j, TreePath h l s t j ∧ j ≤ 684*Lower.depth (lower l) r+682 ∧
+      Lower.Output (lower l) r k pairs s t ∧ HT3.PathFrame s t := by
+  obtain ⟨t,j,_,path,_,price,out,frame⟩ := cut_framed_native h a pc hit
+  exact ⟨t,j,path,price,out,frame⟩
 
 theorem cut (h : Hash) (a : Inputs l r k pairs s) (pc : s.pc = resultPC l)
     (hit : s.getReg .x10 = 1) :

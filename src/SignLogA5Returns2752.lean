@@ -49,7 +49,7 @@ def Aligned (x : Paid) (l : Layer) (y : ℕ) (s t : MachineState) (qs : List Que
   AlignedAt x.h x l y s t qs
 
 theorem productOfReturns (entry : Entry x d w l y u s)
-    (path : Prefix image x.h (stop l) s t i)
+    (path : Prefix image x.h (stop l) s t i) (reads : TracePrefix x.h (stop l) s t i qs)
     (room : i + Retry.allowance x.p l ≤ reportSteps l)
     (rep : Report retryExtra x.p l s t) (keep : Attached.Route.LowerCall.Preserved s t) (top : BankFrom x.old t)
     (allowed : heapAllowed x.p l qs) (both : Aligned x l y s t qs) :
@@ -64,7 +64,7 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     have endV : v.pc = missPC l := last.trans (by cases l <;> rfl)
     have endZ : z.pc = missPC l := back.trans (by cases l <;> rfl)
     refine ⟨finishQuiet pre tr allowed post (.inr (.inl endZ)) steps (.inr (.inl endV)) cap,
-      t,i,path,room,rep,tab,top,⟨fun hit => (fail hit).elim,fun _ => zero⟩,?_⟩
+      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨fun hit => (fail hit).elim,fun _ => zero⟩,?_⟩
     intro hit
     exact absurd (zero.symm.trans hit) (by decide)
   · obtain ⟨j,pre,tr,cap⟩ := left.prefixRun
@@ -73,7 +73,7 @@ theorem productOfReturns (entry : Entry x d w l y u s)
     obtain ⟨z,n,walk,len,_⟩ := PathWindow.cut x.h left.pathData left.back left.hit
     change n ≤ Retry.allowance (baseAt x.p l) l at len
     refine ⟨finishQuiet pre tr allowed walk.path (.inl walk.pc) steps (.inl out.pc) (by omega),
-      t,i,path,room,rep,tab,top,⟨?_,fun miss => (miss left.finish.1).elim⟩,?_⟩
+      t,i,qs,path,reads,allowed,room,rep,tab,top,⟨?_,fun miss => (miss left.finish.1).elim⟩,?_⟩
     · intro _
       refine ⟨one,?_,fun _ _ route _ => same_target entry.req rep one right
         (right.cells cells) route⟩

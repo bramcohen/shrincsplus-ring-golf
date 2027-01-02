@@ -7,12 +7,14 @@ See docs/reduction/SharedPaidA5LowerTrace2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open Alias29.Contest.SaltWire (message)
-open Alias29.U2752.LogCap (permitted_off_message)
+open Alias29.U2752.LogCap (HasCounts permitted_off_message)
 open Alias29.U2752.LogCap.Price (TimedCalls)
 open Alias29.U2752.Signer.Scan (retryExtra)
-open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.Signer.Scan.Attached.Route (Report)
+open Alias29.U2752.Signer.Scan.Attached (Layer revealSteps advanceCost)
+open Alias29.U2752.Signer.Scan.Attached.Route (Report Following)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved)
+open Alias29.U2752.SignerLog.Scan.TargetStages (run readTarget successPC)
+open Issue (Prefix)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3500000
@@ -28,6 +30,24 @@ theorem a5_report_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ
   exact ⟨t,qs,report,frame,bank,aligned,TimedCalls.of_stopped path reads,
     fun q hq => permitted_off_message (allowed q hq) x.entry⟩
 
+/-- The native handoff is reached on the exact approved physical tape. -/
+theorem a5_matched_handoff_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
+    ∃ (v z : MachineState) (qs : List Query), TimedCalls x.h image s z qs ∧
+      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
+      nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
+      Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
+  obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry (entryProduct launch entry)
+  obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,ordinary,suffix,ready,following,tab⟩ := handoff yes
+  have body := TimedCalls.of_stopped path reads
+  have full : TimedCalls x.h image s z qs := by
+    simpa only [List.append_nil] using body.trans (TimedCalls.of_steps ordinary)
+  exact ⟨v,z,qs,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
+    suffix,ready,following,tab⟩
+
 #print axioms a5_report_timed
+#print axioms a5_matched_handoff_timed
 
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
