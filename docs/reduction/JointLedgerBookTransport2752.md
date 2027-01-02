@@ -22,3 +22,20 @@ This identity supplies the representative-to-physical substitution
 in the rank table and exact tail count. The coverage of concrete
 ledger fees by these rank terms still requires the canonical
 `RawPaid` proof.
+
+## Canonical mask success
+
+The mask constructor uses exactly the rank-profile input of
+`Exact.rankTable`. Its radix condition is definitional. The entering
+thresholds 29, 7 and 4 and the exit thresholds 18 and 12 are positive
+by their defining cases. The active row count is 1 without support and
+5 with support, so it too is positive. The dimensions and bounds here
+are exact by unfolding the installed constants.
+
+The plain table uses forced day 0. The four possible day tables use
+`i + 1` for `i < 4`. For a forced mode, the only nonzero force in
+`modeForceFree` is one plus a remainder modulo 4. Each mask call thus
+supplies the day bound of `Exact.rankTable`. Its result is `some`
+of the ideal rank table, so the default on the outer mask call loses
+no rows. The subsequent `Core.core` fold still needs the separate
+431-bit cell guard.
