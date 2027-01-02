@@ -25,7 +25,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754.Physical (decoderP)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (quietScan)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
-  (SeedWords)
+  (SeedWords SaltWords)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
@@ -147,6 +147,110 @@ theorem service_readback {coin : Draw} (u : Snapshot (domain a Q) coin)
   rw [select,eq]
   exact read k
 
+open OracleComp
+open Uniform2752.Asked (calls eval_on_calls)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift seedFoot_data seedFoot)
+open Uniform2752.Reuse.Mask.LogRows
+  (J_HT3 tau scanInput topRead topHit calls_inTop Replacement Cylinders Tri)
+open Alias29.U2752.Top (fullPass)
+
+
+private theorem match_eval {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (s : SeedWords) (t : Tri 3) (h : Hash)
+    (matchesRead : Cylinders.matchesBlock (topRead (D := domain a Q) t h)
+      (fun j => shift a Q s u.posteriorOrdinary j.val)) :
+    evalWithAnswerFn (u.reference (bank a Q)) (fullPass (scanInput t)) =
+      evalWithAnswerFn h (fullPass (scanInput t)) := by
+  apply eval_on_calls h
+  intro q seen
+  obtain ⟨j,rfl⟩ := calls_inTop (bank a Q) (scanInput t) h seen
+  rw [← shift_topCell_eq_reference a Q u s j]
+  apply matchesRead j
+  exact if_pos seen
+
+theorem normalized_of_shifted {coin : Draw} (u v : Snapshot (domain a Q) coin)
+    (s : SeedWords) (rep : Replacement (bank a Q) (paidBase (bank a Q) input)
+      (shift a Q s u.posteriorOrdinary) (shift a Q s v.posteriorOrdinary)) :
+    TopReplay.normalized u.raw (u.placed (bank a Q)) =
+      TopReplay.normalized v.raw (v.placed (bank a Q)) := by
+  rw [normalized_placed_eq_canonicalTagTopPair a Q u s,
+    normalized_placed_eq_canonicalTagTopPair a Q v s]
+  unfold canonicalTagTopPair
+  rw [← rep.endpoints 3 0 (by decide)]
+  let t := tau (bank a Q) 3 0 (shift a Q s u.posteriorOrdinary)
+  suffices eq : evalWithAnswerFn (u.reference (bank a Q)) (fullPass (scanInput t)) =
+      evalWithAnswerFn (v.reference (bank a Q)) (fullPass (scanInput t)) from
+    congrArg (Option.map Alias29.U2752.Top.scanFull.pair) eq
+  rcases rep.ht3 with same | ⟨r,o,ok,left,right⟩
+  · apply eval_on_calls (v.reference (bank a Q))
+    intro q seen
+    obtain ⟨j,rfl⟩ := calls_inTop (bank a Q) (scanInput t) _ seen
+    rw [← shift_topCell_eq_reference a Q u s j, ← shift_topCell_eq_reference a Q v s j]
+    exact congrFun same j
+  · change topHit t r o at ok
+    obtain ⟨x,_,_,_,_,rfl,_⟩ := ok
+    exact (match_eval a Q u s t x.h left).trans (match_eval a Q v s t x.h right).symm
+
+theorem ordinary_kernel {coin : Draw} (f : SeedFactory a Q input coin Supplier.Var)
+    (i : (base (domain a Q) coin).I) (x : Payload) (seed : x.1 = f.seed i.2.1) :
+    kernel a Q input i.1.1 i.2.2 x = kernel a Q input i.1.1 (f.record i).posteriorOrdinary x := by
+  have same : ∀ d, seedFoot a Q input i.1.1 x.1 (f.extra i.2.1) i.2.2 d →
+      i.2.2 d = (f.record i).posteriorOrdinary d := by
+    rw [seed]
+    exact fun d keep => (f.ordinary_agrees i d (.inr (.inl keep))).symm
+  obtain ⟨_,_,rep,rows,_,words⟩ := seedFoot_data a Q input i.1.1 x.1 (f.extra i.2.1) same
+  have pair := normalized_of_shifted a Q input (table a Q i.1.1 i.2.2)
+    (table a Q i.1.1 (f.record i).posteriorOrdinary) x.1 rep
+  change TopReplay.normalized i.1.1 ((table a Q i.1.1 i.2.2).placed (bank a Q)) =
+    TopReplay.normalized i.1.1
+      ((table a Q i.1.1 (f.record i).posteriorOrdinary).placed (bank a Q)) at pair
+  simp only [kernel, posteriorKernel, posteriorProductWt, frameLive, decoder,
+    pair, rows, words]
+
+abbrev Rank := Fin ((decoded a Q input).N / (Fintype.card SeedWords * Fintype.card SaltWords))
+
+abbrev Index := (SeedWords × SaltWords) × Rank a Q input
+
+def coin : Draw :=
+  let dk := decoded a Q input
+  let zero : Fin dk.N := ⟨0, dk.hN⟩
+  letI : Nonempty (Index a Q input) :=
+    ⟨Marginal.slots dk (flat a Q input) 0 (fun _ => 0) zero⟩
+  Draw.uniform (Index a Q input)
+
+def decode (raw : RawTable) (h : Tables (domain a Q)) (c : Index a Q input) : Payload :=
+  (decoded a Q input).dec raw h
+    ((Marginal.rank (decoded a Q input) (flat a Q input) raw h c.1).symm c.2).val
+
+theorem decode_label (raw : RawTable) (h : Tables (domain a Q)) (c : Index a Q input) :
+    Marginal.label (decode a Q input raw h c) = c.1 :=
+  ((Marginal.rank (decoded a Q input) (flat a Q input) raw h c.1).symm c.2).property
+
+/-- The old and new ranks decode the same payload at a fixed seed and salt. -/
+def rankTransport (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (i : (base (domain a Q) (coin a Q input)).I)
+    (seed : f.seed i.2.1 = i.2.1.1.1) : Equiv.Perm (Rank a Q input) :=
+  Marginal.seedSaltRankTransport (decoded a Q input) (flat a Q input)
+    i.1.1 i.2.2
+    (f.record i).posteriorOrdinary i.2.1.1
+    (fun j => (ordinary_kernel a Q input f i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm)
+
+theorem rankTransport_decode (f : SeedFactory a Q input (coin a Q input) Supplier.Var)
+    (i : (base (domain a Q) (coin a Q input)).I)
+    (seed : f.seed i.2.1 = i.2.1.1.1) (r : Rank a Q input) :
+    decode a Q input i.1.1 (f.record i).posteriorOrdinary
+        (i.2.1.1, rankTransport a Q input f i seed r) =
+      decode a Q input i.1.1 i.2.2 (i.2.1.1, r) :=
+  Marginal.seedSaltRankTransport_dec (decoded a Q input) (flat a Q input)
+    i.1.1 i.2.2
+    (f.record i).posteriorOrdinary i.2.1.1
+    (fun j => (ordinary_kernel a Q input f i _ ((congrArg Prod.fst j.property).trans seed.symm)).symm) r
+
+#print axioms normalized_of_shifted
+#print axioms ordinary_kernel
+#print axioms decode_label
+#print axioms rankTransport_decode
 #print axioms decoder_splice
 #print axioms flat
 #print axioms kernel_frame_sum
