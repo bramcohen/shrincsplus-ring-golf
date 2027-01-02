@@ -11,15 +11,18 @@ private def b90 (c : UInt8) : Nat :=
   let n := c.toNat - 35
   if c.toNat > 92 then n - 2 else if c.toNat > 45 then n - 1 else n
 
-def decTickRows (s : String) : List TickRow := Id.run do
+def decTickRows2 (wn den baseL3 : Nat) (s : String) : List TickRow := Id.run do
   let bs := s.toUTF8
   let mut acc : List TickRow := []
   let mut i := 0
   while i < bs.size do
     let hdr := b90 (bs.get! i) * 90 + b90 (bs.get! (i + 1))
-    let l3 := b90 (bs.get! (i + 2))
-    i := i + 3
-    let l4 := hdr % 5
+    i := i + 2
+    let dl3 := hdr % 5
+    let l3 := if dl3 == 4 then
+      let v := b90 (bs.get! i); v
+    else baseL3 + dl3
+    if dl3 == 4 then i := i + 1
     let r1 := hdr / 5
     let f2 := r1 % 27 + 1
     let r2 := r1 / 27
@@ -29,10 +32,7 @@ def decTickRows (s : String) : List TickRow := Id.run do
     for _ in [:l3] do
       f3 := f3 * 90 + b90 (bs.get! i)
       i := i + 1
-    let mut f4 := 0
-    for _ in [:l4] do
-      f4 := f4 * 90 + b90 (bs.get! i)
-      i := i + 1
+    let f4 := (wn * f3 + den - 1) / den
     acc := (b, f1, f2, f3, f4) :: acc
   return acc.reverse
 

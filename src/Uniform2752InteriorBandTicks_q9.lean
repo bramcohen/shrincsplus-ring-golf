@@ -17,15 +17,17 @@ namespace InteriorFold.Bands
 open TickCodec
 set_option Elab.async false
 
-@[irreducible] def bands_0_9 : List TickRow := eval% decTickRows "0%3q'Lcj;;xeb@eAaG%Y0*4.ssS}kmxV$VdRnCZE8004748nQ:hc0gkn<7]4_Y0544]}B]^XS(82E]6cUVn'i4gs)3;[DiD+H~&_zI%<:093*`~CCv$`~`/YV3O<'n5'*FJcZGOz{uj:%u(j0N20?3H%F^u5^vwuY1BVR$9's5/hQ0<+g63PnFjm)`1Gu*0D3|;.{Nn{)FskFn&z%|'x5%YY^Hc+t.o,&)W++q*xR0H3=hXgd4u&2E|~((0t'}5%rn[4yqWc($n$G,n{+hP0M3:VfJQ8Q6p*B&rdjj(&5&W.l52eW=t^YE2c,a.uq0R3<pf~^en$ytqf%Kwq(+5(PY>(r[:i^7hNaq;j4kd0X3Lybr?0Z&It(4yTc$H(15$sMb#`|52.>OBguEf(eW0]32bjqc$`s5B5cgFIQ(65%#tl&qx[fNK(.Vsgn)0R0b3/8j9iv7W8^`?^NJG(;5%RXfgd)0UIieBP1X|*c,0g30:7&8K9hA8Xue+9J(@5&qFfkjO0>.EKy77k(/i%0l38/5Q},[z0*`&4eVc(E5$Kf_l+glvq6FJ+Fv('H;0q3*2#S{YUJ1H+TFI8:(J5$W#zrK]0MFusY]Ud$'ke0v3)&ia@@<jJ#GsIpG7(O5${u<.FzO@pBru`Px.)#@0{3)[<Nr:x*K_K|8j:9(T5%{C_zs..'CDIei:+{,&V1$3.ybXvoSn:8g_I`WF(Y5$(#(OCuuMgCH`1h>v&841)3'*abO;9V4Zb8|z~1(_5$,dqVr|2nIB4dzn;e&FW1/3$qP#ecicD_N8wJu)(d5$C==YjYJ@tC/pXTA*'.L143$cn]:m1W[=<g4<h)(i5${m2bg3#/rI:+]V$q)#&193$vbff4T?fEsT0$>)1@5/#Lvj3^}1mZu>|FzNE[=(s4gOr<9Y<IKI]h+AI;%;+1C2tC:&KfH1nM<PI.&(x4qqz@>wT@Z'yu9c|B%Zi1H2|em$BY2z?M$m%C&(}5$/b3,|#R;6h>UY32=&LX1M2zi^K)fMn1YbXf9&Z;5+2kK163N7?w()~pJ2<yCRn5'OF>*^qnJ?'8B]cQW1c,Z>3'Z~@RAt8O^G,oC?3Rs5){/zrFCDcxK[`$+qu9:PZC3*EO<>+~7Xru+L'`;Rx5%}RRu;gCO0en%ZT;5,.4ZH3&'Y1V)N0`6rcocv.O}5'1@Lz=Pk%|XG5Ig*#0a=U|4?IT/)2Xe(yK[Cs$,xhZM24|j[<Al@_^K$@u$P&5(T]@Rf(>4pH22^wjq4x%V&4C>W#X5V{~z;W<:_K$(ZZR24cu<>[(9Rk_'k^$P+5++$9ow2B}0G}nDkj~<dbV+4N5HK,0i<gSR~u$f_$JtZW29*r>&g|&Fy1$m9$S15/Xt,Ez&thS?y3]pg0GGIZ]38}T$[$Sygv)|=hKfS65/d<zHT'iFj+Y2eqaMGh3Zb39Tz{,Wl^[E/|h;agS;5.8_Z?)/J7YYQ>+9BlC:)Zg33L^KQG/l9D0M).@TP@5&kRW;[#U[0M$UO`*8/V+V?44q#SXihJzn4+(c'NWMZl2*NlSr)19GZGa_9$SE5)l9wepvn:Z{(~bGid8h$Zq3/`B[kKcn?[mtkl7HSJ5)cJ]Ku%.Y=PbPPvTi8L+Zv3/]AfhgI60|'dGFLHSO5*SDvBN`&dqhrcQy=b:}}Z{3.%L%T3Jp9y9<R<uCST5.{L}e3K/./tn3.CR2EO)[$30*?@pFRJEklnf~wISY5'jk1S/v,UB//^EEd|2Xg[)3*mdcd'2?@.*/qd_<S_5'hxb#B$cbx5Zy(@fU2S+[/3*p#A92gJ?1#HPt^<Sd5).7V:>fQ3OFiSVbz46a[[43*(Mdn]bq[/toTvO:Si5+rO|;6jG(okTXnP`<?(t[93*wGFR#d[~#{6=&y=Sn5&u_nPlF%0H<)y)r?W/v([>3(GQgbn,'aIUZBKZ5Ss5&s`A~xhPXF%63ylbd/o|[C3(Q#<90dwj=G$PtM5Sx5'{PjlNw4KlA[B0z<w31m[H3(@*kt:bb)4J/Fj(5S}5*.hVWHW2q:P`;CCYJ9h0[M3(}Jv{%tu`>;dIna7"
+private abbrev wn_0_9 : ℕ := 0x78dcdde414e57ca79b1dde88b1c93a7e213ffc3bdd10f7e823013ba2a5afd9673a89f3c26a9
+private abbrev wd_0_9 : ℕ := 0x1247e8fbf900000000000000000000000000000
+@[irreducible] def bands_0_9 : List TickRow := eval% decTickRows2 wn_0_9 (wd_0_9 * ((16 * 2^0)^9 * 2^200)) 14 "0$q'Lcj;;xeb@eAaG0*.ssS}kmxV$VdRnCZ00748nQ:hc0gkn<7]4054]}B]^XS(82E]6cU'hgs)3;[DiD+H~&_zI09*`~CCv$`~`/YV3O'n'*FJcZGOz{uj:%u(j0>H%F^u5^vwuY1BVR's/hQ0<+g63PnFjm)`10C|;.{Nn{)FskFn&z'x%YY^Hc+t.o,&)W++q0H=hXgd4u&2E|~((0'}%rn[4yqWc($n$G,n{0M:VfJQ8Q6p*B&rdj(&&W.l52eW=t^YE2c,a0R<pf~^en$ytqf%Kw(+(PY>(r[:i^7hNaq;j0WLybr?0Z&It(4yTc(1$sMb#`|52.>OBguEf0]2bjqc$`s5B5cgFI(6%#tl&qx[fNK(.Vsgn0b/8j9iv7W8^`?^NJ(;%RXfgd)0UIieBP1X|0g0:7&8K9hA8Xue+9(@&qFfkjO0>.EKy77k(0l8/5Q},[z0*`&4eV(E$Kf_l+glvq6FJ+Fv(0q*2#S{YUJ1H+TFI8(J$W#zrK]0MFusY]Ud$0v)&ia@@<jJ#GsIpG(O${u<.FzO@pBru`Px.0{)[<Nr:x*K_K|8j:(T%{C_zs..'CDIei:+{1$.ybXvoSn:8g_I`W(Y$(#(OCuuMgCH`1h>v1)'*abO;9V4Zb8|z~(_$,dqVr|2nIB4dzn;e1/$qP#ecicD_N8wJu(d$C==YjYJ@tC/pXTA*14$cn]:m1W[=<g4<h(i${m2bg3#/rI:+]V$q19$vbff4T?fEsT0$>1@/#Lvj3^}1mZu>|FzN(rgOr<9Y<IKI]h+AI;1BtC:&KfH1nM<PI.(wqqz@>wT@Z'yu9c|B1G|em$BY2z?M$m%C(}$/b3,|#R;6h>UY32=1Lzi^K)fMn1YbXf9Z;+2kK163N7?w()~pJ2Rn'OF>*^qnJ?'8B]cQWZ>'Z~@RAt8O^G,oC?Rs){/zrFCDcxK[`$+quZC*EO<>+~7Xru+L'`Rx%}RRu;gCO0en%ZT;5ZH&'Y1V)N0`6rcocvO}'1@Lz=Pk%|XG5Ig*#U|?IT/)2Xe(yK[Cs$,ZL4|j[<Al@_^K$@uP&(T]@Rf(>4pH22^wjqV%C>W#X5V{~z;W<:_KZQ4cu<>[(9Rk_'k^P+++$9ow2B}0G}nDkj~V*N5HK,0i<gSR~u$f_ZV9*r>&g|&Fy1$m9S1/Xt,Ez&thS?y3]pg0Z]8}T$[$Sygv)|=hKS6/d<zHT'iFj+Y2eqaMZb9Tz{,Wl^[E/|h;aS;.8_Z?)/J7YYQ>+9BlZg3L^KQG/l9D0M).@P@&kRW;[#U[0M$UO`*8V?4q#SXihJzn4+(c'NZk*NlSr)19GZGa_9SE)l9wepvn:Z{(~bGidZq/`B[kKcn?[mtkl7SJ)cJ]Ku%.Y=PbPPvTiZv/]AfhgI60|'dGFLSO*SDvBN`&dqhrcQy=bZ{.%L%T3Jp9y9<R<uST.{L}e3K/./tn3.CR2[$0*?@pFRJEklnf~wSY'jk1S/v,UB//^EEd|[)*mdcd'2?@.*/qd_S_'hxb#B$cbx5Zy(@fU[/*p#A92gJ?1#HPt^Sd).7V:>fQ3OFiSVbz4[4*(Mdn]bq[/toTvOSi+rO|;6jG(okTXnP`<[9*wGFR#d[~#{6=&ySn&u_nPlF%0H<)y)r?W[>(GQgbn,'aIUZBKZSs&s`A~xhPXF%63ylbd[C(Q#<90dwj=G$PtMSx'{PjlNw4KlA[B0z<w[H(@*kt:bb)4J/Fj(S}*.hVWHW2q:P`;CCYJ[M(}Jv{%tu`>;dIna"
 
-theorem weight_0_9 : W 0 9 = (0x78dcdde414e57ca79b1dde88b1c93a7e213ffc3bdd10f7e823013ba2a5afd9673a89f3c26a9 : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
+theorem weight_0_9 : W 0 9 = (wn_0_9 : ℚ) / wd_0_9 := by
   unfold W weightW
   decide +kernel
 
 theorem check_0_9 : ∀ c ∈ cases selected 0 9,
-    0x78dcdde414e57ca79b1dde88b1c93a7e213ffc3bdd10f7e823013ba2a5afd9673a89f3c26a9 * xOf bands_0_9 c ≤
-      tOf bands_0_9 c * 0x1247e8fbf900000000000000000000000000000 * ((16 * 2^0)^9 * 2^200) := by
+    wn_0_9 * xOf bands_0_9 c ≤
+      tOf bands_0_9 c * wd_0_9 * ((16 * 2^0)^9 * 2^200) := by
   decide +kernel
 
 theorem hT_0_9 : ∀ c ∈ cases selected 0 9,
@@ -37,15 +39,17 @@ theorem sum_0_9 : ∑ c ∈ cases selected 0 9, tOf bands_0_9 c = 0x54b50d := by
   decide +kernel
 
 
-@[irreducible] def bands_1_9 : List TickRow := eval% decTickRows "0$5$wxLva8LV'JNpMKTxD0*5:h.#/6WZcpVrz[SZ?'0005KB:S2(.([PRV0YHp;*0066/93a7>^$JV(BbHk5Og%&B0;6Z+ztObP7VU*C6qfcOQ,mh'n6.RRy1rNuoCXO~V8;ep$v[0>4{{NY,j}2I[F`^d734's64vVC=6U_~,o1[uW5CC&(s0C5$hRk[#D(`nfkTahffA0J6Uv8kUAamz3]dO6ZXp;,'<0O6ysqj9sec|g~V6[CshS3Fx0T7$3M*%6%tkxBFx+_FB(D7.g(+6*Y#W<#bw&^%$Iht5(*$Ep0W4gA?XH`~w]CDjavrd10_6JI&4g#S|/@#jTStTU#){j0d6V08@J).9t$ie2p(5wB,+)0i6byP(a271,+^WernMZ+/8`0n7$%?f7qE;:;V*[oh=`;N4g50s6@mdkb.Cx+fk9Ug]+%#(8)0x6H,F$*^~3,Y8EWs>v{W)U.0}6PPG0aFV'gygi]~o5ie+)#1&6fFCV;)`@_D7X6]],(p/qp1+68PdAf0${o8W=+J1EIJ&eL116=7.,pUl2j4iWTd(O%O'WG166B;`fJ];z%(L]&v|s.^(Om1;6O81}1xe]}oa,EG[g,E*p>1@61PHJBjYE#o8ef0~l|(%L41E64_jfr^MOqevEg/S|+*&$g1J676S)rKH37SSyT_'+i|&OG1O6=+FgoTJM9vNK*91.rK'ULZ66.Ek]v/NMOIX^~0DwBW$t?Z;6K'MiVmug7|*1(LN/5***4Z@6]hJ8|6G3;HAdWN7~Rb.=}ZE6{IV/8J}&R+*Xjy(T4S3a)ZJ6Dk]{H)&GK>8H9+kUrj(y{R}62)8afqyBbLG`2~2Gxq%UWZM4_48W*j+<.N,z'yp4/S&66_J'a3Ff0GI6<avIUv&F?ZR4ddh)Xk0<^+h`iTNm0S+6?>)CU|ktR^q^0&edgn'z>ZW4{eJq>159_HSu_@0m4S16,Jc)jYpyj@1NvoqLN_$dtZ]4A&apnJ/E2tv?8fFp)S66.E:jh&^Ek}W{(SubVy$t6Zb4BRTKxdU:]@<J?UW@)S;61kW2Z*.2g3W>Q@Dr#*%PxZg4E.;bjv(+BLB]q1#o*S@68,G3fG'*|=c~s76&9$&_'Zl4P8aDs8nQ}6poY*)c,Zs7$^cD41n6(t93WEm.<IX>jvZx7$N@5`|_.Pqj6.B'=v6s;}{SO6,(jDk8uxOG'/1.v_}|$^vZ{48:v,mZyHBeh>#P~t'ST615f;UH6|sNZ,`+EO.3%GC[$4>74eQ)e>$m,MA@>P([+7$7}lwcbd6*o=WwvK{ap7y`[17$3/lx,Qok.$z&$^1IO,7(J[67$LpVm~R)'P6nH'Syapk;ewSi6.[bbICROA_WG^Xv>%?$x<[945nM3dtZ5BzWX:@@0'[@6|Cy#6*AIkOg|b~l:'A3pE[E6xyBuve[L0OkBLB~x'737Z[J7$0vu}d0p41~w.ORt9p66`4[O7$]>_B'r2%,rX2pg:?zO>S."
+private abbrev wn_1_9 : ℕ := 0xa33f4721890e4de6c923af304aee74fe5f64c449a8969b17cf53694cceb08a3af40054cd77
+private abbrev wd_1_9 : ℕ := 0x491fa3efe40000000000000000000000000000
+@[irreducible] def bands_1_9 : List TickRow := eval% decTickRows2 wn_1_9 (wd_1_9 * ((16 * 2^1)^9 * 2^200)) 16 "0$$wxLva8LV'JNpMKTx0):h.#/6WZcpVrz[SZ?0/KB:S2(.([PRV0YHp;05/93a7>^$JV(BbHk5Og0:Z+ztObP7VU*C6qfcOQ'm.RRy1rNuoCXO~V8;ep0={{NY,j}2I[F`^d73'r4vVC=6U_~,o1[uW5CC0C$hRk[#D(`nfkTahff0IUv8kUAamz3]dO6ZXp;0Nysqj9sec|g~V6[CshS0T$3M*%6%tkxBFx+_FB(D(**Y#W<#bw&^%$Iht5(*0VgA?XH`~w]CDjavrd0^JI&4g#S|/@#jTStTU#0cV08@J).9t$ie2p(5wB0hbyP(a271,+^WernMZ+0n$%?f7qE;:;V*[oh=`;N0r@mdkb.Cx+fk9Ug]+%#0wH,F$*^~3,Y8EWs>v{W0|PPG0aFV'gygi]~o5ie1%fFCV;)`@_D7X6]],(p1*8PdAf0${o8W=+J1EIJ10=7.,pUl2j4iWTd(O%O15B;`fJ];z%(L]&v|s.^1:O81}1xe]}oa,EG[g,E1?1PHJBjYE#o8ef0~l|(1D4_jfr^MOqevEg/S|+*1I76S)rKH37SSyT_'+i|1N=+FgoTJM9vNK*91.rKZ5.Ek]v/NMOIX^~0DwBWZ:K'MiVmug7|*1(LN/5*Z?]hJ8|6G3;HAdWN7~RbZD{IV/8J}&R+*Xjy(T4SZIDk]{H)&GK>8H9+kUrjR|2)8afqyBbLG`2~2GxqZL_48W*j+<.N,z'yp4S%6_J'a3Ff0GI6<avIUvZQddh)Xk0<^+h`iTNmS*?>)CU|ktR^q^0&edgnZV{eJq>159_HSu_@0mS0,Jc)jYpyj@1NvoqLN_Z[A&apnJ/E2tv?8fFpS5.E:jh&^Ek}W{(SubVyZaBRTKxdU:]@<J?UW@S:1kW2Z*.2g3W>Q@Dr#*ZfE.;bjv(+BLB]q1#oS?8,G3fG'*|=c~s76&9$ZkP8aDs8nQ}6poY*)cZs$^cD41n6(t93WEm.<IXZx$N@5`|_.Pqj6.B'=v6sSN,(jDk8uxOG'/1.v_}|Zz8:v,mZyHBeh>#P~tSS15f;UH6|sNZ,`+EO.3[#>74eQ)e>$m,MA@>P[+$7}lwcbd6*o=WwvK{ap[1$3/lx,Qok.$z&$^1IO,[6$LpVm~R)'P6nH'SyapkSh.[bbICROA_WG^Xv>%?[85nM3dtZ5BzWX:@@0[?|Cy#6*AIkOg|b~l:'A[DxyBuve[L0OkBLB~x'7[J$0vu}d0p41~w.ORt9p6[O$]>_B'r2%,rX2pg:?zO"
 
-theorem weight_1_9 : W 1 9 = (0xa33f4721890e4de6c923af304aee74fe5f64c449a8969b17cf53694cceb08a3af40054cd77 : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
+theorem weight_1_9 : W 1 9 = (wn_1_9 : ℚ) / wd_1_9 := by
   unfold W weightW
   decide +kernel
 
 theorem check_1_9 : ∀ c ∈ cases selected 1 9,
-    0xa33f4721890e4de6c923af304aee74fe5f64c449a8969b17cf53694cceb08a3af40054cd77 * xOf bands_1_9 c ≤
-      tOf bands_1_9 c * 0x491fa3efe40000000000000000000000000000 * ((16 * 2^1)^9 * 2^200) := by
+    wn_1_9 * xOf bands_1_9 c ≤
+      tOf bands_1_9 c * wd_1_9 * ((16 * 2^1)^9 * 2^200) := by
   decide +kernel
 
 theorem hT_1_9 : ∀ c ∈ cases selected 1 9,
@@ -57,15 +61,17 @@ theorem sum_1_9 : ∑ c ∈ cases selected 1 9, tOf bands_1_9 c = 0x35214a := by
   decide +kernel
 
 
-@[irreducible] def bands_2_9 : List TickRow := eval% decTickRows "0$6(4<sbtSdXVZ.}HhN2d$0)6cq7n9D1yC?zN][$@RY)008$1CkX7pHdK+T>BrF=@1U+s057v)w@Y'aQaKq5Gi?9=cE){0:8%7DpDJ23O/G_EV[C|V575,0?8&]hjpLc7i+.vX]MbZ2Ce@$0D8(ouc+4X,Jofc@4]NSrcrQ#0I7{HE#D:;QPCXH~c^mR,R*I0N8$UuYjao~mXkA063^6UN90#0S8$winb;HXNT>3O^%c3&aL2n0X8%sTT$(%l.yyZKx?wa$&h:30^7c_]|[Lv*`?]5)s3>NH~(F0c7tA%;B$T:{$@r,iM<kd#)m0h8$*nQwMOt+$~U/^7uvgpA+G0m8$[WVU@bABB{Q&AV{w3EI0P0r7OI1C:qT)6.|RcC7/xbg&f0w7]h3um+R(9y|KRc'VjCt's0|7jti&x_$?YS}c*S{WSx|)#1%8$0bBIvplFfMYg+Ak/&[@+n1*7DA)N&txaCf0J)[N(khF%k107KZe^^l^:p9Pg_`B]78F&H157SSxOF+e=O,$~($y59`}'*1:7htkaWkmNNK;6'f>`CSE(o1?798vg5elt;E|tM[HjQCJ$o1D7>2]+U5WWq~/^jPdm|h_%:1I7B3N+x2RZg?LL`Tft^DH%Y1N7KIp_F7O'9PZb0<:c&8^&GZ07J=NKp_fVjbpb/hPV},v&>Z57`.56i0>qsaL7h[4OwUl(*Z:7ixCQM$V88ZfFQ=dLqP%(wZ?8$*sCn=f,AdQWNa?n0@4B+HZD8$`>mxXs]b_#._h@e6X&Y0mZI7Z?F8.uig}0krK3W6J4s'`ZN8(`Ex`3B*rCoZO*e)~N{%OaZS8*.,[Qad|(Ty4oB1K3RWVZtZX8.6@aGM@bD}w|:mAMLZY=sfZ^8&gU[jUxFDtX+sg8bQvh>@rZc8&OB(n,xC<'Itp1dR0)K5>sZh8'Ir;K*yQ6hYd<Z:kY0ynF.Zm8)0bhXEd&@LPJ>[,92{(dSFZr8%E871i%nweq+3^Dd9t#i6=Zw8%AiAD_p`[;z6B=Dl|Su<5~Z|8%x|0yA}g4St9^bZ&[gH}:^[%8'5wQJLjsSe[1OROcH{<cDH[*8$xPWXyP:]:KjR(t}'_Z+2t[08$p[SQw$t}&9WS4TINCGR26[58%=~$,sbQOP&&$>;&jczg5a[:8&<8*_g%gJB;s;zP.EY:7=8[?8$SQ/Qa=|dqX>>t4+qCo@/l[D8$M}(:TO~FprDDZ[2U2VQ/A[I8$lg`mYcB[@F}liIe'bC=1s[N8%UxQgq?5y|32%zL6Xt#W7e"
+private abbrev wn_2_9 : ℕ := 0x1383f25ed4d14389c36a90d7d01ba1f589d07a8d096db97c1a0f2953757173be6537c1d08d
+private abbrev wd_2_9 : ℕ := 0x1247e8fbf900000000000000000000000000000
+@[irreducible] def bands_2_9 : List TickRow := eval% decTickRows2 wn_2_9 (wd_2_9 * ((16 * 2^2)^9 * 2^200)) 18 "0#(4<sbtSdXVZ.}HhN2d0(cq7n9D1yC?zN][$@RY00$1CkX7pHdK+T>BrF=@1U04v)w@Y'aQaKq5Gi?9=cE0:%7DpDJ23O/G_EV[C|V570?&]hjpLc7i+.vX]MbZ2Ce0D(ouc+4X,Jofc@4]NSrcr0H{HE#D:;QPCXH~c^mR,R0N$UuYjao~mXkA063^6UN90S$winb;HXNT>3O^%c3&aL0X%sTT$(%l.yyZKx?wa$&h0]c_]|[Lv*`?]5)s3>NH~0btA%;B$T:{$@r,iM<kd#0h$*nQwMOt+$~U/^7uvgpA0m$[WVU@bABB{Q&AV{w3EI0qOI1C:qT)6.|RcC7/xbg0v]h3um+R(9y|KRc'VjCt0{jti&x_$?YS}c*S{WSx|1%$0bBIvplFfMYg+Ak/&[@1)DA)N&txaCf0J)[N(khF1/KZe^^l^:p9Pg_`B]78F14SSxOF+e=O,$~($y59`}19htkaWkmNNK;6'f>`CSE1>98vg5elt;E|tM[HjQCJ1C>2]+U5WWq~/^jPdm|h_1HB3N+x2RZg?LL`Tft^DH1MKIp_F7O'9PZb0<:c&8^Z/J=NKp_fVjbpb/hPV},vZ4`.56i0>qsaL7h[4OwUlZ9ixCQM$V88ZfFQ=dLqP%Z?$*sCn=f,AdQWNa?n0@4BZD$`>mxXs]b_#._h@e6X&YZHZ?F8.uig}0krK3W6J4sZN(`Ex`3B*rCoZO*e)~N{%ZS*.,[Qad|(Ty4oB1K3RWVZX.6@aGM@bD}w|:mAMLZY=Z^&gU[jUxFDtX+sg8bQvh>Zc&OB(n,xC<'Itp1dR0)K5Zh'Ir;K*yQ6hYd<Z:kY0ynZm)0bhXEd&@LPJ>[,92{(dZr%E871i%nweq+3^Dd9t#iZw%AiAD_p`[;z6B=Dl|Su<Z|%x|0yA}g4St9^bZ&[gH}[%'5wQJLjsSe[1OROcH{<c[*$xPWXyP:]:KjR(t}'_Z+[0$p[SQw$t}&9WS4TINCGR[5%=~$,sbQOP&&$>;&jczg[:&<8*_g%gJB;s;zP.EY:7[?$SQ/Qa=|dqX>>t4+qCo@[D$M}(:TO~FprDDZ[2U2VQ[I$lg`mYcB[@F}liIe'bC=[N%UxQgq?5y|32%zL6Xt#W"
 
-theorem weight_2_9 : W 2 9 = (0x1383f25ed4d14389c36a90d7d01ba1f589d07a8d096db97c1a0f2953757173be6537c1d08d : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
+theorem weight_2_9 : W 2 9 = (wn_2_9 : ℚ) / wd_2_9 := by
   unfold W weightW
   decide +kernel
 
 theorem check_2_9 : ∀ c ∈ cases selected 2 9,
-    0x1383f25ed4d14389c36a90d7d01ba1f589d07a8d096db97c1a0f2953757173be6537c1d08d * xOf bands_2_9 c ≤
-      tOf bands_2_9 c * 0x1247e8fbf900000000000000000000000000000 * ((16 * 2^2)^9 * 2^200) := by
+    wn_2_9 * xOf bands_2_9 c ≤
+      tOf bands_2_9 c * wd_2_9 * ((16 * 2^2)^9 * 2^200) := by
   decide +kernel
 
 theorem hT_2_9 : ∀ c ∈ cases selected 2 9,

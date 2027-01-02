@@ -17,15 +17,17 @@ namespace InteriorFold.Bands
 open TickCodec
 set_option Elab.async false
 
-@[irreducible] def bands_0_5 : List TickRow := eval% decTickRows ")$0%D%a.`8o[]#G$))0'*5p6s{aT?b=$)/0*.0/%XF+hvB:$)40'|7:(}5*/G&4$):1A^RTr_)$h/Vb)%O)?2$xQD^FIgvXzgYP2M)D2&75yaf>Bg%kr~J<+)I2$'h:TZDqYq6)hp*v)N2$74(&L7MYO)|TP,,)S2$Tf3&cMF_4JHz2/V)X2%F5T+vUFm{~Kwv5q)^1cN~(1z++i|MP5(7)c1jNp=7l+RtgX[U(l)h1~3(bhc=+yFNmX*K)m2$T8b_r/_@.wBL+/R)r1S:UK'fnLFq7%x&z)w1YxjItZ3E/&`k+'Q)|1i^;7n2yOCE<8a(f*%2$2aXdyzU>Sc`=c+f**1Fe~IRU_=;RMy$%v*01J>zQ9,h`z66Re&6*51SD*mt@Io%^)v[&z*:1jG6'$N]QHyY>x(l*?1:b12o%(Fc*0:e$u*D1=M]h2ZC3osI':%/*I1AeLNTbxB{Es7V%O*N1KN|/aB&g7O205&>T91*Rf}E*hZ30Nue^T?1HYL1>jXJgAKv+&(TD1]pZQc5<a0Drc('gTI1:..uai$u+@cJ:$qTN2(YI$rg58Unox#/MxTS2*N&b(c]UxA.]Y<[|TX2.td>(|f:b(jJr`vYT^2&O9XaS?qF)7Y>,>+Tc2&[Cr5~IuMLmb5#?,Th2%l@k9[OpX24>ew8yTm2')zH+@f3ph/r}HBWTr2$knA`te`IjS3'j1HTw2$rjdt~3yihL_yS1}T|2%$/JvuP'p'^svy3+U%2%yi5qvYvf%LPaW:(U*2$:)j?I&}ghy9%j,BU02$==gRR:$d{N{cA,[U52$b3)pCw&k=Efav0YU:2%K9o#(t^u/CGzE6<U?2$&=KaSnB^w/$sU*kUD2$'ttQ~IvoNb1kg*wUI2$EPuVD_)C)c@RY.>UN2$zL[V;m%TwqjuG2["
+private abbrev wn_0_5 : ℕ := 0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d
+private abbrev wd_0_5 : ℕ := 0x1247e8fbf900000000000000000000000000000
+@[irreducible] def bands_0_5 : List TickRow := eval% decTickRows2 wn_0_5 (wd_0_5 * ((16 * 2^0)^5 * 2^200)) 12 ")#%D%a.`8o[]#G)('*5p6s{aT?b=).*.0/%XF+hvB:)3'|7:(}5*/G&4)9A^RTr_)$h/Vb))?$xQD^FIgvXzgYP)D&75yaf>Bg%kr~J)I$'h:TZDqYq6)hp)N$74(&L7MYO)|TP)S$Tf3&cMF_4JHz2)X%F5T+vUFm{~Kwv)]cN~(1z++i|MP5)bjNp=7l+RtgX[U)g~3(bhc=+yFNmX)m$T8b_r/_@.wBL+)qS:UK'fnLFq7%x)vYxjItZ3E/&`k+){i^;7n2yOCE<8a*%$2aXdyzU>Sc`=c*)Fe~IRU_=;RMy$*/J>zQ9,h`z66Re*4SD*mt@Io%^)v[*9jG6'$N]QHyY>x*>:b12o%(Fc*0:e*C=M]h2ZC3osI':*HAeLNTbxB{Es7V*MKN|/aB&g7O205T9*Rf}E*hZ30NueT>HYL1>jXJgAKv+TC]pZQc5<a0Drc(TH:..uai$u+@cJ:TN(YI$rg58Unox#/TS*N&b(c]UxA.]Y<TX.td>(|f:b(jJr`T^&O9XaS?qF)7Y>,Tc&[Cr5~IuMLmb5#Th%l@k9[OpX24>ewTm')zH+@f3ph/r}HTr$knA`te`IjS3'jTw$rjdt~3yihL_yST|%$/JvuP'p'^svyU%%yi5qvYvf%LPaWU*$:)j?I&}ghy9%jU0$==gRR:$d{N{cAU5$b3)pCw&k=EfavU:%K9o#(t^u/CGzEU?$&=KaSnB^w/$sUUD$'ttQ~IvoNb1kgUI$EPuVD_)C)c@RYUN$zL[V;m%TwqjuG"
 
-theorem weight_0_5 : W 0 5 = (0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
+theorem weight_0_5 : W 0 5 = (wn_0_5 : ℚ) / wd_0_5 := by
   unfold W weightW
   decide +kernel
 
 theorem check_0_5 : ∀ c ∈ cases selected 0 5,
-    0x24a748aa9256b842d0e521696b14f05264de6708b34a661ca8f0e2d6c30ad1630e96728661d * xOf bands_0_5 c ≤
-      tOf bands_0_5 c * 0x1247e8fbf900000000000000000000000000000 * ((16 * 2^0)^5 * 2^200) := by
+    wn_0_5 * xOf bands_0_5 c ≤
+      tOf bands_0_5 c * wd_0_5 * ((16 * 2^0)^5 * 2^200) := by
   decide +kernel
 
 theorem hT_0_5 : ∀ c ∈ cases selected 0 5,
@@ -37,15 +39,17 @@ theorem sum_0_5 : ∑ c ∈ cases selected 0 5, tOf bands_0_5 c = 0xd84d := by
   decide +kernel
 
 
-@[irreducible] def bands_1_5 : List TickRow := eval% decTickRows ")$0@PQ0l/rfpT|z$))0QF).;.^`QIZ,$)/1$*l5^qlX(AIA?$)42%5_].n/|F=<Vfi/)920@UuvwS3y]Z2x6a)>2501S*{o]~qR3gsy)D2?soR9Pe1}Wn_I;$R)H2+WC[|]'WT)7|]2N)M2,zrT,O0eBFVl;>U)R20i5A(*%Bv2;iSxc)X27s.,<^rg.|Q'|2$*)]2(BAa8&5~Gy>EUi>)b2(}cUu3<4}e.Y`;B)g2*`c8W6BMjCkY^~J)l2/x6g$RpPM&QQzU_)q2&mD?*5|FD3m8yu7)v2'?lL*]F:hoemwA9){2(Nu5;m)cXg]chI?*$2+CGEU$IqFd((tVM*)2%gp6JSMq4IDZpt2*/2&%)pQKjrVo:@5j3*42&gG?xu#]6}y<QF7*92(NxowI;<smHOpR?*>2$kCc;1r31^rctS,*C2$~{[eF#._u2~Wg.*H2%B#h5@=ZeAtW1r0*M2&+}K=*19wIWl{b4T41Yi?%BA(~](@ZK&T92%F0c:]i[dEbJ$t0T>2&Y&V./EVqC$cnP6TC2(Kp,76OB;v&HW>?TH2$|P)4IxBCDa(Xm.TN2<l*U,}i0wj,yeU$CTS2EQz(`'T._8lhTG$nTX2U3W~n6n@[}'U@O%`T]22^Y;<Io{Nczju8lTb24CdxZh[D0K:69UuTh2:?];tpsU9b5E,<$7Tm2Dc=k1ouB0)e<F7$jTq2/|?0TYFB(B@csh`Tv2.MVXXR{1FJ|@k>WT{220/7HzYKUwthJLjU%28`+%Chl)Pt%cB($/U)2+])Lmz|2FlVDyGNU/2+vvbytsqmw]j|oPU42/emgoMtRQ/A5zl^U924~{E9ljbF7Kpw}xU>2*9`Gf=7@id^xccHUC2*L9+BaLaG$1|w4IUH2,fOna/07DP<x8bTUM21ne*V$Go']boTUi"
+private abbrev wn_1_5 : ℕ := 0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489
+private abbrev wd_1_5 : ℕ := 0x491fa3efe40000000000000000000000000000
+@[irreducible] def bands_1_5 : List TickRow := eval% decTickRows2 wn_1_5 (wd_1_5 * ((16 * 2^1)^5 * 2^200)) 12 ")#@PQ0l/rfpT|z)(QF).;.^`QIZ,)/$*l5^qlX(AIA?)5%5_].n/|F=<Vfi):0@UuvwS3y]Z2x6)?501S*{o]~qR3gs)D?soR9Pe1}Wn_I;)I+WC[|]'WT)7|]2)N,zrT,O0eBFVl;>)S0i5A(*%Bv2;iSx)X7s.,<^rg.|Q'|2)^(BAa8&5~Gy>EUi)c(}cUu3<4}e.Y`;)h*`c8W6BMjCkY^~)m/x6g$RpPM&QQzU)r&mD?*5|FD3m8yu)w'?lL*]F:hoemwA)|(Nu5;m)cXg]chI*%+CGEU$IqFd((tV**%gp6JSMq4IDZpt*0&%)pQKjrVo:@5j*5&gG?xu#]6}y<QF*:(NxowI;<smHOpR*?$kCc;1r31^rctS*D$~{[eF#._u2~Wg*I%B#h5@=ZeAtW1r*N&+}K=*19wIWl{bT4Yi?%BA(~](@ZKT:%F0c:]i[dEbJ$tT?&Y&V./EVqC$cnPTD(Kp,76OB;v&HW>TI$|P)4IxBCDa(XmTN<l*U,}i0wj,yeUTSEQz(`'T._8lhTGTXU3W~n6n@[}'U@OT^2^Y;<Io{Nczju8Tc4CdxZh[D0K:69UTh:?];tpsU9b5E,<TmDc=k1ouB0)e<F7Tr/|?0TYFB(B@cshTw.MVXXR{1FJ|@k>T|20/7HzYKUwthJLU%8`+%Chl)Pt%cB(U*+])Lmz|2FlVDyGU0+vvbytsqmw]j|oU5/emgoMtRQ/A5zlU:4~{E9ljbF7Kpw}U?*9`Gf=7@id^xccUD*L9+BaLaG$1|w4UI,fOna/07DP<x8bUN1ne*V$Go']boTU"
 
-theorem weight_1_5 : W 1 5 = (0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 : ℚ) / 0x491fa3efe40000000000000000000000000000 := by
+theorem weight_1_5 : W 1 5 = (wn_1_5 : ℚ) / wd_1_5 := by
   unfold W weightW
   decide +kernel
 
 theorem check_1_5 : ∀ c ∈ cases selected 1 5,
-    0x21bb4e3ad86bd62ca0c565826bd9c379694644aa924198b746c48eb2ab9ce822e8c602e489 * xOf bands_1_5 c ≤
-      tOf bands_1_5 c * 0x491fa3efe40000000000000000000000000000 * ((16 * 2^1)^5 * 2^200) := by
+    wn_1_5 * xOf bands_1_5 c ≤
+      tOf bands_1_5 c * wd_1_5 * ((16 * 2^1)^5 * 2^200) := by
   decide +kernel
 
 theorem hT_1_5 : ∀ c ∈ cases selected 1 5,
@@ -57,15 +61,17 @@ theorem sum_1_5 : ∑ c ∈ cases selected 1 5, tOf bands_1_5 c = 0xa49 := by
   decide +kernel
 
 
-@[irreducible] def bands_2_5 : List TickRow := eval% decTickRows ")$1'R6wl>j1{%2V4$))1.wi|k<TF:[oqH$)/2lQ/EfZ6nkJ}vXb$)43$.Q+aER%jf7`lme$)93$Nb<6vA~{qd]EX8$)>3%$bZfcN{V|QLt'$$)C3&>bz<C5wy)J#_(:%)H2zc~oek@~gv}u)x$)M3$+WzzH~d~so`(Oi$)R3$H)/nY@q$IZtDuz$)W3%3N)1Da%qx1~6QM$)]2V;PxpFD5slJ+T|$)b2[i9.rw7P~;;{1s$)g2lN?nA4.<7gW;A$$)l3$9%yb^ziw4xgjy]$)q2G'j$ZwVrfL=3$v$)v2K]39<Equ$w>?:S$){2VBZm}F:kjKu_nE$*$2qf%EWypW7^'}.M$*)2=12(3ih,#rAGJo$*/2?d*qKY^QZMm,1A$*42F9|<m[RGlxoA.r$*92V3g'&Rj+kdNwgg$*>24@jU`8.KoX6oPX$*C26@1FQ(QZ#VymMi$*H29E9qI?AiS(H>2A$*M2@Fpat:88r.h4cp$T/24OfiECJ|rn|u1Q$T429%yLL44#VJve}6$T92>3(4{m)}>=HF=N$T>2Jf8zon4MuK@*2p$TC2_x7D9=k<NENj{|$TH27n*ZfJMYBF]`pC$TM3%g&wIEp|xr`GuRF%TR3&b_|l|.)*'a=x]A%TW3(Gi(~h>p.Gaz5?E&T]3$f3LdT|0wy4<+5G$Tb3$iGRy,sDZk6}^/R$Tg3%H7tBZhL6).aC5c$Tl3&ELmbRNO%2|ug^*%Tq3$#O*lp.)~iN65PN$Tv3$+)?l*bJRH>ruS$$T{3$MW_Cmj8nsJRJ`T$U$3%09s7@lwLj*g*[6$U)2u&u{BbGZeQ0%)6$U/2wCX/>]G:)brV[o$U43$6/RVrQZR3tSD*%$U93$gnzZ/2&=c,psaT$U>2gey<c8yXf^Q>fa$UC2iH{nhc2}?k2z)>$UH2~;9<bxqMh<;Wow$UM3$Hlee35,@PE56&.$"
+private abbrev wn_2_5 : ℕ := 0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d
+private abbrev wd_2_5 : ℕ := 0x1247e8fbf900000000000000000000000000000
+@[irreducible] def bands_2_5 : List TickRow := eval% decTickRows2 wn_2_5 (wd_2_5 * ((16 * 2^2)^5 * 2^200)) 13 ")#'R6wl>j1{%2V4)(.wi|k<TF:[oqH)/lQ/EfZ6nkJ}vXb)5$.Q+aER%jf7`lme):$Nb<6vA~{qd]EX8)?%$bZfcN{V|QLt'$)D&>bz<C5wy)J#_(:)Hzc~oek@~gv}u)x)N$+WzzH~d~so`(Oi)S$H)/nY@q$IZtDuz)X%3N)1Da%qx1~6QM)]V;PxpFD5slJ+T|)b[i9.rw7P~;;{1s)glN?nA4.<7gW;A$)m$9%yb^ziw4xgjy])qG'j$ZwVrfL=3$v)vK]39<Equ$w>?:S){VBZm}F:kjKu_nE*$qf%EWypW7^'}.M*)=12(3ih,#rAGJo*/?d*qKY^QZMm,1A*4F9|<m[RGlxoA.r*9V3g'&Rj+kdNwgg*>4@jU`8.KoX6oPX*C6@1FQ(QZ#VymMi*H9E9qI?AiS(H>2A*M@Fpat:88r.h4cpT/4OfiECJ|rn|u1QT49%yLL44#VJve}6T9>3(4{m)}>=HF=NT>Jf8zon4MuK@*2pTC_x7D9=k<NENj{|TH7n*ZfJMYBF]`pCTN%g&wIEp|xr`GuRFTS&b_|l|.)*'a=x]ATX(Gi(~h>p.Gaz5?ET^$f3LdT|0wy4<+5GTc$iGRy,sDZk6}^/RTh%H7tBZhL6).aC5cTm&ELmbRNO%2|ug^*Tr$#O*lp.)~iN65PNTw$+)?l*bJRH>ruS$T|$MW_Cmj8nsJRJ`TU%%09s7@lwLj*g*[6U)u&u{BbGZeQ0%)6U/wCX/>]G:)brV[oU5$6/RVrQZR3tSD*%U:$gnzZ/2&=c,psaTU>gey<c8yXf^Q>faUCiH{nhc2}?k2z)>UH~;9<bxqMh<;WowUN$Hlee35,@PE56&."
 
-theorem weight_2_5 : W 2 5 = (0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d : ℚ) / 0x1247e8fbf900000000000000000000000000000 := by
+theorem weight_2_5 : W 2 5 = (wn_2_5 : ℚ) / wd_2_5 := by
   unfold W weightW
   decide +kernel
 
 theorem check_2_5 : ∀ c ∈ cases selected 2 5,
-    0x3e0fce22aa39e10888fbfb3fecd32e86434e9f8146823c9b3b41ccc8062fd49eaf82cbe1d * xOf bands_2_5 c ≤
-      tOf bands_2_5 c * 0x1247e8fbf900000000000000000000000000000 * ((16 * 2^2)^5 * 2^200) := by
+    wn_2_5 * xOf bands_2_5 c ≤
+      tOf bands_2_5 c * wd_2_5 * ((16 * 2^2)^5 * 2^200) := by
   decide +kernel
 
 theorem hT_2_5 : ∀ c ∈ cases selected 2 5,
