@@ -36,6 +36,26 @@ class ReplayTest(unittest.TestCase):
         return subprocess.run([sys.executable, "-I", "-B", TOOL, *args], cwd=self.root,
                               env=env, capture_output=True, text=True, timeout=15)
 
+    def test_check_rejects_external_note(self):
+        self.add("alpha", "")
+        note = self.notes / "Note.md"
+        outside = self.root / "outside.md"
+        note.rename(outside)
+        note.symlink_to(outside)
+        result = self.replay("--check", "--jobs", "2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("citation outside docs", result.stderr)
+
+    def test_parallel_check(self):
+        for name in ("alpha", "beta"):
+            self.add(name, "raise SystemExit(1)")
+        self.assertEqual(self.replay("--check", "--jobs", "2").returncode, 0)
+        self.assertNotEqual(self.replay("--jobs", "2").returncode, 0)
+        (self.notes / "Note.md").write_text("")
+        result = self.replay("--check", "--jobs", "2")
+        self.assertNotEqual(result.returncode, 0)
+        self.assertIn("alpha: missing citation", result.stderr)
+
     def test_isolated_replay_and_summary(self):
         self.add("sample", """
 import sys

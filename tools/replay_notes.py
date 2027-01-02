@@ -1,5 +1,6 @@
 """Replay the published reduction checks from the checkout root (Python 3.11+, POSIX)."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 from functools import cache
 import hashlib
 import os
@@ -24,7 +25,7 @@ PROBES = {
 }
 
 
-def load_checks(selected):
+def load_checks(selected, jobs=1):
     with (NOTES / "replay.toml").open("rb") as f:
         checks = tomllib.load(f)
     scripts = {p.stem for p in SCRIPTS.glob("*.py")}
@@ -35,66 +36,80 @@ def load_checks(selected):
     if not names:
         raise ValueError("no scripts found")
 
-    for name, spec in checks.items():
-        if name not in names:
-            continue
-        if spec == {"uncited": True}:
-            continue
-        note = spec["note"]
-        if not isinstance(note, str) or not note.endswith(".md"):
-            raise ValueError(f"{name}: expected a Markdown note")
-        if not re.search(rf"\b{re.escape(name)}\.py\b", (NOTES / note).read_text()):
-            raise ValueError(f"{name}: missing citation in {note}")
-        if "helper" in spec or "missing" in spec:
-            reason = spec.get("helper", spec.get("missing"))
-            if len(spec) != 2 or not isinstance(reason, str) or not reason.strip():
-                raise ValueError(f"{name}: expected one skip reason")
-            if "helper" in spec:
-                consumer = checks.get(reason, {})
-                if reason not in scripts or not ("lines" in consumer or "line_count" in consumer):
-                    raise ValueError(f"{name}: invalid consumer {reason}")
-            continue
-        extra = spec.keys() - {
-            "note", "args", "needs", "commits", "git_input", "lines", "line_count", "stream",
-            "exporter", "report_inputs", "sha256",
-        }
-        if extra:
-            raise ValueError(f"{name}: unknown fields {sorted(extra)}")
-        for field in ("args", "needs", "commits", "lines"):
-            values = spec.get(field, [])
-            if not isinstance(values, list) or not all(isinstance(v, str) and v for v in values):
-                raise ValueError(f"{name}: invalid {field}")
-        for commit in spec.get("commits", []):
-            if not re.fullmatch("[0-9a-f]{40}", commit):
-                raise ValueError(f"{name}: invalid commit {commit!r}")
-        if "git_input" in spec and not re.fullmatch(r"[0-9a-f]{40}:[\w./-]+", spec["git_input"]):
-            raise ValueError(f"{name}: invalid git_input")
-        if "{input}" in spec.get("args", []) and "git_input" not in spec:
-            raise ValueError(f"{name}: missing git_input")
-        if "exporter" in spec:
-            if spec["exporter"] not in scripts or {"args", "git_input"} & spec.keys():
-                raise ValueError(f"{name}: expected a script exporting the sole input directory")
-        if "report_inputs" in spec:
-            batches = spec["report_inputs"]
-            if (not isinstance(batches, list) or not batches
-                    or {"args", "git_input", "exporter"} & spec.keys()
-                    or any(not isinstance(batch, list)
-                           or not all(isinstance(v, str) and v for v in batch) for batch in batches)):
-                raise ValueError(f"{name}: expected report_inputs with one argument list per batch")
-        if "sha256" in spec and not re.fullmatch("[0-9a-f]{64}", spec["sha256"]):
-            raise ValueError(f"{name}: invalid sha256")
-        lines = spec.get("lines", [])
-        if spec.get("stream", "stdout") not in ("stdout", "stderr"):
-            raise ValueError(f"{name}: invalid stream")
-        if "line_count" in spec:
-            count = spec["line_count"]
-            if type(count) is not int or count <= 0 or "lines" in spec:
-                raise ValueError(f"{name}: expected a positive line_count instead of lines")
-        elif not 1 <= len(lines) <= 2 or any(not s.strip() or "\n" in s or "\r" in s for s in lines):
-            raise ValueError(f"{name}: expected one or two output lines")
-        if set(spec.get("needs", [])) - {"c++", "git", "pkg-config", *PROBES}:
-            raise ValueError(f"{name}: unknown prerequisite")
+    entries = [(name, spec) for name, spec in checks.items()
+               if name in names and spec != {"uncited": True}]
+    if jobs == 1:
+        for entry in entries:
+            check_entry(entry, scripts, checks)
+    else:
+        # Only read notes. Surface the first error in manifest order.
+        with ThreadPoolExecutor(max_workers=jobs) as pool:
+            for _ in pool.map(lambda entry: check_entry(entry, scripts, checks), entries):
+                pass
     return {name: spec for name, spec in checks.items() if name in names}
+
+
+def check_entry(entry, scripts, checks):
+    name, spec = entry
+    note = spec["note"]
+    if not isinstance(note, str) or not note.endswith(".md"):
+        raise ValueError(f"{name}: expected a Markdown note")
+    # The manifest includes ../CHECKLIST.md alongside the reduction notes.
+    path = (NOTES / note).resolve()
+    if not path.is_relative_to(NOTES.parent.resolve()):
+        raise ValueError(f"{name}: citation outside docs")
+    if not re.search(rf"\b{re.escape(name)}\.py\b", path.read_text()):
+        raise ValueError(f"{name}: missing citation in {note}")
+    if "helper" in spec or "missing" in spec:
+        reason = spec.get("helper", spec.get("missing"))
+        if len(spec) != 2 or not isinstance(reason, str) or not reason.strip():
+            raise ValueError(f"{name}: expected one skip reason")
+        if "helper" in spec:
+            consumer = checks.get(reason, {})
+            if reason not in scripts or not ("lines" in consumer or "line_count" in consumer):
+                raise ValueError(f"{name}: invalid consumer {reason}")
+        return
+    extra = spec.keys() - {
+        "note", "args", "needs", "commits", "git_input", "lines", "line_count", "stream",
+        "exporter", "report_inputs", "sha256",
+    }
+    if extra:
+        raise ValueError(f"{name}: unknown fields {sorted(extra)}")
+    for field in ("args", "needs", "commits", "lines"):
+        values = spec.get(field, [])
+        if not isinstance(values, list) or not all(isinstance(v, str) and v for v in values):
+            raise ValueError(f"{name}: invalid {field}")
+    for commit in spec.get("commits", []):
+        if not re.fullmatch("[0-9a-f]{40}", commit):
+            raise ValueError(f"{name}: invalid commit {commit!r}")
+    if "git_input" in spec and not re.fullmatch(r"[0-9a-f]{40}:[\w./-]+", spec["git_input"]):
+        raise ValueError(f"{name}: invalid git_input")
+    if "{input}" in spec.get("args", []) and "git_input" not in spec:
+        raise ValueError(f"{name}: missing git_input")
+    if "exporter" in spec:
+        if spec["exporter"] not in scripts or {"args", "git_input"} & spec.keys():
+            raise ValueError(f"{name}: expected a script exporting the sole input directory")
+    if "report_inputs" in spec:
+        batches = spec["report_inputs"]
+        if (not isinstance(batches, list) or not batches
+                or {"args", "git_input", "exporter"} & spec.keys()
+                or any(not isinstance(batch, list)
+                       or not all(isinstance(v, str) and v for v in batch) for batch in batches)):
+            raise ValueError(f"{name}: expected report_inputs with one argument list per batch")
+    if "sha256" in spec and not re.fullmatch("[0-9a-f]{64}", spec["sha256"]):
+        raise ValueError(f"{name}: invalid sha256")
+    lines = spec.get("lines", [])
+    if spec.get("stream", "stdout") not in ("stdout", "stderr"):
+        raise ValueError(f"{name}: invalid stream")
+    if "line_count" in spec:
+        count = spec["line_count"]
+        if type(count) is not int or count <= 0 or "lines" in spec:
+            raise ValueError(f"{name}: expected a positive line_count instead of lines")
+    elif not 1 <= len(lines) <= 2 or any(not s.strip() or "\n" in s or "\r" in s for s in lines):
+        raise ValueError(f"{name}: expected one or two output lines")
+    if set(spec.get("needs", [])) - {"c++", "git", "pkg-config", *PROBES}:
+        raise ValueError(f"{name}: unknown prerequisite")
+
 
 
 @cache
@@ -275,7 +290,10 @@ def main():
     parser.add_argument("--check", action="store_true", help="check manifest and citations without running scripts")
     parser.add_argument("--shard", nargs=2, type=int, metavar=("INDEX", "COUNT"),
                         help="run one zero-based slice of the full inventory")
+    parser.add_argument("--jobs", type=int, default=1, help="parallel readers for --check only")
     opts = parser.parse_args()
+    if opts.jobs < 1 or (opts.jobs != 1 and not opts.check):
+        parser.error("--jobs must be positive and parallelism requires --check")
     if opts.shard:
         index, count = opts.shard
         if opts.scripts or not 0 <= index < count:
@@ -283,7 +301,7 @@ def main():
     if opts.timeout <= 0:
         parser.error("--timeout must be positive")
     try:
-        checks = load_checks(opts.scripts)
+        checks = load_checks(opts.scripts, opts.jobs)
     except (KeyError, OSError, TypeError, ValueError) as exc:
         parser.error(str(exc))
     if opts.check:
