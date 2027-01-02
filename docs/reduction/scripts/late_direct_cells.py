@@ -6,6 +6,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import late_direct_pair_page as pg
 from late_direct_blocks import blocks, stream
+from late_direct_codec import compact
 from late_direct_full_bills import order, encode
 from late_direct_rounded_pool import evaluate, replay
 from late_direct_root import check
@@ -57,7 +58,7 @@ def cell(n,content,idx,mapping):
         'def tape (u : Nat) : Tape :=',
         f'  ⟨2^4096,key,row u,fun b => (prices b).book key indexMap b {n}⟩','',
         f'end {ns}.Shared.N{n}','']
-    return '\n'.join(lines),sizes
+    return compact('\n'.join(lines)),sizes
 def generate(path, content):
     idx=pg.directory(content[1])
     mapping=order(idx,content[2])

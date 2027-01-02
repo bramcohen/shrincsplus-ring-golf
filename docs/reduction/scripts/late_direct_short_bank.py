@@ -6,6 +6,7 @@ import sys
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from late_direct_blocks import generate, replay
+from late_direct_codec import compact
 
 
 def keep(deck):
@@ -18,4 +19,4 @@ def keep(deck):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Enable assertions")
-    print(generate(keep(replay.R.generate(verify=True))), end="")
+    print(compact(generate(keep(replay.R.generate(verify=True)))), end="")

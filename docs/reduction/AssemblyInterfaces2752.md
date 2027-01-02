@@ -142,3 +142,25 @@ and `∀ h x, LogCap.Local SignerLog.sub h x`. A termination proof fits
 the final field. It does not supply the local run argument of this
 assembler. Given a closed result, `⟨502029, proof⟩` supplies the
 existential checklist target.
+
+## Integration on the January bundle
+
+The [conditional certificate and adapters](https://github.com/bramcohen/shrincsplus-ring-golf/pull/623)
+target the integration bundle because this snapshot of main lacks
+`SignLogCompleteAssembly2752`. The [input list](https://github.com/bramcohen/shrincsplus-ring-golf/blob/c476312a8c23640a79e2b03b5603fad90906f2a2/docs/reduction/CertificateInputs2752.md)
+records the supplier names and the two probes at that revision.
+
+* `Uniform2752Certificate2752.images2752_certificate` fixes the verifier
+  bound at `502029`. It needs signing price, reader inputs, common rows,
+  the terminal comparison, the joint bound and the owner walk.
+* `Uniform2752Certificate2752.certificate_reduced` uses the load checks
+  for both retained premises. It still needs the sheet trace proofs,
+  reader inputs, joint source and pair estimates, and the offer and down
+  transitions. The corrected owner invariant allows the entry witness
+  to change on resume.
+
+For validation, build `Uniform2752Certificate2752` first and
+`Uniform2752CertificateReduced` with the full tables. The latter probe
+stopped before elaboration at ten excluded tables, measured with
+`tools/build.py` on `8693f9d98a`. Neither a successful import check nor
+an axiom report alone closes the remaining theorem arguments.
