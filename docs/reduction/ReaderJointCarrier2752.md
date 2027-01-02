@@ -326,3 +326,26 @@ winnerAtDrawOfLocal. The release comparison can be used to
 supply CacheLocal by cacheLocal_iff_release. It is a premise
 about the shared draw's readout, so this step does not require
 equating its receipts to the old winner catalog.
+
+## Use one fallback and readout on the shared population
+
+Replace d in seededPopulation by sharedData on seededPinnedData
+and pinnedReads f. Fill its orderedRoom with seededSharedRoom.
+All other fields of ConcretePopulationSpec, including the
+selector, active counting argument and matched member table,
+retain their definitions. The resulting S.back and S.readout
+are the jointly chosen fallback and readout for the shared
+rows. Apply seededIssuedEvidence to S.back, with sites and
+trials of the same PopulationScope. Apply sharedAtDrawOfRelease
+using those rows and S.readout.
+
+A release function already determined by the member raw ticket
+and ordinary tape supplies the last locality premise. On two
+usable copies with equal readout base, directRaw gives equal
+raw tickets, and memberTape followed by readout.tapeAt gives
+equal ordinary tapes. The factored function therefore has
+equal outputs at every history and query. This is the direct
+ChainReleaseLocal version of tapePolicyUpper, and applies
+without choosing or replacing any release function. If a
+consumer has not supplied the factorization, the shared
+AtDraw theorem can take locality itself as a premise.
