@@ -64,6 +64,13 @@ def main():
     pairs.append(cut([OWNER, WALK], True, ["SignLogS11Owner2752", "SignLogOwnerPhysical2752"]))
     pairs.extend(cut(["SignLog" + name + "2752"]) for name in ("A5Stopped", "BootComplete"))
     pairs.append(cut(["SignLogBootComplete2752"], False, ["SignLogBootOccupied2752"]))
+    induction = "SignLogA5Induction2752"
+    payment = "SignLogRetainedPayment2752"
+    paired = [induction, payment]
+    pairs.extend(cut(remove) for remove in ([induction], [payment], paired, paired + [WALK]))
+    for name in ("A5BucketExit", "A5States", "RetainedRefusal"):
+        for remove in ([induction], paired):
+            pairs.append(cut(remove, restore=["SignLog" + name + "2752"]))
     print("variants", *(f"{count}/{size}" for count, size in pairs))
 
 

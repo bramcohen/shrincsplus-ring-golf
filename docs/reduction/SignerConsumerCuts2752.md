@@ -170,3 +170,6 @@ replaying the same machine segment separately for each projection.
 A single parametrized proof with projected results should avoid that
 duplication. Its kernel cost is unmeasured. No change to the signing
 program, certificate assumptions or Lean source is proposed here.
+
+The last ten entries on the second replay line price the
+[paired owner walk](SignerPairedWalk2752.md).
