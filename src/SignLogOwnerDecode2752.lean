@@ -1,8 +1,47 @@
-import SignLogOwnerInstall2752
-
-/-! Decode the normalized paid coordinates. Only the startup path
-buffer and the digest pick are needed for the installed owner slots. -/
+import SignLogOwnerStored2752
+import SignLogSegments2752
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open Alias29.U2752.Signer.Scan
+open Alias29.Contest.SaltWire (Salt)
+open Uniform2752.Digest (Place)
+set_option autoImplicit false
+set_option maxRecDepth 18000
+set_option maxHeartbeats 1400000
+
+theorem install_above (s : MachineState) (target cursor : ℕ) (pc : Word) :
+    ∀ x : Word, 0x70678 ≤ x.toNat → (install s target cursor pc).getMem x = s.getMem x := by
+  intro x hx
+  simp only [install,MachineState.getMem_setPC,MachineState.writeWords]
+  rw [MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide)),
+    MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide)),
+    MachineState.getMem_setMem_ne (by rintro rfl; exact absurd hx (by decide))]
+
+theorem install_span (s : MachineState) (target cursor : ℕ) (pc : Word) :
+    PathWire.Span s (install s target cursor pc) :=
+  fun x lo _ => install_above s target cursor pc x (by omega)
+
+theorem install_slots (s : MachineState) (target r : ℕ) (pc : Word) (k : Fin 4)
+    (number : s.getMem 0x1900 = HT3.word k.val) (index : s.getMem 4368 = HT3.word r)
+    (slots : PathWire.Stored k s) (z : PathWire.ZeroPads s) :
+    PathWire.SavedSlots k r (install s target (PathWire.ownerStart k) pc) := by
+  have span := install_span s target (PathWire.ownerStart k) pc
+  exact ⟨number,rfl,index,slots.move span,span.pads.zero z⟩
+
+theorem normalized_slots (v : MachineState) (sa : Salt) (a : BitVec 256) (p : Place) (target : ℕ)
+    (ready : let s := decode (pay v sa a p)
+             let k := PathWire.profile p
+             s.getMem 0x1900 = HT3.word k.val ∧
+             s.getMem 4368 = HT3.word (PathWire.ownerRow a k) ∧
+             PathWire.Stored k s ∧ PathWire.ZeroPads s) :
+    PathWire.SavedSlots (PathWire.profile p) (PathWire.ownerRow a (PathWire.profile p))
+      (ownerStart v sa a p target) := by
+  obtain ⟨number,index,slots,z⟩ := ready
+  rw [ownerStart,Attached.Route.owner_cursor]
+  exact install_slots _ _ _ _ _ number index slots z
+end
+section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.U2752.Signer.Scan
@@ -60,12 +99,5 @@ theorem paid_slots (sa : Salt) (target : ℕ) (pick : Uniform2752.Digest.pick ma
   have span := decode_span v sa a p
   obtain ⟨num,idx⟩ := pay_fields v sa pick
   exact normalized_slots v sa a p target ⟨num,idx,before.move span,span.pads.zero pads⟩
-
-#print axioms pay_args
-#print axioms pay_above
-#print axioms pay_span
-#print axioms decode_above
-#print axioms decode_span
-#print axioms pay_fields
-#print axioms paid_slots
+end
 end Alias29.U2752.SignerLog.Scan.TargetStages

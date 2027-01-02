@@ -1,10 +1,118 @@
+import SignLogCapLowerPosition2752
+import SignLogCapLowerShift2752
+import SignLogCapLowerRowFinish2752
 import SignLogCapLowerSaveSite2752
 import SignLogCapLowerSaved2752
-import SignLogCapLowerPop2752
-import SignLogCapLowerShift2752
-import SignLogCapLowerFinishScan2752
-
 namespace Alias29.U2752.LogHeap.Meter
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Signer.Scan.Attached (Layer)
+open LowerFrames (count addr)
+set_option maxRecDepth 23000
+set_option maxHeartbeats 2300000
+
+open LogHeads.Append (pointer)
+open LowerFrames (count_le w)
+open WordMem
+variable {l : Layer} {a : Account} {s t : MachineState} {i d step : Nat}
+
+variable {h : Hash} {x : Word} {r : Nat}
+
+theorem Stack.pop (path : Stack l a s i (d+1)) (ptr : s.getReg .x4 = addr i)
+    (rows : AllRows l a s) (out : Returned l s t)
+    (tag : i = 2 ∨ i = 3 → ∃ z : Fin 128,
+      pointer t (record l i (a.len i)+24) = w z.val) : Point l (a.bump i) t (64*d) := by
+  have hi := path.bounds.2.1
+  cases path with
+  | @push j _ step parent wait =>
+    have h := Finset.mem_Ico.mp wait.inner
+    have := adjacent j step
+    have parentEq : supplier j step / 2 = j := by omega
+    have small : j < supplier j step := by omega
+    have top : j < count l := by omega
+    have rest := rows.returned out hi ptr
+    rw [parentEq] at rest
+    have path' : Stack l (a.bump (supplier j step)) t j d := by
+      refine parent.move (fun z hz => out.control hi ptr (hz.trans top)) ?_ (fun _ _ => rfl)
+      intro k lt
+      have ne : k ≠ supplier j step := by omega
+      simp [Account.bump,ne]
+    refine Point.back (i := j) (step := step) ⟨path',wait.inner,rest,out.pc,
+      (out.regs _ (by decide)).trans ptr,wait.ctrl.move (out.control hi ptr top),wait.len.bump,?_,?_⟩
+    · intro lo
+      have eq : (a.bump (supplier j step)).len j = a.len j := by simp [Account.bump,small.ne]
+      rw [eq]
+      exact wait.lower lo
+    · intro root
+      have label := tag (by omega)
+      rw [wait.len.draw,Nat.add_zero] at label
+      exact label
+
+theorem Stack.depth (path : Stack l a s i d) : d ≤ 1984 :=
+  path.bounds.2.2.1.trans (path.bounds.2.1.le.trans (count_le l))
+
+theorem Stack.nonroot (path : Stack l a s i (d+1)) : 2 ≤ i := by
+  have := path.bounds
+  omega
+end
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open Signer.Scan.Attached (Layer)
+set_option maxRecDepth 23000
+set_option maxHeartbeats 2300000
+
+open WordMem
+open LowerFrames (seekPC)
+open Uniform2752.Digest (Place)
+variable {l : Layer} {a : Account} {s t : MachineState} {i d step : Nat}
+
+variable {h : Hash} {x : Word} {r : Nat}
+
+open Signer.Scan.Attached.Route.LowerCall.Tip (blocks)
+variable {p : Place}
+
+theorem finish_scan (core : Core l a s) (path : Stack l a s i (d+1))
+    (other : Others l a s i) (pc : s.pc = TopSeek.loc (seekPC l) 24)
+    (deep : i ∈ below l) (free : a.len i < capacity l i)
+    (row : Scanning a s i step r x) (atRow : AtRow s i step r l)
+    (ih : Smaller h p l (remaining l a (64*(d+1)+16))) :
+    Finish h p l a s (64*(d+1)+16) := by
+  have hi := path.bounds.2.1
+  have lo := path.nonroot
+  have pair : i ∈ pairs l := Finset.mem_Ico.mpr ⟨by omega,(Finset.mem_Ico.mp deep).2⟩
+  have depth := path.depth
+  have valid := core.arena.valid
+  have site := core.frames.site core.arena lo hi free atRow.ptr core.mode core.ctrl core.root
+  have b := atRow.bounds core.frames valid deep row core.mode core.root
+  obtain ⟨v,le,paid,miss|hit⟩ := site.finish_row p h deep core.ports pc b (row.len.drawn l)
+    row.len.peer row.index
+  · obtain ⟨t,run,next,pos,chg,_⟩ := miss
+    have idle := row.exhaust valid pair atRow.ptr atRow.index next chg
+    have rows := (other.scan hi atRow.ptr chg v).restore (.inl ⟨_,idle⟩)
+    have point : Point l (a.scan i v) t (64*(d+1)+34) :=
+      .down (path.scan v atRow.ptr chg) rows pos (chg.frame.trans atRow.ptr) deep free idle
+    have tail := ih (core.changed hi atRow.ptr chg paid.valid) point (paid.pays depth).less
+    exact Until.steps tail run (pass_change hi atRow.ptr chg) (paid.pays depth)
+  obtain ⟨_,price,t,u,run,chg,out⟩ := hit
+  have paidSave := price.pays (by omega : d ≤ 1984)
+  have pass := pass_change hi atRow.ptr chg
+  rcases out with ⟨tr,pad,stop,no⟩ | ⟨done,arena,tag⟩
+  · exact terminal run (pass.trans ⟨tr,pad⟩) stop no
+      ((Nat.le_add_right ..).trans paidSave.blocks) ((Nat.le_add_right ..).trans paidSave.cost)
+  have ptr := chg.frame.trans atRow.ptr
+  have state := core.changed hi atRow.ptr chg paid.valid
+  have rows := (other.scan hi atRow.ptr chg v).restore
+    (row.match_cursor valid pair atRow.ptr le paid chg)
+  have next := (path.scan v atRow.ptr chg).pop ptr rows done tag
+  have tail := ih (state.saved lo hi ptr free done arena) next paidSave.less
+  have tr := done.transfer ptr hi
+  exact Until.pay tail run (pass.trans ⟨tr.1,tr.2⟩) paidSave
+end
+section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 set_option maxRecDepth 23000
 set_option maxHeartbeats 2300000
@@ -351,5 +459,5 @@ theorem finish_entry (h : Hash) {b o : Nat} (entry : Entry p l s b o) :
     exact ⟨u,c,n,left,rest,path,blocks,by omega,pass,stop,tail⟩
   · exact finish_pending h core hold (fun _ state pt => finish_point h p state pt)
 end
-
+end
 end Alias29.U2752.LogHeap.Meter

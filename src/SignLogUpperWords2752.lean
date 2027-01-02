@@ -1,7 +1,163 @@
-import SignLogUpperPosition2752
-
-/-! The eight little-endian words at a heap read. See SignLogUpperHeap2752.md. -/
+import SignLogUpperNumber2752
+import SignLogHeapTipDet2752
 namespace Alias29.U2752.LogHeap.Logical.Upper
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open ShrincsGolfCandidate.S2795.Wire (mkQuery packWords packWords_toNat)
+open Signer.Scan.Attached (Layer)
+open LowerFrames (w count choose)
+open Uniform2752.Digest (Place)
+open Uniform2752.GiveUp.LogRows (upperDigits)
+open Uniform2752.GiveUp.LogRows.Orders
+open UpperModel (Atom)
+open Alias29.Shortage (Ans)
+open scoped Classical
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
+set_option exponentiation.threshold 600
+
+def layerNumber : Layer → Fin 3
+  | .ht0 => 0
+  | .ht1 => 1
+  | .ht2 => 2
+
+def value (r : Rec) := r.lo.toNat + 2^64 * r.hi.toNat
+
+theorem packed (v : Ans) (d : ℕ) (hd : d = 55 ∨ d = 56) :
+    (v.extractLsb' 0 64).toNat + 2^64 *
+      ((rv64_remu (v.extractLsb' 128 64) 131 <<< d) |||
+        (((v.extractLsb' 64 64) <<< (64-d)) >>> (64-d))).toNat =
+    v.toNat % 2^(64+d) + (v.extractLsb' 128 64).toNat % 131 * 2^(64+d) := by
+  let x := v.extractLsb' 64 64
+  let y := v.extractLsb' 128 64
+  have md : ((x <<< (64-d)) >>> (64-d)).toNat < 2^d := by
+    rw [bv_shl_shr_toNat x (64-d) (by omega), show 64 - (64-d) = d by omega]
+    exact Nat.mod_lt _ (Nat.two_pow_pos _)
+  have dg : (rv64_remu y 131).toNat = y.toNat % 131 := rfl
+  have small : (rv64_remu y 131).toNat <<< d < 2^64 := by
+    rw [dg,Nat.shiftLeft_eq]
+    rcases hd with rfl | rfl <;> omega
+  rw [BitVec.or_comm,BitVec.toNat_or,BitVec.toNat_shiftLeft,Nat.mod_eq_of_lt small,
+      nat_lor_eq_add_of_shift md,dg,bv_shl_shr_toNat _ (64-d) (by omega),
+      show 64 - (64-d) = d by omega]
+  simp only [x,y,BitVec.extractLsb'_toNat,Nat.shiftRight_eq_div_pow]
+  rcases hd with rfl | rfl <;> omega
+
+theorem pair_value (l : Layer) (H : Heap) (i j : ℕ) (v : BitVec 256)
+    (m : ℕ) (flag : BitVec 32) :
+    value (pairRec l H i j v m flag) = (OwnerModel.labelDec v).val :=
+  packed v 56 (.inr rfl)
+
+theorem tip_value (l : Layer) (v : BitVec 256) (lk lab flag : BitVec 32) :
+    value (tipRec l v lk lab flag) =
+      (if layerNumber l = 0 then (OwnerModel.labelDec v).val else (UpperModel.shortDec v).val) := by
+  cases l with
+  | ht0 => exact packed v 56 (.inr rfl)
+  | ht1 => exact packed v 55 (.inl rfl)
+  | ht2 => exact packed v 55 (.inl rfl)
+
+theorem value_eq (r s : Rec) : value r = value s ↔ r.lo = s.lo ∧ r.hi = s.hi := by
+  unfold value
+  constructor
+  · intro e
+    constructor <;> apply BitVec.eq_of_toNat_eq <;> omega
+  · rintro ⟨l,h⟩
+    rw [l,h]
+
+theorem fresh_twin (rs : List Rec) (r : Rec) (fresh : value r ∉ rs.map value) :
+    firstTwin rs r.lo r.hi = none := by
+  rw [firstTwin,List.findIdx?_eq_none_iff]
+  intro s mem
+  have ne : value s ≠ value r := fun eq => fresh (List.mem_map.mpr ⟨s,mem,eq⟩)
+  rw [ne_eq,value_eq] at ne
+  simpa [Bool.and_eq_true,beq_iff_eq] using ne
+end
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open ShrincsGolfCandidate.S2795.Machine.Base
+open ShrincsGolfCandidate.S2795.Wire (mkQuery packWords packWords_toNat)
+open Signer.Scan.Attached (Layer)
+open LowerFrames (w count choose)
+open Uniform2752.Digest (Place)
+open Uniform2752.GiveUp.LogRows (upperDigits)
+open Uniform2752.GiveUp.LogRows.Orders
+open UpperModel (Atom)
+open Alias29.Shortage (Ans)
+open scoped Classical
+set_option autoImplicit false
+set_option maxRecDepth 22000
+set_option maxHeartbeats 2400000
+set_option exponentiation.threshold 600
+
+open LowerFrames (position origin level)
+
+def height (l : Layer) := choose l 9 10 9
+
+theorem height_bounds (l : Layer) : 9 ≤ height l ∧ height l ≤ 10 := by
+  cases l <;> decide
+
+theorem doubled (b : ℕ) (hb : b ≤ 1024) : w b <<< (1 : ℕ) = w (b*2) := by
+  apply BitVec.eq_of_toNat_eq
+  rw [BitVec.toNat_shiftLeft,w,w,BitVec.toNat_ofNat,BitVec.toNat_ofNat,Nat.shiftLeft_eq,
+    Nat.mod_eq_of_lt (by omega : b < 2^64)]
+
+theorem spread (l : Layer) (b : ℕ) (hb : b ≤ 1024) (u : Word)
+    (base : position l b = (w b,u)) (j : ℕ) (lo : b ≤ j) (hi : j < b*2) :
+    position l j = (w b,u) := by
+  induction lo with
+  | refl => exact base
+  | @step j lo ih =>
+    have ne : w (j+1) ≠ w (b*2) := by
+      intro eq
+      have H := congrArg BitVec.toNat eq
+      simp only [w, BitVec.toNat_ofNat] at H
+      omega
+    rw [position, ih (by omega)]
+    dsimp only
+    rw [doubled b hb, if_neg ne]
+
+theorem next_level (l : Layer) (b n : ℕ) (pos : 0 < b) (hb : b ≤ 1024)
+    (base : position l b = (w b,w (n+1))) :
+    position l (b*2) = (w (b*2),w n) := by
+  have last := spread l b hb _ base (b*2-1) (by omega) (by omega)
+  have step : w (n+1) + (-1#64) = w n := by
+    apply BitVec.eq_of_toNat_eq
+    rw [BitVec.toNat_add,show (-1#64).toNat = 2^64-1 from rfl]
+    simp only [w,BitVec.toNat_ofNat]
+    omega
+  have eq : b*2-1+1 = b*2 := by omega
+  conv => lhs; rw [← eq,position,last]
+  dsimp only
+  rw [eq,doubled b hb,if_pos rfl,step]
+
+theorem first_position (l : Layer) (d : ℕ) (hd : d < height l) :
+    position l (2^d) = (w (2^d),w (height l-1-d)) := by
+  have bound := (height_bounds l).2
+  induction d with
+  | zero => cases l <;> rfl
+  | succ d ih =>
+    have prev := ih (by omega)
+    have hb : 2^d ≤ 1024 :=
+      Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : d ≤ 10)
+    rw [show height l-1-d = height l-1-(d+1)+1 by omega] at prev
+    rw [Nat.pow_succ]
+    exact next_level l _ _ (Nat.two_pow_pos _) hb prev
+
+theorem row_position (l : Layer) (d j : ℕ) (hd : d < height l)
+    (lo : 2^d ≤ j) (hi : j < 2^(d+1)) :
+    origin l j = w (2^d) ∧ level l j = w (height l-1-d) := by
+  have bound := (height_bounds l).2
+  have hb : 2^d ≤ 1024 :=
+    Nat.pow_le_pow_right (by decide : 0 < 2) (by omega : d ≤ 10)
+  rw [Nat.pow_succ] at hi
+  rw [origin,level,spread l _ hb _ (first_position l d hd) j lo hi]
+  exact ⟨rfl,rfl⟩
+end
+section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
@@ -76,13 +232,5 @@ theorem read_query (f : ℕ → Word) (I : Inputs) (k : Fin 3) (p : Place) (x : 
   rw [eight, hd, tree, body, BitVec.toNat_ofNat,
     Nat.mod_eq_of_lt (x.bound (load I) k p)]
   rfl
-
-#print axioms six_lt
-#print axioms flags
-#print axioms join_word
-#print axioms shifted
-#print axioms six_answer
-#print axioms six_pair
-#print axioms eight
-#print axioms read_query
+end
 end Alias29.U2752.LogHeap.Logical.Upper

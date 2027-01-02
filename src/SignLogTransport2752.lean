@@ -1,22 +1,48 @@
-import SignLogAgree2752
+import SignLogImage2752
 import Alias29Rv
-
-/-!
-Transport of loaded-code facts from the installed signer to the redesign's sign image
-(`docs/reduction/FSOwnerImage2752.md` §1: "for an unchanged interval prove equal fetched
-instructions and translate the step induction up to its first exit").
-
-* `Clear pc` : the word index of `pc` is below 7964 and not among the 54 changed words.
-* `fetch_eq` : at a clear `pc` (or any misaligned or low `pc`), both images fetch the same.
-* `codeAt` : `CodeAt Signer.image pc code` with every word of the window clear gives
-  `CodeAt SignerLog.image pc code`.
-* `steps` : a `Steps` run of the installed signer transports to the redesign image under any
-  invariant `P` that holds at the start, is preserved by the old image's steps, and keeps every
-  `P`-state's fetch equal (e.g. via `fetch_eq`).
--/
-set_option autoImplicit false
-
 namespace Alias29.U2752.SignerLog
+section
+def diffs : List (BitVec 32) → List (BitVec 32) → ℕ → List ℕ
+  | a :: as, b :: bs, i => if a = b then diffs as bs (i+1) else i :: diffs as bs (i+1)
+  | _, _, _ => []
+
+theorem diffs_spec : ∀ (a b : List (BitVec 32)) (i k : ℕ), k < a.length → k < b.length →
+    i + k ∉ diffs a b i → a.getD k 0 = b.getD k 0
+  | [], _, _, _, h, _, _ => absurd h (Nat.not_lt_zero _)
+  | _ :: _, [], _, _, _, h, _ => absurd h (Nat.not_lt_zero _)
+  | x :: as, y :: bs, i, k, ha, hb, hn => by
+    cases k with
+    | zero =>
+      simp only [List.getD_cons_zero]
+      by_contra ne
+      apply hn
+      simp [diffs, ne]
+    | succ k =>
+      simp only [List.getD_cons_succ]
+      refine diffs_spec as bs (i+1) k (by simpa using ha) (by simpa using hb) ?_
+      intro m
+      apply hn
+      have e : i + 1 + k = i + (k+1) := by omega
+      rw [e] at m
+      unfold diffs
+      split_ifs <;> simp [m]
+
+set_option maxRecDepth 100000 in
+theorem agree : diffs code Signer.code 0 = changed := by decide +kernel
+
+theorem same_except (i : ℕ) (hi : i < 7964) (hc : i ∉ changed) :
+    image.code.getD i 0 = Signer.image.code.getD i 0 := by
+  have l1 : code.length = 8006 := code_length
+  have l2 : Signer.code.length = 7964 := Signer.code_length
+  refine diffs_spec code Signer.code 0 i (by omega) (by omega) ?_
+  rw [Nat.zero_add, agree]
+  exact hc
+
+theorem extra_words : image.code.length = Signer.image.code.length + 42 := by
+  rw [code_length, Signer.code_length]
+end
+section
+set_option autoImplicit false
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps CodeAt)
 
@@ -83,9 +109,5 @@ theorem steps (P : MachineState → Prop)
   | refl => exact .refl _
   | @step u v w i k c hf ho _ ih =>
     exact .step ((same u hs).trans hf) ho (ih (keep u v i hs hf ho))
-
-#print axioms fetch_eq
-#print axioms codeAt
-#print axioms steps
-
+end
 end Alias29.U2752.SignerLog

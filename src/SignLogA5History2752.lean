@@ -1,7 +1,11 @@
+import SignLogRetainedReach2752
+import LowerLeafVisit
+import SignLogA5Triples2752
+import SignLogA5Packets2752
+import SignLogHeapOppTip2752
 import SignLogRetainedBankBase2752
 import SignLogScanBanks2752
 import SignLogRetainedSuccess2752
-import SignLogRetainedResume2752
 import SignLogA5Slots2752
 import LeafRetainedReveal
 import SignLogIndexedBootPaths2752
@@ -10,9 +14,21 @@ import SignLogIndexedLaunch2752
 import SignLogRingPaidSearch2752
 import SignHeadEarlier
 import SignHeadTopInputs
-
-/-! Handed lower calls on the same paid selection. See SignLogA5Tagged2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open Alias29.U2752.LogHeap.Logical (Inputs Heap Links RootHit View)
+open Alias29.U2752.LogHeap.Logical.Traverse (Archive treeNumber)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Uniform2752.Digest (Place)
+set_option autoImplicit false
+
+def ArchiveAt (h : Hash) (p : Place) (l : Layer) (s t : MachineState) : Prop :=
+  ∃ (I : Inputs) (G : Heap) (st : MachineState) (calls : List Query),
+    Builder h l s st calls ∧ Shared l I st ∧ (∀ m, LowerLeaf.All.Buffer m st t) ∧ I.tree.toNat = treeNumber p l ∧
+    Archive l I h G ∧ Links l G ∧ ∃ v, RootHit l I G v ∧ View v t
+end
+noncomputable section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.U2752.Signer.Scan
@@ -24,8 +40,6 @@ open Issue (Prefix Ready ownerStop)
 open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.Top (root scanFull)
 open Alias29.U2752.LogCap (HasCounts)
-noncomputable section
-
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
@@ -177,9 +191,5 @@ theorem history :
     | ht2 => exact b2.2.2
     | ht1 => exact b1.2.2
     | ht0 => exact b0.2.2
-
-#print axioms TopBank.move
-#print axioms handedStep
-#print axioms history
 end
 end Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5

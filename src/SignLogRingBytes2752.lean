@@ -1,9 +1,36 @@
-import SignLogRingInputs2752
+import SignStoreRingLoop
 import SignMenuParameters2752
-
-/-! The top byte of each stored metadata record can be stale. All
-seven lower bytes agree. See SignLogRingComparison2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.RingMeta
+section
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+set_option autoImplicit false
+set_option maxHeartbeats 1200000
+
+structure SameInputs (s t : MachineState) : Prop where
+  packedPos : t.getMem 4320 = s.getMem 4320
+  bitsWord : t.getMem 4360 = s.getMem 4360
+  row : t.getMem 4368 = s.getMem 4368
+  height : t.getMem 4376 = s.getMem 4376
+  caps : ∀ i, i < 46 → t.getByte (capAt i) = s.getByte (capAt i)
+  digits : ∀ i, i < 46 → t.getByte (digitAt i) = s.getByte (digitAt i)
+
+variable {s t : MachineState}
+
+theorem SameInputs.header_eq (eq : SameInputs s t) : header t = header s := by
+  rw [header,header,eq.packedPos]
+
+theorem SameInputs.bits_eq (eq : SameInputs s t) (i : ℕ) : bits t i = bits s i := by
+  induction i with
+  | zero => exact eq.bitsWord
+  | succ i ih => rw [bits,bits,ih]
+
+theorem SameInputs.position_eq (eq : SameInputs s t) (i : ℕ) :
+    position t i = position s i := by
+  induction i with
+  | zero => exact eq.row
+  | succ i ih => rw [position,position,ih,eq.bits_eq]
+end
+section
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
@@ -21,7 +48,6 @@ theorem packed_low (u v x y b : Word) (c d : BitVec 8) (i : ℕ) (hi : i < 56) :
       (~~~(255#64 <<< (6*8 : ℕ))).getLsbD j.val = false := by decide +kernel
   simp only [packed,fields,replaceByte,replaceHalfword,BitVec.getLsbD_or,BitVec.getLsbD_and]
   rcases cleared ⟨i,hi⟩ with h|h|h|h|h <;> simp only [h,Bool.and_false]
-#print axioms packed_low
 
 variable {s t u v : MachineState}
 
@@ -46,8 +72,5 @@ theorem SameInputs.seek {height : Owner.Height} (eq : SameInputs s t)
     (left : Menu.AtSeek height s u) (right : Menu.AtSeek height t v) : SameRows u v := by
   intro i hi j hj
   rw [right.records i hi,left.records i hi,eq.byte_eq i hi j hj]
-
-#print axioms SameInputs.byte_eq
-#print axioms SameInputs.ordinary
-#print axioms SameInputs.seek
+end
 end Alias29.U2752.Signer.Scan.Stores.RingMeta

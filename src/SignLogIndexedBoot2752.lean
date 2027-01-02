@@ -1,11 +1,63 @@
+import SignLogIndexedChoice2752
+import SignLogKeyTail2752
 import SignLogIndexedBootRecord2752
 import SignLogCapBootSpan2752
 import Top2752Narrow
-import SignLogIndexedRoot2752
-
-/-! The capped boot frame, with the root tokens and count table retained.
-See SignLogIndexedCover2752.md. -/
 namespace Alias29.U2752.LogCap
+noncomputable section
+open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
+open Alias29.Images.FieldTree (Node)
+open Alias29.U2752.Top (root scanFull)
+open SignerLog (sub)
+open SignerLog.Scan (Both)
+open SignerLog.Scan.TargetStages (startup common Started visit)
+open Uniform2752.Asked (calls)
+open Uniform2752.Digest (Mark)
+open Uniform2752.GiveUp.Phys (jobPhys)
+open Uniform2752.GiveUp.Phys.LogCapPrefix (capDriver gaveUpCap gaveUpCap_iff_stopped)
+open SignLogCapPotential (stopped)
+set_option autoImplicit false
+set_option maxHeartbeats 2000000
+set_option maxRecDepth 20000
+
+variable {sk : SecretKey} {m : Message} {h : Hash} {tree : MachineState} {mark : Mark}
+
+theorem indexed_start
+    (order : bootStop (evalWithAnswerFn h (bothRun sk m)).1)
+    (room : (evalWithAnswerFn h (bothRun sk m)).2.steps + 33 ≤ 4416150000)
+    (safe : ∀ q ∈ calls h (bothRun sk m), common q)
+    (state : (bootRun sk m h).1.getReg .x2 = 0x18d0)
+    (ix : (bootRun sk m h).1.getMem 0x18d0 = 0) (paid : (bootRun sk m h).1.getMem 0x18d8 = 0)
+    (both : Both [] (bootRun sk m h).1)
+    (d : Carry (tailEntry sk m) tree h mark (bootRun sk m h).1) :
+    IndexedFront sk m tree h mark ∧ Started sk m h (evalWithAnswerFn h (startup sk m)) := by
+  have limit := room.trans (show 4416150000 ≤ CYCLE_LIMIT by decide +kernel)
+  obtain ⟨ready,steps,trace⟩ := boot_front order limit state ix paid both d
+  obtain ⟨_,same⟩ := boot_before_scan order (by omega)
+  refine ⟨IndexedFront.of_ready ready (by rw [steps,same]; exact room),?_,rfl⟩
+  rw [trace]
+  exact safe
+
+def RootPaths (sk : SecretKey) (m : Message) : Prop :=
+  ∀ (h : Hash) (p : Node × Node), evalWithAnswerFn h (root scanFull sk) = some p →
+    ∃ tree v, IndexedFront sk m tree h (Signer.TopTokens.mark p) ∧ Started sk m h v ∧
+      SelectedPaths (tailEntry sk m) tree v h (Signer.TopTokens.mark p)
+
+theorem RootPaths.stops (paths : RootPaths sk m) (h : Hash) (p : Node × Node)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p)
+    (miss : (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none) :
+    stopped (capDriver (jobPhys (Signer.TopTokens.mark p) (visit sk m)) m (tailEntry sk m))
+      0 0 [] h = 1 := by
+  obtain ⟨tree,v,front,start,lower⟩ := paths h p pair
+  exact front.stops (lower.paid start) miss
+
+theorem RootPaths.cover (paths : RootPaths sk m) (h : Hash) (p : Node × Node)
+    (pair : evalWithAnswerFn h (root scanFull sk) = some p)
+    (miss : (evalWithAnswerFn h (sub.run .sign (sk,m))).output = none) :
+    gaveUpCap (jobPhys (Signer.TopTokens.mark p) (visit sk m)) m (tailEntry sk m) h = true :=
+  (gaveUpCap_iff_stopped _ _ _ _).mpr (paths.stops h p pair miss)
+end
+noncomputable section
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.Top (root scanFull)
@@ -17,7 +69,6 @@ open Uniform2752.Asked (calls)
 open Uniform2752.GiveUp.Phys (jobPhys)
 open Uniform2752.GiveUp.Phys.LogCapPrefix (capDriver)
 open SignLogCapPotential (stopped)
-noncomputable section
 set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
@@ -57,8 +108,5 @@ theorem BootPaths.stops (paths : BootPaths sk m) (h : Hash) (p : Node × Node)
   obtain ⟨tree,frame,room,safe,span,paid⟩ := paths h p pair
   obtain ⟨front,start⟩ := frame.front room safe span pair
   exact front.stops (paid start) miss
-
-#print axioms BootFrame.front
-#print axioms BootPaths.stops
 end
 end Alias29.U2752.LogCap
