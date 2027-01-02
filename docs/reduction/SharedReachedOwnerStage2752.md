@@ -316,6 +316,22 @@ work in the Owner adapter is matching the selected `p` to the
 `Paid.p` used by the native hard-price tape; the width equality
 then follows from this general selected-place lemma.
 
+On a reached shared observation fiber, the width is constant even
+before identifying the complete selected place. Equality of
+`ctxOf sk top m i r0 g` and `ctxOf ... g'` fixes the keyed mark
+and scan reply. If `kindAt ... i (m,g) = .shared`, then
+`physKind ... = .shared k w` for some `k,w`; unfolding
+`PhysSelect.kind` shows that
+`(Digest.pick mark scanReply).map width = some w`.
+The `.shared` branch excludes `.skip`, so its chosen place is not
+excluded, and both possible stratum cases in `kindOf` carry
+`width p`. The same reasoning for `g'` yields `some w'` from the
+same pick, mark, and reply. Injectivity of `some` gives `w=w'`;
+`widthAt` is respectively `w` and `w'`. This is the
+`shared_width_of_ctx` argument from the earlier shared-stage line,
+ported as an independent green-base lemma. It justifies choosing
+one `OwnerAux w` for an entire witnessed observation cylinder.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
