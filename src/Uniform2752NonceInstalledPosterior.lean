@@ -10,6 +10,7 @@ import Uniform2752ReaderPanels
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
+open _root_.Alias29.U2752.PacketClassifier (classifyQuery)
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.FieldTree (Node chainNodeOf)
 open _root_.Alias29.U2754.Images (RawTable)
@@ -18,11 +19,14 @@ open _root_.Uniform2752.Reader.PM (quarter_book)
 open _root_.Uniform2752.Reader.QuarterShift (phiShiftEquiv phiShift_off_quarter)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (EndpointIndex endpointAt endpointClass endpointClass_lt canonicalEquiv canonical_at_endpoint
-   canonical_msgWords canonical_inverse_splice)
-open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n allTrees cls total treesL)
+   canonical_msgWords canonical_inverse_splice canonical_unclassified)
+open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n allTrees cls clsK total treesL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt fedMixed mix rawRef step)
 open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open _root_.Uniform2752.Reuse.Mask.LogRows (Tri decisions leaves project tau)
+open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Tri decisions leaves project tau topPacket)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
+  (actualUpper class_cell isQuarter treeKind upperTag)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
@@ -114,16 +118,32 @@ theorem normalizedCarry_splice (raw : RawTable) (h : Tables (domain a Q))
   unfold normalizedCarry
   rw [physicalTarget_splice, carry_splice]
 
-private theorem classified_off_quarter {q : Query} {k : ℕ} (classAt : cls q = some k) :
+private theorem tagged_off_quarter {q : Query} (tagged : upperTag q.2.toNat) :
     ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
   rintro ⟨r, _, eq⟩
-  have someClass : (cls q).isSome = true := by simp [classAt]
-  have tagged := ((actualUpper (fun _ => False)).parsed q someClass).2
   have ringLow : (ringQuery r).2.toNat % 256 = 231 := by
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound]
     exact ring_low r
   rw [eq] at ringLow
   rcases tagged with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega
+
+private theorem classified_off_quarter {q : Query} {k : ℕ} (classAt : cls q = some k) :
+    ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
+  have someClass : (cls q).isSome = true := by simp [classAt]
+  exact tagged_off_quarter ((actualUpper (fun _ => False)).parsed q someClass).2
+
+/-- The normalization keeps each address in the HT3 traversal block at its original value. -/
+theorem normalizedShift_top_block (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (q : J_HT3 (domain a Q)) :
+    normalizedShift a Q raw s h q.val = h q.val := by
+  have top : topPacket (classifyQuery q.val.val) := q.property
+  have kind : clsK (classifyQuery q.val.val) = none ∧ treeKind (classifyQuery q.val.val) := by
+    generalize classifyQuery q.val.val = k at top ⊢
+    cases k <;> simp_all [topPacket, clsK, treeKind]
+  change canonicalEquiv (bank a Q) raw (shift a Q s h) q.val = h q.val
+  rw [canonical_unclassified (bank a Q) raw (shift a Q s h) q.val kind.1]
+  exact phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h q.val
+    (tagged_off_quarter (class_cell (.inr kind.2)).2)
 
 private theorem shift_on_class (h : Tables (domain a Q)) (s : SeedWords)
     {q : Query} {k : ℕ} (classAt : cls q = some k) (inside : q ∈ domain a Q) :
@@ -285,6 +305,7 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms physicalTarget_splice
 #print axioms normalizedCarry_shift
 #print axioms normalizedCarry_splice
+#print axioms normalizedShift_top_block
 #print axioms feedAt_shift
 #print axioms normalizedShift_endpoint
 #print axioms normalizedShift_tau
