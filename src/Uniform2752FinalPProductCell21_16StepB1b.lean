@@ -22,17 +22,7 @@ set_option maxHeartbeats 20000000
 set_option maxRecDepth 64000
 set_option exponentiation.threshold 100000
 
-
-private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 8 cE_3 i 8 = true
-private theorem cR_3_64 : N0 64 := by decide +kernel
-private theorem cR_3_72 : N0 72 := by decide +kernel
-private theorem cR_3_80 : N0 80 := by decide +kernel
-private theorem cR_3_88 : N0 88 := by decide +kernel
-private theorem cR_3_96 : N0 96 := by decide +kernel
-private theorem cR_3_104 : N0 104 := by decide +kernel
-private theorem cR_3_112 : N0 112 := by decide +kernel
-private theorem cR_3_120 : N0 120 := by decide +kernel
 theorem cRange_3_64 : PairBank.navEqRange cBank_3 8 cE_3 64 64 = true :=
-  PairBank.navEqRange_join8 64 8 cR_3_64 cR_3_72 cR_3_80 cR_3_88 cR_3_96 cR_3_104 cR_3_112 cR_3_120
+  PairBank.navEq8 64 8
 
 end Uniform2754.ChainDetailed.Product.Cell21_16

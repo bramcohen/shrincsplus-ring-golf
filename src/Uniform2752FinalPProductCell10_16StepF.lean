@@ -22,21 +22,11 @@ private def cBank_10 : PairBank := eval% PairBank.build cLeaf_10 13 0 1
 
 private abbrev cE_10 (i : ℕ) : PairBank := PairBank.build cLeaf_10 7 i 64
 
-private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_10 6 cE_10 i 8 = true
-private theorem cR_10_0 : N0 0 := by decide +kernel
-private theorem cR_10_8 : N0 8 := by decide +kernel
-private theorem cR_10_16 : N0 16 := by decide +kernel
-private theorem cR_10_24 : N0 24 := by decide +kernel
-private theorem cR_10_32 : N0 32 := by decide +kernel
-private theorem cR_10_40 : N0 40 := by decide +kernel
-private theorem cR_10_48 : N0 48 := by decide +kernel
-private theorem cR_10_56 : N0 56 := by decide +kernel
-
 private theorem cBank_10_eq :
     cBank_10 = buildContractBank 10 16 9 7 10 stateBankCell sharedEBank
       panelOnes panelMask bank11_10_16 :=
   (PairBank.eq_build_of_navEqRange cLeaf_10 7 6 64 cBank_10 rfl (by decide +kernel)
-    (PairBank.navEqRange_join8 0 8 cR_10_0 cR_10_8 cR_10_16 cR_10_24 cR_10_32 cR_10_40 cR_10_48 cR_10_56)).trans
+    (PairBank.navEq8 0 8)).trans
     (buildContractBankFast_eq 10 16 9 7 10 stateBankCell sharedEBank
       panelOnes panelMask bank11_10_16)
 
@@ -52,16 +42,10 @@ private abbrev sLeaf_10 : ℕ → ℕ × ℕ :=
 
 private abbrev sE_10 (i : ℕ) : PairBank := PairBank.build sLeaf_10 6 i 32
 
-private abbrev N1 (i : ℕ) := PairBank.navEqRange bank10_10_16 5 sE_10 i 8 = true
-private theorem sR_10_0 : N1 0 := by decide +kernel
-private theorem sR_10_8 : N1 8 := by decide +kernel
-private theorem sR_10_16 : N1 16 := by decide +kernel
-private theorem sR_10_24 : N1 24 := by decide +kernel
-
 private theorem bank10_eq_checked :
     bank10_10_16 = PairBank.build sLeaf_10 (stateBankDepth 9) 0 1 :=
   PairBank.eq_build_of_navEqRange sLeaf_10 6 5 32 bank10_10_16 rfl (by decide +kernel)
-    (PairBank.navEqRange_join4 0 8 sR_10_0 sR_10_8 sR_10_16 sR_10_24)
+    (PairBank.navEq4 0 8)
 
 private def pW0 := (checkedStepBank_wf_and_step (by decide : 10 < 11) rfl checkRankInv9_ok
     GBankQ10Guard.wf_ok_11 cBank_10_eq cMeta_ok_10 bank10_noSentinel10 bank10_eq_checked)

@@ -22,21 +22,11 @@ private def cBank_7 : PairBank := eval% PairBank.build cLeaf_7 13 0 1
 
 private abbrev cE_7 (i : ℕ) : PairBank := PairBank.build cLeaf_7 7 i 64
 
-private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_7 6 cE_7 i 8 = true
-private theorem cR_7_0 : N0 0 := by decide +kernel
-private theorem cR_7_8 : N0 8 := by decide +kernel
-private theorem cR_7_16 : N0 16 := by decide +kernel
-private theorem cR_7_24 : N0 24 := by decide +kernel
-private theorem cR_7_32 : N0 32 := by decide +kernel
-private theorem cR_7_40 : N0 40 := by decide +kernel
-private theorem cR_7_48 : N0 48 := by decide +kernel
-private theorem cR_7_56 : N0 56 := by decide +kernel
-
 private theorem cBank_7_eq :
     cBank_7 = buildContractBank 12 16 9 15 7 stateBankCell sharedEBank
       panelOnes panelMask bank8_12_16 :=
   (PairBank.eq_build_of_navEqRange cLeaf_7 7 6 64 cBank_7 rfl (by decide +kernel)
-    (PairBank.navEqRange_join8 0 8 cR_7_0 cR_7_8 cR_7_16 cR_7_24 cR_7_32 cR_7_40 cR_7_48 cR_7_56)).trans
+    (PairBank.navEq8 0 8)).trans
     (buildContractBankFast_eq 12 16 9 15 7 stateBankCell sharedEBank
       panelOnes panelMask bank8_12_16)
 
@@ -52,16 +42,10 @@ private abbrev sLeaf_7 : ℕ → ℕ × ℕ :=
 
 private abbrev sE_7 (i : ℕ) : PairBank := PairBank.build sLeaf_7 6 i 32
 
-private abbrev N1 (i : ℕ) := PairBank.navEqRange bank7_12_16 5 sE_7 i 8 = true
-private theorem sR_7_0 : N1 0 := by decide +kernel
-private theorem sR_7_8 : N1 8 := by decide +kernel
-private theorem sR_7_16 : N1 16 := by decide +kernel
-private theorem sR_7_24 : N1 24 := by decide +kernel
-
 private theorem bank7_eq_checked :
     bank7_12_16 = PairBank.build sLeaf_7 (stateBankDepth 9) 0 1 :=
   PairBank.eq_build_of_navEqRange sLeaf_7 6 5 32 bank7_12_16 rfl (by decide +kernel)
-    (PairBank.navEqRange_join4 0 8 sR_7_0 sR_7_8 sR_7_16 sR_7_24)
+    (PairBank.navEq4 0 8)
 
 private def pW0 := (checkedStepBank_wf_and_step (by decide : 7 < 11) rfl checkRankInv9_ok
     wf_ok_8 cBank_7_eq cMeta_ok_7 bank7_noSentinel10 bank7_eq_checked)

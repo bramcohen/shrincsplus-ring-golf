@@ -227,6 +227,27 @@ theorem PairBank.navEqRange_join8 {t : PairBank} {k : ℕ} {g : ℕ → PairBank
   rw [show 4 * m + 4 * m = 8 * m by omega] at ab
   exact ab
 
+
+theorem PairBank.navEq4 {t : PairBank} {k : ℕ} {g : ℕ → PairBank} (i m : ℕ)
+    (h0 : PairBank.navEqRange t k g i m = true := by decide +kernel)
+    (h1 : PairBank.navEqRange t k g (i + m) m = true := by decide +kernel)
+    (h2 : PairBank.navEqRange t k g (i + 2 * m) m = true := by decide +kernel)
+    (h3 : PairBank.navEqRange t k g (i + 3 * m) m = true := by decide +kernel) :
+    PairBank.navEqRange t k g i (4 * m) = true :=
+  PairBank.navEqRange_join4 i m h0 h1 h2 h3
+
+theorem PairBank.navEq8 {t : PairBank} {k : ℕ} {g : ℕ → PairBank} (i m : ℕ)
+    (h0 : PairBank.navEqRange t k g i m = true := by decide +kernel)
+    (h1 : PairBank.navEqRange t k g (i + m) m = true := by decide +kernel)
+    (h2 : PairBank.navEqRange t k g (i + 2 * m) m = true := by decide +kernel)
+    (h3 : PairBank.navEqRange t k g (i + 3 * m) m = true := by decide +kernel)
+    (h4 : PairBank.navEqRange t k g (i + 4 * m) m = true := by decide +kernel)
+    (h5 : PairBank.navEqRange t k g (i + 5 * m) m = true := by decide +kernel)
+    (h6 : PairBank.navEqRange t k g (i + 6 * m) m = true := by decide +kernel)
+    (h7 : PairBank.navEqRange t k g (i + 7 * m) m = true := by decide +kernel) :
+    PairBank.navEqRange t k g i (8 * m) = true :=
+  PairBank.navEqRange_join8 i m h0 h1 h2 h3 h4 h5 h6 h7
+
 theorem PairBank.eq_build_of_navEqRange (f : ℕ → ℕ × ℕ) (d k n : ℕ) (t : PairBank)
     (hn : n = 2 ^ k) (hc : t.canonTop k = true)
     (h : PairBank.navEqRange t k (fun i => PairBank.build f d i n) 0 n = true) :

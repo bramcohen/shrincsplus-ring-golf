@@ -29,12 +29,7 @@ set_option maxRecDepth 1000000 in
 def cBank_3 : PairBank := eval% PairBank.build cLeaf_3 15 0 1
 abbrev cE_3 (i : ℕ) : PairBank := PairBank.build cLeaf_3 8 i 128
 
-private abbrev N0 (i : ℕ) := PairBank.navEqRange cBank_3 7 cE_3 i 8 = true
-private theorem cR_3_0 : N0 0 := by decide +kernel
-private theorem cR_3_8 : N0 8 := by decide +kernel
-private theorem cR_3_16 : N0 16 := by decide +kernel
-private theorem cR_3_24 : N0 24 := by decide +kernel
 theorem cRange_3_0 : PairBank.navEqRange cBank_3 7 cE_3 0 32 = true :=
-  PairBank.navEqRange_join4 0 8 cR_3_0 cR_3_8 cR_3_16 cR_3_24
+  PairBank.navEq4 0 8
 
 end Uniform2754.ChainDetailed.Product.Cell10_16
