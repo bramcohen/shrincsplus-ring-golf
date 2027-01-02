@@ -108,6 +108,17 @@ private theorem getD_two {a b : Option Wd} (z : a.getD 0 = b.getD 0)
     | none => exact ((by decide : (0 : Wd) ≠ 1) (z.symm.trans o)).elim
     | some w => exact congrArg some (show v = w from z)
 
+theorem words_of_optional (C : I → Copy sz B n)
+    (b : B) (E : List (Entry sz)) (q : Query)
+    (unique : UniqueAt (OptionalWordAt C b E q)) : Compatible (WordAt C b E q) := by
+  obtain ⟨a,works⟩ := (unique_iff _ none).mp unique
+  apply (compatible_iff _).mpr
+  refine ⟨a,?_⟩
+  rintro d y ⟨fr,np,i,es,fresh,tag,entries,tape,answer⟩
+  have eq := works ((C i).ruleAt es q) ⟨fr,np,i,es,fresh,tag,entries,rfl⟩
+  rw [eq, ← tape]
+  exact answer
+
 theorem words_iff_optional (C : I → Copy sz B n) (full : AllTapes C)
     (b : B) (E : List (Entry sz)) (q : Query) :
     Compatible (WordAt C b E q) ↔ UniqueAt (OptionalWordAt C b E q) := by
@@ -119,18 +130,12 @@ theorem words_iff_optional (C : I → Copy sz B n) (full : AllTapes C)
         (works 1 _ (wordAt_of_optional C full seen 1))
     intro r s hr hs
     exact (agrees r hr).symm.trans (agrees s hs)
-  · intro unique
-    obtain ⟨a,works⟩ := (unique_iff _ none).mp unique
-    apply (compatible_iff _).mpr
-    refine ⟨a,?_⟩
-    rintro d y ⟨fr,np,i,es,fresh,tag,entries,tape,answer⟩
-    have eq := works ((C i).ruleAt es q) ⟨fr,np,i,es,fresh,tag,entries,rfl⟩
-    rw [eq, ← tape]
-    exact answer
+  · exact words_of_optional C b E q
 
 #print axioms Copy.run_before_tape
 #print axioms Copy.fresh_with_fallback
 #print axioms allTapes_full
+#print axioms words_of_optional
 #print axioms words_iff_optional
 end
 end Uniform2754.Compiler.Tape.ReaderService.VisibleDesk
