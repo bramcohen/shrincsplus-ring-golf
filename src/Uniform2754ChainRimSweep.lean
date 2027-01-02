@@ -1,4 +1,5 @@
 import Uniform2754ChainRimFallback
+import Uniform2754StoppedChainRows2752
 import Mathlib.Algebra.Polynomial.Degree.Lemmas
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim
 open Finset Contacts Cover Batch Paths
@@ -79,34 +80,48 @@ theorem RowPlan.checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
     ∀ s, Sound s q →
       sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
       sweep u k q d A D T p s ≤ W.read p s := by
-  induction p with
-  | zero =>
-    intro s hs
-    rw [sweep]
-    refine ⟨r.baseAll s hs,?_⟩
-    unfold RowPlan.read
-    split
-    · exact r.baseKept s hs ‹_›
-    exact r.baseAll s hs
-  | succ p ih =>
-    intro s hs
-    have hb : (index p).val < 8 := by unfold index; simp; omega
-    have hl : s.base.lit ≤ q := by unfold Sound Counts.size at hs; omega
-    have hw : sweep u k q d A D T (p+1) s ≤ W.wild (p+1) s.base.lit := by
-      rw [sweep]
-      refine le_trans ?_ (r.rollAll p hp _ hl)
-      exact fallbackBound (w:=index p) (V:=sweep u k q d A D T p) hu hs h hb
-        (r.wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (r.majorNN p hp _ hl)
-        (r.safe p hp _ hl)
-    refine ⟨hw,?_⟩
-    unfold RowPlan.read
-    split
-    · rename_i hk
-      rw [sweep]
-      refine le_trans ?_ (r.rollKept p hp s hs hk)
-      exact pairedOrder (w:=index p) (F:=sweep u k q d A D T p) (G:=W.read p) h hb hs
-        (fun v hv => (ih (by omega) v hv).2)
-    exact hw
+  let Live := fun p (x : Marked × Bool) => p ≤ 7 ∧ Sound x.1 q
+  let actual := fun p (x : Marked × Bool) => sweep u k q d A D T p x.1
+  let allowance := fun p (x : Marked × Bool) =>
+    if x.2 then W.read p x.1 else W.wild p x.1.base.lit
+  let row := fun p (x : Marked × Bool) (f : Marked × Bool → ℚ) =>
+    pairedStep x.1 q k (current u (index p)) (A (index p) ∅ x.1.base.lit)
+      (fun j n t c z => f (x.1.step j n t c z, x.2 && W.keep (p+1) x.1))
+  have bound : ∀ p x, Live p x → actual p x ≤ allowance p x := by
+    refine _root_.Uniform2754.StoppedChain.row_bound Live actual allowance row ?_ ?_ ?_ ?_
+    · rintro ⟨s, c⟩ ⟨_, hs⟩
+      cases c with
+      | false => exact r.baseAll s hs
+      | true =>
+        by_cases kept : W.keep 0 s
+        · simpa [actual, allowance, sweep, RowPlan.read, kept] using
+            r.baseKept s hs kept
+        · simpa [actual, allowance, sweep, RowPlan.read, kept] using
+            r.baseAll s hs
+    · rintro p ⟨s, c⟩ _
+      exact le_rfl
+    · rintro p ⟨s, c⟩ ⟨hp, hs⟩ f g le
+      have hw : (index p).val < 8 := by unfold index; simp; omega
+      exact pairedOrder (w:=index p) h hw hs
+        (fun v hv => le (v, c && W.keep (p+1) s) ⟨by omega, hv⟩)
+    · rintro p ⟨s, c⟩ ⟨hp, hs⟩
+      by_cases kept : (c && W.keep (p+1) s) = true
+      · have both : c = true ∧ W.keep (p+1) s = true := by
+          simpa only [Bool.and_eq_true] using kept
+        obtain ⟨rfl, hk⟩ := both
+        simpa [row, allowance, RowPlan.read, RowPlan.step, hk] using r.rollKept p hp s hs hk
+      · have hw : (index p).val < 8 := by unfold index; simp; omega
+        have hl : s.base.lit ≤ q := by unfold Sound Counts.size at hs; omega
+        have major := (fallbackBound (w:=index p) (V:=fun v => W.wild p v.base.lit)
+          (F:=W.wild p) (M:=W.major p s.base.lit) hu hs h hw (r.wildNN _ (by omega)) (fun _ _ => le_rfl)
+          (r.majorNN p hp _ hl) (r.safe p hp _ hl)).trans (r.rollAll p hp _ hl)
+        cases c with
+        | false => simpa [row, allowance] using major
+        | true =>
+          have hk : W.keep (p+1) s ≠ true := by simpa using kept
+          simpa [row, allowance, RowPlan.read, hk] using major
+  intro s hs
+  exact ⟨bound p (s, false) ⟨hp, hs⟩, bound p (s, true) ⟨hp, hs⟩⟩
 
 def RowPlan.initial (W : RowPlan) (i : ℕ) :=
   if i=0 then 0 else W.read 7 ⟨⟨i,0,0,0⟩,0,0,0⟩
