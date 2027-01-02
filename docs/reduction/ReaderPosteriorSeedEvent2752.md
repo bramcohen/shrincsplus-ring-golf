@@ -104,3 +104,31 @@ observation. The event theorem concludes the same displayed fraction
 using the cardinality of the actual installed slots. A subsequent
 ticket calculation can then use the installed proposal and observation
 projections without converting between two kernel slot types.
+
+## Full rows and observations
+
+On the installed full row type, first fix the raw and coin ticket
+values, then test the installed slot event above. The full row's
+remaining tag-ticket coordinate is unrestricted. Its cardinality
+cancels between the two sides of the normalized ticket fraction. This
+gives the fixed-seed event fraction multiplied by the raw-table and
+reader-coin probabilities. The product of these factors with the
+uniform seed, dummy secret, ordinary table and posterior fiber factors
+is the refined tag mass. The remaining uniform-start and digest-fiber
+factors are the probabilities of the two table observations. All three
+point factors are nonnegative, so their rational product casts to the
+product of probabilities.
+
+To identify this event with the active installed proposal at a tag,
+compare the raw table, coin, secret, spliced table, fiber and seed
+coordinates. The forward implication reads these fields from the
+proposal and then compares observations using the paid decisions and
+carry at the spliced table. Conversely, when the six fields match, the
+target's live paid decisions agree with the decisions on the shifted
+ordinary table by splice preservation. This proves the installed fresh
+flag before constructing the proposal. The proposal succeeds on its
+own decoded fiber and coin support. The tag coordinates determine the
+tag, and the unchanged message words and salt starts give the required
+observation. For the slot form the physical slot input and paid failure
+must supply the same decoder used at the target. The configured initial
+start distribution is the uniform draw on the existing salt type.
