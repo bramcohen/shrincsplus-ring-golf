@@ -36788,8 +36788,6 @@ globs = [
   "SignLogCapMomentSharedOwnerJoint2752",
   "SignLogCapMomentSharedOwnerDefects2752",
   "SignLogCapMomentSharedOwnerCylinder2752",
-  "SignLogCapMomentSharedOwnerStart2752",
-  "SignLogCapMomentSharedOwnerObserved2752",
   "SignLogCapMomentSharedSelectedWidth2752",
   "SignLogCapMomentSharedWidthCtx2752",
   "SignLogCapMomentSharedContinuation2752",

@@ -1,4 +1,4 @@
-import SignLogCapMomentSharedCyl2752
+import SignLogCapMomentTail2752
 import SignLogCapMomentSharedSelectedWidth2752
 
 /-! The reached shared stage context fixes its selected Owner width.
