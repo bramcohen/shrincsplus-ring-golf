@@ -8,7 +8,7 @@ import Uniform2752NonceDirectGate
 /-! Compare the actual signing top pair and the cleaned posterior carry. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
-open ShrincsGolf Finset
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
 open Alias29.U2752 (legacy2752 SignerLog Top)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.Contest (extend)
@@ -19,16 +19,19 @@ open Uniform2752.Reader.PlaceTop (classify_prf)
 open Alias29.U2752.MaskClasses
   (row2752 G2752 inG hG htOfKind kindRow offerAddr2752 placeOf posAddr)
 open Alias29.U2752.OfferClass (offerOf offerWords)
-open Alias29.U2752.PacketClassifier (classifyQuery)
+open Alias29.U2752.PacketClassifier (classifyQuery classify_chain)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0)
 open Alias29.U2752.LogHeap.Logical.Traverse (PaidRow heapPaid)
-open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.Signer.Scan.Attached (Layer resultPC)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (TaggedLeaf)
+open Alias29.U2752.LogHeap.Logical (source)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Uniform2752.Digest (Place)
 open Uniform2752.GiveUp.LogRows (addr)
 open Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2752.Reader.PaidCylinder (PaidCell seenMap matches_seenMap)
-open Uniform2752.Reuse.Mask.LogRows (Cylinders)
+open Uniform2752.Reuse.Mask.LogRows
+  (Cylinders endpoint leaves project q_end stop storesTri tau threeWords)
 open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter)
 open Uniform2752.Reader.PM (quarter_book)
 open Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
@@ -95,19 +98,74 @@ theorem reference_eq_extend {D : Finset Query} {coin : Draw} (u : Snapshot D coi
   funext q
   simp [Snapshot.reference, Snapshot.installed, Snapshot.posteriorOrdinary, Proposal.input, fillFree, extend]
 
+private theorem request_kind (sd : BitVec 128) (z : Address) :
+    classifyQuery (request sd z) = .prf :=
+  classify_prf false z.1.1.val z.1.2.1.val z.1.2.2.val z.2.val sd
+
+private theorem reference_off_requests {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) (q : ↥D)
+    (off : ∀ z, request (seed128 0) z ≠ q.val) :
+    u.reference hb q.val = u.posteriorOrdinary q := by
+  rw [u.reference_eq_extend hb, extend, dif_pos q.property]
+  exact untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q off
+
 theorem reference_on_row {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
     (hb : Bank.book ⊆ D) (q : ↥D) {a : Uniform2752.Reuse.Mask.Addr}
     (row : row2752 q.val = some a) : u.reference hb q.val = u.posteriorOrdinary q := by
-  rw [u.reference_eq_extend hb, extend, dif_pos q.property]
-  refine untouched (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary q ?_
+  apply u.reference_off_requests hb q
   intro z eq
-  have kind : _root_.Alias29.U2752.PacketClassifier.classifyQuery (request (seed128 0) z) = .prf :=
-    classify_prf false z.1.1.val z.1.2.1.val z.1.2.2.val z.2.val (seed128 0)
   have g : request (seed128 0) z ∈ G2752 := by
-    simp [G2752, kind, inG]
+    simp [G2752, request_kind, inG]
   have no := hG _ g
   rw [eq, row] at no
   cases no
+
+theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    (l n : ℕ) (hl : l < 4) (i : Fin (leaves l)) (j : Fin 3) :
+    shift a Q s u.posteriorOrdinary (endpoint (bank a Q) l n i j) =
+      u.reference (bank a Q) (q_end l n i j) := by
+  let q := endpoint (bank a Q) l n i j
+  have kind : classifyQuery q.val =
+      .wotsChain l (n % 2^64) (i.val % 4096) ((18 + l % 2 + j.val) % 32) (stop l) := by
+    change classifyQuery (q_end l n i j) = _
+    unfold q_end
+    exact classify_chain _ (stop l) 0 hl (by unfold stop; split <;> omega)
+  have g : q.val ∈ G2752 := by simp [G2752, kind, inG]
+  have off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q.val := by
+    rintro ⟨r,⟨⟨p,fit⟩,_,_⟩,eq⟩
+    have no := hG _ g
+    rw [← eq, ringRowAt r fit.1] at no
+    cases no
+  change phiShift (domain a Q) (quarter_book (bank a Q)) s u.posteriorOrdinary q =
+    u.reference (bank a Q) q.val
+  rw [phiShift_off_quarter _ _ _ _ _ off]
+  symm
+  apply u.reference_off_requests (bank a Q) q
+  intro z eq
+  have impossible := congrArg classifyQuery eq
+  rw [request_kind, kind] at impossible
+  cases impossible
+
+theorem tau_shift_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    (l n : ℕ) (hl : l < 4) :
+    tau (bank a Q) l n (shift a Q s u.posteriorOrdinary) =
+      fun i j => project (u.reference (bank a Q) (q_end l n i j)) := by
+  funext i j
+  exact congrArg project (shift_endpoint_eq_reference a Q u s l n hl i j)
+
+theorem taggedLeaf_of_reference_endpoints (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
+    {l : Layer} (n : ℕ) {H : Hash} {o b v : MachineState}
+    (lead : Alias29.U2752.LowerFrames.Leaf l (resultPC l) o b)
+    (built : Alias29.U2752.SignerLog.Leaf.Built l H b v)
+    (reads : ∀ (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      threeWords (fun k => v.getMem (source i.val k)) j.val =
+        (project (u.reference (bank a Q) (q_end (layerNumber l).val n i j))).val) :
+    TaggedLeaf H l o (tau (bank a Q) (layerNumber l).val n (shift a Q s u.posteriorOrdinary)) := by
+  rw [tau_shift_eq_reference a Q u s _ n ((layerNumber l).isLt.trans (by decide))]
+  exact ⟨b,v,lead,built,reads⟩
 
 private theorem paidCell_off_quarter {D : Finset Query} {p : Place} {l : Layer}
     (j : PaidCell D p l) :
@@ -208,6 +266,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 #print axioms normalized_install
 #print axioms source_pair_carry
+#print axioms taggedLeaf_of_reference_endpoints
 #print axioms matches_paid_shift_iff
 #print axioms matches_paid_shift_of_fitted
 
