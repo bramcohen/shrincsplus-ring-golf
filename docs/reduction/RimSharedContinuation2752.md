@@ -48,3 +48,23 @@ Rim closure.
 The pinned S2 venue contains both old checked theorems.
 This candidate removes their duplicated induction. Its
 absolute size impact still needs a pinned before/after pack.
+
+## Common readiness record
+
+The seven fields of the ordinary and offset readiness records
+have the same order and types after substituting their respective
+pooled terminal value for a parameter `seed : Marked → ℚ`.
+The five rollout fields are independent of that parameter.
+The two base fields compare `seed s` with the same wild and
+kept values. Thus a shared `ReadyFor W u k q A seed` record
+can supply the entire induction, and the two existing names
+can specialize it transparently to their pooled values.
+Using `seed = F 0` lets the common theorem take the record
+directly. The four external objects used by the pooled tariffs
+need only occur in the two boundary aliases.
+
+Check constructor and projection call sites before changing
+the structure declaration. Positional constructors and record
+syntax can still elaborate through each transparent alias.
+The checked theorem signatures continue to name their original
+readiness predicates.
