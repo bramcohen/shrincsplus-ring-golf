@@ -175,7 +175,7 @@ def emit(tree, ng, out, root=None, wt=None):
                 rs = ', '.join(f'⟨{L}, {a_}, {i}⟩' for L, a_, i in d['rows'])
                 decl.append((k, 'linear',
                              f'noncomputable def ls{k} : List Line := [{ls}]\n'
-                             f'noncomputable def rows{k} : List Row := [{rs}]\n'
+                             f'noncomputable def rows{k} : List PrefixRow := [{rs}]\n'
                              f'noncomputable def c{k} : CertL := .linear {m} {C} {n} {d["base"]} 0 {d["d"]} [] ls{k} '
                              f'(List.replicate ls{k}.length {d["d"]}) rows{k} c{ka} c{kb}', (ka, kb)))
                 print(k, 'linear0', m, C, n, 'hull', d['nlines'], 'kept', len(d['lines']), 'base', d['base'],
@@ -189,7 +189,7 @@ def emit(tree, ng, out, root=None, wt=None):
                              f'noncomputable def g{k} : List Grp := [{gs}]\n'
                              f'noncomputable def ls{k} : List Line := [{ls}]\n'
                              f'noncomputable def gx{k} : List ℕ := {lst(d["gx"])}\n'
-                             f'noncomputable def rows{k} : List Row := [{rs}]\n'
+                             f'noncomputable def rows{k} : List PrefixRow := [{rs}]\n'
                              f'noncomputable def c{k} : CertL := .lineG {m} {C} {n} 0 g{k} ls{k} gx{k} rows{k} c{ka} c{kb}',
                              (ka, kb)))
                 print(k, 'linear', m, C, n, 'hull', d['nlines'], 'kept', len(d['lines']),
