@@ -42,3 +42,20 @@ has an incident fitting key, the minimal residual has mass at
 most B by contradiction. The previous bound then gives the
 installed inequality by cancelling the two half factors
 against floorQ squared. The heavy subset premise is a gap.
+
+## Exact budget test after removal
+
+The estimate is one additional theorem, using no change to the
+budget. On any S with the extension property, test whether one
+can delete a subset D of S of weight at most the budget and
+allocate answers only on S outside D.
+
+For necessity intersect the global deletion with S. Its mass
+cannot increase by nonnegativity. The previous assignment still
+covers the smaller demand since S consists of active copies.
+For sufficiency extend the local answer table. It covers every
+active copy outside S, and preserves all hits on S outside D.
+Thus D itself is a valid global deletion. Applying this to the
+minimal S proves an equivalence even when some keys remain
+overfull. This avoids requiring that the entire residual be
+cheap. The required allocation and its budget are still a gap.
