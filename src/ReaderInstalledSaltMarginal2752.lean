@@ -126,31 +126,36 @@ def swapWords (e : Message ↪ ↥D) : Equiv.Perm (Tables D × (Message → BitV
     · funext m
       exact at_entry e p.1 p.2 m).toPerm
 
-theorem replace_install (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ D)
-    (sites : ∀ p, request (installationSeed sk) p ∈ D) (raw : RawTable)
-    (h : Tables D) (w : Message → BitVec 256) :
-    install (installationSeed sk) D sites raw (replaceAt (saltSites sk cover) h w) =
-      replaceAt (saltSites sk cover) (install (installationSeed sk) D sites raw h) w := by
-  let e := saltSites sk cover
-  let y := install (installationSeed sk) D sites raw h
-  have noSalt (p : Alias29.U2754.Images.Address) :
-      ¬ ∃ m, e m = select (installationSeed sk) D sites p :=
-    fun ⟨m, eq⟩ => salt_ne_request sk m p (congrArg Subtype.val eq)
-  apply (recover_install D (installationSeed sk) sites (replaceAt e y w) raw _).mpr
+theorem replaceAway_install {J : Type} (e : J ↪ ↥D)
+    (sd : BitVec 128) (sites : ∀ p, request sd p ∈ D)
+    (disjoint : ∀ p, ¬ ∃ j, e j = select sd D sites p)
+    (raw : RawTable) (h : Tables D) (w : J → BitVec 256) :
+    install sd D sites raw (replaceAt e h w) =
+      replaceAt e (install sd D sites raw h) w := by
+  let y := install sd D sites raw h
+  apply (recover_install D sd sites (replaceAt e y w) raw _).mpr
   constructor
   · symm
     calc
-      gather (replaceAt e y w ∘ select (installationSeed sk) D sites) =
-          gather (y ∘ select (installationSeed sk) D sites) := by
+      gather (replaceAt e y w ∘ select sd D sites) =
+          gather (y ∘ select sd D sites) := by
         apply congrArg gather
-        exact funext fun p => dif_neg (noSalt p)
-      _ = raw := read_installed (installationSeed sk) D sites raw h
+        exact funext fun p => dif_neg (disjoint p)
+      _ = raw := read_installed sd D sites raw h
   · intro d off
     by_cases hit : ∃ m, e m = d
     · obtain ⟨m, rfl⟩ := hit
       exact (at_entry e h w m).trans (at_entry e y w m).symm
     · simp only [replaceAt, dif_neg hit]
       exact (untouched _ _ _ raw h d (fun p eq => off ⟨p, eq⟩)).symm
+
+theorem replace_install (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ D)
+    (sites : ∀ p, request (installationSeed sk) p ∈ D) (raw : RawTable)
+    (h : Tables D) (w : Message → BitVec 256) :
+    install (installationSeed sk) D sites raw (replaceAt (saltSites sk cover) h w) =
+      replaceAt (saltSites sk cover) (install (installationSeed sk) D sites raw h) w :=
+  replaceAway_install (saltSites sk cover) (installationSeed sk) sites
+    (fun p ⟨m, eq⟩ => salt_ne_request sk m p (congrArg Subtype.val eq)) raw h w
 
 theorem installed_words_mean (sk : SecretKey) (cover : ∀ m, saltQuery sk m ∈ D)
     (sites : ∀ p, request (installationSeed sk) p ∈ D) (raw : RawTable) (G : Tables D → ℚ) :
