@@ -2908,3 +2908,10 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon3Rs75v2Ra69Ra73Audit2752]
+note = "Carbon3Rs75v2Ra69Ra73Audit2752.md"
+lines = [
+    "q29_spec=48 q29_rle=24x36 q29_xs=44 d0=78515862521 hw0_ok=1",
+    "verdicts RS75v2(954b0fbc17)=SOUND RA69(71cd7fbe3b,a3c8d948ff)=SOUND RA73_SOUND=3(8da6eb1616,b7b9bf3b82,c4f446779b) RA73_NOT_SOUND=1(7c4894aebc:missing_finalWQ_eq)",
+]
