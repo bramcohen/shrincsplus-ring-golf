@@ -87,7 +87,7 @@ theorem no_internal_key (p : Startup.Node × Startup.Node) (x y : BitVec 256) :
 
 
 
-theorem observed_key (ag : S.linkReplay w i j) (off : ¬ S.inverseL w.val i j)
+theorem observed_inverse_key (ag : S.linkReplay w i j) (off : ¬ S.inverseL w.val i j)
     (p : Startup.Node × Startup.Node) (x y z : BitVec 256)
     (eq : Pk.pkRootOf p z = drawKey S.B (w.val,i,j))
     (h₁ : S.linkSeen w i j (Pk.merge p)) (h₂ : S.linkSeen w i j (Pk.repeatQ 0 x))
@@ -145,7 +145,7 @@ theorem observed_key (ag : S.linkReplay w i j) (off : ¬ S.inverseL w.val i j)
 
 #print axioms internal_no_key
 #print axioms no_internal_key
-#print axioms observed_key
+#print axioms observed_inverse_key
 end ConcretePopulationSpec
 end
 end Uniform2752.Reader.ConcretePopulation
