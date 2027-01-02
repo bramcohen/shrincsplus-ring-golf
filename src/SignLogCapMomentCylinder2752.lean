@@ -279,20 +279,27 @@ structure StageTraceCyl {α : Type} (top : OracleComp HashSpec α) (m : Message)
     scanQuery s sk i (m, g) ∈ readBefore s sk m (st.tScan g).val g
   htScan_ge : ∀ g, Cyl S_key v_key g → liveAt s sk tree mark i (m, g) = some j →
     cutTime s sk (readyOf s sk tree mark) i (m, g) ≤ (st.tScan g).val
-  hstop_scan : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tScan g₁).val =
-    runAt s sk (m, g₂) (st.tScan g₁).val → st.tScan g₂ = st.tScan g₁
-  hstop_ht2 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
-    runAt s sk (m, g₂) (st.tHT2 g₁).val → st.tHT2 g₂ = st.tHT2 g₁
-  hstop_ht1 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
-    runAt s sk (m, g₂) (st.tHT1 g₁).val → st.tHT1 g₂ = st.tHT1 g₁
-  hstop_ht0 : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
-    runAt s sk (m, g₂) (st.tHT0 g₁).val → st.tHT0 g₂ = st.tHT0 g₁
-  hsucc3_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT2 g₁).val =
-    runAt s sk (m, g₂) (st.tHT2 g₂).val → (succ3 g₁ ↔ succ3 g₂)
-  hsucc2_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT1 g₁).val =
-    runAt s sk (m, g₂) (st.tHT1 g₂).val → (succ2 g₁ ↔ succ2 g₂)
-  hsucc1_meas : ∀ g₁ g₂, runAt s sk (m, g₁) (st.tHT0 g₁).val =
-    runAt s sk (m, g₂) (st.tHT0 g₂).val → (succ1 g₁ ↔ succ1 g₂)
+  hstop_scan : ∀ g₁ g₂,
+    cutTime s sk (readyOf s sk tree mark) i (m, g₂) =
+      cutTime s sk (readyOf s sk tree mark) i (m, g₁) → st.tScan g₂ = st.tScan g₁
+  hstop_ht2 : ∀ g₁ g₂, st.tScan g₂ = st.tScan g₁ →
+    (∀ n ≤ (st.tHT2 g₁).val, runAt s sk (m, g₂) n = runAt s sk (m, g₁) n) →
+    st.tHT2 g₂ = st.tHT2 g₁
+  hstop_ht1 : ∀ g₁ g₂, st.tHT2 g₂ = st.tHT2 g₁ →
+    (∀ n ≤ (st.tHT1 g₁).val, runAt s sk (m, g₂) n = runAt s sk (m, g₁) n) →
+    st.tHT1 g₂ = st.tHT1 g₁
+  hstop_ht0 : ∀ g₁ g₂, st.tHT1 g₂ = st.tHT1 g₁ →
+    (∀ n ≤ (st.tHT0 g₁).val, runAt s sk (m, g₂) n = runAt s sk (m, g₁) n) →
+    st.tHT0 g₂ = st.tHT0 g₁
+  hsucc3_meas : ∀ g₁ g₂, st.tHT2 g₂ = st.tHT2 g₁ →
+    runAt s sk (m, g₁) (st.tHT2 g₁).val =
+      runAt s sk (m, g₂) (st.tHT2 g₂).val → (succ3 g₁ ↔ succ3 g₂)
+  hsucc2_meas : ∀ g₁ g₂, st.tHT1 g₂ = st.tHT1 g₁ →
+    runAt s sk (m, g₁) (st.tHT1 g₁).val =
+      runAt s sk (m, g₂) (st.tHT1 g₂).val → (succ2 g₁ ↔ succ2 g₂)
+  hsucc1_meas : ∀ g₁ g₂, st.tHT0 g₂ = st.tHT0 g₁ →
+    runAt s sk (m, g₁) (st.tHT0 g₁).val =
+      runAt s sk (m, g₂) (st.tHT0 g₂).val → (succ1 g₁ ↔ succ1 g₂)
 
 private theorem readyOf_local {α : Type} {top : OracleComp HashSpec α} {m : Message} {i : ℕ} {j : Level}
     {S_key : Finset D} {v_key : S_key → BitVec 256}
@@ -590,13 +597,13 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
     have htScan_le : (st.tScan g_star).val ≤ (st.tHT2 g_star).val := st.mono1 g_star
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT2 g_star).val :=
       (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g hcut
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht2 g_star g htScan_eq (fun n hn => (hrun_read n hn).1)
     have htr_at : ∀ n ≤ (st.tHT2 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -631,7 +638,7 @@ theorem fiber_is_cylinder_2 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+      (H.hsucc3_meas g_star g htHT2_eq (by rw [htHT2_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
         hstar.2.2.2.2.2.2
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3⟩
 
@@ -693,15 +700,15 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (st.mono1 g_star).trans htHT2_le
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT1 g_star).val :=
       (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g hcut
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g htScan_eq (fun n hn => (hrun_read n (hn.trans htHT2_le)).1)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht1 g_star g htHT2_eq (fun n hn => (hrun_read n hn).1)
     have htr_at : ∀ n ≤ (st.tHT1 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -736,10 +743,10 @@ theorem fiber_is_cylinder_1 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
+      (H.hsucc3_meas g_star g htHT2_eq (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
         hstar.2.2.2.2.2.2.1
     have hsucc2 : succ2 g :=
-      (H.hsucc2_meas g_star g (by rw [htHT1_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+      (H.hsucc2_meas g_star g htHT1_eq (by rw [htHT1_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
         hstar.2.2.2.2.2.2.2
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3, hsucc2⟩
 
@@ -805,17 +812,17 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       (st.mono1 g_star).trans htHT2_le
     have hcut_le : cutTime s sk (readyOf s sk tree mark) i (m, g_star) ≤ (st.tHT0 g_star).val :=
       (H.htScan_ge g_star hstar.1 hstar.2.2.2.1).trans htScan_le
-    obtain ⟨_, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
+    obtain ⟨hcut, hlive, htr, hfs⟩ := cuts_agree_of_runAt s sk tree mark H hN hstar.1 hkey
       (fun n hn => (hrun_read n hn).1) (fun n hn => (hrun_read n hn).2)
       hagree hstar.2.2.2.1 hcut_le
     have htScan_eq : st.tScan g = st.tScan g_star :=
-      H.hstop_scan g_star g (hrun_read _ htScan_le).1.symm
+      H.hstop_scan g_star g hcut
     have htHT2_eq : st.tHT2 g = st.tHT2 g_star :=
-      H.hstop_ht2 g_star g (hrun_read _ htHT2_le).1.symm
+      H.hstop_ht2 g_star g htScan_eq (fun n hn => (hrun_read n (hn.trans htHT2_le)).1)
     have htHT1_eq : st.tHT1 g = st.tHT1 g_star :=
-      H.hstop_ht1 g_star g (hrun_read _ htHT1_le).1.symm
+      H.hstop_ht1 g_star g htHT2_eq (fun n hn => (hrun_read n (hn.trans htHT1_le)).1)
     have htHT0_eq : st.tHT0 g = st.tHT0 g_star :=
-      H.hstop_ht0 g_star g (hrun_read _ le_rfl).1.symm
+      H.hstop_ht0 g_star g htHT1_eq (fun n hn => (hrun_read n hn).1)
     have htr_at : ∀ n ≤ (st.tHT0 g_star).val,
         transcriptBefore s sk m n g = transcriptBefore s sk m n g_star := by
       intro n hn
@@ -851,13 +858,13 @@ theorem fiber_is_cylinder_0 {α : Type} {top : OracleComp HashSpec α} {m : Mess
       rw [kindAt_fresh_iff, hphys, ← kindAt_fresh_iff]
       exact ⟨hstar.2.2.2.2.1, hstar.2.2.2.2.2.1⟩
     have hsucc3 : succ3 g :=
-      (H.hsucc3_meas g_star g (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
+      (H.hsucc3_meas g_star g htHT2_eq (by rw [htHT2_eq]; exact (hrun_read _ htHT2_le).1.symm)).mp
         hstar.2.2.2.2.2.2.1
     have hsucc2 : succ2 g :=
-      (H.hsucc2_meas g_star g (by rw [htHT1_eq]; exact (hrun_read _ htHT1_le).1.symm)).mp
+      (H.hsucc2_meas g_star g htHT1_eq (by rw [htHT1_eq]; exact (hrun_read _ htHT1_le).1.symm)).mp
         hstar.2.2.2.2.2.2.2.1
     have hsucc1 : succ1 g :=
-      (H.hsucc1_meas g_star g (by rw [htHT0_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
+      (H.hsucc1_meas g_star g htHT0_eq (by rw [htHT0_eq]; exact (hrun_read _ le_rfl).1.symm)).mp
         hstar.2.2.2.2.2.2.2.2
     exact ⟨hkey, hτ, htr.trans hstar.2.2.1, hlive, hkind.1, hkind.2, hsucc3, hsucc2, hsucc1⟩
 
