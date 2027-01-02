@@ -51,6 +51,37 @@ theorem cellWords (K : Consts) (C : CoreIn) (rows : List (List Weight)) (c h : N
   apply same <;> simp only [recordWords,encodeAdd,weightAdd,encodeTimes,weightTimes] <;>
     simp [Nat.add_assoc,Nat.add_comm,Nat.add_left_comm]
 
+private theorem foldPackingSum {α : Type} (xs : List α) (a : Nat × Nat × Nat)
+    (step : Nat × Nat × Nat → α → Nat × Nat × Nat) (addend : α → Nat)
+    (record : ∀ t x, (step t x).2.2 = t.2.2 + addend x) :
+    (xs.foldl step a).2.2 = a.2.2 + (xs.map addend).sum := by
+  have fold := List.foldl_hom (fun x : Nat × Nat × Nat => x.2.2)
+    (l := xs) (init := a) (g₁ := step) (g₂ := fun sum x => sum + addend x)
+    (fun t x => (record t x).symm)
+  rw [← fold, ← List.foldl_map]
+  have sum := List.foldl_assoc (op := Nat.add) (l := xs.map addend) (a₁ := a.2.2) (a₂ := 0)
+  simpa only [Nat.add_zero, ← List.sum_eq_foldl_nat] using sum
+
+/-- The packing guard sums one scalar increment per selected weight,
+independently of which tag receives the packed fields. -/
+theorem cell_packingSum (K : Consts) (C : CoreIn) (rows : List (List Weight)) (c h : Nat) :
+    let f := if C.force ≠ 0 then 1 else 0
+    let active := if C.sites.any (· ≠ 0) then K.small else 1
+    (cell K C rows c h).2.2 =
+      ((List.range active).map fun m =>
+        if h ≤ m + c + f ∧ m + c + f ≤ h + C.hi then
+          ((rows.getD m []).map fun w =>
+            w.2.2 * ((C.tabs.getD w.1 []).get c h w.2.1).2).sum
+        else 0).sum := by
+  dsimp only [cell]
+  refine (foldPackingSum _ _ _ _ ?_).trans (Nat.zero_add _)
+  intro a m
+  split
+  · exact foldPackingSum _ _ _ _ (fun u w => by split <;> rfl)
+  · exact (Nat.add_zero _).symm
+
+#print axioms cell_packingSum
+
 private theorem fieldsOf (K : Consts) (xs : List Atom) (b : weight xs < 2^K.field) :
     fields K (encode K.field xs) = tab (coeffAt xs) := by
   unfold fields tab

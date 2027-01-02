@@ -2903,3 +2903,10 @@ missing = "Requires the RoleComparison module report and count inventory"
 [RetainedTablesFront2752]
 note = "RetainedTablesFront2752.md"
 lines = ["pw0_max_bits=276 menus=2938 col_weights=7949 splits420=796 splits266=519 cases=288+324 fronts=38+21"]
+
+[joint_ledger_cell_budget]
+note = "JointLedgerCellBudget2752.md"
+args = ["{input}"]
+needs = ["git"]
+git_input = "1aac672a7dab871296b68ac87e17e75f8b93ef83:src/Uniform2752InteriorBandPlan.lean"
+lines = ["site cap 262144, non-rounding multiple 297, strict field exponent 429", "75 width/load pairs, 9704 cases, 50 to 241 per pair, 1707904 arrival entries"]

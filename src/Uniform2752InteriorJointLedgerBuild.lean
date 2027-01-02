@@ -38,6 +38,13 @@ def coreK : Uniform2752InteriorBandCore.Consts :=
 /-- `F.W.LAW = 2^320` (`= F.R.MASS / F.R.DEN = coreK.mass / (3963617280 * coreK.den)`). -/
 def lawMass : ℕ := 2 ^ 320
 
+/-- Scalar room for the packing guard under the `2^18` site cap. -/
+theorem corePackingBudget :
+    297 * coreK.den * lawMass + (5 * 4 * 17) * coreK.den * 8192 ^ 4 < 2 ^ coreK.field := by
+  decide +kernel
+
+#print axioms corePackingBudget
+
 /-- `F.DEN = F.MASS * (2^88)^4 = coreK.mass * (2^88)^4`. -/
 def foldDen : ℕ := coreK.mass * (2 ^ 88) ^ 4
 
@@ -314,6 +321,64 @@ theorem buildMaskIn_mask_eq (b sup d : ℕ) (hd : d ≤ 4) :
 
 #print axioms modeForceFree_fst_le
 #print axioms buildMaskIn_mask_eq
+
+private theorem maskRoundingBudget : ∀ i : Fin 5,
+    4 ^ i.val * 2 ^ 320 ≤ (4096 ^ i.val * Uniform2752InteriorBandCore.fact i.val) *
+      Uniform2752InteriorBandValue.cdiv (2 ^ 320) (1024 ^ i.val * Uniform2752InteriorBandCore.fact i.val) := by
+  decide +kernel
+
+private theorem maskFact_pos : ∀ i : Fin 5, 0 < Uniform2752InteriorBandCore.fact i.val := by
+  decide +kernel
+
+/-- Scalar bound for a canonical mask field sum at a single table index. -/
+theorem canonicalMaskPrice_bound (b sup force c i h : ℕ) (hf : force ≤ 4) (hi : i < 5) :
+    let M := buildMaskIn b sup force
+    let xs := Uniform2752InteriorBandCore.Exact.trim M.after (blockAtoms b sup force c i)
+    (Uniform2752InteriorBandCore.Exact.price coreK M c i
+      (Uniform2752InteriorBandCore.Exact.tab
+        (Uniform2752InteriorBandCore.Exact.mass (Uniform2752InteriorBandCore.Exact.counts h xs) 15))).2 ≤
+      Uniform2752InteriorBandValue.cdiv (2 ^ 320) (1024 ^ i * Uniform2752InteriorBandCore.fact i) + 16 := by
+  let M := buildMaskIn b sup force
+  let xs := Uniform2752InteriorBandCore.Exact.trim M.after (blockAtoms b sup force c i)
+  let N := M.n * (16 * M.n) ^ (c + i + Uniform2752InteriorBandCore.Exact.forced M)
+  let A := 4096 ^ i * Uniform2752InteriorBandCore.fact i
+  let D := N * A
+  let Q := Uniform2752InteriorBandValue.cdiv (2 ^ 320) (1024 ^ i * Uniform2752InteriorBandCore.fact i)
+  let S := (Uniform2752InteriorBandCore.Exact.price coreK M c i
+    (Uniform2752InteriorBandCore.Exact.tab
+      (Uniform2752InteriorBandCore.Exact.mass (Uniform2752InteriorBandCore.Exact.counts h xs) 15))).2
+  change S ≤ Q + 16
+  have hn : 0 < M.n :=
+    (Short2755.Primary.RootGame.Alias29.Paths.limits (bookOf b)).1
+  have dpos : 0 < D := Nat.mul_pos
+    (Nat.mul_pos hn (Nat.pow_pos (Nat.mul_pos (by decide) hn)))
+    (Nat.mul_pos (Nat.pow_pos (by decide)) (maskFact_pos ⟨i, hi⟩))
+  have volume : Uniform2752InteriorBandCore.Exact.weight xs ≤ N * 4 ^ i := by
+    exact (Uniform2752InteriorBandCore.Exact.trimWeight M.after _).trans
+      (Uniform2752InteriorBandCore.Exact.tokenWeight_le_volume M _ (fun _ => 1) _ c i hf
+        (Uniform2752InteriorBandCore.Exact.rankTokens (bookOf b) M rfl))
+  have den : (M.n * (16 * M.n) ^ (c + i + Uniform2752InteriorBandCore.Exact.forced M) *
+      (2 * coreK.b) ^ i * Uniform2752InteriorBandCore.fact i) = D := by
+    change N * 4096 ^ i * Uniform2752InteriorBandCore.fact i = D
+    exact Nat.mul_assoc _ _ _
+  have pay : D * S ≤ Uniform2752InteriorBandCore.Exact.weight xs * 2 ^ 320 + 16 * D := by
+    have p := Uniform2752InteriorBandCore.Exact.priceWeightBound coreK M c i h xs
+    rw [den, show M.law = (2 ^ 320 : ℕ) from rfl] at p
+    exact p
+  apply Nat.le_of_mul_le_mul_left _ dpos
+  calc
+    D * S ≤ Uniform2752InteriorBandCore.Exact.weight xs * 2 ^ 320 + 16 * D := pay
+    _ ≤ (N * 4 ^ i) * 2 ^ 320 + 16 * D :=
+      Nat.add_le_add_right (Nat.mul_le_mul_right _ volume) _
+    _ = N * (4 ^ i * 2 ^ 320) + 16 * D := by rw [Nat.mul_assoc]
+    _ ≤ N * (A * Q) + 16 * D :=
+      Nat.add_le_add_right (Nat.mul_le_mul_left N (maskRoundingBudget ⟨i, hi⟩)) _
+    _ = D * (Q + 16) := by
+      rw [Nat.mul_add]
+      dsimp only [D]
+      ac_rfl
+
+#print axioms canonicalMaskPrice_bound
 
 /-- Exact `(quietCount, loudCount)` partition of the 16-mask survivor table at `c_out`;
     by `Exact.conserve`, `qCount + lCount ≤ n^(1 + c_in + m_arr + forced) * v_poly[c_out]`. -/

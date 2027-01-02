@@ -23,6 +23,49 @@ structure WordLaw {α : Type} (K : Consts) (M : MaskIn)
     mass (emit (2^stride K M) (obs i c m t)) 0 i =
       seed K M (prof i t) * factor K M (prof i t) 0 ^ c * arrival K M (prof i t) ^ m
 
+private theorem cdiv_mul_le (x d : Nat) :
+    d * Uniform2752InteriorBandValue.cdiv x d ≤ x + d := by
+  unfold Uniform2752InteriorBandValue.cdiv
+  rw [Nat.mul_comm d]
+  exact (Nat.div_mul_le_self _ _).trans (Nat.sub_le _ _)
+
+private theorem sumCdiv_mul_le (xs : List Nat) (L d : Nat) :
+    d * (xs.map fun x => Uniform2752InteriorBandValue.cdiv (x * L) d).sum ≤
+      xs.sum * L + xs.length * d := by
+  induction xs with
+  | nil => simp
+  | cons x xs ih =>
+    simp only [List.map_cons, List.sum_cons, List.length_cons, Nat.mul_add, Nat.add_mul]
+    have head := cdiv_mul_le (x * L) d
+    omega
+
+private theorem exitMass_le_weight (xs : List Atom) (h : Nat) :
+    mass (counts h xs) 0 0 ≤ weight xs := by
+  induction xs with
+  | nil => simp [mass, counts, weight]
+  | cons x xs ih =>
+    have hitOne : hit x.1.val 0 0 = 1 := by simp [hit]
+    simp only [mass, counts, weight, List.map_cons, List.sum_cons, hitOne, Nat.one_mul] at ih ⊢
+    split <;> omega
+
+/-- Scaling a price total back by its denominator costs at most one
+ceiling unit per mask in addition to the unsigned population weight. -/
+theorem priceWeightBound (K : Consts) (M : MaskIn) (c i h : Nat) (xs : List Atom) :
+    let d := M.n * (16 * M.n) ^ (c + i + forced M) * (2 * K.b) ^ i * fact i
+    d * (price K M c i (tab (mass (counts h xs) 15))).2 ≤ weight xs * M.law + 16 * d := by
+  intro d
+  let fs := tab (mass (counts h xs) 15)
+  have hsum : fs.sum ≤ weight xs := (conserve (counts h xs)).le.trans (exitMass_le_weight xs h)
+  have hlen : fs.length = 16 := by simp [fs, tab]
+  have scaled := sumCdiv_mul_le fs M.law d
+  rw [hlen] at scaled
+  have rounded :
+      d * (price K M c i fs).2 ≤ fs.sum * M.law + 16 * d := by
+    simpa only [price, ← List.sum_eq_foldl_nat] using scaled
+  exact rounded.trans (Nat.add_le_add_right (Nat.mul_le_mul_right _ hsum) _)
+
+#print axioms priceWeightBound
+
 theorem wordTable {α : Type} (K : Consts) (M : MaskIn)
     (ids : Nat → List α) (prof : Nat → α → Profile)
     (X : Nat → Nat → List Atom) (obs : Nat → Nat → Nat → α → List Atom)
