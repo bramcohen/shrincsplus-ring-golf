@@ -22,13 +22,11 @@ point of the game. The active slot's service still uses the chosen desk.
 
 ## The observed opening
 
-The original seeded_ordered_fields proof used reflexivity for the
-full symbolic salt word. Its source expression is a writeStart of the
-decoded word at its own start. Apply writeNat and start, then rewrite
-the modular start value with ZMod.val_natCast. Commuting the product
-puts it in the order of Nat.div_add_mod. BitVec.eq_of_toNat_eq gives
-the word equality, and starts is the original head by this equality.
-The seed and game fields remain definitional.
+DirectColumn.pinData resets the signing salt to the decoded word
+from movedLabel. Thus seeded_ordered_fields obtains the whole
+word definitionally on these pinned rows. The more general
+posteriorData uses writeStart; that path uses posteriorSalt and
+does not enter this argument.
 
 For each paid index i, let u = i.1 and e = movedRow u.
 The game and the start of `d₀.row u` are those of
