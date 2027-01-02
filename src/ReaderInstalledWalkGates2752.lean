@@ -274,7 +274,7 @@ theorem release_of_pair {K : Type} (pg : Programs _root_.Alias29.U2752.size) (sk
     (supply : Kp → ¬ Gen → (¬ ∃ j < N, bad j) →
       (∀ i ≤ N, real pg sk h p t i = Run p t x i) → ¬ Fail → ¬ E →
       let es := (Run p t x N).1.2
-      ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
+      ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
         Machine pg sk h m pk d es need log ∧
         Nonempty (Installed pg sk h m d es need point2752 xs y E g r T)) :
     ∃ b : List Answer × Answer,
