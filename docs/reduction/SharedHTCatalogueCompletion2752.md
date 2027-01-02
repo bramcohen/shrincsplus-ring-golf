@@ -188,3 +188,30 @@ offer whose frame is preserved from the same `Entry` then has a
 that tape without assuming a `FieldsAt` predicate separately. It
 still does not show which abstract priced order position the key
 occupies, or cover builder/refused and other stage reads.
+
+## Ordered priced-offer packets on the common prefix
+
+`Walk.emit` closes the remaining key position for a priced root
+round. Begin with `Walk l M ⟨H,.seek,L₀⟩ (x::xs)` and a
+`NativeOfferRound` from `H`. The existing `detPhases.reach` argument
+in `predicted_round` advances that same `Walk` invariant through the
+round's native seek. At its stopped state, `Walk.emit` gives a root
+record rank `j`, the cursor link, a tail `Walk` at the offered heap,
+and the exact equality `x = pack (rootPair offeredHeap j)`.
+The exported `Entry.completed_offer_packet` lemma with that rank and
+the preserved entry frame gives `round.offer.packet =
+completedOfferPacket l p x`.
+
+Induct on `NativeOfferTape`, carrying the current `Walk` and the
+remaining abstract key list. The `miss` case has no offers. In the
+`final` and `more` cases, an empty key list gives two empty taken
+prefixes. For a nonempty list, use the round equality above, then
+recurse on the offered heap and tail keys for `more`. This proves
+equality of the physical offer-packet list taken to the key-list
+length and the completed packet list taken to the offer-list length.
+The initial `Walk` follows from `walk_zero_seek` when the key list
+is a prefix of the installed catalogue's root order. This is an
+exact list equality, not merely equality of hash answers. It does
+not assert that either list is long enough to cover the other, or
+assign sites to builder and refused asks. No numerical estimate is
+made in this argument.
