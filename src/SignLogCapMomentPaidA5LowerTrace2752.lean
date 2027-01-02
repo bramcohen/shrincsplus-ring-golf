@@ -15,6 +15,7 @@ open Alias29.U2752.Signer.Scan.Attached.Route (Report Following)
 open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (Preserved)
 open Alias29.U2752.SignerLog.Scan.TargetStages (run readTarget successPC)
 open Issue (Prefix)
+open Alias29.U2752.LogHeap.Logical (Inputs Source)
 open Alias29.U2752.LogHeap.Logical.Traverse (heapAllowed)
 set_option autoImplicit false
 set_option maxRecDepth 22000
@@ -33,18 +34,20 @@ theorem a5_report_timed {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ
     fun q hq => permitted_off_message (allowed q hq) x.entry⟩
 
 /-- Keep the actual offer decisions on the tape carried to the successful handoff. -/
-theorem a5_matched_handoff_judged {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+theorem a5_matched_handoff_with_offer_inputs {x : Paid} {d w u s : MachineState}
+    {l : Layer} {y : ℕ} {P : Inputs → Prop}
     (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (choose : ∀ t qs, Builder x.h l s t qs → ∃ I, Source l I t ∧ P I)
     (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
-    ∃ (t v z : MachineState) (qs : List Query), AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs ∧
+    ∃ (t v z : MachineState) (qs : List Query), AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs P ∧
       t.getReg .x10 = 1 ∧ heapAllowed x.p l qs ∧ TimedCalls x.h image s z qs ∧
       (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
       Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
       nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
       Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z := by
   obtain ⟨r,_,rs,path,reads,allowance,report,frame,bank,allowed,aligned,split⟩ :=
-    lowerReturnsWithOffers x d w l y u s launch entry x.h
-  have product : ProductAt x l y s (fun t qs => AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs) :=
+    lowerReportWithOfferInputsOfRecords (recordBounds x.p l) launch entry x.h choose
+  have product : ProductAt x l y s (fun t qs => AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs P) :=
     productOfReturns_with entry path reads allowance report frame bank allowed aligned ⟨aligned,split⟩
   obtain ⟨_,_,_,_,handoff⟩ := lowerBodyFromReport_with_handoff entry product
   obtain ⟨t,v,z,qs,_,_,_,path,reads,allowed,⟨alignment,partition⟩,ordinary,suffix,ready,following,tab⟩ := handoff yes
@@ -57,6 +60,18 @@ theorem a5_matched_handoff_judged {x : Paid} {d w u s : MachineState} {l : Layer
     · exact one
   exact ⟨t,v,z,qs,alignment,partition,one,allowed,full,fun q hq => permitted_off_message (allowed q hq) x.entry,
     suffix,ready,following,tab⟩
+
+/-- Keep the actual offer decisions on the tape carried to the successful handoff. -/
+theorem a5_matched_handoff_judged {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u s)
+    (yes : (evalWithAnswerFn x.h (run x.v l y (baseAt x.p l))).1.pc = successPC l) :
+    ∃ (t v z : MachineState) (qs : List Query), AlignedAt x.h x l y s t qs ∧ LowerOfferSplit x l s x.h t qs ∧
+      t.getReg .x10 = 1 ∧ heapAllowed x.p l qs ∧ TimedCalls x.h image s z qs ∧
+      (∀ q ∈ qs, q ∉ Set.range (message x.entry)) ∧
+      Prefix image x.h (PathWindow.nextStop l) v z (revealSteps l + advanceCost l) ∧
+      nextReady x d w l (readTarget (evalWithAnswerFn x.h (run x.v l y (chosenAt x.p l))).1) v ∧
+      Following retryExtra x.old d x.p x.n x.k l z ∧ HasCounts z :=
+  a5_matched_handoff_with_offer_inputs launch entry (fun _ _ b => ⟨_,b.physicalSource,trivial⟩) yes
 
 /-- The native handoff is reached on the exact approved physical tape. -/
 theorem a5_matched_handoff_classified {x : Paid} {d w u s : MachineState} {l : Layer} {y : ℕ}
@@ -99,6 +114,7 @@ theorem a5_matched_handoff_timed {x : Paid} {d w u s : MachineState} {l : Layer}
   exact ⟨v,z,qs,trace,off,suffix,ready,following,tab⟩
 
 #print axioms a5_report_timed
+#print axioms a5_matched_handoff_with_offer_inputs
 #print axioms a5_matched_handoff_judged
 #print axioms a5_matched_handoff_classified
 #print axioms a5_matched_handoff_aligned
