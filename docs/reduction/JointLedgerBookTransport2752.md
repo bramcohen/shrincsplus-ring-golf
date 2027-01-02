@@ -39,3 +39,21 @@ supplies the day bound of `Exact.rankTable`. Its result is `some`
 of the ideal rank table, so the default on the outer mask call loses
 no rows. The subsequent `Core.core` fold still needs the separate
 431-bit cell guard.
+
+## Exact quiet and loud tail counts
+
+The quiet and loud counts use one fixed exit count in the exact rank
+population. Zeroing a mask entry when the required bit is absent
+decreases the sum term by term. For a terminal block all the retained
+mass is quiet. At an ordinary block the quiet entry is at most the
+retained sum, including the zero default outside the list. Quiet plus
+the natural-subtraction remainder is exactly the retained sum.
+
+Apply `Exact.conserve` to the unfiltered mask table, then apply
+`Exact.tailLaw` at the actual physical block using the rank list
+transport above. For radix `n` and forced indicator `f`, the resulting
+bound on the combined counts is exactly
+`n^(c_in + m_arr + f + 1) * (tailPoly M c_in m_arr).getD c_out 0`.
+This caps both colors together for each term of `rawTailStep`.
+The term-by-term rational normalization and its aggregation into the
+canonical `tailTotal` remain separate steps.
