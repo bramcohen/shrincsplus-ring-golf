@@ -1,4 +1,4 @@
-import Uniform2752LocalFourM1
+import Uniform2752LocalFourM1Core
 import Alias29Balance
 
 /-! Statement and proofs; built by the lead before landing.
