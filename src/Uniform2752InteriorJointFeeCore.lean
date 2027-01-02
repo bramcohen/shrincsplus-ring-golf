@@ -13,6 +13,12 @@ def localFee (den n h : ℕ) (m : Bool) (xs : List (ℕ × Entry)) :=
 
 def matrixCap (M : MatIn) := M.slots.foldl (fun p s => p * max mk.cost s.fee) 1
 
+def addPair (p q : Pair) : Pair := ⟨p.left+q.left,p.right+q.right⟩
+
+def sumPairs {α : Type} (f : α → Pair) : List α → Pair
+  | [] => ⟨0,0⟩
+  | x::xs => addPair (f x) (sumPairs f xs)
+
 private theorem feeAppend (den h : ℕ) (m : Bool) (xs ys : List Entry) :
     fees den h m (xs ++ ys) = plus (fees den h m xs) (fees den h m ys) := by
   induction xs with
