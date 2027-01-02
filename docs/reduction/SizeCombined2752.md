@@ -566,9 +566,19 @@ The checker counted entries in the emitted directory.
 | Source with corrected proof | R4 B | R1 B | Packed B | Entries | Over 32 MiB, B |
 |---|---:|---:|---:|---:|---:|
 | f490388a89 control | 53,375,232 | 44,985,604 | 39,862,790 | 586 | 6,308,358 |
+| 1775d3c2a0 invoice | 52,938,174 | 44,596,566 | 39,509,929 | 583 | 5,955,497 |
+| 13fc94fdb7 older Warm | 52,938,102 | 44,596,494 | 39,509,929 | 583 | 5,955,497 |
 | 0d45856518 owner sum, exactly 9016e1756c | 52,536,351 | 44,260,755 | 39,216,859 | 581 | 5,662,427 |
+| 6b701cfe52 Warm values | 52,537,661 | 44,261,969 | 39,216,876 | 581 | 5,662,444 |
+| 9e222c91ca low consumers | 52,536,412 | 44,261,540 | 39,215,816 | 581 | 5,661,384 |
 
-Measured savings are 838,881 B after declaration shaking,
+The two packages at 1775d3c2a0 and 13fc94fdb7 with the installed
+proof are byte-identical by `diff -qr`. The older Warm import
+saves no packed bytes. The Warm values split costs 17 B and
+the low consumer split saves 1,060 B, for a combined saving
+of 1,043 B beyond the owner sum.
+
+Through the owner sum, savings are 838,881 B after declaration shaking,
 724,849 B at R1 and 645,931 B in the package. The latter
 already includes the invoice and owner changes. Do not add it
 to their projected savings. The checker reported only the
@@ -580,3 +590,40 @@ in 572 entries. That comparison would give 646,028 B saved.
 The correction costs 259,993 B on the owner sum tree, or
 97 B more than on the control. A fixed surcharge transferred
 from the control would understate this package by 97 B.
+
+#### Including the empty-row Reader roots
+
+For the empty WITH_LENGTH experiment, use the same packer and
+guards. Replace the roots and root declarations in the command
+above with the following arguments. These are the ALT dictionary
+in size_signer_joint_2752.py plus the certificate. Venue mode
+adds Images2752 and its three declarations. The experiment retains
+the signer. It includes no proof of the empty mask bound and no
+credit for future Reader wiring.
+
+```sh
+--roots Uniform2752CertificateReduced Uniform2752ReaderRecord \
+  SignLogCompleteAssembly2752 Uniform2752ReaderLog SignLogInstalledGridMean2752 \
+  Uniform2752ReaderTags Uniform2752ReaderAtoms ReaderMeasureRep2752 \
+  Uniform2752ReaderPanels Uniform2752ReaderCoverage Uniform2752ReaderIncidence \
+  Uniform2752ReaderEmpty Uniform2752CoupledService Uniform2752ReaderDrawSplitLog \
+  Uniform2752ReaderShortListsLog \
+--root-decls certificate_reduced fixedFactors scope_retained_transfer scope_log \
+  log_book_sub installed_eq lost_nn lost_small bill_mean prepared_direct \
+  panels_service covers guard quote_history len_eq spTop spSuffix spBranch \
+  spOwner inactive
+```
+
+| Merged source | R4 B | R1 B | Packed B | Entries | Over 32 MiB, B |
+|---|---:|---:|---:|---:|---:|
+| f490388a89 before repair | 53,145,418 | 44,819,933 | 39,689,735 | 581 | 6,135,303 |
+| f490388a89 repaired | 53,498,970 | 45,099,686 | 39,949,531 | 590 | 6,395,099 |
+
+Both measured packages failed only the size check. Restoring the
+proof with the Reader roots costs 259,796 B, so transferring the
+259,896 B increase from the smaller control overstates the cost
+by 100 B. The measured Reader increment on the repaired control
+is 86,741 B. Adding the [estimated 839,734 B provision](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296159457)
+gives an estimated 40,789,265 B before further cuts, 7,234,833 B
+over the cap. The provision is conditional and may overlap later
+adapter measurements.
