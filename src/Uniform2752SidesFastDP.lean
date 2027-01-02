@@ -66,7 +66,7 @@ private theorem buildNode_find (rows : Array (Array ℕ)) :
     · rw [if_neg hpar, buildNode_find rows d (base + bit) (2 * bit) (k / 2) (by omega)]
       have hk2 : 2 * (k / 2) + 1 = k := by omega
       congr 2
-      rw [Nat.mul_comm 2 bit, Nat.mul_assoc, Nat.add_assoc, Nat.add_comm bit, ← Nat.mul_succ, hk2]
+      rw [Nat.mul_comm 2 bit, Nat.mul_assoc, Nat.add_assoc, Nat.add_comm bit, ← Nat.mul_add_one, hk2]
 
 theorem toTrie_row (rows : Array (Array ℕ)) {r : ℕ} (hr : r < 2048) :
     (toTrie rows).row r = (rows.getD r #[]).toList := by
@@ -74,21 +74,19 @@ theorem toTrie_row (rows : Array (Array ℕ)) {r : ℕ} (hr : r < 2048) :
 
 private theorem array_getD_eq_list_getD (a : Array ℕ) (idx : ℕ) :
     a.getD idx 0 = a.toList.getD idx 0 := by
-  simp only [Array.getD, List.getD, Array.getElem?_eq_toList_getElem?, Option.getD]
-  by_cases h : idx < a.size
-  · have hl : idx < a.toList.length := by simpa using h
-    simp [dif_pos h, List.getElem?_eq_getElem hl]
-  · have hl : ¬ idx < a.toList.length := by simpa using h
-    simp [dif_neg h, List.getElem?_eq_none (by omega)]
+  cases a with
+  | mk l =>
+    by_cases h : idx < l.length <;> simp [Array.getD, List.getD, h]
 
 theorem valArr_eq_spec_val (s : Spec) (rows : Array (Array ℕ)) {i c : ℕ} (hi : i < 2048) :
     valArr s rows i c = s.val (toTrie rows) i c := by
   unfold valArr Spec.val Spec.S
   by_cases h0 : i = 0
-  · simp [h0]
-  · by_cases hc : c ≤ s.a i
-    · simp [h0, hc]
-    · simp only [h0, hc, ite_false, toTrie_row rows hi, array_getD_eq_list_getD]
+  · rw [if_pos h0, if_pos h0]
+  · rw [if_neg h0, if_neg h0]
+    by_cases hc : c ≤ s.a i
+    · rw [if_pos hc, if_pos hc]
+    · simp only [if_neg hc, toTrie_row rows hi, array_getD_eq_list_getD]
 
 private theorem buildRowsUpTo_size (s : Spec) (n : ℕ) : (buildRowsUpTo s n).size = n + 1 := by
   induction n with
@@ -98,13 +96,11 @@ private theorem buildRowsUpTo_size (s : Spec) (n : ℕ) : (buildRowsUpTo s n).si
 private theorem array_getD_push_lt {α : Type} [Inhabited α] (arr : Array α) (x : α)
     {i : ℕ} (hi : i < arr.size) (d : α) :
     (arr.push x).getD i d = arr.getD i d := by
-  have hi' : i < (arr.push x).size := by rw [Array.size_push]; omega
-  simp only [Array.getD, dif_pos hi, dif_pos hi', Array.getElem_push_lt hi]
+  simp [Array.getD, hi, Nat.lt_succ_of_lt hi, Array.getElem_push_lt]
 
 private theorem array_getD_push_eq {α : Type} [Inhabited α] (arr : Array α) (x : α) (d : α) :
     (arr.push x).getD arr.size d = x := by
-  have hi' : arr.size < (arr.push x).size := by rw [Array.size_push]; omega
-  simp only [Array.getD, dif_pos hi', Array.getElem_push_eq]
+  simp [Array.getD]
 
 private theorem buildRowsUpTo_getD_le (s : Spec) {m n i : ℕ} (hi : i ≤ m) (hmn : m ≤ n) :
     (buildRowsUpTo s n).getD i #[] = (buildRowsUpTo s m).getD i #[] := by
@@ -123,14 +119,14 @@ private theorem buildRowsUpTo_at_succ (s : Spec) (k : ℕ) :
       buildRowList s (buildRowsUpTo s k) (k + 1) (k + 1 - s.a (k + 1)) (s.a (k + 1)) 0 := by
   have hsz : (buildRowsUpTo s k).size = k + 1 := buildRowsUpTo_size s k
   rw [buildRowsUpTo, ← hsz, array_getD_push_eq]
-  simp [hsz]
 
 private theorem rowOK_buildRowList (s : Spec) (t : Trie) (rows : Array (Array ℕ)) (r : ℕ)
     (hval : ∀ i < r, valArr s rows i (s.a r) = s.val t i (s.a r)) :
     ∀ rem i prev, i + rem = r →
       s.rowOK t r (buildRowList s rows r rem i prev) i prev = true
   | 0, i, prev, hi => by
-    simp [buildRowList, Spec.rowOK, hi]
+    simp only [buildRowList, Spec.rowOK, beq_iff_eq]
+    omega
   | rem + 1, i, prev, hi => by
     simp only [buildRowList, Spec.rowOK, Bool.and_eq_true, beq_iff_eq]
     exact ⟨by rw [hval i (by omega)], rowOK_buildRowList s t rows r hval rem (i + 1) _ (by omega)⟩
@@ -156,7 +152,9 @@ theorem buildTrie_good (s : Spec) (ha : ∀ r, 1 ≤ r → r ≤ 2047 → s.a r 
     omega
 
 theorem spec_a_le (g gap r : ℕ) : (spec g gap).a r ≤ r := by
-  unfold Spec.a spec lft
+  unfold Spec.a spec
+  dsimp only
+  unfold lft
   omega
 
 /-- Flat-array cost numerator matching `costNat g (buildTrie _) (buildTrie _)`. -/
