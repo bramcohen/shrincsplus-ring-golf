@@ -24,7 +24,7 @@ open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt)
 open _root_.Uniform2752.Reuse.Mask.LogRows
   (Calls Opp leaves endpoint stop tau rec3 rec0 outCarry J_HT3 fullBlock
    paidVisit top suffix branch Ut₀ Us₀ Ub₀ Uo₀)
-open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
   (RingBackground)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (canonicalFirstCarry)

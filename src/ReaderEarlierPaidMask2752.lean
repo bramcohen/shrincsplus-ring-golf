@@ -52,7 +52,8 @@ open _root_.Uniform2752.Reader.Prep.Measure.Owner (extend first)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.BankHistory (acceptedAt)
 open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
   (Ordered physicalZeros vectorAt)
-open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (RingBackground)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source
+  (RingBackground)
 open scoped Classical
 noncomputable section
 set_option autoImplicit false
