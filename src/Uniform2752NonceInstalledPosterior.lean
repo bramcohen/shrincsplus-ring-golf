@@ -1,6 +1,7 @@
 import Uniform2752NonceFreshSplit
 import Uniform2752NoncePoolScope
 import Uniform2752NoncePaidBase
+import Uniform2752NonceDirectGate
 import ReaderUpperEndpoints2752
 import Uniform2752ReaderPhysicalSchedule
 import ReaderFocusedFoot2752
@@ -11,6 +12,12 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 Top)
 open _root_.Alias29.U2752.PacketClassifier (classifyQuery)
+open _root_.Alias29.U2752.MaskClasses
+  (hG inG row2752 kindRow htOfKind offerAddr2752 placeOf posAddr)
+open _root_.Alias29.U2752.OfferClass (offerOf offerWords)
+open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Packets (w0 w1)
+open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.Images.FieldTree (Node chainNodeOf)
 open _root_.Alias29.U2754.Images (RawTable)
@@ -22,19 +29,21 @@ open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
    canonical_msgWords canonical_inverse_splice canonical_unclassified)
 open _root_.Uniform2752.Reader.PlaceLayers (allSched allSched_cls allSched_n allTrees cls clsK total treesL)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt fedMixed mix rawRef step)
-open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
-open _root_.Uniform2752.Reuse.Mask.LogRows
-  (J_HT3 Tri decisions leaves project scanInput tau topPacket)
-open _root_.Uniform2752.Asked (calls)
+open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase)
+open _root_.Uniform2752.Reuse.Mask (Addr)
+open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Tri decisions fullBlock leaves project tau topPacket)
+open _root_.Uniform2752.GiveUp.LogRows (addr addr_rank)
+open _root_.Uniform2752.GiveUp.LogRows.Orders.UpperModel (index)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical
-  (actualUpper class_cell isQuarter treeKind upperTag)
+  (actualUpper chainKind class_cell isQuarter parsedK treeKind upperTag)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed (msg_low)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
-  (normalized mixed keptScan scan)
-open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed queryList_and_eval_eq)
+  (normalized mixed keptScan)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate (Direct)
+open _root_.Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
 open _root_.Uniform2752.Reader.PlaceLayers (layerLeaves)
 open _root_.Uniform2752.Reader.Program (queryList)
 open Short2755.Primary.RootGame.Alias29.External.Final2754P.Interval (point2752)
@@ -120,13 +129,17 @@ theorem normalizedCarry_splice (raw : RawTable) (h : Tables (domain a Q))
   unfold normalizedCarry
   rw [physicalTarget_splice, carry_splice]
 
-private theorem tagged_off_quarter {q : Query} (tagged : upperTag q.2.toNat) :
+private theorem low_off_quarter {q : Query} (low : q.2.toNat % 256 ≠ 231) :
     ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
   rintro ⟨r, _, eq⟩
   have ringLow : (ringQuery r).2.toNat % 256 = 231 := by
     simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound]
     exact ring_low r
-  rw [eq] at ringLow
+  exact low (eq ▸ ringLow)
+
+private theorem tagged_off_quarter {q : Query} (tagged : upperTag q.2.toNat) :
+    ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
+  apply low_off_quarter
   rcases tagged with ⟨low, _, _⟩ | ⟨low, _⟩ <;> omega
 
 private theorem classified_off_quarter {q : Query} {k : ℕ} (classAt : cls q = some k) :
@@ -134,18 +147,119 @@ private theorem classified_off_quarter {q : Query} {k : ℕ} (classAt : cls q = 
   have someClass : (cls q).isSome = true := by simp [classAt]
   exact tagged_off_quarter ((actualUpper (fun _ => False)).parsed q someClass).2
 
-/-- The normalization keeps each address in the HT3 traversal block at its original value. -/
-theorem normalizedShift_top_block (raw : RawTable) (h : Tables (domain a Q))
-    (s : SeedWords) (q : J_HT3 (domain a Q)) :
-    normalizedShift a Q raw s h q.val = h q.val := by
+private theorem direct_of_tree {q : Query} (kind : treeKind (classifyQuery q))
+    (off : cls q = none) : Direct q := by
+  obtain ⟨single, tag⟩ := class_cell (.inr kind)
+  rcases tag with ⟨low, _, _⟩ | ⟨low, _⟩
+  · exact ⟨single, .inr low, off⟩
+  · exact ⟨single, .inl low, off⟩
+
+theorem top_block_direct (q : J_HT3 (domain a Q)) : Direct q.val.val := by
   have top : topPacket (classifyQuery q.val.val) := q.property
   have kind : clsK (classifyQuery q.val.val) = none ∧ treeKind (classifyQuery q.val.val) := by
     generalize classifyQuery q.val.val = k at top ⊢
     cases k <;> simp_all [topPacket, clsK, treeKind]
-  change canonicalEquiv (bank a Q) raw (shift a Q s h) q.val = h q.val
-  rw [canonical_unclassified (bank a Q) raw (shift a Q s h) q.val kind.1]
-  exact phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h q.val
-    (tagged_off_quarter (class_cell (.inr kind.2)).2)
+  exact direct_of_tree kind.2 kind.1
+
+private theorem posAddr_rank_zero (n : ℕ) {v : Addr} (eq : posAddr n = some v) :
+    v.rank = 0 := by
+  unfold posAddr at eq
+  split at eq
+  · cases eq
+    rfl
+  · contradiction
+
+private theorem direct_of_offer {q : Query} {o : _root_.Alias29.U2752.OfferClass.Offer}
+    (issued : offerOf q = some o) : Direct q := by
+  unfold offerOf at issued
+  split at issued
+  · contradiction
+  split at issued
+  · contradiction
+  rename_i single
+  change offerWords (w0 q) (w1 q) = some o at issued
+  unfold offerWords at issued
+  split at issued
+  · rename_i fields
+    exact Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.DirectGate.offer (not_not.mp single) fields.1
+  · contradiction
+
+theorem upper_row_direct {q : Query} {v : Addr} (positive : 0 < v.rank)
+    (row : row2752 q = some v) : Direct q := by
+  have off : cls q = none := by
+    cases ck : cls q with
+    | none => rfl
+    | some k =>
+      have classified : (clsK (classifyQuery q)).isSome = true := by
+        change (cls q).isSome = true
+        rw [ck]
+        rfl
+      have chain := parsedK (classifyQuery q) classified
+      have fixed : q ∈ _root_.Alias29.U2752.MaskClasses.G2752 := by
+        change inG (classifyQuery q)
+        cases kind : classifyQuery q <;> simp_all [chainKind, inG]
+      have absent := hG q fixed
+      rw [row] at absent
+      contradiction
+  unfold row2752 kindRow at row
+  cases tree : htOfKind (classifyQuery q) with
+  | some u =>
+    have kind : treeKind (classifyQuery q) := by
+      cases kind : classifyQuery q <;> simp_all [htOfKind, treeKind]
+    exact direct_of_tree kind off
+  | none =>
+    rw [tree] at row
+    change (offerAddr2752 q).orElse (fun _ => (placeOf (classifyQuery q) q).bind posAddr) =
+      some v at row
+    cases offer : offerOf q with
+    | some o => exact direct_of_offer offer
+    | none =>
+      have leaf : (placeOf (classifyQuery q) q).bind posAddr = some v := by
+        simpa [offerAddr2752, offer] using row
+      cases place : placeOf (classifyQuery q) q with
+      | none => simp [place] at leaf
+      | some n =>
+        have zero := posAddr_rank_zero n (by simpa [place] using leaf)
+        omega
+
+theorem paid_block_direct {D : Finset Query} {p : _root_.Uniform2752.Digest.Place}
+    {l : Layer} (j : PaidCell D p l) : Direct j.val.val := by
+  apply upper_row_direct (v := addr (index (layerNumber l)).val p) _ j.property
+  rw [addr_rank]
+  · exact Nat.succ_pos _
+  · exact Nat.le_of_lt_succ (index (layerNumber l)).isLt
+
+theorem normalizedShift_direct (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords)
+    (q : ↥(domain a Q)) (direct : Direct q.val) :
+    normalizedShift a Q raw s h q = h q := by
+  have off : ¬ ∃ r, isQuarter r ∧ ringQuery r = q.val := by
+    apply low_off_quarter
+    rcases direct.2.1 with lo | lo <;> omega
+  change canonicalEquiv (bank a Q) raw (shift a Q s h) q = h q
+  rw [canonical_unclassified (bank a Q) raw (shift a Q s h) q direct.2.2]
+  exact phiShift_off_quarter (domain a Q) (quarter_book (bank a Q)) s h q off
+
+/-- The normalization keeps each address in the HT3 traversal block at its original value. -/
+theorem normalizedShift_top_block (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (q : J_HT3 (domain a Q)) :
+    normalizedShift a Q raw s h q.val = h q.val :=
+  normalizedShift_direct a Q raw h s q.val (top_block_direct a Q q)
+
+theorem normalizedShift_direct_read (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (actual : Hash)
+    (agree : ∀ q, Direct q → actual q = extend (domain a Q) ∅ h q)
+    (q : ↥(domain a Q)) (direct : Direct q.val) :
+    normalizedShift a Q raw s h q = actual q.val := by
+  rw [normalizedShift_direct a Q raw h s q direct, agree _ direct]
+  simp [extend, q.property]
+
+theorem normalizedShift_paid_block (raw : RawTable) (h : Tables (domain a Q))
+    (s : SeedWords) (actual : Hash)
+    (agree : ∀ q, Direct q → actual q = extend (domain a Q) ∅ h q)
+    (p : _root_.Uniform2752.Digest.Place) (l : Layer) :
+    fullBlock (fun j : PaidCell (domain a Q) p l => normalizedShift a Q raw s h j.val)
+      actual :=
+  fun j => normalizedShift_direct_read a Q raw h s actual agree j.val (paid_block_direct j)
 
 private theorem shift_on_class (h : Tables (domain a Q)) (s : SeedWords)
     {q : Query} {k : ℕ} (classAt : cls q = some k) (inside : q ∈ domain a Q) :
@@ -235,29 +349,6 @@ theorem normalizedShift_tau_node_of_reply
     simpa only [mix, atClass] using feed
   rw [normalizedShift_tau_node, ← same, ← reply]
 
-/-- Compare the normalized HT3 block with the physical hash only on the calls of the scan. -/
-theorem normalizedShift_top_block_on_calls (raw : RawTable) (h : Tables (domain a Q))
-    (s : SeedWords) (actual : Hash)
-    (program : scan raw (extend (domain a Q) ∅ h) =
-      Top.fullPass (scanInput (tau (bank a Q) 3 0 (normalizedShift a Q raw s h))))
-    (held : ∀ q, keptScan raw (extend (domain a Q) ∅ h) q →
-      extend (domain a Q) ∅ h q = actual q)
-    (j : J_HT3 (domain a Q))
-    (called : j.val.val ∈ calls actual
-      (Top.fullPass (scanInput (tau (bank a Q) 3 0 (normalizedShift a Q raw s h))))) :
-    normalizedShift a Q raw s h j.val = actual j.val.val := by
-  let H := extend (domain a Q) ∅ h
-  have queries := (queryList_and_eval_eq (scan raw H) H actual
-    (fun q mem => held q mem)).1
-  have member : keptScan raw H j.val.val := by
-    change j.val.val ∈ queryList H (scan raw H)
-    rw [queries, program]
-    exact called
-  have ordinary : H j.val.val = h j.val := by
-    simp [H, extend, j.val.property]
-  rw [normalizedShift_top_block, ← ordinary]
-  exact held j.val.val member
-
 theorem paid_suffix_index_lt (s : Tail) : s.1.val + 512 * s.2.val < treesL 1 := by
   have leaf := s.1.isLt
   have top := s.2.isLt
@@ -331,7 +422,12 @@ theorem seed_count (raw : RawTable) (h : Tables (domain a Q)) (s : SeedWords) :
 #print axioms normalizedCarry_shift
 #print axioms normalizedCarry_splice
 #print axioms normalizedShift_top_block
-#print axioms normalizedShift_top_block_on_calls
+#print axioms top_block_direct
+#print axioms upper_row_direct
+#print axioms paid_block_direct
+#print axioms normalizedShift_direct
+#print axioms normalizedShift_direct_read
+#print axioms normalizedShift_paid_block
 #print axioms feedAt_shift
 #print axioms normalizedShift_endpoint
 #print axioms normalizedShift_tau
