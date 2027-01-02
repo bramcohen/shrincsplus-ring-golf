@@ -124,6 +124,10 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
   (domain bank)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
+open Uniform2752.Digest (Place)
+open Uniform2752.Reader.PM (packets)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay
   (normalized)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (decoded kernel Payload)
@@ -216,6 +220,32 @@ theorem posteriorPlacedSourceWith_fixed {coin : Draw}
     (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
     DirectGate.Fixed (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu :=
   (posteriorSourceAt_ownerFit a Q input u payload owner baseMenu (u.placed (bank a Q))).fixed
+
+theorem posteriorPlacedSourceWith_repeats_of_inactive {coin : Draw}
+    (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place) :
+    let h := u.placed (bank a Q)
+    let Y := SignedRow.PointOwner.offers input {owner with seed := payload.1} u.raw h
+    let z := ordinaryZeros Y.seed h p
+    let l := Count.labels p (fun r => h (ringQuery r))
+    let v : Count.Tuple p := fun j => h (ringQuery (packets p z j))
+    (∃ e, Y.table h p = some e) →
+      ¬ (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu.active p →
+      Count.repeatsAt l v := by
+  intro h Y z l v success inactive
+  obtain ⟨e,seen⟩ := success
+  let cache := Y.requests h
+  have yes : cache.success p := ⟨e,seen⟩
+  have extraction : Count.Extracts cache p (Y.vector h p) :=
+    Count.Ordered.extract (b := cache) (Y.vector h) seen (fun _ => rfl)
+  have fit : Y.Fits h (posteriorPlacedSourceWith a Q input u payload owner baseMenu).menu :=
+    posteriorSourceAt_ownerFit a Q input u payload owner baseMenu h
+  have off : ¬ cache.active p := by
+    intro live
+    apply inactive
+    rw [fit.active]
+    exact live
+  exact Count.fromCache l v cache yes extraction off
 
 private theorem posteriorSourceAt_activeObservation {coin : Draw}
     (u : Snapshot (domain a Q) coin) (payload : Payload)
@@ -325,6 +355,7 @@ def posteriorRow (u : Snapshot (domain a Q) (posteriorCoin a Q input))
 #print axioms placed_chainPacket
 #print axioms posteriorSourceWith_fixed
 #print axioms posteriorPlacedSourceWith_fixed
+#print axioms posteriorPlacedSourceWith_repeats_of_inactive
 #print axioms posteriorPlacedSourceWith_activeObservation
 #print axioms posteriorSourceWith_activeObservation
 #print axioms posteriorSourceWith_reachedObservation
