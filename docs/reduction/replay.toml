@@ -2908,3 +2908,17 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
+
+[Carbon2Rs63PairedRs69Audit2752]
+note = "Carbon2Rs63PairedRs69Audit2752.md"
+needs = ["git"]
+commits = [
+  "4100cddedc6195522e2f23fc8ba02bd13a14d286",
+  "c8706823baa3268cb9f784651ff48a3dcf948cbb",
+  "341fc4d83197ae5a56fe1a76d7ecdf371539b154",
+]
+lines = [
+  "AUDIT_4100CD_C87068_SOUND rs63_files=29 rs63_entries=616 rs63_raw_delta=-51952 pw_files=199 pw_thms=1044 pw_raw_delta=-99729",
+  "AUDIT_341FC4_SOUND rs69_files=9 deleted_defs=2723 closure_checked=15776 unused_refs=0 rs69_raw_delta=-121771 post_r4_delta=0",
+]
+
