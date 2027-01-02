@@ -6886,6 +6886,7 @@ globs = [
   "SignLogCapMomentModelAskSlot2752",
   "SignLogCapMomentNativeAtomReads2752",
   "SignLogCapMomentNativeFirstRead2752",
+  "SignLogCapMomentNativeQueryTrace2752",
   "SignLogCapMomentNativeUnreadState2752",
   "SignLogCapMomentNextUnread2752",
   "SignLogCapMomentOrdinalTape2752",
