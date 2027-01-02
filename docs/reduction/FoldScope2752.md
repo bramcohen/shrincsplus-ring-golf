@@ -68,3 +68,45 @@ and ran the shared build service's `tools/leanscan.py` and
 the forbidden-token pattern from `vmq/buildq_vm.py`. Measured
 flags were zero on both scans for both revisions. These
 service-side checks are outside the Git replay.
+
+# RA-72 — second independent review of four additional folds
+
+All four revisions preserve the checked declaration text and
+scope. The second revision changes the heartbeat settings for
+the rank checks described below. The source check cannot
+establish that they finish under the new limit.
+
+The same replay measures these figures against the bundle E
+parent of each revision. It strips module documentation,
+column-zero line comments and `#print axioms` reports before
+comparing bodies. It joins indented continuations of opens and
+variables and compares variable, attribute and local notation
+headers through their effect on the recorded scope. This
+allows a shared header to appear once. It checks the order and
+multiplicity of the other nonblank body lines within each file.
+
+| Revision | Files | Hosts | Stubs | Body lines | Raw bytes saved including stubs | Axiom reports before / after |
+|---|---:|---:|---:|---:|---:|---:|
+| ffd41a34ce | 57 | 24 | 33 | 2,068 | 27,956 | 122 / 0 |
+| 494f90257f | 217 | 92 | 125 | 8,884 | 101,477 | 422 / 23 |
+| 0c73d5a209 | 72 | 29 | 43 | 2,396 | 21,057 | 111 / 0 |
+| 0b8a146fbf | 179 | 80 | 99 | 10,593 | 67,165 | 442 / 4 |
+
+Every moved module has one direct importer within the same
+group. The replay found no missing external direct import,
+back edge into a host, or changed occurrence count for the
+private names checked. Removed axiom reports reduce the
+available diagnostic output. This review supplies no new
+axiom reports. The separate leanscan and VM token checks
+measured zero flags across the 525 changed paths.
+
+## Build risk in 494f90257f
+
+The explicit unlimited heartbeat setting disappears from
+Uniform2752FinalPProductRankCertKCorners and its Check
+counterpart for indices 0, 1, 2, 4 and 5. The five hosts now
+inherit the default for 44 measured `decide +kernel` calls.
+The replay checks the exact exception set and keeps the
+positive-limit checks for the other changes. A timeout has
+not been established. The shared build probe targets the five
+KCorners hosts at this pin.

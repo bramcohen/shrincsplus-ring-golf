@@ -1,11 +1,18 @@
-"""Replay RA-70 on the exact parent and child sources. No Lean invocation."""
+"""Replay RA-70 and RA-72 on the exact parent and child sources. No Lean invocation."""
 from collections import Counter, defaultdict
+from functools import lru_cache
 import re
 import subprocess
 
 PINS = (
     "7e8b574a24999f9fb3d7d6c597705b9b1317e00d",
     "9bcac41550a842d4e17a516f672f1189b9380fa9",
+)
+MORE = (
+    "ffd41a34ce1152ca799f1c5510f1681cdca1beb7",
+    "494f90257f87ecc2937d377b7a6d8bcc8ba86025",
+    "0c73d5a2090e29f9d4cafafd745954fb72800d3f",
+    "0b8a146fbf30427cdeaaf19d9abbab069a1227c2",
 )
 LIMITS = {"maxHeartbeats", "maxRecDepth"}
 
@@ -21,7 +28,7 @@ def sources(pin):
                           stdout=subprocess.PIPE) as proc:
         for ref, data in ((pin+"^", before), (pin, after)):
             for path in paths:
-                assert re.fullmatch(r"src/Uniform2754\w+\.lean", path)
+                assert re.fullmatch(r"src/\w+\.lean", path)
                 proc.stdin.write(f"{ref}:{path}\n".encode())
                 proc.stdin.flush()
                 _, kind, size = proc.stdout.readline().split()
@@ -33,9 +40,20 @@ def sources(pin):
     return before, after
 
 
-def body(source):
+def compact_context(source):
+    # In the later folds a common header can be shared by several
+    # original files. Keep multiline open/variable commands together.
+    source = re.sub(r"/-!.*?-/", "", source, flags=re.S)
+    source = re.sub(r"^(?:#print axioms |--).*", "", source, flags=re.M)
+    return re.sub(r"^(?:open|variable) [^\n]*(?:\n[ \t]+[^\n]+)*",
+                  lambda m: m[0].replace("\n", " "), source, flags=re.M)
+
+
+def body(source, compact=False):
     # Recognize only the column-zero commands used in these two diffs.
     # Local options ending in "in" stay in the text they govern.
+    if compact:
+        source = compact_context(source)
     stack, names, bindings, options, rows = [], (), (), {}, []
     noncomp = False
     for line in source.splitlines():
@@ -57,6 +75,8 @@ def body(source):
         else:
             if line.startswith(("variable ", "local ", "include ", "omit ", "attribute ")):
                 bindings += (line,)
+                if compact and line.startswith(("variable ", "attribute ", "local notation ")):
+                    continue
             context = (line, tuple(filter(None, names)), bindings, noncomp,
                        sorted((k, v) for k, v in options.items() if k not in LIMITS))
             rows.append((context, {k: int(v) for k, v in options.items() if k in LIMITS}))
@@ -68,14 +88,21 @@ def imports(source):
     return re.findall(r"^import ([\w.]+)$", source, re.M)
 
 
-def check_graph(pin, before, after, groups):
+@lru_cache(maxsize=2)
+def original_graph(parent):
     # Collect reverse edges even for files outside the intended roots.
     graph = defaultdict(set)
     for line in git("grep", "-E", "^[[:space:]]*((public|meta) +)*import +",
-                    pin+"^", "--", "src/*.lean").splitlines():
+                    parent, "--", "src/*.lean").splitlines():
         _, path, text = line.split(":", 2)
         mod = path[4:-5].replace("/", ".")
         graph[mod].update(text.split("import ", 1)[1].split("--")[0].split())
+    return graph
+
+
+def check_graph(pin, before, after, groups):
+    parent = git("rev-parse", pin+"^").strip()
+    graph = original_graph(parent).copy()
     for m in before:
         assert graph[m] == set(imports(before[m])), m
     moved = before.keys() - groups.keys()
@@ -103,6 +130,7 @@ def check_graph(pin, before, after, groups):
 
 def check(pin):
     before, after = sources(pin)
+    compact = pin in MORE
     groups = defaultdict(set)
     for mod, source in after.items():
         host = mod
@@ -111,22 +139,30 @@ def check(pin):
             assert host in after and host != mod
         groups[host].add(mod)
     print(pin, "files", len(before), "hosts", len(groups))
+    if compact:
+        print("axiom reports", *(sum(line.startswith("#print axioms ")
+                                    for text in data.values() for line in text.splitlines())
+                                 for data in (before, after)))
     print("bytes", *(sum(len(s.encode()) for s in data.values()) for data in (before, after)),
           "stubs", sum(len(s.encode()) for m, s in after.items() if m not in groups))
     check_graph(pin, before, after, groups)
     stats = Counter()
+    removed = set()
     for host, members in groups.items():
         assert host in members
         deps = {d for m in members for d in imports(before[m])}
         assert deps - members == set(imports(after[host])), host
-        rows = body(after[host])
+        rows = body(after[host], compact)
         positions = {}
         for mod in sorted(members):
-            old = body(before[mod])
+            old = body(before[mod], compact)
             # Private identifiers must not gain occurrences in sibling text.
             for name in re.findall(r"^private (?:theorem|lemma|def) (\w+)", before[mod], re.M):
                 word = re.compile(r"\b" + name + r"\b")
-                assert len(word.findall(before[mod])) == len(word.findall(after[host]))
+                left, right = before[mod], after[host]
+                if compact:
+                    left, right = map(compact_context, (left, right))
+                assert len(word.findall(left)) == len(word.findall(right)), (host, name)
                 stats["private"] += 1
             keys = [key for key, _ in old]
             start, = [i for i, (key, _) in enumerate(rows) if key == keys[0]
@@ -137,7 +173,10 @@ def check(pin):
                 if x != y:
                     stats["changed limits"] += 1
                     for key, value in x.items():
-                        assert 0 < value <= y[key], (host, mod, key, x, y)
+                        if value == 0 and key == "maxHeartbeats" and key not in y:
+                            removed.add(mod)
+                        else:
+                            assert 0 < value <= y[key], (host, mod, key, x, y)
                     assert all(v > 0 for v in y.values())
         offset = 0
         for left, right in sorted(positions.values()):
@@ -149,9 +188,14 @@ def check(pin):
                 if dep in members:
                     assert positions[dep][1] <= positions[m][0]
                     stats["internal imports"] += 1
-    print(sorted(stats.items()))
+    expected = {"Uniform2752FinalPProductRankCertKCorners" + suffix + i
+                for suffix in ("", "Check") for i in "01245"} if pin == MORE[1] else set()
+    assert removed == expected
+    print(sorted(stats.items()), "unlimited to default", len(removed))
+    if removed:
+        print("kernel decisions", sum(after[m].count("decide +kernel") for m in removed))
 
 
 if __name__ == "__main__":
-    for pin in PINS:
+    for pin in PINS + MORE:
         check(pin)
