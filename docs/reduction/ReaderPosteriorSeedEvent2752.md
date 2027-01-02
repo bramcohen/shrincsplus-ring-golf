@@ -157,3 +157,22 @@ Define the row observation by applying the shifted-table decoder
 to the ordinary message words and projecting the actual salt starts.
 For the slot form, only the independent physical slot input alignment
 remains as a hypothesis.
+
+## Physical slot identity
+
+Make the existing SignedRow TagRecord from the refined tag's raw table,
+target table, coin sample output and fiber. Its carry is definitionally
+carryOfTop on those same raw and target tables. The existing tagLeaf
+constructor sets this carry in the leaf and installs the tag's selector
+in the given desk. ReaderLeaf.physical turns that carry into quietScan.
+For an active tag, Log.slots projects the input of the physical slot as
+this same quiet scan. Hence the slot identity in seeded_active_count is
+reflexive for every desk family. This construction leaves the desk
+family available for the visible-history and release proofs.
+
+For a successful row proposal, the record's raw table and coin output
+come from the same row ticket. Its target is the splicing of the
+shifted row table. Cleaning that target equals cleaning the ordinary
+row table by cleanTab_spliceMsg and cleanTab_phiShift. These three
+equalities provide the alignment interface without requiring equality
+of spliced shifted and spliced ordinary tables.
