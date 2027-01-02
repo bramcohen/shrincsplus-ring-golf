@@ -416,3 +416,21 @@ the equality checks. Peak process RSS was 841,908,224 and 848,052,224 B.
 These results apply to the alternative generator. The frozen v13
 artifact still uses the integrated generator priced above.
 [All 32 equality checks](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302163868).
+
+The complete q=19 module checked with the historical literal data
+and with the alternative generator using the same prerequisites
+and nine kernel checks. The measured arm64 macOS process CPU was
+189.97 and 196.45 s respectively. Peak process RSS was 7,736,852,480
+and 7,739,342,848 B. The alternative's rows_good theorem reports
+propext and Quot.sound.
+[Matched full module](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302349189).
+
+The exact 39,602,894 B control was reproduced through the R6 stage
+with a matching source digest. The unmodified leader verifier at
+a252721c, affined to two arm64 Linux VM CPUs, measured 4.15 s wall
+and 3.06 CPU s before rejecting it on the 32 MiB size limit. The
+run created no Lean project. The same-artifact leader timing
+run can calibrate VM transfer once its build, exports, and replay
+finish. The conditional v13 candidate still needs an eligible,
+buildable artifact for those phase timings.
+[Pinned verifier result](https://github.com/bramcohen/shrincsplus-ring-golf/issues/554#issuecomment-8302443254).
