@@ -1,6 +1,7 @@
 import SignLogCapMomentPaidOfferTrace2752
 import SignLogCapMomentObs2752
 import EvaluatedExecuteSplit
+import SignLogCapMomentTimedCallsCore2752
 
 /-! Request lists with the actual unfinished endpoint at the same fuel.
 See docs/reduction/SharedPaidTimedPrefix2752.md. -/
@@ -17,12 +18,6 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.VerifierRelease (Prefi
 set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 3000000
-
-/-- The endpoint and the call decomposition are witnessed at one time. -/
-def TimedCalls (h : Hash) (im : Image) (s t : MachineState) (qs : List Query) : Prop :=
-  ∃ n, ((evalWithAnswerFn h (execute im n s)).exit = .unfinished ∧
-    (evalWithAnswerFn h (execute im n s)).state = t) ∧
-    ∀ fuel, calls h (execute im (fuel + n) s) = qs ++ calls h (execute im fuel t)
 
 namespace TimedCalls
 

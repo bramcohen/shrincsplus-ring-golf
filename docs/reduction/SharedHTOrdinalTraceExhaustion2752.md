@@ -178,3 +178,5 @@ membership exactly as in `shared_timed_query_trace_complete`.
 specialization as `timed_query_trace_complete`. Its only domain input
 is membership of the actual call list in the finite query set; this
 remains a separate physical footprint premise.
+Its import of `TimedCalls` uses the small core module, leaving the
+proved timed adapter independent of the offer-trace construction.
