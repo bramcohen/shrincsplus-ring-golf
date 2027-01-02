@@ -115,6 +115,25 @@ used by `tailQuiet` and `tailLoud`, provided its occurrence tag and the
 `rawTailStep` guards have been matched to the emitted tail row. That
 guard-to-row correspondence and the finite aggregation are still gaps.
 
+The remaining guard match has a finite case split. Put
+`B = buildMaskIn b T.support T.force`. The initial polynomial
+`startPoly B` has length `1 + forced B`: it is `[1]` when the force is zero
+and one `step` of `[1]` otherwise. For any nonempty polynomial `v`, the
+definition of `step v x y` has length `v.length + 1` and remains nonempty.
+Both `repeated` loops therefore give
+`(tailPoly B a m).length = a + m + forced B + 1`.
+Thus a row enumerated by `emitCell` has `z < tailPoly.length`, hence
+`z ≤ a + m + forced B`; this supplies the explicit exit-count guard of
+`rawTailStep`. Its remaining guards are the same entry range, arrival
+range, core-or-large-arrival condition, `z ≤ T.after`, `d_exit ≤ T.hi`,
+and tag test as in `emitted`, after substituting
+`B = buildMaskIn b T.support T.force` and the installed `coreK`.
+If the polynomial coefficient at `z` is zero, `tailMaskCounts_sum_le`
+forces both quiet and loud counts to zero, using the already proved
+`modeForceFree_fst_le` bound `T.force ≤ 4`; the omitted `emitted` row then
+has no physical tail charge. The Lean proof of this guard equivalence,
+including the zero-coefficient and out-of-range cases, remains open.
+
 ## Tail-payment package split
 
 Approach: move the existing constant `mk` from `Uniform2752InteriorJointDated`,
