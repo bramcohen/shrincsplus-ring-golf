@@ -289,6 +289,29 @@ with the frame/rank equation for `siteSlot`. The three fields alone
 establish the recursive slot geometry; they do not identify the
 catalogue lists or prove `FrameCutoffSupply`.
 
+The join injection has an explicit four-case definition. Let
+`uL : Fin C ↪ Fin left.newCap` and
+`uR : Fin C ↪ Fin right.newCap` be the old-rank inclusions, using
+`left.oldCap = right.oldCap = C` and `old_le_new`. With child bridges
+`sL`, `sR`, set
+
+```text
+siteSlot(inl (inl r)) = eL (left.outSlot (uL r)),
+siteSlot(inl (inr r)) = eR (right.outSlot (uR r)),
+siteSlot(inr (inl x)) = eL (sL x),
+siteSlot(inr (inr y)) = eR (sR y).
+```
+
+Within one child, a rank site cannot collide with a descendant site
+by that child's `disjoint_out`; the two rank maps and two descendant
+maps are injective. Across children, `eL` and `eR` have disjoint
+ranges. All four images lie in the left or right prefix of the
+parent's slot domain, whereas `M.outSlot = eS` lies in its final
+output block. These cases prove both injection and the next
+`disjoint_out` invariant. At a tip the source `TreeSite` is empty,
+so neither the ordinary output slots nor the extra HT1 scratch
+slots enter the map until the parent takes old-rank output slots.
+
 At the installed `RootModel`, there is no new `joinNode` output block
 inside `M.T`: its domain is `left.T + right.T`. Apply the same
 left/right construction to the root shape's `TreeSite` coordinates,
