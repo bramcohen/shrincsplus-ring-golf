@@ -39,7 +39,7 @@ theorem lateEval (ds : List (Fin 4)) (nodup : ds.Nodup) (f : Gain H) :
     (univ.filter fun i => b i=.dark) (lateSlots b x ds) (nodup.filter _)).bill f
 
 def quoteFine : Scheme :=
-  match firstLoss (Wide.deficient b 8 x) [0,1,2,3] with
+  match Wide.History2754.firstLoss (Wide.deficient b 8 x) [0,1,2,3] with
   | some d =>
     if 2 ≤ d.val ∧ (∀ i, Wide.deficient b 8 x i → i = d) then
       stages (ceilingDepth d) (catalogue d (ceilingDepth d)) (rule d) n
