@@ -54,16 +54,24 @@ D coreK.mass (16^(c_out-T.l)) (Q*C*P^m) (L*C*P^m)`.
 These are exact algebraic identities. The equality of the two count
 presentations and their aggregation are still Lean gaps.
 
-For `Dated.tailFits`, use mask price `C*P^m` on allowed masks and zero
-on forbidden masks. The allowed test is `required M = 0` or the mask
-index has a nonzero bitwise intersection with `required M`. Route all
-allowed masks to quiet when `M.last`; otherwise route precisely mask
-`required M` to quiet and the others to loud. The required count
-identity is that `Exact.sideSum` with these choices equals `Q*C*P^m`
-and `L*C*P^m`. `blockAtoms_at_block` supplies the physical rank
-population, and `tailMaskCounts_sum_le` already bounds the total
-unpriced count by the exact tail coefficient. The remaining
-per-occurrence `Fits` proof must also align `occurrencesRows` with
-`M.tail`, prove the core-row fee decomposition, and sum both kinds of
-rows through `Dated.crossOccurrences`. These are named open obligations,
-not a completed `RawPaid` proof.
+There is a shorter route to the per-occurrence `Fits` proof that avoids
+reindexing `Exact.sideSum`. Put `x=Q*C*P^m`, `y=L*C*P^m`, and let `v`
+be the exact tail coefficient. `tailMaskCounts_sum_le` gives
+`Q+L ≤ radix b^(c_in+m+forced+1)*v`, hence
+`x+y ≤ radix b^(c_in+m+forced+1)*v*C*P^m` by distributivity and
+monotonicity. `buildTailIn_tailDiv_dvd` supplies `tailDiv ∣ coreK.mass`.
+Apply the already checked `Exact.payCombined` directly with these
+values. Its conclusion is
+
+`(x+y)*coreK.mass*H ≤ C*(coreK.mass/tailDiv*v*H*P^m)*D`,
+
+where `H=16^(c_out-T.l)`. The middle product is precisely
+`C*tailWeight coreK T (buildMaskIn b T.support T.force)
+c_in m c_out*P^m`. `Dated.tailNormalize` divides the inequality
+by the positive `D*foldDen`, and `Dated.tailPiece` places the resulting
+pair at the emitted row's compressed entering and exit indices and
+tag. This yields the local tail fee bound without proving an exact
+`sideSum` identity. The remaining Lean gaps are the per-occurrence
+normalization and guard alignment, the core-row fee decomposition,
+and the sum through `Dated.crossOccurrences`. This is not yet a
+completed `RawPaid` proof.
