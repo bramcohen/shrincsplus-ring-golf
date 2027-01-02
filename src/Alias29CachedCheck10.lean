@@ -6,5 +6,4 @@ set_option maxRecDepth 32000
 set_option exponentiation.threshold 1300000
 theorem tab240ok : tab240.valid :=
   Cache.valid_of_16 (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-#print axioms tab240ok
 end Alias29.FastRows

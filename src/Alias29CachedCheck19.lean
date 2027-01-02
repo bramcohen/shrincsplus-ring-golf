@@ -5,6 +5,5 @@ set_option maxHeartbeats 90000000
 set_option maxRecDepth 32000
 set_option exponentiation.threshold 1300000
 theorem tab456ok : tab456.valid :=
-  Cache.valid_of_quad (by decide +kernel) (by decide +kernel) (by decide +kernel) (by decide +kernel)
-#print axioms tab456ok
+  validQ
 end Alias29.FastRows

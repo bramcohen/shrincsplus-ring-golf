@@ -387,86 +387,52 @@ def buildTabD (deltas : List Nat) : Cache :=
 
 end Build
 
-open FastLit in
+open FastLit
 def tab0 : Cache := eval% Build.buildTabD [7595,49,49,49,49,49,2500,1,1,1,1,2,1,1,1,1,3,1,1,1,4,1,1,5]
-open FastLit in
 def tab24 : Cache := eval% Build.buildTabD [10368,6,15,1,1,1,3,1,1,1,4,1,1,5,1,6,22,1,1,4,1,1,5,1]
-open FastLit in
 def tab48 : Cache := eval% Build.buildTabD [10458,29,1,5,1,6,36,6,483,1,1,1,1,1,2,1,1,1,1,3,1,1,1,4]
-open FastLit in
 def tab72 : Cache := eval% Build.buildTabD [11047,1,5,1,6,14,1,1,1,1,3,1,1,1,4,1,1,5,1,6,21,1,1,1]
-open FastLit in
 def tab96 : Cache := eval% Build.buildTabD [11130,1,1,5,1,6,28,1,1,5,1,6,35,1,6,42,785,1,1,1,1,45,1,1]
-open FastLit in
 def tab120 : Cache := eval% Build.buildTabD [12107,46,1,1,47,1,48,489,1,1,1,1,1,44,1,1,1,1,45,1,1,1,46,1]
-open FastLit in
 def tab144 : Cache := eval% Build.buildTabD [12889,47,1,48,785,1,1,1,1,45,1,1,1,46,1,1,47,1,48,489,1,1,1,1]
-open FastLit in
 def tab168 : Cache := eval% Build.buildTabD [14460,44,1,1,1,1,45,1,1,1,46,1,1,47,1,48,2500,1,1,1,1,2,1,1]
-open FastLit in
 def tab192 : Cache := eval% Build.buildTabD [17209,1,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5]
-open FastLit in
 def tab216 : Cache := eval% Build.buildTabD [17270,6,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,483,1,1,1,1,1]
-open FastLit in
 def tab240 : Cache := eval% Build.buildTabD [17892,1,1,1,1,3,1,1,1,4,1,1,5,1,6,14,1,1,1,1,3,1,1,1]
-open FastLit in
 def tab264 : Cache := eval% Build.buildTabD [17948,1,1,5,1,6,21,1,1,1,4,1,1,5,1,6,28,1,1,5,1,6,35,1]
-open FastLit in
 def tab288 : Cache := eval% Build.buildTabD [18088,42,50520,1,1,1,1,2,1,1,1,1,3,1,1,1,4,1,1,5,1,6,15,1]
-open FastLit in
 def tab312 : Cache := eval% Build.buildTabD [68701,1,3,1,1,1,4,1,1,5,1,6,22,1,1,4,1,1,5,1,6,29,1,5]
-open FastLit in
 def tab336 : Cache := eval% Build.buildTabD [68804,6,36,6,483,1,1,1,1,1,2,1,1,1,1,3,1,1,1,4,1,1,5,1]
-open FastLit in
 def tab360 : Cache := eval% Build.buildTabD [69370,14,1,1,1,1,3,1,1,1,4,1,1,5,1,6,21,1,1,1,4,1,1,5]
-open FastLit in
 def tab384 : Cache := eval% Build.buildTabD [69448,6,28,1,1,5,1,6,35,1,6,42,35428,1,1,1,1,2,1,1,1,1,3,1]
-open FastLit in
 def tab408 : Cache := eval% Build.buildTabD [105023,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5,1,6,22,1]
-open FastLit in
 def tab432 : Cache := eval% Build.buildTabD [105108,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1,2,1,1,1,1]
-open FastLit in
 def tab456 : Cache := eval% Build.buildTabD [105364,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5,1,6]
-open FastLit in
 def tab480 : Cache := eval% Build.buildTabD [105449,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1,2,1,1]
-open FastLit in
 def tab504 : Cache := eval% Build.buildTabD [105703,1,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5]
-open FastLit in
 def tab528 : Cache := eval% Build.buildTabD [105764,6,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,827,1,1,1,1,45]
-open FastLit in
 def tab552 : Cache := eval% Build.buildTabD [106773,1,1,46,1,1,47,1,48,147,1,1,1,1,45,1,1,1,46,1,1,47,1,48]
-open FastLit in
 def tab576 : Cache := eval% Build.buildTabD [107409,1,1,1,1,45,1,1,1,46,1,1,47,1,48,833,1,1,1,1,45,1,1,1]
-open FastLit in
 def tab600 : Cache := eval% Build.buildTabD [108536,1,1,47,1,48,147,1,1,1,1,45,1,1,1,46,1,1,47,1,48,147,1,1]
-open FastLit in
 def tab624 : Cache := eval% Build.buildTabD [109127,1,45,1,1,1,46,1,1,47,1,48,2548,1,1,1,1,2,1,1,1,1,3,1]
-open FastLit in
 def tab648 : Cache := eval% Build.buildTabD [111883,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5,1,6,22,1]
-open FastLit in
 def tab672 : Cache := eval% Build.buildTabD [111968,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1,2,1,1,1,1]
-open FastLit in
 def tab696 : Cache := eval% Build.buildTabD [112224,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5,1,6]
-open FastLit in
 def tab720 : Cache := eval% Build.buildTabD [112309,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1,2,1,1]
-open FastLit in
 def tab744 : Cache := eval% Build.buildTabD [112563,1,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5]
-open FastLit in
 def tab768 : Cache := eval% Build.buildTabD [112624,6,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,98,1,1,1,1,1]
-open FastLit in
 def tab792 : Cache := eval% Build.buildTabD [112861,1,1,1,1,3,1,1,1,4,1,1,5,1,6,50429,1,1,1,1,2,1,1,1]
-open FastLit in
 def tab816 : Cache := eval% Build.buildTabD [163328,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1,5,1]
-open FastLit in
 def tab840 : Cache := eval% Build.buildTabD [163394,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1,2,1]
-open FastLit in
 def tab864 : Cache := eval% Build.buildTabD [163669,1,1,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4,1,1]
-open FastLit in
 def tab888 : Cache := eval% Build.buildTabD [163730,1,6,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,141,1,1,1,1]
-open FastLit in
 def tab912 : Cache := eval% Build.buildTabD [164010,1,1,1,1,3,1,1,1,4,1,1,5,1,6,15,1,1,1,3,1,1,1,4]
-open FastLit in
 def tab936 : Cache := eval% Build.buildTabD [164067,1,5,1,6,22,1,1,4,1,1,5,1,6,29,1,5,1,6,36,6,98,1,1]
-open FastLit in
 def tab960 : Cache := eval% Build.buildTabD [164307,1,1,2,1,1,1,1,3,1,1,1,4,1,1,5,1,6]
+theorem validQ {t : Cache}
+    (h0 : t.left.left.validB = true := by decide +kernel)
+    (h1 : t.left.right.validB = true := by decide +kernel)
+    (h2 : t.right.left.validB = true := by decide +kernel)
+    (h3 : t.right.right.validB = true := by decide +kernel) : t.valid :=
+  Cache.valid_of_quad h0 h1 h2 h3
 end Alias29.FastRows

@@ -10,7 +10,7 @@ set_option maxRecDepth 64000
 
 theorem blockK_5_3_4 :
     [CK_5_7_2, CK_5_7_3, CK_5_8_0, CK_5_8_1, CK_5_8_2, CK_5_8_3].flatten.foldl
-      (stepK (Int.ofNat (2 ^ 152)) (Int.ofNat (2 ^ (16 * 152))) (Int.ofNat (2 ^ 2824)) (Int.ofNat (2 ^ (16 * 2824))) 5 3 0 5)
+      (sK 152 2824 5 3 0 5)
       (encS 152 2824 (SK_5_3.getD 23 default)) = encS 152 2824 (SK_5_3.getD 29 default) := by
   refine Run.out (fun i => encS 152 2824 (SK_5_3.getD (24+i) default)) 5 ?_
   refine Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.cons ?_ (Run.empty _))))))

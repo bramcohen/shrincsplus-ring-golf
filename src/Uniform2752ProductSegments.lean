@@ -31,8 +31,5 @@ theorem Run.out {α β : Type} {f : α → β → α}
     xs.flatten.foldl f s = read d := by
   exact h
 
-#print axioms Run.out
-#print axioms Run.empty
-#print axioms Run.cons
-#print axioms Run.join
+abbrev sK (b1 b2 : Nat) := stepK (Int.ofNat (2 ^ b1)) (Int.ofNat (2 ^ (16 * b1))) (Int.ofNat (2 ^ b2)) (Int.ofNat (2 ^ (16 * b2)))
 end Uniform2754.ChainDetailed.Product.RankCert
