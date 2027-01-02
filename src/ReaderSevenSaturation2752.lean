@@ -21,7 +21,6 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain sites)
 open ReaderService ReaderService.MarkCapacity
-open CappedWriter (programs)
 open scoped Classical
 
 noncomputable section

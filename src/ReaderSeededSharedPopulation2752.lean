@@ -22,7 +22,7 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairG
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log (slots)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
-open CappedWriter (size)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (size)
 open Channel Channel.Live
 open scoped Classical
 noncomputable section
