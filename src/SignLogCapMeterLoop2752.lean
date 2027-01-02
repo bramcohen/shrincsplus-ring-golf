@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
 open Alias29.U2752.HT3.Frames (addr lists)
 open Alias29.U2752.TopSeek (loc)
-set_option autoImplicit false
 
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 8500
@@ -244,8 +243,4 @@ theorem claim0w_all (c : HT3.Matched.Blocks im b) (T : Leaves) {P : Nat} (K : Ch
     (hP2 : P < 412) (f : Nat) : Claim0W im b T P K f :=
   claim0w_of c T K hP hP2 (fun f' _ => claimHw_all c T K hP hP2 f')
 
-#print axioms ExactCost.add
-#print axioms full_exit_w
-#print axioms claimHw_all
-#print axioms claim0w_all
 end Alias29.U2752.Top.Mem.Meter

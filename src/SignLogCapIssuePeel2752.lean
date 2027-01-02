@@ -10,7 +10,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open KeygenPath (selfRunUntil)
-set_option autoImplicit false
 
 variable {im : Image} {h : Hash} {s t u v : MachineState} {i : Instruction}
     {k c : ℕ} {q : Query}
@@ -91,10 +90,4 @@ theorem arrived_of_prefix {stop : MachineState → Prop} {n : ℕ}
   rw [← eq]
   exact stopped _ h stop n s
 
-#print axioms arrived_of_prefix
-#print axioms peel_one
-#print axioms peel_steps
-#print axioms peel_hash
-#print axioms peel
-#print axioms Arrived.peel
 end Alias29.U2752.SignerLog.CapIssue

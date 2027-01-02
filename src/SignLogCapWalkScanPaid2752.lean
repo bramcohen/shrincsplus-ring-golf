@@ -8,14 +8,13 @@ docs/reduction/Carbon3OwnerWalkLive.md, section 2.4.
 
 Hypotheses: none. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open SignerLog (image)
 open SignerLog.Scan.PathWindow.OwnerPair (paidFound paidExhausted_range)
-open TopSeek (loc Span current limit label stateAddr incWord)
-set_option autoImplicit false
+open TopSeek (loc current limit label stateAddr incWord)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -52,12 +51,11 @@ theorem RowStart.missSteps (r : RowStart l s) (no : Bypassed s n)
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
 
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.Lazy
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopSeek (loc current limit label stateAddr incWord)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (RowStart RowWrite)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -100,5 +98,4 @@ theorem AtRow.scanPaid (a : AtRow (siteHeight l) s t j n k) (b : Row s j n k) (d
     obtain ⟨u,run,pc,w,inc⟩ := start.missSteps (a.logSkip b (by omega) none) stop
     exact ⟨u,none,run,pc,w,inc⟩
 
-#print axioms AtRow.scanPaid
 end Alias29.U2752.Signer.Scan.Stores.Owner.Lazy

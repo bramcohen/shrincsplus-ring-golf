@@ -3,11 +3,10 @@ import SignLogHeadTail2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.LogHeads.Scan
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.LogHeads.Append (Bank Chain pointer)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1500000
 
@@ -67,7 +66,4 @@ theorem Suffix.step (a : Suffix s live xs d) (ready : Ready s)
     · rw [link]
       exact nz x hx
 
-#print axioms start
-#print axioms Held.frame
-#print axioms Suffix.step
 end Alias29.U2752.LogHeads.Scan

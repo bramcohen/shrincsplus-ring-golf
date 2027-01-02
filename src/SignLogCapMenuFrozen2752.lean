@@ -2,10 +2,9 @@ import SignLogCapChildChains2752
 
 /-! See docs/reduction/SignLogCapChildMenu2752.md, "Cache and packet". -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.MenuMiss (Frame menu degree header nonce table w row)
-set_option autoImplicit false
 
 def Frozen (entry s : MachineState) :=
   ∀ z : Word, z.toNat < 0x1928 ∨ (0x44000 ≤ z.toNat ∧ z.toNat < 0x48000) ∨

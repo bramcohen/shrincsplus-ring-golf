@@ -26,15 +26,14 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.Owner
-open Signer.Scan.Stores.Owner.LogRows (childLayout remaining physicalEntry frameNumber)
+open Signer.Scan.Stores.Owner.LogRows (childLayout physicalEntry frameNumber)
 open Signer.Scan.Stores.OwnerOffer (count)
 open Signer.Scan.Attached.Route (height)
-open LogHeads.Bucket.Site (ChildReady head)
-open LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen Layout slotsF tipsL testsQ probesT)
+open LogHeads.Bucket.Site (head)
+open LogHeads.Bucket.Site.ChildInsert (Layout slotsF)
 open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open OwnerStart (Retry Returned)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 
@@ -267,8 +266,6 @@ theorem edge_down {step : Nat}
     (by unfold Budget.fuel Budget.blocks Ticket.fee; omega) rfl
     ⟨a, .seek (supplier r step) (depth + 1), phys', ret', regs.of_kept keep',
       ⟨stkT, rowsT, pc', node'⟩, ok_least H _ _⟩
-
-#print axioms edge_down
 
 theorem edge_seek
     (phys : Physical (height p) q t₀ a u)
@@ -586,6 +583,4 @@ theorem edge_tip
   rw [Cut.depth, phaseEq]
   exact ok_least H _ _
 
-#print axioms edge_seek
-#print axioms edge_tip
 end Alias29.U2752.LogCap.OwnerWalk

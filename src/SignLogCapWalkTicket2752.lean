@@ -4,7 +4,6 @@ import SignLogCapWalkBudget2752
 A tip ticket includes the final menu request. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open LogHeads.Bucket.Site.ChildInsert
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 
@@ -46,8 +45,4 @@ theorem menu_window :
 theorem offer_windows :
     39+73+25+56 ≤ 206 ∧ 39+12200+25+56 ≤ 206+65536 := by decide
 
-#print axioms Spend.blocks
-#print axioms Spend.decrease
-#print axioms menu_window
-#print axioms offer_windows
 end Alias29.U2752.LogCap.OwnerWalk

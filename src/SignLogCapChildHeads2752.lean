@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 variable {H : Nat} (L : Layout H) {i : Nat}
 
 def limit (i : Nat) := BitVec.ofNat 64 (L.base i + 32 * L.cap i)

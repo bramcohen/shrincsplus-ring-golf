@@ -12,10 +12,9 @@ active frame `r`.
 
 Hypotheses: none. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Stores.Owner
 open Signer.Scan.Stores.Owner.LogRows (childLayout)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -165,7 +164,6 @@ theorem Stack.bounds (path : Stack h a s r depth) :
     unfold supplier
     omega
 
-
 /-- Each push at least doubles the frame number. -/
 theorem Stack.pow (path : Stack h a s r depth) : 2^depth ≤ r := by
   induction path with
@@ -197,15 +195,4 @@ theorem Stack.scan (path : Stack h a s r depth) (v : Nat)
     Stack h (a.scan r v) t r depth :=
   path.move mem (fun _ _ => rfl) (fun x lt => by simp [Account.scan, lt.ne])
 
-#print axioms Account.valid_empty
-#print axioms Control.move
-#print axioms Lengths.retain
-#print axioms Lengths.bump
-#print axioms Lengths.next
-#print axioms Rest.move
-#print axioms Idle.back
-#print axioms Stack.bounds
-#print axioms Stack.pow
-#print axioms Stack.move
-#print axioms Stack.scan
 end Alias29.U2752.LogCap.OwnerWalk

@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Scheme (evalWithAnswerFn_hQuery)
 open Alias29.U2752.KeygenPath (selfRunUntil)
-set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 1200000
 

@@ -20,7 +20,6 @@ two always hold together.
 
 namespace Alias29.U2752.LogHeap.Logical
 open Signer.Scan.Attached (Layer)
-set_option autoImplicit false
 
 variable {l : Layer} {H : Heap} {li ri : ℕ} {v : BitVec 256} {tw : Option ℕ}
 

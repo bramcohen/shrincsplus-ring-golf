@@ -3,13 +3,11 @@ import SignLogCapWalkSeek2752
 /-! Exact counts for row selection and parent reload from
 SignLogCapPairReload2752. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan.Stores.OwnerOffer (Tree)
-open TargetStages.Issue (Prefix TracePrefix ownerStop)
 open TopSeek (loc)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2200000
 
@@ -37,6 +35,4 @@ theorem paidReload (pc : s.pc = loc l.seek 18)
   have check : OwnerWalk.test (seekBlocks l) 6 s.pc := by rw [pc]; cases l <;> decide +kernel
   exact ⟨t,(OwnerWalk.transfer (seekOld l) (seekNew l) check run le_rfl).1,out⟩
 
-#print axioms paidSelect
-#print axioms paidReload
 end Alias29.U2752.SignerLog.Scan.PathWindow.OwnerPair

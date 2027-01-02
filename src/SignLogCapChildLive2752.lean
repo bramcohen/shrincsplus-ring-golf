@@ -10,7 +10,6 @@ open Signer.Scan Signer.Scan.Stores
 open Signer.OwnerMenu (Choices)
 open Lower (children)
 open WordMem
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1600000
 

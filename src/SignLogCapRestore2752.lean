@@ -8,7 +8,6 @@ open Alias29.Contest
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 open SignerLog.Scan (Both)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 attribute [local irreducible] SaltWire.index SaltWire.hide
@@ -59,7 +58,4 @@ theorem after_write (pc : s.pc = 0x1450) (base : s.getReg .x2 = 0x18d0) (hi : i 
     (d : Carry entry tree h mark s) : AfterWrite (Ready entry tree h mark) i j s :=
   ⟨pc,base,hi,ix,paid,fun live => ⟨fs,restored_scan base ix paid live order count both d⟩⟩
 
-#print axioms reenter_mem
-#print axioms restored_scan
-#print axioms after_write
 end Alias29.U2752.LogCap

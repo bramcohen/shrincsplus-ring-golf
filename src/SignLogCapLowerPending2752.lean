@@ -3,15 +3,13 @@ import SignLogHeadCalls2752
 
 /-! See docs/reduction/LogCapLowerMeter2752.md. -/
 namespace Alias29.U2752.OwnerMatched.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open Signer.Scan.Attached.Route.LowerCall.Tip (matched codeBase)
-open LowerFrames (seekPC)
+open Signer.Scan.Attached.Route.LowerCall.Tip (codeBase)
 open LogHeads (appendPC)
-open TopHash (Space stored)
-set_option autoImplicit false
+open TopHash (Space)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3500000
 
@@ -39,5 +37,4 @@ theorem write (pc : s.pc = codeBase l + 236) (space : Space s) :
   rw [show codeBase l + 304 = appendPC l by cases l <;> rfl] at run
   exact run
 
-#print axioms write
 end Alias29.U2752.OwnerMatched.Meter

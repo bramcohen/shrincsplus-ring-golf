@@ -14,7 +14,6 @@ open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix ownerSt
 open OwnerMatched (request)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
-set_option autoImplicit false
 set_option maxHeartbeats 2000000
 set_option maxRecDepth 20000
 

@@ -21,14 +21,13 @@ The hypotheses are jointly satisfiable: `t = u = v = w` at a root hit of a heap 
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
 open Signer.Scan.Attached.Route.LowerCall (Trail)
-open LowerFrames (choose w count addr base)
+open LowerFrames (w)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -198,5 +197,4 @@ theorem opp (r₁ : RootHit l I H t) (r₂ : RootHit l J H u) (lk : Links l H)
     simp only
     rw [lo,hi]
 
-#print axioms opp
 end Alias29.U2752.LogHeap.Logical

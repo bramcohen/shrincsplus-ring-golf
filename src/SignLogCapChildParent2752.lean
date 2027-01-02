@@ -10,7 +10,6 @@ open TargetStages.Issue (Prefix TracePrefix ownerStop)
 open TopSeek (loc)
 open OwnerMatched (request)
 open LogHeads (Agree)
-set_option autoImplicit false
 
 def frameAddr (i : Nat) : Word := BitVec.ofNat 64 (0x101000 + 64*i)
 

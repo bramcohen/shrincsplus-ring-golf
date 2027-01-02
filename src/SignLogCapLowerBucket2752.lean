@@ -5,11 +5,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open Signer.Scan.Attached.Route.LowerCall.Tip (matched codeBase)
-open LowerFrames (seekPC)
-open LogHeads (appendPC)
-open TopHash (Space stored slot start parent)
-set_option autoImplicit false
+open TopHash (Space slot)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 3500000
 
@@ -67,6 +63,4 @@ theorem pending_bucket (l : Layer) (h : Space t) (i : Fin 128)
   rw [bucket,reg,show (pending l t).getReg .x4 = t.getReg .x4 from rfl,keep,base]
   rfl
 
-#print axioms pending_label
-#print axioms pending_bucket
 end Alias29.U2752.OwnerMatched.Meter

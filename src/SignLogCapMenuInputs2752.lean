@@ -3,10 +3,9 @@ import SignLogCapChildLeaf2752
 
 /-! See docs/reduction/SignLogCapMenuRebase2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Signer.MenuMiss (degree header nonce table w row)
-set_option autoImplicit false
 set_option maxHeartbeats 1500000
 
 namespace MenuSame

@@ -9,7 +9,6 @@ open Signer.Scan.Lower (children)
 open Uniform2752.Digest (Place)
 open Uniform2752.CountScreen (newCT)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-set_option autoImplicit false
 set_option maxHeartbeats 1600000
 
 variable {s t u w entry : MachineState} {P : Word → Prop} {l : Tree} {p : Place}

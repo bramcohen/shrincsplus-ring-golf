@@ -39,7 +39,6 @@ No hypotheses beyond each lemma's own. These are statements about the logical he
 namespace Alias29.U2752.LogHeap.Logical
 open Signer.Scan.Attached (Layer)
 open LowerFrames (count)
-set_option autoImplicit false
 
 variable {l : Layer} {H H' : Heap} {a : ℕ}
 

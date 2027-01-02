@@ -8,7 +8,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open SignerLog (image)
 open SignerLog.Scan.TargetStages.Issue (Prefix)
 open TopSeek (loc Span)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 

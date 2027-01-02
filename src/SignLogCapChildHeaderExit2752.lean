@@ -6,11 +6,9 @@ import SignLogStoreSite2752
 The private row induction from SignLogOwnerTreeStart2752 is repeated
 to retain RowsTrace. Steps.det identifies its exit with install. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Readback
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Heap (Inventory headPtr)
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2600000
 
@@ -31,15 +29,15 @@ private theorem rows_run {rs : List Row} (code : CodeAt SignerLog.image p (rowsC
     refine ⟨v',q.trans w,?_,f.trans k,.cons setup trace rest⟩
     rw [g,rowsCode,List.length_append,offset_add,BitVec.add_assoc]
 
-
-private def beginRows : Result := (symRun {} prologue 0x1000 19).get (by decide +kernel)
+def beginRows : Result := (symRun {} prologue 0x1000 19).get (by decide +kernel)
 
 private theorem begin_ok : symRun {} prologue 0x1000 19 = some beginRows := (Option.some_get _).symm
 
-
-theorem headerAt (pc : s.pc = h.entry) (exitRun : Steps SignerLog.image s (h.cost+390) (h.cost+390) t)
-    {j d : Nat} (height : d < h.value.toNat) (first : 2^d ≤ j) (last : j < 2*2^d) :
-    t.getMem (framePtr j+32) = Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.joinHeader h.value.toNat d j := by
+theorem install_replay (pc : s.pc = h.entry)
+    (exitRun : Steps SignerLog.image s (h.cost+390) (h.cost+390) t) :
+    ∃ w, Fixed s w ∧
+      RowsTrace h.rows 1 (beginRows.st.toState s (beginRows.pc.eval s + (h.entry - 0x1000#64))) w ∧
+      (∀ x : Word, Beyond x → t.getMem x = w.getMem x) := by
   obtain ⟨start,tail⟩ := splitCodeOn (image_at h)
   obtain ⟨bodyCode,_⟩ := splitCodeOn tail
   let v := beginRows.st.toState s (beginRows.pc.eval s + (h.entry - 0x1000#64))
@@ -59,15 +57,20 @@ theorem headerAt (pc : s.pc = h.entry) (exitRun : Steps SignerLog.image s (h.cos
     have r := (inv.cells 3 (by decide) (by omega)).slot_range j hj
     unfold Beyond at hx
     constructor <;> intro eq <;> rw [eq] at hx <;> omega
-  have prior : Prior 128 w z := fun x hx => keep x (.inl (by omega))
-
   rw [unchanged_cost] at q
   have eq : 19 + rowsCost h.rows 1 + 396 = h.cost + 390 := by unfold Height.cost; omega
   have same := Steps.det exitRun (((r.trans q).trans u).of_eq eq eq)
+  subst same
+  exact ⟨w,g,trace,keep⟩
+
+theorem headerAt (pc : s.pc = h.entry) (exitRun : Steps SignerLog.image s (h.cost+390) (h.cost+390) t)
+    {j d : Nat} (height : d < h.value.toNat) (first : 2^d ≤ j) (last : j < 2*2^d) :
+    t.getMem (framePtr j+32) = Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.joinHeader h.value.toNat d j := by
+  obtain ⟨w,_,trace,keep⟩ := install_replay pc exitRun
+  have prior : Prior 128 w t := fun x hx => keep x (.inl (by omega))
   have bound := (Heap.width h).2
   unfold Height.count at bound
   have smaller := Nat.pow_le_pow_right (by decide : 0 < 2) height.le
-  rw [same]
   exact (prior.headerWord (by omega)).trans
     (trace.header (layout h) (headerChecks h) rfl (by decide) rfl (fun _ => rfl)
       (Nat.zero_le _) height first last)

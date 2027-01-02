@@ -4,8 +4,6 @@ import SignLogCapWalkSteps2752
 account uses the physical table in LogRows. See LogCapOwnerMeter2752.md. -/
 namespace Alias29.U2752.LogCap.OwnerWalk
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
-open SignerLog (image)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 1800000
 open OwnerStart
@@ -36,7 +34,4 @@ theorem walk_of_edges
   exact (follow progress initial).weaken
     ((Nat.le_add_right _ _).trans hb) ((Nat.le_add_right _ _).trans ho)
 
-#print axioms layout
-#print axioms supported
-#print axioms walk_of_edges
 end Alias29.U2752.LogCap.OwnerWalk

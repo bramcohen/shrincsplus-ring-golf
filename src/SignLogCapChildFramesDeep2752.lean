@@ -10,8 +10,6 @@ open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (Held ExtensionMemory)
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert.Layout (bump)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Heap (Placed endAt)
-set_option autoImplicit false
 set_option maxHeartbeats 1800000
 
 open Alias29.U2752.LogHeads.Bucket.Site.ChildInsert (CacheOK Frozen decoded)

@@ -9,7 +9,6 @@ See docs/reduction/SignLogIndexedCover2752.md. -/
 namespace Alias29.U2752.LogCap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open SignerLog.Scan.TargetStages (startup)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
@@ -59,8 +58,4 @@ theorem startup_eq_first {sk : SecretKey} {m : Message} {h : Hash}
     (by rw [eq]; exact ix) (by rw [eq]; exact paid)).1
   exact start.trans (congrArg firstScan eq)
 
-#print axioms BootSpan.pads
-#print axioms BootSpan.after_top
-#print axioms BootSpan.first
-#print axioms startup_eq_first
 end Alias29.U2752.LogCap

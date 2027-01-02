@@ -10,16 +10,15 @@ docs/reduction/Carbon3OwnerWalkLive.md, section 2.3.
 
 Hypotheses: none. -/
 namespace Alias29.U2752.LogHeads.Bucket.Site.ChildInsert
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Stores.OwnerOffer (Tree)
 open SignerLog (image)
-open SignerLog.Scan.TargetStages.Issue (Prefix ownerStop)
+open SignerLog.Scan.TargetStages.Issue (ownerStop)
 open SignerLog.Scan.PathWindow (slice slice_at slice_run)
 open SignerLog.Scan.PathWindow.OwnerPair (seekSite)
-open TopSeek (loc Span ownerCode current limit)
-set_option autoImplicit false
+open TopSeek (loc Span current)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 1800000
 
@@ -92,6 +91,4 @@ theorem toPartnersSteps (pc : s.pc = loc l.seek 24)
   · rw [tag,out.drawPtr,TopSeek.label,TopSeek.word,MachineState.getMem,out.mem]
     rfl
 
-#print axioms partnerDispatchSteps
-#print axioms toPartnersSteps
 end Alias29.U2752.LogHeads.Bucket.Site.ChildInsert

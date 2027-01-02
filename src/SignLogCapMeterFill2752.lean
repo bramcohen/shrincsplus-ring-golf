@@ -4,13 +4,12 @@ import SignLogCapMeterLoop2752
 /-! Cycle accounting for Top2752ScanFill.
 See docs/reduction/LogCapMeter2752.md. -/
 namespace Alias29.U2752.Top.Mem.Meter
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images
 open Alias29.U2752.HT3.Frames (addr lists)
 open Alias29.U2752.TopSeek (loc)
-set_option autoImplicit false
 
 theorem meter_lists : ∀ i, i < 824 → 0xc0000 ≤ (lists i).toNat ∧
     (lists i).toNat + 32 * HT3.Frames.capacity i ≤ 2^24 := by
@@ -294,9 +293,5 @@ theorem fill_run (c : CodeAt im base TopSeek.code) {T : Leaves} {P : Nat} {sl sr
       rintro t y cost ⟨c', ⟨rfl, rfl, e1⟩, -, e⟩ -
       exact ⟨fo, by rw [e, e1]; exact (straight run).add empty_cost,
         by rw [e, e1]; unfold Credit; simp only [ExecCost.add]; omega⟩
-
-#print axioms draw_cont
-#print axioms idle_fill
-#print axioms fill_run
 
 end Alias29.U2752.Top.Mem.Meter

@@ -4,13 +4,12 @@ import SignLogHeadExtend2752
 
 /-! See docs/reduction/SignLogCapBucket2752.md. -/
 namespace Alias29.U2752.LogHeads.Bucket
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.GiveUp.LogRows.Orders (wire wire_injective)
 open Uniform2752.GiveUp.LogRows.Orders renaming Label → RowLabel
-open Append (Accept Chain Cursor Outcome Pending)
-set_option autoImplicit false
+open Append (Accept Chain Outcome Pending)
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2200000
 

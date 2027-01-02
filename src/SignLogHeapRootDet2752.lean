@@ -20,10 +20,9 @@ Hypotheses: none.
 -/
 
 namespace Alias29.U2752.LogHeap.Logical
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr seekPC)
-set_option autoImplicit false
+open LowerFrames (count)
 
 variable {l : Layer} {H : Heap} {j : ℕ}
 

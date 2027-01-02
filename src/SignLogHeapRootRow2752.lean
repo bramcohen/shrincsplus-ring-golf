@@ -37,10 +37,9 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Signer.Scan.Attached (Layer)
-open LowerFrames (choose w count addr base addr_nat seekPC)
-open TopSeek (Span Kept loc word_eq_getWord32 stateAddr incWord current)
+open LowerFrames (w count addr seekPC)
+open TopSeek (loc stateAddr incWord current)
 open LogHeads.Append (Chain pointer)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 3000000
 
@@ -246,8 +245,6 @@ theorem RootAt.run_head (ch : Chain s (rootSlot s) xs d) :
   obtain ⟨t,k,pl,hk,mem,out⟩ := a.run_frame ch
   exact ⟨t,k,pl,hk,mem.1,out⟩
 
-#print axioms RootAt.run_frame
-
 theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
     ∃ t k, Plain l s t k ∧ k ≤ 27 ∧
       ((xs = [] ∧ AtSeek l I H.advanced t) ∨
@@ -257,9 +254,6 @@ theorem RootAt.run (ch : Chain s (rootSlot s) xs d) :
          t.getReg .x18 = (if H.top.step % 2 = 1 then recAddr l H.supplier (H.top.step / 2) else y)) := by
   obtain ⟨t,k,pl,hk,_,out⟩ := a.run_head ch
   exact ⟨t,k,pl,hk,out⟩
-
-#print axioms RootAt.run_head
-#print axioms RootAt.run
 
 end Root
 

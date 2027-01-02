@@ -14,7 +14,6 @@ open LogHeads.Bucket.Site.ChildInsert (Layout Frozen CacheOK PairMemory pairMemo
   pairLinks cutReady cutReg cutTag)
 open LogHeads.Bucket.Site.ChildInsert.Layout (bump)
 open OwnerMatched (request)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2000000
 
@@ -52,5 +51,4 @@ theorem Slots.insert (a : Slots (AtDepth L c depth) s) (lo : 2 ≤ i)
   rw [level,ChildrenAt,links]
   exact ⟨left.extend i,right.extend i⟩
 
-#print axioms Slots.insert
 end Alias29.U2752.LogCap.OwnerWalk

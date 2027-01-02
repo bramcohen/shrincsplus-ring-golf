@@ -23,7 +23,6 @@ There are no hypotheses. Every check is a sum over fewer than 13 intervals.
 namespace Alias29.U2752.LogHeap.Schedule
 open Signer.Scan.Attached (Layer)
 open LowerFrames (choose count)
-set_option autoImplicit false
 
 /-- `C`, as `Offers.totalRecords`. -/
 def total (l : Layer) : ℕ := choose l 98224 101520 101064
@@ -330,12 +329,5 @@ theorem nonroot_squares (l : Layer) :
   have : pair l 1 = capacity l 2 ^ 2 := by
     rw [pair,← twin_cap l 1]; ring
   omega
-
-#print axioms split
-#print axioms flat
-#print axioms twin_cap
-#print axioms cap_sum
-#print axioms square_sum
-#print axioms nonroot_squares
 
 end Alias29.U2752.LogHeap.Schedule

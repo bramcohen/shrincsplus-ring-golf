@@ -4,10 +4,9 @@ import SignSelectedSetup
 
 /-! See docs/reduction/SignLogCapPads2752.md. -/
 namespace Alias29.U2752.LogCap
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.Images.FieldTree (Node)
 open Signer.Scan
-set_option autoImplicit false
 
 def PadWord (x : Word) : Prop :=
   x ∈ Attached.Route.HeadTrail.pads ∨ ∃ i : Fin 36, x = PathWire.pad i
@@ -55,8 +54,4 @@ theorem StoredRoot.transfer {tree s t : MachineState} {mark : Uniform2752.Digest
       keep 5032 (.inr (by unfold RootQuotientWord; decide))]
     exact a.rightQuotient
 
-#print axioms PadWord.bounds
-#print axioms PackWord.bounds
-#print axioms StoredRoot
-#print axioms StoredRoot.transfer
 end Alias29.U2752.LogCap

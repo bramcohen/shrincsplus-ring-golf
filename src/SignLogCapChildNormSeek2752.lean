@@ -2,14 +2,12 @@ import SignLogCapOwnerStart2752
 /-! The ordinary tree installer completes the ring-to-seek bound.
 See docs/reduction/SignLogCapChildNormalized2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open Alias29.U2752.Signer.Scan
 open Stores
-open Stores.Owner (Height OutsideMenu OutsideTree)
-open Stores.Owner.LogRows (Dispatched Beyond dispatch)
-open Stores.Menu (AtSeek Parameters)
+open Stores.Owner (Height)
+open Stores.Menu (Parameters)
 open RowWindow (Charge)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 
