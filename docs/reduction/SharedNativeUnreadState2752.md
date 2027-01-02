@@ -36,3 +36,23 @@ state witness and a raw step index strictly below `k`. This is the
 physical first-read witness needed by the cylinder decoder. It still
 requires the installed state-to-site map. The index bound is proved
 symbolically from the replay lemmas; no run-time figure is claimed.
+
+## Combined packet classification at a native first read
+
+Fix the same raw signer segment and a completed upper-model word vector.
+State the remaining physical premise only for a state that occurs at an
+unfinished raw step before the segment's fuel limit, is a valid HASH
+for its claimed query, and is outside the stopping predicate. Require
+that this query is either the encoded `UpperModel.model.ask` at some
+nondraw slot or `completedOfferPacket` at some root offer key.
+
+For each causal next unread query, `nextUnread_native_physical` provides
+exactly such a state and step. The prefix invariant gives agreement of
+the current known answers with the merged-cylinder hash; hence the
+native witness theorem applies at that prefix. The physical premise
+then supplies the disjunction required by
+`physical_combined_site_decode`. Together with the finite query-domain
+premise, this yields a `PhysicalSiteDecode` for the actual native
+segment. This is conditional: the native state-to-packet classification,
+including builder and refused HASH paths, remains an open unit-5 gap.
+There is no numerical figure in this transport argument.

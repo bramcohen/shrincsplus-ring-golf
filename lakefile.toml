@@ -36862,6 +36862,7 @@ globs = [
   "SignLogCapMomentMappedPacketSlot2752",
   "SignLogCapMomentModelAskSlot2752",
   "SignLogCapMomentModelSiteDecode2752",
+  "SignLogCapMomentNativeCombinedSiteDecode2752",
   "SignLogCapMomentNativeFirstRead2752",
   "SignLogCapMomentNativeOfferPrediction2752",
   "SignLogCapMomentNativeOfferReplay2752",
