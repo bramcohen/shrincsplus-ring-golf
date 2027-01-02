@@ -186,7 +186,7 @@ and require `F + J + L ≤ 9423/2`.
 | :--- | ---: | ---: | ---: | ---: | ---: |
 | Published `2530580843/2^20` | 14 | 9 | 1158.171107 | 1133.584116 | 6.394821 |
 | Tight `4271/2` | 5 | 4 | 1329.428466 | 1235.309326 | 11.262208 |
-| Tight `4271/2`, keeping the old direct cap | 4 | 8 | 1398.742468 | 1143.138628 | 35.609497 |
+| Tight `4271/2`, keeping the old direct cap | 4 | 8 | 1398.742468 | 1141.648035 | 35.609497 |
 
 The first two rows are the smallest group counts in this combined
 model. The best solutions one group smaller miss by about
