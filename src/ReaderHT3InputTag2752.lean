@@ -5,17 +5,21 @@ import Uniform2752NonceBuilderSchedule
 import Uniform2752NonceReplayVisits
 import Uniform2752NonceObservedOffer
 import Uniform2752NonceOwnerActive
+import ReaderWriterReceipt2752
 
 /-! Recover the physical HT3 input list from the exact fitted endpoint replies. -/
 namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
-open ShrincsGolf OracleComp
-open Alias29.U2752 (Top SignerLog legacy2752)
+open ShrincsGolf ShrincsGolf.Riscv OracleComp
+open Alias29.U2752 (Top Signer SignerLog legacy2752)
 open Alias29.U2752.Signer.Scan.Attached (Layer)
-open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstHash HasOffer observedOffer)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (Paid PaidKept OrdinaryRows Launch FirstTrial firstPaidArrived firstHash HasOffer ReturnedOffer observedOffer)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut result)
 open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogCap (tailEntry)
+open Alias29.U2752.SignerLog.CapIssue (Arrived TypedSig success_at)
+open Alias29.U2752.SignerLog.CapIssue.Writer (from_offer)
+open Alias29.U2752.SignerLog.History (im)
 open Alias29.U2752.LogCap.BootProof (physicalLaunchGoal)
 open Alias29.U2752.Signer.TopTokens (mark)
 open Alias29.Contest.SaltWire (index reveal_here reveal_other)
@@ -297,12 +301,16 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     ∃ (x : Paid) (d w v : MachineState),
       FirstTrial x trial.sk m trial.h src.pair word p ∧ x.h = trial.h ∧
       Launch x d w ∧ RingCut x d w v ∧ ReturnChoice.Source.EligiblePaid src.raw src.hash x ∧
+      Arrived x.entry x.h x.t ∧
       (ownerCarry (bank a Q) (paidBase (bank a Q) I) p
         (shift a Q seed u.posteriorOrdinary)).val = (result x .ht0).2.2 := by
   intro word picked
   have fitted := fit
   obtain ⟨_,_,coeff,top,_,_,_,f,attach,_,keep⟩ := fitted
-  obtain ⟨x,shot⟩ := ReturnChoice.Source.ReplayVisits.makeShot top picked m
+  obtain ⟨x,key,msg,hash,roots,i,j,fs,place,digest,banked,paidArrived⟩ :=
+    firstPaidArrived m top picked
+  have shot : FirstTrial x trial.sk m trial.h src.pair word p :=
+    ⟨key,msg,hash,roots,i,j,fs,place,digest,banked⟩
   have sameHash : x.h = trial.h := shot.hash.trans (firstHash_unchanged trial.sk m trial.h)
   have physicalCoeff : CoeffAt x.sk src.raw x.h := by
     simpa only [shot.key,sameHash] using coeff
@@ -326,7 +334,7 @@ theorem firstShot_ringCut_of_clear (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
   have eligible : ReturnChoice.Source.EligiblePaid src.raw src.hash x := by
     refine ⟨⟨d,w,v,launch,cut⟩,?_,physicalCoeff,physicalSchedule,direct⟩
     rwa [sameHash,shot.key]
-  exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,by simpa only [shot.place] using carry⟩
+  exact ⟨x,d,w,v,shot,sameHash,launch,cut,eligible,paidArrived,by simpa only [shot.place] using carry⟩
 
 theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
@@ -344,10 +352,27 @@ theorem offer_of_ringCut_and_activeObservation (a : Adversary SignerLog.sub.size
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro examined
   exact observedOffer launch cut start high rfl (fun _ _ => rfl) physical
 
+theorem offer_has_finite_signature_halt {x : Paid} {v t : MachineState}
+    (offer : ReturnedOffer x v t) (past : Arrived x.entry x.h x.t) :
+    ∃ n (z : Signature size),
+      let run := evalWithAnswerFn x.h (Riscv.execute im n x.entry)
+      run.exit = .success ∧ readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign run.state = z ∧
+        Signer.IssueWire.wire.salt z = x.r := by
+  have owner := offer.offer
+  obtain ⟨path,typed,_,_,_⟩ := Signer.Scan.PathWire.Selected.witness owner
+  have sig : TypedSig t _ (owner.ok.head.attach path) := typed
+  obtain ⟨T,tail,halt,_⟩ := sig.halt x.h
+  have before := past.trans offer.arrived
+  have reached := before.trans tail
+  obtain ⟨_,_,_,_,salt⟩ := from_offer reached halt before owner
+  obtain ⟨n,done,state⟩ := success_at reached (fun _ eq => eq ▸ halt)
+  exact ⟨n,readOutput SignerLog.sub.sizes SignerLog.sub.layout .sign T,done,by rw [state],salt⟩
+
 #print axioms inputLeaves_eq_shifted_scanInput
 #print axioms reached_paid_clear_carry
 #print axioms firstShot_ringCut_of_clear
 #print axioms offer_of_ringCut_and_activeObservation
+#print axioms offer_has_finite_signature_halt
 
 end
 end Uniform2752.Reader.Prep.Measure.Snapshot

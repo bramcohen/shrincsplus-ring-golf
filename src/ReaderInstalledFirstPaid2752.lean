@@ -11,6 +11,7 @@ open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.Top (root scanFull)
 open Signer.TopTokens (mark)
 open LogCap (tailEntry answer)
+open SignerLog.CapIssue (Arrived)
 open Uniform2752.Digest (Place pick)
 open Uniform2752.GiveUp.Phys (selectPhys)
 open ShrincsGolfCandidate.S2795.Wire (unpackWord)
@@ -51,26 +52,35 @@ theorem firstHash_top (m : Message) (a : BitVec 256)
   (LostBound.eval_eq_of_qall common _ (root_common sk)
     (fun _ ok => firstHash_off ok.1)).trans top
 
+theorem firstPaidArrived (m : Message)
+    (top : evalWithAnswerFn h (root scanFull sk) = some pair)
+    (hit : pick (mark pair) a = some p) :
+    ∃ x : Paid, x.sk = sk ∧ x.m = m ∧ x.h = firstHash sk m h a ∧
+      x.roots = pair ∧ x.i = 0 ∧ x.j = 0 ∧ x.fs = [] ∧
+      x.p = p ∧ x.a = a ∧ TopBank x.old ∧ Arrived x.entry x.h x.t := by
+  let g := firstHash sk m h a
+  have same := firstHash_top m a top
+  obtain ⟨tree,boot⟩ := (LogCap.BootProof.topAgreement sk m g pair same).returned
+  obtain ⟨past,scan,start,front⟩ := boot.arrivedBank same
+  have sel : selectPhys (mark pair) [] (answer (tailEntry sk m) g 0) = some p := by
+    rw [show answer (tailEntry sk m) g 0 = a from firstHash_answer,selectPhys,hit]
+    simp [Option.filter,Uniform2752.PhysSelect.excluded]
+  obtain ⟨_,_,t,run,_,route⟩ := SignerLog.CapIssue.dispatch_banked scan
+  rcases route with ⟨miss,_⟩ | ⟨q,chosen,pay⟩
+  · exact absurd (sel.symm.trans miss) (by simp)
+  · have eq : p = q := Option.some.inj (sel.symm.trans chosen)
+    subst q
+    exact ⟨⟨sk,m,g,pair,tree,[],0,0,_,t,p,same,boot,front,start,scan.1,sel,pay⟩,
+      rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,firstHash_answer,scan.2,past.scan scan.1 run⟩
+
 theorem firstPaid (m : Message)
     (top : evalWithAnswerFn h (root scanFull sk) = some pair)
     (hit : pick (mark pair) a = some p) :
     ∃ x : Paid, x.sk = sk ∧ x.m = m ∧ x.h = firstHash sk m h a ∧
       x.roots = pair ∧ x.i = 0 ∧ x.j = 0 ∧ x.fs = [] ∧
       x.p = p ∧ x.a = a ∧ TopBank x.old := by
-  let g := firstHash sk m h a
-  have same := firstHash_top m a top
-  obtain ⟨tree,boot⟩ := (LogCap.BootProof.topAgreement sk m g pair same).returned
-  obtain ⟨_,scan,start,front⟩ := boot.arrivedBank same
-  have sel : selectPhys (mark pair) [] (answer (tailEntry sk m) g 0) = some p := by
-    rw [show answer (tailEntry sk m) g 0 = a from firstHash_answer,selectPhys,hit]
-    simp [Option.filter,Uniform2752.PhysSelect.excluded]
-  obtain ⟨_,_,t,_,_,route⟩ := SignerLog.CapIssue.dispatch_banked scan
-  rcases route with ⟨miss,_⟩ | ⟨q,chosen,pay⟩
-  · exact absurd (sel.symm.trans miss) (by simp)
-  · have eq : p = q := Option.some.inj (sel.symm.trans chosen)
-    subst q
-    exact ⟨⟨sk,m,g,pair,tree,[],0,0,_,t,p,same,boot,front,start,scan.1,sel,pay⟩,
-      rfl,rfl,rfl,rfl,rfl,rfl,rfl,rfl,firstHash_answer,scan.2⟩
+  obtain ⟨x,key,msg,hash,roots,i,j,fs,place,digest,bank,_⟩ := firstPaidArrived m top hit
+  exact ⟨x,key,msg,hash,roots,i,j,fs,place,digest,bank⟩
 
 theorem firstPaidAt (m : Message) (p : Place)
     (top : evalWithAnswerFn h (root scanFull sk) = some pair) :
@@ -83,6 +93,7 @@ theorem firstPaidAt (m : Message) (p : Place)
 #print axioms firstHash_off
 #print axioms firstHash_answer
 #print axioms firstHash_top
+#print axioms firstPaidArrived
 #print axioms firstPaid
 #print axioms firstPaidAt
 end
