@@ -53,7 +53,7 @@ open Uniform2752.Reader.FocusedFoot (extra_scan_fixed)
 open Uniform2752.Reader.ConcreteKernel (cleanTab)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (Payload carryOfTop carryOfTop_eq_pair shift)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter treeKind)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell chainKind isQuarter treeKind)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count (ringRowAt)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
@@ -285,6 +285,18 @@ theorem placed_eq_reference_of_direct {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query} (direct : DirectGate.Direct q) :
     u.placed hb q = u.reference hb q :=
   placed_eq_reference_of_unclassified u hb direct.2.2
+
+theorem placed_eq_reference_of_other_byte {D : Finset Query} {coin : Draw}
+    (u : Snapshot D coin) (hb : Bank.book ⊆ D) {q : Query}
+    (zero : q.2.toNat % 256 ≠ 0) (four : q.2.toNat % 256 ≠ 4) :
+    u.placed hb q = u.reference hb q := by
+  apply placed_eq_reference_of_unclassified u hb
+  apply cls_none
+  intro l t lf c st kind
+  have step : chainKind (classifyQuery q) := by rw [kind]; exact True.intro
+  rcases (class_cell (Or.inl step)).2 with low | low
+  · exact zero low.1
+  · exact four low.1
 
 theorem undo_trueReplies_distinguished {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) (H : Hash)
@@ -817,6 +829,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms source_pair_carry
 #print axioms terminal_placed
 #print axioms placed_eq_reference_of_direct
+#print axioms placed_eq_reference_of_other_byte
 #print axioms packet_eq_undo_of_trueReplies
 #print axioms undo_trueReplies_endpoint
 #print axioms undo_placed_endpoint

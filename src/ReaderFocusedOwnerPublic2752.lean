@@ -61,10 +61,10 @@ set_option maxHeartbeats 2900000
 def focusedOwnerHash {D : Finset Query} (p : Place) (y : Tables D) : Hash :=
   Owner.extend p (focus E p (fun j => y ((layoutDeep D).leaf.block p j)))
 
-theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem focused_public_eq_of_fitted_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
-    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fit : src.Fits (domain a Q) trial) (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
     (fixed : DirectGate.Fixed src.menu) {p : Place} {q : Query}
     (pub : publicAt p q) :
     focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) q = trial.h q := by
@@ -87,10 +87,19 @@ theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ
       phiShift_off_quarter _ (quarter_book (bank a Q)) _ _ d off
     _ = u.reference (bank a Q) q := (u.reference_on_row (bank a Q) d pub.2).symm
     _ = trial.h q := by
-      rw [← ref]
+      rw [← ref q pub.1]
       obtain ⟨_,_,_,_,_,_,_,r,attached,_,keep⟩ := fit
       exact (DirectGate.read attached keep (bank a Q)
         (show DirectGate.Fixed (r.menu src.menu src.hash) from fixed) pub.1).symm
+
+theorem focused_public_eq_of_fitted (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu) {p : Place} {q : Query}
+    (pub : publicAt p q) :
+    focusedOwnerHash p (shift a Q seed u.posteriorOrdinary) q = trial.h q :=
+  focused_public_eq_of_fitted_of_direct a Q u seed src fit (fun q _ => congrFun ref q) fixed pub
 
 private theorem reference_on_deep {D : Finset Query} {coin : Draw}
     (u : Snapshot D coin) (hb : Bank.book ⊆ D) (d : DCell) :
@@ -252,11 +261,11 @@ theorem ownerExitOne_of_fitted_offer (a : Adversary SignerLog.sub.sizes) (Q : �
   exact ⟨n,atOne path.1 (backPC back) back.2⟩
 
 /-- Replay the exact normalized endpoint using only public and observed-rank replies. -/
-theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_observed_offer_of_direct (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
-    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fit : src.Fits (domain a Q) trial) (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
     (fixed : DirectGate.Fixed src.menu)
     {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
     (sameHash : x.h = trial.h) :
@@ -287,17 +296,68 @@ theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes
         Ordered.focused x.p z x.h q = x.h q := Ordered.focusedSame z x.h (.inl pub)
         _ = g q := by
           rw [sameHash]
-          exact (focused_public_eq_of_fitted a Q u seed src fit ref fixed pub).symm
+          exact (focused_public_eq_of_fitted_of_direct a Q u seed src fit ref fixed pub).symm
     · exact ranks r seen o t i k mem
   obtain ⟨n,atN,_⟩ := Ordered.checkedSome replay
   change Owner.first Owner.zeroExit g b
   exact ⟨n,atN.1⟩
 
-theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+theorem ownerExitOne_of_fitted_observed_offer (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
     (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
+    (sameHash : x.h = trial.h) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    let c := ownerCarry (bank a Q) C x.p y
+    let b := focusedEntry I x.p c
+    let z := physicalZeros x.sk x.h x.p
+    let g := focusedOwnerHash x.p y
+    LocalSeek x.p (result x .ht0).2.2 b →
+    (∀ r, Ordered.observed x.p z x.h b True = some r →
+      ∀ o t i k, r.present o t i →
+        Ordered.focused x.p z x.h (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k)) =
+          g (ringQuery (Ordered.dependency (vectorAt x.p z x.h) o t i k))) →
+    C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) :=
+  ownerExitOne_of_observed_offer_of_direct a Q I u seed src fit
+    (fun q _ => congrFun ref q) fixed offer sameHash
+
+private theorem owner_rank_reads_eq {h g : Hash} (S : Loc → BitVec 256) (p : Place)
+    (deep : ∀ d : DCell, h (deepQuery d) = g (deepQuery d))
+    (ring : ∀ r : Ring, h (ringQuery r) = g (ringQuery r)) :
+    vectorAt p (ordinaryZeros S h p) h = vectorAt p (ordinaryZeros S g p) g ∧
+      ∀ r : Ring, Ordered.focused p (ordinaryZeros S h p) h (ringQuery r) =
+        Ordered.focused p (ordinaryZeros S g p) g (ringQuery r) := by
+  have labels : U S h = U S g := by
+    apply labels_eq S h g
+    intro l _ _
+    exact deep (l, operands (U S h) l)
+  have zeros : ordinaryZeros S h p = ordinaryZeros S g p := by
+    unfold ordinaryZeros
+    rw [labels]
+  constructor
+  · rw [zeros]
+    unfold vectorAt
+    simp only [ring]
+  · intro r
+    rw [zeros]
+    unfold Ordered.focused
+    split
+    · exact ring _
+    · split
+      · exact ring r
+      · rfl
+
+theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
+    (deep : ∀ d : DCell, src.hash (deepQuery d) = u.reference (bank a Q) (deepQuery d))
+    (ring : ∀ r : Ring, src.hash (ringQuery r) = u.reference (bank a Q) (ringQuery r))
     (fixed : DirectGate.Fixed src.menu)
     (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
     {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
@@ -325,7 +385,7 @@ theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (
   have physical := Ordered.activeObserved att keep (bank a Q)
     (show DirectGate.Fixed (f.menu src.menu src.hash) from fixed) ordinary True.intro seen'
   have sourcePresent := (mixedAlignment paid real start sourceHigh physical).1
-  refine ownerExitOne_of_fitted_observed_offer a Q I u seed src fit ref fixed offer sameHash seek ?_
+  refine ownerExitOne_of_observed_offer_of_direct a Q I u seed src fit ref fixed offer sameHash seek ?_
   intro r measured o t i k present
   have measuredPresent := (mixedAlignment paid real seek high measured).1
   have listed : e.present o t i := by
@@ -335,8 +395,67 @@ theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (
     (fun o t d i mem => examinedVector att keep (bank a Q) (seen' o t i mem) d) listed k
   rw [dependency]
   refine (Ordered.focusedRank att keep (bank a Q) (seen' o t i listed) k).trans ?_
-  rw [ref]
+  obtain ⟨vectors,focused⟩ := owner_rank_reads_eq src.seed x.p deep ring
+  rw [vectors,focused]
   exact (shiftedOwner_dependency a Q u seed sameSeed x.p o t i k).symm
+
+theorem ownerExitOne_of_active_observation (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} (src : ReturnChoice.Source V) {trial : Trial Empty}
+    (fit : src.Fits (domain a Q) trial) (ref : src.hash = u.reference (bank a Q))
+    (fixed : DirectGate.Fixed src.menu)
+    (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
+    {x : Paid} {v t : MachineState} (offer : ReturnedOffer x v t)
+    (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
+    (active : src.ActiveObservation x.p (result x .ht0).2.2) :
+    let y := shift a Q seed u.posteriorOrdinary
+    let C := paidBase (bank a Q) I
+    let c := ownerCarry (bank a Q) C x.p y
+    c.val = (result x .ht0).2.2 →
+    C.ownerExitOne x.p c (fun j => y ((layoutDeep (domain a Q)).leaf.block x.p j)) :=
+  ownerExitOne_of_active_observation_of_reads a Q I u seed src fit
+    (fun q _ => congrFun ref q) (fun d => congrFun ref (deepQuery d))
+    (fun r => congrFun ref (ringQuery r)) fixed sameSeed offer sameKey sameHash active
+
+theorem reached_mem_shiftedKeep_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
+    {V : Type} {src : ReturnChoice.Source V} {trial : Trial Empty}
+    {m : Message} {z : Signature size}
+    (reached : src.Reached (domain a Q) trial m z)
+    (ref : ∀ q, DirectGate.Direct q → src.hash q = u.reference (bank a Q) q)
+    (deep : ∀ d : DCell, src.hash (deepQuery d) = u.reference (bank a Q) (deepQuery d))
+    (ring : ∀ r : Ring, src.hash (ringQuery r) = u.reference (bank a Q) (ringQuery r))
+    (fixed : DirectGate.Fixed src.menu)
+    (pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q))
+    (sameTop : ∀ (i : Fin (leaves 3)) (j : Fin 3),
+      let q := q_end 3 0 i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameLower : ∀ (l : Layer) (i : Fin (leaves (layerNumber l).val)) (j : Fin 3),
+      let q := q_end (layerNumber l).val (treeNumber (trial.place m z) l) i j
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).reference
+        (bank a Q) q = u.reference (bank a Q) q)
+    (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
+    (obs : src.ReachedObservation (domain a Q)) :
+    let d := rowDecisions a Q I u.posteriorOrdinary seed
+    trial.place m z ∈ keep d.leaf d.branch d.suffix d.top := by
+  intro d
+  let y := shift a Q seed u.posteriorOrdinary
+  let C := paidBase (bank a Q) I
+  obtain ⟨r,_,atQ,trace,paid,_,_,clear,carry⟩ :=
+    reached_paid_clear_carry_of_direct a Q I u seed reached ref fixed pack sameTop sameLower
+  have source := obs trial m z reached _ rfl r atQ
+    (ReturnChoice.Source.Receipt.callsOf trace) paid (atQ.active reached)
+  have actualCarry : (ownerCarry (bank a Q) C r.x.p y).val = (result r.x .ht0).2.2 := by
+    rw [atQ.place]
+    exact carry
+  have owner := ownerExitOne_of_active_observation_of_reads a Q I u seed src reached.fit ref deep ring fixed sameSeed
+    r.offer atQ.sk atQ.hash source actualCarry
+  exact (mem_keep_decisions_iff (bank a Q) C y (trial.place m z)).2
+    ⟨clear,by simpa only [atQ.place] using owner⟩
 
 theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -358,21 +477,10 @@ theorem reached_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (sameSeed : ∀ l, form l = .seed → seed l = src.seed l)
     (obs : src.ReachedObservation (domain a Q)) :
     let d := rowDecisions a Q I u.posteriorOrdinary seed
-    trial.place m z ∈ keep d.leaf d.branch d.suffix d.top := by
-  intro d
-  let y := shift a Q seed u.posteriorOrdinary
-  let C := paidBase (bank a Q) I
-  obtain ⟨r,_,atQ,trace,paid,_,_,clear,carry⟩ :=
-    reached_paid_clear_carry a Q I u seed reached ref fixed pack sameTop sameLower
-  have source := obs trial m z reached _ rfl r atQ
-    (ReturnChoice.Source.Receipt.callsOf trace) paid (atQ.active reached)
-  have actualCarry : (ownerCarry (bank a Q) C r.x.p y).val = (result r.x .ht0).2.2 := by
-    rw [atQ.place]
-    exact carry
-  have owner := ownerExitOne_of_active_observation a Q I u seed src reached.fit ref fixed sameSeed
-    r.offer atQ.sk atQ.hash source actualCarry
-  exact (mem_keep_decisions_iff (bank a Q) C y (trial.place m z)).2
-    ⟨clear,by simpa only [atQ.place] using owner⟩
+    trial.place m z ∈ keep d.leaf d.branch d.suffix d.top :=
+  reached_mem_shiftedKeep_of_reads a Q I u seed reached
+    (fun q _ => congrFun ref q) (fun d => congrFun ref (deepQuery d))
+    (fun r => congrFun ref (ringQuery r)) fixed pack sameTop sameLower sameSeed obs
 
 theorem posteriorWins_mem_shiftedKeep (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
@@ -475,6 +583,55 @@ theorem posteriorPlacedWins_of_active_clear_firstShot
     eligible atPaid
   exact metered_firstShot_wins a Q fit fixed shot hash launch cut meter past active observed
 
+theorem posteriorPlacedWins_mem_shiftedKeep
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) (p : Place)
+    (win : (posteriorPlacedSourceWith a Q I u payload owner baseMenu).Wins (domain a Q) p) :
+    let d := rowDecisions a Q I u.posteriorOrdinary payload.1
+    p ∈ keep d.leaf d.branch d.suffix d.top := by
+  let src := posteriorPlacedSourceWith a Q I u payload owner baseMenu
+  have fixed : DirectGate.Fixed src.menu := posteriorPlacedSourceWith_fixed a Q I u payload owner baseMenu
+  have pack : src.menu.chainPacket =
+      (Uniform2752.Reader.PM.UpperWalk.undo src.raw src.hash (domain a Q)).packet (bank a Q) :=
+    packet_eq_undo_of_trueReplies u (bank a Q) (u.placed (bank a Q)) (fun _ _ => rfl)
+  have obs : src.ReachedObservation (domain a Q) := by
+    intro trial m sig reached q key r atQ calls paid active
+    have eligible := atQ.eligiblePaid reached (bank a Q) fixed pack
+    exact posteriorPlacedSourceWith_activeObservation a Q I u payload owner baseMenu eligible active
+  have direct (q : Query) (hq : DirectGate.Direct q) : src.hash q = u.reference (bank a Q) q :=
+    placed_eq_reference_of_direct u (bank a Q) hq
+  have deep (d : DCell) : src.hash (deepQuery d) = u.reference (bank a Q) (deepQuery d) := by
+    have low : (deepQuery d).2.toNat % 256 = 231 := by
+      simp only [deepQuery,BitVec.toNat_ofNat]
+      change (cellVal d % 2^512) % 256 = 231
+      rw [Nat.mod_mod_of_dvd _ (by decide : 256 ∣ 2^512)]
+      exact deep_low d
+    exact placed_eq_reference_of_other_byte u (bank a Q) (by omega) (by omega)
+  have ring (r : Ring) : src.hash (ringQuery r) = u.reference (bank a Q) (ringQuery r) := by
+    have low : (ringQuery r).2.toNat % 256 = 231 := by
+      simpa only [ringQuery,BitVec.toNat_ofNat,Nat.mod_eq_of_lt r.bound] using ring_low r
+    exact placed_eq_reference_of_other_byte u (bank a Q) (by omega) (by omega)
+  have bound (l : Layer) : treeNumber p l < treesL (layerNumber l).val := by
+    have := p.2.1.isLt
+    have := p.2.2.1.isLt
+    have := p.2.2.2.isLt
+    cases l <;> simp [treeNumber,treesL,layerNumber] <;> omega
+  obtain ⟨trial,m,z,reached,place⟩ := win
+  rw [← place]
+  refine reached_mem_shiftedKeep_of_reads a Q I u payload.1 reached direct deep ring fixed pack
+    ?_ ?_ (fun _ _ => rfl) obs
+  · intro i j
+    exact undo_placed_endpoint u (bank a Q) 3 0 (by decide) (by decide) i j
+  · intro l i j
+    rw [place]
+    exact undo_placed_endpoint u (bank a Q) (layerNumber l).val (treeNumber p l)
+      ((layerNumber l).isLt.trans (by decide)) (bound l) i j
+
+#print axioms posteriorPlacedWins_mem_shiftedKeep
+#print axioms reached_mem_shiftedKeep_of_reads
+#print axioms ownerExitOne_of_active_observation_of_reads
+#print axioms ownerExitOne_of_observed_offer_of_direct
 #print axioms posteriorPlacedWins_of_active_clear_firstShot
 #print axioms posteriorWins_of_active_clear_firstShot
 #print axioms focused_public_eq_of_fitted
