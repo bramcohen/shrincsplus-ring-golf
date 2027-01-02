@@ -54,4 +54,64 @@ def d90 (s : String) : ℕ :=
     let v := ch.toNat
     let d := if v < 44 then v - 35 else if v < 92 then v - 37 else v - 38
     acc * 89 + d) 0
+
+inductive ETree where
+  | leaf (i u h z top bot : ℕ)
+  | node (l r : ETree)
+
+def eTreeToExpr : ETree → Lean.Expr
+  | .leaf i u h z top bot =>
+    Lean.mkApp6 (Lean.mkConst ``ETree.leaf)
+      (Lean.mkRawNatLit i) (Lean.mkRawNatLit u) (Lean.mkRawNatLit h)
+      (Lean.mkRawNatLit z) (Lean.mkRawNatLit top) (Lean.mkRawNatLit bot)
+  | .node l r => Lean.mkApp2 (Lean.mkConst ``ETree.node) (eTreeToExpr l) (eTreeToExpr r)
+
+instance : Lean.ToExpr ETree where
+  toExpr := eTreeToExpr
+  toTypeExpr := Lean.mkConst ``ETree
+
+def ETree.get : ℕ → ETree → ℕ → ℕ × ℕ × ℕ × ℕ × ℕ × ℕ
+  | _, .leaf i u h z top bot, _ => (i, u, h, z, top, bot)
+  | 0, _, _ => (0, 0, 0, 0, 0, 0)
+  | d + 1, .node l r, idx => if idx % 2 == 0 then l.get d (idx / 2) else r.get d (idx / 2)
+
+def buildETreePairs : List ETree → List ETree × List ETree
+  | [] => ([], [])
+  | [x] => ([x], [.leaf 0 0 0 0 0 0])
+  | x :: y :: rest =>
+    let p := buildETreePairs rest
+    (x :: p.1, y :: p.2)
+
+def buildETree6 : ℕ → List ETree → ETree
+  | 0, x :: _ => x
+  | _, [] => .leaf 0 0 0 0 0 0
+  | d + 1, xs =>
+    let p := buildETreePairs xs
+    .node (buildETree6 d p.1) (buildETree6 d p.2)
+
+def decEnvGo (u0 h0 z0 : ℕ) : List String → List ETree
+  | [] => []
+  | item :: rest =>
+    match (item.splitOn ",").map d90 with
+    | [i, top, bot] => .leaf i u0 h0 z0 top bot :: decEnvGo u0 h0 z0 rest
+    | [i, u, h, z, top, bot] => .leaf i u h z top bot :: decEnvGo u h z rest
+    | _ => decEnvGo u0 h0 z0 rest
+
+def decEnv (s : String) : ETree :=
+  buildETree6 5 (decEnvGo 0 0 0 (s.splitOn "!"))
+
+def checkEnv (j : Fin 44) (n : ℕ) (tr : ETree) : Bool :=
+  (List.range n).all fun m =>
+    let r := tr.get 5 m
+    packedTest j (r.1 + 1) r.2.1 r.2.2.1 r.2.2.2.1 r.2.2.2.2.1 r.2.2.2.2.2 &&
+      decide (0 < r.2.2.2.2.2)
+
+theorem checkEnv_get {j : Fin 44} {n : ℕ} {tr : ETree}
+    (ok : checkEnv j n tr = true) {m : ℕ} (hm : m < n) :
+    packedTest j ((tr.get 5 m).1 + 1) (tr.get 5 m).2.1 (tr.get 5 m).2.2.1
+      (tr.get 5 m).2.2.2.1 (tr.get 5 m).2.2.2.2.1 (tr.get 5 m).2.2.2.2.2 = true ∧
+      0 < (tr.get 5 m).2.2.2.2.2 := by
+  simp only [checkEnv, List.all_eq_true, List.mem_range] at ok
+  simpa only [Bool.and_eq_true, decide_eq_true_eq] using ok m hm
+
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows

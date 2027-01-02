@@ -5,12 +5,8 @@ open Pool
 set_option maxRecDepth 32000
 set_option maxHeartbeats 20000000
 set_option exponentiation.threshold 4096
-
-set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private def claims : List Claim := eval% buildClaims (sorted jobs03)
-
-set_option maxHeartbeats 0 in
 set_option maxRecDepth 1000000 in
 private def rTree : RTree := eval% buildRTree claims
 
@@ -447,24 +443,24 @@ private theorem order_ok : sorted jobs03 = lines claims := by
   apply eq_of_beq
   decide +kernel
 
-private theorem ready_c0 : ((claims.drop 0).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c1 : ((claims.drop 32).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c2 : ((claims.drop 64).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c3 : ((claims.drop 96).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c4 : ((claims.drop 128).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c5 : ((claims.drop 160).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c6 : ((claims.drop 192).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c7 : ((claims.drop 224).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c8 : ((claims.drop 256).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c9 : ((claims.drop 288).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c10 : ((claims.drop 320).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c11 : ((claims.drop 352).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c12 : ((claims.drop 384).take 32).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_c13 : ((claims.drop 416).take 10).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
-private theorem ready_end : (claims.drop 426).all (fun a => verifyRoute a.2.1 a.2.2) = true := by decide +kernel
+private theorem ready_c0 : readyChunk claims 0 32 := by decide +kernel
+private theorem ready_c1 : readyChunk claims 32 32 := by decide +kernel
+private theorem ready_c2 : readyChunk claims 64 32 := by decide +kernel
+private theorem ready_c3 : readyChunk claims 96 32 := by decide +kernel
+private theorem ready_c4 : readyChunk claims 128 32 := by decide +kernel
+private theorem ready_c5 : readyChunk claims 160 32 := by decide +kernel
+private theorem ready_c6 : readyChunk claims 192 32 := by decide +kernel
+private theorem ready_c7 : readyChunk claims 224 32 := by decide +kernel
+private theorem ready_c8 : readyChunk claims 256 32 := by decide +kernel
+private theorem ready_c9 : readyChunk claims 288 32 := by decide +kernel
+private theorem ready_c10 : readyChunk claims 320 32 := by decide +kernel
+private theorem ready_c11 : readyChunk claims 352 32 := by decide +kernel
+private theorem ready_c12 : readyChunk claims 384 32 := by decide +kernel
+private theorem ready_c13 : readyChunk claims 416 10 := by decide +kernel
+private theorem ready_end : readyTail claims 426 := by decide +kernel
 
 private theorem ready_ok : ready claims = true :=
-  ready_of_drop0 (ready_drop_step (by decide) ready_c0 (ready_drop_step (by decide) ready_c1 (ready_drop_step (by decide) ready_c2 (ready_drop_step (by decide) ready_c3 (ready_drop_step (by decide) ready_c4 (ready_drop_step (by decide) ready_c5 (ready_drop_step (by decide) ready_c6 (ready_drop_step (by decide) ready_c7 (ready_drop_step (by decide) ready_c8 (ready_drop_step (by decide) ready_c9 (ready_drop_step (by decide) ready_c10 (ready_drop_step (by decide) ready_c11 (ready_drop_step (by decide) ready_c12 (ready_drop_step (by decide) ready_c13 ready_end))))))))))))))
+  ready_of_drop0 (readyStep ready_c0 (readyStep ready_c1 (readyStep ready_c2 (readyStep ready_c3 (readyStep ready_c4 (readyStep ready_c5 (readyStep ready_c6 (readyStep ready_c7 (readyStep ready_c8 (readyStep ready_c9 (readyStep ready_c10 (readyStep ready_c11 (readyStep ready_c12 (readyStep ready_c13 ready_end))))))))))))))
 
 theorem routes_ok : Covers [5,4,3,2] (0, 3) routes := by
   apply covered bank5 bank3 (0, 3) _ ready_ok
