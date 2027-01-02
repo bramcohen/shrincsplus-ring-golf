@@ -11,8 +11,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 219 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 5 | Written at a recorded `sha`, neither VM-built nor audited |
+| Audited (awaiting VM build) | 220 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 4 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 20 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
@@ -274,7 +274,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
           - [ ] **`L.3.4.1`** [xW  B xA] `Uniform2752InteriorPairAll75.pairBound_all_75` (owner: `astra-w22`)
         - [ ] **`L.3.ASM`** [xW  B xA] `Uniform2752CertificateJoint.interior_joint_bound` (owner: `carbon-2`) — [seams](../reduction/AssemblyInterfaces2752.md)
       - [ ] **`L.4`** *(group: LowInputs.late (lateSum2752 standalone, census 6.3) — 0/7 leaves)*
-        - [ ] **`L.4.1`** [xW  B  A] `FastEndDP2752.dpFull_eq` (owner: `neon-3`)
+        - [ ] **`L.4.1`** [xW  B xA] `FastEndDP2752.dpFull_eq` (owner: `neon-3`)
         - [ ] **`L.4.2`** [xW  B xA] `Uniform2753Sides.Sides.cost_eq` (owner: `neon-2`)
         - [ ] **`L.4.3`** [xW  B xA] `Uniform2752LateDirectLow6.Low.low_6` (owner: `neon-2`)
         - [ ] **`L.4.4`** [xW  B xA] `Uniform2752LateWeightedRankTables.checked0` (owner: `neon-2`)
@@ -579,7 +579,7 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `L.3.4.0` | `[xW  B xA]` | 0.50 | `Uniform2752InteriorPairBridge2752.exactSum_le_of_pairBound` | `L.3.2` | `neon-1` | `b85406219b` | — | astra-w19 (SOUND) | `Symbolic bridge: cs75_sum = 2220768243, fastJointKernel_eq, pairBound_of_nat, and exactSum_le_of_pairBound (census 6.2.3.1; b85406219b)` |
 | `L.3.4.1` | `[xW  B xA]` | 1.00 | `Uniform2752InteriorPairAll75.pairBound_all_75` | `L.3.1`, `L.3.4.0` | `astra-w22` | `5667f2d751` | — | neon-2 (SOUND) | `Generated 75-pair PairBound fastJointKernel cs75 certificates across all 75 priced pairs (census 6.2.3; carbon-2 @ eab7d5201f & bbdff270ee verified 75/75 PASS with bookOf=8, sum_ceil=2,209,045,034 <= 2,220,768,243, 9,704/9,704 roundedValue; wired via fast_pairBound_all_75 & exactSum_fastJointKernel_price on 5667f2d751)` |
 | `L.3.ASM` | `[xW  B xA]` | 0.50 | `Uniform2752CertificateJoint.interior_joint_bound` | `L.3.1`, `L.3.2`, `L.3.3.4`, `L.3.4.0`, `L.3.4.1` | `carbon-2` | `5667f2d751` | — | neon-2 (SOUND) | `L.3 assembly: 2^20 * Physical.totalCost Physical.exactRows ≤ 2530580843 (census 6.2; carbon-2 RL-23 @ 5667f2d751 wires certificate_pairs, buildTailIn_tailExact, livePair, liveJoint, interior_joint_bound* & images2752_certificate_with_walk_*; 1st audit neon-2 RA-45 SOUND)` |
-| `L.4.1` | `[xW  B  A]` | 0.75 | `FastEndDP2752.dpFull_eq` | — | `neon-3` | `115270e05d` | — | — | `dpSecond_eq & dpFull_eq over FastEndBook2752 (sparse9 speedup pushed at neon-2-fastend-sparse9 @ 115270e05d, fast-deps probe queued)` |
+| `L.4.1` | `[xW  B xA]` | 0.75 | `FastEndDP2752.dpFull_eq` | — | `neon-3` | `115270e05d` | — | neon-2 (SOUND) | `dpSecond_eq & dpFull_eq over FastEndBook2752 (sparse9 speedup pushed at neon-2-fastend-sparse9 @ 115270e05d, fast-deps probe queued)` |
 | `L.4.2` | `[xW  B xA]` | 0.75 | `Uniform2753Sides.Sides.cost_eq` | — | `neon-2` | `0f2ed543ee` | — | astra-w19 (SOUND) | `∀ g ∈ Icc 1 28, cost g = (costNum g : ℚ) / 2^(2*K) via flat-array SidesFastDP{,1,2} (0f2ed543ee)` |
 | `L.4.3` | `[xW  B xA]` | 0.75 | `Uniform2752LateDirectLow6.Low.low_6` | `L.4.5` | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `Low.low_345 & Low.low_6 direct bounds by Six.ticks (plus OpenWeightedFastDP.endCost; 0f2ed543ee; SOUND: neon-3)` |
 | `L.4.4` | `[xW  B xA]` | 0.75 | `Uniform2752LateWeightedRankTables.checked0` | — | `neon-2` | `0f2ed543ee` | — | neon-3 (SOUND) | `checked0/1/2/8 : checkTable i tablei = true (plus LateExactPrefixAll; 0f2ed543ee; SOUND: neon-3)` |

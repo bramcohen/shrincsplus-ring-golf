@@ -3505,8 +3505,8 @@ owner = "neon-3"
 est_days = 0.75
 sha = "115270e05d"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "L.4.2"
