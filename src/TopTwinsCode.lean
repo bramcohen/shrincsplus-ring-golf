@@ -164,7 +164,7 @@ private theorem olderIndependent : allPcIndep ((code.drop 9).take 2) = true := r
 
 private theorem olderTarget (s : MachineState) (base : Word) :
     older.res.pc.eval s + ((base + 36) - 0x1000#64) = base :=
-  (bv_reloc_off base 36 (older.res.pc.eval s) 0#64 (by rfl)).trans
+  (bv_reloc_off base 36 (older.res.pc.eval s) 0#64 (by simp [older.res, E.eval])).trans
     (BitVec.add_zero base)
 
 theorem olderSteps_shared (block : ScanAt im base) (pc : s.pc = base+36) :
