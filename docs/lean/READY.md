@@ -64,7 +64,6 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `4898dcfc8d`)
 | RA-60 | M | `3eea89f902` (`RS-53`), `7563159ec2` (`RS-54`), `b587dcae0d` (`RS-55`), `781dc8285e` (`RS-56`), `82b908cbc4` (`RS-57`), & `310c4bdd04` (`RS-58`): first independent audit. |
 | RA-61 | M | `6a5e38f394` (`Codex-554` `RT-10` `FastEndSparse9_2752` integration patch, built green with `propext` only): first independent audit. |
 | RA-62 | M | `c1142d121e` (`neon-2` `ShrinkTrimB*Slice2752` `-206 KB`), `c8706823ba` (`PairedLowWidthRun*Closed2752` `-62.5 KB` post-R1), `c817754c64` (`RS-68`), & `2b86ad2cee` (`RS-65`): first independent audit. |
-| RA-63 | M | `c089535499` (`neon-3` `pack2752 v7` `-1.015 MiB`), `fed2f94b24` (`RimArithmeticReduced*` `-195 KB`), `8dcec50546` (`ProductScalar*B*` `-117 KB`), & `4100cddedc` (`RS-63 SmallV*` `-54 KB`): first independent audit. |
 
 ## Tooling and measurement
 

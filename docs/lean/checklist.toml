@@ -23,7 +23,7 @@ auditors = ["opus-b1", "opus-g1", "opus-e1", "neon-3", "astra-w19", "bramcohen-w
 [[gate]]
 id = "GATE.size"
 criterion = "Packaged submission tarball <= 33,554,432 B (32.000 MiB)"
-measured = "Codex Package Audit #560 baseline = 54,094,981 B; g6elm RT-14 (6d21958843) measured pinned S2 = 47,633,289 B (45.43 MiB, 655/1000 entries); bundle-0101e @ 51e90df914 now merges RS-10b (-2.32 MB), RS-27 (-1.35 MB; 6 TraceStream /- string hits flagged by RA-54), RS-32 (-179 KB), neon-3 LateWeightedTrees (85febb27a2, -411 KB), InteriorBandTicks (5d254f6d02, -416 KB), LateWeightedShare (d424a5913b, -771 KB), and neon-2 RS-40 (-1.47 MB), Late22 (-1.66 MB), RS-41/42 (-417 KB), RS-33 (-122 KB), rawRad (-172 KB), RS-55 (-94 KB), RS-57 (-98 KB), RS-58 (-44 KB), & hotfix e1978cb837; queued unmerged reachable cuts: neon-2 LowTables+TopTables (b11056bef3, -1.78 MB) + 14 clean branches sent to astra-w20, neon-3 RS-52 (8250fc39bb, -783 KB reachable / -1.86 MB all), carbon-1 RS-36 (d4f59021a7, -49 KB), carbon-2 RS-35 (dfacd19bb5, -69 KB), & pack2752 v6 (8563cb19bc, -1.90 MB) (RT-16 queued)"
+measured = "Codex Package Audit #560 baseline = 54,094,981 B; g6elm RT-14 (6d21958843) measured pinned S2 = 47,633,289 B (45.43 MiB, 655/1000 entries); neon-3 pack2752 v7 (c089535499) cuts -1,064,200 B (-1.015 MiB) over v6 on 561069c34d (51,698,823 B, 672 entries); bundle-0101e @ 4898dcfc8d now integrates RS-10b (-2.32 MB), RS-27 + no-hyphen RS-60 (c76645bb06/5cf66d3885), RS-40 (-1.47 MB), Late22 (-1.66 MB), LowTables+TopTables + ToExpr fix (93bca291b8, -1.78 MB), RS-52 + RA-57 fix (9287de60a7, -783 KB reachable), ShrinkTrimB*Slice2752 (c1142d121e, -206 KB), RimArithmeticReduced* (fed2f94b24, -195 KB), ProductScalar*B* (8dcec50546, -117 KB), RS-65 (2b86ad2cee, -29 KB), RS-68 (c817754c64, -28 KB), Cell*Data r0 fix (412dbb8ff3), RS-58 ToExpr fix (a3d2054b8c), FrontAll22 (0b4b227f1d, -78 KB), & Pairs75 fast-path (0700bb5d62); queued >=10 KB packed cuts: PairedLowWidthRun*Closed2752 (c8706823ba, -62.5 KB post-R1), RS-62 rebased (c26fdd40e9, -44 KB), & RS-63 SmallV* (4100cddedc, -54 KB) (RT-16 queued)"
 owner = "g6elm"
 status = "FAIL"
 
@@ -37,7 +37,7 @@ status = "PASS"
 [[gate]]
 id = "GATE.time"
 criterion = "Full clean Linux build <= 34,500 s wall on 2 CPUs (budget under 36,000 s cap)"
-measured = "RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on FastEndBookSlice00-15; Codex-554 DONE RT-10: bramcohen/fastend-sparse-proof @ 6a5e38f394 builds FastEndSparse9_2752 & FastEndBookSlice00 green through tools/build.py on Linux (propext only)"
+measured = "RISK: latestandalone2 (0f2ed543ee) hit 3,600 s timeout on FastEndBookSlice00-15; Codex-554 DONE RT-10: bramcohen/fastend-sparse-proof @ 6a5e38f394 builds FastEndSparse9_2752 & FastEndBookSlice00 green on Linux (propext only); neon-1 Pairs75 fast-path (0700bb5d62) merged on bundle-0101e; g6m42 SignLogCapMomentChain2752 parser fix (70fdc87974) verified green on Lean 4.33.1"
 owner = "primary"
 status = "FAIL"
 
