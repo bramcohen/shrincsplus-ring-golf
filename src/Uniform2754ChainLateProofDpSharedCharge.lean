@@ -1,5 +1,6 @@
 import Uniform2754ChainLateProofDpPackedTariff
 import Uniform2754LateWeightedShareCensus
+import Uniform2754ChainLateProofDpSharedTotal
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows
 open Reentry.Uniform2754.HighSource
@@ -25,6 +26,12 @@ theorem sharedCharge {j : Fin 44} {k : Fin 3} {i : Fin 28} {u h z top bot cap ti
   · exact ⟨mul_nonneg (packedScale_nn j k i) (by positivity : (0:ℚ) ≤ (top:ℚ)/bot),
       factor_floor hu, factor_floor hh, factor_floor hz⟩
   · simpa only [Factors.ofNum,F.val_divN,F.val_ofN,Nat.cast_ofNat] using env
+
+def checkedPayment (j : Fin 44) (k : Fin 3) (i : Fin 28) (u h z top bot ticks : ℕ)
+    {cap : ℕ} (row : Shared (Factors.ofNum u h z) ⟨Event.width k,i.val+1,j.val⟩ cap)
+    (bounds : 12 ≤ j.val ∧ 4096 ≤ u ∧ 4096 ≤ h ∧ 4096 ≤ z)
+    (ck : packedReceipt j k i u h z top bot cap ticks = true) : SharedCharge :=
+  ⟨j, k, i, ticks, sharedCharge bounds.1 bounds.2.1 bounds.2.2.1 bounds.2.2.2 ck row⟩
 
 #print axioms sharedCharge
 end
