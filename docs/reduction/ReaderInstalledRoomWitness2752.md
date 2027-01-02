@@ -94,3 +94,18 @@ Its data and order proof can be used at the existing winnerSpec
 entry. The input DirectData, menu, owner reads, and physical desk
 family still come from the installed supplier work. This construction
 does not assume a preproved count or room for those parameters.
+
+## Field identity through the winner construction
+
+The installed population constructor puts the exact seed, full salt
+and proposed game into its ordered input rows. In winnerSpec,
+winnerData updates the accepted predicate and paidOrderedData updates
+the cache, quarter examination and ticket catalog. These updates
+retain the row seed, salt and game. The subsequent scanInput sets the
+normalized pair, directSource assigns the selector, catalog and
+accepted predicate, and MenuSource.build updates the menu input.
+These projections also retain the seed, salt and game. Thus the
+fields established for seededOrderedData hold for the final
+directRows used by the winner, including the start projection of
+its full salt. On a member that proposes a tag, seededGame reduces
+to the actual physical game at that tag.
