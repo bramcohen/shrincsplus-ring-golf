@@ -1,3 +1,4 @@
+import Mathlib.Tactic.Eval
 import Uniform2754ChainLateProofDpPacked
 import Uniform2754ChainLateProofDpCheck
 
@@ -47,4 +48,10 @@ theorem packedTest_spec {j : Fin 44} {n u h z top bot : ℕ}
 
 #print axioms packedTest_spec
 end
+
+def d90 (s : String) : ℕ :=
+  s.toList.foldl (fun acc ch =>
+    let v := ch.toNat
+    let d := if v < 44 then v - 35 else if v < 92 then v - 36 else v - 37
+    acc * 90 + d) 0
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Repair.Lag.Physical.Late.Rows
