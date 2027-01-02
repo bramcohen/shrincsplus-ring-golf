@@ -176,3 +176,18 @@ shifted row table. Cleaning that target equals cleaning the ordinary
 row table by cleanTab_spliceMsg and cleanTab_phiShift. These three
 equalities provide the alignment interface without requiring equality
 of spliced shifted and spliced ordinary tables.
+
+## A usable grid copy has a proposal
+
+This is the h_usable_tag input of ReaderInstalledSuffixBill2752
+on the seeded winner. For a usable carrier, flatten it using
+the winner's template at Q - 6. Its first row coordinate is
+eligible, by the definition of expanded usability. Take the
+member consisting of exactly this row and that eligibility.
+The grid row is the prefix strip of the same row. By
+liftedPerm2752_row, its matched image is movedRow of this
+member. The latter is fresh and has a proposal by
+movedRow_fresh and movedRow_proposal. The installed grid tag
+applies the fresh guard and proposal to this same matched row,
+so it is some b. In particular a missing grid tag implies
+the carrier is unusable. No event or fee estimate is used.
