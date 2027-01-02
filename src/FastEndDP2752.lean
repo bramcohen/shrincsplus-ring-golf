@@ -168,7 +168,7 @@ private theorem secondGridEq {z i l : Nat} (hz : z ≤ 4) (hil : i + l ≤ 29) :
 def fullGrid : List (List Int) :=
   array2T 29 fun k h =>
     total (fun j =>
-      (entry2 0 combGrid h j : Int) *
+      ((entry2 0 combGrid h j : Nat) : Int) *
         total (fun d =>
           let t := readFast k j d
           total (fun a =>
