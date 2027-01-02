@@ -99,17 +99,19 @@ theorem seen_stage (ag : S.linkReplay w i j) {q : Query} {v : BitVec 256}
     (seen : S.linkSeen w i j q) (value : S.linkHash w i j q = v)
     (kind : treeKind (classifyQuery q)) (miss : ¬ S.internalAt w i j q) :
     q = Pk.merge (S.paidAt w i j).pair ∨ q = Pk.repeatQ 0 (S.paidAt w i j).keyA ∨
+      q = Pk.repeatQ 1 (S.paidAt w i j).keyB ∨
       ∃ k, S.exteriorRead w.val i j k q v := by
   letI := S.memberTab
   have h := setup_partition (Q := Q) (Y := S.B) S.readout (w.val,i,j)
     (S.seen_in_domain w i j ag seen) kind miss
   dsimp only at h
   rw [S.paid_info w i j] at h
-  rcases h with one | two | fresh
+  rcases h with one | two | three | fresh
   · exact .inl one
   · exact .inr (.inl two)
+  · exact .inr (.inr (.inl three))
   · rw [← value]
-    exact .inr (.inr (S.replay_exterior w i j ag seen fresh))
+    exact .inr (.inr (.inr (S.replay_exterior w i j ag seen fresh)))
 
 
 open _root_.Alias29.U2752.PacketClassifier (classify_merge classify_repeat)
@@ -138,33 +140,40 @@ theorem key_partition (ag : S.linkReplay w i j) (off : ¬ S.exteriorL w.val i j)
     · exact .inl same
     have r := S.seen_stage w i j ag h₁ e₁ (by rw [classify_merge]; trivial)
       (fun h => bad (.inl ⟨same,h⟩))
-    rcases r with a₁ | a₂ | read
+    rcases r with a₁ | a₂ | a₃ | read
     · exact .inl a₁
     · have h := congrArg classifyQuery a₂
       rw [classify_merge,(classify_repeat _).1] at h
+      contradiction
+    · have h := congrArg classifyQuery a₃
+      rw [classify_merge,(classify_repeat _).2] at h
       contradiction
     · exact .inr read
   · by_cases same : Pk.repeatQ 0 x = Pk.repeatQ 0 (S.paidAt w i j).keyA
     · exact .inl same
     have r := S.seen_stage w i j ag h₂ e₂ (by rw [(classify_repeat x).1]; trivial)
       (fun h => bad (.inr (.inl ⟨same,h⟩)))
-    rcases r with a₁ | rest
+    rcases r with a₁ | a₂ | a₃ | read
     · have h := congrArg classifyQuery a₁
       rw [(classify_repeat x).1,classify_merge] at h
       contradiction
-    · exact rest
+    · exact .inl a₂
+    · have h := congrArg classifyQuery a₃
+      rw [(classify_repeat x).1,(classify_repeat _).2] at h
+      contradiction
+    · exact .inr read
   · by_cases same : Pk.repeatQ 1 y = Pk.repeatQ 1 (S.paidAt w i j).keyB
     · exact .inl same
     have r := S.seen_stage w i j ag h₃ e₃ (by rw [(classify_repeat y).2]; trivial)
       (fun h => bad (.inr (.inr ⟨same,h⟩)))
-    rcases r with a₁ | a₂ | read
+    rcases r with a₁ | a₂ | rest
     · have h := congrArg classifyQuery a₁
       rw [(classify_repeat y).2,classify_merge] at h
       contradiction
     · have h := congrArg classifyQuery a₂
       rw [(classify_repeat y).2,(classify_repeat _).1] at h
       contradiction
-    · exact .inr read
+    · exact rest
 
 #print axioms key_partition
 #print axioms seen_in_domain
