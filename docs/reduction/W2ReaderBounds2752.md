@@ -213,6 +213,20 @@ locations. Quarter and middle use the packet shape from
 or an explicit charging rule at any overlapping branch, still
 have to be proved for the full schedule.
 
+For the six kinds used by the current classifier, the source
+provides a route to that exclusion. At one step all witnesses
+must use the same query, by equality of their `Run` states.
+`Physical.separate` excludes simultaneous quarter and middle
+decoding in the installed ordinary record. `ring_shape` and
+the upper shape exclude both deep and form queries. The
+installed upper low byte is zero or four, distinct from the
+ring and deep byte 231 and the padding byte 255. In the deep
+case a `Salt` or `Coef` form conflicts with byte 231. A
+`Bottom` form identifies row 45 and degree 35 by
+`Bottom.packet_indices_eq`, so `kind` is seed or out and
+`miss` cannot have returned a location. Thus the checks can
+be made before comparing any operand with its hidden value.
+
 The mark still uses the visible key
 `(tag, snapVisibleKey view)`. `Desk.bid` receives the stripped,
 decoded history and the query, so a target supplied separately
@@ -351,6 +365,21 @@ its own `back` and `readout` for the residual proofs. The
 link cover and the physical tag comparison concern the new
 gate on that population, since the tape policy can change
 the gate even when the placed columns agree.
+
+The winner route is also viable. W21's `seeded_winner_fields`
+at `5589af2de` preserves the seeded row observations in
+`winnerSpec (pinnedReads f)`. W22's
+`concreteDirectSpec_of_winner` at `d4156c32a` supplies issued
+evidence and rank evidence on that winner's own readout.
+With the chosen tape policy, `tapePolicyUpper` can supply the
+upper rows on the winner constructor. W23's later link modules
+separate the schedule, terminal target sets, and exception
+cover from the inverse-specific launch packaging. They can
+be specialized to the winner's physical suffix if the
+installed schedule and verifier records agree on that suffix.
+This route preserves the winner type used by W22's suffix
+adapter. It still needs the actual classifier fee and mark,
+the population transfer, and the installed link cover.
 
 ### What can be transported by a population mean
 
