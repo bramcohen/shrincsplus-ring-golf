@@ -12,8 +12,10 @@ theorem choose (s : MachineState) (op : CmpOp) (x y : E) (a b : Word) :
   split <;> simp
 
 def packed := eval% (Sign.code.foldr (fun x a => x.toNat + (a <<< 32)) 0)
+set_option maxRecDepth 20000 in
 theorem hotWords : Sign.image.code = unpack 32 3322 packed := by
-  exact congrArg (unpack 32 3322) (show Alias29.Streams.fields.getD 4 0 = packed from rfl)
+  have field : Alias29.Streams.fields.getD 4 0 = packed := rfl
+  simp only [Sign.image, Sign.code, field]
 
 #print axioms hotWords
 

@@ -95,7 +95,8 @@ def CODE_vf_root : Nat := eval% (slice packedVerify 1720 3)
 def CODE_vf_packed : Nat := eval% (slice packedVerify 1723 83)
 def CODE_vf_join : Nat := eval% (slice packedVerify 1806 37)
 theorem keygenCode : Keygen.image.code = unpack 32 1357 packedKeygen := by
-  exact congrArg (unpack 32 1357) (show Alias29.Streams.fields.getD 3 0 = packedKeygen from rfl)
+  have field : Alias29.Streams.fields.getD 3 0 = packedKeygen := rfl
+  simp only [Keygen.image, Keygen.code, field]
 theorem keygen_CODE_kg_start_at : CodeAt Keygen.image Keygen.PC_CODE_kg_start (unpack 32 34 CODE_kg_start) :=
   sectionAt Keygen.image Keygen.PC_CODE_kg_start packedKeygen 1357 0 34 CODE_kg_start
     keygenCode rfl (by decide) (by decide) (by decide +kernel)
@@ -189,8 +190,10 @@ theorem keygen_CODE_KG_dbl_at : CodeAt Keygen.image Keygen.PC_CODE_KG_dbl (unpac
 theorem keygen_CODE_kg_root_at : CodeAt Keygen.image Keygen.PC_CODE_kg_root (unpack 32 84 CODE_kg_root) :=
   sectionAt Keygen.image Keygen.PC_CODE_kg_root packedKeygen 1357 1273 84 CODE_kg_root
     keygenCode rfl (by decide) (by decide) (by decide +kernel)
+set_option maxRecDepth 20000 in
 theorem signCode : Sign.image.code = unpack 32 3322 packedSign := by
-  exact congrArg (unpack 32 3322) (show Alias29.Streams.fields.getD 4 0 = packedSign from rfl)
+  have field : Alias29.Streams.fields.getD 4 0 = packedSign := rfl
+  simp only [Sign.image, Sign.code, field]
 theorem sign_CODE_sg_start_at : CodeAt Sign.image Sign.PC_CODE_sg_start (unpack 32 284 CODE_sg_start) :=
   sectionAt Sign.image Sign.PC_CODE_sg_start packedSign 3322 0 284 CODE_sg_start
     signCode rfl (by decide) (by decide) (by decide +kernel)
@@ -366,7 +369,8 @@ theorem sign_CODE_SG_dbl_at : CodeAt Sign.image Sign.PC_CODE_SG_dbl (unpack 32 4
   sectionAt Sign.image Sign.PC_CODE_SG_dbl packedSign 3322 3279 43 CODE_SG_dbl
     signCode rfl (by decide) (by decide) (by decide +kernel)
 theorem verifyCode : Verify.image.code = unpack 32 1843 packedVerify := by
-  exact congrArg (unpack 32 1843) (show Alias29.Streams.fields.getD 5 0 = packedVerify from rfl)
+  have field : Alias29.Streams.fields.getD 5 0 = packedVerify := rfl
+  simp only [Verify.image, Verify.code, field]
 theorem verify_CODE_vf_start_at : CodeAt Verify.image Verify.PC_CODE_vf_start (unpack 32 100 CODE_vf_start) :=
   sectionAt Verify.image Verify.PC_CODE_vf_start packedVerify 1843 0 100 CODE_vf_start
     verifyCode rfl (by decide) (by decide) (by decide +kernel)
