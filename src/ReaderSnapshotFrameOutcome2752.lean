@@ -18,18 +18,20 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
-open Alias29.U2754.Images (request untouched)
+open Alias29.U2754.Images (Address request untouched install scatter select)
+open Alias29.U2752.PacketClassifier (classifyQuery classify_msg classify_chain)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (chainKind)
 open Uniform2752.Digest (pick)
 open Uniform2752.Reader.PlaceLayers (allSched total)
 open Uniform2752.Digest.Payment (held)
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reuse.Mask (layoutDeep)
 open Uniform2752.Reuse.Mask.LogRows
-  (clearAt mem_keep_decisions_iff ownerCarry scanInput tau)
+  (clearAt mem_keep_decisions_iff ownerCarry scanInput tau q_end stop)
 open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
   (decoded decoded_live_frames observedWords frameLive frameDecoder Payload rowDecisions
     carry_shift shift observedWords_splice rowDecisions_splice frameDecoder_splice frameWords)
-open Uniform2752.Reader.ConcreteKernel (msgCoordinates spliceMsg)
+open Uniform2752.Reader.ConcreteKernel (msgCoordinates spliceMsg cleanTab cleanTab_spliceMsg)
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
@@ -508,6 +510,76 @@ theorem placed_digest_live_frame_iff_capped_visit {coin : Draw} (u : Snapshot (d
     exact ⟨posteriorPlacedWins_mem_shiftedKeep a Q input u x owner menu p,
       fun kept => wins_iff_capped_visit.mpr (trace p hit kept)⟩
 
+private theorem classify_of_msgCoordinate {q : Query} (mem : q ∈ msgCoordinates) :
+    classifyQuery q = .framed := by
+  obtain ⟨⟨s,m⟩, _, rfl⟩ := Finset.mem_image.mp mem
+  exact classify_msg s m
+
+private theorem reference_eq_at_nonmessage_of_splice {D : Finset Query} {coin : Draw}
+    (u v : Snapshot D coin) (hb : Bank.book ⊆ D)
+    (words : ↥msgCoordinates → BitVec 256)
+    (raw : v.raw = u.raw) (ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words)
+    (q : Query) (offMsg : q ∉ msgCoordinates) :
+    v.reference hb q = u.reference hb q := by
+  rw [v.reference_eq_extend hb, u.reference_eq_extend hb, raw]
+  by_cases inside : q ∈ D
+  · by_cases coefficient : ∃ b, request (seed128 0) b = q
+    · obtain ⟨b,rfl⟩ := coefficient
+      simp only [extend, dif_pos inside]
+      change install (seed128 0) D (Snapshot.cover hb 0) u.raw v.posteriorOrdinary
+          (select (seed128 0) D (Snapshot.cover hb 0) b) =
+        install (seed128 0) D (Snapshot.cover hb 0) u.raw u.posteriorOrdinary
+          (select (seed128 0) D (Snapshot.cover hb 0) b)
+      exact (Uniform2754.Calls.Fair.fill_at _ _ _ b).trans
+        (Uniform2754.Calls.Fair.fill_at _ _ _ b).symm
+    · have off (b : Address) : request (seed128 0) b ≠ q := fun eq => coefficient ⟨b,eq⟩
+      simp only [extend, dif_pos inside, untouched _ _ _ _ _ _ off,
+        ordinary, spliceMsg, dif_neg offMsg]
+  · simp only [extend, dif_neg inside]
+
+theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
+    (u v : Snapshot (domain a Q) coin) (seed : SeedWords)
+    (words : ↥msgCoordinates → BitVec 256)
+    (raw : v.raw = u.raw) (ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words) :
+    TopReplay.normalized v.raw (v.reference (bank a Q)) =
+        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
+      TopReplay.normalized v.raw (v.placed (bank a Q)) =
+        TopReplay.normalized u.raw (u.placed (bank a Q)) := by
+  constructor
+  · rw [← v.clean_pair_reference (bank a Q), ← u.clean_pair_reference (bank a Q),
+      raw, ordinary, cleanTab_spliceMsg]
+  · have same (q : Query) (off : q ∉ msgCoordinates) :
+        v.reference (bank a Q) q = u.reference (bank a Q) q :=
+      reference_eq_at_nonmessage_of_splice u v (bank a Q) words raw ordinary q off
+    have tags : tau (bank a Q) 3 0 (shift a Q seed v.posteriorOrdinary) =
+        tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary) := by
+      rw [tau_shift_eq_reference a Q v seed 3 0 (by decide),
+        tau_shift_eq_reference a Q u seed 3 0 (by decide)]
+      funext i j
+      rw [same]
+      intro mem
+      have chain : chainKind (classifyQuery (q_end 3 0 i j)) := by
+        unfold q_end
+        rw [classify_chain _ (stop 3) 0 (by decide) (by decide)]
+        trivial
+      rw [classify_of_msgCoordinate mem] at chain
+      exact chain
+    rw [normalized_placed_eq_canonicalTagTopPair a Q v seed,
+      normalized_placed_eq_canonicalTagTopPair a Q u seed]
+    unfold canonicalTagTopPair
+    rw [tags]
+    let scan := Top.scanFull.run (scanInput (tau (bank a Q) 3 0
+      (shift a Q seed u.posteriorOrdinary)))
+    have agree (q : Query) (seen : q ∈ queryList (v.reference (bank a Q)) scan) :
+        v.reference (bank a Q) q = u.reference (bank a Q) q := by
+      apply same
+      intro mem
+      have tree := (TopReplay.treeList scan (v.reference (bank a Q))
+        (Top.scan_queries TopReplay.scanTags _) q seen).1
+      rw [classify_of_msgCoordinate mem] at tree
+      exact tree
+    rw [(Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan _ _ agree).2]
+
 theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -520,6 +592,10 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
       (sourceSaltAt (posteriorPlacedSourceWith a Q input u x owner menu) m i, m) ≠ k) :
     ∃ v : Snapshot (domain a Q) coin, v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
       frameLive a Q input v.posteriorOrdinary x.1 = true ∧
+      TopReplay.normalized v.raw (v.reference (bank a Q)) =
+        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
+      TopReplay.normalized v.raw (v.placed (bank a Q)) =
+        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
       (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
        r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
          frameDecoder a Q input v.raw v.posteriorOrdinary x.1
@@ -545,7 +621,8 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
     change pick (TopTokens.mark src.pair) (v.placed (bank a Q) (msg j.1 j.2)) ≠ some p
     rw [placed_frame_word a Q v j, frames j]
     simp [lookup, different, pick, invalid]
-  refine ⟨v, rfl, rfl, ?_, ?_⟩
+  have pairs := normalized_top_pairs_eq_of_message_splice a Q u v x.1 words rfl ordinary
+  refine ⟨v, rfl, rfl, ?_, pairs.1, pairs.2, ?_⟩
   · unfold frameLive at live ⊢
     rw [ordinary, rowDecisions_splice]
     exact live
@@ -622,6 +699,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms normalized_placed_eq_canonicalTagTopPair
 #print axioms placed_digest_live_frame_iff_at_pick
 #print axioms placed_digest_live_frame_iff_capped_visit
+#print axioms normalized_top_pairs_eq_of_message_splice
 #print axioms off_window_frame_mismatch
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
