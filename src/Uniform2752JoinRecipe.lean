@@ -30,16 +30,12 @@ def prep (seed : BitVec 128) (q : Hash) (p : Place) (l : Layer) : Tree.Prepare :
 def recipe (seed : BitVec 128) : Recipe :=
   fun q p _ l => (⟨Tip.JoinTip.layer l,treeWord p l⟩,prep seed q p l)
 
-theorem LeafLoaded.tree (out : LeafLoaded l q s u) : u.getMem 0xb2008 = s.getReg .x11 := by
-  obtain ⟨a,_,_,enter,_,_,built⟩ := out
-  exact (built.fixed 0xb2008 (by unfold LowerLeaf.All.Protected; decide)).trans enter.index
-
 theorem prep_eq (fn : LeafFunction seed q p l) : prep seed q p l = Classical.choose fn := by
   unfold prep
   rw [dif_pos fn]
 
 theorem recipe_inputs (fn : LeafFunction seed q p l) (entry : Seeded seed p l s)
-    (out : LeafLoaded l q s u) :
+    (out : Loaded l q s u) :
     LeafInputs l q u (recipe seed q p a l).1 (recipe seed q p a l).2 := by
   refine ⟨(out.tree).trans entry.tree,?_⟩
   change Triples l q u (prep seed q p l)
@@ -48,9 +44,9 @@ theorem recipe_inputs (fn : LeafFunction seed q p l) (entry : Seeded seed p l s)
 
 theorem leaves_recipe (fn : LeafFunction seed q p l) (entry : Seeded seed p l s) :
     Leaves q l s (fun v => LeafInputs l q v (recipe seed q p a l).1 (recipe seed q p a l).2)
-      (LowerLeaf.All.blocksJ l) := by
+      (LowerLeaf.All.blocks l) := by
   intro c enter
-  obtain ⟨v,k,run,price,ret,out⟩ := leafLoaded q l entry.stack c enter
+  obtain ⟨v,k,run,price,ret,out⟩ := leaves q l entry.stack c enter
   exact ⟨v,k,run,price,ret,recipe_inputs fn entry out⟩
 
 theorem _root_.Alias29.U2752.Signer.Scan.Attached.Route.Request.seeded (req : Request A old decoded p n b l s)
@@ -68,10 +64,9 @@ theorem clean_recipe_piece (req : Request A old decoded p n b l s)
     (flags : LeafFlags seed q p l)
     (clean : CleanHeap l q (recipe seed q p a l).1 (recipe seed q p a l).2) :
     PaidSign.Piece image q (fun t => Report A p l s t ∧ Preserved s t) s
-      (visitPrice (recipe seed) (LowerLeaf.All.blocksJ l) l q p a) :=
+      (visitPrice (recipe seed) (LowerLeaf.All.blocks l) l q p a) :=
   clean_visit_piece req ok covers tab (leaves_recipe (leafFunction det flags) (req.seeded key)) clean
 
-#print axioms LeafLoaded.tree
 #print axioms recipe_inputs
 #print axioms leaves_recipe
 #print axioms Route.Request.seeded

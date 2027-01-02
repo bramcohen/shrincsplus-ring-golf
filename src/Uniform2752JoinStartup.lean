@@ -27,7 +27,7 @@ theorem loaded_at_root (ready : LowerFrames.Ready l s t)
     (saved : AllSaved plan l q t T f)
     (left : plan.label 2 = LowerFrames.modulus l 1)
     (right : plan.label 3 = LowerFrames.modulus l 1) :
-    Loaded plan l q t T f [] := by
+    JoinLoaded plan l q t T f [] := by
   obtain ⟨data,st⟩ := JoinSweep.initial_root ready plan left right
   have count := LowerFrames.count_le l
   have len := LowerFrames.length_eq l

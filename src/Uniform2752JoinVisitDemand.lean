@@ -40,7 +40,7 @@ def WithinDemand (clean : CleanHeap l q T f) (p : Place) (j : Nat) (D : Nat → 
   ∀ v start, VisitInput p l v → LeafInputs l q v T f → LowerFrames.Ready l v start →
     ∀ t k, LastOffer l q T f clean.plan start t k p →
     ∀ plan s xs i r u x m, Meter l q T f clean.plan start plan s xs i →
-      Travel l q T f 1 plan r s u m → Loaded r l q u T f (xs ++ [x]) →
+      Travel l q T f 1 plan r s u m → JoinLoaded r l q u T f (xs ++ [x]) →
       u.pc = (parent l).base → Run q u t 1 → xs.length + 1 ≤ slots start →
       xs.length + 1 ≤ j ∧ work l u ≤ D (xs.length + 1)
 

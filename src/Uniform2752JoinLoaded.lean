@@ -24,7 +24,7 @@ set_option maxRecDepth 21000
 variable {s t u : MachineState} {l : Layer} {plan r : Plan} {out : List Pair}
   {q : Hash} {T : Tree} {f : Tree.Prepare} {n : Nat}
 
-structure Loaded (plan : Plan) (l : Layer) (q : Hash) (s : MachineState)
+structure JoinLoaded (plan : Plan) (l : Layer) (q : Hash) (s : MachineState)
     (T : Tree) (f : Tree.Prepare) (out : List Pair) : Prop where
   saved : AllSaved plan l q s T f
   cov : Covered s l
@@ -34,14 +34,14 @@ structure Loaded (plan : Plan) (l : Layer) (q : Hash) (s : MachineState)
   data : RootData plan l s
   prefixOk : Offers plan l s out
 
-theorem Loaded.preserve (z : Loaded plan l q s T f out) (run : Travel l q T f 1 plan r s t n) :
+theorem JoinLoaded.preserve (z : JoinLoaded plan l q s T f out) (run : Travel l q T f 1 plan r s t n) :
     Transfer s t ∧ t.getReg .x3 = 0xb2000 ∧ t.getMem 0xb2008 = t.getMem 0x2008 := by
   obtain ⟨tr,eq⟩ := Batch.retained_transfer run.run run.memory (run.regs _ (by decide))
   exact ⟨tr,(run.regs _ (by decide)).trans z.ctrl,eq.trans (z.pos.trans run.tree.symm)⟩
 
-theorem Loaded.retry (z : Loaded plan l q s T f out) (again : Again q l s t)
+theorem JoinLoaded.retry (z : JoinLoaded plan l q s T f out) (again : Again q l s t)
     (root : s.getReg .x4 = s.getReg .x6) :
-    Loaded plan l q t T f out ∧ AtSeek t l 1 := by
+    JoinLoaded plan l q t T f out ∧ AtSeek t l 1 := by
   obtain ⟨restore,pos⟩ := again.restored z.pos
   obtain ⟨mode,pc⟩ := again.lazy_regs z.mode root
   have hi : 1 < LowerFrames.count l := by cases l <;> decide
@@ -51,7 +51,7 @@ theorem Loaded.retry (z : Loaded plan l q s T f out) (again : Again q l s t)
   · exact (restore.frames _ (by decide) (by decide) (by constructor <;> decide)).trans z.data.kids
   · rw [Offers,step,cur];exact z.prefixOk
 
-#print axioms Loaded.preserve
-#print axioms Loaded.retry
+#print axioms JoinLoaded.preserve
+#print axioms JoinLoaded.retry
 end
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall

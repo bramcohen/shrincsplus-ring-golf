@@ -40,7 +40,7 @@ structure Handoff (l : Layer) (q : Hash) (T : Tree) (f : Tree.Prepare)
   price : n + JoinSweep.cost r.charge (LowerFrames.count l-2) + slots t =
     JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s
 
-theorem Loaded.until_counted (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem JoinLoaded.until_counted (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
     ∃ t n, Run q s t n ∧
       ((End p l s t ∧ n ≤ JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s) ∨
@@ -75,7 +75,7 @@ theorem Loaded.until_counted (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
       keep.trans back.frame,back.child.trans path.child,back.label.trans path.label,
       back.off,by omega,by omega⟩,fun _ => positive live⟩
 
-theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
+theorem JoinLoaded.until_full (z : JoinLoaded plan l q s T f out) (pc : AtSeek s l 1)
     (hl : T.layer = Tip.JoinTip.layer l) (env : Environment l s) (p : Place) :
     ∃ t n, Run q s t n ∧
       ((End p l s t ∧ n ≤ JoinSweep.cost plan.charge (LowerFrames.count l-2) + slots s) ∨
@@ -84,7 +84,7 @@ theorem Loaded.until_full (z : Loaded plan l q s T f out) (pc : AtSeek s l 1)
   · exact ⟨t,n,path,.inl done⟩
   · exact ⟨t,n,path,.inr ⟨a,back⟩⟩
 
-#print axioms Loaded.until_counted
-#print axioms Loaded.until_full
+#print axioms JoinLoaded.until_counted
+#print axioms JoinLoaded.until_full
 end
 end Alias29.U2752.Signer.Scan.Attached.Route.LowerCall
