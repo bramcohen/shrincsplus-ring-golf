@@ -65,28 +65,47 @@ def decode_b85(s: str) -> int:
 
 
 _PURE_NAT_DECL_RE = re.compile(
-    r'^(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:def|abbrev)\s+\S+\s*:\s*(?:(?:Nat|ℕ)\s*(?:→|->)\s*)*(?:List\s+)?(?:Nat|ℕ)\b'
+    r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable)\s+)*(?:def|abbrev)\s+\S+\s*:\s*'
+    r'(?:(?:Nat|ℕ)\s*(?:→|->)\s*)*(?:List\s+)?(?:Nat|ℕ)\s*(?::=|\||\bwhere\b|$)'
 )
-_UNSAFE_DEC_CTX_RE = re.compile(r'[ℚℝℤ]|\b(?:Rat|Real|Int|BitVec|Word|UInt8|UInt16|UInt32|UInt64|USize|ZMod|norm_num|linarith|nlinarith|omega|cast_ofNat)\b')
+_ANY_DECL_HDR_RE = re.compile(
+    r'^\s*(?:@\[[^\]]*\]\s*)*(?:(?:private|protected|noncomputable|unsafe|partial)\s+)*'
+    r'(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|example)\b'
+)
+_UNSAFE_DEC_CTX_RE = re.compile(
+    r'[ℚℝℤ]|\b(?:Rat|Real|Int|Int8|Int16|Int32|Int64|ISize|Float|Char|Subtype|Fin|BitVec|Word|UInt8|UInt16|UInt32|UInt64|USize|ZMod|norm_num|linarith|nlinarith|omega|cast_ofNat)\b'
+)
 
 
 def _in_pure_nat_decl(src: str, pos: int) -> bool:
-    """Return True iff pos lies inside a pure Nat-typed def/abbrev with no non-Nat/tactic tokens."""
-    # Find enclosing column-0 declaration start
-    idx = src.rfind('\n', 0, pos)
-    while idx >= 0:
-        nxt = idx + 1
-        if nxt < len(src) and not src[nxt].isspace():
-            line_end = src.find('\n', nxt)
-            line = src[nxt:] if line_end == -1 else src[nxt:line_end]
-            if _PURE_NAT_DECL_RE.match(line):
-                # Check declaration body up to next column-0 command doesn't contain unsafe tokens
-                chunk = src[nxt:min(len(src), pos + 200)]
-                return not _UNSAFE_DEC_CTX_RE.search(chunk)
-            if re.match(r'^(?:theorem|lemma|def|abbrev|structure|inductive|class|instance|example|private|protected)\b', line):
+    """Return True iff pos lies inside a pure Nat-typed def/abbrev (at any indentation,
+    including offset 0) whose full declaration body contains no non-Nat/tactic tokens."""
+    # Walk backward line by line from pos (including line starting at offset 0)
+    line_start = src.rfind('\n', 0, pos) + 1
+    while True:
+        line_end = src.find('\n', line_start)
+        line = src[line_start:] if line_end == -1 else src[line_start:line_end]
+        if _ANY_DECL_HDR_RE.match(line):
+            if not _PURE_NAT_DECL_RE.match(line):
                 return False
-        idx = src.rfind('\n', 0, idx)
-    return False
+            # Scan the full declaration body up to the next declaration header or `end `
+            scan_start = line_end + 1 if line_end != -1 else len(src)
+            body_end = len(src)
+            cur = scan_start
+            while cur < len(src):
+                nxt_nl = src.find('\n', cur)
+                cur_line = src[cur:] if nxt_nl == -1 else src[cur:nxt_nl]
+                if _ANY_DECL_HDR_RE.match(cur_line) or re.match(r'^\s*end(?:\s|$)', cur_line):
+                    body_end = cur
+                    break
+                if nxt_nl == -1:
+                    break
+                cur = nxt_nl + 1
+            chunk = src[line_start:body_end]
+            return not _UNSAFE_DEC_CTX_RE.search(chunk)
+        if line_start == 0:
+            return False
+        line_start = src.rfind('\n', 0, line_start - 1) + 1
 
 
 def _unsafe_numeral_pos(src: str, pos: int) -> bool:

@@ -880,9 +880,15 @@ def shake(
             if "(" not in ls and ")" not in ls:
                 toks = ls.split()
                 if toks and toks[0] == "open":
-                    kept_ns = [ns for ns in toks[1:] if not _is_dead_ns(ns, b.ns_prefix)]
+                    # A trailing "in" scopes the open to the next command (#689).
+                    # If every target dies, remove the whole prefix.
+                    local_open = toks[-1] == "in"
+                    targets = toks[1:-1] if local_open else toks[1:]
+                    kept_ns = [ns for ns in targets if not _is_dead_ns(ns, b.ns_prefix)]
                     if not kept_ns:
                         continue
+                    if local_open:
+                        kept_ns.append("in")
                     indent = raw_line[:len(raw_line) - len(raw_line.lstrip())]
                     lines_out.append(f"{indent}open {' '.join(kept_ns)}\n")
                     continue

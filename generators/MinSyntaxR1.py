@@ -16,6 +16,7 @@ from collections import Counter
 from pathlib import Path
 
 LEAN_KEYWORDS = frozenset({
+    'GL', 'bif', 'mut', 'to',  # Short parser tokens in the pinned environment (#689).
     'import', 'module', 'prelude', 'private', 'protected', 'noncomputable', 'unsafe',
     'partial', 'meta', 'mutual', 'end', 'section', 'namespace', 'open', 'export',
     'universe', 'universes', 'variable', 'variables', 'attribute', 'local', 'scoped',
@@ -441,9 +442,42 @@ NO_SPACE_BEFORE = frozenset({')', ']', '⟩', ',', ';'})
 NO_SPACE_AFTER = frozenset({'(', '[', '⟨', ','})
 SAFE_BINOP = frozenset({
     '=', '≠', '≤', '≥', '∧', '∨', '↔', '→', '↦', '=>', '∈', '⊆',
-    '+', '*', '<', '>', '/', '%', '×',
+    '+', '*', '<', '>', '/', '×',
     '&&', '||', '==', '++', '::', '<<<', '>>>', '&&&', '|||',
 })
+
+# Characters that, immediately following an operator token, extend it into a
+# longer Mathlib/Lean token (from #689 g6elm/pack-syntax).
+TOKEN_CONTINUATIONS = {
+    '≤': 'imsᵐᵥᶠ₀₁',
+    '=': 'ᵐᵥᶠₐₛ',
+    '→': '[gorᴬᴸᵃᵈᵐ₀₁ₐₑₒₗₘₙₚₛₜ𝒄',
+    '∧': 'ₑ',
+    '+': 'ᵥ',
+    '++': 'ₛ',
+    '⟨': '_',
+}
+TOKEN_SUFFIXES = {'Category*', 'Sort*', 'Type*', 'ℕ+', 'ℝ*'}
+
+
+def would_join_token(left: str, right: str, following: str = '') -> bool:
+    if not left or not right:
+        return False
+    if right[0] in TOKEN_CONTINUATIONS.get(left, ''):
+        return True
+    if left == '=' and right in ('o', 'O', 'Θ'):
+        return following == '['
+    if left == '→':
+        if right.startswith(('Co', 'CO', 'bᵢ', 'qᵢ')):
+            return True
+        if right in ('b', 'q'):
+            return following == 'ᵢ'
+        if right in ('L', 'SL') and following in ('⋆', 'ₚ'):
+            return True
+        return right in ('A', 'L', 'SL', 'SWOT', 'WOT') and following == '['
+    if left == '[' and right.startswith(('MOD', 'PMOD', 'SMOD', 'ZMOD')):
+        return True
+    return right in ('*', '+') and left + right in TOKEN_SUFFIXES
 
 
 def minify_source(
@@ -505,6 +539,10 @@ def minify_source(
                 if k == 'ws':
                     prev_k, prev_t = tight[-1] if tight else (None, '')
                     next_k, next_t = collapsed[idx + 1] if idx + 1 < len(collapsed) else (None, '')
+                    following = collapsed[idx + 2][1] if idx + 2 < len(collapsed) else ''
+                    if would_join_token(prev_t, next_t, following):
+                        tight.append((k, t))
+                        continue
                     if prev_k in ('ident', 'num') and next_k in ('ident', 'num'):
                         tight.append((k, t))
                         continue
@@ -522,10 +560,8 @@ def minify_source(
                     if next_k == 'op' and next_t in SAFE_BINOP and (prev_k in SAFE_BEFORE_ASSIGN or prev_t in SAFE_CLOSE or prev_t in UNICODE_ATOM):
                         continue
                     if prev_k == 'op' and prev_t in SAFE_BINOP and (next_k in SAFE_BEFORE_ASSIGN or next_t in SAFE_OPEN or next_t in UNICODE_ATOM):
-                        # Guard `/` before `-` (`/-` starts a block comment) and suffix `%` (e.g. `eval% foo`)
-                        if not (prev_t == '/' and next_t.startswith('-')) and not (
-                            prev_t == '%' and (idx < 2 or collapsed[idx - 2][0] != 'ws')
-                        ):
+                        # Guard `/` before `-` (`/-` starts a block comment)
+                        if not (prev_t == '/' and next_t.startswith('-')):
                             continue
                     # R1 v15/v16: drop space after `∀`, `∃`, single `|`, between `}` and `{`/`(`/etc., and `]` before `at`/`using`/`with`
                     if prev_k == 'op' and prev_t in ('∀', '∃') and (next_k in ('ident', 'qident') or next_t in ('(', '{', '[')):
@@ -563,7 +599,11 @@ def minify_source(
         if len(block) <= 1:
             for ind, txt in block:
                 out_lines.append(' ' * ind + txt)
-        elif has_bullet:
+        elif has_bullet or any(
+            '{' in txt and txt.count('{') > txt.count('}') and ':=' in txt
+            for _, txt in block
+        ):
+            # In tactic bullets or multiline records, preserve relative columns.
             min_nz = min((ind for ind, _ in block if ind > 0), default=0)
             shift = max(0, min_nz - 1)
             for ind, txt in block:
