@@ -150,6 +150,38 @@ theorem posteriorProductWt_nonneg (U : S → Bool)
   unfold posteriorProductWt
   exact mul_nonneg (by positivity) (posteriorOptionWt_nonneg _ _ _ _)
 
+/-- A positive live draw carries its observed word at the decoded frame coordinate. -/
+theorem posteriorProductWt_frame (U : S → Bool)
+    (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab)
+    (live : U x.1 = true) (pos : 0 < posteriorProductWt U dec words x) :
+    ∃ fib, x.2.2.2.2 = some fib ∧
+      ∀ l, fib (l, dec x.1 (words l)) = words l := by
+  cases kind : x.2.2.2.2 with
+  | none =>
+      have zero : posteriorProductWt U dec words x = 0 := by
+        simp [posteriorProductWt, posteriorOptionWt, live, kind]
+      rw [zero] at pos
+      exact (lt_irrefl _ pos).elim
+  | some fib =>
+      refine ⟨fib, by simp [kind], ?_⟩
+      intro l
+      by_contra mismatch
+      have factor :
+          posteriorFactor (dec x.1) words (l, dec x.1 (words l))
+            (fib (l, dec x.1 (words l))) = 0 := by
+        simp [posteriorFactor, mismatch]
+      have zeroProduct : posteriorWt (dec x.1) words fib = 0 := by
+        unfold posteriorWt
+        exact Finset.prod_eq_zero (Finset.mem_univ (l, dec x.1 (words l))) factor
+      have zero : posteriorProductWt U dec words x = 0 := by
+        simp [posteriorProductWt, posteriorOptionWt, live, kind, zeroProduct]
+      rw [zero] at pos
+      exact lt_irrefl _ pos
+
+#print axioms posteriorProductWt_frame
+
 variable [Nonempty S] [Nonempty A] [Nonempty K] [Nonempty X]
 
 theorem posteriorProductWt_seed_salt_mass (U : S → Bool)
