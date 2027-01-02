@@ -7,7 +7,8 @@ namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
 open ShrincsGolf Uniform2754.Compiler
 open _root_.Alias29.Contest (extend)
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
-open _root_.Alias29.U2754.Images (installationSeed request)
+open _root_.Alias29.U2754.Images (request)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (installationSeed)
 open _root_.Alias29.U2752.SignerLog.Scan.TargetStages.Isolated
   (focusedEntry focusedEntry_local focusedEntry_spec)
 open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (installedPinnedRoom)

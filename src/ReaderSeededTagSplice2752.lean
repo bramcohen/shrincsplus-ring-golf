@@ -6,7 +6,7 @@ namespace Uniform2752.Reader.ConcreteKernel
 open ShrincsGolf
 open _root_.Alias29.Contest (extend)
 open Short2755.Primary.RootGame.Alias29.External.Projection (msg)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (Tables)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (ringQuery ring_low DCell deepQuery deep_low cellVal)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter)
@@ -101,7 +101,7 @@ end Uniform2752.Reader.ConcreteKernel
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
 open ShrincsGolf
 open _root_.Alias29.U2752 (images2752)
-open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Loc)
 open Uniform2752.Reader.ConcreteKernel (cleanTab cleanTab_phiShift)
 open Uniform2752.Reader.QuarterShift (phiShift)
 open Physical (isQuarter)

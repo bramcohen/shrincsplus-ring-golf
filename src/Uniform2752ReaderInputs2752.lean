@@ -60,6 +60,7 @@ open _root_.Uniform2752.Reader.Prep (Draw Tags)
 open _root_.Uniform2752.Reuse.Mask
   (avgKeys nu productFail layoutDeep upperHiTop upperHiSuffix upperHiBranch UpperRow OwnerRow
    L2752 W2752)
+open Uniform2754.Compiler.Channel (states)
 open Uniform2754.Compiler.Tape.ReaderService (Desk Bid)
 open _root_.Uniform2752.Reuse.Mask.LogRows (Ut₀ Us₀ Ub₀ Uo₀)
 open _root_.Uniform2752.Reader.PaidCylinder
@@ -76,7 +77,7 @@ open Uniform2754.Menu.Transport.QueueSite (Coord)
 open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign
-   IGen ILaunch StepsOff HitDQ HitMid HitUp J states readerGamma readerGamma')
+   IGen ILaunch StepsOff HitDQ HitMid HitUp J readerGamma readerGamma')
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
   (Supplier)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow

@@ -39,13 +39,14 @@ open Channel Channel.Live
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures)
 open Short2755.Primary.RootGame.Alias29.External (Game config)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Starts DigTab opening frame)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (Suffix)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (ReaderLeaf Suffix)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
-  (ReaderLeaf row7FeeSet r6ActiveSet row7FeeSet_card_of_matched
+  (row7FeeSet r6ActiveSet row7FeeSet_card_of_matched
     row7FreeSet snapVisibleKey row7Mark_of_matched_ask)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Images (Bank request)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (installationSeed)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.SourceObservation (gridObs gridPrefix joinTape joinTape_tail)
 open ReaderService ReaderService.VisibleDesk

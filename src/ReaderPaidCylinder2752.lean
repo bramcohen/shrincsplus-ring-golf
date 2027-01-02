@@ -17,7 +17,8 @@ open Alias29.U2752 (legacy2752)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.Signer.Scan.Attached (Layer lower resultPC)
 open Alias29.U2752.Signer.Scan.Attached.Route (Picked row cursor depth)
-open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (parent parentDigit)
+open Alias29.U2752.Signer.Scan.Attached.Route.LowerCall (parent)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5 (parentDigit)
 open Alias29.U2752.SignerLog (image)
 open Alias29.U2752.SignerLog.Scan.TargetStages
   (stop successPC missPC readTarget rowIndex)

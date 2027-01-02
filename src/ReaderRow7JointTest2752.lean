@@ -17,7 +17,8 @@ open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
   (row7FeeSet rowFee_r6Row_le_card_floorQ)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
-open _root_.Alias29.U2754.Images (Bank request installationSeed)
+open _root_.Alias29.U2754.Images (Bank request)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling (installationSeed)
 open _root_.Uniform2752.Reader.Prep (Tags)
 open _root_.Uniform2752.Reader.SourceObservation (gridObs)
 open ReaderService ReaderService.VisibleDesk
