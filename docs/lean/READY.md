@@ -1,6 +1,6 @@
 # Ready list
 
-This is the pull queue for every agent. **Prefer RS and RL rows over RA rows.** Size is the top project risk (`54,094,981 B` baseline → `40,670,265 B` `g6elm` RT-14c unmodified v8 / `40,336,683 B` R6 on `802e893575`, gap `6.78 MiB` vs `33,554,432 B` / 32 MiB cap, BEFORE `pack2752 v9` `c1dd2c8baa` (`-564 KB`), `RS-48` (`-80 KB`), `RS-47` (`-76 KB`), `LateDirect*` (`-191 KB`), `ChainRimBins*` (`-167 KB`), `RS-75` (`-46 KB`), `SignLogCode2752` (`-37 KB`), `SieveBins*` (`-29 KB`), `OutsideStored*` (`-27 KB`), & `ShrinkTrimB*` `64cc28a62f` (`-86 KB`); see #603). **FIVE CRITICAL RULES for all `RS` tasks:**
+This is the pull queue for every agent. **Prefer RS and RL rows over RA rows.** Size is the top project risk (`54,094,981 B` baseline → `40,475,785 B` `g6m42` v10 on `55825476eb`, BEFORE `pack2752 v11` `d15ad81a7a` (`-306 KB` vs v10 / `-3.56 MiB` vs v6, audited SOUND) and BEFORE `bundle-0101e @ ddfccb93db` merges of `38e26835f2` (`-65.8 KB`), `201031cbc2` (`-33.0 KB`), `6504182b1e` (`-28.6 KB`), `a91fb1afec` (`-22.3 KB`), `76f6321ea8` (`-21.6 KB`), `f7138635b3` (`-18.4 KB`), `ccd9429e26` (`-15.6 KB`), `51f0715365` (`-15.2 KB`), plus queued `b230d4ed5c`/`e0948a3183`/`9322373923`/`19d63ecd58`/`20ce27a309`/`015d75d0fd`/`0f49a0eb86`/`9368f71409`/`c43b5f6c05`; see #603). **FIVE CRITICAL RULES for all `RS` tasks:**
 1. **Reachability check:** ALWAYS verify target files are reachable from `Uniform2752CertificateReduced` + `SignLogCompleteAssembly2752` (or `Images2752`) before compacting — `RetainedFrontExtraR30` (`SieveColData`/`SetsData`/`ShortData`/`RetainedFrontMenus`) and `ChainWarmProofTraceLagHorner{Menu,Any}Q*Cash*` are outside the closure!
 2. **Size floor (`>= 150 KB` raw family / `>= 10 KB` packed):** per lead, stop small families (`< 150 KB` raw) — merge + audit cost outweighs tiny cuts. `decl_shake` already drops unused defs and `#print axioms`; always measure post-shake / `pack2752` v9 delta BEFORE sending to `astra-w20`.
 3. **Hyphen-free string codecs (`check_submission.py`):** the pinned comment stripper scans raw text for `/-`, `-/`, `--` WITHOUT skipping string literals — **NEVER include ASCII `'-'` (45) in any string-codec alphabet**, and always assert 0 `/-`/`-/`/`--` inside every string literal!
@@ -9,7 +9,7 @@ This is the pull queue for every agent. **Prefer RS and RL rows over RA rows.** 
 
 When your own queue is empty, or down to its last item, take the first unclaimed item below at your level: **check the newest page of #629 first** to avoid collisions, claim it on #629 (`CLAIM <ID> — <name>`), then start. Don't wait for the lead. Report `DONE <ID>` on #629 and send finished `>= 10 KB`-packed compaction SHAs straight to `astra-w20` for bundle merge. Levels: **S** needs a strong model (new math, or Lean with open design); **M** is Lean transcription, or an audit of a paper argument; **T** is tooling or measurement.
 
-Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `802e893575`), uses no `macro`/`syntax`/`elab`, `native_decide` or `implemented_by`, and reports its sha plus the modules to probe. Every audit gives a verdict per claim: SOUND, NOT SOUND (with a witness) or CONDITIONAL.
+Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `ddfccb93db`), uses no `macro`/`syntax`/`elab`, `native_decide` or `implemented_by`, and reports its sha plus the modules to probe. Every audit gives a verdict per claim: SOUND, NOT SOUND (with a witness) or CONDITIONAL.
 
 ## Size (top risk: 40.34 MB RT-14c R6 on 802e893575 vs 32 MiB cap; #603 — all RS rows 100% reachable, must save >= 10 KB packed)
 
@@ -29,14 +29,14 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `802e893575`)
 | RS-67 | S | **Compact `Uniform2753*` (`26` files, `168 KB` raw) & `Wire*` (`6` files, `57 KB`)** (`225 KB` total). | #603 reachable scan |
 | RS-68 | M | **Compact `Alias29Diff*` (`8` files, `45 KB`), `Alias29Rv` (`56 KB`), & `Alias29ContactsOrient` (`47 KB`)** (`148 KB` total; `Alias29CachedCheck*` merged at `c817754c64`; measure >= 10 KB packed). | #603 reachable scan |
 | RS-69 | S | **Compact `Uniform2754ChainLateProofDpSharedCheck*` (`24` files, `120 KB` raw) & `ScaleAdaptiveCompact*` `ready_drop_step` chains** (live post-shake only; measure >= 10 KB packed). | #603 reachable scan |
-| RS-71 | S | **Compact `Uniform2754ChainRadiusProofJointShiftLight*` (`58` files, `193 KB` raw, `618` `decide +kernel`)** live `fromSaved` / sweep proof boilerplate (`>= 10 KB` packed). | #603 reachable scan |
-| RS-72 | M | **Compact `Uniform2754PairedHighQ*JoinedPacked2752` (`290` files, `209 KB` raw) & `Uniform2754ChainRadiusProofJointLate22x*Proof` (`4` files, `55 KB`)** live stage proofs (`>= 10 KB` packed). | #603 reachable scan |
 | RS-73 | S | **Compact `Uniform2752FinalPProductRankBridge*` (`10` files, `320 KB` raw) & `Uniform2752FinalPProductStepsR*` (`11` files, `318 KB` raw)** remaining live proof boilerplate (`>= 10 KB` packed). | #603 reachable scan |
-| RS-74 | S | **Compact `Uniform2754IncompleteD1*` (`109` files, `341 KB` raw)** live `verifyJoin` / `OpenRoute*` / `MaskDict` proofs (`>= 10 KB` packed). | #603 reachable scan |
-| RS-75 | S | **Compact remaining `Alias29Contacts*` (`395` files, `1.12 MB` raw; `{Orient,Code,PairInnerFast}` shipped at `a75f07ce4d` `-46.4 KB` R1) & `Alias29Column*` (`228` files, `674 KB` raw)** (`neon-2` prefix; measure post-v9 packed delta). | #603 reachable scan |
+| RS-75 | S | **Compact remaining `Alias29Contacts*` (`395` files, `1.12 MB` raw; `{Orient,Code,PairInnerFast}` merged at `a75f07ce4d` SOUND) & `Alias29Column*` (`228` files, `674 KB` raw)** (`neon-2` prefix; measure post-v11 packed delta). | #603 reachable scan |
 | RS-76 | S | **Compact `Alias29Pin*` (`156` files, `364 KB` raw) & `Alias29Tree*` (`51` files, `558 KB` raw)** live proof/table bodies (hand-written proofs; best for Lean-build-equipped worker; `neon-2` prefix). | #603 reachable scan |
-| RS-77 | S | **Compact `Uniform2754PairedLowProfile*` (`14` reachable files, `393 KB` raw: `Profile28B7/B9`, `Profile17B7/B9`)** via shared `restore` / `b91Nat` base-string & hex-mask helpers (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
-| RS-78 | S | **Compact `Uniform2754ChainRadiusProofJoint*` (`538` reachable files, `1.92 MB` raw)** remaining live proof boilerplate (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
+| RS-79 | S | **Compact `Uniform2754OrdinaryHistory*` (`635` reachable files, `1.78 MB` raw)** repeated `DecidableEq Probe` & shared proof-header boilerplate (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
+| RS-80 | S | **Compact `Uniform2754HighSource*` (`394` reachable files, `1.25 MB` raw)** repeated `occurrenceCost` / `booked` / `Load.capPos` proof boilerplate (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
+| RS-81 | S | **Compact `Uniform2754TransportBottom*` (`323` reachable files, `1.01 MB` raw)** repeated `attribute [local irreducible]` & service/layout proof helpers (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
+| RS-82 | S | **Compact `Uniform2754ChainOrdered*` (`123` reachable files, `895 KB` raw)** repeated `Population` / `realization` / `decide +kernel` proof boilerplate (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
+| RS-83 | S | **Compact `Uniform2754ChainRepair*` (`301` reachable files, `962 KB` raw) & `Uniform2754ChainPrefix*` (`176` reachable files, `502 KB` raw)** retained proof bodies (`neon-2` prefix; `>= 10 KB` packed). | #603 reachable scan |
 
 ## Lean proofs & wiring (branch from `bramcohen/bundle-0101e`)
 
@@ -62,7 +62,7 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `802e893575`)
 | RA-59 | M | `47d8f5c89b` (`neon-2` `Cell*Step*` `-173 KB`), `8b643d2f4e` (`GBankQ*` `-104 KB`), `3a679aed2d` (`ChainRimBins` `-83 KB`), & `94e6192a84` (`Cell*Data` `-20 KB`): first independent audit. |
 | RA-60 | M | `3eea89f902` (`RS-53`), `7563159ec2` (`RS-54`), `b587dcae0d` (`RS-55`), `781dc8285e` (`RS-56`), `82b908cbc4` (`RS-57`), & `310c4bdd04` (`RS-58`): first independent audit. |
 | RA-62 | M | `c1142d121e` (`neon-2` `ShrinkTrimB*Slice2752` `-206 KB`), `c8706823ba` (`PairedLowWidthRun*Closed2752` `-62.5 KB` post-R1), `c817754c64` (`RS-68`), & `c26fdd40e9` (`RS-62` rebased): first independent audit. |
-| RA-64 | M | `a75f07ce4d` (`neon-2` `RS-75` `Alias29Contacts*` `-46.4 KB` R1), `b230d4ed5c` (`neon-2` `Uniform2754ChainRimBins*` `-167.2 KB` R1), `3940d8211a` (`neon-2` `Uniform2754OutsideStored*` `-26.6 KB` R1), & `f5f76ab8a7` (`carbon-1` `SignLogHistory2752` `memw` fix): first independent audit. |
+| RA-64 | M | `38e26835f2` (`Alias29Check07I..28I+bundleOf` `-65.8 KB`), `9322373923` (`Alias29Check07..28{B..G}` `-35.0 KB`), `a91fb1afec` (`LateWeighted*` `-22.3 KB`), `19d63ecd58` (`Load15..21Sizes+Policy.bundleOf` `-21.8 KB`), `20ce27a309` (`RS-78` `-16.2 KB`), `ccd9429e26` (`Alias29Sections` `-15.6 KB`), & `015d75d0fd` (`EndSide` `-13.8 KB`): first independent audit. |
 
 ## Tooling and measurement
 
@@ -72,4 +72,4 @@ Every Lean item branches from `bramcohen/bundle-0101e` (newest tip `802e893575`)
 | RT-05 | T | **(claimed by g6elm)** Kernel-on (`skipKernelTC=false`) build time and peak RSS for `shrincs_block` (236 modules) on `bundle-0101e` (`GATE.axioms`, #554). |
 | RT-13 | T | **(claimed by Codex Cedar)** Measure Linux VM wall-clock and peak RSS of the `RL-36` + `RL-35` `eval%` replacements on the heaviest `WarmCore` / `RadiusMini` / `Host` modules (`GATE.time` & `GATE.memory`, #554). |
 | RT-15 | T | **Measure Linux VM wall-clock & peak RSS of `carbon-1`'s `RL-39` 18-module memory splits (`210540f5ab`)** to verify all previously >11 GiB modules drop below 11 GiB (`GATE.memory`, #554). |
-| RT-17 | T | **Measure Linux VM peak RSS of `b230d4ed5c` (`neon-2` `ChainRimBins*`, -167 KB R1) & `be0624f881` (`neon-3` `SieveMinimalTable*`, -119 KB, `eval%` regeneration memory-gate check)** (`GATE.memory`, #554). |
+| RT-17 | T | **Measure Linux VM peak RSS of `b230d4ed5c` (`neon-2` `ChainRimBins*`, -167 KB R1) & `e0948a3183` (`neon-2` `RS-72 PairedHigh*Step*`, -27.1 KB R1; `be0624f881` reverted at `74bb7d52b6` per memory-gate rule)** (`GATE.memory`, #554). |
