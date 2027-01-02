@@ -311,3 +311,35 @@ uniform function space by the resulting equivalence
 project's `ex_equiv` and `ex_fst` lemmas. No independence assertion
 about the physical query addresses is used in this finite-product
 calculation; that assertion belongs in the ordinal coupling.
+
+## Preserve model outputs through catalogue stitching
+
+`SignLogUpperBandMixed2752.model_lists` currently returns a `Catalog`
+and the root order prefix, but its conclusion does not name each
+installed model subtree's output list at frame `j`. The proof path
+already constructs those lists. In `SignLogUpperNodes2752`, a
+`Part l I h j ys` contains a table with `M j = ys`.
+`Part.tip` sets this equality directly. `Part.join` builds
+`stitch j ys L R`: its value at `j` is `ys`, while
+`stitch_left` and `stitch_right` preserve every descendant value
+from the corresponding child tables. Finally `parts_root` stitches
+the two root-child parts, preserving frame `2` and frame `3` and
+every descendant value. Therefore a structural induction alongside
+`Models` can return one `M` and, for every installed frame, the
+equation `M j = ys_j`, where `ys_j` is that frame model's successful
+`evalPhys` list. The current existential `model_lists` statement
+forgets these equations, but its construction does not obstruct
+them.
+
+For the completed hash, `RootModel.rawPhys_packet_complete` gives
+the root-child `evalSlot` lists as physical lists. A descendant
+version must restrict the root's fresh schedule to that subtree's
+slot embedding and use its `TreeModel.coupled_eq`, as in the proof of
+`TreeModel.evalPhys_complete`. It is not enough to apply
+`evalPhys_complete` directly, since the global completed hash is
+defined from the root schedule rather than from a separately
+completed subtree schedule. Combining the descendant equations with
+the strengthened catalogue stitching gives the output-list identity
+for the rank-to-residue bridge. It still requires successful
+evaluation at each subtree and the explicit `TreeSite` slot map
+above.
