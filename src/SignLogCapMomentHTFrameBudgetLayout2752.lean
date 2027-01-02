@@ -103,6 +103,159 @@ theorem ht_frame_budget_bill (l : Layer) (B : ℕ → ℕ) (rho : ResTree (ht (l
   rw [head,root,countSum] at whole
   exact Nat.add_left_cancel whole
 
+
+/-- Each join has enough catalogue discoveries at the ideal cutoff for its
+recursively assigned demand. -/
+def FrameCutoffSupply (l : Layer) (M : ℕ → List Label) :
+    (sh : Shape) → ResTree sh → ℕ → ℕ → Prop
+  | .leaf _, _, _, _ => True
+  | .join _ _ _ a b, (rho,L,R), j, T =>
+    T ≤ ((line l M j).past (reach rho T)).length ∧
+      FrameCutoffSupply l M a L (2*j) ((reach rho T+1)/2) ∧
+      FrameCutoffSupply l M b R (2*j+1) (reach rho T/2)
+
+private structure DemandRow where
+  frame : ℕ
+  demand : ℕ
+  cut : Option ℕ
+
+private def demandRows : (sh : Shape) → ResTree sh → ℕ → ℕ → List DemandRow
+  | .leaf _, _, j, T => [⟨j,T,none⟩]
+  | .join _ _ _ a b, (rho,L,R), j, T =>
+    let s := reach rho T
+    ⟨j,T,some s⟩ :: (demandRows a L (2*j) ((s+1)/2) ++ demandRows b R (2*j+1) (s/2))
+
+private theorem demand_row_frames :
+    ∀ (sh : Shape) (rho : ResTree sh) (j T : ℕ),
+      (demandRows sh rho j T).map (fun r => (r.frame,r.cut.isSome)) =
+        (frameDescriptors j sh).map (fun r => (r.1,r.2.isSome))
+  | .leaf _, _, _, _ => rfl
+  | .join _ _ _ a b, (rho,L,R), j, T => by
+    simp only [demandRows,frameDescriptors,List.map_cons,List.map_append,Option.isSome_some,
+      demand_row_frames a L,demand_row_frames b R]
+
+private theorem installed_demand_row_frames (l : Layer) (rho : ResTree (ht (layerNumber l))) (T : ℕ) :
+    ((demandRows (ht (layerNumber l)) rho 1 T).map (fun r => (r.frame,r.cut.isSome))).Perm
+      ((List.range' 1 (count l-1)).map (fun j => (j,decide (j < count l/2)))) := by
+  rw [demand_row_frames]
+  let xs := frameDescriptors 1 (ht (layerNumber l))
+  have tail : (xs.drop 1).Perm ((List.range' 2 (count l-2)).map (installedDescriptor l)) := by
+    rw [← ht_layout_sort]
+    exact (List.mergeSort_perm _ _).symm
+  have full : xs.Perm
+      ((List.range' 1 (count l-1)).map (installedDescriptor l)) := by
+    have lhs : xs = installedDescriptor l 1 :: xs.drop 1 := by cases l <;> rfl
+    have rhs : (List.range' 1 (count l-1)).map (installedDescriptor l) =
+        installedDescriptor l 1 :: (List.range' 2 (count l-2)).map (installedDescriptor l) := by
+      cases l <;> rfl
+    rw [lhs,rhs]
+    exact tail.cons _
+  have out := full.map (fun r => (r.1,r.2.isSome))
+  rw [List.map_map] at out
+  have project : (fun r : ℕ × Option ℕ => (r.1,r.2.isSome)) ∘ installedDescriptor l =
+      fun j => (j,decide (j < count l/2)) := by
+    funext j
+    by_cases h : j < count l/2
+    · simp [installedDescriptor,h,not_le.mpr h]
+    · simp [installedDescriptor,h,le_of_not_gt h]
+  rwa [project] at out
+
+private def findDemandRow (rows : List DemandRow) (j : ℕ) : Option DemandRow :=
+  rows.find? (fun r => decide (r.frame = j))
+
+private theorem findDemandRow_eq {rows : List DemandRow} (unique : (rows.map DemandRow.frame).Nodup)
+    {r : DemandRow} (member : r ∈ rows) : findDemandRow rows r.frame = some r := by
+  induction rows with
+  | nil => cases member
+  | cons head tail ih =>
+    obtain ⟨fresh,distinct⟩ := List.nodup_cons.mp unique
+    rcases List.mem_cons.mp member with h | rest
+    · subst r
+      simp [findDemandRow]
+    · have different : head.frame ≠ r.frame := by
+        intro h
+        exact fresh (List.mem_map.mpr ⟨r,rest,h.symm⟩)
+      simpa [findDemandRow,different] using ih distinct rest
+
+private theorem follows_root_demand (B : ℕ → ℕ) (sh : Shape) (rho : ResTree sh)
+    (j T : ℕ) (h : FrameBudgetFollows B sh rho j T) : B j = T := by
+  cases sh with
+  | leaf => exact h
+  | join =>
+    obtain ⟨t,L,R⟩ := rho
+    exact h.1
+
+private theorem demand_rows_sound (l : Layer) (M : ℕ → List Label) (B cut : ℕ → ℕ) :
+    ∀ (sh : Shape) (rho : ResTree sh) (j T : ℕ),
+      FrameCutoffSupply l M sh rho j T →
+      (∀ r ∈ demandRows sh rho j T, B r.frame = r.demand ∧ cut r.frame = r.cut.getD 0) →
+      FrameBudgetFollows B sh rho j T ∧
+        ∀ r ∈ demandRows sh rho j T, r.cut.isSome = true →
+          B r.frame ≤ ((line l M r.frame).past (cut r.frame)).length ∧
+          (cut r.frame+1)/2 ≤ B (2*r.frame) ∧ cut r.frame/2 ≤ B (2*r.frame+1)
+  | .leaf _, _, j, T, _, lookup => by
+    refine ⟨(lookup ⟨j,T,none⟩ (by simp [demandRows])).1,?_⟩
+    intro r member internal
+    simp only [demandRows,List.mem_singleton] at member
+    subst r
+    cases internal
+  | .join _ _ _ a b, (rho,L,R), j, T, supplied, lookup => by
+    let s := reach rho T
+    obtain ⟨here,left,right⟩ := supplied
+    have current : B j = T ∧ cut j = s :=
+      lookup ⟨j,T,some s⟩ (by simp [demandRows,s])
+    have la := demand_rows_sound l M B cut a L (2*j) ((s+1)/2) left
+      (fun r hr => lookup r (List.mem_cons_of_mem _ (List.mem_append_left _ hr)))
+    have rb := demand_rows_sound l M B cut b R (2*j+1) (s/2) right
+      (fun r hr => lookup r (List.mem_cons_of_mem _ (List.mem_append_right _ hr)))
+    refine ⟨⟨current.1,la.1,rb.1⟩,?_⟩
+    intro r member internal
+    simp only [demandRows,List.mem_cons,List.mem_append] at member
+    rcases member with h | h | h
+    · subst r
+      have leftDemand := follows_root_demand B a L (2*j) ((s+1)/2) la.1
+      have rightDemand := follows_root_demand B b R (2*j+1) (s/2) rb.1
+      change B j ≤ ((line l M j).past (cut j)).length ∧
+        (cut j+1)/2 ≤ B (2*j) ∧ cut j/2 ≤ B (2*j+1)
+      rw [current.1,current.2,leftDemand,rightDemand]
+      exact ⟨here,le_rfl,le_rfl⟩
+    · exact la.2 r h internal
+    · exact rb.2 r h internal
+
+/-- Assemble one table of frame demands and cutoffs for the record bill. -/
+theorem ht_clock_of_supplied_joins (l : Layer) (M : ℕ → List Label)
+    (rho : ResTree (ht (layerNumber l))) (T : ℕ)
+    (supplied : FrameCutoffSupply l M (ht (layerNumber l)) rho 1 T) :
+    ∃ B cut, B 1 = T ∧ FrameBudgetFollows B (ht (layerNumber l)) rho 1 T ∧
+      CatalogueClock l M B cut := by
+  let rows := demandRows (ht (layerNumber l)) rho 1 T
+  have perm := installed_demand_row_frames l rho T
+  have keyPerm := perm.map Prod.fst
+  simp only [List.map_map,Function.comp_def] at keyPerm
+  have keys : (rows.map DemandRow.frame).Perm (List.range' 1 (count l-1)) := by
+    simpa only [rows,List.map_id_fun',id_eq] using keyPerm
+  have unique : (rows.map DemandRow.frame).Nodup := keys.nodup_iff.mpr (List.nodup_range')
+  let B := fun j => ((findDemandRow rows j).map DemandRow.demand).getD 0
+  let cut := fun j => ((findDemandRow rows j).bind DemandRow.cut).getD 0
+  have lookup (r : DemandRow) (member : r ∈ rows) : B r.frame = r.demand ∧ cut r.frame = r.cut.getD 0 := by
+    simp [B,cut,findDemandRow_eq unique member]
+  obtain ⟨follows,good⟩ := demand_rows_sound l M B cut _ rho 1 T supplied lookup
+  have root := follows_root_demand B _ rho 1 T follows
+  have atJoin (j : ℕ) (lo : 1 ≤ j) (hi : j < count l/2) :
+      B j ≤ ((line l M j).past (cut j)).length ∧
+      (cut j+1)/2 ≤ B (2*j) ∧ cut j/2 ≤ B (2*j+1) := by
+    have member : (j,true) ∈ (List.range' 1 (count l-1)).map
+        (fun k => (k,decide (k < count l/2))) := by
+      refine List.mem_map.mpr ⟨j,List.mem_range'_1.mpr ⟨lo,?_⟩,by simp [hi]⟩
+      omega
+    obtain ⟨r,hr,eq⟩ := List.mem_map.mp (perm.mem_iff.mpr member)
+    have supplies := good r hr (congrArg Prod.snd eq)
+    have frame : r.frame = j := congrArg Prod.fst eq
+    rw [frame] at supplies
+    exact supplies
+  exact ⟨B,cut,root,follows,⟨fun j lo hi => (atJoin j lo hi).1,
+    fun j lo hi => (atJoin j lo hi).2.1,fun j lo hi => (atJoin j lo hi).2.2⟩⟩
+
 /-- The physical lower search fits the priced HT shape bill once the cutoffs are supplied. -/
 theorem ht_catalogue_search_bill {l : Layer} {I : Inputs} {h : Hash}
     {B cut : ℕ → ℕ} {M : ℕ → List Label} {qs : List Query} {offers : List (NativeOffer l I)}
@@ -120,6 +273,7 @@ theorem ht_catalogue_search_bill {l : Layer} {I : Inputs} {h : Hash}
   exact bill
 
 #print axioms ht_frame_budget_bill
+#print axioms ht_clock_of_supplied_joins
 #print axioms ht_catalogue_search_bill
 
 end

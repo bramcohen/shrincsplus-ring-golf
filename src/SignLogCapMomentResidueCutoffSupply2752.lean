@@ -60,6 +60,22 @@ theorem tipDec_shadeFin (l : Layer) (j : ℕ) (lo : count l / 2 ≤ j) (hi : j <
     a.toNat % 2^120 % modulus l (j/2)
   simp [shade,tip_modulus l j lo hi]
 
+/-- Pointwise final answers identify the projected old catalogue list.
+The same statement applies to either side of the tape. -/
+theorem catalogue_side_projection {C m : ℕ} (hm : 0 < m) [Nonempty (Fin m)]
+    (xs : List Label) (room : C ≤ xs.length) (rho : Tape C (Fin m))
+    (side : Fin C → Fin C ⊕ Fin C) (answers : Fin C → BitVec 256)
+    (stored : ∀ (k : Fin C),
+      shadeFin m hm (xs[k.val]'(k.isLt.trans_le room)) = resMod m hm (answers k))
+    (tape : ∀ k, rho (side k) = resMod m hm (answers k)) :
+    ((xs.take C).map (shadeFin m hm)) = (List.range C).map (Uniform2752.Salt.row rho side) := by
+  apply List.ext_getElem (by simp [Nat.min_eq_left room])
+  intro k hx _
+  have hk : k < C := by simpa [Nat.min_eq_left room] using hx
+  rw [List.getElem_map,List.getElem_take,List.getElem_map,List.getElem_range]
+  rw [stored ⟨k,hk⟩]
+  simp [Uniform2752.Salt.row,hk,tape]
+
 /-- Every cutoff inside the priced square sees the same number of discoveries
 as the corresponding residue tape. -/
 theorem catalogue_disc_length (l : Layer) (M : ℕ → List Label) (j C : ℕ)
