@@ -269,3 +269,29 @@ it must not be assigned a child-model slot. This matches
 `installedModelWordBlocks`, which contains the two model subtrees but
 omits root offers. The root `Good` argument above uses these offer
 answers only after the model has formed its root order.
+
+## Projection for the HT coupling
+
+The site injection also gives a fixed uniform projection for the
+generic `ht_cylinder_couple_projected_le` interface. Let `M` be the
+installed root model, let `O` be its offer count, and take the full
+ordinal answer index type to include `Fin M.T ⊕ Fin O`. Given the root
+site injection `e : TreeSite sh ↪ Fin M.T`, define
+
+```text
+project(ω)(inl site) = ω(inl (e site)),
+project(ω)(inr offer) = ω(inr offer).
+```
+
+The induced index map from `TreeSite sh ⊕ Fin O` into
+`Fin M.T ⊕ Fin O` is injective. A uniform function on the larger
+finite index type therefore restricts to a uniform function on the
+smaller one: each projected assignment has exactly
+`|Ans|^(|I|-|TreeSite sh ⊕ Fin O|)` preimages. This proves the
+`uniform` hypothesis of the projected coupling theorem without
+asserting that the two index types have the same cardinality. The
+unused coordinates include enlarged output slots and HT1 tip
+scratch. The physical `stepReq` still must issue the installed
+model's causal queries in their actual order and connect those
+ordinal answers to the completed hash. The projection formula alone
+does not prove that dynamic coupling.
