@@ -1,4 +1,6 @@
-import SignLogCompleteAssembly2752
+import SignLogOwnerComplete2752
+import VerifierLimits2752
+import Uniform2752FinalAssembly2752
 import SignAdaptiveMoment2752
 import SignLogCapTotalTermination2752
 import Uniform2752LatePort
@@ -40,9 +42,9 @@ theorem images2752_certificate
   admission := images2752_admission
   completeness := images2752_complete_capped
   compressionBudgets := images2752_compressionBudgets price
-  verificationCycles := images2752_verification_cycles
-  verificationCycleLimit := images2752_verification_cycle_limit
-  verificationCompressionLimit := images2752_verification_compression_limit
+  verificationCycles := (Verifier.LayerBudget.limits_proved Keygen.Image2752.image SignerLog.image).1
+  verificationCycleLimit := (Verifier.LayerBudget.limits_proved Keygen.Image2752.image SignerLog.image).2.1
+  verificationCompressionLimit := (Verifier.LayerBudget.limits_proved Keygen.Image2752.image SignerLog.image).2.2.1
   security := images2752_security_of_inputs reader
     ⟨common, terminal, joint, lateSum2752⟩ LargePort.heavyInputs_closed
   termination := LogCap.Reserve.termination_of_walk KeygenTie.keyEvidence walk

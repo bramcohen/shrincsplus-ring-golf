@@ -1,6 +1,6 @@
 import SignLogCapMomentSetup2752
 import SignLogCapMomentLift2752
-import SignAdaptiveMoment2752
+import Top2752KeygenTieFull
 
 /-! Per-key inputs of the price premise of Uniform2752Certificate2752. -/
 namespace Alias29.U2752.LogCap.Price

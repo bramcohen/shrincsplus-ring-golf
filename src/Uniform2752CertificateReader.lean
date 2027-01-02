@@ -1,6 +1,6 @@
 import ReaderPosteriorCount2752
-import Uniform2752NoncePinnedPoint
-import Uniform2752NonceWinnerConcrete
+import Uniform2752NoncePinnedReads
+import Uniform2752NonceWinnerSpec
 import Uniform2752NonceSixBill
 import ReaderInstalledSuffixBill2752
 
