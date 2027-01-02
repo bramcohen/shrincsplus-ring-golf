@@ -11,8 +11,8 @@ Progress is counted **only over leaves** (units of work, ≤ ~1 worker-day each)
 | :--- | ---: | :--- |
 | **Checked** | **0** | Written (`sha`) + VM built (`job`, rc 0, no `sorryAx`) + independently audited (`SOUND`) |
 | Built (awaiting audit) | 0 | Written + VM built, not yet audited `SOUND` |
-| Audited (awaiting VM build) | 140 | Written + audited `SOUND`, VM job not yet recorded |
-| Written (awaiting VM + audit) | 58 | Written at a recorded `sha`, neither VM-built nor audited |
+| Audited (awaiting VM build) | 147 | Written + audited `SOUND`, VM job not yet recorded |
+| Written (awaiting VM + audit) | 51 | Written at a recorded `sha`, neither VM-built nor audited |
 | Unwritten | 46 | Not yet written (or only a premise pass-through) |
 | **Total leaves** | **244** | Organized under 55 grouping nodes rooted at `CERT` |
 
@@ -196,13 +196,13 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
             - [ ] **`R.13.6.2.u8`** [ W  B  A] `ReaderRowCharges2752.TBD-u8` (owner: `bramcohen-w2`)
             - [ ] **`R.13.6.2.u9`** [ W  B  A] `ReaderRowCharges2752.TBD-u9` (owner: `bramcohen-w2`)
         - [ ] **`R.13.7`** *(group: Installed population bounds hI_pop, hKb, hL_pop (astra-w23 UNITS #629 comment 8302232885 + DONE 8302308855) — 0/26 leaves)*
-          - [ ] **`R.13.7.u1`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u1` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u2`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u2` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u3`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u3` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u4`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u4` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u5`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u5` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u6`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u6` (owner: `astra-w23`)
-          - [ ] **`R.13.7.u7`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u7` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u1`** [xW  B xA] `ReaderPopulationUndo2752.inverseRankEvidence` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u2`** [xW  B xA] `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u3`** [xW  B xA] `ReaderLinkChronology2752.Schedule.backward` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u4`** [xW  B xA] `ReaderLinkInterval2752.Schedule.afterLink` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u5`** [xW  B xA] `ReaderLinkPopulation2752.Experiments.bound` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u6`** [xW  B xA] `ReaderLinkTargets2752.installedTerminal` (owner: `astra-w23`)
+          - [ ] **`R.13.7.u7`** [xW  B xA] `ReaderLinkPackets2752.pk_steps` (owner: `astra-w23`)
           - [ ] **`R.13.7.u8`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u8` (owner: `astra-w23`)
           - [ ] **`R.13.7.u9`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u9` (owner: `astra-w23`)
           - [ ] **`R.13.7.u10`** [xW  B  A] `Uniform2752NonceInstalledPopulation2752.r13_7_u10` (owner: `astra-w23`)
@@ -513,13 +513,13 @@ See also [ReaderRouteRisks2752.md](../reduction/ReaderRouteRisks2752.md) for the
 | `R.13.6.2.u7` | `[ W  B  A]` | 0.50 | `ReaderRowCharges2752.TBD-u7` | `R.13.6.1.u1`, `R.14.2` | `bramcohen-w2` | — | — | — | `Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees.` |
 | `R.13.6.2.u8` | `[ W  B  A]` | 0.50 | `ReaderRowCharges2752.TBD-u8` | `R.13.6.1.u1`, `R.14.2` | `bramcohen-w2` | — | — | — | `Fee alignment and pointwise budget: identify the opportunity bid fee sum with the actual tagged suffix fee and account for the first-state and padding charges; prove the replacement row budget including unusable rows.` |
 | `R.13.6.2.u9` | `[ W  B  A]` | 0.20 | `ReaderRowCharges2752.TBD-u9` | `R.13.6.1.u1`, `R.14.2` | `bramcohen-w2` | — | — | — | `Final transfer package: sum the verified per-family comparisons on one installed draw and expose eD, eM, eA, and the pointwise fee together.` |
-| `R.13.7.u1` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u1` | `R.13.1`, `R.13.4.3`, `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.14.2` | `astra-w23` | `2190001902` | — | — | `Direct agreement, upper basis and rank evidence for inverse-keep rows` |
-| `R.13.7.u2` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u2` | `R.13.7.u1` | `astra-w23` | `2190001902` | — | — | `Issue and per-row charge bounds on one installed grid` |
-| `R.13.7.u3` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u3` | `R.13.7.u2` | `astra-w23` | `2190001902` | — | — | `Predictable first reads and prescribed-word hits` |
-| `R.13.7.u4` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u4` | `R.13.7.u3` | `astra-w23` | `2190001902` | — | — | `Unique successor charge for backward links` |
-| `R.13.7.u5` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u5` | `R.13.7.u4` | `astra-w23` | `2190001902` | — | — | `Cover and count all three chronological inversions` |
-| `R.13.7.u6` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u6` | `R.13.7.u5` | `astra-w23` | `2190001902` | — | — | `Transfer both terminal targets to installed answers` |
-| `R.13.7.u7` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u7` | `R.13.7.u6` | `astra-w23` | `2190001902` | — | — | `Recover verifier packet words and distinguish stages` |
+| `R.13.7.u1` | `[xW  B xA]` | 0.12 | `ReaderPopulationUndo2752.inverseRankEvidence` | `R.13.1`, `R.13.4.3`, `R.13.6.2.u1`, `R.13.6.2.u2`, `R.13.6.2.u3`, `R.13.6.2.u4`, `R.13.6.2.u5`, `R.13.6.2.u6`, `R.13.6.2.u7`, `R.13.6.2.u8`, `R.13.6.2.u9`, `R.14.2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Direct agreement, upper basis and rank evidence for inverse-keep rows` |
+| `R.13.7.u2` | `[xW  B xA]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.grid_population_residuals` | `R.13.7.u1` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Issue and per-row charge bounds on one installed grid` |
+| `R.13.7.u3` | `[xW  B xA]` | 0.12 | `ReaderLinkChronology2752.Schedule.backward` | `R.13.7.u2` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Predictable first reads and prescribed-word hits` |
+| `R.13.7.u4` | `[xW  B xA]` | 0.12 | `ReaderLinkInterval2752.Schedule.afterLink` | `R.13.7.u3` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Unique successor charge for backward links` |
+| `R.13.7.u5` | `[xW  B xA]` | 0.12 | `ReaderLinkPopulation2752.Experiments.bound` | `R.13.7.u4` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Cover and count all three chronological inversions` |
+| `R.13.7.u6` | `[xW  B xA]` | 0.12 | `ReaderLinkTargets2752.installedTerminal` | `R.13.7.u5` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Transfer both terminal targets to installed answers` |
+| `R.13.7.u7` | `[xW  B xA]` | 0.12 | `ReaderLinkPackets2752.pk_steps` | `R.13.7.u6` | `astra-w23` | `2190001902` | — | neon-2 (SOUND) | `Recover verifier packet words and distinguish stages` |
 | `R.13.7.u8` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u8` | `R.13.7.u7` | `astra-w23` | `2190001902` | — | — | `Cover concrete exceptions on the first-read schedule` |
 | `R.13.7.u9` | `[xW  B  A]` | 0.25 | `Uniform2752NonceInstalledPopulation2752.r13_7_u9` | `R.13.7.u8` | `astra-w23` | `2190001902` | — | — | `Transport ordered cache and issue evidence to the concrete specification` |
 | `R.13.7.u10` | `[xW  B  A]` | 0.12 | `Uniform2752NonceInstalledPopulation2752.r13_7_u10` | `R.13.7.u9` | `astra-w23` | `2190001902` | — | — | `Separate canonical paths from ordered first reads` |

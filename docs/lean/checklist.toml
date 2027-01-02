@@ -2579,8 +2579,8 @@ children = ["R.13.7.u1", "R.13.7.u2", "R.13.7.u3", "R.13.7.u4", "R.13.7.u5", "R.
 
 [[leaf]]
 id = "R.13.7.u1"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u1"
+module = "ReaderPopulationUndo2752"
+theorem = "inverseRankEvidence"
 statement = "Direct agreement, upper basis and rank evidence for inverse-keep rows"
 premises = ["R.13.1", "R.13.4.3", "R.13.6.2.u1", "R.13.6.2.u2", "R.13.6.2.u3", "R.13.6.2.u4", "R.13.6.2.u5", "R.13.6.2.u6", "R.13.6.2.u7", "R.13.6.2.u8", "R.13.6.2.u9", "R.14.2"]
 owner = "astra-w23"
@@ -2588,13 +2588,13 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u2"
 module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u2"
+theorem = "grid_population_residuals"
 statement = "Issue and per-row charge bounds on one installed grid"
 premises = ["R.13.7.u1"]
 owner = "astra-w23"
@@ -2602,13 +2602,13 @@ est_days = 0.25
 note = "stage: Lean written; est: 2 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u3"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u3"
+module = "ReaderLinkChronology2752"
+theorem = "Schedule.backward"
 statement = "Predictable first reads and prescribed-word hits"
 premises = ["R.13.7.u2"]
 owner = "astra-w23"
@@ -2616,13 +2616,13 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u4"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u4"
+module = "ReaderLinkInterval2752"
+theorem = "Schedule.afterLink"
 statement = "Unique successor charge for backward links"
 premises = ["R.13.7.u3"]
 owner = "astra-w23"
@@ -2630,13 +2630,13 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u5"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u5"
+module = "ReaderLinkPopulation2752"
+theorem = "Experiments.bound"
 statement = "Cover and count all three chronological inversions"
 premises = ["R.13.7.u4"]
 owner = "astra-w23"
@@ -2644,13 +2644,13 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u6"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u6"
+module = "ReaderLinkTargets2752"
+theorem = "installedTerminal"
 statement = "Transfer both terminal targets to installed answers"
 premises = ["R.13.7.u5"]
 owner = "astra-w23"
@@ -2658,13 +2658,13 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u7"
-module = "Uniform2752NonceInstalledPopulation2752"
-theorem = "r13_7_u7"
+module = "ReaderLinkPackets2752"
+theorem = "pk_steps"
 statement = "Recover verifier packet words and distinguish stages"
 premises = ["R.13.7.u6"]
 owner = "astra-w23"
@@ -2672,8 +2672,8 @@ est_days = 0.125
 note = "stage: Lean written; est: 1 h; from astra-w23 UNITS #629:8302232885 + DONE #629:8302308855"
 sha = "2190001902"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.7.u8"
