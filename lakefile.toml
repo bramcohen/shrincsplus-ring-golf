@@ -6882,6 +6882,7 @@ globs = [
   "SignLogCapMomentCausalTraceSupport2752",
   "SignLogCapMomentChain2752",
   "SignLogCapMomentCutClass2752",
+  "SignLogCapMomentCylinderExhaust2752",
   "SignLogCapMomentNativeAtomReads2752",
   "SignLogCapMomentNativeFirstRead2752",
   "SignLogCapMomentNativeUnreadState2752",
