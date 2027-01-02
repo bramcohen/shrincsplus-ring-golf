@@ -32,8 +32,12 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base Startup Dp
 
-shrincs_block b34 := symRun {noAlias:=true} (segment 34 6) 4096#64 24
-shrincs_block b42 := symRun {noAlias:=true} (segment 42 1) 4096#64 24
+abbrev b34.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r5 := (.c 0x1360#64), r10 := (.ld (.c 0x1360#64)), r11 := (.ld (.c 0x1368#64)), r12 := (.ld (.c 0x1370#64)) }, [], []⟩, (.c 0x1044#64), .jump, 6, 6⟩
+theorem b34 : (symRun {noAlias:=true} (segment 34 6) 4096#64 24) = some b34.res := by rfl
+abbrev b42.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
+  ⟨⟨{ RegFile.init with r13 := (.ld (.bin .add (.reg .x21) (.c 112#64))) }, [], [.valid ⟨(some (.reg .x21)), 112#64⟩ 8]⟩, (.c 0x1004#64), .endOfCode, 1, 1⟩
+theorem b42 : (symRun {noAlias:=true} (segment 42 1) 4096#64 24) = some b42.res := by rfl
 
 section
 variable (m : Mode) {F l tree H M : Nat} {pr op : Word} {i : Nat}
@@ -48,7 +52,7 @@ theorem trE_spec (s : MachineState) (hpc : s.pc = m.base + 0x88#64) :
   · simp only [Result.obligs, b34.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval]
     first | ((repeat' with_reducible apply And.intro); all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega)) | decide
   all_goals
-    simp only [SymState.toState_getReg, b34.res, RegFile.get, E.eval, BinOp.eval]
+    simp only [SymState.toState_getReg, b34.res, RegFile.get, RegFile.init, E.eval, BinOp.eval]
     try (first | rfl | decide)
 
 /-- Word 42: metadata word 14 into `x13`. -/
@@ -61,7 +65,7 @@ theorem trG_spec (s : MachineState) (hpc : s.pc = m.base + 0xa8#64) (h : TreeReg
     bv_reloc_off _ _ _ _ (by simp [b42.res, E.eval]), SymState.regsPreserved rfl s _, SymState.memEq_of_nil rfl s _, ?_⟩
   · simp only [Result.obligs, b42.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, h.r21]
     ((repeat' with_reducible apply And.intro); all_goals first | exact True.intro | (apply accessValid_of_nat <;> simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] <;> omega) | (intro h; have h' := congrArg BitVec.toNat h; simp only [BitVec.toNat_add, BitVec.toNat_ofNat, BitVec.toNat_shiftLeft, Nat.shiftLeft_eq, Nat.reduceMod, Nat.reducePow, MEMORY_BYTES] at h'; omega))
-  · simp only [SymState.toState_getReg, b42.res, RegFile.get, E.eval, BinOp.eval, h.r21, hm.m112]
+  · simp only [SymState.toState_getReg, b42.res, RegFile.get, RegFile.init, E.eval, BinOp.eval, h.r21, hm.m112]
 
 end
 #print axioms trE_spec
