@@ -2919,3 +2919,8 @@ lines = ["57d18cf84858bb9513c74597513de15d1d254936534c97d1a70b249f818b0e8e", "12
 [low_table_runs]
 note = "LowTableRuns2752.md"
 lines = ["23 nodes, 58287 rows, 650 runs, longest 1531", "2022101 compact row bytes, 1882 run-list bytes"]
+
+[product_cell_boundaries]
+note = "ProductCellBoundaries2752.md"
+commits = ["27a27266fd559fc0e69faf16868556efc6853f16"]
+lines = ["raw B 1199397 290730 426681 1948354", "312 modules 297 imports 279 blocks 544 groups 3996 leaves"]
