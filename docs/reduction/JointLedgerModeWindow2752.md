@@ -248,3 +248,31 @@ Measured after the split with the same command in the working tree:
 `EntryFees` has 11 entries; the new `FeeCore` has 10 entries. These are
 source-plan measurements, not a Lean kernel result. `CrossSum` remains a
 larger 4,666-entry root because it still needs `Cross` and `Ends`.
+
+### Lightweight fee append law
+
+Approach: place the existing `feeAppend` and `localAppend` proofs in
+`Uniform2752InteriorJointFeeCore`, which already defines `localFee` and
+is imported by `CrossSum`. Remove their old copies from `CrossSum`; keep
+the statement and namespace of `localAppend` unchanged. The small fee
+module then exposes list additivity without importing `Cross -> Ends`.
+
+Measured before this move with `python3 tools/build.py --source-size` on
+`cc67855f027aaa158f4af862b2b3b4b91ed2c766`: `FeeCore` has 10/1,000
+entries and 45,362/33,554,432 bytes, `EntryFees` has 11 entries and
+48,175 bytes, while `CrossSum` has 4,666 entries and 13,703,278 bytes.
+Estimated after the move: the `FeeCore` closure remains 10 entries, with
+only the two proof bodies added to its own file. This is a source estimate,
+not a kernel timing estimate.
+
+The worked argument is the existing induction on the left list of entries:
+`fees den h m (xs ++ ys)` splits into the `plus` of the two fee folds;
+the induction step uses `Gather.plusAssoc`. The `localFee` equation then
+follows by distributing `filter` and `map` over append. No mathematical
+statement or proof obligation changes. Its use in the core-row filter
+partition still requires a separate list identity and finite sum exchange.
+
+Measured after the move with the same source-size command in the working
+tree: `FeeCore` still has 10/1,000 entries and now has 46,006/33,554,432
+bytes. This is a static source measurement; the shared VM kernel check is
+pending.
