@@ -592,4 +592,27 @@ end CheckLoadFast
 #print axioms CheckConcreteFast.concrete_of_load
 #print axioms CheckLoadFast.tables_of_load
 end
+
+namespace CheckLoadFast
+
+def b90c (ch : Char) : Nat :=
+  let v := ch.toNat
+  if v < 45 then v - 35 else if v < 92 then v - 36 else v - 37
+
+def decRLERow : List Char → List Nat
+  | v :: c :: rest => List.replicate (b90c c) (b90c v) ++ decRLERow rest
+  | _ => []
+
+def decRLE (s : String) : List (List Nat) :=
+  (s.splitOn "!").map fun r => decRLERow r.toList
+
+def decSpecAux : List Char → List (Nat × Nat × Nat)
+  | a :: b :: c :: rest =>
+    let bv := b90c b
+    (b90c a, bv / 2, (bv % 2) * 90 + b90c c) :: decSpecAux rest
+  | _ => []
+
+def decSpec (s : String) : List (Nat × Nat × Nat) := decSpecAux s.toList
+
+end CheckLoadFast
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast
