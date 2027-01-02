@@ -217,6 +217,16 @@ exclusion of an earlier `.ht0` `StageEnd` or cut in that physical
 window. `quietC` addresses the cut, but a row-local first-handoff
 lemma is needed to exclude an earlier ring at PC `0x69cc`.
 
+The time inequality and cut exclusion alone cannot imply the desired
+equality. In the abstract `Chain.firstAfter` model, start at time 0,
+let the stop predicate hold at times 1 and 2 because both states
+satisfy the pass predicate, and let no state be Ready. A canonical
+path witness at `b0=2` is a valid later candidate and `quietC`
+holds, but the scheduled first stop is 1. This two-stop example
+shows exactly why the retained physical prefix needs a first-ring
+property; it is not a claim that the installed signer has two such
+rings on the same path.
+
 Then `owner_hard_pow_le` bounds `R^K` by
 `zWidth(w) · priceQ(1250000)` throughout the cylinder. Split the
 successful moment into `G` and `¬G`, use the ordinary moment on
