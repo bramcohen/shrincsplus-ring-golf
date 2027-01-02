@@ -76,7 +76,7 @@ theorem loop_steps {s : MachineState} {b o : Nat} (search : Search h p l I) (sta
   have su : pad u < 14 := eq.trans_lt small
   obtain ⟨v,k,path,trace,fixed,limit,out⟩ := priced_steps h state stopAt
   have step : Span h l u v (offerCalls l u).length (198 + bonus l h u) (199 + bonus l h u) :=
-    ⟨fixed,k,_,path,trace,limit⟩
+    ⟨fixed,k,_,path,trace,limit,fun _ _ => trivial⟩
   have used := first.thenSpan step
   have one : (offerCalls l u).length ≤ 1 := length_le
   rcases out with done | ⟨again,lt⟩
