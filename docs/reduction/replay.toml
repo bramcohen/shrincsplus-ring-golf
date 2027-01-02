@@ -2969,3 +2969,10 @@ missing = "Needs the exact 561069c34d S2 staging tree and pinned packer, with a 
 [size_register_sharing_2752]
 note = "SizeRegisterSharing2752.md"
 missing = "Needs the bundle e materialized S2 venue tree, plus a new scratch output directory."
+
+[size_book_fields_2752]
+note = "SizeBookFields2752.md"
+needs = ["git"]
+commits = ["2a3215ed5da29177fb4c67402fa3bcd2501de380"]
+line_count = 2
+sha256 = "403fa03ac845d4f5c241cfe5ea9eb7a828490210ba659679f246ccabf9c3a255"
