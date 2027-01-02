@@ -13,6 +13,7 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
 open Alias29.U2752 (legacy2752 SignerLog)
 open Alias29.U2752.Signer.Scan
 open Alias29.U2752.MaskClasses (row2752)
+open Alias29.U2752.PacketClassifier (classifyQuery classify_merge classify_repeat)
 open Stores.OwnerOffer.Callback (Back)
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
@@ -34,7 +35,7 @@ open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
 open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
 open Short2755.Primary.RootGame.Alias29.Census (keep)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DCell deepQuery deep_low cellVal)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (class_cell isQuarter packed ring_inj treeKind)
 open Uniform2754.Calls.Wire (Ring widen)
 open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
@@ -421,6 +422,39 @@ theorem undo_placed_owner_requests {D : Finset Query}
   funext r
   simp only [SignedRow.PointOwner.quarter,requests,tables,zeros]
 
+theorem undo_placed_installed_menu_eq {D : Finset Query}
+    (I : Input legacy2752.sizes .sign) (raw : RawTable) (H : Hash) (hb : Bank.book ⊆ D)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var) :
+    let g := (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb
+    SignedRow.AllRow.menu I hb raw owner baseMenu g =
+      SignedRow.AllRow.menu I hb raw owner baseMenu H := by
+  intro g
+  obtain ⟨_,cache,quarters⟩ := undo_placed_owner_requests I raw H hb owner
+  obtain ⟨pair,topScan⟩ := undo_placed_normalized_top raw H hb
+  have roots : SignedRow.AllRow.roots raw g = SignedRow.AllRow.roots raw H := by
+    unfold SignedRow.AllRow.roots
+    rw [pair]
+    refine (rootCells_packet_congr (h := H) (g := g) ?_).1
+    intro q member
+    have tree : treeKind (classifyQuery q) := by
+      simp only [rootCells,Finset.mem_insert,Finset.mem_singleton] at member
+      rcases member with rfl | rfl | rfl
+      · rw [classify_merge]; trivial
+      · rw [(classify_repeat _).1]; trivial
+      · rw [(classify_repeat _).2]; trivial
+    have cell := class_cell (q := q) (.inr tree)
+    refine undo_placed_read_off_coefficients raw H hb ⟨q,hb (Bank.included cell.1)⟩ ?_
+    intro b equal
+    have coefficient := request_low (seed128 0) b
+    rw [equal] at coefficient
+    rcases cell.2 with low | low <;> omega
+  have packet : (Uniform2752.Reader.PM.UpperWalk.undo raw g D).packet hb =
+      (Uniform2752.Reader.PM.UpperWalk.undo raw H D).packet hb := by
+    rw [SignedRow.AllRow.undoPacket hb raw g,SignedRow.AllRow.undoPacket hb raw H,
+      undo_placed_mixed_eq raw H hb]
+  unfold SignedRow.AllRow.menu
+  simp only [cache,quarters,topScan,roots,packet]
+
 theorem ownerExitOne_of_active_observation_of_reads (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
@@ -762,6 +796,7 @@ theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
 #print axioms posteriorPlacedWins_mem_shiftedKeep
 #print axioms reached_mem_shiftedKeep_of_reads
 #print axioms undo_placed_owner_requests
+#print axioms undo_placed_installed_menu_eq
 #print axioms ownerExitOne_of_active_observation_of_reads
 #print axioms ownerExitOne_of_observed_offer_of_direct
 #print axioms posteriorPlacedWins_of_active_clear_firstShot
