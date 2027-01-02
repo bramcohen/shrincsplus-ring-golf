@@ -155,3 +155,16 @@ is `none`: any chosen atom would contradict
 `upperAtom_ne_completedOffer`. These are exact inverse laws. They
 do not prove that a physical native call is a tip or join, or that
 the decoded atom lies in the completed `model.ask` schedule.
+
+At each typed physical case, the inverse gives an immediate Lean
+corollary. For `TipAt` and `Loaded`, rewrite the first packet with
+`Loaded.first_query` and apply `atomPacketIndex_at` to the `.first`
+atom. At a two-hash tip, rewrite the second packet with
+`Loaded.second_query` and apply the same inverse law to the `.again`
+atom carrying the first answer. At a typed join with its depth,
+frame and operand-value equalities, rewrite with
+`Loaded.pair_query` and apply the law to the `.merge` atom. These
+corollaries show physical packet recognition under the installed
+machine predicates. They still leave the comparison from those
+atoms to completed model slots, and the proof that every reached
+native first read has one of these predicates.
