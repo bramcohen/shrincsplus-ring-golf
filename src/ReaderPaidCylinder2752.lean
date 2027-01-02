@@ -500,7 +500,7 @@ theorem paid_separate {D : Finset Query} (p : Place) (l : Layer)
     have heq := (full.result hroom).1
     exact bad₂ ((congrArg MachineState.pc heq).trans treeCut.pc)
 
-theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
+theorem paid_record_with_rows {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
     (c : Fin (newCT (layerNumber l).succ.val))
     {x : Paid} {d w u o : MachineState} {y : ℕ}
@@ -508,7 +508,7 @@ theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
     (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
     (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
     (hit : (treeRun x.h u l).1.pc = successPC l) :
-    ∃ qs b, paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+    ∃ qs b, heapPaid x.p l qs ∧ paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
       ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
         readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
   obtain ⟨v₀, bs, build, stored⟩ := entry.tagged_builder tag
@@ -555,7 +555,7 @@ theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
       fun q hq => paidCell_of_paidRow hb same (paidQs q hq)
     have hst : startsPaid p l t c x.h a :=
       ⟨x, d, w, u, o, v₀, y, bs, launch, entry, rfl, same, carry, tag, build, sh, ready⟩
-    refine ⟨qs, b, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_⟩
+    refine ⟨qs, b, paidQs, ⟨x.h, a, G, qs, z, hst, run, hcov, rfl, hshows⟩, ?_⟩
     intro i hi
     obtain ⟨pairs, args, pick⟩ := build_inputs_of_won entry ready run
     obtain ⟨zEnd, jCut, treeCut, capCut, out⟩ :=
@@ -571,6 +571,20 @@ theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
       ← hshows x.p i hi pairs pick]
     have hdiv : Lower.divisor (lower l) = newCT (layerNumber l).val := by cases l <;> rfl
     rw [hdiv]
+
+theorem paid_record {D : Finset Query} (hb : Bank.book ⊆ D)
+    (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val))
+    {x : Paid} {d w u o : MachineState} {y : ℕ}
+    (launch : Launch x d w) (entry : Entry x d w l y u o)
+    (same : addr (rowIndex l).val x.p = addr (rowIndex l).val p)
+    (carry : readTarget o = c.val) (tag : TaggedLeaf x.h l o t)
+    (hit : (treeRun x.h u l).1.pc = successPC l) :
+    ∃ qs b, paidHit (D := D) p l t c (seenMap D p l x.h qs) b ∧
+      ∀ i : Fin (leaves (layerNumber l).val), row x.p l = i.val →
+        readTarget (treeRun x.h u l).1 = (b i).val % newCT (layerNumber l).val := by
+  obtain ⟨qs,b,_,record,target⟩ := paid_record_with_rows hb p l t c launch entry same carry tag hit
+  exact ⟨qs,b,record,target⟩
 
 theorem paid_covers {D : Finset Query} (hb : Bank.book ⊆ D)
     (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
@@ -652,6 +666,7 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
 #print axioms replayed_hit
 #print axioms paid_common
 #print axioms paid_separate
+#print axioms paid_record_with_rows
 #print axioms paid_record
 #print axioms paid_covers
 #print axioms paidFocusedCalls_visits
