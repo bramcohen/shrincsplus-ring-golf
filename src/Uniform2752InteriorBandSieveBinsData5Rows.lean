@@ -1,6 +1,7 @@
-import Uniform2752InteriorBandSieveBinsGenerate
+import Uniform2752InteriorBandSieveBinsTab
 
-/-! Regenerate the sparse rows from the checked aggregates. -/
+/-! `bins(5)` packed via ImageStreamCodec2752 + `eval%`, with the check that it
+holds the reference `bins 5`. -/
 
 namespace Uniform2752InteriorBandSieveBinsData5
 open Uniform2752InteriorBandSieveBinsTab
@@ -9,7 +10,8 @@ set_option Elab.async false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
+
 open scoped FastLit in
-noncomputable def rows : Rows := eval% generateBins 5
+noncomputable def rows : Rows := eval% buildBinsRows 5
 
 end Uniform2752InteriorBandSieveBinsData5

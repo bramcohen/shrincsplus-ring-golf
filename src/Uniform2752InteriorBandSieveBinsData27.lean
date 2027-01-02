@@ -1,6 +1,7 @@
-import Uniform2752InteriorBandSieveBinsGenerate
+import Uniform2752InteriorBandSieveBinsTab
 
-/-! Regenerate the sparse rows from the checked aggregates. -/
+/-! `bins(27)` packed via ImageStreamCodec2752 + `eval%`, with the check that it
+holds the reference `bins 27`. -/
 
 namespace Uniform2752InteriorBandSieveBinsData27
 open Uniform2752InteriorBandSieveBinsTab
@@ -9,8 +10,9 @@ set_option Elab.async false
 set_option maxRecDepth 200000
 set_option maxHeartbeats 0
 
+
 open scoped FastLit in
-noncomputable def rows : Rows := eval% generateBins 27
+noncomputable def rows : Rows := eval% buildBinsRows 27
 
 theorem good00 : goodE 27 rows 0 0 = true := by decide +kernel
 
