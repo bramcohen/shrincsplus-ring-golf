@@ -60,9 +60,9 @@ abbrev GridResiduals
     let rs := directRows data (bank a Q)
     let B := installedDraw rs Q (sites a Q) back
     let tr := runTrial rs Q (sites a Q) back (trials a Q)
-    let π := Physical.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+    let π := _root_.Uniform2752.Reader.PM.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
       PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw u.index (bank a Q)
-      (Physical.compute PoolReadout.secret)
+      (compute PoolReadout.secret)
     let Kc := Population.places π (marked π (clearIssue tr))
     (∑ o, ∑ i, ∑ j, ind ((tr (o,i,j)).I)) ≤
       ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) / 2^1500 +
@@ -82,9 +82,9 @@ theorem grid_issue_residuals
     let rs := directRows data (bank a Q)
     let B := installedDraw rs Q (sites a Q) back
     let tr := runTrial rs Q (sites a Q) back (trials a Q)
-    let π := Physical.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+    let π := _root_.Uniform2752.Reader.PM.projection PoolReadout.split PoolReadout.identity PoolReadout.shuffle
       PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw u.index (bank a Q)
-      (Physical.compute PoolReadout.secret)
+      (compute PoolReadout.secret)
     let Kc := Population.places π (marked π (clearIssue tr))
     (∑ o, ∑ i, ∑ j, ind ((tr (o,i,j)).I)) ≤
       ((Fintype.card (carrier rs Q (sites a Q)) : ℚ) * (2^128 * 2^128)) / 2^1500 +
@@ -113,13 +113,13 @@ theorem grid_issue_residuals
     let grid := cacheGrid rs Q (sites a Q) back (trials a Q)
       (fun z => (u.index z).1) (bank a Q) (messages a Q)
       (directScan data (bank a Q) Q (sites a Q) back)
-      (Physical.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+      (_root_.Uniform2752.Reader.PM.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
         PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw u.index)
       PoolReadout.secret u.destinationAt u.secretAt u.commonCoins loc issuedEv
     let copies := runCopy B (fun z => (u.index z).1)
-      (Physical.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
+      (_root_.Uniform2752.Reader.PM.destination PoolReadout.split PoolReadout.identity PoolReadout.shuffle
         PoolReadout.seed (PoolReadout.cover (sites a Q)) PoolReadout.raw u.index)
-      (bank a Q) (Physical.compute PoolReadout.secret) tr grid
+      (bank a Q) (compute PoolReadout.secret) tr grid
     exact fun ω => WalkGates.drawCharge_at B π (clearIssue tr) copies ω
 
 theorem grid_population_residuals

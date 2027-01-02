@@ -22,7 +22,7 @@ open _root_.Alias29.U2754.Images
 open _root_.Alias29.U2752.PacketClassifier (classifyQuery)
 open _root_.Alias29.U2752.Coupled (Cells)
 open _root_.Uniform2752.Reader.PM
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (Tab treeKind class_cell upperTag)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (treeKind class_cell upperTag)
 
 variable {D F : Finset Query} (sub : F ⊆ D)
     (tree : ∀ q ∈ F, treeKind (classifyQuery q))
