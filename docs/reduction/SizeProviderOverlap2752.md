@@ -864,3 +864,114 @@ cache and its six cache and price data modules decrease by
 assembly source comparison. No conclusion follows about the
 change in packed name lengths, additional Reader roots or proof
 closure.
+
+### V11 on the updated bundle
+
+Run `python3 -IB docs/reduction/scripts/size_provider_v11_2752.py`
+on 084990a9ed with packer d15ad81a7a. Measured before shaking,
+the two roots reach 15,299 modules with 61,951,784 raw bytes.
+
+The v11 replay partitions the measured R1 bodies lost after all
+five cuts, the front split and Warm into eight disjoint groups.
+The first five are the individual losses for H, L, B, K and C.
+Next comes the extra loss requiring multiple providers to change.
+The last two are the front and Warm increments. The script
+checks both set equality and the sum of cardinalities.
+
+| Restored imports | Total R1 body B restored | H | L | K | Shared | Front |
+|---|---:|---:|---:|---:|---:|---:|
+| SweepDonor | 1,526,686 | 449,966 | 0 | 0 | 0 | 1,076,720 |
+| Low345 | 3,202,768 | 0 | 1,526,655 | 0 | 1,676,113 | 0 |
+| Low6 | 3,201,765 | 0 | 1,525,652 | 0 | 1,676,113 | 0 |
+| Both Low | 3,203,725 | 0 | 1,527,612 | 0 | 1,676,113 | 0 |
+| Narrow | 1,224,092 | 0 | 0 | 950,786 | 273,306 | 0 |
+
+All figures are measured by returning the indicated roots.
+No bytes in B, C or Warm come back in these tests. The script
+checks all 16 subsets. The Sweep, joint Low and Narrow returns
+are disjoint. Together they restore 5,954,503 of 15,734,363
+body bytes. Of the two Low imports, replacing Low345 alone
+would expose only 1,960 bytes and replacing Low6 alone only
+957. Both import exactly Uniform2752LateDirectLow and
+LateDirectSixFees. Removing the two entry proofs is useful
+only if the replacements can avoid those dependencies too.
+
+### Retaining the Late interface
+
+Uniform2752LatePort proves a direct pooled bound from the two
+Low modules and LateDirectChecked, using the same Six.ticks
+table. It then calls weightedLateTicks with that bound and
+weightedIncompleteFastDP, finally using batched_late_le_cap.
+Returning its last three imports together restores 4,431,485
+R1 body bytes, measured as 2,277,982 from L, 1,780,858 shared
+and 372,645 from Warm. After this return, the Low pair costs
+only 1,030,591 more. A proof reusing these weighted bounds
+cannot claim the full shared or Warm estimates.
+
+A smaller interface is possible on paper. Give
+ChainPrefixProofPooledCore the single import ChainLateProofSplit
+in place of ChainPrefixProofFinalCost (Uniform2754 prefix).
+PooledRows.charge needs cell from Cell. In combined, expand
+Edge.late and distribute both multipliers into the sums.
+Commute the sums over the width, index and date. At dates
+at least 32, unfold smallBill, tableCost and cell. At other
+dates both terms vanish. In row use splitCell, bound the
+direct summand and preserve projected and incomplete.
+The split module imports Cell, which imports EdgePrice.
+DpPooledCore then uses combined and splitCell for eligible
+indices and Cell.small below the cutoff. Its other import,
+LateRowParts, already provides the component definitions.
+The same arithmetic proof would work without calling the
+priced-page construction of FinalCost.
+
+Measured after the five cuts, split and Warm, restoring
+DpPooledCore alone requires 681 modules and 1,864,826 body
+bytes. Under the proposed import it requires just eight modules
+and 8,967 bytes. Restoring DpWeightedCloseCore alone falls from
+1,193 modules and 3,480,199 bytes to 892 modules and 2,460,852
+bytes. These are two alternatives. Keeping either the Low pair,
+LateDirectChecked, SatDirect or LateProductFastDP restores
+FinalCost through PrefixProofUnconditional in each case, so the
+import substitution then saves zero. In particular, it has no
+independent value with all three weighted imports retained.
+This is a conditional way to keep pooled accounting cheaply,
+with estimated +0 μG and no new numerical checks. Elaboration,
+implicit dependencies, replacement suppliers and kernel
+measurements remain gaps.
+
+### V11 replacement ceilings
+
+Use the measured conversion ratio 38,903,687 / 44,165,673.
+The five individual R1 pools in H, L, B, K, C order measure
+1,316,982, 5,148,791, 1,703,437, 1,230,774 and 1,211,359 bytes.
+The shared pool measures 2,054,164, the front increment 1,559,788
+and the Warm increment 1,509,068. Subtract each returned amount
+from its own pool first. Use the previous five fractions and
+shared fraction, the H fraction on front and full removal on
+Warm. Convert and round down the sum for the first six pools,
+then convert and round down the front and Warm terms separately.
+This can differ by one byte from pricing a net front change alone.
+
+Subtract the 5,349,255-byte gate excess and the 20,000 front
+and 600,000 Warm allowances. The remainder is the estimated
+maximum combined cost for the five replacement proofs and
+assembly growth. A negative value means that even free
+replacements would not suffice under that scenario.
+
+| Kept | Midpoint ceiling B | High ceiling B |
+|---|---:|---:|
+| None of the four | 2,734,490 | 4,433,562 |
+| Sweep | 1,893,995 | 3,424,967 |
+| Narrow | 2,033,627 | 3,582,998 |
+| Sweep and Narrow | 1,193,131 | 2,574,403 |
+| Low345 and Low6 | 1,102,014 | 2,451,603 |
+| Both Low and Sweep | 261,519 | 1,443,008 |
+| All four | −439,345 | 592,444 |
+
+At the estimated midpoint replacement cost of 2,550,000 bytes,
+only the first row can accommodate assembly, with 184,490 bytes
+available. Keeping Sweep leaves a 656,005-byte gap before
+assembly. Even at the high removal fractions and the lower
+1,900,000-byte replacement assumption, keeping all four leaves
+a gap of 1,307,556 bytes. These are budget tests at unchanged
+caps. Package savings remain unmeasured.

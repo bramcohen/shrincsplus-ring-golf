@@ -3162,3 +3162,10 @@ needs = ["git"]
 commits = ["6c4b9025e86ca74709ea88e0232226e6e2f048dc", "f4be0e7c7d188f72d4ea3e762abd622598564c67"]
 line_count = 12
 sha256 = "6cc722843f74e97e7dab3a586a29df491bbf519e6c8b84f727175adad413d9e8"
+
+[size_provider_v11_2752]
+note = "SizeProviderOverlap2752.md"
+needs = ["git"]
+commits = ["084990a9ed812b6746b4a7ac81d6e46c04488efd", "d15ad81a7a489fc228010b4df17b6402d8bdc5db"]
+line_count = 235
+sha256 = "ae88849205f48749b864793244e92e0b43cb093e7cf15110f6e8a95dca7bd6da"

@@ -1,0 +1,100 @@
+"""Measure the v11 provider pools on the updated RT-14c bundle."""
+from functools import partial
+from itertools import combinations
+from pathlib import Path
+import sys
+
+sys.path.insert(0, str(Path(__file__).parent))
+from size_provider_v9_2752 import alternatives, inventory
+
+PACKER = "d15ad81a7a489fc228010b4df17b6402d8bdc5db"
+SOURCE = "084990a9ed812b6746b4a7ac81d6e46c04488efd"
+
+
+def price_returns(edges, bodies, name, reach, row, roots, full, core, no_front, no_warm,
+                  joint, support, lag, split, warm, keep):
+    old = inventory.old
+
+    pools = [full - reach(roots, set(old.PROVIDERS[k])) for k in "HLBKC"]
+    shared = (full - core) - set.union(*pools)
+    pools.extend([shared, core - no_front, core - no_warm])
+    assert set.union(*pools) == full - joint
+    assert sum(map(len, pools)) == len(full - joint)
+
+    def size(nodes):
+        return sum(bodies.get(m, 0) for m in nodes)
+
+    entries = dict(zip("S36N", [name("Uniform2752SweepDonor"), *keep]))
+    losses = {}
+    for count in range(len(entries)+1):
+        for keys in combinations(entries, count):
+            extra = [entries[k] for k in keys]
+            remain = full - reach(roots+support+lag+extra, split | warm)
+            returned = (full - joint) - remain
+            losses["".join(keys)] = returned
+            print("restore-" + ("".join(keys) or "none"), size(remain),
+                  *(size(pool & returned) for pool in pools))
+    independent = [losses[k] for k in ("S", "36", "N")]
+    assert set.union(*independent) == losses["S36N"]
+    assert sum(map(len, independent)) == len(losses["S36N"])
+
+    low, fees = name("Uniform2752LateDirectLow"), "LateDirectSixFees"
+    assert edges[entries["3"]] == edges[entries["6"]] == [low, fees]
+    base = roots + support + lag
+
+    def returns(suppliers):
+        return reach(base+suppliers, split | warm) - joint
+
+    suppliers = edges[low] + [fees]
+    together = returns(suppliers)
+    assert losses["36"] == together | {low, entries["3"], entries["6"]}
+    row("supplier-union", together)
+    for m in suppliers:
+        others = [n for n in suppliers if n != m]
+        row("supplier-" + m, returns([m]))
+        row("unique-" + m, together - returns(others))
+    low_inputs = edges["LateDirectHigh"] + edges["LateDirectDirectory"]
+    for m in low_inputs:
+        row("input-" + m, returns([m]))
+
+    port = edges[name("Uniform2752LatePort")]
+    assert port == [entries["3"], entries["6"], "LateDirectChecked",
+                    name("ChainLateProofDpWeightedCloseCore"),
+                    name("Uniform2752LateProductFastDP"), name("Uniform2752LocalFourHM1Caps")]
+    choices = {"weighted": port[3:], "close": port[3:4], "product": port[4:5],
+               "local": port[5:], "sat": [name("ChainLateProofSatDirect")],
+               "pooled": [name("ChainLateProofDpPooledCore")], "pair": port[:2],
+               "checked": port[2:3], "fees": [fees], "high": ["LateDirectHigh"],
+               "both": port[:3], "sweep": [entries["S"]], "narrow": [entries["N"]]}
+    for m in edges[name("ChainLateProofDpPooledCore")]:
+        choices[m] = [m]
+        for dep in edges[m]:
+            choices[dep] = [dep]
+    for key, modules in choices.items():
+        for tag, prior in [("port-", []), ("weighted-", port[3:])]:
+            back = returns(prior+modules)
+            print(tag+key, len(back), size(back), *(size(pool & back) for pool in pools))
+
+    # Rewire the accounting import only in the residual graph.
+    prefix = name("ChainPrefixProofPooledCore")
+    final = name("ChainPrefixProofFinalCost")
+    split_cell = name("ChainLateProofSplit")
+    assert edges[prefix] == [final]
+    rewrite = {prefix: [split_cell]}
+    assert reach(base, split | warm, rewrite) == joint
+    for key in ("pooled", "close", "product", "pair", "checked", "weighted", "sat"):
+        modules = choices[key]
+        before = returns(modules)
+        live = reach(base + modules, split | warm, rewrite)
+        after = live - joint
+        assert after <= before
+        row("thin-" + key, after)
+        row("thin-saved-" + key, before - after)
+        assert (final in live) == (key not in ("pooled", "close"))
+        if key == "pooled":
+            for m in sorted(after):
+                print("thin-module", m, bodies.get(m, 0))
+
+
+if __name__ == "__main__":
+    inventory.main(PACKER, SOURCE, partial(alternatives, combined=True, price_returns=price_returns))

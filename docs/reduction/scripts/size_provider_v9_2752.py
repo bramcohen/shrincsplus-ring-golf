@@ -10,7 +10,7 @@ PACKER = "c1dd2c8baa4ad05336a7c5bb18f679ff57dfc750"
 SOURCE = "802e8935756ad70416af909034c2728daa70eaa7"
 
 
-def alternatives(edges, raw, bodies, source, *, combined=False):
+def alternatives(edges, raw, bodies, source, *, combined=False, price_returns=None):
     from decl_shake import SourceLoader
     old = inventory.old
 
@@ -126,6 +126,9 @@ def alternatives(edges, raw, bodies, source, *, combined=False):
         row("owner-joint", joint - joint_owner)
         row("owner-restored", joint_owner - joint)
 
+        if price_returns is not None:
+            price_returns(edges, bodies, name, reach, row, roots, full, core, no_front, no_warm,
+                          joint, support, lag, split, warm, keep)
 
 if __name__ == "__main__":
     inventory.main(PACKER, SOURCE, alternatives)

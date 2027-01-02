@@ -365,3 +365,35 @@ Size was the only checker error. This saves 153,460 bytes
 against the 6c4b9025e8 run, including changes to SharedRows,
 PairedLowProfile and RetainedRankPacking. The same scope and
 verification qualifications apply.
+
+### Matched v11 control and updated source
+
+Run the same RT-14c command with R6 on the unmodified packer
+`d15ad81a7a489fc228010b4df17b6402d8bdc5db`. Use d45d5499ce
+from the preceding comparison as the control. For the second
+run set `--git-ref` to
+`084990a9ed812b6746b4a7ac81d6e46c04488efd`. The measured
+stage sizes include venue files from R2 onwards.
+
+| Stage | Control B | Updated B |
+|---|---:|---:|
+| R4 | 52,656,555 | 52,555,624 |
+| R3 | 52,585,501 | 52,484,570 |
+| R1 | 44,246,977 | 44,165,673 |
+| R2 | 41,418,273 | 41,336,970 |
+| R5c | 39,433,919 | 39,342,405 |
+| Adjacent opens | 39,433,919 | 39,342,405 |
+| R5b | 39,294,357 | 39,203,879 |
+| R6 | 38,993,800 | 38,903,687 |
+
+The control improves on v10 by 287,667 bytes. Updating the
+source under v11 saves a further 90,113. R6 preserved the
+801-byte statement in both runs. The control digest matches
+the previous run on that source. On the new source it is
+`44d977a9633cf2e825ea369de2eede4ff71f703ae74858a001ecf1845add1835`.
+
+The pinned checker measured 549 entries for each and reported
+only the size error. The control exceeded the limit by 5,439,368
+bytes and the update by 5,349,255 bytes. These figures exclude
+certificate assembly and do not establish a clean packed build,
+comparator acceptance or discharge of the named hypotheses.
