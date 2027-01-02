@@ -183,3 +183,38 @@ mass law. The counterexample in §3 shows why omitting that step would be
 unsound. This note therefore establishes the paper reduction and identifies
 the exact missing installed witness; it does not claim R.13.6.2.u4/u5 are
 closed on the current source.
+
+### 5.1 Salt-snapshot lemma for the actual installed release
+
+`ReaderInstalledGrant.tickets pt h es p` reads the hash only at
+`Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)` for an issue event
+`Event.issue m (some sig)` in `es`. Therefore, if two installed hashes
+agree at each such query for the fixed history, their ticket sets are equal
+for every place `p`. With the same `pt`, `profile` and `cap`, unfolding
+`available` gives identical release bits at every location. This is a
+finite-history, *past-only* condition: it imposes no equality at a future
+salt query and no equality on the varied hidden word. Its proof is set
+extensionality on tickets, followed by substitution in `available`.
+
+The intended Lean interface is:
+
+```lean
+theorem tickets_congr (pt : Point) (h g : Hash)
+    (es : History CappedWriter.size)
+    (same : ∀ m sig, Event.issue m (some sig) ∈ es →
+      h (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)) =
+      g (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)))
+    (p : P) : tickets pt h es p = tickets pt g es p
+
+theorem available_congr (pt : Point) (h g : Hash)
+    (k : P → Fin 3) (A : ℕ → ℕ) (es : History CappedWriter.size)
+    (same : ∀ m sig, Event.issue m (some sig) ∈ es →
+      h (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)) =
+      g (Issued.SplitSalt.ask m (Signer.IssueWire.wire.salt sig)))
+    (l : Loc) : available pt h k A es l = available pt g k A es l
+```
+
+For a replay induction, apply this at every earlier history. Equality of
+the entire earlier issue-event list is necessary to reuse the same
+`same` premise; the lemma does not assert that changing the installed
+assignment automatically preserves those events.
