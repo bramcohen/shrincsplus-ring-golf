@@ -371,6 +371,26 @@ structure Stp (image : Image) (b : Word) (n p : Nat) (cl : List Reg) (s t : Mach
   pc : t.pc = ad b p
   regs : RegsPreserved cl s t
 
+theorem Stp.ofSlice {code : List (BitVec 32)} {cfg : Config} {fuel : Nat} {r : Result}
+    {p : Nat} {cl : List Reg} (i len : Nat) (resident : CodeAt image b code)
+    (run : symRun cfg ((code.drop i).take len) 0x1000#64 fuel = some r)
+    (s : MachineState) (entry : s.pc = ad b i) (obligations : r.obligs s)
+    (next : r.pc.eval s + (ad b i - 0x1000#64) = ad b p)
+    (inside : i + len ≤ code.length := by decide)
+    (independent : allPcIndep ((code.drop i).take len) = true := by rfl)
+    (cost : r.cycles = r.steps := by rfl)
+    (registers : regFilePreserved cl r.st.regs = true := by rfl) :
+    Stp image b r.steps p cl s (r.st.toState s (r.pc.eval s + (ad b i - 0x1000#64))) := by
+  have steps := symRun_reloc run independent (CodeAt.sub resident i len inside) s entry obligations
+  rw [cost] at steps
+  exact ⟨steps, by simpa only [SymState.toState_pc] using next,
+    SymState.regsPreserved registers s _⟩
+
+private theorem straightPC {b off x : Word} {p : Nat}
+    (offset : off + (x - 0x1000#64) = BitVec.ofNat 64 (4 * p)) :
+    x + (b + off - 0x1000#64) = ad b p :=
+  bv_reloc_off b off x _ offset
+
 /-- The address is a word of memory. -/
 abbrev Ok (a : Word) : Prop := accessValid a 8 = true
 
@@ -395,27 +415,27 @@ theorem sA (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b
     ∃ t, Stp image b 2 (if s.getReg .x25 <<< 3 = 0#64 then 71 else 2) [.x12] s t ∧
       t.getReg .x12 = s.getReg .x25 <<< 3 ∧
       ∀ a, t.getMem a = s.getMem a := by
-  refine ⟨_, ⟨symRun_reloc bA rfl (CodeAt.sub hc 0 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
+  refine ⟨_, Stp.ofSlice 0 2 hc bA s hpc (by trivial) ?_,
     (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bA.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
+  dsimp only [bA.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sB (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 2) :
     ∃ t, Stp image b 2 4 [.x5, .x6] s t ∧
       t.getReg .x5 = s.getReg .x10 ∧
       t.getReg .x6 = s.getReg .x10 + s.getReg .x12 ∧
       ∀ a, t.getMem a = s.getMem a := by
-  refine ⟨_, ⟨symRun_reloc bB rfl (CodeAt.sub hc 2 2 (by decide)) s hpc (by trivial), ?_, SymState.regsPreserved rfl s _⟩,
+  refine ⟨_, Stp.ofSlice 2 2 hc bB s hpc (by trivial) ?_,
     (rfl), (rfl), SymState.memEq_of_nil rfl s _⟩
-  rw [SymState.toState_pc]; dsimp only [bB.res, E.eval]; exact bv_reloc_off _ _ _ _ rfl
+  dsimp only [bB.res, E.eval]; exact straightPC rfl
 
 theorem sF (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 4) (h : Ok (s.getReg .x5)) :
     ∃ t, Stp image b 4 (if (s.getReg .x5 + 8#64).toNat < (s.getReg .x6).toNat then 4 else 8) [.x5, .x13] s t ∧
       t.getReg .x5 = s.getReg .x5 + 8#64 ∧
       t.getReg .x13 = s.getReg .x13 + 24#64 ∧
       ∀ a, t.getMem a = if a = s.getReg .x5 then s.getReg .x13 else s.getMem a := by
-  refine ⟨_, ⟨symRun_reloc bF rfl (CodeAt.sub hc 4 4 (by decide)) s hpc (by simp only [Result.obligs, bF.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h), ?_, SymState.regsPreserved rfl s _⟩,
+  refine ⟨_, Stp.ofSlice 4 4 hc bF s hpc (by simp only [Result.obligs, bF.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, BitVec.add_zero]; exact h) ?_,
     (rfl), (rfl), fun a => by simp only [SymState.toState_getMem, bF.res, memEval, Addr.eval, E.eval, BitVec.add_zero]⟩
-  rw [SymState.toState_pc]; dsimp only [bF.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
+  dsimp only [bF.res, E.eval]; exact pcT (by (first | exact cU _ _ | exact cV _ _ | exact cE _ _ | exact cN _ _)) rfl rfl
 
 theorem sG (hc : CodeAt image b CODE_sort) (s : MachineState) (hpc : s.pc = ad b 8) :
     ∃ t, Stp image b 1 9 [.x14] s t ∧
