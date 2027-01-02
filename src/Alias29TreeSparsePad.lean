@@ -39,17 +39,17 @@ theorem saveRun {a : Nat} {x : Node} (hi : a + 24 ≤ 2^24) (al : a % 8 = 0)
     (hp : s.pc = pc 14) (h19 : s.getReg .x19 = W a) (h : NodeRegs s .x10 .x11 .x12 x) :
     ∃ t, Steps Sign.image s 3 3 t ∧ t.pc = pc 17 ∧ Nd t a x ∧ Fr [] [(a,a+24)] s t := by
   have hm := store3 (s := s) (t := saveB.res.toState s) (a := a) (nd := x) (fun _ => rfl)
-    (by omega) (by ev [h19,W,bv_ofNat_add,Nat.add_zero]) (by ev [h19,W,bv_ofNat_add])
-    (by ev [h19,W,bv_ofNat_add]) h.1 h.2.1 h.2.2
+    (by omega) (by simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, h19,W,bv_ofNat_add,Nat.add_zero]) (by simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, h19,W,bv_ofNat_add])
+    (by simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, h19,W,bv_ofNat_add]) h.1 h.2.1 h.2.2
   refine ⟨_,block saveB (by decide) hp ?_,rfl,hm.1,SymState.regsPreserved rfl _ _,hm.2⟩
-  ev [saveB.res,h19,W,bv_ofNat_add]
+  simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, saveB.res,h19,W,bv_ofNat_add]
   refine ⟨?_,?_,?_⟩ <;> exact av8 (by omega) (by omega)
 
 theorem checkRun {j : Nat} (hj : j ≤ 42) (hp : s.pc = pc 17) (h25 : s.getReg .x25 = W j) :
     ∃ t, Steps Sign.image s 2 2 t ∧ t.pc = (if j = 42 then pc 31 else pc 19) ∧
       t.getReg .x5 = 42#64 ∧ Fr [.x5] [] s t := by
   refine ⟨_,block checkB (by decide) hp trivial,?_,rfl,frR rfl rfl _⟩
-  ev [checkB.res,h25,W]
+  simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, checkB.res,h25,W]
   interval_cases j <;> decide
 
 theorem loadRun {j : Nat} (hj : j < 42) (hm : F + 128 ≤ 2^24) (ha : F % 8 = 0)
@@ -60,11 +60,11 @@ theorem loadRun {j : Nat} (hj : j < 42) (hm : F + 128 ≤ 2^24) (ha : F % 8 = 0)
       t.getReg .x15 = W j ∧ t.getReg .x16 = W (42-j) ∧ t.getReg .x17 = 0#64 ∧
       Fr [.x6,.x13,.x14,.x15,.x16,.x17] [] s t := by
   refine ⟨_,block loadB (by decide) hp ?_,?_,?_,rfl,?_,?_,rfl,frR rfl rfl _⟩
-  · ev [loadB.res,sp,W,bv_ofNat_add]; exact av8 (by omega) (by omega)
-  · ev [loadB.res,h5,h25,W]; interval_cases j <;> decide
-  · ev [loadB.res,sp,W,bv_ofNat_add]
-  · ev [loadB.res,h25,BitVec.add_zero]
-  · ev [loadB.res,h5,h25,W]; apply BitVec.eq_of_toNat_eq; simp; omega
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, loadB.res,sp,W,bv_ofNat_add]; exact av8 (by omega) (by omega)
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, loadB.res,h5,h25,W]; interval_cases j <;> decide
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, loadB.res,sp,W,bv_ofNat_add]
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, loadB.res,h25,BitVec.add_zero]
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, loadB.res,h5,h25,W]; apply BitVec.eq_of_toNat_eq; simp; omega
 
 theorem clipRun {j : Nat} (hp : s.pc = (if j < 8 then pc 27 else pc 26))
     (h16 : s.getReg .x16 = W j) :
@@ -78,7 +78,7 @@ theorem nextRun {a j n : Nat} (hp : s.pc = pc 27) (h19 : s.getReg .x19 = W a)
     ∃ t, Steps Sign.image s 2 2 t ∧ t.pc = pc 29 ∧ t.getReg .x19 = W (a + 32) ∧
       t.getReg .x25 = W (j+n) ∧ Fr [.x19,.x25] [] s t := by
   refine ⟨_,block nextB (by decide) hp trivial,rfl,?_,?_,frR rfl rfl _⟩ <;>
-    ev [nextB.res,h19,h25,h16,W,bv_ofNat_add]
+    simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, nextB.res,h19,h25,h16,W,bv_ofNat_add]
 
 theorem jumpRun (hp : s.pc = pc 30) :
     ∃ t, Steps Sign.image s 1 1 t ∧ t.pc = pc 14 ∧ Fr [] [] s t :=
@@ -88,16 +88,16 @@ theorem popRun (hp : s.pc = pc 31) (hm : F + 128 ≤ 2^24) (ha : F % 8 = 0) (sp 
     ∃ t, Steps Sign.image s 4 4 t ∧ t.pc = s.getMem (W (F+104)) &&& ~~~1#64 ∧
       t.getReg .x19 = 0#64 ∧ t.getReg .x25 = s.getMem (W (F+120)) ∧ Fr [.x1,.x19,.x25] [] s t := by
   refine ⟨_,block popB (by decide) hp ?_,?_,rfl,?_,frR rfl rfl _⟩
-  · ev [popB.res,sp,W,bv_ofNat_add]
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, popB.res,sp,W,bv_ofNat_add]
     refine ⟨?_,?_⟩ <;> exact av8 (by omega) (by omega)
-  all_goals ev [popB.res,sp,W,bv_ofNat_add,BitVec.add_zero] <;> rfl
+  all_goals simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, popB.res,sp,W,bv_ofNat_add,BitVec.add_zero] <;> rfl
 
 theorem startRun (_hl : lf < htN 3) (_hi : i < htL 3) (hp : s.pc = pc 6)
     (h18 : s.getReg .x18 = W lf) (h27 : s.getReg .x27 = W i) :
     ∃ t, Steps Sign.image s 8 14 t ∧ t.pc = pc 14 ∧ t.getReg .x19 = W (addr lf i 0) ∧
       t.getReg .x25 = 0#64 ∧ Fr [.x5,.x6,.x19,.x25] [] s t := by
   refine ⟨_,block startB (by decide) hp trivial,rfl,?_,rfl,frR rfl rfl _⟩
-  ev [startB.res,h18,h27,W,addr,bv_ofNat_mul,bv_ofNat_add]
+  simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, startB.res,h18,h27,W,addr,bv_ofNat_mul,bv_ofNat_add]
   congr 1
   omega
 
@@ -108,7 +108,7 @@ theorem pushRun (hp : s.pc = pc 3) (hm : F + 128 ≤ 2^24) (ha : F % 8 = 0) (sp 
   have q : ∀ i j : Nat, i < 128 → j < 128 → i ≠ j → W (F+i) ≠ W (F+j) :=
     fun i j hi hj h => by rw [ne_eq,W,W,ofNat_inj (by omega) (by omega)]; omega
   refine ⟨_,block pushB (by decide) hp ?_,rfl,?_,?_,?_,SymState.regsPreserved rfl _ _,?_⟩
-  · ev [pushB.res,sp,W,bv_ofNat_add]
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, pushB.res,sp,W,bv_ofNat_add]
     refine ⟨?_,?_,?_⟩ <;> exact av8 (by omega) (by omega)
   · unfold W at q sp
     simp only [W,Result.toState_getMem,pushB.res,memEval,Addr.eval,E.eval,sp,bv_ofNat_add]
@@ -132,7 +132,7 @@ theorem entryRun (hp : s.pc = Sign.PC_CODE_SG_ht_leaf + 0x114#64) (h8 : s.getReg
   have b := block entryB (by decide) (show u.pc = pc 0 from p) trivial
   have f : Fr [.x5] [] u (entryB.res.toState u) := frR rfl rfl _
   refine ⟨_,a.trans b,?_,?_,g.trans f.1 (by decide) (by decide),fun z _ => m z⟩
-  · ev [entryB.res,u8]; decide
+  · simp only [Result.toState_getReg, Result.toState_pc, Result.obligs, Oblig.all, Oblig.holds, Addr.eval, E.eval, BinOp.eval, CmpOp.eval, RegFile.get, BitVec.toNat_ofNat, Nat.reducePow, Nat.reduceMod, entryB.res,u8]; decide
   · rw [f.1 .x1 (by decide),r]; rfl
 
 
