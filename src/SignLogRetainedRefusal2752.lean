@@ -1,4 +1,5 @@
 import SignLogRetainedDispatch2752
+import SignLogIndexedRetry2752
 
 /-! See SignLogRetainedIssue2752.md. -/
 namespace Alias29.U2752.LogCap

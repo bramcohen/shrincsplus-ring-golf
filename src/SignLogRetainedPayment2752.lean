@@ -1,6 +1,7 @@
 import SignLogCapBridge2752
 import SignLogCapIssueCaller2752
 import SignLogRetainedRefusal2752
+import SignLogRetainedSearch2752
 
 /-! See SignLogRetainedIssue2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
