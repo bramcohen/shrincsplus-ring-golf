@@ -49,6 +49,17 @@ and `ret.keptBoot` identifies the retained words with those of
 indices `0, 0` with the same original tree. Apply the supplier
 at `owner_startup` and this `Started` witness.
 
+The issuer also needs the exact initial-state proof. Expose the
+common boot argument as `Returned.initialKeptScan`, a conjunction
+of the physical link, `OwnerStartup`, `Started`, and `ScanKept`.
+Both the link endpoint and the scan state are
+`evalWithAnswerFn h (startup sk m)`. Project the last three
+conjuncts for the existing `Returned.initialIssue` statement.
+For `initialKeptOfPaid`, package that same endpoint with its link
+and scan, and apply the paid supplier to the two startup witnesses.
+This shares the boot proof and lets issuance consume its original
+initial-state interface through the narrow stopped module.
+
 ## Fuel and stopping
 
 Induct on the fuel of `Issues entry h m (mark p) (visit sk m)
