@@ -8,14 +8,15 @@ namespace Uniform2752.Reader.Prep.Measure.Snapshot
 
 open ShrincsGolf OracleComp
 open Alias29.Images.Tree (seed128)
-open Alias29.U2752 (legacy2752 SignerLog Top)
-open Alias29.U2752.Signer (TopTokens)
-open Alias29.U2754.Images (Bank)
+open Alias29.U2752 (legacy2752)
+open _root_.Alias29.U2752.SignerLog renaming sub → signSub
+open _root_.Alias29.U2752.Top renaming markFor → markForLeaf
+open _root_.Alias29.U2752.Signer.TopTokens renaming mark → tokenMark
+open _root_.Alias29.U2754.Images.Bank renaming book → bankBook
 open Uniform2752.Reader.Program (queryList)
 open Uniform2752.Reader.PlaceLayers (layerLeaves)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (TopReplay)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay renaming normalized → normalizedTop
 
 open Alias29.Contest (extend)
 open Alias29.Digest (Answer)
@@ -36,7 +37,8 @@ open Uniform2752.Reader.ConcreteKernel (msgCoordinates spliceMsg cleanTab cleanT
 open Uniform2754.Compiler (Raw)
 open Uniform2754.Compiler.Tape.ReaderService (Panel)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (Signing SignedRow Menu Supplier ReturnChoice msg_low)
+  (Signing SignedRow Menu msg_low)
+open _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.Supplier renaming Var → SupplierVar
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay (seedEq)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank messages)
@@ -78,7 +80,7 @@ def pairCarry (pair : Node × Node) : Carry point2752 :=
 theorem check_iff_pick (pair : Node × Node)
     (m : _root_.Short2755.Primary.RootGame.Alias29.Census.Mask (Fin 512)) (w : BitVec 256) :
     Draw2754P.check point2752 m (pairCarry pair) w.toFin = true ↔
-      ∃ s, pick (TopTokens.mark pair) w = some s ∧ s ∈ m.allowed := by
+      ∃ s, pick (tokenMark pair) w = some s ∧ s ∈ m.allowed := by
   by_cases h : good w
   · have hb := (good_iff w).mp h
     change _root_.Alias29.U2754.DigestP.good point2752
@@ -87,10 +89,10 @@ theorem check_iff_pick (pair : Node × Node)
       decide_eq_true_eq]
     generalize layout (⟨w,h⟩ : _root_.Uniform2752.Digest.Accepted) = v
     rcases v with ⟨⟨s,q,z,r,k,j⟩,t⟩
-    change (s ∈ m.allowed ∧ t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩) ↔
-      ∃ u, (if t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩ then some s else none) =
+    change (s ∈ m.allowed ∧ t = tokenMark pair ⟨s,q,z,r,k,j⟩) ↔
+      ∃ u, (if t = tokenMark pair ⟨s,q,z,r,k,j⟩ then some s else none) =
         some u ∧ u ∈ m.allowed
-    by_cases ht : t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩
+    by_cases ht : t = tokenMark pair ⟨s,q,z,r,k,j⟩
     · rw [if_pos ht]
       constructor
       · exact fun h' => ⟨s,rfl,h'.1⟩
@@ -103,7 +105,7 @@ theorem check_iff_pick (pair : Node × Node)
     simp [Draw2754P.check, pick, h, hb]
 
 def picked (pair : Node × Node) (w : BitVec 256) (p : Place) : Prop :=
-  pick (TopTokens.mark pair) w = some p
+  pick (tokenMark pair) w = some p
 
 theorem read_eq_of_pick {pair : Node × Node} {w : BitVec 256} {p : Place}
     (hit : picked pair w p) : (Draw2754P.read point2752 w.toFin).1 = p := by
@@ -174,10 +176,10 @@ theorem signing_isSome_iff_pick {V : Type} (r : Signing) (menu : Menu V) (H : Ha
     (r.digest menu H k).isSome = true ↔
       ∃ p, picked r.pair (H (msg k.1 k.2)) p ∧ r.accepted p := by
   let w := H (msg k.1 k.2)
-  change (((pick (TopTokens.mark r.pair) w).bind
+  change (((pick (tokenMark r.pair) w).bind
     (fun q => if held r.accepted q then some w.toFin else none)).isSome = true) ↔
     ∃ q, picked r.pair w q ∧ r.accepted q
-  cases e : pick (TopTokens.mark r.pair) w with
+  cases e : pick (tokenMark r.pair) w with
   | none => simp [picked, e]
   | some p =>
     by_cases h : r.accepted p <;> simp [held, picked, e, h]
@@ -259,7 +261,7 @@ theorem keep_service_word {V : Type} (r : Signing) (menu : Menu V) (H : Hash)
 
 #print axioms keep_service_word
 
-variable (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+variable (a : Adversary signSub.sizes) (Q : ℕ)
     (input : Input legacy2752.sizes .sign)
 
 theorem reference_frame {coin : Draw} (u : Snapshot (domain a Q) coin) (k : Salt × Message) :
@@ -317,9 +319,9 @@ theorem digest_frame_iff {coin : Draw} {V : Type} (u : Snapshot (domain a Q) coi
 open FrameDigest (allowed pairCarry picked)
 
 theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
@@ -338,9 +340,9 @@ theorem digest_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
   exact FrameDigest.agree_iff_at_pick _ _
 
 theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
@@ -357,9 +359,9 @@ theorem digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) c
   simp only [FrameDigest.allowed_iff_usable_keep, ok, true_and]
 
 theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let r := posteriorRowWith a Q input u x owner menu game shell tree rule
@@ -377,9 +379,9 @@ theorem digest_live_frame_iff_paid_success {coin : Draw} (u : Snapshot (domain a
   simp only [rowDecisions, FrameDigest.keep, mem_keep_decisions_iff]
 
 theorem digest_live_frame_eq_of_success {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
@@ -407,9 +409,9 @@ theorem digest_live_frame_eq_of_success {coin : Draw} (u : Snapshot (domain a Q)
   exact (digest_frame_iff a Q input u r.signing r.menu x.1 k).2 (hit.trans decoder.symm)
 
 theorem digest_live_frame_iff_reverse_reach {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (words : ∀ i < total, u.reference (bank a Q) ((allSched 0).tp i (u.placed (bank a Q))) =
@@ -433,32 +435,32 @@ theorem placed_frame_word {coin : Draw} (u : Snapshot (domain a Q) coin)
     (by omega) (by omega)).trans (reference_frame a Q u k)
 
 theorem normalized_placed_eq_of_top_triples {D : Finset Query} {coin : Draw}
-    (u : Snapshot D coin) (hb : Bank.book ⊆ D)
-    (triples : Top.triples (evalWithAnswerFn (TopReplay.mixed u.raw (u.placed hb))
+    (u : Snapshot D coin) (hb : bankBook ⊆ D)
+    (triples : _root_.Alias29.U2752.Top.triples (evalWithAnswerFn (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed u.raw (u.placed hb))
           (layerLeaves 0 3 0)) =
-        Top.triples (evalWithAnswerFn (TopReplay.mixed u.raw (u.reference hb))
+        _root_.Alias29.U2752.Top.triples (evalWithAnswerFn (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed u.raw (u.reference hb))
           (layerLeaves 0 3 0))) :
-    TopReplay.normalized u.raw (u.placed hb) = TopReplay.normalized u.raw (u.reference hb) := by
-  have scan : TopReplay.scan u.raw (u.placed hb) = TopReplay.scan u.raw (u.reference hb) := by
-    unfold TopReplay.scan
+    normalizedTop u.raw (u.placed hb) = normalizedTop u.raw (u.reference hb) := by
+  have scan : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed hb) = _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.reference hb) := by
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan
     rw [triples]
-  have same (q : Query) (seen : q ∈ queryList (u.placed hb) (TopReplay.scan u.raw (u.placed hb))) :
+  have same (q : Query) (seen : q ∈ queryList (u.placed hb) (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed hb))) :
       u.placed hb q = u.reference hb q := by
-    have cls := (TopReplay.treeList (TopReplay.scan u.raw (u.placed hb)) (u.placed hb)
-      (Top.scan_queries TopReplay.scanTags _) q seen).2
+    have cls := (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.treeList (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed hb)) (u.placed hb)
+      (_root_.Alias29.U2752.Top.scan_queries _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scanTags _) q seen).2
     exact placed_eq_reference_of_unclassified u hb cls
   have run := (Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq
-    (TopReplay.scan u.raw (u.placed hb)) (u.placed hb) (u.reference hb) same).2
-  unfold TopReplay.normalized
+    (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed hb)) (u.placed hb) (u.reference hb) same).2
+  unfold normalizedTop
   rw [← scan,run]
 
 theorem normalized_placed_eq_of_reference_scanInput {coin : Draw}
     (u : Snapshot (domain a Q) coin) (seed : SeedWords)
-    (reference : Top.triples
-        (evalWithAnswerFn (TopReplay.mixed u.raw (u.reference (bank a Q))) (layerLeaves 0 3 0)) =
+    (reference : _root_.Alias29.U2752.Top.triples
+        (evalWithAnswerFn (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.mixed u.raw (u.reference (bank a Q))) (layerLeaves 0 3 0)) =
       scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))) :
-    TopReplay.normalized u.raw (u.placed (bank a Q)) =
-      TopReplay.normalized u.raw (u.reference (bank a Q)) :=
+    normalizedTop u.raw (u.placed (bank a Q)) =
+      normalizedTop u.raw (u.reference (bank a Q)) :=
   normalized_placed_eq_of_top_triples u (bank a Q)
     ((placed_top_triples_eq_scanInput a Q u seed).trans reference.symm)
 
@@ -466,31 +468,31 @@ theorem normalized_placed_eq_of_reference_scanInput {coin : Draw}
 def canonicalTagTopPair {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) :
     Option (Alias29.Images.FieldTree.Node × Alias29.Images.FieldTree.Node) :=
   let tags := scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))
-  (evalWithAnswerFn (u.reference (bank a Q)) (Top.scanFull.run tags)).map Top.scanFull.pair
+  (evalWithAnswerFn (u.reference (bank a Q)) (_root_.Alias29.U2752.Top.scanFull.run tags)).map _root_.Alias29.U2752.Top.scanFull.pair
 
 theorem normalized_placed_eq_canonicalTagTopPair {coin : Draw}
     (u : Snapshot (domain a Q) coin) (seed : SeedWords) :
-    TopReplay.normalized u.raw (u.placed (bank a Q)) = canonicalTagTopPair a Q u seed := by
-  let scan := TopReplay.scan u.raw (u.placed (bank a Q))
-  have tags : scan = Top.scanFull.run
+    normalizedTop u.raw (u.placed (bank a Q)) = canonicalTagTopPair a Q u seed := by
+  let scan := _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed (bank a Q))
+  have tags : scan = _root_.Alias29.U2752.Top.scanFull.run
       (scanInput (tau (bank a Q) 3 0 (shift a Q seed u.posteriorOrdinary))) := by
-    change TopReplay.scan u.raw (u.placed (bank a Q)) = _
-    unfold TopReplay.scan
+    change _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan u.raw (u.placed (bank a Q)) = _
+    unfold _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scan
     rw [placed_top_triples_eq_scanInput a Q u seed]
   have agree (q : Query) (seen : q ∈ queryList (u.placed (bank a Q)) scan) :
       u.placed (bank a Q) q = u.reference (bank a Q) q := by
-    have off := (TopReplay.treeList scan (u.placed (bank a Q))
-      (Top.scan_queries TopReplay.scanTags _) q seen).2
+    have off := (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.treeList scan (u.placed (bank a Q))
+      (_root_.Alias29.U2752.Top.scan_queries _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scanTags _) q seen).2
     exact placed_eq_reference_of_unclassified u (bank a Q) off
   have run := (Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan
     (u.placed (bank a Q)) (u.reference (bank a Q)) agree).2
-  unfold TopReplay.normalized canonicalTagTopPair
+  unfold normalizedTop canonicalTagTopPair
   rw [← tags,← run]
 
 theorem placed_keep_digest_iff_tokens {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -502,7 +504,7 @@ theorem placed_keep_digest_iff_tokens {coin : Draw} (u : Snapshot (domain a Q) c
     service.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
       ∀ p, p ∈ FrameDigest.keep f → (picked src.pair w p ∨ picked old.pair w p) →
-        Top.markFor src.pair p.2.2.2.val = Top.markFor old.pair p.2.2.2.val := by
+        markForLeaf src.pair p.2.2.2.val = markForLeaf old.pair p.2.2.2.val := by
   intro src old r w f service
   have word := placed_frame_word a Q u k
   have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
@@ -525,9 +527,9 @@ theorem placed_keep_digest_iff_tokens {coin : Draw} (u : Snapshot (domain a Q) c
 #print axioms placed_keep_digest_iff_tokens
 
 theorem placed_mask_digest_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (A : Uniform2752.Digest.Place → Prop) (k : Salt × Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -536,7 +538,7 @@ theorem placed_mask_digest_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) 
     let service : Signing := { r.signing with accepted := A }
     let w := observedWords a Q u.posteriorOrdinary k
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (service.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
       ∀ p, picked service.pair w p → (A p ↔ p ∈ FrameDigest.keep f)) := by
@@ -553,15 +555,15 @@ theorem placed_mask_digest_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) 
   have decoder : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true ↔
       ∃ p, picked service.pair w p ∧ p ∈ FrameDigest.keep f := by
     rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
-    have mark : TopTokens.mark service.pair = TopTokens.mark old.pair := marks
+    have mark : tokenMark service.pair = tokenMark old.pair := marks
     simp only [FrameDigest.picked,← mark,FrameDigest.allowed_iff_usable_keep,usable,true_and]
   rw [digest_frame_iff_of_word a Q input u service r.menu x.1 k (u.placed (bank a Q)) word,
     ← FrameDigest.eq_true_iff_eq,signing,decoder,FrameDigest.agree_iff_at_pick] <;> rfl
 
 theorem placed_digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -569,7 +571,7 @@ theorem placed_digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (r.signing.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
       ∀ p, picked r.signing.pair w p → (src.Wins (domain a Q) p ↔ p ∈ FrameDigest.keep f)) := by
@@ -578,9 +580,9 @@ theorem placed_digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain
     (src.Wins (domain a Q)) k live marks
 
 theorem placed_digest_live_frame_iff_capped_visit {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -588,7 +590,7 @@ theorem placed_digest_live_frame_iff_capped_visit {coin : Draw} (u : Snapshot (d
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let w := observedWords a Q u.posteriorOrdinary k
     let f := rowDecisions a Q input u.posteriorOrdinary x.1
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (r.signing.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
       ∀ p, picked r.signing.pair w p → p ∈ FrameDigest.keep f → HasCappedVisit src (domain a Q) p) := by
@@ -607,7 +609,7 @@ private theorem classify_of_msgCoordinate {q : Query} (mem : q ∈ msgCoordinate
   exact classify_msg s m
 
 private theorem reference_eq_at_nonmessage_of_splice {D : Finset Query} {coin : Draw}
-    (u v : Snapshot D coin) (hb : Bank.book ⊆ D)
+    (u v : Snapshot D coin) (hb : bankBook ⊆ D)
     (words : ↥msgCoordinates → BitVec 256)
     (raw : v.raw = u.raw) (ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words)
     (q : Query) (offMsg : q ∉ msgCoordinates) :
@@ -634,10 +636,10 @@ theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
     (u v : Snapshot (domain a Q) coin) (seed : SeedWords)
     (words : ↥msgCoordinates → BitVec 256)
     (raw : v.raw = u.raw) (ordinary : v.posteriorOrdinary = spliceMsg u.posteriorOrdinary words) :
-    TopReplay.normalized v.raw (v.reference (bank a Q)) =
-        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
-      TopReplay.normalized v.raw (v.placed (bank a Q)) =
-        TopReplay.normalized u.raw (u.placed (bank a Q)) := by
+    normalizedTop v.raw (v.reference (bank a Q)) =
+        normalizedTop u.raw (u.reference (bank a Q)) ∧
+      normalizedTop v.raw (v.placed (bank a Q)) =
+        normalizedTop u.raw (u.placed (bank a Q)) := by
   constructor
   · rw [← v.clean_pair_reference (bank a Q), ← u.clean_pair_reference (bank a Q),
       raw, ordinary, cleanTab_spliceMsg]
@@ -662,19 +664,19 @@ theorem normalized_top_pairs_eq_of_message_splice {coin : Draw}
       normalized_placed_eq_canonicalTagTopPair a Q u seed]
     unfold canonicalTagTopPair
     rw [tags]
-    let scan := Top.scanFull.run (scanInput (tau (bank a Q) 3 0
+    let scan := _root_.Alias29.U2752.Top.scanFull.run (scanInput (tau (bank a Q) 3 0
       (shift a Q seed u.posteriorOrdinary)))
     have agree (q : Query) (seen : q ∈ queryList (v.reference (bank a Q)) scan) :
         v.reference (bank a Q) q = u.reference (bank a Q) q := by
       apply same
       intro mem
-      have tree := (TopReplay.treeList scan (v.reference (bank a Q))
-        (Top.scan_queries TopReplay.scanTags _) q seen).1
+      have tree := (_root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.treeList scan (v.reference (bank a Q))
+        (_root_.Alias29.U2752.Top.scan_queries _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.TopReplay.scanTags _) q seen).1
       rw [classify_of_msgCoordinate mem] at tree
       exact tree
     rw [(Uniform2752.Reader.FocusedFoot.queryList_and_eval_eq scan _ _ agree).2]
 
-theorem exists_off_window_frame {V : Type} (src : ReturnChoice.Source V) (m : Message) :
+theorem exists_off_window_frame {V : Type} (src : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source V) (m : Message) :
     ∃ k : Salt × Message, k.2 = m ∧ ∀ n : Message, ∀ i : ℕ, i < 2^25 →
       (sourceSaltAt src n i, n) ≠ k := by
   let window : Finset Salt :=
@@ -701,9 +703,9 @@ theorem exists_off_window_frame {V : Type} (src : ReturnChoice.Source V) (m : Me
   exact Finset.mem_image.mpr ⟨i, Finset.mem_range.mpr room, same⟩
 
 theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message) (goodWord bad : BitVec 256)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (accepted : frameDecoder a Q input u.raw u.posteriorOrdinary x.1 goodWord =
@@ -712,10 +714,10 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
       (sourceSaltAt (posteriorPlacedSourceWith a Q input u x owner menu) m i, m) ≠ k) :
     ∃ v : Snapshot (domain a Q) coin, v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
       frameLive a Q input v.posteriorOrdinary x.1 = true ∧
-      TopReplay.normalized v.raw (v.reference (bank a Q)) =
-        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
-      TopReplay.normalized v.raw (v.placed (bank a Q)) =
-        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
+      normalizedTop v.raw (v.reference (bank a Q)) =
+        normalizedTop u.raw (u.reference (bank a Q)) ∧
+      normalizedTop v.raw (v.placed (bank a Q)) =
+        normalizedTop u.raw (u.placed (bank a Q)) ∧
       (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
        r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
          frameDecoder a Q input v.raw v.posteriorOrdinary x.1
@@ -738,7 +740,7 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
     intro m i room
     let j : Salt × Message := (sourceSaltAt src m i, m)
     have different : j ≠ k := outside m i room
-    change pick (TopTokens.mark src.pair) (v.placed (bank a Q) (msg j.1 j.2)) ≠ some p
+    change pick (tokenMark src.pair) (v.placed (bank a Q) (msg j.1 j.2)) ≠ some p
     rw [placed_frame_word a Q v j, frames j]
     simp [lookup, different, pick, invalid]
   have pairs := normalized_top_pairs_eq_of_message_splice a Q u v x.1 words rfl ordinary
@@ -763,9 +765,9 @@ theorem off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
       simpa [v, lookup] using accepted
 
 theorem exists_off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (m : Message) (goodWord bad : BitVec 256)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
     (accepted : frameDecoder a Q input u.raw u.posteriorOrdinary x.1 goodWord =
@@ -773,10 +775,10 @@ theorem exists_off_window_frame_mismatch {coin : Draw} (u : Snapshot (domain a Q
     ∃ (k : Salt × Message) (v : Snapshot (domain a Q) coin),
       k.2 = m ∧ v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
       frameLive a Q input v.posteriorOrdinary x.1 = true ∧
-      TopReplay.normalized v.raw (v.reference (bank a Q)) =
-        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
-      TopReplay.normalized v.raw (v.placed (bank a Q)) =
-        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
+      normalizedTop v.raw (v.reference (bank a Q)) =
+        normalizedTop u.raw (u.reference (bank a Q)) ∧
+      normalizedTop v.raw (v.placed (bank a Q)) =
+        normalizedTop u.raw (u.placed (bank a Q)) ∧
       (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
        r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
          frameDecoder a Q input v.raw v.posteriorOrdinary x.1
@@ -802,19 +804,19 @@ theorem live_keep_nonempty (f : Failures)
     exact empty ⟨p,Finset.mem_filter.mpr ⟨hp,survives⟩⟩
 
 theorem live_off_window_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (m : Message)
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true)
     : ∃ goodWord : BitVec 256,
     ∃ (k : Salt × Message) (v : Snapshot (domain a Q) coin),
       k.2 = m ∧ v.raw = u.raw ∧ v.privateCoin = u.privateCoin ∧
       frameLive a Q input v.posteriorOrdinary x.1 = true ∧
-      TopReplay.normalized v.raw (v.reference (bank a Q)) =
-        TopReplay.normalized u.raw (u.reference (bank a Q)) ∧
-      TopReplay.normalized v.raw (v.placed (bank a Q)) =
-        TopReplay.normalized u.raw (u.placed (bank a Q)) ∧
+      normalizedTop v.raw (v.reference (bank a Q)) =
+        normalizedTop u.raw (u.reference (bank a Q)) ∧
+      normalizedTop v.raw (v.placed (bank a Q)) =
+        normalizedTop u.raw (u.placed (bank a Q)) ∧
       (let r := posteriorPlacedRowWith a Q input v x owner menu game shell tree rule
        r.signing.digest r.menu (v.placed (bank a Q)) k = none ∧
          frameDecoder a Q input v.raw v.posteriorOrdinary x.1
@@ -842,9 +844,9 @@ theorem live_off_window_mismatch {coin : Draw} (u : Snapshot (domain a Q) coin)
 /-- Universal readback over message coordinates forces both compared tokens.
 The observations at one fixed salt and message suffice. -/
 theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message) (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
     let old := posteriorSourceWith a Q input u x owner menu
@@ -856,7 +858,7 @@ theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
       service.digest r.menu (v.placed (bank a Q)) k =
         frameDecoder a Q input v.raw v.posteriorOrdinary x.1
           (observedWords a Q v.posteriorOrdinary k)) ↔
-      TopTokens.mark src.pair = TopTokens.mark old.pair := by
+      tokenMark src.pair = tokenMark old.pair := by
   intro src old
   let f := rowDecisions a Q input u.posteriorOrdinary x.1
   have test (v : Snapshot (domain a Q) coin) (words : ↥msgCoordinates → BitVec 256)
@@ -869,7 +871,7 @@ theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
         frameDecoder a Q input v.raw v.posteriorOrdinary x.1
           (observedWords a Q v.posteriorOrdinary k) ↔
         ∀ p, p ∈ FrameDigest.keep f → (picked src.pair w p ∨ picked old.pair w p) →
-          Top.markFor src.pair p.2.2.2.val = Top.markFor old.pair p.2.2.2.val := by
+          markForLeaf src.pair p.2.2.2.val = markForLeaf old.pair p.2.2.2.val := by
     have on : frameLive a Q input v.posteriorOrdinary x.1 = true := by
       unfold frameLive at live ⊢
       rw [ordinary,rowDecisions_splice]
@@ -890,7 +892,7 @@ theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
   constructor
   · intro agree
     have forced (p : Place) (mem : p ∈ FrameDigest.keep f) :
-        Top.markFor src.pair p.2.2.2.val = Top.markFor old.pair p.2.2.2.val := by
+        markForLeaf src.pair p.2.2.2.val = markForLeaf old.pair p.2.2.2.val := by
       obtain ⟨w,hit⟩ := Uniform2752.Digest.KeptTokens.exists_picked src.pair p
       let words := frameWords.symm (fun _ => w)
       let v : Snapshot (domain a Q) coin :=
@@ -922,9 +924,9 @@ theorem keep_splice_iff_marks {coin : Draw} (u : Snapshot (domain a Q) coin)
 #print axioms keep_splice_iff_marks
 
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (m : Message) (i : ℕ) (room : i < 2^25) {trial : Trial Empty}
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -932,7 +934,7 @@ theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snaps
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let k := (sourceSaltAt src m i,m)
     src.Fits (domain a Q) trial →
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (∀ j < i, sourcePickAt src m j = none) →
     (∀ p, sourcePickAt src m i = some p → src.menu.active p) →
     r.signing.digest r.menu (u.placed (bank a Q)) k =
@@ -945,7 +947,7 @@ theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snaps
       r.signing.accepted p ↔ p ∈ FrameDigest.keep f := by
     have hit : sourcePickAt src m i = some p := by
       unfold sourcePickAt
-      change pick (TopTokens.mark r.signing.pair) (u.placed (bank a Q) (msg k.1 k.2)) = some p
+      change pick (tokenMark r.signing.pair) (u.placed (bank a Q) (msg k.1 k.2)) = some p
       rw [word]
       exact selected
     exact posteriorPlacedWins_iff_shiftedKeep_after_digest_misses a Q input u x owner menu p m i room
@@ -954,9 +956,9 @@ theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snaps
     rule k live marks).2 bridge
 
 theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
-    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (m : Message) {trial : Trial Empty}
     (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
     let src := posteriorPlacedSourceWith a Q input u x owner menu
@@ -964,7 +966,7 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
     let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
     let k := (sourceFirstSalt src m,m)
     src.Fits (domain a Q) trial →
-    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    tokenMark src.pair = tokenMark old.pair →
     (∀ p, sourceFirstPick src m = some p → src.menu.active p) →
     r.signing.digest r.menu (u.placed (bank a Q)) k =
       frameDecoder a Q input u.raw u.posteriorOrdinary x.1 (observedWords a Q u.posteriorOrdinary k) := by
@@ -988,9 +990,9 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 
 theorem service_candidate_frame {coin : Draw} (u : Snapshot (domain a Q) coin)
     (i : Fin (decoded a Q input).N)
-    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
-    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
-    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu SupplierVar)
+    (game : Game Answer) (shell : Panel signSub.sizes Empty)
+    (tree : Raw signSub.sizes Bool) (rule : _root_.Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.ReturnChoice.Source.ReceiptRule)
     (k : Salt × Message)
     (on : frameLive a Q input u.posteriorOrdinary ((decoded a Q input).dec u.raw u.posteriorOrdinary i).1 = true)
     (guards :
