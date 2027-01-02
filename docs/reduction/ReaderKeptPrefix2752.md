@@ -139,3 +139,26 @@ of the reached run.
 This argument applies to the placed PrefixMask consumer. Live frame
 agreement still requires equal normalized marks. It supplies no
 reachability witness for the row that accepts exactly Wins.
+
+## Exact mark requirement
+
+One can check less than equality of the two mark functions. For a
+live frame let L and R be the normalized placed and reference pairs.
+Check the opposite-child token only at a kept place selected by at
+least one of L and R on the observed word. This condition is both
+necessary and sufficient for the placed keep service to agree with
+the measured decoder. The estimated added query count is zero. The
+measured split in Top.markFor is at leaf index 256, so over all
+frames this checks at most two token equalities.
+
+Indeed, an invalid word makes neither selection. For a valid word
+its layout supplies a single place p and a single token t independently
+of the pair. Both sides reject if p is outside keep. Otherwise each
+side returns the word exactly when t equals its own opposite-child
+token at p. If either succeeds, agreement says both succeed, forcing
+the two tokens to agree by transitivity. Conversely equal tokens at
+such a place transfer success in either direction. If both fail,
+agreement holds without comparing any token. The same criterion for
+every frame follows by universal quantification. Establishing these
+equalities on the actual observed support remains a gap for a decoder
+whose carry is computed from the reference table.
