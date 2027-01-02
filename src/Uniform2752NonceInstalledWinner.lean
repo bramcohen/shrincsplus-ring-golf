@@ -28,7 +28,7 @@ open _root_.Uniform2752.Reader.ConcreteKernel
 open _root_.Uniform2752.Reader.MenuMaskStable
   (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid PhysicalTag lostMass)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -43,23 +43,25 @@ namespace ConcretePopulationSpec
 open _root_.Uniform2752.Reader.ConcreteKernel
 attribute [local irreducible] Bank.book
 
+abbrev installedMove (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (sel : PaidSelector a Q input) :=
+  liftedMove2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+    (Fin (InstalledPosterior.decoded a Q input).N)
+    (installedFresh (input := input) (sel := sel))
+    (installedFresh_same (input := input) (sel := sel))
+
+abbrev installedMemberTab (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) (sel : PaidSelector a Q input) :=
+  liftedMemberTab2752 (F a Q input) (tg a Q input sel).T a (domain a Q) Q
+    (Fin (InstalledPosterior.decoded a Q input).N)
+    (installedFresh (input := input) (sel := sel))
+    (installedFresh_same (input := input) (sel := sel))
+
 structure InstalledRows
     (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
-    (panels : (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T.B →
-      PhysicalTag SignerLog.sub.sizes Empty) : Type 1 where
+    (sel : PaidSelector a Q input)
+    (panels : PaidPanels a Q input sel) : Type 1 where
   d : DirectData (Member
     (F a Q input)
     (tg a Q input sel).T
@@ -107,19 +109,18 @@ structure InstalledRows
       physical i j e' = overlay A y z
   hlive : ∀ u,
     let D := domain a Q
-    let hb := bank a Q
     let F := F a Q input
     let tg := tg a Q input sel
-    live_fresh (liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u)
+    live_fresh (installedMove a Q input sel u)
   hmask : ∀ i j u,
     let D := domain a Q
     let hb := bank a Q
     let F := F a Q input
     let tg := tg a Q input sel
     letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel))
+      installedMemberTab a Q input sel
     let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.mask i j D ⟨liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u, hlive u⟩ =
+    Q_fresh.mask i j D ⟨installedMove a Q input sel u, hlive u⟩ =
       P.mask i j D u
   hfix : ∀ i j u,
     let D := domain a Q
@@ -127,9 +128,9 @@ structure InstalledRows
     let F := F a Q input
     let tg := tg a Q input sel
     letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin (InstalledPosterior.decoded a Q input).N)) D :=
-      liftedMemberTab2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel))
+      installedMemberTab a Q input sel
     let P := plan (compiled (directRows d hb) Q) (sites a Q)
-    Q_fresh.fixedTable i j D ⟨liftedMove2752 F tg.T a D Q (Fin (InstalledPosterior.decoded a Q input).N) (installedFresh (input := input) (sel := sel)) (installedFresh_same (input := input) (sel := sel)) u, hlive u⟩ =
+    Q_fresh.fixedTable i j D ⟨installedMove a Q input sel u, hlive u⟩ =
       P.fixedTable i j D u
   proposal : Rows (tg a Q input sel).T a (domain a Q) (Fin (InstalledPosterior.decoded a Q input).N) →
     Option (tg a Q input sel).T.B
@@ -137,7 +138,6 @@ structure InstalledRows
     Starts × DigTab
   activeCount : ∀ b (r : Starts) (H : DigTab),
     let D := domain a Q
-    let hb := bank a Q
     let F := F a Q input
     let tg := tg a Q input sel
     castQ ((((univ.filter fun e : Rows tg.T a D (Fin (InstalledPosterior.decoded a Q input).N) =>
@@ -154,20 +154,8 @@ structure InstalledRows
 
 variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
-  {sel : (forwardLeaves (domain a Q) (bank a Q)
-      (paidBase (bank a Q) input)).2.2.LiveLeaf
-    (fun k => usable (productFail (L2752 (domain a Q))
-      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-  {panels : (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+  {sel : PaidSelector a Q input}
+  {panels : PaidPanels a Q input sel}
 
 def installedPopulation (R : InstalledRows a Q input sel panels) :
     ConcretePopulationSpec a Q input sel panels where
@@ -204,7 +192,7 @@ def installedPopulation (R : InstalledRows a Q input sel panels) :
     intro e he
     simp [he]
   freshRowCount := by
-    intro b₀ b r H D hb C F tg
+    intro b₀ b r H D F tg
     refine Eq.trans ?_ (R.activeCount b r H)
     refine congrArg (fun X : Finset (Rows tg.T a D (Fin (InstalledPosterior.decoded a Q input).N)) =>
       castQ ((X.card : ℚ) / (Fintype.card (Rows tg.T a D (Fin (InstalledPosterior.decoded a Q input).N)) : ℚ))) ?_

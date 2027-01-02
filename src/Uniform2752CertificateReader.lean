@@ -138,7 +138,7 @@ open _root_.Uniform2752.Reader.ConcreteKernel
 open _root_.Uniform2752.Reader.MenuMaskStable
   (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid PhysicalTag lostMass)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -152,20 +152,8 @@ noncomputable section
 namespace ConcretePopulationSpec
 variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
-  {sel : (forwardLeaves (domain a Q) (bank a Q)
-      (paidBase (bank a Q) input)).2.2.LiveLeaf
-    (fun k => usable (productFail (L2752 (domain a Q))
-      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-  {panels : (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+  {sel : PaidSelector a Q input}
+  {panels : PaidPanels a Q input sel}
   (S : ConcretePopulationSpec a Q input sel panels)
 
 attribute [local irreducible] Bank.book

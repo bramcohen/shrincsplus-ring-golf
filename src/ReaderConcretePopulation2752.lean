@@ -38,7 +38,7 @@ open _root_.Uniform2752.Reader.ConcreteKernel
 open _root_.Uniform2752.Reader.MenuMaskStable
   (replaceTableSlot columnLaw_of_fiber_shift liftedRoom_of_columnLaw)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag)
-open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (PairGrid PhysicalTag lostMass gameAt optionsAt)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -49,96 +49,83 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open scoped ENNReal Classical BigOperators
 noncomputable section
 
+namespace ConcretePopulationSpec
+abbrev D (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := domain a Q
+abbrev hb (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := bank a Q
+abbrev C (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
+  paidBase (bank a Q) input
+abbrev F (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
+  productFail (L2752 (domain a Q))
+    (W2752 (fun _ _ => Ut₀ (bank a Q) (C a Q input))
+      (fun _ _ => Us₀ (bank a Q) (C a Q input))
+      (fun _ _ => Ub₀ (bank a Q) (C a Q input))
+      (fun _ _ => Uo₀ (bank a Q) (C a Q input)))
+abbrev PaidSelector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
+  (forwardLeaves (domain a Q) (bank a Q) (C a Q input)).2.2.LiveLeaf
+    (fun k => usable (F a Q input k)) → Draw
+
+abbrev tg (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (sel : PaidSelector a Q input) :=
+  tagInputs2752 (domain a Q)
+    (fun _ _ => Ut₀ (bank a Q) (C a Q input))
+    (fun _ _ => Us₀ (bank a Q) (C a Q input))
+    (fun _ _ => Ub₀ (bank a Q) (C a Q input))
+    (fun _ _ => Uo₀ (bank a Q) (C a Q input))
+    (bank a Q) (C a Q input) sel
+
+abbrev PaidPanels (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    (input : ShrincsGolf.Input legacy2752.sizes .sign)
+    (sel : PaidSelector a Q input) :=
+  (tg a Q input sel).T.B → PhysicalTag SignerLog.sub.sizes Empty
+
+end ConcretePopulationSpec
+
+open ConcretePopulationSpec (PaidSelector PaidPanels)
+
 /-- Concrete `K0–K3` kernel and `DirectData` specification on `D := PopulationScope.domain a Q`
 for a fixed signing `input`, selector `sel`, and panel map `panels`, using `C := paidBase (bank a Q) input`
 and constant rows `fun _ _ => Ut₀/Us₀/Ub₀/Uo₀ (bank a Q) C`. -/
 structure ConcretePopulationSpec
     (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
-    (panels : (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T.B →
-      PhysicalTag SignerLog.sub.sizes Empty) : Type 1 where
+    (sel : PaidSelector a Q input)
+    (panels : PaidPanels a Q input sel) : Type 1 where
   B_ker : Type
   X_ker : Type
   [finB : Fintype B_ker]
   [finX : Fintype X_ker]
   ker : B_ker → Tables (domain a Q) → X_ker → ℚ
   dk : DecodedKernel ker
-  fresh' : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T a (domain a Q) (Fin dk.N) → Bool
+  fresh' : Rows (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin dk.N) → Bool
   same' : ∀ b l,
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
+    let F := ConcretePopulationSpec.F a Q input
+    let tg := ConcretePopulationSpec.tg a Q input sel
     Fintype.card {e : Rows tg.T a D (Fin dk.N) //
       rowBase tg.T a D (Fin dk.N) e = b ∧ oldEligible F tg.T a D (Fin dk.N) e = l} =
     Fintype.card {e : Rows tg.T a D (Fin dk.N) //
       rowBase tg.T a D (Fin dk.N) e = b ∧ fresh' e = l}
   d : DirectData (Member
-    (productFail (L2752 (domain a Q))
-      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))))
-    (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
+    (ConcretePopulationSpec.F a Q input)
+    (ConcretePopulationSpec.tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N))
-  projBase : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
+  projBase : Rows (ConcretePopulationSpec.tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → B_ker
   projBase_indep : ∀ e₁ e₂, e₁.2.1 = e₂.2.1 → e₁.2.2.2.1 = e₂.2.2.2.1 →
     projBase e₁ = projBase e₂
-  live_fresh : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
+  live_fresh : Rows (ConcretePopulationSpec.tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → Prop
   Q_fresh : Template Empty Supplier.Var live_fresh
-  physical : Half → Half → Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
+  physical : Half → Half → Rows (ConcretePopulationSpec.tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) → Tables (domain a Q)
   fixed : ∀ i j (u : {e // live_fresh e}) q, ¬ Q_fresh.mask i j (domain a Q) u q →
     physical i j u.val q = Q_fresh.fixedTable i j (domain a Q) u q
   allRows : ∀ i j c (y : Tables (domain a Q)),
-    let tg := tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel
+    let tg := ConcretePopulationSpec.tg a Q input sel
     Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) //
       (coinAt tg.T a (domain a Q) _ e, physical i j e) = (c, y)} =
     Fintype.card {e : Rows tg.T a (domain a Q) (Tp (min 4 (Q - 2)) × Fin dk.N) //
@@ -168,21 +155,14 @@ structure ConcretePopulationSpec
       physical i j e' = overlay A y z
   hlive : ∀ u,
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
+    let F := ConcretePopulationSpec.F a Q input
+    let tg := ConcretePopulationSpec.tg a Q input sel
     live_fresh (liftedMove2752 F tg.T a D Q (Fin dk.N) fresh' same' u)
   hmask : ∀ i j u,
     let D := domain a Q
     let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
+    let F := ConcretePopulationSpec.F a Q input
+    let tg := ConcretePopulationSpec.tg a Q input sel
     letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin dk.N)) D :=
       liftedMemberTab2752 F tg.T a D Q (Fin dk.N) fresh' same'
     let P := plan (compiled (directRows d hb) Q) (sites a Q)
@@ -191,53 +171,31 @@ structure ConcretePopulationSpec
   hfix : ∀ i j u,
     let D := domain a Q
     let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
+    let F := ConcretePopulationSpec.F a Q input
+    let tg := ConcretePopulationSpec.tg a Q input sel
     letI : MemberTab (Member F tg.T a D (Tp (min 4 (Q - 2)) × Fin dk.N)) D :=
       liftedMemberTab2752 F tg.T a D Q (Fin dk.N) fresh' same'
     let P := plan (compiled (directRows d hb) Q) (sites a Q)
     Q_fresh.fixedTable i j D ⟨liftedMove2752 F tg.T a D Q (Fin dk.N) fresh' same' u, hlive u⟩ =
       P.fixedTable i j D u
-  tagRow_fresh : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T a (domain a Q) (Fin dk.N) →
-    Option (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B
-  obsHead_fresh : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T a (domain a Q) (Fin dk.N) →
+  tagRow_fresh : Rows (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin dk.N) →
+    Option (ConcretePopulationSpec.tg a Q input sel).T.B
+  obsHead_fresh : Rows (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin dk.N) →
     Starts × DigTab
   hdead : ∀ e, fresh' e = false → tagRow_fresh e = none
   freshRowCount : ∀ b₀ b (r : Starts) (H : DigTab),
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let F := productFail (L2752 D) (W2752 (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C))
-    let tg := tagInputs2752 D (fun _ _ => Ut₀ hb C) (fun _ _ => Us₀ hb C)
-      (fun _ _ => Ub₀ hb C) (fun _ _ => Uo₀ hb C) hb C sel
+    let F := ConcretePopulationSpec.F a Q input
+    let tg := ConcretePopulationSpec.tg a Q input sel
     castQ ((((univ.filter fun e : Rows tg.T a D (Fin dk.N) =>
       tagRow_fresh e = some b ∧ obsHead_fresh e = (r, H)).card : ℚ) /
       (Fintype.card (Rows tg.T a D (Fin dk.N)) : ℚ))) =
     castQ (tg.T.w b) *
       Pr[= r | tab (fun _ : Message =>
-        (config (ReaderCharge.gameAt F tg.T Q
+        (config (gameAt F tg.T Q
           (slots tg.T a Q panels b₀) tg.hu b)).r0Dist)] *
       Pr[= H | tab (fun _ : Salt × Message =>
-        ReaderCharge.optionsAt F tg.T Q
+        optionsAt F tg.T Q
           (slots tg.T a Q panels b₀) b)]
   complete : SignerLog.sub.Completeness
 
@@ -246,44 +204,9 @@ attribute [instance] ConcretePopulationSpec.finB ConcretePopulationSpec.finX
 namespace ConcretePopulationSpec
 variable {a : Adversary SignerLog.sub.sizes} {Q : ℕ}
   {input : ShrincsGolf.Input legacy2752.sizes .sign}
-  {sel : (forwardLeaves (domain a Q) (bank a Q)
-      (paidBase (bank a Q) input)).2.2.LiveLeaf
-    (fun k => usable (productFail (L2752 (domain a Q))
-      (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-  {panels : (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B →
-    PhysicalTag SignerLog.sub.sizes Empty}
+  {sel : PaidSelector a Q input}
+  {panels : PaidPanels a Q input sel}
   (S : ConcretePopulationSpec a Q input sel panels)
-
-abbrev D (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := domain a Q
-abbrev hb (a : Adversary SignerLog.sub.sizes) (Q : ℕ) := bank a Q
-abbrev C (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
-    (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
-  paidBase (bank a Q) input
-abbrev F (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
-    (input : ShrincsGolf.Input legacy2752.sizes .sign) :=
-  productFail (L2752 (domain a Q))
-    (W2752 (fun _ _ => Ut₀ (bank a Q) (C a Q input))
-      (fun _ _ => Us₀ (bank a Q) (C a Q input))
-      (fun _ _ => Ub₀ (bank a Q) (C a Q input))
-      (fun _ _ => Uo₀ (bank a Q) (C a Q input)))
-abbrev tg (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
-    (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q) (C a Q input)).2.2.LiveLeaf
-      (fun k => usable (F a Q input k)) → Draw) :=
-  tagInputs2752 (domain a Q)
-    (fun _ _ => Ut₀ (bank a Q) (C a Q input))
-    (fun _ _ => Us₀ (bank a Q) (C a Q input))
-    (fun _ _ => Ub₀ (bank a Q) (C a Q input))
-    (fun _ _ => Uo₀ (bank a Q) (C a Q input))
-    (bank a Q) (C a Q input) sel
 
 /-- `Nonempty (Fin S.dk.N)` from `decode_kernel`'s `0 < N`. -/
 def neFin : Nonempty (Fin S.dk.N) := ⟨⟨0, S.dk.hN⟩⟩
@@ -441,10 +364,10 @@ theorem rowCount (b₀ b : (tg a Q input sel).T.B) (r : Starts) (H : DigTab) :
       (Fintype.card (Rows (tg a Q input sel).T a (domain a Q) (Fin S.dk.N)) : ℚ))) =
     castQ ((tg a Q input sel).T.w b) *
       Pr[= r | tab (fun _ : Message =>
-        (config (ReaderCharge.gameAt (F a Q input) (tg a Q input sel).T Q
+        (config (gameAt (F a Q input) (tg a Q input sel).T Q
           (slots (tg a Q input sel).T a Q panels b₀) (tg a Q input sel).hu b)).r0Dist)] *
       Pr[= H | tab (fun _ : Salt × Message =>
-        ReaderCharge.optionsAt (F a Q input) (tg a Q input sel).T Q
+        optionsAt (F a Q input) (tg a Q input sel).T Q
           (slots (tg a Q input sel).T a Q panels b₀) b)] := by
   rw [tagRow, obsHead,
     rowCount_card_of_perm (F a Q input) (tg a Q input sel).T a (domain a Q) (Fin S.dk.N)

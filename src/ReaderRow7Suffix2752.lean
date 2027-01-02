@@ -40,6 +40,7 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (PaidSelector tg F)
 open _root_.Uniform2752.Reader.ConcreteKernel (matchedPerm2752 matchedPerm2752_spec oldEligible)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
@@ -295,19 +296,8 @@ then `gridTag = none` implies `¬ usable`. -/
 theorem usable_tag_of_fresh_some
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
     (h_fresh_some : ∀ e, S.fresh' e = true → (S.tagRow_fresh e).isSome = true)
     (i : ReaderCharge.PairGrid (S.P.space (Q - 6))) :
@@ -316,12 +306,12 @@ theorem usable_tag_of_fresh_some
   letI : Nonempty (Fin S.dk.N) := S.neFin
   intro hnone hu
   have hspec := (matchedPerm2752_spec (ConcretePopulationSpec.F a Q input)
-    (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
-    S.fresh' S.same' (gridRow (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
+    (tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
+    S.fresh' S.same' (gridRow (tg a Q input sel).T a (domain a Q) Q
       (Fin S.dk.N) S.P i.1)).2
   have hfr : S.fresh' (matchedPerm2752 (ConcretePopulationSpec.F a Q input)
-      (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
-      S.fresh' S.same' (gridRow (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q) Q
+      (tg a Q input sel).T a (domain a Q) (Fin S.dk.N)
+      S.fresh' S.same' (gridRow (tg a Q input sel).T a (domain a Q) Q
         (Fin S.dk.N) S.P i.1)) = true := by
     rw [hspec, oldEligible, decide_eq_true_eq]
     exact hu
@@ -334,19 +324,8 @@ theorem usable_tag_of_fresh_some
 theorem η_off_of_usable
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
     (η_ev : S.P.space (Q - 6) → Half → Half → Prop)
     (h_fresh_some : ∀ e, S.fresh' e = true → (S.tagRow_fresh e).isSome = true)
@@ -368,22 +347,11 @@ def remainingReaderHypotheses_of_row7_winner
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
     (f : OwnerInputs (Member (ConcretePopulationSpec.F a Q input)
-      (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q)
+      (tg a Q input sel).T a (domain a Q)
       (Tp (min 4 (Q - 2)) × Fin S.dk.N)))
     (ordered : letI := S.memberTab; orderedData S.d (offerInputs input f) = S.d)
     (upper_basis :
@@ -417,7 +385,7 @@ def remainingReaderHypotheses_of_row7_winner
             (GD.U ⟨ω, hu⟩) i))
     (η_ev : (S.winnerSpec f ordered).P.space (Q - 6) → Half → Half → Prop)
     (L_ev : (S.winnerSpec f ordered).P.space (Q - 6) → Half → Half → Prop)
-    (L : (ConcretePopulationSpec.tg a Q input sel).T.B →
+    (L : (tg a Q input sel).T.B →
       List (Entry images2752.sizes) → Query → Finset Answer)
     (hbid : ∀ b es r, (proj.desk b).bid es r = ⟨7, true, fun w => w ∈ L b es r⟩)
     (hcap : ∀ b es r, ((L b es r).card : ℚ) ≤ 2 ^ 256 * physicalCap 7)
@@ -430,7 +398,7 @@ def remainingReaderHypotheses_of_row7_winner
       letI := V.memberTab
       let GD := WalkGates.installedGridData V.rows Q (sites a Q) V.back
       let D := domain a Q
-      let tg := ConcretePopulationSpec.tg a Q input sel
+      let tg := tg a Q input sel
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
@@ -441,7 +409,7 @@ def remainingReaderHypotheses_of_row7_winner
     (h_vis_mark : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6))),
       let V := S.winnerSpec f ordered
       let D := domain a Q
-      let tg := ConcretePopulationSpec.tg a Q input sel
+      let tg := tg a Q input sel
       let F := ConcretePopulationSpec.F a Q input
       let p := proj.panels D tg.T b
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
@@ -471,12 +439,7 @@ def remainingReaderHypotheses_of_row7_winner
         ∃ (xs : List Answer) (y : Answer) m pk (d : Decoded h m) need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
-    (UsE : Rows (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T
+    (UsE : Rows (tg a Q input sel).T
       a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
     (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
     (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
@@ -499,7 +462,7 @@ def remainingReaderHypotheses_of_row7_winner
       letI := V.memberTab
       let GD := WalkGates.installedGridData V.rows Q (sites a Q) V.back
       let D := domain a Q
-      let tg := ConcretePopulationSpec.tg a Q input sel
+      let tg := tg a Q input sel
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
@@ -515,7 +478,7 @@ def remainingReaderHypotheses_of_row7_winner
     (fun b₀ b i htag hηi => by
       let V := S.winnerSpec f ordered
       let D := domain a Q
-      let tg := ConcretePopulationSpec.tg a Q input sel
+      let tg := tg a Q input sel
       let F := ConcretePopulationSpec.F a Q input
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin

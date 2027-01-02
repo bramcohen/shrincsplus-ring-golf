@@ -65,6 +65,7 @@ open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation
   (gridTag gridObs observation_count_le suffix_bill)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (PaidSelector tg F)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
@@ -177,19 +178,8 @@ Only `(3)` (`4.4/4.5` `GridData`, walk/scan/agreeStep, and residual inequalities
 structure RemainingReaderHypotheses
     (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
-    (proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B)
+    (sel : PaidSelector a Q input)
+    (proj : TagLeafProjection (tg a Q input sel).T.B)
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _)) : Type 1 where
   /-- Fee `fee` and bad event `η` on `Ω := S.P.space (Q - 6)`. -/
   fee : PairValues (S.P.space (Q - 6))
@@ -202,14 +192,8 @@ structure RemainingReaderHypotheses
   /-- Per-copy fee and `η` bounds feeding `N7` `suffix_bill` → `localPay`. -/
   hfee : ∀ b₀ b (i : ReaderCharge.PairGrid (S.P.space (Q - 6))),
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-    let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-    let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-    let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-    let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-    let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+    let tg := tg a Q input sel
+    let F := F a Q input
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
@@ -221,14 +205,8 @@ structure RemainingReaderHypotheses
             otherBad := false }
   hη : ∀ b₀ b (i : ReaderCharge.PairGrid (S.P.space (Q - 6))),
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-    let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-    let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-    let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-    let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-    let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+    let tg := tg a Q input sel
+    let F := F a Q input
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
@@ -334,38 +312,17 @@ structure RemainingReaderHypotheses
 def boundsOpenOfInputs
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     {S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _)}
     (h : RemainingReaderHypotheses a Q input sel proj S)
-    (b₀ : (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B) :
+    (b₀ : (tg a Q input sel).T.B) :
     BoundsOpenHypotheses a Q (domain a Q)
       (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
       (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))
-      (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel)
+      (tg a Q input sel)
       proj.leaf b₀ (S.P.space (Q - 6)) S.B.usable (S.B.score a Q) h.fee h.η :=
   letI : Nonempty (Fin S.dk.N) := S.neFin
   letI : Nonempty (S.P.space (Q - 6)) := S.neSpace
@@ -379,12 +336,7 @@ def boundsOpenOfInputs
     atomCount := fun b y =>
       observation_count_le _ _ a (domain a Q) Q (Fin S.dk.N) S.P
         (slots _ a Q (proj.panels (domain a Q) _) b₀)
-        (tagInputs2752 (domain a Q)
-          (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-          (paidBase (bank a Q) input) sel).hu
+        (tg a Q input sel).hu
         S.tagRow S.obsHead (S.rowCount b₀) S.hRows b y
     V := Supplier.Var
     GD := h.GD
@@ -446,19 +398,8 @@ def logReaderOfInputs
     (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
-    (proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B)
+    (sel : PaidSelector a Q input)
+    (proj : TagLeafProjection (tg a Q input sel).T.B)
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
     (h : RemainingReaderHypotheses a Q input sel proj S) :
     LogReader a Q :=

@@ -50,6 +50,7 @@ open _root_.Uniform2752.Reader.PaidCylinder (paidBase)
 open _root_.Uniform2752.Reader.ForwardLeaves (forwardLeaves tagInputs2752)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs)
 open _root_.Uniform2752.Reader.ConcretePopulation (ConcretePopulationSpec)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (PaidSelector tg F)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open ShrincsGolfCandidate.Bgs4.Ext2899.R97 (emptyCore)
@@ -124,19 +125,8 @@ structure ConcreteDirectSpec
     (a : ShrincsGolf.Adversary SignerLog.sub.sizes) (Q : ℕ)
     (low : 380724 ≤ Q) (hi : Q - 2 ≤ 2 ^ 127)
     (input : ShrincsGolf.Input legacy2752.sizes .sign)
-    (sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw)
-    (proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B)
+    (sel : PaidSelector a Q input)
+    (proj : TagLeafProjection (tg a Q input sel).T.B)
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _)) : Type 1 where
   /-- `R.13.4.4`: `IssuedEvidence` supplied by `winnerEvidence` / `winnerSpecEvidence`
   (off legacy `routedRows`). -/
@@ -194,14 +184,8 @@ structure ConcreteDirectSpec
     letI := S.memberTab
     let GD := WalkGates.installedGridData S.rows Q (sites a Q) S.back
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-    let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-    let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-    let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-    let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-    let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+    let tg := tg a Q input sel
+    let F := F a Q input
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
@@ -210,14 +194,8 @@ structure ConcreteDirectSpec
       rowFee (LiveFees.r6Row S.B GD ⟨i.1, hu⟩) (Q - 6) ≤ s.rateSum g u
   h_suffix_hit : ∀ b₀ b (i : ReaderCharge.PairGrid (S.P.space (Q - 6))),
     let D := domain a Q
-    let hb := bank a Q
-    let C := paidBase hb input
-    let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-    let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-    let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-    let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-    let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-    let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+    let tg := tg a Q input sel
+    let F := F a Q input
     let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
     let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
     letI : Nonempty (Fin S.dk.N) := S.neFin
@@ -245,12 +223,7 @@ structure ConcreteDirectSpec
         Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T)
   /-- `R.13.7` (`5.1`, audit D7): pre-exchange `Nonterm`/`PairEv` 256-bit target-count data fed
   into `ReaderPopSuppliers2752.hL_pop_of_preExchange` to prove `hL_pop`. -/
-  UsE : Rows (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T
+  UsE : Rows (tg a Q input sel).T
     a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop
   hUsE : ∀ e d, S.B.usable (e.1, e.2, d) → UsE e
   hL_off : ∀ ω a' s', ¬ S.B.usable ω → ¬ L_ev ω a' s'
@@ -272,19 +245,8 @@ def remainingReaderHypotheses_of_spec
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     {S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _)}
     (spec : ConcreteDirectSpec a Q low hi input sel proj S) :
     RemainingReaderHypotheses a Q input sel proj S :=
@@ -425,17 +387,8 @@ def remainingReaderHypotheses_of_spec
       (messages a Q) (directScan S.d (bank a Q) Q (sites a Q) S.back)
       PoolReadout.secret S.readout.destinationAt S.readout.secretAt S.readout.commonCoins
       spec.upper_basis spec.h_upper_rows ev spec.h_rank_ev issuedEv
-      (lostMass (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))))
-        (tagInputs2752 (domain a Q)
-          (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-          (paidBase (bank a Q) input) sel).T)
+      (lostMass (F a Q input)
+        (tg a Q input sel).T)
       S.count).1
     hKb := fun ω => WalkGates.drawCharge_at S.B π
       (clearIssue (runTrial S.rows Q (sites a Q) S.back (trials a Q))) copies ω
@@ -447,22 +400,11 @@ variable
     {a : ShrincsGolf.Adversary SignerLog.sub.sizes} {Q : ℕ}
     {low : 380724 ≤ Q} {hi : Q - 2 ≤ 2 ^ 127}
     {input : ShrincsGolf.Input legacy2752.sizes .sign}
-    {sel : (forwardLeaves (domain a Q) (bank a Q)
-        (paidBase (bank a Q) input)).2.2.LiveLeaf
-      (fun k => usable (productFail (L2752 (domain a Q))
-        (W2752 (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-          (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input))) k)) → Draw}
-    {proj : TagLeafProjection (tagInputs2752 (domain a Q)
-      (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-      (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-      (paidBase (bank a Q) input) sel).T.B}
+    {sel : PaidSelector a Q input}
+    {proj : TagLeafProjection (tg a Q input sel).T.B}
     (S : ConcretePopulationSpec a Q input sel (proj.panels (domain a Q) _))
     (f : OwnerInputs (Member (ConcretePopulationSpec.F a Q input)
-      (ConcretePopulationSpec.tg a Q input sel).T a (domain a Q)
+      (tg a Q input sel).T a (domain a Q)
       (Tp (min 4 (Q - 2)) × Fin S.dk.N)))
     (ordered : letI := S.memberTab; orderedData S.d (offerInputs input f) = S.d)
 
@@ -519,14 +461,8 @@ variable
       letI := V.memberTab
       let GD := WalkGates.installedGridData V.rows Q (sites a Q) V.back
       let D := domain a Q
-      let hb := bank a Q
-      let C := paidBase hb input
-      let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-      let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-      let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-      let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-      let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-      let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+      let tg := tg a Q input sel
+      let F := F a Q input
       let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
@@ -536,14 +472,8 @@ variable
     (h_suffix_hit : ∀ b₀ b (i : ReaderCharge.PairGrid ((S.winnerSpec f ordered).P.space (Q - 6))),
       let V := S.winnerSpec f ordered
       let D := domain a Q
-      let hb := bank a Q
-      let C := paidBase hb input
-      let Ut := fun (_ : RawTable) (_ : SecretKey) => Ut₀ hb C
-      let Us := fun (_ : RawTable) (_ : SecretKey) => Us₀ hb C
-      let Ub := fun (_ : RawTable) (_ : SecretKey) => Ub₀ hb C
-      let Uo := fun (_ : RawTable) (_ : SecretKey) => Uo₀ hb C
-      let tg := tagInputs2752 D Ut Us Ub Uo hb C sel
-      let F := productFail (L2752 D) (W2752 Ut Us Ub Uo)
+      let tg := tg a Q input sel
+      let F := F a Q input
       let s := (proj.panels D tg.T b).tag (machinePrograms images2752) a (Q - 2)
       let g := ReaderCharge.gameAt F tg.T Q (slots tg.T a Q (proj.panels D tg.T) b₀) tg.hu b
       letI : Nonempty (Fin V.dk.N) := V.neFin
@@ -568,12 +498,7 @@ variable
         ∃ (xs : List Answer) (y : Answer), ∃ m pk, ∃ (d : Decoded h m), ∃ need log g r T,
           Machine pg (key a' s') h m pk d es need log ∧
           Nonempty (Installed pg (key a' s') h m d es need point2752 xs y (η_ev ω.1 a' s') g r T))
-    (UsE : Rows (tagInputs2752 (domain a Q)
-        (fun _ _ => Ut₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Us₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Ub₀ (bank a Q) (paidBase (bank a Q) input))
-        (fun _ _ => Uo₀ (bank a Q) (paidBase (bank a Q) input)) (bank a Q)
-        (paidBase (bank a Q) input) sel).T
+    (UsE : Rows (tg a Q input sel).T
       a (domain a Q) (Tp (min 4 (Q - 2)) × Fin S.dk.N) × Tables (domain a Q) → Prop)
     (hUsE : ∀ e d, (S.winnerSpec f ordered).B.usable (e.1, e.2, d) → UsE e)
     (hL_off : ∀ ω a' s', ¬ (S.winnerSpec f ordered).B.usable ω → ¬ L_ev ω a' s')
