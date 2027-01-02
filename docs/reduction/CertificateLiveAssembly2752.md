@@ -3,7 +3,7 @@
 In Uniform2752Certificate2752 the target is
 
 ```lean
-theorem images2752_certificate
+theorem images2752_certificate_of_live
     (x : ∀ sk, FreshCut.LiveEstimates (D := certificate_domain sk) sk (treeF sk) (markF sk))
     (reader : ∀ (a : ShrincsGolf.Adversary images2752.sizes) (Q : ℕ),
       380724 ≤ Q → Q - 2 ≤ 2^127 → Nonempty (ReaderCharge.Log.ReaderInputs a Q))
