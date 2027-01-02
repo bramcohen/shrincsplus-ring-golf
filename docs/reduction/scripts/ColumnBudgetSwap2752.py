@@ -32,3 +32,16 @@ M=F(5713,4379)*F(2786815191,10**6)+rho*F(48299*100+9322,1000)
 assert hh<=981 and M<=10544
 assert 28080+10544<=40000 and 9625+10544==20169 and 20169+981==21150
 print("heavy and repair bounds",float(hh),float(M))
+
+# Frontier for the existing 9625 fee cap.
+b=F(108586245,10**6)*4002/4379
+fixed=b+92+F(2,10**10)
+P=F(5713,4379)*F(2786815191,10**6)
+dmax=int((F(1150)/rho-fixed)*T)
+joint=int(((11525-P)/rho-fixed-F(9322,1000))*T)
+assert (dmax,joint)==(644188467,5584610697)
+for u in range(16,22):
+    d=5284316+114961936+F(u,16)*398252556
+    late=F(int(10*((joint-d)/T-1250-F(4271,2))),10)
+    assert d<=dmax and d+T*(1250+F(4271,2)+late)<=joint
+    print(F(u,16),d,late)
