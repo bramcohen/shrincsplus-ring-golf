@@ -1285,6 +1285,98 @@ theorem ordinalCouple_active_eq {Q I : Type} [DecidableEq Q] [DecidableEq I]
   simp only [Function.update_self] at hω_eq hz_eq
   exact ⟨hω_eq.trans (hun.1 q hq), hz_eq.trans (hun.2 idx hidx)⟩
 
+/-- Reconstruct the cursor by replaying the answers already observed. -/
+def replayedRequest {State Q I : Type} (initial : State)
+    (next : State → Option (Q × I)) (advance : State → BitVec 256 → State)
+    (_ : ℕ) (answers : List (BitVec 256)) : Option (Q × I) :=
+  next (answers.foldl advance initial)
+
+/-- Each active request in the physical prefix keeps its answer at its final ordinal rank. -/
+theorem ordinalCouple_of_replayed_prefix {State Q I : Type} [DecidableEq Q] [DecidableEq I]
+    (initial : State) (next : State → Option (Q × I))
+    (advance : State → BitVec 256 → State)
+    (z₀ : Q → BitVec 256) (ω₀ : I → BitVec 256)
+    (state : ℕ → State) (site : ℕ → Q × I) (len horizon : ℕ) (covered : len ≤ horizon)
+    (start : state 0 = initial)
+    (scheduled : ∀ t < len, next (state t) = some (site t))
+    (transition : ∀ t < len, state (t + 1) = advance (state t) (z₀ (site t).1))
+    (queryDistinct : ∀ i j, i < j → j < len → (site i).1 ≠ (site j).1)
+    (rankDistinct : ∀ i j, i < j → j < len → (site i).2 ≠ (site j).2) :
+    ∀ t < len, (ordinalCouple (replayedRequest initial next advance) horizon (z₀, ω₀)).2
+      (site t).2 = z₀ (site t).1 := by
+  let request := replayedRequest initial next advance
+  let before (t : ℕ) := coupleRun request t (z₀, ω₀)
+  let Matches (t : ℕ) :=
+    (before t).hist.foldl advance initial = state t ∧ (before t).stopped = false ∧
+      (∀ q ∈ (before t).usedQ, ∃ k < t, (site k).1 = q) ∧
+      (∀ i ∈ (before t).usedI, ∃ k < t, (site k).2 = i)
+  have fresh (t : ℕ) (ht : t < len) (matchState : Matches t) :
+      request t (before t).hist = some (site t) ∧
+        (site t).1 ∉ (before t).usedQ ∧ (site t).2 ∉ (before t).usedI := by
+    refine ⟨?_, ?_, ?_⟩
+    · change next ((before t).hist.foldl advance initial) = some (site t)
+      rw [matchState.1]
+      exact scheduled t ht
+    · intro used
+      obtain ⟨k, hk, eq⟩ := matchState.2.2.1 _ used
+      exact queryDistinct k t hk ht eq
+    · intro used
+      obtain ⟨k, hk, eq⟩ := matchState.2.2.2 _ used
+      exact rankDistinct k t hk ht eq
+  have replay : ∀ t ≤ len, Matches t := by
+    intro t
+    induction t with
+    | zero =>
+      intro _
+      exact ⟨start.symm, rfl, fun _ h => False.elim (List.not_mem_nil h),
+        fun _ h => False.elim (List.not_mem_nil h)⟩
+    | succ t ih =>
+      intro ht
+      have lt : t < len := Nat.lt_of_succ_le ht
+      have prior := ih (Nat.le_of_lt lt)
+      obtain ⟨req, unusedQ, unusedI⟩ := fresh t lt prior
+      have zEq : (before t).z (site t).1 = z₀ (site t).1 :=
+        (coupleRun_unused request z₀ ω₀ t).1 _ unusedQ
+      have step : before (t + 1) =
+          { z := Function.update (before t).z (site t).1 ((before t).ω (site t).2)
+            ω := Function.update (before t).ω (site t).2 (z₀ (site t).1)
+            hist := (before t).hist ++ [z₀ (site t).1]
+            usedQ := (site t).1 :: (before t).usedQ
+            usedI := (site t).2 :: (before t).usedI
+            stopped := false } := by
+        change coupleStep request t (before t) = _
+        simp [coupleStep, prior.2.1, req, unusedQ, unusedI, zEq]
+      refine ⟨?_, ?_, ?_, ?_⟩
+      · change (before (t + 1)).hist.foldl advance initial = state (t + 1)
+        rw [step]
+        simp only [List.foldl_append]
+        change advance ((before t).hist.foldl advance initial) (z₀ (site t).1) = state (t + 1)
+        rw [prior.1]
+        exact (transition t lt).symm
+      · change (before (t + 1)).stopped = false
+        rw [step]
+      · intro q used
+        change q ∈ (before (t + 1)).usedQ at used
+        rw [step, List.mem_cons] at used
+        rcases used with equal | earlier
+        · subst q
+          exact ⟨t, Nat.lt_succ_self t, rfl⟩
+        · obtain ⟨k, hk, eq⟩ := prior.2.2.1 q earlier
+          exact ⟨k, hk.trans (Nat.lt_succ_self t), eq⟩
+      · intro i used
+        change i ∈ (before (t + 1)).usedI at used
+        rw [step, List.mem_cons] at used
+        rcases used with equal | earlier
+        · subst i
+          exact ⟨t, Nat.lt_succ_self t, rfl⟩
+        · obtain ⟨k, hk, eq⟩ := prior.2.2.2 i earlier
+          exact ⟨k, hk.trans (Nat.lt_succ_self t), eq⟩
+  intro t ht
+  have info := replay t (Nat.le_of_lt ht)
+  obtain ⟨req, unusedQ, unusedI⟩ := fresh t ht info
+  exact (ordinalCouple_active_eq request (ht.trans_le covered) z₀ ω₀
+    info.2.1 req unusedQ unusedI).1
+
 private theorem uncoupleRun_replay {Q I : Type} [DecidableEq Q] [DecidableEq I]
     (stepReq : ℕ → List (BitVec 256) → Option (Q × I)) (T : ℕ)
     (z₀ : Q → BitVec 256) (ω₀ : I → BitVec 256) :
@@ -1408,6 +1500,7 @@ theorem expect_ordinal_coupled_le {Q I : Type}
 #print axioms post_setup_subcylinders
 #print axioms post_setup_partition_of_prefix
 #print axioms ordinalCouple_active_eq
+#print axioms ordinalCouple_of_replayed_prefix
 #print axioms ordinalUncouple_ordinalCouple
 #print axioms ordinalCoupleEquiv
 #print axioms expect_ordinal_coupled_le
