@@ -18,7 +18,7 @@ open Alias29.U2752 (legacy2752 SignerLog Top)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.Contest (extend)
 open Alias29.Images.Tree (seed128 htN)
-open Alias29.U2754.Images (Address Bank RawTable install request untouched)
+open Alias29.U2754.Images (Address Bank RawTable install request scatter select untouched)
 open Uniform2752.Reader.PlaceLayers
   (cls clsK cls_none cls_prfL idxL treesL treesL_le chainsL widthL plainL allSched
     allSched_occurrence allSched_zero_occurs_iff allSched_tp allSched_cls total allTrees all_placed allTrees_step_zero_mem
@@ -243,6 +243,59 @@ theorem undo_placed_read_off_coefficients {D : Finset Query} (raw : RawTable) (H
     change (some (H (Uniform2752.Reader.PM.UpperWalk.unmove raw H q.val))).getD 0 = H q.val
     simp only [Uniform2752.Reader.PM.UpperWalk.unmove,tag,Option.getD_some]
   | some k => exact Uniform2752.Reader.PM.UpperWalk.undoPlaced raw H hb q.val k tag
+
+private theorem undo_placed_outside {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) {q : Query} (outside : q ∉ D) :
+    (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb q = 0 := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  have off : cls q = none := by
+    cases tag : cls q with
+    | none => rfl
+    | some k =>
+      exact (outside (hb (Uniform2752.Reader.PM.UpperWalk.bank
+        (Uniform2752.Reader.PM.UpperWalk.step tag)))).elim
+  change u.placed hb q = 0
+  rw [placed_eq_reference_of_unclassified u hb off,u.reference_eq_extend hb]
+  simp only [extend,dif_neg outside]
+
+theorem undo_placed_eq_reinstall {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) :
+    (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb =
+      extend D ∅ (install (seed128 0) D (Snapshot.cover hb 0) raw (fun d => H d.val)) := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  funext q
+  change u.placed hb q =
+    extend D ∅ (install (seed128 0) D (Snapshot.cover hb 0) raw (fun d => H d.val)) q
+  by_cases inside : q ∈ D
+  · by_cases coefficient : ∃ a, request (seed128 0) a = q
+    · obtain ⟨a,rfl⟩ := coefficient
+      rw [Uniform2752.Reader.PM.UpperWalk.placedAt u hb a,
+        Uniform2752.Reader.PM.UpperWalk.rawAt,extend,dif_pos inside]
+      change scatter raw a =
+        install (seed128 0) D (Snapshot.cover hb 0) raw (fun d => H d.val)
+          (select (seed128 0) D (Snapshot.cover hb 0) a)
+      exact (Uniform2754.Calls.Fair.fill_at _ _ _ a).symm
+    · have off (a : Address) : request (seed128 0) a ≠ q := fun eq => coefficient ⟨a,eq⟩
+      rw [extend,dif_pos inside,untouched _ _ _ _ _ _ off]
+      exact undo_placed_read_off_coefficients raw H hb ⟨q,inside⟩ off
+  · rw [extend,dif_neg inside]
+    exact undo_placed_outside raw H hb inside
+
+theorem undo_placed_eq_installed {D : Finset Query} (raw : RawTable) (H : Hash)
+    (hb : Bank.book ⊆ D) (coefficient : CoeffAt 0 raw H)
+    (outside : ∀ q ∉ D, H q = 0) :
+    (Uniform2752.Reader.PM.UpperWalk.undo raw H D).placed hb = H := by
+  let u := Uniform2752.Reader.PM.UpperWalk.undo raw H D
+  funext q
+  change u.placed hb q = H q
+  by_cases inside : q ∈ D
+  · by_cases on : ∃ a, request (seed128 0) a = q
+    · obtain ⟨a,rfl⟩ := on
+      rw [Uniform2752.Reader.PM.UpperWalk.placedAt u hb a,
+        Uniform2752.Reader.PM.UpperWalk.rawAt,coefficient a]
+    · exact undo_placed_read_off_coefficients raw H hb ⟨q,inside⟩
+        (fun a eq => on ⟨a,eq⟩)
+  · exact (undo_placed_outside raw H hb inside).trans (outside q inside).symm
 
 theorem undo_placed_mixed_eq {D : Finset Query} (raw : RawTable) (H : Hash)
     (hb : Bank.book ⊆ D) :
@@ -898,6 +951,8 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 #print axioms placed_eq_reference_of_direct
 #print axioms placed_eq_reference_of_other_byte
 #print axioms undo_placed_read_off_coefficients
+#print axioms undo_placed_eq_reinstall
+#print axioms undo_placed_eq_installed
 #print axioms undo_placed_mixed_eq
 #print axioms undo_placed_normalized_top
 #print axioms trueReply_eq_iff_retained_eq
