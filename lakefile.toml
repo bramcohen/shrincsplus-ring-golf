@@ -36896,6 +36896,7 @@ globs = [
   "SignLogCapMomentReplayKeys2752",
   "SignLogCapMomentReplayPrice2752",
   "SignLogCapMomentResidueCutoffSupply2752",
+  "SignLogCapMomentRootAskExhaust2752",
   "SignLogCapMomentRootOfferPayloads2752",
   "SignLogCapMomentRootOfferProgress2752",
   "SignLogCapMomentScanBoundary2752",

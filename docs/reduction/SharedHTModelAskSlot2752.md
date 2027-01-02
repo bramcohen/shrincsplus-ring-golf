@@ -29,6 +29,17 @@ same offset rules. These equations compose along the path to the
 frame described by a word block. The model and physical layouts
 use the same child offsets and the double-tip scratch order.
 
+The root split is exhaustive, including an empty child. For any
+`k : Fin M.T`, compare `k.val` with `M.left.T`. If it is smaller,
+take the left index with the same value. Otherwise subtract
+`M.left.T`; the inequality `k.val < M.left.T + M.right.T` proves
+that this is a valid right index. The two embedding equations
+recover `k` exactly, and `RootModel.ask_at_left/right` gives its
+query. This closes the purely numeric root split. It does not yet
+identify a native packet or a physical site. The exact two-block
+offset is read directly from `RootModel.T`, `eL` and `eR` in
+`SignLogCapNondraw2752.lean`; no run-time or memory figure is claimed.
+
 In a replay under the completed catalogue, the physical tip
 header supplies the installed rank. For a double tip the earlier
 read already identified the scratch word, so the second packet
