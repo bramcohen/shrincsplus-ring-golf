@@ -174,3 +174,21 @@ values of treesL for layers 3, 2, 1 and 0. The generic
 Replacement.endpoints congruence has a different purpose and
 can stay stated for every n. The physical comparison here
 only uses the scheduled indices.
+
+## The projected word is the stored chain node
+
+The final endpoint steps are 41 and 52, where the physical
+chain uses chainNodeOf. For a reply a, the low 121 bits of a
+are the low term in project a. Extracting 64 bits from bit
+128 gives a.toNat / 2^128 % 2^64. Reducing that at modulus
+131 and shifting left by 121 gives the high term. The sum
+is below 131 * 2^121, hence below 2^129, so making the
+129-bit node does not truncate it. This proves
+(project a).val = (chainNodeOf a).toNat.
+
+Combining this identity with normalizedShift_tau turns each
+paid triple entry into the natural value of the physical
+chain node at that endpoint. Existing chainNodeOf_parts
+then describes its low, middle and high machine words.
+An application to stored triples still needs the execution
+record identifying which physical chain words were stored.
