@@ -54,12 +54,14 @@ theorem middle_total : total M = readerGamma * total (middle M) := by
   refine sum_congr rfl fun ω _ => sum_congr rfl fun a _ => sum_congr rfl fun s _ => ?_
   rw [middle, mul_comm, div_mul_cancel₀ _ gamma_pos.ne']
 
+omit [Fintype Ω] in
 theorem exact_budget (ω : Ω) (a s : Fin (2^128)) :
     floorQ * Jx ω + D ω a s + readerGamma' * middle M ω a s + A ω a s +
       floorQ * balance Jx D M A T ω a s = T ω a s := by
   rw [balance, mul_comm floorQ (_ / floorQ), div_mul_cancel₀ _ floor_pos.ne']
   ring
 
+omit [Fintype Ω] in
 theorem exact_correction (ω : Ω) :
     119808 * (∑ a, ∑ s, allowance Us Jx D M A T ω a s) =
       (∑ a, ∑ s, balance Jx D M A T ω a s) +
@@ -136,5 +138,56 @@ theorem feasible_iff (m0 : ∀ ω a s, 0 ≤ M ω a s) :
 #print axioms sufficient
 #print axioms maximal
 #print axioms feasible_iff
+end
+end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.SignedPayment
+
+namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.SignedPayment
+open Finset
+open Short2755.Windows (floorQ)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxHeartbeats 1800000
+set_option exponentiation.threshold 2000
+
+variable {Ω : Type} [Fintype Ω] (Us : Ω → Prop) (Jx : Ω → ℚ) (D M A T : Grid Ω)
+
+/-- Total charge excluding forced launches and misses. -/
+def charges : ℚ :=
+  floorQ * total (fun ω _ _ => Jx ω) + total D +
+    (1 + 1/2^60 - 119808 * floorQ) * total M + total A
+
+def credit : ℚ :=
+  base Ω + total T + floorQ * (∑ ω, correction Us ω)
+
+theorem accounting :
+    base Ω + 119808 * floorQ * total (allowance Us Jx D M A T) +
+      charges Jx D M A = credit Us T := by
+  have budget : floorQ * total (fun ω _ _ => Jx ω) + total D +
+      readerGamma' * total (middle M) + total A +
+      floorQ * total (balance Jx D M A T) = total T := by
+    unfold total
+    simp only [mul_sum, ← sum_add_distrib]
+    exact sum_congr rfl fun ω _ => sum_congr rfl fun j _ =>
+      sum_congr rfl fun k _ => exact_budget Jx D M A T ω j k
+  rw [readerGamma', mul_assoc _ readerGamma, ← middle_total] at budget
+  have corr : 119808 * total (allowance Us Jx D M A T) =
+      total (balance Jx D M A T) + 119808 * total M + ∑ ω, correction Us ω := by
+    unfold total
+    rw [mul_sum, mul_sum, ← sum_add_distrib, ← sum_add_distrib]
+    exact sum_congr rfl fun ω _ => exact_correction Us Jx D M A T ω
+  unfold charges credit
+  rw [mul_comm 119808 floorQ, mul_assoc floorQ 119808, corr, ← budget]
+  ring
+
+theorem two_bounds (P U B : ℚ) :
+    P + max 0 (U - B) ≤ base Ω + 119808 * floorQ * total (allowance Us Jx D M A T) ↔
+    charges Jx D M A + P ≤ credit Us T ∧
+    charges Jx D M A + P + U ≤ credit Us T + B := by
+  rw [← accounting Us Jx D M A T, add_max, max_le_iff]
+  constructor <;> rintro ⟨h, k⟩ <;> constructor <;> linarith only [h, k]
+
+#print axioms accounting
+#print axioms two_bounds
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.SignedPayment
