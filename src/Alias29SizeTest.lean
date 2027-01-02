@@ -19,5 +19,5 @@ abbrev SZ (u q j k : Nat) := shapeSafe q j (phase u q k) ∧ singleSafe q (unifo
 theorem szOf {u q j k : Nat} {c v : Nat → Nat}
     (hc : c = phase u q k) (hv : v = uniform u q k)
     (h : shapeSafe q j c ∧ singleSafe q v := by decide +kernel) : SZ u q j k := by
-  rwa [← hc, ← hv]
+  subst c v; exact h
 end Alias29.Integer
