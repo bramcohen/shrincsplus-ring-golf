@@ -2,7 +2,7 @@ import ReaderMeasureSeedFootprint2752
 import ReaderMeasureSnapshotPosterior2752
 import ReaderMeasureMatch2752
 import ReaderMeasurePlaced2752
-import SignLogInstalledGridPool2752
+import SignLogInstalledGridCapacity2752
 
 /-! A placed measured book with retention at the sampled posterior seed. -/
 namespace Uniform2752.Reader.Prep.Measure
@@ -16,7 +16,10 @@ open Alias29.U2754.Images (Address Bank RawTable gather gather_bij scatter selec
 open Uniform2752.Reader.PaidCylinder (paidBase)
 open Uniform2752.Reader.FocusedOwner (E)
 open Uniform2752.Reader.FocusedFoot (focusedFoot focusedFoot_same focused_replace)
-open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (Payload kernel seedFoot seedFoot_laws)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior
+  (Payload kernel seedFoot seedFoot_laws seedFoot_observations rowDecisions carryOfTop observedWords)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+  (overlay)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (domain bank)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
@@ -167,10 +170,74 @@ theorem paidRows (n : ℕ) :
     ((f.placement.routes.projection n).key b).2.2
     (fun d keep => (f.placement.routes.untouched n b d (f.protects i d (.inl keep))).symm)
 
+/-- The ordinary source table after the measured pairing writes physical values. -/
+def writtenOrdinary (i : f.direct.pad.Index) (v : Query → Ans) : Tables (domain a Q) :=
+  (f.placement.routes.put i v).1.2.2
+
+theorem written_observations (i : f.direct.pad.Index) (v : Query → Ans) :
+    rowDecisions a Q input (f.writtenOrdinary i v) (f.seed i.1.2.1) =
+      rowDecisions a Q input i.1.2.2 (f.seed i.1.2.1) ∧
+    carryOfTop i.1.1.1 (f.writtenOrdinary i v) = carryOfTop i.1.1.1 i.1.2.2 ∧
+    observedWords a Q (f.writtenOrdinary i v) = observedWords a Q i.1.2.2 := by
+  have agree : ∀ d, seedFoot a Q input i.1.1.1 (f.seed i.1.2.1) (f.extra i.1.2.1) i.1.2.2 d →
+      i.1.2.2 d = f.writtenOrdinary i v d := by
+    intro d keep
+    have no : (f.placement.routes.link i).send (.inl d) = none :=
+      f.protects (f.direct.drop i) d (.inr (.inl keep))
+    exact ((f.placement.routes.link i).untouched (f.direct.pad.words i) v no).symm
+  obtain ⟨decisions, carry, words⟩ :=
+    seedFoot_observations a Q input i.1.1.1 (f.seed i.1.2.1) (f.extra i.1.2.1) agree
+  exact ⟨decisions.symm, carry.symm, words.symm⟩
+
+/-- The source coordinates changed by the actual ordinary part of the pairing. -/
+def ordinaryMask (i : f.direct.pad.Index) (d : ↥(domain a Q)) : Prop :=
+  ∃ q, (f.placement.routes.link i).send (.inl d) = some q
+
+def overlayWrite (i : f.direct.pad.Index) (z : Tables (domain a Q)) (fallback : Query → Ans) :
+    Query → Ans := fun q =>
+  match (f.placement.routes.link i).slot q with
+  | some (.inl d) => z d
+  | _ => fallback q
+
+theorem written_overlay (i : f.direct.pad.Index) (z : Tables (domain a Q)) (fallback : Query → Ans) :
+    f.writtenOrdinary i (f.overlayWrite i z fallback) = overlay (f.ordinaryMask i) i.1.2.2 z := by
+  funext d
+  let p := f.placement.routes.link i
+  have basis : f.writtenOrdinary i (f.overlayWrite i z fallback) d =
+      p.write (f.direct.pad.words i) (f.overlayWrite i z fallback) (.inl d) := rfl
+  rw [basis]
+  unfold overlay
+  cases send : p.send (.inl d) with
+  | none =>
+    have no : ¬ f.ordinaryMask i d := by
+      rintro ⟨q, same⟩
+      change p.send (.inl d) = some q at same
+      rw [send] at same
+      cases same
+    rw [if_neg no]
+    exact p.untouched _ _ send
+  | some q =>
+    have yes : f.ordinaryMask i d := ⟨q, send⟩
+    have slot := (p.inverse (.inl d) q).mp send
+    rw [if_pos yes, p.hit _ _ send]
+    change (match p.slot q with | some (.inl e) => z e | _ => fallback q) = z d
+    rw [slot]
+
+theorem overlay_observations (i : f.direct.pad.Index) (z : Tables (domain a Q)) :
+    let y := overlay (f.ordinaryMask i) i.1.2.2 z
+    rowDecisions a Q input y (f.seed i.1.2.1) = rowDecisions a Q input i.1.2.2 (f.seed i.1.2.1) ∧
+    carryOfTop i.1.1.1 y = carryOfTop i.1.1.1 i.1.2.2 ∧
+    observedWords a Q y = observedWords a Q i.1.2.2 := by
+  have ok := f.written_observations i (f.overlayWrite i z (fun _ => 0))
+  rw [f.written_overlay i z (fun _ => 0)] at ok
+  exact ok
+
 #print axioms record_eq
 #print axioms ordinary_kernel
 #print axioms reference_kernel
 #print axioms paidRows
+#print axioms written_observations
+#print axioms overlay_observations
 
 end SeedFactory
 end
