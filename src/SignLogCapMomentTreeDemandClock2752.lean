@@ -1,13 +1,17 @@
 import SignLogCapMomentHTCouple2752
-import SignLogUpperFront2752
+import SignLogUpperCharge2752
 import Uniform2754CallsScan
 
 /-! Physical draw clocks and the recursive ordinary tree budget.
 See docs/reduction/SharedTreeDemandClock2752.md. -/
 
 namespace Alias29.U2752.LogCap.Price
-open ShrincsGolfCandidate.Match (disc lt_tauH)
-open Alias29.U2752.LogHeap.Logical.Upper (Line Front)
+open ShrincsGolfCandidate.Match (disc disc_prefix lt_tauH)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.LowerFrames (count)
+open Alias29.U2752.LogHeap.Logical (Heap made_none)
+open Alias29.U2752.LogHeap.Logical.Upper (Line Front Demand Board line counter)
+open Uniform2752.GiveUp.LogRows.Orders (Label)
 open Uniform2752.Trees (Shape)
 open Uniform2752.Salt (Tape reach)
 open Classical
@@ -40,6 +44,59 @@ theorem front_draw_before_reach {R V : Type} [Fintype R] [DecidableEq R] [Nonemp
 theorem next_child_rank_lt {t u : ℕ} (before : t < u) :
     (t % 2 = 0 → t/2 < (u+1)/2) ∧ (t % 2 = 1 → t/2 < u/2) := by
   constructor <;> omega
+
+/-- A pending output forces the current empty frontier to precede a sufficient cutoff. -/
+theorem front_before_budget_cut {V : Type} {q : Line V} {n t T c : ℕ}
+    (front : Front q n t []) (needed : n < T) (supply : T ≤ (q.past c).length) : t < c := by
+  by_contra! atOrPast
+  have growth : (q.past c).length ≤ (q.past t).length :=
+    (disc_prefix q.test q.left q.right atOrPast).length_le
+  obtain ⟨_,used,len,parts⟩ := front
+  rw [parts,List.append_nil,len] at growth
+  omega
+
+/-- The ordinal at a pending root key lies inside any prefix containing that key. -/
+theorem demand_ordinal_lt {V W : Type} {q : Line V} {f : V × V → W} {n T : ℕ}
+    {x : W} {xs : List W} (unique : (q.allPairs.map f).Nodup)
+    (wanted : Demand q f n (x::xs)) (early : x ∈ (q.allPairs.map f).take T) : n < T := by
+  unfold Demand at wanted
+  rw [List.map_drop] at wanted
+  obtain ⟨tail,eq⟩ := wanted
+  have atHead : ((q.allPairs.map f).drop n)[0]? = some x := by simp [← eq]
+  rw [List.getElem?_drop,Nat.add_zero] at atHead
+  obtain ⟨k,found⟩ := List.mem_iff_getElem?.mp early
+  obtain ⟨inTake,_⟩ := List.getElem?_eq_some_iff.mp found
+  have kSmall : k < T := inTake.trans_le (List.length_take_le _ _)
+  rw [List.getElem?_take_of_lt kSmall] at found
+  obtain ⟨_,atN⟩ := List.getElem?_eq_some_iff.mp atHead
+  obtain ⟨_,atK⟩ := List.getElem?_eq_some_iff.mp found
+  rw [(List.Nodup.getElem_inj_iff unique).mp (atN.trans atK.symm)]
+  exact kSmall
+
+/-- The chosen physical child is strictly below its share of the supplied cutoff. -/
+theorem priced_supplier_room {l : Layer} {M : ℕ → List Label} {H : Heap} {n T c : ℕ}
+    {B : ℕ → ℕ} (board : Board l M H n 0) (sh : Alias29.U2752.LogHeap.Logical.Shape l H none)
+    (lo : 1 ≤ H.active) (hi : H.active < count l / 2) (zero : H.top.cur = 0)
+    (needed : counter H n 0 H.active < T) (supply : T ≤ ((line l M H.active).past c).length)
+    (left : (c+1)/2 ≤ B (2*H.active)) (right : c/2 ≤ B (2*H.active+1)) :
+    (H.frame H.supplier).recs.length < B H.supplier := by
+  have front := (board.track _ lo hi).zero zero
+  have before := front_before_budget_cut front needed supply
+  have ranks := next_child_rank_lt before
+  have missing : ¬ H.made none H.active := by
+    rw [made_none]
+    exact fun h => h zero
+  have countEq := sh.drawn _ lo hi
+  rw [if_neg missing,Nat.add_zero] at countEq
+  change (H.frame (H.dr H.active)).recs.length < B H.supplier
+  rw [countEq]
+  rcases Nat.mod_two_eq_zero_or_one H.top.step with even | odd
+  · unfold Heap.supplier
+    rw [even,Nat.add_zero]
+    exact (ranks.1 even).trans_le left
+  · unfold Heap.supplier
+    rw [odd]
+    exact (ranks.2 odd).trans_le right
 
 theorem reach_mono_budget {R : Type} [Fintype R] [DecidableEq R] [Nonempty R] {C : ℕ}
     (rho : Tape C R) {n T : ℕ} (le : n ≤ T) : reach rho n ≤ reach rho T :=
@@ -94,6 +151,9 @@ theorem root_record_bill_le {wt m C n : ℕ} (hwt : 1 ≤ wt) {a b : Shape}
 
 #print axioms front_draw_before_reach
 #print axioms next_child_rank_lt
+#print axioms front_before_budget_cut
+#print axioms demand_ordinal_lt
+#print axioms priced_supplier_room
 #print axioms subtree_record_bill_le
 #print axioms root_record_bill_le
 
