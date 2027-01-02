@@ -245,8 +245,7 @@ theorem installed_owner_ranks_card (w : Width) :
   cases w <;> decide +kernel
 
 theorem installed_ht0_ranks_card : Fintype.card InstalledHT0Ranks = 1198224 := by
-  simp only [InstalledHT0Ranks, Fintype.card_sum, Fintype.card_fin, tree_site_card]
-  decide +kernel
+  simp only [InstalledHT0Ranks, Fintype.card_sum, Fintype.card_fin, tree_site_card] <;> decide +kernel
 
 section JointCylinders
 variable {D : Finset Query} {A Y : Type} [Fintype A] [Fintype Y] [Nonempty Y]
