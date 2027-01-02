@@ -53,7 +53,7 @@ theorem installedVisits_history (o : Message → Lookup) (es : History sub.sizes
     (installedVisits r h).releases (es.map (annotate o)) = r.menu.release h es ∧
     (installedVisits r h).hidden (es.map (annotate o)) = r.menu.hidden es ∧
     (installedVisits r h).available (es.map (annotate o)) = r.menu.upperRelease es := by
-  simp only [installedVisits, originalHistory_annotate, and_self]
+  simp [installedVisits, originalHistory_annotate]
 
 def installedOpening : Message → Lookup :=
   opening (config r.signing.game) (starts r.signing.salt) (r.signing.digest r.menu h)
@@ -102,7 +102,8 @@ def fromInstalledRows : Factory D coin V where
 theorem fromInstalledRows_address (u : Snapshot D coin) :
     (fromInstalledRows p rows target bid complete).address u = target u := by
   change (u.moved p.hb).trans ((u.moved p.hb).symm.trans (target u)) = target u
-  ext d
+  apply Equiv.ext
+  intro d
   simp
 
 #print axioms ServiceRecord.installedVisits_history

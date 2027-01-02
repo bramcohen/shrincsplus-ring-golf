@@ -4,6 +4,10 @@ import ReaderInstalledMiddle2752
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical.Examined
 
 open ShrincsGolf
+open Uniform2754.Menu.Transport.QueueSite
+open Uniform2754.Menu.Transport.QueueSite.Layout
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+  (middle paint candWord)
 open Uniform2754.Calls.Wire (Ring)
 open Short2755.Primary.RootGame.FitsCert (P)
 open scoped Classical
@@ -141,7 +145,86 @@ theorem repliesFromInstalled_candWord :
     exact (e.halfReplies_value active h had).trans
       (e.halfReply_eq active h r ((half_iff active r).mp hk) i j args.1 args.2)
 
+private theorem repliesFromInstalled_labels (r : Ring) :
+    (((e.repliesFromInstalled active h).data active).cands r).map Prod.fst =
+      ((e.data active).cands r).map Prod.fst := by
+  cases hk : kind active r <;>
+    simp [data, middleData, raw, hk, singles, pairs, repliesFromInstalled,
+      unaryReplies, halfReplies, List.map_map, Function.comp_def]
+
+private theorem presc_iff_labels (M : MData V) (r : Ring) :
+    M.Presc r ↔ ∃ labels ∈ (M.cands r).map Prod.fst, labels.map M.srcVal = M.ops r := by
+  constructor
+  · rintro ⟨c, mem, matches⟩
+    exact ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, matches⟩
+  · rintro ⟨labels, mem, matches⟩
+    obtain ⟨c, hc, rfl⟩ := List.mem_map.mp mem
+    exact ⟨c, hc, matches⟩
+
+private theorem word_of_candWord (M : MData V) (h : Hash) (cw : CandWord M h) (r : Ring) :
+    M.word r = if M.Presc r then h (ringQuery r) else 0 := by
+  by_cases present : M.Presc r
+  · rw [MData.word, dif_pos present, if_pos present]
+    exact cw r _ present.choose_spec.1 present.choose_spec.2
+  · rw [MData.word, dif_neg present, if_neg present]
+
+private def visibleLabels {sz : Sizes} (M : MData V) (hid : History sz → V → Prop)
+    (es : History sz) (r : Ring) : Prop :=
+  ∃ labels ∈ (M.cands r).map Prod.fst, labels.map M.srcVal = M.ops r ∧
+    ¬ ∃ j, Src.var j ∈ labels ∧ hid es j
+
+private theorem ans_of_candWord {sz : Sizes} (M : MData V) (h : Hash) (cw : CandWord M h)
+    (hid : History sz → V → Prop) (es : History sz) (r : Ring) :
+    M.ans hid es r = if visibleLabels M hid es r then some (h (ringQuery r)) else none := by
+  let accepts := fun c : List (Src V) × BitVec 256 =>
+    @decide (M.Match r c ∧ ¬ Skipped hid es c) (Classical.propDecidable _)
+  change ((M.cands r).find? accepts).map Prod.snd = _
+  cases found : (M.cands r).find? accepts with
+  | none =>
+    have absent : ¬ visibleLabels M hid es r := by
+      rintro ⟨labels, mem, matches, seen⟩
+      obtain ⟨c, hc, rfl⟩ := List.mem_map.mp mem
+      have accept : accepts c = true :=
+        @decide_eq_true _ (Classical.propDecidable _) ⟨matches, seen⟩
+      exact List.find?_eq_none.mp found c hc accept
+    simp [absent]
+  | some c =>
+    have mem := List.mem_of_find?_eq_some found
+    have accept : M.Match r c ∧ ¬ Skipped hid es c :=
+      @of_decide_eq_true _ (Classical.propDecidable _) (List.find?_some found)
+    have visible : visibleLabels M hid es r :=
+      ⟨c.1, List.mem_map.mpr ⟨c, mem, rfl⟩, accept.1, accept.2⟩
+    simp [visible, cw r c mem accept.1]
+
+/-- The measured examined data and the installed middle agree at every
+observable field, including the first unhidden matching reply. -/
+theorem repliesFromInstalled_observations {sz : Sizes} (hid : History sz → V → Prop)
+    (es : History sz) (r : Ring) (q : Query) :
+    let measured := (e.repliesFromInstalled active h).data active
+    let installed := middle h (e.data active)
+    measured.decode q = installed.decode q ∧
+      (measured.Presc r ↔ installed.Presc r) ∧
+      measured.word r = installed.word r ∧
+      measured.ans hid es r = installed.ans hid es r ∧
+      (measured.Hit hid es r ↔ installed.Hit hid es r) := by
+  let measured := (e.repliesFromInstalled active h).data active
+  let installed := middle h (e.data active)
+  have labels : (measured.cands r).map Prod.fst = (installed.cands r).map Prod.fst :=
+    (e.repliesFromInstalled_labels active h r).trans (by
+      simp [installed, middle, paint, List.map_map, Function.comp_def])
+  have presc : measured.Presc r ↔ installed.Presc r := by
+    rw [presc_iff_labels, presc_iff_labels, labels] <;> rfl
+  have visible : visibleLabels measured hid es r ↔ visibleLabels installed hid es r := by
+    unfold visibleLabels
+    rw [labels] <;> rfl
+  have cm : CandWord measured h := e.repliesFromInstalled_candWord active h
+  have ci : CandWord installed h := candWord h (e.data active)
+  refine ⟨rfl, presc, ?_, ?_, Iff.rfl⟩
+  · rw [word_of_candWord measured h cm r, word_of_candWord installed h ci r, presc]
+  · rw [ans_of_candWord measured h cm hid es r, ans_of_candWord installed h ci hid es r, visible]
+
 #print axioms repliesFromInstalled_candWord
+#print axioms repliesFromInstalled_observations
 
 end
 end Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical.Examined
