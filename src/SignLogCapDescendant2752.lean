@@ -46,7 +46,7 @@ namespace Uniform2752.GiveUp.LogRows.Orders
 
 open Alias29.Shortage (Ans)
 open Uniform2752.CapRowBounds (rowMod)
-open ShrincsGolfCandidate.Match (disc newp disc_nodup disc_prefix)
+open ShrincsGolfCandidate.Match (disc newp disc_nodup disc_prefix tauH lt_tauH)
 open scoped Classical
 
 noncomputable section
@@ -638,6 +638,70 @@ theorem disc_lt_of_lt_emitHalfStep {V : Type} (r : V → V → Bool) (xs ys : Li
     (disc r xs ys u).length < m :=
   disc_lt_of_lt_emitStepUpTo r xs ys hu
 
+/-- Both discovery orders coincide through the old square of child ranks. -/
+theorem disc_take_old_square {V : Type} (r : V → V → Bool) (xs ys : List V) {C t : ℕ}
+    (ht : t ≤ 2 * C) :
+    disc r (xs.take C) (ys.take C) t = disc r xs ys t := by
+  have left : (2 * C + 1) / 2 = C := by omega
+  have right : 2 * C / 2 = C := by omega
+  simpa only [left, right, Nat.min_eq_left ht] using disc_take_half r xs ys (2 * C) t
+
+/-- Enough old-square pairs make the old and enlarged first-hit times identical. -/
+theorem tauH_take_old_square {V : Type} (r : V → V → Bool) (xs ys : List V) {C demand : ℕ}
+    (left : C ≤ xs.length) (right : C ≤ ys.length)
+    (enough : demand ≤ (disc r xs ys (2 * C)).length) :
+    tauH r (xs.take C) (ys.take C) demand = tauH r xs ys demand := by
+  have length : (xs.take C).length + (ys.take C).length = 2 * C := by
+    simp only [List.length_take, Nat.min_eq_left left, Nat.min_eq_left right]
+    omega
+  have before (t : ℕ) :
+      t < tauH r (xs.take C) (ys.take C) demand ↔ t < tauH r xs ys demand := by
+    rw [lt_tauH r (xs.take C) (ys.take C) demand t, lt_tauH r xs ys demand t, length]
+    constructor
+    · rintro ⟨time, fewer⟩
+      rw [disc_take_old_square r xs ys time.le] at fewer
+      exact ⟨by omega, fewer⟩
+    · rintro ⟨_, fewer⟩
+      have time : t < 2 * C := by
+        by_contra late
+        have count := (disc_prefix r xs ys (Nat.le_of_not_gt late)).length_le
+        omega
+      exact ⟨time, (disc_take_old_square r xs ys time.le).symm ▸ fewer⟩
+  exact le_antisymm
+    (Nat.le_of_not_gt fun h => (Nat.lt_irrefl _) ((before _).mp h))
+    (Nat.le_of_not_gt fun h => (Nat.lt_irrefl _) ((before _).mpr h))
+
+/-- The same comparison for the lazy traversal with its explicit exhaustion time. -/
+theorem emitHalfStep_take_old_square {V : Type} (r : V → V → Bool) (xs ys : List V)
+    {C demand : ℕ} (left : C ≤ xs.length) (right : C ≤ ys.length)
+    (enough : demand ≤ (disc r xs ys (2 * C)).length) :
+    emitHalfStep r (xs.take C) (ys.take C) demand = emitHalfStep r xs ys demand := by
+  let old := emitHalfStep r (xs.take C) (ys.take C) demand
+  let installed := emitHalfStep r xs ys demand
+  have oldEnd : stopStep (xs.take C) (ys.take C) = 2 * C := by
+    simp only [stopStep, List.length_take, Nat.min_eq_left left, Nat.min_eq_left right,
+      Nat.min_eq_left (Nat.le_succ _)]
+  have oldEnough : demand ≤
+      (disc r (xs.take C) (ys.take C) (stopStep (xs.take C) (ys.take C))).length := by
+    rw [oldEnd, disc_take_old_square r xs ys le_rfl]
+    exact enough
+  have installedEnough : demand ≤ (disc r xs ys (stopStep xs ys)).length :=
+    enough.trans (disc_prefix r xs ys (two_mul_le_stopStep xs ys left right)).length_le
+  have oldBound : old ≤ 2 * C := by
+    simpa only [old, oldEnd] using emitHalfStep_le r (xs.take C) (ys.take C) demand
+  have hitAtOld : demand ≤ (disc r xs ys old).length := by
+    rw [← disc_take_old_square r xs ys oldBound]
+    exact le_disc_emitHalfStep r (xs.take C) (ys.take C) oldEnough
+  have installedLE : installed ≤ old := Nat.le_of_not_gt fun lt =>
+    (not_lt_of_ge hitAtOld) (disc_lt_of_lt_emitHalfStep r xs ys lt)
+  have hitAtInstalled : demand ≤ (disc r (xs.take C) (ys.take C) installed).length := by
+    rw [disc_take_old_square r xs ys (installedLE.trans oldBound)]
+    exact le_disc_emitHalfStep r xs ys installedEnough
+  exact le_antisymm
+    (Nat.le_of_not_gt fun lt =>
+      (not_lt_of_ge hitAtInstalled) (disc_lt_of_lt_emitHalfStep r (xs.take C) (ys.take C) lt))
+    installedLE
+
 /-- Exact lazy demand decomposition for any demanded prefix `m ≤ zs.length` of a `joinNode`:
 identifies the exact child prefixes `xs.take ((t + 1) / 2)` and `ys.take (t / 2)` drawn at
 `t = emitHalfStep agree xs ys m`, and when `0 < m`, splits `zs.take m` into `t - 1` drained
@@ -804,4 +868,7 @@ end RootModel
 #print axioms RootModel.good_descendants
 
 end
+#print axioms disc_take_old_square
+#print axioms tauH_take_old_square
+#print axioms emitHalfStep_take_old_square
 end Uniform2752.GiveUp.LogRows.Orders
