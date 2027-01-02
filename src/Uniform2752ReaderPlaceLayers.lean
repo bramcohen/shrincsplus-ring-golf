@@ -320,6 +320,37 @@ theorem allSched_tp (sk : SecretKey) (k : ℕ) (x : Query → BitVec 256) :
   unfold allSched ofGood
   exact ofProgram_tp cls _ _ _ _ _ k x
 
+theorem allSched_occurrence (sk : SecretKey) (x : Query → BitVec 256)
+    {q : Query} {k : ℕ} (seen : q ∈ queryList x (allTrees sk))
+    (tag : cls q = some k) : k < total ∧ (allSched sk).tp k x = q := by
+  let L := classified cls (queryList x (allTrees sk))
+  have recorded : q ∈ L := List.mem_filter.mpr ⟨seen,by simp [tag]⟩
+  obtain ⟨i,hi,eq⟩ := List.mem_iff_getElem.mp recorded
+  have atI : L[i]? = some q := by rw [List.getElem?_eq_getElem hi,eq]
+  have clsI := ordered_get cls _ 0 i q (good_all sk x).1 atI
+  rw [tag, Nat.zero_add] at clsI
+  have same : k = i := Option.some.inj clsI
+  subst i
+  constructor
+  · simpa only [L, (good_all sk x).2] using hi
+  · rw [allSched_tp, kth, atI] <;> rfl
+
+theorem allSched_zero_occurs_iff (sk : SecretKey) {q : Query} {k : ℕ}
+    (tag : cls q = some k) :
+    q ∈ queryList (fun _ => 0) (allTrees sk) ↔
+      k < total ∧ (allSched sk).d0 k = q := by
+  constructor
+  · intro seen
+    exact allSched_occurrence sk (fun _ => 0) seen tag
+  · rintro ⟨bound,eq⟩
+    let L := classified cls (queryList (fun _ => 0) (allTrees sk))
+    have hi : k < L.length := by simpa only [L, (good_all sk (fun _ => 0)).2] using bound
+    change (L[k]?).getD (stepL 3 0 0 0 0 [] 0) = q at eq
+    rw [List.getElem?_eq_getElem hi] at eq
+    change L[k] = q at eq
+    have mem : q ∈ L := eq ▸ List.getElem_mem hi
+    exact (List.mem_filter.mp mem).1
+
 /-- After the chain placement, the physical answer at every chain step's true packet (of any
 tree of any layer, computed from the physical table) is the normalized word at the class's
 distinguished cell. -/

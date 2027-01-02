@@ -12,10 +12,13 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
 open Alias29.U2752 (legacy2752 SignerLog Top)
 open Alias29.U2752.Coupled (fillFree)
 open Alias29.Contest (extend)
-open Alias29.Images.Tree (seed128)
+open Alias29.Images.Tree (seed128 htN)
 open Alias29.U2754.Images (Address Bank RawTable install request untouched)
-open Uniform2752.Reader.PlaceLayers (cls cls_none cls_prfL)
+open Uniform2752.Reader.PlaceLayers
+  (cls clsK cls_none cls_prfL idxL treesL treesL_le chainsL widthL plainL allSched
+    allSched_occurrence allSched_zero_occurs_iff allTrees all_placed)
 open Uniform2752.Reader.PlaceTop (classify_prf)
+open Uniform2752.Reader.Program (queryList)
 open Alias29.U2752.MaskClasses
   (row2752 G2752 inG hG htOfKind kindRow offerAddr2752 placeOf posAddr)
 open Alias29.U2752.OfferClass (offerOf offerWords)
@@ -119,6 +122,46 @@ theorem reference_on_row {D : Finset Query} {coin : Draw} (u : Snapshot D coin)
   have no := hG _ g
   rw [eq, row] at no
   cases no
+
+abbrev endpointClass (l n : ℕ) (i : Fin (leaves l)) (j : Fin 3) : ℕ :=
+  idxL l n i.val (18 + l % 2 + j.val) (stop l)
+
+theorem cls_endpoint (l n : ℕ) (hl : l < 4) (hn : n < treesL l)
+    (i : Fin (leaves l)) (j : Fin 3) :
+    cls (q_end l n i j) = some (endpointClass l n i j) := by
+  let c := 18 + l % 2 + j.val
+  have jlt := j.isLt
+  have nh : n < 2^64 := by have := treesL_le l; omega
+  have ih : i.val < htN l := by
+    have hi := i.isLt
+    interval_cases l <;> exact hi
+  have i4096 : i.val < 4096 := by
+    have hi := i.isLt
+    interval_cases l <;> norm_num [leaves] at hi <;> omega
+  have c32 : c < 32 := by dsimp [c]; omega
+  have cc : c < chainsL l := by
+    interval_cases l <;> norm_num [c, chainsL, plainL] <;> omega
+  have step : stop l + 1 < widthL l c := by
+    interval_cases l <;> simp [stop, widthL, c] <;> omega
+  have st : stop l < 128 := by unfold stop; split <;> omega
+  change cls ((Alias29.U2752.ChainDigit.Address.mk l n i.val c).query (stop l) 0) =
+    some (idxL l n i.val c (stop l))
+  unfold cls
+  rw [classify_chain _ _ _ hl st]
+  dsimp only
+  rw [Nat.mod_eq_of_lt nh, Nat.mod_eq_of_lt i4096, Nat.mod_eq_of_lt c32]
+  exact if_pos ⟨hl,hn,ih,cc,step⟩
+
+theorem terminal_placed_of_zero_occurs (sk : SecretKey) (l n : ℕ)
+    (hl : l < 4) (hn : n < treesL l) (i : Fin (leaves l)) (j : Fin 3)
+    (y : Hash) (q : Query)
+    (zeroSeen : q_end l n i j ∈ queryList (fun _ => 0) (allTrees sk))
+    (seen : q ∈ queryList ((allSched sk).placeUpTo (allSched sk).n y) (allTrees sk))
+    (tag : cls q = some (endpointClass l n i j)) :
+    (allSched sk).placeUpTo (allSched sk).n y q = y (q_end l n i j) := by
+  obtain ⟨_,canonical⟩ := (allSched_zero_occurs_iff sk (cls_endpoint l n hl hn i j)).mp zeroSeen
+  obtain ⟨bound,physical⟩ := allSched_occurrence sk _ seen tag
+  rw [← physical, all_placed sk y _ bound, canonical]
 
 theorem shift_endpoint_eq_reference (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (s : SeedWords)
@@ -266,6 +309,7 @@ theorem source_pair_carry (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
 
 #print axioms normalized_install
 #print axioms source_pair_carry
+#print axioms terminal_placed_of_zero_occurs
 #print axioms taggedLeaf_of_reference_endpoints
 #print axioms matches_paid_shift_iff
 #print axioms matches_paid_shift_of_fitted
