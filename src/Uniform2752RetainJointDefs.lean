@@ -1,8 +1,9 @@
-import Uniform2752LocalFourNatural
+import Uniform2752LocalFourJoint
+import Uniform2754ChainRimWarmSweep
 
 /-! RetainJointPort2752, direct side (docs/reduction/RetainJointPort2752.md, text from
 `RetainJointPort2752.py --emit`): the 26 dyadic caps, their sum, the rows `zRow` and the reduction
-`directOfRows` of the direct price to `JointRows`. Imports only Uniform2752LocalFourNatural. -/
+`directOfRows` of the direct price to `JointRows`. -/
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
 open Finset Contacts Cover Batch Paths

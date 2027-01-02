@@ -53,17 +53,32 @@ theorem directOfCommon (rows : CommonPairRows) :
     directPrice (2^500) jointTable ≤ 1016573717 / 10^6 :=
   directOfPairRows (pairRowsOfCommon rows)
 
+theorem retainOfCommonDeckBudget (rows : CommonPairRows) {E : LossDeck}
+    (due : Due PhysicalSum.ChainRim.guide E) {T : ℚ}
+    (terminal : dutyPrice E ≤ T)
+    (budget : 1016573717 / 10^6 + T ≤ 1136) :
+    (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 := by
+  have plain : FourDirect PhysicalSum.ChainRim.guide (fun _ => jointTable) :=
+    fun j hj i n lo hi d => PhysicalSum.ChainRim.Temperature.fourCheck_joint
+      sharedRaw.expand sharedReady j hj i n lo hi d
+  have price := (retainedFour plain due).trans
+    (combinedPrice (unit := 2^500) (by positivity) jointTable E)
+  linarith only [price, directOfCommon rows, terminal, budget]
+
 theorem retainOfCommonBudget (rows : CommonPairRows) {T : ℚ}
     (terminal : dutyPrice (Radius.naturalDeck gridUnit) ≤ T)
     (budget : 1016573717 / 10^6 + T ≤ 1136) :
-    (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 := by
-  have hu : 0 < (2 : ℕ)^500 := by positivity
-  exact (retain_natural hu (directOfCommon rows) terminal).trans (add_le_add_left budget _)
+    (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
+  retainOfCommonDeckBudget rows (Radius.naturalChecked (R := gridUnit) (by decide))
+    terminal budget
 
 theorem retainOfCommon (rows : CommonPairRows)
     (terminal : dutyPrice (Radius.naturalDeck gridUnit) ≤ 117578906 / 10^6) :
     (∑ i : Fin 26, retainedAt i) ≤ 1136 + 123/1000 :=
   retainOfCommonBudget rows terminal (by norm_num)
+
+#print axioms retainOfCommonDeckBudget
+#print axioms retainOfCommon
 
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Joint2752
