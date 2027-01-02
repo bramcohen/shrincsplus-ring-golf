@@ -163,3 +163,13 @@ not claim a priced tree or offer ordinal. For the probability bound,
 the actual priced requests still need to be shown to land in the
 left sites, and the physical tape must distinguish auxiliary reads.
 No numerical estimate is asserted by this site completion.
+
+For an actual `TimedCalls` segment, specialize the total-site theorem
+at the tape's raw fuel. Its zero-continuation decomposition gives the
+exact call list `qs`, so membership of `qs` in the finite domain
+supplies the `callDomain` premise. The resulting trace has the same
+unfinished endpoint, covers every first read in `qs`, and carries a
+data, offer, or auxiliary site on each occurrence. The trace length
+bound is the exact `qs.length`; it is not a measured execution-time
+figure. The physical signer footprint can supply the domain
+membership exactly as in `shared_timed_query_trace_complete`.

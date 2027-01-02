@@ -36869,6 +36869,7 @@ globs = [
   "SignLogCapMomentNativeOfferReplay2752",
   "SignLogCapMomentNativeQueryDomain2752",
   "SignLogCapMomentNativeQueryTrace2752",
+  "SignLogCapMomentNativeTotalSiteTrace2752",
   "SignLogCapMomentNativeTreeCharge2752",
   "SignLogCapMomentNativeUnreadState2752",
   "SignLogCapMomentNextCut2752",
