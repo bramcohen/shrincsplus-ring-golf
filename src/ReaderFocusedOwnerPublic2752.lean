@@ -628,6 +628,48 @@ theorem posteriorPlacedWins_mem_shiftedKeep
     exact undo_placed_endpoint u (bank a Q) (layerNumber l).val (treeNumber p l)
       ((layerNumber l).isLt.trans (by decide)) (bound l) i j
 
+theorem posteriorPlacedWins_of_active_clear_after_digest_misses
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (p : Place) (m : Message) (i : ℕ) (room : i < 2^25)
+    (clear : clearAt (bank a Q) (paidBase (bank a Q) I) p
+      (shift a Q payload.1 u.posteriorOrdinary))
+    {trial : Trial Empty} :
+    let src := posteriorPlacedSourceWith a Q I u payload owner baseMenu
+    src.Fits (domain a Q) trial → src.menu.active p →
+      (∀ j < i, sourcePickAt src m j = none) → sourcePickAt src m i = some p →
+      src.Wins (domain a Q) p := by
+  intro src fit active prior hit
+  have fixed := posteriorPlacedSourceWith_fixed a Q I u payload owner baseMenu
+  refine placed_wins_after_digest_misses a Q I u payload.1 src fit rfl rfl fixed rfl
+    p m i room prior hit clear active ?_
+  intro x place eligible
+  exact posteriorPlacedSourceWith_activeObservation a Q I u payload owner baseMenu
+    eligible (by simpa only [place] using active)
+
+theorem posteriorPlacedWins_iff_shiftedKeep_after_digest_misses
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (p : Place) (m : Message) (i : ℕ) (room : i < 2^25)
+    {trial : Trial Empty} :
+    let src := posteriorPlacedSourceWith a Q I u payload owner baseMenu
+    let d := rowDecisions a Q I u.posteriorOrdinary payload.1
+    src.Fits (domain a Q) trial → src.menu.active p →
+    (∀ j < i, sourcePickAt src m j = none) → sourcePickAt src m i = some p →
+    (src.Wins (domain a Q) p ↔ p ∈ keep d.leaf d.branch d.suffix d.top) := by
+  intro src d fit active prior hit
+  constructor
+  · exact posteriorPlacedWins_mem_shiftedKeep a Q I u payload owner baseMenu p
+  · intro kept
+    have clear := ((mem_keep_decisions_iff (bank a Q) (paidBase (bank a Q) I)
+      (shift a Q payload.1 u.posteriorOrdinary) p).mp kept).1
+    exact posteriorPlacedWins_of_active_clear_after_digest_misses a Q I u payload owner
+      baseMenu p m i room clear fit active prior hit
+
+#print axioms posteriorPlacedWins_of_active_clear_after_digest_misses
+#print axioms posteriorPlacedWins_iff_shiftedKeep_after_digest_misses
 theorem posteriorPlacedWins_iff_shiftedKeep_at_firstPick
     (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
