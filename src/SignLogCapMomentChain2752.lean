@@ -258,11 +258,11 @@ theorem firstAfter_min {P : ℕ → St → Prop} {a : ℕ} {x : X} {m : ℕ} (ha
 /-- An observed first hit is preserved by replay of the entire prefix through that hit. -/
 theorem firstAfter_eq_of_prefix {P : ℕ → St → Prop} {a : ℕ} {x y : X}
     (hit : ∃ m, a ≤ m ∧ P m (run x m))
-    (prefix : ∀ k ≤ firstAfter run P a x, run x k = run y k) :
+    (sameRun : ∀ k ≤ firstAfter run P a x, run x k = run y k) :
     firstAfter run P a y = firstAfter run P a x := by
   let n := firstAfter run P a x
   have atN : P n (run y n) := by
-    rw [← prefix n le_rfl]
+    rw [← sameRun n le_rfl]
     exact firstAfter_spec run hit
   have hit' : ∃ m, a ≤ m ∧ P m (run y m) := ⟨n, le_firstAfter run P a x, atN⟩
   have earlier : firstAfter run P a y ≤ n := by
@@ -272,7 +272,7 @@ theorem firstAfter_eq_of_prefix {P : ℕ → St → Prop} {a : ℕ} {x y : X}
     exact Nat.find_min' hit' ⟨le_firstAfter run P a x, atN⟩
   refine le_antisymm earlier ?_
   have atOld : P (firstAfter run P a y) (run x (firstAfter run P a y)) := by
-    rw [prefix _ earlier]
+    rw [sameRun _ earlier]
     exact firstAfter_spec run hit'
   exact le_of_not_gt (fun lt =>
     firstAfter_min run (le_firstAfter run P a y) lt atOld)
