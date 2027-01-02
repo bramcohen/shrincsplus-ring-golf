@@ -173,3 +173,8 @@ data, offer, or auxiliary site on each occurrence. The trace length
 bound is the exact `qs.length`; it is not a measured execution-time
 figure. The physical signer footprint can supply the domain
 membership exactly as in `shared_timed_query_trace_complete`.
+
+`SignLogCapMomentNativeQueryTrace2752` records the timed segment
+specialization as `timed_query_trace_complete`. Its only domain input
+is membership of the actual call list in the finite query set; this
+remains a separate physical footprint premise.
