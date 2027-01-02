@@ -1,4 +1,5 @@
 import Uniform2754OrdinaryHistoryProbePickFirst
+import Uniform2754OrdinaryHistoryCallFold
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple
 open Finset Contacts Cover Batch Paths
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
@@ -50,38 +51,27 @@ def stages (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move) :
            / m.factorial
       else g vacant
 
+def stageOutput (J : ℕ) (C : Finset Wide.Ticket) : CallFold.Output Chart :=
+  ⟨vacant, fun v => prepend (role Unit (supportedAt J C v)),
+    fun m h => role (Fin m) (supportedAt J C h),
+    fun m h => prepend (role (Fin m) (supportedAt J C h))⟩
+
+theorem stages_eq_callFold (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
+    (n h k : ℕ) (g : Chart → ℚ) :
+    stages J C rule n h k g =
+      CallFold.eval (stageOutput J C) (live J C) (belowHeight J C) rule n h k g := by
+  induction n generalizing h k g with
+  | zero => rfl
+  | succ n ih => simp only [stages, CallFold.eval, stageOutput, ih]
+
+#print axioms stages_eq_callFold
+
 theorem linearStages {Y : Type} (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
     (n h k : ℕ) (s : Finset Y) (g : Y → Chart → ℚ) :
     stages J C rule n h k (fun d => ∑ i ∈ s,g i d) =
       ∑ i ∈ s,stages J C rule n h k (g i) := by
-  induction n generalizing h k g with
-  | zero => simp only [stages]
-  | succ n ih =>
-    simp only [stages]
-    by_cases e : k=0
-    · simp only [if_pos e]
-    simp only [if_neg e]
-    cases rule h k with
-    | stop => rfl
-    | draw =>
-      conv_rhs => rw [sum_comm]
-      apply sum_congr rfl
-      intro v _
-      rw [←mul_sum]
-      exact congrArg (_ * ·) (ih _ _ (fun i d => g i (prepend (role Unit (supportedAt J C v)) d)))
-    | split c =>
-      by_cases room : k ≤ c*h
-      · simp only [if_pos room]
-        conv_rhs => rw [sum_comm]
-        apply sum_congr rfl
-        intro m _
-        rw [←sum_div]
-        by_cases p : k ≤ m*h
-        · simp only [if_pos p]
-        simp only [if_neg p]
-        exact congrArg (· / (m.factorial:ℚ))
-          (ih _ _ (fun i d => g i (prepend (role (Fin m) (supportedAt J C h)) d)))
-      simp only [if_neg room]
+  simp only [stages_eq_callFold]
+  exact CallFold.linear _ _ _ _ _ _ _ _ _
 
 #print axioms linearStages
 end Seam.Assignment

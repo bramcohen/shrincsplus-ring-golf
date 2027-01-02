@@ -147,36 +147,30 @@ def scList (rule : ℕ → ℕ → Move) :
            / m.factorial
       else g []
 
+def scoreListOutput : CallFold.Output (List ℕ) :=
+  ⟨[], List.cons, List.replicate, fun m h xs => List.replicate m h ++ xs⟩
+
+theorem scList_eq_callFold (rule : ℕ → ℕ → Move) (n h k : ℕ) (g : List ℕ → ℚ) :
+    scList rule n h k g =
+      CallFold.eval scoreListOutput (fun h => levels.filter (fun j => 0 < j ∧ j ≤ h))
+        lower rule n h k g := by
+  induction n generalizing h k g with
+  | zero => rfl
+  | succ n ih => simp only [scList, CallFold.eval, scoreListOutput, ih]
+
+#print axioms scList_eq_callFold
+
 theorem scores (rule : ℕ → ℕ → Move) (n h k : ℕ) (g : Scored H → ℚ) (f : List ℕ → ℚ)
     (le : ∀ a t,Stamped a t → g a ≤ f t) :
     scoreQuote rule n h k g ≤ scList rule n h k f := by
-  induction n generalizing h k g f with
-  | zero => exact le _ _ noStamp
-  | succ n ih =>
-    rw [scoreQuote,scList]
-    by_cases b : k=0
-    · rw [if_pos b,if_pos b];exact le _ _ noStamp
-    rw [if_neg b,if_neg b]
-    cases rule h k with
-    | stop => exact le _ _ noStamp
-    | draw =>
-      apply sum_le_sum
-      intro v _
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      refine ih _ _ _ _ fun a t ht => le _ _ ?_
-      simpa using pushStamp Unit v ht
-    | split c =>
-      dsimp only
-      split
-      · apply sum_le_sum
-        intro m _
-        apply div_le_div_of_nonneg_right _ (by positivity)
-        split
-        · apply le
-          simpa using pushStamp (Fin m) h (noStamp (H:=H))
-        refine ih _ _ _ _ fun a t ht => le _ _ ?_
-        simpa using pushStamp (Fin m) h ht
-      exact le _ _ noStamp
+  rw [scoreQuote_eq_callFold, scList_eq_callFold]
+  refine CallFold.compare scoreOutput scoreListOutput _ lower rule Stamped noStamp ?_ ?_ ?_ n h k g f le
+  · intro v a t ht
+    simpa [scoreOutput, scoreListOutput] using pushStamp Unit v ht
+  · intro m h
+    simpa [scoreOutput, scoreListOutput] using pushStamp (Fin m) h (noStamp (H:=H))
+  · intro m h a t ht
+    simpa [scoreOutput, scoreListOutput] using pushStamp (Fin m) h ht
 
 #print axioms scores
 end
@@ -218,46 +212,47 @@ def stList (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move) :
            / m.factorial
       else g []
 
+def cardListOutput (J : ℕ) (C : Finset Wide.Ticket) : CallFold.Output Cards :=
+  ⟨[], fun v xs => supportedAt J C v :: xs,
+    fun m h => List.replicate m (supportedAt J C h),
+    fun m h xs => List.replicate m (supportedAt J C h) ++ xs⟩
+
+theorem stList_eq_callFold (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move)
+    (n h k : ℕ) (g : Cards → ℚ) :
+    stList J C rule n h k g =
+      CallFold.eval (cardListOutput J C) (Draws.live J C) (belowHeight J C) rule n h k g := by
+  induction n generalizing h k g with
+  | zero => rfl
+  | succ n ih => simp only [stList, CallFold.eval, cardListOutput, ih]
+
+#print axioms stList_eq_callFold
+
 def Emits (X : Finset Wide.Ticket) (K : Scheme) (R : (Cards → ℚ) → ℚ) :=
   ∀ g f,(∀ a t,respects a X → Shows a t → g a ≤ f t) → K g ≤ R f
 
 theorem stBound (J : ℕ) (C : Finset Wide.Ticket) (rule : ℕ → ℕ → Move) (n h k : ℕ) :
     Emits C (stages J C rule n h k) (stList J C rule n h k) := by
-  induction n generalizing h k with
-  | zero => exact fun g f le => le _ _ (respectsEmpty _) bare
-  | succ n ih =>
-    intro g f le
-    rw [stages,stList]
-    by_cases b : k=0
-    · rw [if_pos b,if_pos b];exact le _ _ (respectsEmpty _) bare
-    rw [if_neg b,if_neg b]
-    have pushed (D : Type) [Fintype D] [DecidableEq D] (v : ℕ) :
-        respects (Assignment.role D (supportedAt J C v)) C :=
-      fun _ => filter_subset _ _
-    have join {A B : Chart} (ha : respects A C) (hb : respects B C) : respects (Assignment.prepend A B) C := by
-      rintro (i|i)
-      · exact ha i
-      exact hb i
-    cases rule h k with
-    | stop => exact le _ _ (respectsEmpty _) bare
-    | draw =>
-      apply sum_le_sum
-      intro v _
-      apply mul_le_mul_of_nonneg_left _ (by positivity)
-      refine ih _ _ _ _ fun a t mem ht => le _ _ (join (pushed Unit v) mem) ?_
-      simpa using showPair (repeated Unit (supportedAt J C v)) ht
-    | split c =>
-      dsimp only
-      split
-      · apply sum_le_sum
-        intro m _
-        apply div_le_div_of_nonneg_right _ (by positivity)
-        split
-        · refine le _ _ (pushed (Fin m) h) ?_
-          simpa using repeated (Fin m) (supportedAt J C h)
-        refine ih _ _ _ _ fun a t mem ht => le _ _ (join (pushed (Fin m) h) mem) ?_
-        simpa using showPair (repeated (Fin m) (supportedAt J C h)) ht
-      exact le _ _ (respectsEmpty _) bare
+  intro g f le
+  rw [stages_eq_callFold, stList_eq_callFold]
+  have pushed (D : Type) [Fintype D] [DecidableEq D] (v : ℕ) :
+      respects (Assignment.role D (supportedAt J C v)) C :=
+    fun _ => filter_subset _ _
+  have join {A B : Chart} (ha : respects A C) (hb : respects B C) :
+      respects (Assignment.prepend A B) C := by
+    rintro (i|i)
+    · exact ha i
+    · exact hb i
+  refine CallFold.compare (stageOutput J C) (cardListOutput J C) (Draws.live J C)
+    (belowHeight J C) rule (fun a t => respects a C ∧ Shows a t)
+    ⟨respectsEmpty _, bare⟩ ?_ ?_ ?_ n h k g f (fun a t ht => le a t ht.1 ht.2)
+  · intro v a t ht
+    refine ⟨join (pushed Unit v) ht.1, ?_⟩
+    simpa [stageOutput, cardListOutput] using showPair (repeated Unit (supportedAt J C v)) ht.2
+  · intro m h
+    exact ⟨pushed (Fin m) h, repeated (Fin m) (supportedAt J C h)⟩
+  · intro m h a t ht
+    refine ⟨join (pushed (Fin m) h) ht.1, ?_⟩
+    simpa [stageOutput, cardListOutput] using showPair (repeated (Fin m) (supportedAt J C h)) ht.2
 
 def stackList (J due : Fin 4 → ℕ) (rule : Fin 4 → ℕ → ℕ → Move) (n : ℕ) :
     List (Fin 4) → (Cards → ℚ) → ℚ
