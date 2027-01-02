@@ -60,7 +60,11 @@ theorem undo_place (hb : Bank.book ⊆ D) (raw : RawTable) (z : Tables D) :
     undoTable raw (placeTable hb raw z) = z :=
   (undoEquiv hb raw).apply_symm_apply z
 
-private theorem msg_unclassified {q : Query} (held : q ∈ msgCoordinates) : cls q = none := by
+theorem undoTable_unclassified (raw : RawTable) (h : Tables D) (q : ↥D)
+    (off : cls q.val = none) : undoTable raw h q = h q := by
+  simp [undoTable, unmove, off, extend, q.property]
+
+theorem msg_unclassified {q : Query} (held : q ∈ msgCoordinates) : cls q = none := by
   obtain ⟨rm, _, rfl⟩ := mem_image.mp held
   rw [cls, classify_msg] <;> rfl
 
@@ -136,6 +140,8 @@ theorem undoTable_at_distinguished (hb : Bank.book ⊆ D) (raw : RawTable) (h : 
 #print axioms place_undo
 #print axioms undoEquiv
 #print axioms undo_place
+#print axioms undoTable_unclassified
+#print axioms msg_unclassified
 #print axioms undoTable_splice
 #print axioms placeTable_splice
 #print axioms undoTable_msgWords
