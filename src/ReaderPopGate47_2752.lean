@@ -31,13 +31,12 @@ Separate census rows supplying the remaining premises of `gridBounds_of_installe
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
 open ShrincsGolf Finset OracleComp
 open Uniform2754.Compiler
-open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Menu.Transport.QueueSite.Layout (Deep ReaderGateP)
+open Uniform2754.Compiler.Channel (states)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid
