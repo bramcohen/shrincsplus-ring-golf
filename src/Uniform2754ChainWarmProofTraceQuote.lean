@@ -1,6 +1,5 @@
 import Uniform2754ChainWarmProofTraceTable
-import Lean.Elab.Term
-import Lean.Meta.AppBuilder
+import Mathlib.Tactic.Eval
 
 /- Each literal is proposed during elaboration. Theorems about its value use
    ordinary kernel reduction of rowOK against the original books. -/
@@ -45,13 +44,9 @@ def estimate (u b q n t : Nat) : Nat := Id.run do
           value := value + (encode (digit (r+a) j - digit (s+p) j) (2*d) <<< (35*(ix+1)))
   return value
 
-elab "warmRate " u:num b:num q:num n:num t:num : term => do
-  return Lean.mkNatLit (estimate u.getNat b.getNat q.getNat n.getNat t.getNat)
-
 def fromList (xs : List Nat) : Row := fun i => xs.getD i 0
 
-elab "warmRow " u:num b:num q:num n:num : term => do
-  let xs := (List.range (n.getNat+1)).map fun i =>
-    Lean.mkNatLit (estimate u.getNat b.getNat q.getNat n.getNat i)
-  let values ← Lean.Meta.mkListLit (Lean.mkConst ``Nat) xs
-  return Lean.mkApp (Lean.mkConst ``fromList) values
+def estimateRow (u b q n : Nat) : List Nat :=
+  (List.range (n + 1)).map (estimate u b q n)
+
+end WarmCore.Proposal
