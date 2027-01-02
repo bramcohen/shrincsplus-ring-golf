@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierPathRows
 
 /-! The verifier's tree prefix restores the cursor saved by draw,
@@ -11,17 +12,17 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1400000
 
 def part (i n : ℕ) := (tree.drop i).take n
-abbrev pick.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x4) (.c 64#64))
-  let e1 : E := (.ld e0)
-  ⟨⟨{ RegFile.init with r5 := (.c 0x1000#64), r6 := (.ld (.c 0x1140#64)), r7 := (.ld (.c 0x1148#64)), r8 := e1, r22 := (.reg .x26), r24 := (.ld (.c 0x1130#64)), r28 := (.c 0#64) }, [], [.valid ⟨(some (.reg .x4)), 64#64⟩ 8]⟩, (.ite .ltu (.reg .x26) e1 (.c 0x2b2c#64) (.c 0x2b20#64)), .branch, 8, 8⟩
+abbrev pick.res : Result :=
+  let e0 := (bA (eR .x4) (eC 64))
+  let e1 := (.ld e0)
+  ⟨⟨{ RegFile.init with r5 := (eC 0x1000), r6 := (.ld (eC 0x1140)), r7 := (.ld (eC 0x1148)), r8 := e1, r22 := (eR .x26), r24 := (.ld (eC 0x1130)), r28 := (eC 0) }, [], [.valid (mA .x4 64) 8]⟩, (.ite .ltu (eR .x26) e1 (eC 0x2b2c) (eC 0x2b20)), .branch, 8, 8⟩
 theorem pick : (symRun {} (part 0 8) 11008 8) = some pick.res := by rfl
-abbrev adjust.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .srl (.reg .x8) (.c 1#64))
-  ⟨⟨{ RegFile.init with r8 := e0, r22 := (.bin .sub (.reg .x26) e0), r28 := (.c 1#64) }, [], []⟩, (.c 0x2b2c#64), .fuel, 3, 3⟩
+abbrev adjust.res : Result :=
+  let e0 := (bR (eR .x8) (eC 1))
+  ⟨⟨{ RegFile.init with r8 := e0, r22 := (bS (eR .x26) e0), r28 := (eC 1) }, [], []⟩, (eC 0x2b2c), .fuel, 3, 3⟩
 theorem adjust : (symRun {} (part 8 3) 11040 3) = some adjust.res := by rfl
-abbrev load.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r25 := (.ld (.bin .add (.reg .x4) (.c 88#64))), r26 := (.bin .add (.bin .sll (.reg .x23) (.c 12#64)) (.c 0x200#64)) }, [], [.valid ⟨(some (.reg .x4)), 88#64⟩ 8]⟩, (.c 0x2b38#64), .fuel, 3, 3⟩
+abbrev load.res : Result :=
+  ⟨⟨{ RegFile.init with r25 := (.ld (bA (eR .x4) (eC 88))), r26 := (bA (bL (eR .x23) (eC 12)) (eC 0x200)) }, [], [.valid (mA .x4 88) 8]⟩, (eC 0x2b38), .fuel, 3, 3⟩
 theorem load : (symRun {} (part 11 3) 11052 3) = some load.res := by rfl
 
 private theorem pickAt : CodeAt image 11008 (part 0 8) :=

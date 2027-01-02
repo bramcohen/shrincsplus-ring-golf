@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LowerLeafSetup
 
 /-! Construction of the first PRF packet. The layer zero header fits a
@@ -13,14 +14,14 @@ set_option maxRecDepth 7200
 set_option maxHeartbeats 1200000
 
 private def prepCode (l : Layer) := ((code l).drop 17).take (setupLen l)
-abbrev prep0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.c 0x4000#64), r20 := (.bin .or (.bin .sll (.reg .x6) (.c 16#64)) (.c 1#64)), r21 := (.c 0x10000000#64), r22 := (.bin .add (.reg .x7) (.c 1#64)) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.c 24#64))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.c 16#64)))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨none, 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x10)), 16#64⟩ 8]⟩, (.c 0x1038#64), .fuel, 14, 14⟩
+abbrev prep0.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eC 0x4000), r20 := (bO (bL (eR .x6) (eC 16)) (eC 1)), r21 := (eC 0x10000000), r22 := (bA (eR .x7) (eC 1)) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0)), ((mA .x10 24), (.ld (eC 24))), ((mA .x10 16), (.ld (eC 16)))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .ne ⟨none, 24#64⟩ (mA .x10 16), .valid (mA .x10 16) 8]⟩, (eC 0x1038), .fuel, 14, 14⟩
 theorem prep0 : (symRun { noAlias := true } (prepCode .ht0) 4096#64 14) = some prep0.res := by rfl
-abbrev prep1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.c 0x4000#64), r20 := (.bin .or (.bin .sll (.reg .x6) (.c 16#64)) (.c 0x1001#64)), r21 := (.c 0x10000000#64), r22 := (.bin .add (.reg .x7) (.c 1#64)) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.c 24#64))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.c 16#64)))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨none, 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x10)), 16#64⟩ 8]⟩, (.c 0x103c#64), .fuel, 15, 15⟩
+abbrev prep1.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eC 0x4000), r20 := (bO (bL (eR .x6) (eC 16)) (eC 0x1001)), r21 := (eC 0x10000000), r22 := (bA (eR .x7) (eC 1)) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0)), ((mA .x10 24), (.ld (eC 24))), ((mA .x10 16), (.ld (eC 16)))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .ne ⟨none, 24#64⟩ (mA .x10 16), .valid (mA .x10 16) 8]⟩, (eC 0x103c), .fuel, 15, 15⟩
 theorem prep1 : (symRun { noAlias := true } (prepCode .ht1) 4096#64 15) = some prep1.res := by rfl
-abbrev prep2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.c 0x4000#64), r20 := (.bin .or (.bin .sll (.reg .x6) (.c 16#64)) (.c 0x2001#64)), r21 := (.c 0x10000000#64), r22 := (.bin .add (.reg .x7) (.c 1#64)) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 24#64⟩, (.ld (.c 24#64))), (⟨(some (.reg .x10)), 16#64⟩, (.ld (.c 16#64)))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8, .valid ⟨(some (.reg .x10)), 24#64⟩ 8, .ne ⟨none, 24#64⟩ ⟨(some (.reg .x10)), 16#64⟩, .valid ⟨(some (.reg .x10)), 16#64⟩ 8]⟩, (.c 0x103c#64), .fuel, 15, 15⟩
+abbrev prep2.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eC 0x4000), r20 := (bO (bL (eR .x6) (eC 16)) (eC 0x2001)), r21 := (eC 0x10000000), r22 := (bA (eR .x7) (eC 1)) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0)), ((mA .x10 24), (.ld (eC 24))), ((mA .x10 16), (.ld (eC 16)))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8, .valid (mA .x10 24) 8, .ne ⟨none, 24#64⟩ (mA .x10 16), .valid (mA .x10 16) 8]⟩, (eC 0x103c), .fuel, 15, 15⟩
 theorem prep2 : (symRun { noAlias := true } (prepCode .ht2) 4096#64 15) = some prep2.res := by rfl
 
 private def prep : Layer → Result | .ht0 => prep0.res | .ht1 => prep1.res | .ht2 => prep2.res

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerInstall
 
 /-! Install a frame's child or triple pointer, pack its header and
@@ -15,23 +16,23 @@ set_option maxHeartbeats 2400000
 
 variable {s : MachineState} {l : Layer} {j : Nat} {p first level : Word}
 
-abbrev inner0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .or (.bin .sll (.bin .sub (.reg .x8) (.reg .x13)) (.c 16#64)) (.bin .sll (.reg .x14) (.c 28#64))) (.c 0x200#64)), r20 := (.c 0x200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.bin .add (.bin .sll (.reg .x8) (.c 7#64)) (.reg .x20))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.c 0x3928#64), .jump, 10, 10⟩
+abbrev inner0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bO (bL (bS (eR .x8) (eR .x13)) (eC 16)) (bL (eR .x14) (eC 28))) (eC 0x200)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (bA (bL (eR .x8) (eC 7)) (eR .x20))))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (eC 0x3928), .jump, 10, 10⟩
 theorem inner0 : (symRun {} (part .ht0 83 10) (pc .ht0 83) 10) = some inner0.res := by rfl
-abbrev inner1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .or (.bin .sll (.bin .sub (.reg .x8) (.reg .x13)) (.c 16#64)) (.bin .sll (.reg .x14) (.c 28#64))) (.c 0x1200#64)), r20 := (.c 0x1200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.bin .add (.bin .sll (.reg .x8) (.c 7#64)) (.reg .x20))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.c 0x43fc#64), .jump, 11, 11⟩
+abbrev inner1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bO (bL (bS (eR .x8) (eR .x13)) (eC 16)) (bL (eR .x14) (eC 28))) (eC 0x1200)), r20 := (eC 0x1200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (bA (bL (eR .x8) (eC 7)) (eR .x20))))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (eC 0x43fc), .jump, 11, 11⟩
 theorem inner1 : (symRun {} (part .ht1 93 11) (pc .ht1 93) 11) = some inner1.res := by rfl
-abbrev inner2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .or (.bin .sll (.bin .sub (.reg .x8) (.reg .x13)) (.c 16#64)) (.bin .sll (.reg .x14) (.c 28#64))) (.c 0x2200#64)), r20 := (.c 0x2200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.bin .add (.bin .sll (.reg .x8) (.c 7#64)) (.reg .x20))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.c 0x4f00#64), .jump, 11, 11⟩
+abbrev inner2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bO (bL (bS (eR .x8) (eR .x13)) (eC 16)) (bL (eR .x14) (eC 28))) (eC 0x2200)), r20 := (eC 0x2200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (bA (bL (eR .x8) (eC 7)) (eR .x20))))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (eC 0x4f00), .jump, 11, 11⟩
 theorem inner2 : (symRun {} (part .ht2 83 11) (pc .ht2 83) 11) = some inner2.res := by rfl
-abbrev triples0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .sll (.reg .x19) (.c 16#64)) (.c 0x100#64)), r20 := (.c 0x100#64), r21 := (.c 0x80000#64) }, [(⟨(some (.reg .x4)), 40#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 40#64))) (.bin .add (.bin .mul (.c 72#64) (.reg .x19)) (.c 0x80000#64))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 40#64⟩ 4]⟩, (.c 0x3928#64), .fuel, 8, 11⟩
+abbrev triples0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bL (eR .x19) (eC 16)) (eC 0x100)), r20 := (eC 0x100), r21 := (eC 0x80000) }, [((mA .x4 40), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 40))) (bA (bM (eC 72) (eR .x19)) (eC 0x80000))))], [.align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x3928), .fuel, 8, 11⟩
 theorem triples0 : (symRun {} (part .ht0 98 8) (pc .ht0 98) 8) = some triples0.res := by rfl
-abbrev triples1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .sll (.reg .x19) (.c 16#64)) (.c 0x1100#64)), r20 := (.c 0x1100#64), r21 := (.c 0x80000#64) }, [(⟨(some (.reg .x4)), 40#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 40#64))) (.bin .add (.bin .mul (.c 72#64) (.reg .x19)) (.c 0x80000#64))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 40#64⟩ 4]⟩, (.c 0x43fc#64), .fuel, 9, 12⟩
+abbrev triples1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bL (eR .x19) (eC 16)) (eC 0x1100)), r20 := (eC 0x1100), r21 := (eC 0x80000) }, [((mA .x4 40), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 40))) (bA (bM (eC 72) (eR .x19)) (eC 0x80000))))], [.align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x43fc), .fuel, 9, 12⟩
 theorem triples1 : (symRun {} (part .ht1 109 9) (pc .ht1 109) 9) = some triples1.res := by rfl
-abbrev triples2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .or (.bin .sll (.reg .x19) (.c 16#64)) (.c 0x2100#64)), r20 := (.c 0x2100#64), r21 := (.c 0x80000#64) }, [(⟨(some (.reg .x4)), 40#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 40#64))) (.bin .add (.bin .mul (.c 72#64) (.reg .x19)) (.c 0x80000#64))))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 40#64⟩ 4]⟩, (.c 0x4f00#64), .fuel, 9, 12⟩
+abbrev triples2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bO (bL (eR .x19) (eC 16)) (eC 0x2100)), r20 := (eC 0x2100), r21 := (eC 0x80000) }, [((mA .x4 40), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 40))) (bA (bM (eC 72) (eR .x19)) (eC 0x80000))))], [.align8 (eR .x4), .valid (mA .x4 40) 4]⟩, (eC 0x4f00), .fuel, 9, 12⟩
 theorem triples2 : (symRun {} (part .ht2 99 9) (pc .ht2 99) 9) = some triples2.res := by rfl
 
 def parentNode (l : Layer) := choose l inner0.res inner1.res inner2.res
@@ -101,20 +102,20 @@ private theorem link_steps
       · subst off; rfl
       · simp only [if_neg fresh]
 
-abbrev close0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 1#64))
-  let e1 : E := (.bin .sltu e0 (.c 0x400#64))
-  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := e0, r19 := e1 }, [(⟨(some (.reg .x4)), 32#64⟩, (.reg .x19))], [.valid ⟨(some (.reg .x4)), 32#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x379c#64) (.c 0x393c#64)), .branch, 5, 5⟩
+abbrev close0.res : Result :=
+  let e0 := (bA (eR .x8) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 0x400))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := e0, r19 := e1 }, [((mA .x4 32), (eR .x19))], [.valid (mA .x4 32) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x379c) (eC 0x393c)), .branch, 5, 5⟩
 theorem close0 : (symRun {} (part .ht0 106 5) (pc .ht0 106) 5) = some close0.res := by rfl
-abbrev close1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 1#64))
-  let e1 : E := (.bin .sltu e0 (.c 0x7c0#64))
-  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := e0, r19 := e1 }, [(⟨(some (.reg .x4)), 32#64⟩, (.reg .x19))], [.valid ⟨(some (.reg .x4)), 32#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x4240#64) (.c 0x4410#64)), .branch, 5, 5⟩
+abbrev close1.res : Result :=
+  let e0 := (bA (eR .x8) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 0x7c0))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := e0, r19 := e1 }, [((mA .x4 32), (eR .x19))], [.valid (mA .x4 32) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x4240) (eC 0x4410)), .branch, 5, 5⟩
 theorem close1 : (symRun {} (part .ht1 118 5) (pc .ht1 118) 5) = some close1.res := by rfl
-abbrev close2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x8) (.c 1#64))
-  let e1 : E := (.bin .sltu e0 (.c 0x400#64))
-  ⟨⟨{ RegFile.init with r4 := (.bin .add (.reg .x4) (.c 64#64)), r8 := e0, r19 := e1 }, [(⟨(some (.reg .x4)), 32#64⟩, (.reg .x19))], [.valid ⟨(some (.reg .x4)), 32#64⟩ 8]⟩, (.ite .ne e1 (.c 0#64) (.c 0x4d6c#64) (.c 0x4f14#64)), .branch, 5, 5⟩
+abbrev close2.res : Result :=
+  let e0 := (bA (eR .x8) (eC 1))
+  let e1 := (.bin .sltu e0 (eC 0x400))
+  ⟨⟨{ RegFile.init with r4 := (bA (eR .x4) (eC 64)), r8 := e0, r19 := e1 }, [((mA .x4 32), (eR .x19))], [.valid (mA .x4 32) 8]⟩, (.ite .ne e1 (eC 0) (eC 0x4d6c) (eC 0x4f14)), .branch, 5, 5⟩
 theorem close2 : (symRun {} (part .ht2 108 5) (pc .ht2 108) 5) = some close2.res := by rfl
 
 def closeRow (l : Layer) := choose l close0.res close1.res close2.res

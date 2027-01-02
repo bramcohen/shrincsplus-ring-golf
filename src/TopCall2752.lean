@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import KeygenImageChecks
 import SignImage2752
 
@@ -35,12 +36,12 @@ theorem signer : Code Signer.image 0x5808 :=
   ⟨CodeAt.of_take (by decide) (by decide) (by decide) rfl,
    CodeAt.of_take (by decide) (by decide) (by decide) rfl⟩
 
-abbrev save.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r3 := (.c 0xb2000#64) }, [(⟨none, 0xb2008#64⟩, (.reg .x11)), (⟨none, 0xb2000#64⟩, (.reg .x1))], []⟩, (.c 0x100c#64), .fuel, 3, 3⟩
+abbrev save.res : Result :=
+  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000) }, [(⟨none, 0xb2008#64⟩, (eR .x11)), (⟨none, 0xb2000#64⟩, (eR .x1))], []⟩, (eC 0x100c), .fuel, 3, 3⟩
 theorem save : (symRun {} (enterCode.take 3) 0x1000 3) = some save.res := by rfl
-abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.c 0xb2008#64))
-  ⟨⟨{ RegFile.init with r3 := (.c 0xb2000#64), r5 := (.c 0#64), r8 := e0, r10 := (.c 0x2000#64), r11 := (.c 64#64), r12 := (.c 0x2040#64) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (.c 0xb2010#64)) (.c 1#64)))], []⟩, (.c 0x1024#64), .fuel, 9, 9⟩
+abbrev setup.res : Result :=
+  let e0 := (.ld (eC 0xb2008))
+  ⟨⟨{ RegFile.init with r3 := (eC 0xb2000), r5 := (eC 0), r8 := e0, r10 := (eC 0x2000), r11 := (eC 64), r12 := (eC 0x2040) }, [(⟨none, 0x2008#64⟩, e0), (⟨none, 0xb2010#64⟩, (.bin (.st .w 0) (.ld (eC 0xb2010)) (eC 1)))], []⟩, (eC 0x1024), .fuel, 9, 9⟩
 theorem setup : (symRun {} (enterCode.drop 4) 0x1000 9) = some setup.res := by rfl
 
 variable {im : Image} {base : Word} {s t : MachineState}

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignLowerRows
 
 /-! Common frame fields, child and triple links, and the final
@@ -46,16 +47,16 @@ theorem aligned (hj : j < 1984) {a : Word} (ha : a = addr j) : a.toNat % 8 = 0 :
   rw [ha,addr_nat (Nat.le_of_lt hj),base]
   omega
 
-abbrev install.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x18) (.c 5#64))
-  let e1 : E := (.bin .add (.reg .x9) e0)
-  let e2 : E := (.bin .add e1 e0)
-  let e3 : E := (.bin .sll (.reg .x18) (.c 2#64))
-  let e4 : E := (.bin .add e2 e3)
-  let e5 : E := (.bin .srl (.reg .x8) (.c 1#64))
-  let e6 : E := (.bin .sll e5 (.c 6#64))
-  let e7 : E := (.bin .add e6 (.c 0x92000#64))
-  ⟨⟨{ RegFile.init with r9 := (.bin .add e4 e3), r19 := e7, r20 := (.c 0x92000#64) }, [(⟨(some (.reg .x4)), 24#64⟩, (.c 0#64)), (⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 4) (.ld (.bin .add (.reg .x4) (.c 16#64))) e7)), (⟨(some (.reg .x4)), 56#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 56#64))) e4)), (⟨(some (.reg .x4)), 48#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 48#64))) e2) e2)), (⟨(some (.reg .x4)), 8#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 8#64))) e1) (.reg .x17))), (⟨(some (.reg .x4)), 0#64⟩, (.bin (.st .w 4) (.bin (.st .w 0) (.ld (.reg .x4)) (.reg .x9)) (.reg .x9)))], [.valid ⟨(some (.reg .x4)), 24#64⟩ 8, .valid ⟨(some (.reg .x4)), 20#64⟩ 4, .valid ⟨(some (.reg .x4)), 56#64⟩ 4, .valid ⟨(some (.reg .x4)), 52#64⟩ 4, .valid ⟨(some (.reg .x4)), 48#64⟩ 4, .valid ⟨(some (.reg .x4)), 12#64⟩ 4, .valid ⟨(some (.reg .x4)), 8#64⟩ 4, .valid ⟨(some (.reg .x4)), 4#64⟩ 4, .align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 0#64⟩ 4]⟩, (.ite .eq (.reg .x17) (.c 0#64) (.c 0x38f4#64) (.c 0x38cc#64)), .branch, 20, 20⟩
+abbrev install.res : Result :=
+  let e0 := (bL (eR .x18) (eC 5))
+  let e1 := (bA (eR .x9) e0)
+  let e2 := (bA e1 e0)
+  let e3 := (bL (eR .x18) (eC 2))
+  let e4 := (bA e2 e3)
+  let e5 := (bR (eR .x8) (eC 1))
+  let e6 := (bL e5 (eC 6))
+  let e7 := (bA e6 (eC 0x92000))
+  ⟨⟨{ RegFile.init with r9 := (bA e4 e3), r19 := e7, r20 := (eC 0x92000) }, [((mA .x4 24), (eC 0)), ((mA .x4 16), (.bin (.st .w 4) (.ld (bA (eR .x4) (eC 16))) e7)), ((mA .x4 56), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 56))) e4)), ((mA .x4 48), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 48))) e2) e2)), ((mA .x4 8), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 8))) e1) (eR .x17))), ((mA .x4 0), (.bin (.st .w 4) (.bin (.st .w 0) (.ld (eR .x4)) (eR .x9)) (eR .x9)))], [.valid (mA .x4 24) 8, .valid (mA .x4 20) 4, .valid (mA .x4 56) 4, .valid (mA .x4 52) 4, .valid (mA .x4 48) 4, .valid (mA .x4 12) 4, .valid (mA .x4 8) 4, .valid (mA .x4 4) 4, .align8 (eR .x4), .valid (mA .x4 0) 4]⟩, (.ite .eq (eR .x17) (eC 0) (eC 0x38f4) (eC 0x38cc)), .branch, 20, 20⟩
 theorem install : (symRun {} (part .ht0 63 20) (pc .ht0 63) 20) = some install.res := by rfl
 
 def put (l : Layer) : Result :=
@@ -107,23 +108,23 @@ def links (l : Layer) (j : Nat) (first off old : Word) : Word :=
   else if off = 40#64 then low old (72 * leaf l j first + 0x80000)
   else if off = 16#64 then low old 0 else old
 
-abbrev tip0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .sub (.reg .x8) (.reg .x13)), r20 := (.c 0x200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.c 0#64)))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.ite .geu (.reg .x8) (.c 0x200#64) (.c 0x3908#64) (.c 0x3904#64)), .branch, 4, 4⟩
+abbrev tip0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x200) (eC 0x3908) (eC 0x3904)), .branch, 4, 4⟩
 theorem tip0 : (symRun {} (part .ht0 93 4) (pc .ht0 93) 4) = some tip0.res := by rfl
-abbrev tip1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .sub (.reg .x8) (.reg .x13)), r20 := (.c 0x400#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.c 0#64)))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.ite .geu (.reg .x8) (.c 0x400#64) (.c 0x43d8#64) (.c 0x43d4#64)), .branch, 4, 4⟩
+abbrev tip1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x400) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x400) (eC 0x43d8) (eC 0x43d4)), .branch, 4, 4⟩
 theorem tip1 : (symRun {} (part .ht1 104 4) (pc .ht1 104) 4) = some tip1.res := by rfl
-abbrev tip2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .sub (.reg .x8) (.reg .x13)), r20 := (.c 0x200#64) }, [(⟨(some (.reg .x4)), 16#64⟩, (.bin (.st .w 0) (.ld (.bin .add (.reg .x4) (.c 16#64))) (.c 0#64)))], [.align8 (.reg .x4), .valid ⟨(some (.reg .x4)), 16#64⟩ 4]⟩, (.ite .geu (.reg .x8) (.c 0x200#64) (.c 0x4edc#64) (.c 0x4ed8#64)), .branch, 4, 4⟩
+abbrev tip2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bS (eR .x8) (eR .x13)), r20 := (eC 0x200) }, [((mA .x4 16), (.bin (.st .w 0) (.ld (bA (eR .x4) (eC 16))) (eC 0)))], [.align8 (eR .x4), .valid (mA .x4 16) 4]⟩, (.ite .geu (eR .x8) (eC 0x200) (eC 0x4edc) (eC 0x4ed8)), .branch, 4, 4⟩
 theorem tip2 : (symRun {} (part .ht2 94 4) (pc .ht2 94) 4) = some tip2.res := by rfl
-abbrev short0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.reg .x8) }, [], []⟩, (.c 0x3908#64), .fuel, 1, 1⟩
+abbrev short0.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (eR .x8) }, [], []⟩, (eC 0x3908), .fuel, 1, 1⟩
 theorem short0 : (symRun {} (part .ht0 97 1) (pc .ht0 97) 1) = some short0.res := by rfl
-abbrev short1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.bin .add (.reg .x8) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.c 0x43d8#64), .fuel, 1, 1⟩
+abbrev short1.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (bA (eR .x8) (eC 0xffffffffffffffe0)) }, [], []⟩, (eC 0x43d8), .fuel, 1, 1⟩
 theorem short1 : (symRun {} (part .ht1 108 1) (pc .ht1 108) 1) = some short1.res := by rfl
-abbrev short2.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r19 := (.reg .x8) }, [], []⟩, (.c 0x4edc#64), .fuel, 1, 1⟩
+abbrev short2.res : Result :=
+  ⟨⟨{ RegFile.init with r19 := (eR .x8) }, [], []⟩, (eC 0x4edc), .fuel, 1, 1⟩
 theorem short2 : (symRun {} (part .ht2 98 1) (pc .ht2 98) 1) = some short2.res := by rfl
 
 def tip (l : Layer) := choose l tip0.res tip1.res tip2.res
