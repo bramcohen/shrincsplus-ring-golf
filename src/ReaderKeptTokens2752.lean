@@ -87,6 +87,67 @@ set_option maxRecDepth 4000 in
 theorem all_ones_invalid : ¬ good (BitVec.ofNat 256 (2^256-1)) := by
   decide
 
+open Finset
+
+theorem survivor_avoiding (a : Finset Place) (b : Finset (Alias29.S1 (Fin 512)))
+    (c : Finset (Alias29.S2 (Fin 512))) (d avoid : Finset Alias29.S3)
+    (ha : a.card ≤ 614407) (hb : b.card ≤ 145) (hc : c.card ≤ 12) (hd : d.card ≤ 5)
+    (size : avoid.card ≤ 256) :
+    ∃ p : Place, ¬(p ∈ a ∨ p.2 ∈ b ∨ p.2.2 ∈ c ∨ p.2.2.2 ∈ d) ∧ p.2.2.2 ∉ avoid := by
+  have count : (d ∪ avoid).card ≤ 261 := (card_union_le d avoid).trans (by omega)
+  have mass := Alias29.loss a b c (d ∪ avoid) (Fintype.card_fin 512)
+  have pos : 0 < Alias29.live a b c (d ∪ avoid) := by omega
+  by_contra empty
+  have zero : Alias29.live a b c (d ∪ avoid) = 0 := by
+    rw [Alias29.live_eq]
+    apply sum_eq_zero
+    intro p _
+    apply if_pos
+    by_contra survives
+    exact empty ⟨p,fun h => survives (Or.imp_right (Or.imp_right
+      (Or.imp_right (fun x => mem_union.mpr (.inl x)))) h),
+      fun h => survives (.inr (.inr (.inr (mem_union.mpr (.inr h)))))⟩
+  exact (Nat.ne_of_gt pos) zero
+
+theorem both_sides (a : Finset Place) (b : Finset (Alias29.S1 (Fin 512)))
+    (c : Finset (Alias29.S2 (Fin 512))) (d : Finset Alias29.S3)
+    (ha : a.card ≤ 614407) (hb : b.card ≤ 145) (hc : c.card ≤ 12) (hd : d.card ≤ 5) :
+    let K := fun p : Place => ¬(p ∈ a ∨ p.2 ∈ b ∨ p.2.2 ∈ c ∨ p.2.2.2 ∈ d)
+    (∃ p, K p ∧ p.2.2.2.val < 256) ∧ (∃ p, K p ∧ 256 ≤ p.2.2.2.val) := by
+  intro K
+  let low : Fin 256 → Alias29.S3 := fun i => ⟨i.val,by omega⟩
+  let high : Fin 156 → Alias29.S3 := fun i => ⟨256+i.val,by omega⟩
+  constructor
+  · obtain ⟨p,h,off⟩ := survivor_avoiding a b c d (univ.image high) ha hb hc hd
+      (card_image_le.trans (by simp))
+    refine ⟨p,h,?_⟩
+    by_contra no
+    apply off
+    exact mem_image.mpr ⟨⟨p.2.2.2.val-256,by omega⟩,mem_univ _,Fin.ext (by simp only [high]; omega)⟩
+  · obtain ⟨p,h,off⟩ := survivor_avoiding a b c d (univ.image low) ha hb hc hd
+      (card_image_le.trans (by simp))
+    refine ⟨p,h,?_⟩
+    by_contra no
+    exact off (mem_image.mpr ⟨⟨p.2.2.2.val,by omega⟩,mem_univ _,rfl⟩)
+
+theorem marks_of_both {l r : Node × Node} {p q : Place}
+    (left : p.2.2.2.val < 256) (right : 256 ≤ q.2.2.2.val)
+    (atLeft : Top.markFor l p.2.2.2.val = Top.markFor r p.2.2.2.val)
+    (atRight : Top.markFor l q.2.2.2.val = Top.markFor r q.2.2.2.val) :
+    TopTokens.mark l = TopTokens.mark r := by
+  simp only [Top.markFor,if_pos left] at atLeft
+  simp only [Top.markFor,if_neg (Nat.not_lt.mpr right)] at atRight
+  funext packet
+  apply Fin.ext
+  change Top.markFor l packet.1.2.2.2.val = Top.markFor r packet.1.2.2.2.val
+  by_cases side : packet.1.2.2.2.val < 256
+  · simpa only [Top.markFor,if_pos side] using atLeft
+  · simpa only [Top.markFor,if_neg side] using atRight
+
+#print axioms marks_of_both
+#print axioms survivor_avoiding
+#print axioms both_sides
+
 #print axioms exists_picked
 #print axioms all_ones_invalid
 #print axioms picked_other_iff_token
