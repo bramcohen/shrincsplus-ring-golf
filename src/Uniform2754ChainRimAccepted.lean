@@ -11,7 +11,7 @@ set_option maxRecDepth 18000
 noncomputable section
 
 theorem finalPrice (c i : ℕ) (hi : c+i ≤ 28) :
-    rateTable c i = price c i := priceEq Fusion.completed34.2 c i hi
+    rateTable c i = price c i := priceEq Fusion.completed34_by_rows.2 c i hi
 
 theorem netLength {n : ℕ} (first : Bool) (fee : Fin n → Bool → ℚ) :
     (netList first fee).length = n := by
