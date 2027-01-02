@@ -172,6 +172,16 @@ record's middle data preserve this exclusion set through
 `Examined.raw`, `middleData`, and `middle`. This supplies the
 cardinality premise for the ordered cache, with the
 conditional label law still to be established.
+The ordered column also gives an exact local invariance
+check. Fix the present ranks and the chosen rank. Replace
+its value by a label outside the old exclusion set. Since
+the old column is nodup in an active variable slot, its
+exclusion set consists exactly of the other ranks' labels.
+The replacement changes only the chosen rank and leaves
+that same set after erasing the new chosen label. This
+identifies the local exclusion sets on the two sides of a
+label edit. It leaves the cache, row reweighting, and
+request-preserving seed maps to the population proof.
 For the low and upper terms use the analogous
 `StepBound` premises at `Bid.lowFee` and `Bid.highFee`;
 the bundle does not obtain them simply by changing the
