@@ -1,6 +1,6 @@
-"""Conditional late-block prices with an endpoint low-count mass cap."""
+"""Physical transport prices for complete late events."""
 from fractions import Fraction as F
-from math import comb,ceil
+from math import ceil
 from pathlib import Path
 import re
 import sys
