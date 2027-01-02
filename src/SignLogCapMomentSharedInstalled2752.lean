@@ -43,8 +43,8 @@ variable {D : Finset Query} (sk : SecretKey) (m : Message)
     (tree0 : Message → (D → Option (BitVec 256)) → MachineState)
     (mark0 : Message → (D → Option (BitVec 256)) → Mark)
 
-/-- The remaining conditional inputs on one reached shared class. -/
-def InstalledSharedStages (i : ℕ) (j : Level) (c : K D) (s : Fin 3) : Prop :=
+/-- The pass and failure prices on the reached fibers of one shared class. -/
+def InstalledSharedFiberPrices (i : ℕ) (j : Level) (c : K D) (s : Fin 3) : Prop :=
   let top := Top.root Top.scanFull sk
   let tree := keyedView tree0 top
   let mark := keyedView mark0 top
@@ -63,14 +63,33 @@ def InstalledSharedStages (i : ℕ) (j : Level) (c : K D) (s : Fin 3) : Prop :=
   let reach := fun n g => r0 g ∧ ∀ k, k < n → pass k g
   let factor := fun n g => blockRate BUDGET_SIGN ^
     ((run g (e (n+1) g)).1.compressions - (run g (e n g)).1.compressions)
-  (∀ n, n < s.val + 1 → ∀ g, reach n g → fail n g → j.val = 14 →
-    ¬ readyOf sub sk tree mark (m,g) (i+1) j.val (runState sub sk (m,g) (e (n+1) g))) ∧
   (∀ n, n < s.val + 1 → ∀ z,
     (𝔼 g, if obs n g = z ∧ reach n g ∧ pass n g then factor n g else 0) ≤
       sharedBackA s n * 𝔼 g, if obs n g = z ∧ reach n g then (1 : ℝ) else 0) ∧
   (∀ n, n < s.val + 1 → ∀ z,
     (𝔼 g, if obs n g = z ∧ reach n g ∧ fail n g then factor n g else 0) ≤
       sharedBackF s n * 𝔼 g, if obs n g = z ∧ reach n g then (1 : ℝ) else 0)
+
+/-- The remaining conditional inputs on one reached shared class. -/
+def InstalledSharedStages (i : ℕ) (j : Level) (c : K D) (s : Fin 3) : Prop :=
+  let top := Top.root Top.scanFull sk
+  let tree := keyedView tree0 top
+  let mark := keyedView mark0 top
+  let trace := onTables sk tree0 mark0 m
+  let strat := fun g => stratAt sub sk tree mark i (m, g)
+  let r0 := fun g => kap sk top m tree0 mark0 i g = c ∧
+    trace.live i g = some j ∧ trace.kind i g = .shared ∧ strat g = s
+  let Next := sharedNext sk m i tree0 mark0 j s
+  let run := runC sk top m i r0
+  let e0 := e0C sk top m i tree0 mark0 s
+  let stop := StopC sk m i tree0 mark0 j Next
+  let e := Chain.stageEnd run e0 stop
+  let pass := fun n g => PassC sk m i tree0 mark0 j Next n (e (n+1) g) (run g (e (n+1) g))
+  let fail := fun n g => FailC sk m i tree0 mark0 j n (e (n+1) g) (run g (e (n+1) g))
+  let reach := fun n g => r0 g ∧ ∀ k, k < n → pass k g
+  (∀ n, n < s.val + 1 → ∀ g, reach n g → fail n g → j.val = 14 →
+    ¬ readyOf sub sk tree mark (m,g) (i+1) j.val (runState sub sk (m,g) (e (n+1) g))) ∧
+  InstalledSharedFiberPrices sk m tree0 mark0 i j c s
 
 theorem reached_tail_of_installed_stages (i : ℕ) (j : Level) (c : K D) (s : Fin 3)
     (bounds : InstalledSharedStages sk m tree0 mark0 i j c s) :
