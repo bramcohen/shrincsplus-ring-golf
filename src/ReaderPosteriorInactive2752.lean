@@ -1,0 +1,111 @@
+import ReaderPosteriorOwnerReturn2752
+
+/-! See ReaderPosteriorInactive2752.md. -/
+namespace Uniform2752.Reader.Prep.Measure.Snapshot
+
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 Finset
+open Alias29.U2752 (legacy2752 SignerLog)
+open Alias29.U2752.Signer.Scan
+open Alias29.U2752.MaskClasses (row2752)
+open Stores.OwnerOffer.Callback (Back)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (result)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Isolated (focusedEntry focusedEntry_spec focusedEntry_localSeek)
+open Alias29.U2754.Images (Bank request untouched)
+open Alias29.Images.Tree (seed128)
+open Alias29.Contest (extend)
+open Uniform2752.Digest (Place)
+open Uniform2752.Reader.ConcreteKernel.InstalledPosterior (shift rowDecisions Payload)
+open Uniform2752.Reader.FocusedOwner (E focus)
+open Uniform2752.Reader.PM (quarter_book mask Nonces packets tupleCells packetRow)
+open Uniform2752.Reader.PaidCylinder (paidBase)
+open Uniform2752.Reader.PlaceLayers (allSched total treesL)
+open Uniform2752.Reader.QuarterShift (phiShift phiShift_off_quarter phiShift_at_zero deepZeros)
+open Uniform2752.Reuse.Mask (layoutDeep)
+open Uniform2752.Reuse.Mask.LogRows (ownerCarry clearAt mem_keep_decisions_iff leaves q_end)
+open Alias29.U2752.Signer.Scan.Attached (Layer)
+open Alias29.U2752.LogHeap.Logical.Upper (layerNumber)
+open Alias29.U2752.LogHeap.Logical.Traverse (treeNumber)
+open Short2755.Primary.RootGame.Alias29.Census (keep)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low DCell deepQuery deep_low cellVal)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
+open Uniform2754.Calls.Wire (Ring widen)
+open Uniform2752.GiveUp.LogRows.Orders.OwnerModel (Atom)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce (Count)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
+open Uniform2754.Menu.Transport.QueueSite (Loc)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
+  (domain bank)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
+  (Ordered vectorAt physicalZeros)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count.Ordered
+  (publicAt canonical atOne)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.CappedWriter (Trial size)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid (Tables)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling.DirectColumn
+  (SeedWords)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
+  (request_low)
+open scoped Classical
+noncomputable section
+set_option autoImplicit false
+set_option maxRecDepth 23000
+set_option maxHeartbeats 2900000
+
+
+open Alias29.U2752.SignerLog.CapIssue (Arrived)
+open Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Payment (RingCut)
+
+
+theorem posterior_returned_of_keep
+    (a : Adversary SignerLog.sub.sizes) (Q : ℕ) (I : Input legacy2752.sizes .sign)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (payload : Payload)
+    (owner : SignedRow.PointOwner) (baseMenu : Menu Supplier.Var)
+    (words : ∀ k < total, u.reference (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))) =
+      u.placed (bank a Q) ((allSched 0).tp k (u.placed (bank a Q))))
+    {trial : Trial Empty}
+    (fit : (posteriorSourceWith a Q I u payload owner baseMenu).Fits (domain a Q) trial)
+    {x : Paid} {d w : MachineState} (launch : Launch x d w) (arr : Arrived x.t x.h w)
+    (sameKey : x.sk = trial.sk) (sameHash : x.h = trial.h)
+    (mem : let f := rowDecisions a Q I u.posteriorOrdinary payload.1
+           x.p ∈ keep f.leaf f.branch f.suffix f.top) :
+    ∃ v t, ReturnedOffer x v t := by
+  let src := posteriorSourceWith a Q I u payload owner baseMenu
+  by_cases active : src.menu.active x.p
+  · exact posterior_returned_of_keep_active a Q I u payload owner baseMenu words fit
+      launch arr sameKey sameHash active mem
+  obtain ⟨⟨endS,cut⟩,_,start,one⟩ := posterior_paid_of_keep a Q I u payload owner baseMenu
+    words fit launch arr sameKey sameHash mem
+  let y := shift a Q payload.1 u.posteriorOrdinary
+  let c := ownerCarry (bank a Q) (paidBase (bank a Q) I) x.p y
+  let g := focusedOwnerHash x.p y
+  obtain ⟨_,_,_,_,_,_,_,high,_,_⟩ := focusedEntry_spec I x.p c
+  let h := u.reference (bank a Q)
+  let Y := SignedRow.PointOwner.offers I {owner with seed := payload.1} u.raw h
+  have menuFit : Y.Fits h src.menu := by
+    have F := SignedRow.AllRow.fits I (bank a Q) u.raw {owner with seed := payload.1} baseMenu h
+    exact ⟨F.fixed,F.visits,F.active,F.record,F.exam⟩
+  have record := menuFit.record x.p (by rw [← menuFit.active]; exact active)
+  have agree : ∀ q, publicAt x.p q → g q = x.h q := by
+    intro q pub
+    rw [sameHash]
+    exact focused_public_eq_of_fitted a Q u payload.1 src fit rfl menuFit.fixed pub
+  obtain ⟨_,_,_,_,_,_,_,f,att,_,kept⟩ := fit
+  rw [← sameKey] at att
+  rw [← sameHash] at kept
+  have vec := inactiveVector att kept (bank a Q)
+    (show ¬ (f.menu src.menu src.hash).active x.p from active)
+    (show RecordsLeaf (f.menu src.menu src.hash) x.p from record)
+  have same := vec.trans (shiftedOwner_vector a Q u payload.1 x.p).symm
+  obtain ⟨_,ready,_,_⟩ := cut.facts
+  obtain ⟨b,i,j,front,rows⟩ := firstSeeksWithRows launch ready
+  obtain ⟨t,v,_,_,left,_,alt⟩ := front.receipts launch ready rows
+  rcases alt with ⟨⟨q,n₁,m,pre,post,_,sel⟩,_⟩ | ⟨k,_,⟨stopAt,eq⟩,_⟩
+  · exact ⟨q,t,d,w,endS,b,i,j,launch,cut,front,n₁,m,pre,post,sel⟩
+  · subst k
+    exact (front.mixedZero (input := I) (g := g) launch rows left.1 stopAt
+      start high same agree one).elim
+
+#print axioms posterior_returned_of_keep
+end
+end Uniform2752.Reader.Prep.Measure.Snapshot

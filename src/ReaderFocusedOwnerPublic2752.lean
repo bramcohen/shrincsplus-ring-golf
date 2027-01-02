@@ -193,6 +193,24 @@ private theorem shiftedOwner_quarter (a : Adversary SignerLog.sub.sizes) (Q : �
       rw [show z = ordinaryZeros S (u.reference (bank a Q)) p from
         shiftedZeros_eq_ordinary u (bank a Q) seed sameSeed p,Ordered.focusedQuarter]
 
+theorem shiftedOwner_vector (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
+    {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords) (p : Place) :
+    let h := u.reference (bank a Q)
+    let g := focusedOwnerHash p (shift a Q seed u.posteriorOrdinary)
+    vectorAt p (canonical p) g = vectorAt p (ordinaryZeros seed h p) h := by
+  intro h g
+  let z := ordinaryZeros seed h p
+  let f := Ordered.focused p z h
+  have same : Count.LeafStable p (fun r => g (ringQuery r)) (fun r => f (ringQuery r)) :=
+    fun r pos low => shiftedOwner_middle (S := seed) a Q u seed p r pos low
+  have tuple : (fun i => g (ringQuery (packets p (canonical p) i))) =
+      (fun i => f (ringQuery (packets p (canonical p) i))) :=
+    funext (shiftedOwner_quarter (S := seed) a Q u seed (fun _ _ => rfl) p)
+  refine Eq.trans (b := vectorAt p (canonical p) f) ?_ (Ordered.focusedVector z h)
+  rw [vectorAt,vectorAt,Count.leafLabels same,tuple]
+
+#print axioms shiftedOwner_vector
+
 theorem shiftedOwner_dependency (a : Adversary SignerLog.sub.sizes) (Q : ℕ)
     {coin : Draw} (u : Snapshot (domain a Q) coin) (seed : SeedWords)
     {S : Loc → BitVec 256} (sameSeed : ∀ l, form l = .seed → seed l = S l)
