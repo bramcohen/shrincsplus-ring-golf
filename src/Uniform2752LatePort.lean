@@ -3,7 +3,6 @@ import Uniform2752LateDirectLow6
 import LateDirectChecked
 import Uniform2754ChainLateProofDpWeightedCloseCore
 import Uniform2752LateProductFastDP
-import Uniform2752LocalFourHM1Caps
 
 /-!
 # Standalone zero-private-table `Low.late` (`lateSum2752 : lateSum ≤ 1144`)
@@ -42,7 +41,7 @@ theorem lateTicks2752 : Edge.late * 10 ^ 6 ≤ (1199570944 : ℚ) / 2 ^ 20 :=
   Late.Rows.weightedLateTicks lateDirect2752 Late.Rows.weightedIncompleteFastDP
 
 theorem lateSum2752 : lateSum ≤ 1144 :=
-  lateTicks2752.trans batched_late_le_cap
+  lateTicks2752.trans (by norm_num)
 
 #print axioms lateDirect2752
 #print axioms lateTicks2752
