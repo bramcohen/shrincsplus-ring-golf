@@ -309,3 +309,59 @@ becomes 147,901 keys. The worst-case nonterminal grouped
 term count is unchanged. This refinement applies to the
 specified invoice representation and requires no equality
 for the original physical invoice below it.
+
+## Combining the stronger reachable shape and the terminal quotient
+
+The [stronger shape](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296384740)
+can be used with the terminal quotient. Write J for the
+destination k+x. At incoming depths one and two, the lower
+lattice inequalities follow as described in that proof.
+For depth one with J≤5, failing the depth-increase guard
+requires J+old.x+old.y≥10. At depth two the old age is one
+and old.k+old.x≤J+y. Consequently the old lower lattice
+cap transfers to the new cap because
+`n-J-y ≤ n-old.k-old.x`; taking the minimum preserves the
+lower bound. The page-one age-one states have old.k+old.x≥10
+and so cannot increase to depth two at the following step.
+Depth three at page two copies an old y of zero.
+At later depth-three destinations old.k+old.x≤5,
+so the copied y=old.x is at most five.
+
+The nonterminal stronger envelope has 2,708 fine states at
+page two and 15,764 per page from page three onward,
+with up to 58 pool states. In the terminal eligible sum
+the y limit becomes `min(5,8-J)`, making 5,152 eligible
+keys instead of 5,312. Together with the same 528
+ineligible and 58 pool key bounds, the terminal has
+at most 5,738 keys. The full q=28 three-width count is
+at most 122,621 keys.
+
+Summing the exact same low-group upper formula by k on the
+new shape gives 631,936 groups at page two and 3,936,288
+per nonterminal later page. At the root, the only rates are
+`Packed.old u 0`, which are zero on both Booleans because
+`num u 0 = 0`. The rate polynomial is identically one.
+Only e=l=0 contributes, so the root group bound improves
+to `4 * sum(k=0..28, k+1) = 1,740`. Retaining the opening
+bound and all seven later nonterminal pages, the three-width
+group bound improves to
+
+```text
+3 * (1,740 + 203,984) + 631,936 + 7 * 3,936,288
+  = 28,803,124 .
+```
+
+The coefficient vector can be shared by the multiset of
+rate pairs, with the input Boolean and k kept in its key.
+At fixed stage, load and width, `Packed.value` is the
+product of `1 + p * E + q * T` over the pairs (p,q).
+Permuting the factors preserves this product, `Packed.base`
+and `Packed.packed`. A pair (0,0) has unit factor and
+can be dropped, as at page zero. This proves that sorting
+and coalescing identical nonempty rate groups gives the
+same coefficient vector. The actual `next` lookup still
+uses the original window. The earlier coefficient-key
+counts used equality of the rate list and a larger shape.
+Their kernel timing cannot be inferred from the smaller
+bounds here.
+[Shared coefficient route](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296406017)
