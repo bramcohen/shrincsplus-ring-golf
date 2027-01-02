@@ -123,6 +123,14 @@ private theorem owner_retry_frame {s t : MachineState} (frame : LowerFrame s t)
   · subst q
     exact frame.route.index_word
 
+theorem PaidFailure.ofOwnerReturn {x : Paid} {d s t : MachineState}
+    (ring : Signer.Scan.Attached.Route.Ring Signer.Scan.retryExtra x.old d x.p x.n x.k s)
+    (table : LogCap.HasCounts s) (bank : BankFrom x.old s)
+    (pc : t.pc = 0x8ce8) (base : t.getReg .x2 = 0x18d0) (frame : LowerFrame s t)
+    (counts : countFrame s t) (kept : Retained.Kept s t) : PaidFailure x .owner t := by
+  have retry := (LogCap.OwnerStart.from_ring x.scan ring table).move (owner_retry_frame frame counts)
+  exact ⟨⟨pc,retry.pos⟩,base,retry.ix,retry.paid,retry.both,retry.carry,bank.move kept⟩
+
 theorem a5_owner_paid_handler {x : Paid} {d w u z : MachineState} {y : ℕ}
     (launch : Launch x d w) (ready : nextReady x d w .ht0 y u)
     (tail : Prefix image x.h (PathWindow.nextStop .ht0) u z (revealSteps .ht0 + advanceCost .ht0)) :
@@ -140,9 +148,8 @@ theorem a5_owner_paid_handler {x : Paid} {d w u z : MachineState} {y : ℕ}
     have tape : TimedCalls x.h image z v qs := by
       simpa only [List.append_nil] using trace.trans (TimedCalls.of_stopped path dry)
     exact ⟨v,qs,tape,off,.inl ⟨success,visits⟩⟩
-  · have retry := (LogCap.OwnerStart.from_ring x.scan ring table).move (owner_retry_frame frame counts)
-    exact ⟨t,qs,trace,off,.inr ⟨.owner,⟨⟨pc,retry.pos⟩,base,retry.ix,retry.paid,
-      retry.both,retry.carry,bank.move keep⟩,le_rfl,visits,?_⟩⟩
+  · have failure := PaidFailure.ofOwnerReturn ring table bank pc base frame counts keep
+    exact ⟨t,qs,trace,off,.inr ⟨.owner,failure,le_rfl,visits,?_⟩⟩
     intro l low high
     omega
 

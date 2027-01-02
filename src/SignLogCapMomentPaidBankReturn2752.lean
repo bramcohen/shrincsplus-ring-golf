@@ -8,9 +8,14 @@ namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open Alias29.Contest.SaltWire (message)
 open Alias29.U2752.LogCap (installed)
-open Alias29.U2752.LogCap.Price (TimedCalls)
+open Alias29.U2752.Signer.Scan.Attached (revealSteps advanceCost)
+open Uniform2754.Calls.Digest (width)
+open Uniform2754.Calls.Retry (widthIndex)
+open Uniform2752.SignSheet15 (widthBlocks)
+open Alias29.U2752.LogCap.Price (TimedCalls listBlocks)
 open Uniform2754.Calls.Digest (Stage)
-open Issue (observe)
+open Issue (observe Prefix ownerStop)
+open Issue.Opening (Typed)
 set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 4200000
@@ -50,6 +55,32 @@ theorem a5_paid_bank_return {x : Paid} {d w : MachineState} (launch : Launch x d
     rcases result with ⟨_,reject⟩ | kept
     · exact .inl reject
     · exact .inr ⟨f,kept,visits,passes⟩
+
+theorem a5_owner_priced_cut {x : Paid} {d w u z : MachineState} {y : ℕ}
+    (launch : Launch x d w) (ready : nextReady x d w .ht0 y u)
+    (tail : Prefix image x.h (PathWindow.nextStop .ht0) u z (revealSteps .ht0 + advanceCost .ht0))
+    (bank : BankFrom x.tree x.old) :
+    ∃ t qs, TimedCalls x.h image z t qs ∧ (∀ q ∈ qs, permitted (.leaf x.p) q) ∧
+      listBlocks qs + 97 ≤ widthBlocks (widthIndex (width x.p)) + 1250000 ∧
+      (Typed t ∨ LogCap.Cut (LogCap.Ready x.entry x.tree x.h (Signer.TopTokens.mark x.roots))
+        (x.i+1) (x.j+1) t) := by
+  obtain ⟨s,t,qs,pre,ring,tables,ringBank,tape,allowed,cost,ending⟩ :=
+    launch_owner_priced_stop launch ready (startupBanksOfPaid x).2
+  change Prefix image x.h ownerStop u z 359 at tail
+  have same := prefix_end_eq tail pre
+  subst s
+  rcases ending with typed|⟨pc,base,fr,counts,kept⟩
+  · exact ⟨t,qs,tape,allowed,cost,.inl typed⟩
+  · have miss := PaidFailure.ofOwnerReturn ring tables ringBank pc base fr counts kept
+    obtain ⟨v,dry,stop⟩ := miss.finish bank
+    have whole : TimedCalls x.h image z v qs := by
+      simpa only [List.append_nil] using tape.trans dry
+    refine ⟨v,qs,whole,allowed,cost,.inr ?_⟩
+    rcases stop with reject|ready
+    · exact .inr reject
+    · exact .inl ⟨_,ready.1⟩
+
+#print axioms a5_owner_priced_cut
 
 #print axioms PaidFailure.finish
 #print axioms a5_paid_bank_return
