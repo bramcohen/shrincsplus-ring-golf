@@ -9,14 +9,19 @@ placeholder, not a missing theorem statement. The legacy
 `Uniform2752NonceTagProjection.lean`.
 
 At `f7c5a800b6a6ca0a5072bf9badc13b17298e115e`, the written
-supplier path is:
+supplier modules provide these results:
 
 ```text
 ReaderSeededGridFamily2752.seededPopulation_tagged_ready
-  → ReaderSeededOpening2752.seeded_tag_projection
-  → ReaderLiveTagProjection2752.installed_live_projection
-  → ReaderLiveSevenBids2752.exact_seven_result
+ReaderSeededOpening2752.seeded_tag_projection
+ReaderLiveTagProjection2752.installed_live_projection
+ReaderLiveSevenBids2752.exact_seven_result
 ```
+
+The last two are separate terminal theorems using common grid
+premises. `exact_seven_result` invokes `exact_seven_paths`; it does
+not invoke `installed_live_projection`. Their source import edge is
+not a theorem that composes their conclusions.
 
 The written linked record source contains
 `ReaderLinkedLeafRecordSource2752.paidNodeAt_of_record`.
