@@ -1,6 +1,4 @@
 import Uniform2752ReaderCoverage
-import Uniform2752NonceTightRoute
-import Uniform2752NonceSixChoice
 
 /-! R.13.3. Replay the physical suffix with arbitrary history-based bids.
 A rejected bid costs more than one tick, hence has zero fee by the
@@ -32,22 +30,31 @@ variable {sz : ShrincsGolf.Sizes} {K : Type} {q : ℕ}
     (c : Proposal (enlarged sz) K)
 
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 
 private theorem fee_of_act {sz : ShrincsGolf.Sizes} {K : Type}
     (c : Proposal sz K) (e : ℕ) (v : Snapshot sz K) :
     (act padding (fun _ => c) e v).rate.fee = (proposed padding c v).rate.fee := by
-  by_cases h : (proposed padding c v).rate.k ≤ e + 1
-  · rw [act_proposed padding c e v h]
-    rfl
-  rw [SixBids.rejected padding c e v h]
-  generalize proposed padding c v = b at h ⊢
-  rcases b with ⟨j, active, t⟩
-  cases active
+  have denied (b : Bid) (h : ¬ b.rate.k ≤ e + 1) : (blank 0).rate.fee = b.rate.fee := by
+    rcases b with ⟨j, active, t⟩
+    cases active
+    · rfl
+    change ¬ (actionTable2752 j).k ≤ e + 1 at h
+    have table : ∀ i : Fin 14, (actionTable2752 i).k ≤ 1 ∨
+        (actionTable2752 i).fee = 0 := by decide +kernel
+    exact (show (blank 0).rate.fee = 0 from rfl).trans
+      ((table j).resolve_left (by omega)).symm
+  rcases v with _ | ⟨⟨t, es⟩, rel⟩
   · rfl
-  change ¬ (actionTable2752 j).k ≤ e + 1 at h
-  have z := (MarkCapacity.table_bounds j).1.resolve_left (by omega)
-  exact (show (blank 0).rate.fee = 0 from rfl).trans z.symm
+  cases t with
+  | done | sign => rfl
+  | ask r k =>
+    rw [act, proposed]
+    split_ifs with framed pad cached fits
+    · rfl
+    · rfl
+    · rfl
+    · rfl
+    · exact denied (c es rel r) fits
 
 def walkBalance (i : Fin (q-4)) :=
   balance padding c (a.walkViews pg adv g u) a.x (Suffix.tailTape u.2.2) i.val
@@ -126,6 +133,27 @@ theorem sign_suffixFee (v : ReaderAtom 5) (hc : a.cls = fun _ => c)
   have six : (actionTable2752 6).fee = floorQ := by decide +kernel
   exact congrArg castQ six
 
+/-- A client issuing a signing request and then stopping witnesses
+positive payment even if every proposed desk bid has zero fee. -/
+theorem sign_payment (v : ReaderAtom 5) (hc : a.cls = fun _ => c) (m : ShrincsGolf.Message) :
+    ∃ client : ShrincsGolf.Adversary sz, let s := a.tag pg client 5
+      0 < s.suffixFee v.2.2 (s.cleanCore g v) := by
+  let client : ShrincsGolf.Adversary sz :=
+    fun _ => (Interface sz).query (.inr m) >>= fun _ => pure none
+  have root : ∃ k, compile pg (underCap client 5) a.coins a.pk = .sign m k := by
+    have cap : min 5 ShrincsGolf.LIFETIME = 5 := by decide +kernel
+    simp only [compile, playerTree, underCap, client, restrict, cap, OracleComp.construct_query_bind]
+    exact ⟨_, rfl⟩
+  refine ⟨client, ?_⟩
+  dsimp only
+  rw [a.sign_suffixFee pg client g c v hc ⟨m, root⟩]
+  unfold castQ floorQ
+  positivity
+
+#print axioms sign_payment
+#print axioms walk_tick
+#print axioms walk_fee
+#print axioms walk_rateSum
 #print axioms walk_suffixFee
 #print axioms walk_covers
 #print axioms sign_suffixFee
