@@ -2,7 +2,7 @@ import SignLogA5Selected2752
 
 /-! Banked skip edges. See SignLogA5Fuel2752.md. -/
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank SelectedB)
+open SignerLog.Scan.TargetStages.Retry.A5 (ScanB)
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open Alias29.Contest Alias29.Images
@@ -11,7 +11,6 @@ open SignerLog.Scan (ExitLink)
 open Uniform2752.Digest (Place Mark)
 open Uniform2752.Loop (History)
 open Uniform2752.GiveUp.Phys (selectPhys)
-set_option autoImplicit false
 set_option maxRecDepth 20000
 set_option maxHeartbeats 2000000
 attribute [local irreducible] SaltWire.index SaltWire.hide

@@ -3,13 +3,12 @@ import HT3LaunchGroupFour2752
 /-! Keep an earlier word even if it lies above the parent slot of a
 four-tip group. Check the seven individual destinations against that word. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Frames (addr)
 open TopSeek
-open LeafMark (Mode Runs)
-set_option autoImplicit false
+open LeafMark (Mode)
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

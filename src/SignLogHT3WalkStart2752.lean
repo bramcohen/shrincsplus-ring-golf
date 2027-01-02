@@ -10,10 +10,9 @@ The start of the HT3 first pass and the bound on its measure
 * `mu_le` : under `Inv`, `mu ≤ 698,789,090` (`phi0 + 220 · Σ stepCap + 212`).
 * `beta_le` : at most `Σ cap = 59,570` record blocks remain, whatever the counts.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 

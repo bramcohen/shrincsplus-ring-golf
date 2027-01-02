@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import LeafHorner2752
 
 /-! Entry, Horner loop and packet setup at every HT3 chain start. -/
@@ -29,12 +30,12 @@ structure ChainExit (s t : MachineState) (sign : Bool) (n : Nat) : Prop where
 
 private def initialCode := (chainCode false).take 9
 private def packetCode := ((chainCode false).drop 15).take 13
-abbrev initialPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r13 := (.c 0#64), r14 := (.c 0#64), r15 := (.c 0#64), r19 := (.bin .add (.bin .add (.bin .mul (.c 22#64) (.reg .x27)) (.reg .x9)) (.c 1#64)), r29 := (.c 0x5000#64), r30 := (.reg .x8) }, [], []⟩, (.c 0x1024#64), .fuel, 9, 12⟩
+abbrev initialPart.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (eC 0), r14 := (eC 0), r15 := (eC 0), r19 := (bA (bA (bM (eC 22) (eR .x27)) (eR .x9)) (eC 1)), r29 := (eC 0x5000), r30 := (eR .x8) }, [], []⟩, (eC 0x1024), .fuel, 9, 12⟩
 theorem initialPart : (symRun {} initialCode 0x1000 9) = some initialPart.res := by rfl
-abbrev packetPart.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sltu (.reg .x9) (.c 1#64))
-  ⟨⟨{ RegFile.init with r20 := e0, r23 := (.bin .sub (.c 42#64) e0), r29 := (.c 0#64), r30 := (.bin .or (.bin .or (.bin .sll (.reg .x4) (.c 16#64)) (.c 0x3000#64)) (.bin .sll (.reg .x9) (.c 28#64))) }, [(⟨(some (.reg .x10)), 56#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 48#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 40#64⟩, (.c 0#64)), (⟨(some (.reg .x10)), 32#64⟩, (.c 0#64))], [.valid ⟨(some (.reg .x10)), 56#64⟩ 8, .valid ⟨(some (.reg .x10)), 48#64⟩ 8, .valid ⟨(some (.reg .x10)), 40#64⟩ 8, .valid ⟨(some (.reg .x10)), 32#64⟩ 8]⟩, (.c 0x1034#64), .fuel, 13, 13⟩
+abbrev packetPart.res : Result :=
+  let e0 := (.bin .sltu (eR .x9) (eC 1))
+  ⟨⟨{ RegFile.init with r20 := e0, r23 := (bS (eC 42) e0), r29 := (eC 0), r30 := (bO (bO (bL (eR .x4) (eC 16)) (eC 0x3000)) (bL (eR .x9) (eC 28))) }, [((mA .x10 56), (eC 0)), ((mA .x10 48), (eC 0)), ((mA .x10 40), (eC 0)), ((mA .x10 32), (eC 0))], [.valid (mA .x10 56) 8, .valid (mA .x10 48) 8, .valid (mA .x10 40) 8, .valid (mA .x10 32) 8]⟩, (eC 0x1034), .fuel, 13, 13⟩
 theorem packetPart : (symRun {} packetCode 0x1000 13) = some packetPart.res := by rfl
 
 variable {sign : Bool} {s t : MachineState} {n : Nat}

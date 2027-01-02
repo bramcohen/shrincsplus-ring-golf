@@ -11,8 +11,7 @@ open Stores.Owner (Height)
 open Signer.MenuMiss
 open Uniform2752.Digest (Place)
 open Issue (ownerStop)
-open Cache (Slot Paired Meta addrOf halfSlot quarterSlot halfAddr quarterAddr credit)
-set_option autoImplicit false
+open Cache (Slot Paired Meta halfSlot quarterSlot quarterAddr credit)
 set_option maxRecDepth 26000
 set_option maxHeartbeats 2800000
 

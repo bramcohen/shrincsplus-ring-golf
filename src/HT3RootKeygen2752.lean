@@ -5,13 +5,12 @@ import Images2752
 zero nodes when the root scan exhausts its lists. The allowance of
 94 ordinary cycles after the link return excludes the final ECALL. -/
 namespace Alias29.U2752.HT3.Root
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopCombine (First NoRows)
 open TopBatch (prepared)
 open Alias29.Images.Pk (root)
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1000000
 

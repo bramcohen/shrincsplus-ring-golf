@@ -3,13 +3,12 @@ import HT3CoeffTable
 /-! The single-leaf interface for the branchwise keygen walk. The
 export, dispatcher registers and price refer to the same oracle result. -/
 namespace Alias29.U2752.Keygen.LeafSim
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree
 open LeafMark LeafAll Signer.HT3Coeff
 open Signer.HT3Marks (Triple)
-set_option autoImplicit false
 
 def cost (g j : Nat) : ExecCost :=
   ⟨leafSteps .keygen g j, leafCycles .keygen g j, 923, 923⟩

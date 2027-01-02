@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Keygen.RootPackets (Pair)
 open Alias29.Images.Pk (root)
-set_option autoImplicit false
 set_option maxRecDepth 8000
 set_option maxHeartbeats 1500000
 

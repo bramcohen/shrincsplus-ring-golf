@@ -9,7 +9,6 @@ open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (Items)
 open TopCombine (loc)
 open TopHash
-set_option autoImplicit false
 set_option maxRecDepth 7000
 set_option maxHeartbeats 1300000
 

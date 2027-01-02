@@ -9,7 +9,6 @@ open SignerLog.HT3Walk (installedBatchInsertion)
 open SignerLog.Scan.CapBootRange (either)
 open SignerLog.Scan.TargetStages.Retry.A5 (StartupBanks)
 open scoped Classical
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 
@@ -113,7 +112,6 @@ end Alias29.U2752.LogCap.BootProof
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv OracleComp RiscvZkvm.Rv64
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 22000
 
 theorem startupBanksOfPaid (x : Paid) : StartupBanks x.v := by

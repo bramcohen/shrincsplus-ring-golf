@@ -11,10 +11,9 @@ partner child's frame, x9 the drawn child's frame and x13 = STEP `x`:
 * `limit` is partner record `owed x`; `within` iff `owed x < c other`;
 * `clipped` (not long) is partner record `min (owed x) (c other)`.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 

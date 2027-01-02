@@ -7,7 +7,6 @@ open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open scoped Classical
 open Signer.Scan.Attached (Layer)
 open SignerLog.Scan.TargetStages (permitted)
-open SignerLog.Scan.TargetStages.Issue (Prefix TracePrefix)
 open Uniform2752.Digest (Place)
 
 def judgeIndex : Layer → ℕ
@@ -23,12 +22,10 @@ def treeNumber (p : Place) : Layer → ℕ
 def heapAllowed (p : Place) (l : Layer) (zs : List Query) : Prop :=
   ∀ q ∈ zs, permitted (SignerLog.Scan.TargetStages.addr (judgeIndex l) p) q
 
-
-open ShrincsGolfCandidate.S2795.Wire (mkQuery query_word)
+open ShrincsGolfCandidate.S2795.Wire (query_word)
 open SignerLog.Scan.TargetStages.Packets (w0 w1 top_permitted suffix_permitted branch_permitted)
 open Signer.Scan.Attached.Route.LowerCall
 open LowerFrames (count choose)
-set_option autoImplicit false
 set_option maxRecDepth 18000
 set_option maxHeartbeats 2000000
 

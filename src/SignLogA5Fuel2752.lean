@@ -2,7 +2,7 @@ import SignLogA5Edge2752
 
 /-! Banked fuel induction. See SignLogA5Fuel2752.md. -/
 namespace Alias29.U2752.LogCap
-open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank SelectedB)
+open SignerLog.Scan.TargetStages.Retry.A5 (ScanB TopBank)
 open ShrincsGolf OracleComp RiscvZkvm.Rv64
 open Signer.Scan (Paying)
 open SignerLog.Scan (ExitLink Succeeds Both FailureAt')
@@ -12,7 +12,6 @@ open Uniform2752.Digest (Mark Place)
 open Uniform2752.Loop (History)
 open Uniform2754.Calls.Digest (Stage)
 noncomputable section
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1600000
 

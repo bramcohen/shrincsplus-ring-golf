@@ -16,7 +16,6 @@ statements are main's with `im` in place of `image`.
 
 The private, image-free helpers of those modules are copied verbatim.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.Signer.Scan.Stores
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
@@ -39,41 +38,48 @@ private theorem code_at' : CodeAt im 0x13c0 (saveCode ++ payCode ++ profileCode)
 
 variable {s : MachineState}
 
+private theorem save_frame (base : s.getReg .x2 = 0x18d0) (x : Word)
+    (hx : x ≠ 0x1910 ∧ x ≠ 0x1918 ∧ x ≠ 0x1920) : (save.res.toState s).getMem x = s.getMem x := by
+  apply Result.toState_getMem_frame; simp only [save.res, List.mem_cons, List.not_mem_nil, or_false]
+  rintro y (rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base]
+  · exact hx.2.2
+  · exact hx.2.1
+  · exact hx.1
+
+private theorem pay_frame (base : s.getReg .x2 = 0x18d0) (x : Word)
+    (hx : x ≠ 0x18d0 ∧ x ≠ 0x18d8 ∧ x ≠ 0x70000 ∧ x ≠ 0x70008) : (pay.res.toState s).getMem x = s.getMem x := by
+  apply Result.toState_getMem_frame; simp only [pay.res, List.mem_cons, List.not_mem_nil, or_false]
+  rintro y (rfl|rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base]
+  · exact hx.2.2.2
+  · exact hx.2.2.1
+  · exact hx.2.1
+  · exact hx.1
+
+private theorem profile_word (base : s.getReg .x2 = 0x18d0) (p : Word)
+    (h : p ≠ 0x1900 ∧ p ≠ 0x1908) :
+    (profile.res.toState s).getMem p = s.getMem p := by
+  apply Result.toState_getMem_frame; simp only [profile.res, List.mem_cons, List.not_mem_nil, or_false]
+  rintro x (rfl|rfl) <;> simp only [Addr.eval, E.eval, base]
+  · exact h.2
+  · exact h.1
+
 theorem save_run' (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0) :
-    Steps im s 3 3 (save.res.toState s) ∧ Keeps s (save.res.toState s) := by
-  have code : CodeAt im 0x13c0 saveCode := CodeAt.sub code_at' 0 3 (by decide)
-  refine ⟨symRun_sound save code s pc ?_, ?_⟩
-  · simp only [Result.obligs, save.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]
-    decide
-  · intro p hp
-    apply Result.toState_getMem_frame
-    simp only [save.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro x (rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;>
-      rintro rfl <;> exact absurd hp.bounds (by decide)
+    Steps im s 3 3 (save.res.toState s) ∧ Keeps s (save.res.toState s) :=
+  ⟨symRun_sound save (CodeAt.sub code_at' 0 3 (by decide)) s pc
+    (by simp only [Result.obligs, save.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]; decide),
+   fun p hp => save_frame base p (by refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd hp.bounds (by decide))⟩
 
 theorem pay_run' (pc : s.pc = 0x13cc) (base : s.getReg .x2 = 0x18d0) :
-    Steps im s 11 11 (pay.res.toState s) ∧ Keeps s (pay.res.toState s) := by
-  have code : CodeAt im 0x13cc payCode := CodeAt.sub code_at' 3 11 (by decide)
-  refine ⟨symRun_sound pay code s pc ?_, ?_⟩
-  · simp only [Result.obligs, pay.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]
-    decide
-  · intro p hp
-    apply Result.toState_getMem_frame
-    simp only [pay.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro x (rfl|rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;>
-      rintro rfl <;> exact absurd hp.bounds (by decide)
+    Steps im s 11 11 (pay.res.toState s) ∧ Keeps s (pay.res.toState s) :=
+  ⟨symRun_sound pay (CodeAt.sub code_at' 3 11 (by decide)) s pc
+    (by simp only [Result.obligs, pay.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]; decide),
+   fun p hp => pay_frame base p (by refine ⟨?_,?_,?_,?_⟩ <;> rintro rfl <;> exact absurd hp.bounds (by decide))⟩
 
 theorem profile_run' (pc : s.pc = 0x13f8) (base : s.getReg .x2 = 0x18d0) :
-    Steps im s 13 13 (profile.res.toState s) ∧ Keeps s (profile.res.toState s) := by
-  have code : CodeAt im 0x13f8 profileCode := CodeAt.sub code_at' 14 13 (by decide)
-  refine ⟨symRun_sound profile code s pc ?_, ?_⟩
-  · simp only [Result.obligs, profile.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]
-    decide
-  · intro p hp
-    apply Result.toState_getMem_frame
-    simp only [profile.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro x (rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;>
-      rintro rfl <;> exact absurd hp.bounds (by decide)
+    Steps im s 13 13 (profile.res.toState s) ∧ Keeps s (profile.res.toState s) :=
+  ⟨symRun_sound profile (CodeAt.sub code_at' 14 13 (by decide)) s pc
+    (by simp only [Result.obligs, profile.res, Oblig.all, Oblig.holds, Addr.eval, E.eval, base]; decide),
+   fun p hp => profile_word base p (by refine ⟨?_,?_⟩ <;> rintro rfl <;> exact absurd hp.bounds (by decide))⟩
 
 /-- Both history pointers and mask, updated counters and the copied
 salt are available at decoder entry. No assumptions on their values. -/
@@ -89,7 +95,6 @@ theorem enter_decode' (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0) :
   simp only [Result.toState_getMem, Result.toState_getReg, save.res, pay.res,
     memEval, Addr.eval, E.eval, RegFile.get, BinOp.eval, base]
   exact ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
-
 
 private theorem decode_at' : Fields.Here im 0x16dc :=
   CodeAt.of_take (by decide) (by decide) (by decide) rfl
@@ -115,15 +120,6 @@ theorem decode' (pc : s.pc = 0x16dc) (link : s.getReg .x1 = 0x13f8) :
   unfold Fields.Outside
   omega
 
-private theorem profile_word (base : s.getReg .x2 = 0x18d0) (p : Word)
-    (h : p ≠ 0x1900 ∧ p ≠ 0x1908) :
-    (profile.res.toState s).getMem p = s.getMem p := by
-  apply Result.toState_getMem_frame
-  simp only [profile.res, List.mem_cons, List.not_mem_nil, or_false]
-  rintro x (rfl|rfl) <;> simp only [Addr.eval, E.eval, base]
-  · exact h.2
-  · exact h.1
-
 /-- From a successful bitmap check to the jump to 0x1b48. The five
 words saved in the state and the two salt words copied into the
 field buffer survive the decoder and profile selection. -/
@@ -143,7 +139,7 @@ theorem to_attached' (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0) :
     refine (profile_word x2 _ (by decide)).trans ((frame _ (by unfold Fields.Outside; decide)).trans ?_)
     assumption
 
-private theorem same_end' {u : MachineState} {n c d : Nat}
+theorem same_end' {u : MachineState} {n c d : Nat}
     (r : Steps im s n c t) (q : Steps im s n d u) : t = u := by
   induction r generalizing d with
   | refl => cases q; rfl
@@ -165,33 +161,17 @@ theorem attached_eq' (pc : s.pc = 0x13c0) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨ret, reg⟩ := returned rfl d.2
   exact same_end' run (((r.trans q).trans d.1).trans (profile_run' ret (reg.trans base)).1)
 
-
 theorem attached_frame' (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
     (run : Steps im t 310 424 u) (x : Word) (hx : Unwritten x) :
     u.getMem x = t.getMem x := by
   let w := save.res.toState t
   let d := pay.res.toState w
   let v := Fields.suffix0 0x16dc d
-  have wb : w.getReg .x2 = 0x18d0 := base
-  have vb : v.getReg .x2 = 0x18d0 := base
   rw [attached_eq' pc base run]
-  refine Eq.trans ?_ ((Fields.frame0 0x16dc d x hx.1).trans
-    (Eq.trans (b := w.getMem x) ?_ ?_))
-  · change (profile.res.toState v).getMem x = v.getMem x
-    apply Result.toState_getMem_frame
-    simp only [profile.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro y (rfl|rfl) <;> simp only [Addr.eval, E.eval, vb] <;>
-      rintro rfl <;> exact absurd hx.2 (by decide)
-  · change (pay.res.toState w).getMem x = w.getMem x
-    apply Result.toState_getMem_frame
-    simp only [pay.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro y (rfl|rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, wb] <;>
-      rintro rfl <;> exact absurd hx.2 (by decide)
-  · apply Result.toState_getMem_frame
-    simp only [save.res, List.mem_cons, List.not_mem_nil, or_false]
-    rintro y (rfl|rfl|rfl) <;> simp only [Addr.eval, E.eval, base] <;>
-      rintro rfl <;> exact absurd hx.2 (by decide)
-
+  exact (profile_word (s := v) base x (by have := hx.2; refine ⟨?_,?_⟩ <;> rintro rfl <;> exact absurd this (by decide))).trans
+    ((Fields.frame0 0x16dc d x hx.1).trans
+      ((pay_frame (s := w) base x (by have := hx.2; refine ⟨?_,?_,?_,?_⟩ <;> rintro rfl <;> exact absurd this (by decide))).trans
+        (save_frame base x (by have := hx.2; refine ⟨?_,?_,?_⟩ <;> rintro rfl <;> exact absurd this (by decide)))))
 
 private theorem coordinates (d : MachineState) :
     let v := Fields.suffix0 0x16dc d
@@ -199,7 +179,6 @@ private theorem coordinates (d : MachineState) :
       v.getMem 4352 = d.getReg .x12 ∧ v.getMem 4328 = d.getMem 4160 &&& 511 ∧
     v.getMem 4320 = packCoords (d.getMem 4160 &&& 511) (d.getReg .x16) (d.getReg .x13) (d.getReg .x12) :=
   ⟨rfl,rfl,rfl,rfl,rfl⟩
-
 
 private theorem profile_writes (base : u.getReg .x2 = 0x18d0)
     (col : u.getMem 4336 = BitVec.ofNat 64 p.2.1.val)
@@ -250,7 +229,7 @@ private theorem finish_profile (base : u.getReg .x2 = 0x18d0)
   · exact row
   · exact packed
 
-private theorem decoded_body (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
+theorem decoded_body (base : t.getReg .x2 = 0x18d0) (args : Arguments t a p)
     (first : t.getMem 4160 &&& 511 = BitVec.ofNat 64 p.1.val) :
     Decoded (profile.res.toState (Fields.suffix0 0x16dc t)) p := by
   obtain ⟨col, slot, row, low, packed⟩ := coordinates t
@@ -270,7 +249,6 @@ theorem decoded' (pc : t.pc = 0x13c0) (base : t.getReg .x2 = 0x18d0)
   refine decoded_body (a := a) (t := pay.res.toState (save.res.toState t)) base ?_ ?_
   · exact ⟨⟨args.row,args.slot⟩,args.valid,args.token,args.column⟩
   · rw [raw, digest, first_word pick]
-
 
 end Alias29.U2752.Signer.Scan.Stores
 
@@ -318,7 +296,6 @@ private theorem Ready.salt (ready : Ready entry h (2^25 - (n+1)) s) (a : BitVec 
   simp only [message, block, query_word 1 (by decide) _ (show 2 < 8*1 by decide)] at hi
   exact ⟨lo, hi⟩
 
-
 /-- The actual visit prefix. The paid counter increment cannot wrap,
 including when there is no slot left for a retry. -/
 theorem Live.attached' (live : Live entry h mark inv (n+1) (k+1) st s)
@@ -361,7 +338,6 @@ theorem AttachedOnly'.paidOnly {loop : PaidLoop St (BitVec 256)}
   obtain ⟨u, run, hit⟩ := live.1.attached' select pay
   obtain ⟨_, done⟩ := tail u hit
   exact ⟨_, .steps run done⟩
-
 
 #print axioms Stores.to_attached'
 #print axioms Stores.decoded'

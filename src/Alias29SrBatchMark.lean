@@ -10,6 +10,7 @@ namespace Alias29.Images.FieldTree.Sr
 
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
+open S
 open Alias29.Images.Dp Alias29.Images.Startup
 open Alias29.Images.Pk (allClob hashBufRange)
 open ShrincsGolfCandidate.S2795.Machine.Base Alias29.Images.FieldTree Alias29.Images.Dp
@@ -39,12 +40,12 @@ theorem unmark_loop (F : List PEnt) (x y : Nat) : (withL F x).foldl (fun (m : Na
   · rfl
   · exact mark_zero fun j hj e => h ⟨j, hj, e⟩
 
-abbrev mk0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨RegFile.init, [(⟨(some (.reg .x2)), 120#64⟩, (.reg .x1))], [.valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x1004#64), .fuel, 1, 1⟩
+abbrev mk0.res : Result :=
+  ⟨⟨RegFile.init, [((zM .x2 120), (zR .x1))], [zV .x2 120]⟩, (zC 0x1004), .fuel, 1, 1⟩
 theorem mk0 : (symRun {} (bm 0 1) 0x1000#64 1) = some mk0.res := by rfl
-abbrev mk1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x27) (.c 3#64))
-  ⟨⟨{ RegFile.init with r1 := (.ld (.bin .add (.reg .x2) (.c 120#64))), r5 := (.ld (.bin .add e0 (.c 0x117ff8#64))), r6 := e0, r14 := (.bin .sub (.c 0#64) (.reg .x14)), r31 := (.c 0x124000#64) }, [], [.valid ⟨(some e0), 0x117ff8#64⟩ 8, .valid ⟨(some (.reg .x2)), 120#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+abbrev mk1.res : Result :=
+  let e0 := (zL (zR .x27) (zC 3))
+  ⟨⟨{ RegFile.init with r1 := (.ld (zA (zR .x2) (zC 120))), r5 := (.ld (zA e0 (zC 0x117ff8))), r6 := e0, r14 := (zS (zC 0) (zR .x14)), r31 := (zC 0x124000) }, [], [.valid ⟨(some e0), 0x117ff8#64⟩ 8, zV .x2 120]⟩, (zC 0x101c), .fuel, 7, 7⟩
 theorem mk1 : (symRun {} (bm 2 7) 0x1000#64 7) = some mk1.res := by rfl
 
 /-- `ms_mark` for a list `l` of entries. -/
@@ -168,14 +169,14 @@ set_option maxRecDepth 8000
 
 variable {image : Image} {b : Word}
 
-abbrev fu0.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x8) (.c 6#64))
-  let e1 : E := (.bin .add (.reg .x22) e0)
-  ⟨⟨{ RegFile.init with r5 := (.bin .add (.bin .sll (.ld e1) (.c 3#64)) (.c 0x118000#64)), r6 := (.c 0x118000#64) }, [(⟨(some (.reg .x24)), 8#64⟩, (.reg .x25))], [.ne ⟨(some e1), 0#64⟩ ⟨(some (.reg .x24)), 8#64⟩, .valid ⟨(some e1), 0#64⟩ 8, .valid ⟨(some (.reg .x24)), 8#64⟩ 8]⟩, (.c 0x101c#64), .fuel, 7, 7⟩
+abbrev fu0.res : Result :=
+  let e0 := (zL (zR .x8) (zC 6))
+  let e1 := (zA (zR .x22) e0)
+  ⟨⟨{ RegFile.init with r5 := (zA (zL (.ld e1) (zC 3)) (zC 0x118000)), r6 := (zC 0x118000) }, [((zM .x24 8), (zR .x25))], [.ne ⟨(some e1), 0#64⟩ (zM .x24 8), .valid ⟨(some e1), 0#64⟩ 8, zV .x24 8]⟩, (zC 0x101c), .fuel, 7, 7⟩
 theorem fu0 : (symRun { noAlias := true } (bs 168 7) 0x1000#64 7) = some fu0.res := by rfl
-abbrev fu1.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x25) (.c 3#64))
-  ⟨⟨{ RegFile.init with r5 := (.reg .x25), r6 := (.bin .add (.reg .x13) (.bin .sll (.bin .add (.bin .sll (.reg .x25) (.c 1#64)) (.reg .x25)) (.c 3#64))), r7 := e0, r30 := (.bin .add e0 (.c 0x172000#64)), r31 := (.c 0x118000#64) }, [], []⟩, (.c 0x1024#64), .fuel, 9, 9⟩
+abbrev fu1.res : Result :=
+  let e0 := (zL (zR .x25) (zC 3))
+  ⟨⟨{ RegFile.init with r5 := (zR .x25), r6 := (zA (zR .x13) (zL (zA (zL (zR .x25) (zC 1)) (zR .x25)) (zC 3))), r7 := e0, r30 := (zA e0 (zC 0x172000)), r31 := (zC 0x118000) }, [], []⟩, (zC 0x1024), .fuel, 9, 9⟩
 theorem fu1 : (symRun {} (bs 179 9) 0x1000#64 9) = some fu1.res := by rfl
 
 /-- Memory that `m2_full` writes. -/

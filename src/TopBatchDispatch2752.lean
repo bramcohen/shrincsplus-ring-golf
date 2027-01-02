@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import TopBatchFilter2752
 
 /-! The batch dispatch and the complete filter path for the two HT3 images. -/
@@ -18,8 +19,8 @@ def combine (p : Word) := atPC p 18
 def miss (p : Word) := atPC p 76
 
 private def batchCode := (code.drop 1).take 3
-abbrev batch.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r4 := (.reg .x28), r7 := (.c 1#64) }, [], []⟩, (.c 0xd80#64), .jump, 3, 3⟩
+abbrev batch.res : Result :=
+  ⟨⟨{ RegFile.init with r4 := (eR .x28), r7 := (eC 1) }, [], []⟩, (eC 0xd80), .jump, 3, 3⟩
 theorem batch : (symRun {} batchCode 4096#64 3) = some batch.res := by rfl
 
 /-- Restart the traversal at the last list in the heap. -/

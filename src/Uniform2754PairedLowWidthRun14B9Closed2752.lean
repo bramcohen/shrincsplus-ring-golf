@@ -1,27 +1,13 @@
-import ShrinkMaskCut2752
-import ShrinkMaskColumns2752
 import Uniform2754PairedLowProfile17B9
-import Uniform2754PairedLowDigitCore
 import Uniform2754PairedLowTrim
 import Uniform2754PairedLowWidthRun14B10Closed2752
 namespace Alias29.PairLite.Tape.P1.Compact.WidthRun14B9
 open FastRows
-open MaskColumns (F P M)
 set_option maxRecDepth 66000
 set_option maxHeartbeats 250000000
 set_option exponentiation.threshold 750000
-def source := WidthRun14B10.result
-def raw := trimStage Profile17B9.data 14 8 9 source
+def raw := trimStage Profile17B9.data 14 8 9 WidthRun14B10.result
 def mask : Nat := (eval% MaskColumns.widthMask "4t_#F`?J8eUB?=ebS8)tb$8K6_)`EXvx+2w#4%BNFkW8Lg$XlX6tdBjm5ZKQ;cnk=Vz#MI72%mNZ*vBF>YRCd;Ehn<&kRCQCU3|aZYQ8ndAy&^RHe")
-def offers : Columns := MaskColumns.offers mask raw
-def enormous := MaskColumns.enormous raw 14
-def result := layer 14 raw offers enormous
-theorem broadOK : wideTest 14 raw enormous = true := MaskColumns.wide_of_fits (by decide +kernel)
-private theorem f0 : F mask raw 0 4 := by decide +kernel
-theorem part0 : test raw offers 0 4 = true := P f0
-private theorem f4 : F mask raw 4 5 := by decide +kernel
-theorem part4 : test raw offers 4 5 = true := P f4
-theorem digits : coherentCheck offers = true :=
-  MaskColumns.coherent_of_all (M (f0) f4)
-#print axioms digits
+def result := mkRes 14 mask raw
+theorem ok : Ok 14 mask raw := ok_of 14 mask raw (hf := M (K mask raw 0 4) (K mask raw 4 5))
 end Alias29.PairLite.Tape.P1.Compact.WidthRun14B9

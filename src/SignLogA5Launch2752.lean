@@ -5,7 +5,7 @@ import SignHT3SavedSource
 /-! Paid launch from two bounds on the tree's source records.
 See SignLogA5Launch2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
 open Alias29.Images.FieldTree.Sr (VT)
 open Alias29.U2752.Signer.Scan
@@ -13,7 +13,6 @@ open HT3.Opening (Original Roots)
 open Attached.Route (HeadTrail)
 open Uniform2752.Digest (Place)
 open Uniform2752
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

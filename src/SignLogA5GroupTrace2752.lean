@@ -3,7 +3,7 @@ import HT3CoeffGroup
 
 /-! One coefficient group after the PRF. See SignLogA5GroupTrace2752.md. -/
 namespace Alias29.U2752.Signer.HT3Marks.Ordered
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree
@@ -12,7 +12,6 @@ open HT3.Launch.Group (CallTrace)
 open LeafMark
 open LeafAll (digits leafSteps ordinarySteps extra)
 open HT3Coeff (number converted Table)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 noncomputable section

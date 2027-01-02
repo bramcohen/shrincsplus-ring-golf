@@ -3,14 +3,13 @@ import HT3LaunchDrain2752
 /-! Append a tip to a lazy list with n older records. The same
 list length drives both the HASH nonce and the subsequent twin scan. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Uniform2752.JoinLabel (Fits divisor)
 open Frames (addr)
 open TopSeek
 open LeafMark (Mode Runs)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

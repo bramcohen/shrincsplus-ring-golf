@@ -17,7 +17,6 @@ namespace Alias29.U2752.SignerLog
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.S2795.Machine.Base
 open VerifyStages
-set_option autoImplicit false
 
 theorem sub_signature : sub.sizes.signature = 2752 := rfl
 

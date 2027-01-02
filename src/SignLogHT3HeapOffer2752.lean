@@ -8,10 +8,9 @@ namespace Alias29.U2752.Top.Mem.SignerHeap
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open HT3.Frames (addr lists capacity)
+open HT3.Frames (capacity)
 open SignerLog.HT3Walk (InList Lists Records readable)
 open RootSearch (layout rootPick_none_iff first_head)
-set_option autoImplicit false
 set_option maxHeartbeats 850000
 set_option maxRecDepth 8000
 

@@ -5,12 +5,11 @@ call. Key generation uses the same header and endpoint words as the
 signer and takes only one instruction at the mark test. -/
 
 namespace Alias29.U2752.Keygen.HT3Triple
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree LeafMark
 open Signer.HT3Marks
-set_option autoImplicit false
 set_option maxRecDepth 11000
 set_option maxHeartbeats 1500000
 

@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierSibling2752
 import VerifierTopSteps
 
@@ -13,15 +14,15 @@ set_option maxRecDepth 8000
 set_option maxHeartbeats 800000
 
 def part (i n : ℕ) := (orderPair.drop i).take n
-abbrev select.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .and (.reg .x22) (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r14 := (.c 0#64), r17 := (.c 0#64) }, [], []⟩, (.ite .eq e0 (.c 0#64) (.c 0x1024#64) (.c 0x1010#64)), .branch, 4, 4⟩
+abbrev select.res : Result :=
+  let e0 := (bN (eR .x22) (eC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r14 := (eC 0), r17 := (eC 0) }, [], []⟩, (.ite .eq e0 (eC 0) (eC 0x1024) (eC 0x1010)), .branch, 4, 4⟩
 theorem select : (symRun {} (part 0 4) 4096 4) = some select.res := by rfl
-abbrev swap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.reg .x6), r13 := (.reg .x7), r15 := (.reg .x20), r16 := (.reg .x21) }, [], []⟩, (.c 0x1024#64), .jump, 5, 5⟩
+abbrev swap.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eR .x6), r13 := (eR .x7), r15 := (eR .x20), r16 := (eR .x21) }, [], []⟩, (eC 0x1024), .jump, 5, 5⟩
 theorem swap : (symRun {} (part 4 5) 4096 5) = some swap.res := by rfl
-abbrev keep.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r12 := (.reg .x20), r13 := (.reg .x21), r15 := (.reg .x6), r16 := (.reg .x7) }, [], []⟩, (.c 0x1010#64), .fuel, 4, 4⟩
+abbrev keep.res : Result :=
+  ⟨⟨{ RegFile.init with r12 := (eR .x20), r13 := (eR .x21), r15 := (eR .x6), r16 := (eR .x7) }, [], []⟩, (eC 0x1010), .fuel, 4, 4⟩
 theorem keep : (symRun {} (part 9 4) 4096 4) = some keep.res := by rfl
 
 def scratch : List Reg := [.x5,.x12,.x13,.x14,.x15,.x16,.x17]

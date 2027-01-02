@@ -9,24 +9,11 @@ set_option maxHeartbeats 32000000
 set_option maxRecDepth 30000
 set_option exponentiation.threshold 4096
 
-private abbrev C (r : Nat) (hs : List Nat) := Direct.cells ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) r hs = true
-private abbrev A {r a b} (p : C r a) (q : C r b) : C r (a ++ b) := Direct.cells_append p q
-private abbrev K (r : Nat) (hs : List Nat) (h : C r hs) := h
-
-theorem r20 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 20 11 = true :=
-  A (A (K 20 [0,1,2,3] (by decide +kernel)) (K 20 [4,5,6,7] (by decide +kernel))) (K 20 [8,9,10] (by decide +kernel))
-#print axioms r20
-
-theorem r21 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 21 10 = true :=
-  A (A (K 21 [0,1,2,3] (by decide +kernel)) (K 21 [4,5,6,7] (by decide +kernel))) (K 21 [8,9] (by decide +kernel))
-#print axioms r21
-
-theorem r22 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 22 9 = true :=
-  A (A (K 22 [0,1,2,3] (by decide +kernel)) (K 22 [4,5,6,7] (by decide +kernel))) (K 22 [8] (by decide +kernel))
-#print axioms r22
-
-theorem r23 : Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) 23 8 = true :=
-  A (K 23 [0,1,2,3] (by decide +kernel)) (K 23 [4,5,6,7] (by decide +kernel))
-#print axioms r23
+private abbrev R (c n : Nat) := Direct.row ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) c n = true
+private abbrev Z (c : Nat) := c0 ClosedLate34.TrimTree513At0N346.answer (Cap.lookup 3 34 Early34.grid (1, 3)) c
+theorem r20 : R 20 11 := ck 3 (c8 (Z 20))
+theorem r21 : R 21 10 := ck 2 (c8 (Z 21))
+theorem r22 : R 22 9 := ck 1 (c8 (Z 22))
+theorem r23 : R 23 8 := c8 (Z 23)
 
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Fusion.Direct.B513

@@ -2,24 +2,20 @@ import SignLogA5LinkReads2752
 
 /-! See SignLogA5LinkCell2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.Live
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
-open Stores.Owner (Height framePtr)
-open Stores.Owner.Heap (Inventory PairedInventory Update bump beginAt endAt limitAt Drawn)
-open Cache (Slot Paired addrOf)
-open Signer.OwnerTip (w read small)
+open Stores.Owner (Height)
+open Stores.Owner.Heap (Inventory Update bump endAt limitAt)
+open Cache (Slot)
+open Signer.OwnerTip (w)
 open WordMem
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 
 open Uniform2752.Digest (Place)
-open Attached.Route (height)
-open Stores.Owner.LogRows (OffCursor)
 open Stores.Owner.Heap (width)
-open TopSeek (word)
 
 variable {h : Height} {s t u v : MachineState} {j i k n : ℕ} {p : Place}
 
@@ -45,7 +41,7 @@ theorem linked (inv : Inventory h s c) (lo : 1 ≤ j) (hi : j < 2*h.count)
   · intro z low high ne diff
     exact (f.keep z low high ne diff).trans (helper z (.inl (by omega)))
   · intro z hz
-    have loc := Alias29.U2752.Signer.Scan.Stores.Owner.Lazy.frame_nat bound
+    have loc := Stores.Owner.Lazy.frame_nat bound
     have off : (4 : Word).toNat = 4 := rfl
     have addr : 0x101000 ≤ (alignToDword (t.getReg .x4+4)).toNat := by
       rw [save.node,alignToDword_toNat,BitVec.toNat_add_of_lt (by omega)]

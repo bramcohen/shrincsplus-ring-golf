@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierRowSetup
 
 /-! Order the owner and sibling labels at PC 7200. For row zero the
@@ -11,17 +12,17 @@ set_option autoImplicit false
 set_option maxRecDepth 15000
 set_option maxHeartbeats 1100000
 
-abbrev choose.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.reg .x8))
-  let e1 : E := (.un (.ld .bu 4) e0)
-  ⟨⟨{ RegFile.init with r6 := e1, r16 := (.reg .x20), r17 := (.reg .x21), r18 := (.reg .x22) }, [], [.align8 (.reg .x8), .valid ⟨(some (.reg .x8)), 4#64⟩ 1]⟩, (.ite .ne e1 (.c 0#64) (.c 0x1c4c#64) (.c 0x1c34#64)), .branch, 5, 5⟩
+abbrev choose.res : Result :=
+  let e0 := (.ld (eR .x8))
+  let e1 := (.un (.ld .bu 4) e0)
+  ⟨⟨{ RegFile.init with r6 := e1, r16 := (eR .x20), r17 := (eR .x21), r18 := (eR .x22) }, [], [.align8 (eR .x8), .valid (mA .x8 4) 1]⟩, (.ite .ne e1 (eC 0) (eC 0x1c4c) (eC 0x1c34)), .branch, 5, 5⟩
 theorem choose : (symRun {} (part 176 5) (pc 176) 5) = some choose.res := by rfl
-abbrev swap.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r13 := (.reg .x20), r14 := (.reg .x21), r15 := (.reg .x22), r16 := (.reg .x13), r17 := (.reg .x14), r18 := (.reg .x15) }, [], []⟩, (.c 0x1c4c#64), .fuel, 6, 6⟩
+abbrev swap.res : Result :=
+  ⟨⟨{ RegFile.init with r13 := (eR .x20), r14 := (eR .x21), r15 := (eR .x22), r16 := (eR .x13), r17 := (eR .x14), r18 := (eR .x15) }, [], []⟩, (eC 0x1c4c), .fuel, 6, 6⟩
 theorem swap : (symRun {} (part 181 6) (pc 181) 6) = some swap.res := by rfl
-abbrev back.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x9) (.c 0xffffffffffffffff#64))
-  ⟨⟨{ RegFile.init with r8 := (.bin .add (.reg .x8) (.c 0xfffffffffffffff8#64)), r9 := e0, r19 := (.bin .add (.reg .x19) (.c 0xffffffffffffffe0#64)) }, [], []⟩, (.ite .ge e0 (.c 0#64) (.c 0x1a64#64) (.c 0x1c5c#64)), .branch, 4, 4⟩
+abbrev back.res : Result :=
+  let e0 := (bA (eR .x9) (eC 0xffffffffffffffff))
+  ⟨⟨{ RegFile.init with r8 := (bA (eR .x8) (eC 0xfffffffffffffff8)), r9 := e0, r19 := (bA (eR .x19) (eC 0xffffffffffffffe0)) }, [], []⟩, (.ite .ge e0 (eC 0) (eC 0x1a64) (eC 0x1c5c)), .branch, 4, 4⟩
 theorem back : (symRun {} (part 187 4) (pc 187) 4) = some back.res := by rfl
 
 def orderCost (w : Word) := if direction w = 0 then 15 else 9

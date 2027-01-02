@@ -3,13 +3,11 @@ import HT3LaunchRightLabel2752
 /-! On an actual loaded run, a miss at frame 64 leads to a match
 at frame 256. Both records compared there have label zero. -/
 namespace Alias29.U2752.HT3.Launch.Group
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open Frames (addr)
 open TopSeek
 open LeafMark (Mode Runs)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 

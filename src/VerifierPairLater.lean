@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierPairWriter
 
 /-! After four and six absorbing digits the endpoint bank has grown.
@@ -26,13 +27,13 @@ def pc : Later → Word | afterFour => 9960 | afterSix => 10396
 def stop : Later → Word | afterFour => 10088 | afterSix => 10464
 def fee (g : Later) := 2 + 15*g.count
 
-abbrev reloadFour.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x3) (.c 0xfffffffffffffffc#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r22 := (.bin .srl (.reg .x24) e0) }, [], []⟩, (.c 0x26f0#64), .fuel, 2, 2⟩
+abbrev reloadFour.res : Result :=
+  let e0 := (bA (eR .x3) (eC 0xfffffffffffffffc))
+  ⟨⟨{ RegFile.init with r5 := e0, r22 := (bR (eR .x24) e0) }, [], []⟩, (eC 0x26f0), .fuel, 2, 2⟩
 theorem reloadFour : (symRun {} (part 446 2) 9960 2) = some reloadFour.res := by rfl
-abbrev reloadSix.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x3) (.c 0xfffffffffffffffe#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r22 := (.bin .srl (.reg .x24) e0) }, [], []⟩, (.c 0x28a4#64), .fuel, 2, 2⟩
+abbrev reloadSix.res : Result :=
+  let e0 := (bA (eR .x3) (eC 0xfffffffffffffffe))
+  ⟨⟨{ RegFile.init with r5 := e0, r22 := (bR (eR .x24) e0) }, [], []⟩, (eC 0x28a4), .fuel, 2, 2⟩
 theorem reloadSix : (symRun {} (part 555 2) 10396 2) = some reloadSix.res := by rfl
 
 theorem code (g : Later) (l : Fin 4) :

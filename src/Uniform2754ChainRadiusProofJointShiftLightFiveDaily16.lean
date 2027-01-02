@@ -22,8 +22,6 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk
 open PhysicalSum.ChainRim.Temperature (Current)
 namespace Reuse
 open Forward
-local notation "Evt" => Fin 11 → Marked → ℚ
-local notation "MaxEvt" => Fin 11 → ℕ → ℚ
 open RoundedRates RoundedRates.Direct RoundedRates.Direct.Inverse
 open LeanBridge (binding replayAt replayUpper)
 open Paired.Duty.Numeric
@@ -37,22 +35,8 @@ open Bands.Cohorts.ChainRim.Adjusted.Tight.Bulk.Capped (grid validated)
 
 namespace FiveRec16
 def parts6 : Fin 6 → ℕ := ![10, 1338023786598894, 171374215676144, 2352803491198, 9423054650, 11791606]
-theorem part6_0 : PackedDays.part 4 0 fees 6 0 ≤ (parts6 0:ℚ)/10^15 := by decide +kernel
-theorem part6_1 : PackedDays.part 4 0 fees 6 1 ≤ (parts6 1:ℚ)/10^15 := by decide +kernel
-theorem part6_2 : PackedDays.part 4 0 fees 6 2 ≤ (parts6 2:ℚ)/10^15 := by decide +kernel
-theorem part6_3 : PackedDays.part 4 0 fees 6 3 ≤ (parts6 3:ℚ)/10^15 := by decide +kernel
-theorem part6_4 : PackedDays.part 4 0 fees 6 4 ≤ (parts6 4:ℚ)/10^15 := by decide +kernel
-theorem part6_5 : PackedDays.part 4 0 fees 6 5 ≤ (parts6 5:ℚ)/10^15 := by decide +kernel
 theorem day6 : ticket 6 ≤ (ceilings 6:ℚ)/10^9 := by 
-  refine PackedDays.combine 4 0 fees finalPiece 6 (by decide) (by decide) parts6 (ceilings 6) ?_ (by decide +kernel)
-  intro k
-  fin_cases k
-  · exact part6_0
-  · exact part6_1
-  · exact part6_2
-  · exact part6_3
-  · exact part6_4
-  · exact part6_5
+  refine PackedDays.combine 4 0 fees finalPiece 6 (by decide) (by decide) parts6 (ceilings 6) (fun k => by fin_cases k <;> decide +kernel) (by decide +kernel)
 
 theorem day7 : ticket 7 ≤ (ceilings 7:ℚ)/10^9 := by decide +kernel
 theorem pay : ∀ p : Fin 8, SmallOK.scaled 4 0 fees finalPiece p.val ≤ (ceilings p:ℚ)/10^9 := by

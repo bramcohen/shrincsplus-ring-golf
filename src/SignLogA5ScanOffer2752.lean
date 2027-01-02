@@ -12,7 +12,6 @@ open Alias29.U2752.LogHeads (cells)
 open Alias29.U2752.LogHeads.Scan (scratch)
 open PathWire (Occupied)
 open Uniform2752.Digest (Place)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 

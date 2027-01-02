@@ -9,10 +9,9 @@ and installer computations of SignLogOwnerDispatchTree2752 and
 SignLogOwnerTreeStart2752 with this extra projection.
 See SignLogA5OwnerCounters2752.md. -/
 namespace Alias29.U2752.Signer.Scan.Stores.Owner.LogRows.Counters
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2600000
 
@@ -32,7 +31,6 @@ private theorem rows_run {rs : List Row} (code : CodeAt SignerLog.image p (rowsC
     obtain ⟨v',w,g,k,rest⟩ := ih b valid.2.2 e d (by omega)
     refine ⟨v',q.trans w,?_,f.trans k,.cons setup trace rest⟩
     rw [g,rowsCode,List.length_append,offset_add,BitVec.add_assoc]
-
 
 private def beginRows : Result := (symRun {} prologue 0x1000 19).get (by decide +kernel)
 
@@ -73,8 +71,6 @@ private theorem select_at : CodeAt SignerLog.image 0x7164 (select4 ++ select5 ++
 
 private theorem call_at (h : Height) : CodeAt SignerLog.image h.call [h.jal] := by
   cases h <;> exact CodeAt.of_take (by decide) (by decide) (by decide) rfl
-
-
 
 private theorem call_tree (pc : s.pc = h.call) :
     ∃ t, Steps SignerLog.image s 1 1 t ∧ t.pc = h.entry ∧ t.getReg .x1 = h.link ∧
@@ -152,20 +148,6 @@ private theorem select_tree (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     rw [eq] at g
     exact ⟨_,(r.trans q).trans v,g.trans rfl,y,b,z,m⟩
 
-
-private theorem logged_end {u : MachineState} {k c d : Nat} (r : Steps SignerLog.image s k c t) (q : Steps SignerLog.image s k d u) :
-    t = u := by
-  induction r generalizing d with
-  | refl => cases q; rfl
-  | step op step _ ih =>
-    cases q with
-    | step op' step' tail =>
-      cases Option.some.inj (op.symm.trans op')
-      cases Option.some.inj (step.symm.trans step')
-      exact ih tail
-
-#print axioms logged_end
-
 theorem dispatchFacts (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
     (height : s.getMem 4376 = h.value)
     (run : Steps SignerLog.image s (h.total+390) (h.total+390) t) :
@@ -174,7 +156,7 @@ theorem dispatchFacts (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)
   obtain ⟨v,q,e,_⟩ := call_tree p
   obtain ⟨z,k,count⟩ := countAtEntry e
   have eq : h.selectCost + 1 + (h.cost + 390) = h.total + 390 := (Nat.add_assoc _ _ _).symm
-  rw [logged_end run (((r.trans q).trans k).of_eq eq eq)]
+  rw [same_end' run (((r.trans q).trans k).of_eq eq eq)]
   exact count
 
 theorem dispatchCount (pc : s.pc = 0x7164) (base : s.getReg .x2 = 0x18d0)

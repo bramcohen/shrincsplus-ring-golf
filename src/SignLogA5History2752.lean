@@ -15,22 +15,17 @@ import SignHeadTopInputs
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv (Steps)
-open Alias29.U2752.KeygenPath (selfRunUntil)
 open Alias29.U2752.Signer.Scan
 open Attached (Layer lower markValue revealSteps advanceCost)
-open Attached.Route (Request Following Handed HeadTrail row HeadFrame)
+open Attached.Route (Request Following Handed HeadTrail row)
 open Uniform2752.Digest (Place)
-open Uniform2752.Reuse.Mask (Addr)
 open Uniform2752
-open Uniform2752.Asked (calls)
-open Issue (Prefix TracePrefix Endpoint Ready treeRun ownerStop haltRun)
-open Alias29.Contest.SaltWire (Salt)
+open Issue (Prefix Ready ownerStop)
 open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.Top (root scanFull)
 open Alias29.U2752.LogCap (HasCounts)
 noncomputable section
 
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2200000
 

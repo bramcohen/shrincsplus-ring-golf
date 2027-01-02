@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignHistoryBitmapUpdate
 import SignGateBranch
 import ReadBufferExt
@@ -29,18 +30,18 @@ theorem next_at : CodeAt image 0x68c8 nextCode := CodeAt.sub code_at 5 3 (by dec
 theorem ok_at : CodeAt image 0x68d4 okCode := CodeAt.sub code_at 8 2 (by decide)
 theorem fail_at : CodeAt image 0x68dc failCode := CodeAt.sub code_at 10 2 (by decide)
 
-abbrev setup.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r11 := (.bin .add (.reg .x5) (.c 203#64)), r12 := (.c 0xa45#64) }, [], []⟩, (.c 0x68c0#64), .fuel, 3, 3⟩
+abbrev setup.res : Result :=
+  ⟨⟨{ RegFile.init with r11 := (bA (eR .x5) (eC 203)), r12 := (eC 0xa45) }, [], []⟩, (eC 0x68c0), .fuel, 3, 3⟩
 theorem setup : (symRun {} setupCode 0x68b4 3) = some setup.res := by rfl
-abbrev advance.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .add (.reg .x5) (.c 1#64))
-  ⟨⟨{ RegFile.init with r5 := e0, r12 := (.bin .add (.reg .x12) (.c 1#64)) }, [], []⟩, (.ite .ne e0 (.reg .x11) (.c 0x68c0#64) (.c 0x68d4#64)), .branch, 3, 3⟩
+abbrev advance.res : Result :=
+  let e0 := (bA (eR .x5) (eC 1))
+  ⟨⟨{ RegFile.init with r5 := e0, r12 := (bA (eR .x12) (eC 1)) }, [], []⟩, (.ite .ne e0 (eR .x11) (eC 0x68c0) (eC 0x68d4)), .branch, 3, 3⟩
 theorem advance : (symRun {} nextCode 0x68c8 3) = some advance.res := by rfl
-abbrev good.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r10 := (.c 1#64) }, [], []⟩, (.bin .and (.reg .x1) (.c 0xfffffffffffffffe#64)), .jump, 2, 2⟩
+abbrev good.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (eC 1) }, [], []⟩, (bN (eR .x1) (eC 0xfffffffffffffffe)), .jump, 2, 2⟩
 theorem good : (symRun {} okCode 0x68d4 2) = some good.res := by rfl
-abbrev bad.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r10 := (.c 0#64) }, [], []⟩, (.bin .and (.reg .x1) (.c 0xfffffffffffffffe#64)), .jump, 2, 2⟩
+abbrev bad.res : Result :=
+  ⟨⟨{ RegFile.init with r10 := (eC 0) }, [], []⟩, (bN (eR .x1) (eC 0xfffffffffffffffe)), .jump, 2, 2⟩
 theorem bad : (symRun {} failCode 0x68dc 2) = some bad.res := by rfl
 
 def src (i : Nat) := BitVec.ofNat 64 (0x72000+i)

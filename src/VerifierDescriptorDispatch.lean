@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierDivide2752
 import VerifierCombine2752
 
@@ -18,10 +19,10 @@ def dispatchCode := (unpack.drop 84).take 8
 theorem dispatch_at : CodeAt image 6192 dispatchCode :=
   CodeAt.sub CopyHigh.unpack_at 84 8 (by decide +kernel)
 
-abbrev selectRow.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.ld (.c 0x1128#64))
-  let e1 : E := (.bin .mul e0 (.c 0x480#64))
-  ⟨⟨{ RegFile.init with r5 := e1, r6 := (.c 0x480#64), r12 := (.bin .add (.reg .x12) e1), r13 := (.c 0x5000#64), r14 := (.c 0x5480#64) }, [], []⟩, (.c 0x1850#64), .fuel, 8, 11⟩
+abbrev selectRow.res : Result :=
+  let e0 := (.ld (eC 0x1128))
+  let e1 := (bM e0 (eC 0x480))
+  ⟨⟨{ RegFile.init with r5 := e1, r6 := (eC 0x480), r12 := (bA (eR .x12) e1), r13 := (eC 0x5000), r14 := (eC 0x5480) }, [], []⟩, (eC 0x1850), .fuel, 8, 11⟩
 theorem selectRow : (symRun {} dispatchCode 6192 8) = some selectRow.res := by rfl
 
 /-- The last fixed descriptor leaves x12 pointing to the start of

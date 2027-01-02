@@ -5,13 +5,12 @@ namespace Alias29.U2752.LogCap.BootProof
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
 open Alias29.Images.FieldTree (Node)
 open Alias29.U2752.Top (root scanFull)
-open SignerLog (image sub)
+open SignerLog (sub)
 open SignerLog.HT3Clear (returnedPC dualTrace CommonPrefix)
 open SignerLog.Scan.TargetStages (visit)
 open Signer.Scan (chosenPair)
 open Uniform2752.Asked (calls)
 open Uniform2752.GiveUp.Phys.LogCapTail (CapActualCover)
-set_option autoImplicit false
 set_option maxRecDepth 22000
 set_option maxHeartbeats 2400000
 

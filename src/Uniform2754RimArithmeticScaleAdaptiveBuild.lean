@@ -74,4 +74,18 @@ theorem ready_of_drop0 {cs : List Claim}
 
 #print axioms ready_drop_step
 #print axioms ready_of_drop0
+
+abbrev readyChunk (cs : List Claim) (lo n : ℕ) : Prop :=
+  ((cs.drop lo).take n).all (fun a => verifyRoute a.2.1 a.2.2) = true
+
+abbrev readyTail (cs : List Claim) (lo : ℕ) : Prop :=
+  (cs.drop lo).all (fun a => verifyRoute a.2.1 a.2.2) = true
+
+theorem readyStep {cs : List Claim} {lo n hi : ℕ}
+    (hchunk : readyChunk cs lo n) (hrest : readyTail cs hi)
+    (h : lo + n = hi := by rfl) : readyTail cs lo := by
+  cases h
+  exact ready_drop_step (Nat.le_add_right lo n)
+    (by simpa only [Nat.add_sub_cancel_left] using hchunk) hrest
+
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic.Adaptive

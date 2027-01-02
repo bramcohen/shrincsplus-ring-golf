@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import SignPackHigh
 
 /-! Packer status returns, the actual call, and the two terminal paths
@@ -22,11 +23,11 @@ private theorem call_at : CodeAt image 0x74a4 callCode := CodeAt.sub caller_at 0
 private theorem check_at : CodeAt image 0x74ac checkCode := CodeAt.sub caller_at 2 2 (by decide)
 private theorem exit_at : CodeAt image 0x74b4 exitCode := CodeAt.sub caller_at 4 3 (by decide)
 
-abbrev call.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r1 := (.c 0x74ac#64), r10 := (.ld (.bin .add (.reg .x2) (.c 48#64))) }, [], [.valid ⟨(some (.reg .x2)), 48#64⟩ 8]⟩, (.c 0x621c#64), .jump, 2, 2⟩
+abbrev call.res : Result :=
+  ⟨⟨{ RegFile.init with r1 := (eC 0x74ac), r10 := (.ld (bA (eR .x2) (eC 48))) }, [], [.valid (mA .x2 48) 8]⟩, (eC 0x621c), .jump, 2, 2⟩
 theorem call : (symRun {} callCode 0x74a4 2) = some call.res := by rfl
-abbrev success.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  ⟨⟨{ RegFile.init with r5 := (.c 1#64), r10 := (.c 0#64) }, [], []⟩, (.c 0x74bc#64), .ecall, 2, 2⟩
+abbrev success.res : Result :=
+  ⟨⟨{ RegFile.init with r5 := (eC 1), r10 := (eC 0) }, [], []⟩, (eC 0x74bc), .ecall, 2, 2⟩
 theorem success : (symRun {} exitCode 0x74b4 3) = some success.res := by rfl
 
 variable {s t : MachineState}

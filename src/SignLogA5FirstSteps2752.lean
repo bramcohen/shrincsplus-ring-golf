@@ -3,7 +3,7 @@ import SignLogA5FirstOwner2752
 /-! Reuse only words 0 through 17 of each seek block.
 See SignLogA5FirstOwner2752.md. -/
 namespace Alias29.U2752.SignerLog.Scan.TargetStages.Retry.A5.First
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.U2752.Signer.Scan
@@ -11,7 +11,6 @@ open Stores (atByte)
 open Stores.Owner (Height framePtr OpenNode)
 open Stores.Owner.Lazy (Parent tests source peer frame_nat frame_ne openAt)
 open TopSeek
-set_option autoImplicit false
 set_option maxRecDepth 24000
 set_option maxHeartbeats 2400000
 

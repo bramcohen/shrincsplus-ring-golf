@@ -105,4 +105,29 @@ def buildBinsRows (i : Nat) : Rows :=
         if series.isEmpty then none else some (low, series)
       if lows.isEmpty then none else some (M, eta', lows)
 
+theorem good_of_9 (i : Nat) (rows : Rows)
+    (h00 : goodE i rows 0 0 = true := by decide +kernel)
+    (h01 : goodE i rows 0 1 = true := by decide +kernel)
+    (h02 : goodE i rows 0 2 = true := by decide +kernel)
+    (h10 : goodE i rows 1 0 = true := by decide +kernel)
+    (h11 : goodE i rows 1 1 = true := by decide +kernel)
+    (h12 : goodE i rows 1 2 = true := by decide +kernel)
+    (h20 : goodE i rows 2 0 = true := by decide +kernel)
+    (h21 : goodE i rows 2 1 = true := by decide +kernel)
+    (h22 : goodE i rows 2 2 = true := by decide +kernel) :
+    good i rows := by
+  intro eta' he part hp
+  match eta', part with
+  | 0, 0 => exact h00
+  | 0, 1 => exact h01
+  | 0, 2 => exact h02
+  | 1, 0 => exact h10
+  | 1, 1 => exact h11
+  | 1, 2 => exact h12
+  | 2, 0 => exact h20
+  | 2, 1 => exact h21
+  | 2, 2 => exact h22
+  | _ + 3, _ => omega
+  | _, _ + 3 => omega
+
 end Uniform2752InteriorBandSieveBinsTab

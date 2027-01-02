@@ -3,13 +3,12 @@ import HT3LaunchLiveHeap2752
 /-! Lazy descent through a frame whose list bounds and child link
 are still installed. Either side consumes eighteen ordinary instructions. -/
 namespace Alias29.U2752.HT3.Launch
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Frames (addr)
 open TopSeek
 open LeafMark (Mode)
-set_option autoImplicit false
 set_option maxRecDepth 16000
 set_option maxHeartbeats 1800000
 
@@ -55,10 +54,7 @@ theorem Seeking.down (a : Seeking m s u writes j) (r : Loaded m h seed ra sp s)
     have eq := data.left
     rw [if_pos high] at eq
     exact (get 16 child).trans ((congrArg (BitVec.zeroExtend 64) eq).trans small)
-  have code : CodeAt m.image (seek m) TopSeek.code := by
-    cases m with
-    | keygen => exact TopSeek.keygen
-    | sign => exact TopSeek.signer
+  have code : CodeAt m.image (seek m) TopSeek.code := mode_seek m
   obtain ⟨v,run,pc,frame,keep⟩ := descend_child code a.pc a.frame (by rw [ref]; exact nr)
     a.mode span room left ne step cursor
   exact ⟨v,run,⟨pc,frame.trans (atChild ⟨side,hs⟩),(keep.regs _ (by decide)).trans a.mode,

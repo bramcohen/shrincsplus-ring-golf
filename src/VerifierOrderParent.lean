@@ -1,3 +1,4 @@
+import SymIrAbbrev2752
 import VerifierOrderDraw
 
 /-! The other two sites lead to an inline parent merge. Execute through
@@ -14,17 +15,17 @@ set_option maxRecDepth 12000
 set_option maxHeartbeats 1500000
 
 def beforeHash := (parent.drop 13).take 24
-abbrev packet.res : ShrincsGolfCandidate.M167_2832.Machine.Rv.Result :=
-  let e0 : E := (.bin .sll (.reg .x17) (.c 1#64))
-  let e1 : E := (.bin .or e0 (.reg .x14))
-  let e2 : E := (.bin .sll e1 (.c 40#64))
-  let e3 : E := (.bin .srl (.reg .x22) (.c 1#64))
-  let e4 : E := (.bin .sll e3 (.c 16#64))
-  let e5 : E := (.bin .or (.reg .x26) e4)
-  let e6 : E := (.bin .sll (.reg .x28) (.c 28#64))
-  let e7 : E := (.bin .or e5 e6)
-  let e8 : E := (.bin .or e2 e7)
-  ⟨⟨{ RegFile.init with r5 := (.c 0#64), r6 := (.c 0x1000#64), r7 := e8, r10 := (.c 0x1000#64), r11 := (.c 64#64), r12 := (.c 0x1040#64), r22 := e3 }, [(⟨none, 0x1038#64⟩, (.c 0#64)), (⟨none, 0x1030#64⟩, (.c 0#64)), (⟨none, 0x1028#64⟩, (.reg .x16)), (⟨none, 0x1020#64⟩, (.reg .x15)), (⟨none, 0x1018#64⟩, (.reg .x13)), (⟨none, 0x1010#64⟩, (.reg .x12)), (⟨none, 0x1008#64⟩, (.reg .x27)), (⟨none, 0x1000#64⟩, e8)], []⟩, (.c 0x105c#64), .fuel, 23, 23⟩
+abbrev packet.res : Result :=
+  let e0 := (bL (eR .x17) (eC 1))
+  let e1 := (bO e0 (eR .x14))
+  let e2 := (bL e1 (eC 40))
+  let e3 := (bR (eR .x22) (eC 1))
+  let e4 := (bL e3 (eC 16))
+  let e5 := (bO (eR .x26) e4)
+  let e6 := (bL (eR .x28) (eC 28))
+  let e7 := (bO e5 e6)
+  let e8 := (bO e2 e7)
+  ⟨⟨{ RegFile.init with r5 := (eC 0), r6 := (eC 0x1000), r7 := e8, r10 := (eC 0x1000), r11 := (eC 64), r12 := (eC 0x1040), r22 := e3 }, [(⟨none, 0x1038#64⟩, (eC 0)), (⟨none, 0x1030#64⟩, (eC 0)), (⟨none, 0x1028#64⟩, (eR .x16)), (⟨none, 0x1020#64⟩, (eR .x15)), (⟨none, 0x1018#64⟩, (eR .x13)), (⟨none, 0x1010#64⟩, (eR .x12)), (⟨none, 0x1008#64⟩, (eR .x27)), (⟨none, 0x1000#64⟩, e8)], []⟩, (eC 0x105c), .fuel, 23, 23⟩
 theorem packet : (symRun {} (beforeHash.take 23) 4096 23) = some packet.res := by rfl
 
 def header (s : MachineState) : Word :=
