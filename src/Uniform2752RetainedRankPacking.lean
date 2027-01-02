@@ -975,581 +975,268 @@ theorem profile_digit (z : Fin 11) (D S : Miss) (f : Option (Fin 4))
 set_option Elab.async false
 
 -- Begin checked profiles
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 0; (p.data,p.indices))
-def data0_0 := profile0_0.1
-def indices0_0 := profile0_0.2
-theorem valid0_0 : checkProfile 0 ∅ 1 data0_0 indices0_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 1; (p.data,p.indices))
-def data0_1 := profile0_1.1
-def indices0_1 := profile0_1.2
-theorem valid0_1 : checkProfile 0 {0} 8 data0_1 indices0_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 2; (p.data,p.indices))
-def data0_2 := profile0_2.1
-def indices0_2 := profile0_2.2
-theorem valid0_2 : checkProfile 0 {1} 8 data0_2 indices0_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 3; (p.data,p.indices))
-def data0_3 := profile0_3.1
-def indices0_3 := profile0_3.2
-theorem valid0_3 : checkProfile 0 {0,1} 36 data0_3 indices0_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 4; (p.data,p.indices))
-def data0_4 := profile0_4.1
-def indices0_4 := profile0_4.2
-theorem valid0_4 : checkProfile 0 {2} 8 data0_4 indices0_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 5; (p.data,p.indices))
-def data0_5 := profile0_5.1
-def indices0_5 := profile0_5.2
-theorem valid0_5 : checkProfile 0 {0,2} 43 data0_5 indices0_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 6; (p.data,p.indices))
-def data0_6 := profile0_6.1
-def indices0_6 := profile0_6.2
-theorem valid0_6 : checkProfile 0 {1,2} 36 data0_6 indices0_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 7; (p.data,p.indices))
-def data0_7 := profile0_7.1
-def indices0_7 := profile0_7.2
-theorem valid0_7 : checkProfile 0 {0,1,2} 65 data0_7 indices0_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 8; (p.data,p.indices))
-def data0_8 := profile0_8.1
-def indices0_8 := profile0_8.2
-theorem valid0_8 : checkProfile 0 {3} 8 data0_8 indices0_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 9; (p.data,p.indices))
-def data0_9 := profile0_9.1
-def indices0_9 := profile0_9.2
-theorem valid0_9 : checkProfile 0 {0,3} 43 data0_9 indices0_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 10; (p.data,p.indices))
-def data0_10 := profile0_10.1
-def indices0_10 := profile0_10.2
-theorem valid0_10 : checkProfile 0 {1,3} 43 data0_10 indices0_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 11; (p.data,p.indices))
-def data0_11 := profile0_11.1
-def indices0_11 := profile0_11.2
-theorem valid0_11 : checkProfile 0 {0,1,3} 100 data0_11 indices0_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 12; (p.data,p.indices))
-def data0_12 := profile0_12.1
-def indices0_12 := profile0_12.2
-theorem valid0_12 : checkProfile 0 {2,3} 36 data0_12 indices0_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 13; (p.data,p.indices))
-def data0_13 := profile0_13.1
-def indices0_13 := profile0_13.2
-theorem valid0_13 : checkProfile 0 {0,2,3} 100 data0_13 indices0_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 14; (p.data,p.indices))
-def data0_14 := profile0_14.1
-def indices0_14 := profile0_14.2
-theorem valid0_14 : checkProfile 0 {1,2,3} 64 data0_14 indices0_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile0_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 0 15; (p.data,p.indices))
-def data0_15 := profile0_15.1
-def indices0_15 := profile0_15.2
-theorem valid0_15 : checkProfile 0 {0,1,2,3} 64 data0_15 indices0_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 0; (p.data,p.indices))
-def data1_0 := profile1_0.1
-def indices1_0 := profile1_0.2
-theorem valid1_0 : checkProfile 1 ∅ 1 data1_0 indices1_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 1; (p.data,p.indices))
-def data1_1 := profile1_1.1
-def indices1_1 := profile1_1.2
-theorem valid1_1 : checkProfile 1 {0} 7 data1_1 indices1_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 2; (p.data,p.indices))
-def data1_2 := profile1_2.1
-def indices1_2 := profile1_2.2
-theorem valid1_2 : checkProfile 1 {1} 7 data1_2 indices1_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 3; (p.data,p.indices))
-def data1_3 := profile1_3.1
-def indices1_3 := profile1_3.2
-theorem valid1_3 : checkProfile 1 {0,1} 37 data1_3 indices1_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 4; (p.data,p.indices))
-def data1_4 := profile1_4.1
-def indices1_4 := profile1_4.2
-theorem valid1_4 : checkProfile 1 {2} 7 data1_4 indices1_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 5; (p.data,p.indices))
-def data1_5 := profile1_5.1
-def indices1_5 := profile1_5.2
-theorem valid1_5 : checkProfile 1 {0,2} 43 data1_5 indices1_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 6; (p.data,p.indices))
-def data1_6 := profile1_6.1
-def indices1_6 := profile1_6.2
-theorem valid1_6 : checkProfile 1 {1,2} 37 data1_6 indices1_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 7; (p.data,p.indices))
-def data1_7 := profile1_7.1
-def indices1_7 := profile1_7.2
-theorem valid1_7 : checkProfile 1 {0,1,2} 108 data1_7 indices1_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 8; (p.data,p.indices))
-def data1_8 := profile1_8.1
-def indices1_8 := profile1_8.2
-theorem valid1_8 : checkProfile 1 {3} 7 data1_8 indices1_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 9; (p.data,p.indices))
-def data1_9 := profile1_9.1
-def indices1_9 := profile1_9.2
-theorem valid1_9 : checkProfile 1 {0,3} 43 data1_9 indices1_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 10; (p.data,p.indices))
-def data1_10 := profile1_10.1
-def indices1_10 := profile1_10.2
-theorem valid1_10 : checkProfile 1 {1,3} 43 data1_10 indices1_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 11; (p.data,p.indices))
-def data1_11 := profile1_11.1
-def indices1_11 := profile1_11.2
-theorem valid1_11 : checkProfile 1 {0,1,3} 150 data1_11 indices1_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 12; (p.data,p.indices))
-def data1_12 := profile1_12.1
-def indices1_12 := profile1_12.2
-theorem valid1_12 : checkProfile 1 {2,3} 37 data1_12 indices1_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 13; (p.data,p.indices))
-def data1_13 := profile1_13.1
-def indices1_13 := profile1_13.2
-theorem valid1_13 : checkProfile 1 {0,2,3} 150 data1_13 indices1_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 14; (p.data,p.indices))
-def data1_14 := profile1_14.1
-def indices1_14 := profile1_14.2
-theorem valid1_14 : checkProfile 1 {1,2,3} 108 data1_14 indices1_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile1_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 1 15; (p.data,p.indices))
-def data1_15 := profile1_15.1
-def indices1_15 := profile1_15.2
-theorem valid1_15 : checkProfile 1 {0,1,2,3} 108 data1_15 indices1_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 0; (p.data,p.indices))
-def data2_0 := profile2_0.1
-def indices2_0 := profile2_0.2
-theorem valid2_0 : checkProfile 2 ∅ 1 data2_0 indices2_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 1; (p.data,p.indices))
-def data2_1 := profile2_1.1
-def indices2_1 := profile2_1.2
-theorem valid2_1 : checkProfile 2 {0} 9 data2_1 indices2_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 2; (p.data,p.indices))
-def data2_2 := profile2_2.1
-def indices2_2 := profile2_2.2
-theorem valid2_2 : checkProfile 2 {1} 9 data2_2 indices2_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 3; (p.data,p.indices))
-def data2_3 := profile2_3.1
-def indices2_3 := profile2_3.2
-theorem valid2_3 : checkProfile 2 {0,1} 63 data2_3 indices2_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 4; (p.data,p.indices))
-def data2_4 := profile2_4.1
-def indices2_4 := profile2_4.2
-theorem valid2_4 : checkProfile 2 {2} 9 data2_4 indices2_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 5; (p.data,p.indices))
-def data2_5 := profile2_5.1
-def indices2_5 := profile2_5.2
-theorem valid2_5 : checkProfile 2 {0,2} 71 data2_5 indices2_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 6; (p.data,p.indices))
-def data2_6 := profile2_6.1
-def indices2_6 := profile2_6.2
-theorem valid2_6 : checkProfile 2 {1,2} 63 data2_6 indices2_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 7; (p.data,p.indices))
-def data2_7 := profile2_7.1
-def indices2_7 := profile2_7.2
-theorem valid2_7 : checkProfile 2 {0,1,2} 251 data2_7 indices2_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 8; (p.data,p.indices))
-def data2_8 := profile2_8.1
-def indices2_8 := profile2_8.2
-theorem valid2_8 : checkProfile 2 {3} 9 data2_8 indices2_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 9; (p.data,p.indices))
-def data2_9 := profile2_9.1
-def indices2_9 := profile2_9.2
-theorem valid2_9 : checkProfile 2 {0,3} 71 data2_9 indices2_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 10; (p.data,p.indices))
-def data2_10 := profile2_10.1
-def indices2_10 := profile2_10.2
-theorem valid2_10 : checkProfile 2 {1,3} 71 data2_10 indices2_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 11; (p.data,p.indices))
-def data2_11 := profile2_11.1
-def indices2_11 := profile2_11.2
-theorem valid2_11 : checkProfile 2 {0,1,3} 323 data2_11 indices2_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 12; (p.data,p.indices))
-def data2_12 := profile2_12.1
-def indices2_12 := profile2_12.2
-theorem valid2_12 : checkProfile 2 {2,3} 63 data2_12 indices2_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 13; (p.data,p.indices))
-def data2_13 := profile2_13.1
-def indices2_13 := profile2_13.2
-theorem valid2_13 : checkProfile 2 {0,2,3} 323 data2_13 indices2_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 14; (p.data,p.indices))
-def data2_14 := profile2_14.1
-def indices2_14 := profile2_14.2
-theorem valid2_14 : checkProfile 2 {1,2,3} 251 data2_14 indices2_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile2_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 2 15; (p.data,p.indices))
-def data2_15 := profile2_15.1
-def indices2_15 := profile2_15.2
-theorem valid2_15 : checkProfile 2 {0,1,2,3} 251 data2_15 indices2_15 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_0 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 0; (p.data,p.indices))
-def data3_0 := profile3_0.1
-def indices3_0 := profile3_0.2
-theorem valid3_0 : checkProfile 8 ∅ 1 data3_0 indices3_0 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_1 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 1; (p.data,p.indices))
-def data3_1 := profile3_1.1
-def indices3_1 := profile3_1.2
-theorem valid3_1 : checkProfile 8 {0} 8 data3_1 indices3_1 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_2 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 2; (p.data,p.indices))
-def data3_2 := profile3_2.1
-def indices3_2 := profile3_2.2
-theorem valid3_2 : checkProfile 8 {1} 8 data3_2 indices3_2 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_3 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 3; (p.data,p.indices))
-def data3_3 := profile3_3.1
-def indices3_3 := profile3_3.2
-theorem valid3_3 : checkProfile 8 {0,1} 54 data3_3 indices3_3 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_4 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 4; (p.data,p.indices))
-def data3_4 := profile3_4.1
-def indices3_4 := profile3_4.2
-theorem valid3_4 : checkProfile 8 {2} 8 data3_4 indices3_4 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_5 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 5; (p.data,p.indices))
-def data3_5 := profile3_5.1
-def indices3_5 := profile3_5.2
-theorem valid3_5 : checkProfile 8 {0,2} 61 data3_5 indices3_5 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_6 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 6; (p.data,p.indices))
-def data3_6 := profile3_6.1
-def indices3_6 := profile3_6.2
-theorem valid3_6 : checkProfile 8 {1,2} 54 data3_6 indices3_6 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_7 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 7; (p.data,p.indices))
-def data3_7 := profile3_7.1
-def indices3_7 := profile3_7.2
-theorem valid3_7 : checkProfile 8 {0,1,2} 209 data3_7 indices3_7 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_8 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 8; (p.data,p.indices))
-def data3_8 := profile3_8.1
-def indices3_8 := profile3_8.2
-theorem valid3_8 : checkProfile 8 {3} 8 data3_8 indices3_8 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_9 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 9; (p.data,p.indices))
-def data3_9 := profile3_9.1
-def indices3_9 := profile3_9.2
-theorem valid3_9 : checkProfile 8 {0,3} 61 data3_9 indices3_9 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_10 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 10; (p.data,p.indices))
-def data3_10 := profile3_10.1
-def indices3_10 := profile3_10.2
-theorem valid3_10 : checkProfile 8 {1,3} 61 data3_10 indices3_10 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_11 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 11; (p.data,p.indices))
-def data3_11 := profile3_11.1
-def indices3_11 := profile3_11.2
-theorem valid3_11 : checkProfile 8 {0,1,3} 277 data3_11 indices3_11 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_12 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 12; (p.data,p.indices))
-def data3_12 := profile3_12.1
-def indices3_12 := profile3_12.2
-theorem valid3_12 : checkProfile 8 {2,3} 54 data3_12 indices3_12 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_13 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 13; (p.data,p.indices))
-def data3_13 := profile3_13.1
-def indices3_13 := profile3_13.2
-theorem valid3_13 : checkProfile 8 {0,2,3} 277 data3_13 indices3_13 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_14 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 14; (p.data,p.indices))
-def data3_14 := profile3_14.1
-def indices3_14 := profile3_14.2
-theorem valid3_14 : checkProfile 8 {1,2,3} 209 data3_14 indices3_14 = true := by
-  decide +kernel
-
-set_option maxHeartbeats 0 in
-set_option maxRecDepth 100000 in
-private def profile3_15 : Nat × Nat := eval%
-  (let p := Uniform2752RankFlag.build 3 15; (p.data,p.indices))
-def data3_15 := profile3_15.1
-def indices3_15 := profile3_15.2
-theorem valid3_15 : checkProfile 8 {0,1,2,3} 209 data3_15 indices3_15 = true := by
-  decide +kernel
+section
+set_option maxHeartbeats 0
+set_option maxRecDepth 100000
+private def mkP (a b : Nat) : Nat × Nat := let p := Uniform2752RankFlag.build a b; (p.data, p.indices)
+private abbrev VP (a : Nat) (S : Miss) (k : Nat) (p : Nat × Nat) := checkProfile a S k p.1 p.2 = true
+private def p0_0 : Nat × Nat := eval% mkP 0 0
+def data0_0 := p0_0.1
+def indices0_0 := p0_0.2
+theorem valid0_0 : VP 0 ∅ 1 p0_0 := by decide +kernel
+private def p0_1 : Nat × Nat := eval% mkP 0 1
+def data0_1 := p0_1.1
+def indices0_1 := p0_1.2
+theorem valid0_1 : VP 0 {0} 8 p0_1 := by decide +kernel
+private def p0_2 : Nat × Nat := eval% mkP 0 2
+def data0_2 := p0_2.1
+def indices0_2 := p0_2.2
+theorem valid0_2 : VP 0 {1} 8 p0_2 := by decide +kernel
+private def p0_3 : Nat × Nat := eval% mkP 0 3
+def data0_3 := p0_3.1
+def indices0_3 := p0_3.2
+theorem valid0_3 : VP 0 {0,1} 36 p0_3 := by decide +kernel
+private def p0_4 : Nat × Nat := eval% mkP 0 4
+def data0_4 := p0_4.1
+def indices0_4 := p0_4.2
+theorem valid0_4 : VP 0 {2} 8 p0_4 := by decide +kernel
+private def p0_5 : Nat × Nat := eval% mkP 0 5
+def data0_5 := p0_5.1
+def indices0_5 := p0_5.2
+theorem valid0_5 : VP 0 {0,2} 43 p0_5 := by decide +kernel
+private def p0_6 : Nat × Nat := eval% mkP 0 6
+def data0_6 := p0_6.1
+def indices0_6 := p0_6.2
+theorem valid0_6 : VP 0 {1,2} 36 p0_6 := by decide +kernel
+private def p0_7 : Nat × Nat := eval% mkP 0 7
+def data0_7 := p0_7.1
+def indices0_7 := p0_7.2
+theorem valid0_7 : VP 0 {0,1,2} 65 p0_7 := by decide +kernel
+private def p0_8 : Nat × Nat := eval% mkP 0 8
+def data0_8 := p0_8.1
+def indices0_8 := p0_8.2
+theorem valid0_8 : VP 0 {3} 8 p0_8 := by decide +kernel
+private def p0_9 : Nat × Nat := eval% mkP 0 9
+def data0_9 := p0_9.1
+def indices0_9 := p0_9.2
+theorem valid0_9 : VP 0 {0,3} 43 p0_9 := by decide +kernel
+private def p0_10 : Nat × Nat := eval% mkP 0 10
+def data0_10 := p0_10.1
+def indices0_10 := p0_10.2
+theorem valid0_10 : VP 0 {1,3} 43 p0_10 := by decide +kernel
+private def p0_11 : Nat × Nat := eval% mkP 0 11
+def data0_11 := p0_11.1
+def indices0_11 := p0_11.2
+theorem valid0_11 : VP 0 {0,1,3} 100 p0_11 := by decide +kernel
+private def p0_12 : Nat × Nat := eval% mkP 0 12
+def data0_12 := p0_12.1
+def indices0_12 := p0_12.2
+theorem valid0_12 : VP 0 {2,3} 36 p0_12 := by decide +kernel
+private def p0_13 : Nat × Nat := eval% mkP 0 13
+def data0_13 := p0_13.1
+def indices0_13 := p0_13.2
+theorem valid0_13 : VP 0 {0,2,3} 100 p0_13 := by decide +kernel
+private def p0_14 : Nat × Nat := eval% mkP 0 14
+def data0_14 := p0_14.1
+def indices0_14 := p0_14.2
+theorem valid0_14 : VP 0 {1,2,3} 64 p0_14 := by decide +kernel
+private def p0_15 : Nat × Nat := eval% mkP 0 15
+def data0_15 := p0_15.1
+def indices0_15 := p0_15.2
+theorem valid0_15 : VP 0 {0,1,2,3} 64 p0_15 := by decide +kernel
+private def p1_0 : Nat × Nat := eval% mkP 1 0
+def data1_0 := p1_0.1
+def indices1_0 := p1_0.2
+theorem valid1_0 : VP 1 ∅ 1 p1_0 := by decide +kernel
+private def p1_1 : Nat × Nat := eval% mkP 1 1
+def data1_1 := p1_1.1
+def indices1_1 := p1_1.2
+theorem valid1_1 : VP 1 {0} 7 p1_1 := by decide +kernel
+private def p1_2 : Nat × Nat := eval% mkP 1 2
+def data1_2 := p1_2.1
+def indices1_2 := p1_2.2
+theorem valid1_2 : VP 1 {1} 7 p1_2 := by decide +kernel
+private def p1_3 : Nat × Nat := eval% mkP 1 3
+def data1_3 := p1_3.1
+def indices1_3 := p1_3.2
+theorem valid1_3 : VP 1 {0,1} 37 p1_3 := by decide +kernel
+private def p1_4 : Nat × Nat := eval% mkP 1 4
+def data1_4 := p1_4.1
+def indices1_4 := p1_4.2
+theorem valid1_4 : VP 1 {2} 7 p1_4 := by decide +kernel
+private def p1_5 : Nat × Nat := eval% mkP 1 5
+def data1_5 := p1_5.1
+def indices1_5 := p1_5.2
+theorem valid1_5 : VP 1 {0,2} 43 p1_5 := by decide +kernel
+private def p1_6 : Nat × Nat := eval% mkP 1 6
+def data1_6 := p1_6.1
+def indices1_6 := p1_6.2
+theorem valid1_6 : VP 1 {1,2} 37 p1_6 := by decide +kernel
+private def p1_7 : Nat × Nat := eval% mkP 1 7
+def data1_7 := p1_7.1
+def indices1_7 := p1_7.2
+theorem valid1_7 : VP 1 {0,1,2} 108 p1_7 := by decide +kernel
+private def p1_8 : Nat × Nat := eval% mkP 1 8
+def data1_8 := p1_8.1
+def indices1_8 := p1_8.2
+theorem valid1_8 : VP 1 {3} 7 p1_8 := by decide +kernel
+private def p1_9 : Nat × Nat := eval% mkP 1 9
+def data1_9 := p1_9.1
+def indices1_9 := p1_9.2
+theorem valid1_9 : VP 1 {0,3} 43 p1_9 := by decide +kernel
+private def p1_10 : Nat × Nat := eval% mkP 1 10
+def data1_10 := p1_10.1
+def indices1_10 := p1_10.2
+theorem valid1_10 : VP 1 {1,3} 43 p1_10 := by decide +kernel
+private def p1_11 : Nat × Nat := eval% mkP 1 11
+def data1_11 := p1_11.1
+def indices1_11 := p1_11.2
+theorem valid1_11 : VP 1 {0,1,3} 150 p1_11 := by decide +kernel
+private def p1_12 : Nat × Nat := eval% mkP 1 12
+def data1_12 := p1_12.1
+def indices1_12 := p1_12.2
+theorem valid1_12 : VP 1 {2,3} 37 p1_12 := by decide +kernel
+private def p1_13 : Nat × Nat := eval% mkP 1 13
+def data1_13 := p1_13.1
+def indices1_13 := p1_13.2
+theorem valid1_13 : VP 1 {0,2,3} 150 p1_13 := by decide +kernel
+private def p1_14 : Nat × Nat := eval% mkP 1 14
+def data1_14 := p1_14.1
+def indices1_14 := p1_14.2
+theorem valid1_14 : VP 1 {1,2,3} 108 p1_14 := by decide +kernel
+private def p1_15 : Nat × Nat := eval% mkP 1 15
+def data1_15 := p1_15.1
+def indices1_15 := p1_15.2
+theorem valid1_15 : VP 1 {0,1,2,3} 108 p1_15 := by decide +kernel
+private def p2_0 : Nat × Nat := eval% mkP 2 0
+def data2_0 := p2_0.1
+def indices2_0 := p2_0.2
+theorem valid2_0 : VP 2 ∅ 1 p2_0 := by decide +kernel
+private def p2_1 : Nat × Nat := eval% mkP 2 1
+def data2_1 := p2_1.1
+def indices2_1 := p2_1.2
+theorem valid2_1 : VP 2 {0} 9 p2_1 := by decide +kernel
+private def p2_2 : Nat × Nat := eval% mkP 2 2
+def data2_2 := p2_2.1
+def indices2_2 := p2_2.2
+theorem valid2_2 : VP 2 {1} 9 p2_2 := by decide +kernel
+private def p2_3 : Nat × Nat := eval% mkP 2 3
+def data2_3 := p2_3.1
+def indices2_3 := p2_3.2
+theorem valid2_3 : VP 2 {0,1} 63 p2_3 := by decide +kernel
+private def p2_4 : Nat × Nat := eval% mkP 2 4
+def data2_4 := p2_4.1
+def indices2_4 := p2_4.2
+theorem valid2_4 : VP 2 {2} 9 p2_4 := by decide +kernel
+private def p2_5 : Nat × Nat := eval% mkP 2 5
+def data2_5 := p2_5.1
+def indices2_5 := p2_5.2
+theorem valid2_5 : VP 2 {0,2} 71 p2_5 := by decide +kernel
+private def p2_6 : Nat × Nat := eval% mkP 2 6
+def data2_6 := p2_6.1
+def indices2_6 := p2_6.2
+theorem valid2_6 : VP 2 {1,2} 63 p2_6 := by decide +kernel
+private def p2_7 : Nat × Nat := eval% mkP 2 7
+def data2_7 := p2_7.1
+def indices2_7 := p2_7.2
+theorem valid2_7 : VP 2 {0,1,2} 251 p2_7 := by decide +kernel
+private def p2_8 : Nat × Nat := eval% mkP 2 8
+def data2_8 := p2_8.1
+def indices2_8 := p2_8.2
+theorem valid2_8 : VP 2 {3} 9 p2_8 := by decide +kernel
+private def p2_9 : Nat × Nat := eval% mkP 2 9
+def data2_9 := p2_9.1
+def indices2_9 := p2_9.2
+theorem valid2_9 : VP 2 {0,3} 71 p2_9 := by decide +kernel
+private def p2_10 : Nat × Nat := eval% mkP 2 10
+def data2_10 := p2_10.1
+def indices2_10 := p2_10.2
+theorem valid2_10 : VP 2 {1,3} 71 p2_10 := by decide +kernel
+private def p2_11 : Nat × Nat := eval% mkP 2 11
+def data2_11 := p2_11.1
+def indices2_11 := p2_11.2
+theorem valid2_11 : VP 2 {0,1,3} 323 p2_11 := by decide +kernel
+private def p2_12 : Nat × Nat := eval% mkP 2 12
+def data2_12 := p2_12.1
+def indices2_12 := p2_12.2
+theorem valid2_12 : VP 2 {2,3} 63 p2_12 := by decide +kernel
+private def p2_13 : Nat × Nat := eval% mkP 2 13
+def data2_13 := p2_13.1
+def indices2_13 := p2_13.2
+theorem valid2_13 : VP 2 {0,2,3} 323 p2_13 := by decide +kernel
+private def p2_14 : Nat × Nat := eval% mkP 2 14
+def data2_14 := p2_14.1
+def indices2_14 := p2_14.2
+theorem valid2_14 : VP 2 {1,2,3} 251 p2_14 := by decide +kernel
+private def p2_15 : Nat × Nat := eval% mkP 2 15
+def data2_15 := p2_15.1
+def indices2_15 := p2_15.2
+theorem valid2_15 : VP 2 {0,1,2,3} 251 p2_15 := by decide +kernel
+private def p3_0 : Nat × Nat := eval% mkP 3 0
+def data3_0 := p3_0.1
+def indices3_0 := p3_0.2
+theorem valid3_0 : VP 8 ∅ 1 p3_0 := by decide +kernel
+private def p3_1 : Nat × Nat := eval% mkP 3 1
+def data3_1 := p3_1.1
+def indices3_1 := p3_1.2
+theorem valid3_1 : VP 8 {0} 8 p3_1 := by decide +kernel
+private def p3_2 : Nat × Nat := eval% mkP 3 2
+def data3_2 := p3_2.1
+def indices3_2 := p3_2.2
+theorem valid3_2 : VP 8 {1} 8 p3_2 := by decide +kernel
+private def p3_3 : Nat × Nat := eval% mkP 3 3
+def data3_3 := p3_3.1
+def indices3_3 := p3_3.2
+theorem valid3_3 : VP 8 {0,1} 54 p3_3 := by decide +kernel
+private def p3_4 : Nat × Nat := eval% mkP 3 4
+def data3_4 := p3_4.1
+def indices3_4 := p3_4.2
+theorem valid3_4 : VP 8 {2} 8 p3_4 := by decide +kernel
+private def p3_5 : Nat × Nat := eval% mkP 3 5
+def data3_5 := p3_5.1
+def indices3_5 := p3_5.2
+theorem valid3_5 : VP 8 {0,2} 61 p3_5 := by decide +kernel
+private def p3_6 : Nat × Nat := eval% mkP 3 6
+def data3_6 := p3_6.1
+def indices3_6 := p3_6.2
+theorem valid3_6 : VP 8 {1,2} 54 p3_6 := by decide +kernel
+private def p3_7 : Nat × Nat := eval% mkP 3 7
+def data3_7 := p3_7.1
+def indices3_7 := p3_7.2
+theorem valid3_7 : VP 8 {0,1,2} 209 p3_7 := by decide +kernel
+private def p3_8 : Nat × Nat := eval% mkP 3 8
+def data3_8 := p3_8.1
+def indices3_8 := p3_8.2
+theorem valid3_8 : VP 8 {3} 8 p3_8 := by decide +kernel
+private def p3_9 : Nat × Nat := eval% mkP 3 9
+def data3_9 := p3_9.1
+def indices3_9 := p3_9.2
+theorem valid3_9 : VP 8 {0,3} 61 p3_9 := by decide +kernel
+private def p3_10 : Nat × Nat := eval% mkP 3 10
+def data3_10 := p3_10.1
+def indices3_10 := p3_10.2
+theorem valid3_10 : VP 8 {1,3} 61 p3_10 := by decide +kernel
+private def p3_11 : Nat × Nat := eval% mkP 3 11
+def data3_11 := p3_11.1
+def indices3_11 := p3_11.2
+theorem valid3_11 : VP 8 {0,1,3} 277 p3_11 := by decide +kernel
+private def p3_12 : Nat × Nat := eval% mkP 3 12
+def data3_12 := p3_12.1
+def indices3_12 := p3_12.2
+theorem valid3_12 : VP 8 {2,3} 54 p3_12 := by decide +kernel
+private def p3_13 : Nat × Nat := eval% mkP 3 13
+def data3_13 := p3_13.1
+def indices3_13 := p3_13.2
+theorem valid3_13 : VP 8 {0,2,3} 277 p3_13 := by decide +kernel
+private def p3_14 : Nat × Nat := eval% mkP 3 14
+def data3_14 := p3_14.1
+def indices3_14 := p3_14.2
+theorem valid3_14 : VP 8 {1,2,3} 209 p3_14 := by decide +kernel
+private def p3_15 : Nat × Nat := eval% mkP 3 15
+def data3_15 := p3_15.1
+def indices3_15 := p3_15.2
+theorem valid3_15 : VP 8 {0,1,2,3} 209 p3_15 := by decide +kernel
+end
 
 -- End checked profiles
 
@@ -1738,25 +1425,26 @@ theorem poly0_eq (z : Fin 11) (hz : representative z = 0) (f : Option (Fin 4))
     poly0 f c m D / (2^800)^h % (2^800) =
       inclusive (alphabet z) (bookSupport 0) f c m h D := by
   unfold poly0
+  have g := fun {D k t i} (hv : checkProfile 0 D k t i = true) => profile_digit z D (bookSupport 0) f c m h k t i (by rw [hz]; exact hv) hc hm
   apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
     inclusive (alphabet z) (bookSupport 0) f c m h d)
   all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices0_0 (by rw [hz]; exact valid0_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_1 (by rw [hz]; exact valid0_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_2 (by rw [hz]; exact valid0_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_3 (by rw [hz]; exact valid0_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_4 (by rw [hz]; exact valid0_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_5 (by rw [hz]; exact valid0_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_6 (by rw [hz]; exact valid0_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_7 (by rw [hz]; exact valid0_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_8 (by rw [hz]; exact valid0_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_9 (by rw [hz]; exact valid0_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_10 (by rw [hz]; exact valid0_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_11 (by rw [hz]; exact valid0_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_12 (by rw [hz]; exact valid0_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_13 (by rw [hz]; exact valid0_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_14 (by rw [hz]; exact valid0_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices0_15 (by rw [hz]; exact valid0_15) hc hm
+  · exact g valid0_0
+  · exact g valid0_1
+  · exact g valid0_2
+  · exact g valid0_3
+  · exact g valid0_4
+  · exact g valid0_5
+  · exact g valid0_6
+  · exact g valid0_7
+  · exact g valid0_8
+  · exact g valid0_9
+  · exact g valid0_10
+  · exact g valid0_11
+  · exact g valid0_12
+  · exact g valid0_13
+  · exact g valid0_14
+  · exact g valid0_15
 
 def poly1 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
   pick D
@@ -1782,25 +1470,26 @@ theorem poly1_eq (z : Fin 11) (hz : representative z = 1) (f : Option (Fin 4))
     poly1 f c m D / (2^800)^h % (2^800) =
       inclusive (alphabet z) (bookSupport 1) f c m h D := by
   unfold poly1
+  have g := fun {D k t i} (hv : checkProfile 1 D k t i = true) => profile_digit z D (bookSupport 1) f c m h k t i (by rw [hz]; exact hv) hc hm
   apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
     inclusive (alphabet z) (bookSupport 1) f c m h d)
   all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices1_0 (by rw [hz]; exact valid1_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_1 (by rw [hz]; exact valid1_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_2 (by rw [hz]; exact valid1_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_3 (by rw [hz]; exact valid1_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_4 (by rw [hz]; exact valid1_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_5 (by rw [hz]; exact valid1_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_6 (by rw [hz]; exact valid1_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_7 (by rw [hz]; exact valid1_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_8 (by rw [hz]; exact valid1_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_9 (by rw [hz]; exact valid1_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_10 (by rw [hz]; exact valid1_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_11 (by rw [hz]; exact valid1_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_12 (by rw [hz]; exact valid1_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_13 (by rw [hz]; exact valid1_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_14 (by rw [hz]; exact valid1_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices1_15 (by rw [hz]; exact valid1_15) hc hm
+  · exact g valid1_0
+  · exact g valid1_1
+  · exact g valid1_2
+  · exact g valid1_3
+  · exact g valid1_4
+  · exact g valid1_5
+  · exact g valid1_6
+  · exact g valid1_7
+  · exact g valid1_8
+  · exact g valid1_9
+  · exact g valid1_10
+  · exact g valid1_11
+  · exact g valid1_12
+  · exact g valid1_13
+  · exact g valid1_14
+  · exact g valid1_15
 
 def poly2 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
   pick D
@@ -1826,25 +1515,26 @@ theorem poly2_eq (z : Fin 11) (hz : representative z = 2) (f : Option (Fin 4))
     poly2 f c m D / (2^800)^h % (2^800) =
       inclusive (alphabet z) (bookSupport 2) f c m h D := by
   unfold poly2
+  have g := fun {D k t i} (hv : checkProfile 2 D k t i = true) => profile_digit z D (bookSupport 2) f c m h k t i (by rw [hz]; exact hv) hc hm
   apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
     inclusive (alphabet z) (bookSupport 2) f c m h d)
   all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices2_0 (by rw [hz]; exact valid2_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_1 (by rw [hz]; exact valid2_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_2 (by rw [hz]; exact valid2_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_3 (by rw [hz]; exact valid2_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_4 (by rw [hz]; exact valid2_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_5 (by rw [hz]; exact valid2_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_6 (by rw [hz]; exact valid2_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_7 (by rw [hz]; exact valid2_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_8 (by rw [hz]; exact valid2_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_9 (by rw [hz]; exact valid2_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_10 (by rw [hz]; exact valid2_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_11 (by rw [hz]; exact valid2_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_12 (by rw [hz]; exact valid2_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_13 (by rw [hz]; exact valid2_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_14 (by rw [hz]; exact valid2_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices2_15 (by rw [hz]; exact valid2_15) hc hm
+  · exact g valid2_0
+  · exact g valid2_1
+  · exact g valid2_2
+  · exact g valid2_3
+  · exact g valid2_4
+  · exact g valid2_5
+  · exact g valid2_6
+  · exact g valid2_7
+  · exact g valid2_8
+  · exact g valid2_9
+  · exact g valid2_10
+  · exact g valid2_11
+  · exact g valid2_12
+  · exact g valid2_13
+  · exact g valid2_14
+  · exact g valid2_15
 
 def poly3 (f : Option (Fin 4)) (c m : ℕ) (D : Miss) :=
   pick D
@@ -1870,25 +1560,26 @@ theorem poly3_eq (z : Fin 11) (hz : representative z = 8) (f : Option (Fin 4))
     poly3 f c m D / (2^800)^h % (2^800) =
       inclusive (alphabet z) (bookSupport 3) f c m h D := by
   unfold poly3
+  have g := fun {D k t i} (hv : checkProfile 8 D k t i = true) => profile_digit z D (bookSupport 3) f c m h k t i (by rw [hz]; exact hv) hc hm
   apply pick_spec D (fun d x => x / (2^800)^h % (2^800) =
     inclusive (alphabet z) (bookSupport 3) f c m h d)
   all_goals rw [fastSum_eq]
-  · exact profile_digit z _ _ f c m h _ _ indices3_0 (by rw [hz]; exact valid3_0) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_1 (by rw [hz]; exact valid3_1) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_2 (by rw [hz]; exact valid3_2) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_3 (by rw [hz]; exact valid3_3) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_4 (by rw [hz]; exact valid3_4) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_5 (by rw [hz]; exact valid3_5) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_6 (by rw [hz]; exact valid3_6) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_7 (by rw [hz]; exact valid3_7) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_8 (by rw [hz]; exact valid3_8) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_9 (by rw [hz]; exact valid3_9) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_10 (by rw [hz]; exact valid3_10) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_11 (by rw [hz]; exact valid3_11) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_12 (by rw [hz]; exact valid3_12) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_13 (by rw [hz]; exact valid3_13) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_14 (by rw [hz]; exact valid3_14) hc hm
-  · exact profile_digit z _ _ f c m h _ _ indices3_15 (by rw [hz]; exact valid3_15) hc hm
+  · exact g valid3_0
+  · exact g valid3_1
+  · exact g valid3_2
+  · exact g valid3_3
+  · exact g valid3_4
+  · exact g valid3_5
+  · exact g valid3_6
+  · exact g valid3_7
+  · exact g valid3_8
+  · exact g valid3_9
+  · exact g valid3_10
+  · exact g valid3_11
+  · exact g valid3_12
+  · exact g valid3_13
+  · exact g valid3_14
+  · exact g valid3_15
 end
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Rank.Packed
 
@@ -1955,117 +1646,64 @@ theorem splitSegment {F : ℕ → Bool} {a n : ℕ} (_large : 4 < n)
 #print axioms splitSegment
 
 def r0 := cell poly0 255 19 1 none t0
-set_option maxHeartbeats 200000000 in
+section
+set_option maxHeartbeats 200000000
 theorem checked0 : segment r0 0 34 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked0
-
 def r1 := cell poly1 255 13 15 none t1
-set_option maxHeartbeats 200000000 in
 theorem checked1 : segment r1 0 285 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked1
-
 def r2 := cell poly1 255 13 14 (some 2) t2
-set_option maxHeartbeats 200000000 in
 theorem checked2 : segment r2 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked2
-
 def r3 := cell poly1 255 13 14 (some 3) t3
-set_option maxHeartbeats 200000000 in
 theorem checked3 : segment r3 0 266 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked3
-
 def r4 := cell poly2 1445 13 15 none t4
-set_option maxHeartbeats 200000000 in
 theorem checked4 : segment r4 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked4
-
 def r5 := cell poly2 1445 13 14 (some 0) t5
-set_option maxHeartbeats 200000000 in
 theorem checked5 : segment r5 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked5
-
 def r6 := cell poly2 1445 13 14 (some 1) t6
-set_option maxHeartbeats 200000000 in
 theorem checked6 : segment r6 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked6
-
 def r7 := cell poly2 1445 13 14 (some 2) t7
-set_option maxHeartbeats 200000000 in
 theorem checked7 : segment r7 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked7
-
 def r8 := cell poly2 1445 13 14 (some 3) t8
-set_option maxHeartbeats 200000000 in
 theorem checked8 : segment r8 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked8
-
 def r9 := cell poly3 2025 13 15 none t9
-set_option maxHeartbeats 200000000 in
 theorem checked9 : segment r9 0 195 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked9
-
 def r10 := cell poly3 2025 13 14 (some 0) t10
-set_option maxHeartbeats 200000000 in
 theorem checked10 : segment r10 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked10
-
 def r11 := cell poly3 2025 13 14 (some 1) t11
-set_option maxHeartbeats 200000000 in
 theorem checked11 : segment r11 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked11
-
 def r12 := cell poly3 2025 13 14 (some 2) t12
-set_option maxHeartbeats 200000000 in
 theorem checked12 : segment r12 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked12
-
 def r13 := cell poly3 2025 13 14 (some 3) t13
-set_option maxHeartbeats 200000000 in
 theorem checked13 : segment r13 0 182 = true := by
   repeat' (apply splitSegment; decide)
   all_goals decide +kernel
-
-#print axioms checked13
-
+end
 -- End interval rows
 
 end
