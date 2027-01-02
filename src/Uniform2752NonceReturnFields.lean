@@ -74,17 +74,20 @@ structure Receipt.Shared (l r : Receipt) : Prop where
   profile : profileIndex l.r.a = profileIndex r.r.a
   across : l.x.across = r.x.across
 
-theorem Receipt.At.shared (a : l.At s w m q z) (b : r.At s v n q y) :
-    l.Shared r := by
+theorem Receipt.At.sharedAcross {t : Source V} (a : l.At s w m q z) (b : r.At t v n q y)
+    (pair : s.pair = t.pair) : l.Shared r := by
   have word : l.x.a = r.x.a := by
     apply BitVec.eq_of_toNat_eq
     exact congrArg Fin.val (a.word.trans b.word.symm)
   have accepted : l.r.a = r.r.a :=
     Subtype.ext (l.r.digest.symm.trans (word.trans r.r.digest))
   have pos : l.x.p = r.x.p := by rw [← l.r.place,← r.r.place,accepted]
-  have roots := a.roots.trans b.roots.symm
+  have roots := a.roots.trans (pair.trans b.roots.symm)
   refine ⟨a.salt.trans b.salt.symm,word,roots,accepted,pos,congrArg profileIndex accepted,?_⟩
   rw [Paid.across,Paid.across,pos,roots]
+
+theorem Receipt.At.shared (a : l.At s w m q z) (b : r.At s v n q y) : l.Shared r :=
+  a.sharedAcross b rfl
 
 structure Receipt.Fields (l r : Receipt) : Prop where
   saved : ∀ i, Reads.savedSlot i → l.r.reads.saved i = r.r.reads.saved i
@@ -114,6 +117,7 @@ theorem Receipt.Shared.sameBytes (a : l.Shared r) (f : l.Fields r)
   rw [a.profile]
   exact eq
 
+#print axioms Receipt.At.sharedAcross
 #print axioms Receipt.At.shared
 #print axioms Receipt.Shared.reads
 #print axioms Receipt.Shared.sameBytes
