@@ -2518,31 +2518,31 @@ verdict = ""
 
 [[leaf]]
 id = "R.13.6.2.u6"
-module = "ReaderRowCharges2752"
-theorem = "TBD-u6"
+module = "ReaderInstalledHalf2752"
+theorem = "LiveFees.half_count"
 statement = "Half middle opportunities: preserve the ordered eligibility tests and selected side, then prove the winning and nonempty-request pullbacks for eM on the same draw."
 premises = ["R.13.6.1.u1", "R.14.2"]
 owner = "g6m42"
 est_days = 0.6
 note = "stage: approach; ref: same paper and flow_eM; est: est 4–5 hours; from UNITS post #629 comment 8300069143"
-sha = ""
+sha = "9dd92c1b93"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u7"
-module = "ReaderRowCharges2752"
-theorem = "TBD-u7"
+module = "ReaderInstalledUpperCount2752"
+theorem = "LiveFees.eA_of_upper_groups"
 statement = "Upper opportunities: freeze the fresh upper chain cell and availability test on the installed fibre; prove the live-operand count and assemble eA against the actual bid fees."
 premises = ["R.13.6.1.u1", "R.14.2"]
 owner = "g6m42"
 est_days = 0.5
 note = "stage: approach; ref: W2ReaderBounds2752.md; est: est 3–4 hours; from UNITS post #629 comment 8300069143"
-sha = ""
+sha = "b87f20c620"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.13.6.2.u8"
