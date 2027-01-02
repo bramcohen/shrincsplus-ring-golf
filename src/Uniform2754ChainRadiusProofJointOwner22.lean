@@ -1,3 +1,4 @@
+import Uniform2754ChainRadiusProofJointOwnerPriceCore
 import Uniform2754ChainRadiusProofJointMixedWeighted22
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
@@ -25,41 +26,6 @@ open _root_.Uniform2754.Small.Packed
 set_option maxRecDepth 32000
 set_option maxHeartbeats 1200000
 set_option exponentiation.threshold 1500000
-
-def laneWord (cs : List Group) (age m D : ℕ) :=
-  limb (2^128) (jointPack (29-age) (2^128) (cs.map (setLane 1))) (29*D+m)
-
-abbrev OwnerFee := ℕ → ℕ → Bool → ℕ → ℕ → ℕ
-
-def ownerPrice (b A : ℕ) (freq : Code → ℕ) (F : OwnerFee) :=
-  ∑ p ∈ range (min 25 b+1), ∑ t ∈ admissibleAges b A p,
-    ∑ D ∈ range (b-p+1), ∑ k ∈ range (D+1),
-      let a := laneWord (coldGroups freq) 0 (p-t) (D-k)
-      let h := laneWord (hotGroups freq) 1 t k
-      let c := laneWord (quietGroups freq) 1 t k
-      a*((h-c)*F p t false D k + c*F p t true D k)
-
-theorem ownerPriceBound (b A : ℕ) (freq : Code → ℕ) (F : OwnerFee) (R : ℕ)
-    (Y : ℕ → ℕ → Channel) (eq : ∀ p t bit D k, Y p t bit D k = (F p t bit D k : ℚ)/R) :
-    max 0 (lookup b A freq Y) ≤ (ownerPrice b A freq F:ℚ)/R := by
-  apply max_le (by positivity)
-  simp only [lookup,dotCost,ownerPrice,Nat.cast_sum,sum_div]
-  refine sum_le_sum fun p _ => sum_le_sum fun t _ =>
-    sum_le_sum fun D _ => sum_le_sum fun k _ => ?_
-  let a := laneWord (coldGroups freq) 0 (p-t) (D-k)
-  let h := laneWord (hotGroups freq) 1 t k
-  let c := laneWord (quietGroups freq) 1 t k
-  have sub : (h:ℚ)-c ≤ ((h-c:ℕ):ℚ) := by
-    by_cases hc : c ≤ h
-    · rw [Nat.cast_sub hc]
-    exact (sub_nonpos.mpr (Nat.cast_le.mpr (le_of_not_ge hc))).trans (Nat.cast_nonneg _)
-  simp only [eq,lots,Bool.false_eq_true,if_false,if_true]
-  change (a:ℚ)*((h:ℚ)-c)*_ + (a:ℚ)*c*_ ≤ _
-  refine (add_le_add (mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_left sub (Nat.cast_nonneg a)) (by positivity)) le_rfl).trans ?_
-  simp only [Nat.cast_mul,Nat.cast_add]
-  unfold a c h
-  apply le_of_eq
-  ring
 
 def rawWord22 (W : MixedGrid) (s A : ℕ) : OwnerFee :=
   fun p t bit D k => if D ≤ 1 then 0 else W s p D (if bit then t else t-1) (A-t-k)

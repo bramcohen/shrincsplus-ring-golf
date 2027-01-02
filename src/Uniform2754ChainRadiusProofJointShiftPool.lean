@@ -1,4 +1,4 @@
-import Uniform2754ChainRadiusProofJointOwnerMerge22
+import Uniform2754ChainRadiusProofJointOwnerPriceCore
 import Uniform2754ChainRadiusProofJointShiftLite
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Ordinary2754.Triple.Seam.PhysicalSum.ChainRim
 open Finset Contacts Cover Batch Paths
