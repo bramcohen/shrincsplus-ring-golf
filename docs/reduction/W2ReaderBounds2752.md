@@ -262,6 +262,12 @@ allow the existing `budget_of_kinds` theorem to bound the
 analytic row total. The row-7 comparison still needs the
 same-index check on the physical suffix, and the population
 inequalities still need the tests' conditional laws.
+At a step without an opportunity, the analytic row is zero
+and its fee is zero. For a selected kind, every analytic row
+fee is at most `floorQ`. Thus nonnegativity of the actual
+fees and payment of at least `floorQ` at every eligible ask
+are sufficient to compare the analytic row total to the
+actual fee sum term by term.
 
 For the six kinds used by the current classifier, the source
 provides a route to that exclusion. At one step all witnesses
