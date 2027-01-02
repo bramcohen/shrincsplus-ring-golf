@@ -85,3 +85,58 @@ condition is vacuous and `paidPads` already handles the two
 outside-domain lookups. Thus the existing `paidPaths_of_coordinates`
 can take its padding input from alignment. The framed coordinate,
 sign and ordinary optional-reply tests are still needed.
+
+## Framed replies from the support of the installed decoder
+
+For the installed posterior use the finite decoder's support
+rather than a comparison of arbitrary tables. In
+`ReaderConcreteKernel2752`, with the binders of `DecodedKernel`,
+the appropriate generic statement is
+
+```lean
+theorem DecodedKernel.weight_pos
+    (dk : DecodedKernel K) (b : B_ker) (h : Tables D) (j : Fin dk.N) :
+    0 < K b h (dk.dec b h j)
+```
+
+The fiber over `dk.dec b h j` contains `⟨j, rfl⟩`. Its cardinal
+is positive. By `dk.count` this is positivity of
+`(dk.N : ℚ) * K b h (dk.dec b h j)`. Cancel the strictly
+positive factor from `dk.hN`.
+
+In `ReaderPosteriorWeights2752`, with the binders of
+`posteriorProductWt`, use
+
+```lean
+theorem posteriorProductWt_frame
+    (U : S → Bool) (dec : S → BitVec 256 → Option Answer)
+    (words : Salt × Message → BitVec 256)
+    (x : S × A × K × X × Option FibTab)
+    (live : U x.1 = true) (pos : 0 < posteriorProductWt U dec words x) :
+    ∃ fib, x.2.2.2.2 = some fib ∧
+      ∀ l, fib (l, dec x.1 (words l)) = words l
+```
+
+The case `none` has weight zero at a live seed by
+`posteriorOptionWt`. In the some case let
+`k := (l, dec x.1 (words l))`. At this index `posteriorFactor`
+is zero unless `fib k = words l`. A zero factor makes the entire
+finite product zero, contradicting `pos`. Place the proof
+beside the existing private factor definitions so it can unfold
+them without exporting implementation details.
+
+For `InstalledPosterior.decoded`, the live bit is
+`decide (usable (rowDecisions a Q input h x.1))`, and `words`
+is `observedWords a Q h`. With the matched member's unspliced
+table, `ordinaryHash` at `msg l.1 l.2` gives that word since
+`messages a Q l.1 l.2` proves domain membership. If the member
+table is expressed after the quarter shift, rewrite the cell
+with `phiShift_off_quarter`. The message low byte is 3 and
+the quarter ring query low byte is 231.
+
+Thus `FrameCoordinate` follows for a matched copy once its
+selector is identified with this decoded `fib` and its head at
+`l` is identified with `dec x.1 (words l)` for the installed
+decoder. These are the concrete payload-to-tag and payload-to-head
+equations. The marginal card counts of an abstract `ConcretePopulationSpec`
+do not identify those fields by themselves.
