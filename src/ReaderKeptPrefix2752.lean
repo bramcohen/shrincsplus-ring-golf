@@ -101,6 +101,59 @@ theorem placed_digest_live_frame_iff_kept_prefix {coin : Draw} (u : Snapshot (do
     rw [placed_wins_iff_kept_prefix a Q input u x owner menu p]
     exact ⟨And.left, fun kept => ⟨kept, reached p hit kept⟩⟩
 
+theorem placed_before_observed {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var) (p : Place) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    src.Before (domain a Q) p →
+      ∃ k, picked src.pair (observedWords a Q u.posteriorOrdinary k) p := by
+  rintro src ⟨trial,m,y,reach,i,room,_,_,_,j,lt,hit⟩
+  let k : Salt × Message := (sourceSaltAt src m j,m)
+  refine ⟨k,?_⟩
+  rw [← placed_frame_word a Q u k]
+  change sourcePickAt src m j = some p
+  exact (fitted_pickAt_eq reach.fit m (lt.trans room)).symm.trans hit
+
+theorem placed_prefix_readback_iff {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    ((∃ A, src.PrefixMask (domain a Q) A ∧
+      ∀ k : Salt × Message,
+        let service : Signing := { r.signing with accepted := A }
+        service.digest r.menu (u.placed (bank a Q)) k =
+          frameDecoder a Q input u.raw u.posteriorOrdinary x.1
+            (observedWords a Q u.posteriorOrdinary k)) ↔
+      ∀ p, src.Before (domain a Q) p → p ∉ FrameDigest.keep f) := by
+  intro src old r f marks
+  constructor
+  · rintro ⟨A,mask,read⟩ p earlier kept
+    obtain ⟨k,hit⟩ := placed_before_observed a Q input u x owner menu p earlier
+    have same := (placed_mask_digest_iff_at_pick a Q input u x owner menu game shell tree
+      rule A k live marks).mp (read k)
+    exact mask.2 p earlier ((same p hit).mpr kept)
+  · intro reject
+    refine ⟨fun p => p ∈ FrameDigest.keep f,
+      ⟨posteriorPlacedWins_mem_shiftedKeep a Q input u x owner menu,reject⟩,?_⟩
+    intro k
+    exact (placed_mask_digest_iff_at_pick a Q input u x owner menu game shell tree
+      rule (fun p => p ∈ FrameDigest.keep f) k live marks).mpr (fun _ _ => Iff.rfl)
+
+theorem prefixMask_of_no_wins {V : Type} (src : ReturnChoice.Source V)
+    (D : Finset Query) (absent : ∀ p, ¬ src.Wins D p) (A : Place → Prop) :
+    src.PrefixMask D A := by
+  refine ⟨fun p win => (absent p win).elim,?_⟩
+  rintro p ⟨w,m,y,reach,_⟩
+  exact (absent (w.place m y) ⟨w,m,y,reach,rfl⟩).elim
+
+#print axioms placed_before_observed
+#print axioms placed_prefix_readback_iff
+#print axioms prefixMask_of_no_wins
 #print axioms placed_wins_iff_kept_prefix
 #print axioms placed_digest_live_frame_iff_kept_prefix
 end
