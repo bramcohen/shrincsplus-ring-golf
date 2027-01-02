@@ -1,3 +1,5 @@
+import Mathlib.Tactic.Eval
+import Uniform2752InteriorBandSieveBinsRef
 import Uniform2752InteriorBandSieveMinimalTable0
 import Uniform2752InteriorBandSieveMinimalTable1
 import Uniform2752InteriorBandSieveMinimalTable2
@@ -25,6 +27,22 @@ def minTab (z1 a1 e : Nat) : List (Nat × Nat) :=
   | 5 => Uniform2752InteriorBandSieveMinimalTable5.tab a1 e
   | 6 => Uniform2752InteriorBandSieveMinimalTable6.tab a1 e
   | _ => []
+
+/-- Candidate tables only. Each client checks the weighted encoding in tab_ok. -/
+def buildAgg (z e h : Nat) : List (Nat × Nat) := Id.run do
+  let mut sums := Array.replicate 4386 (0 : Nat)
+  for a in [:7] do
+    if Uniform2752InteriorBandSieveBinsRef.eta a z == h then
+      let w := Uniform2752InteriorBandSieveBinsRef.fee a z
+      for (k, v) in minTab z a e do
+        let x := sums[k]!
+        sums := sums.set! k (x + w * v)
+  let mut out : List (Nat × Nat) := []
+  for k in [:4386] do
+    let x := sums[k]!
+    if x != 0 then
+      out := (k, x) :: out
+  return out
 
 def minFast (m g a1 z1 e : Nat) : Nat :=
   if g ≤ 128 ∧ e ≤ 2 ∧ a1 ≤ 6 ∧ z1 ≤ 6 then lookT (m * 129 + g) (minTab z1 a1 e) else 0
