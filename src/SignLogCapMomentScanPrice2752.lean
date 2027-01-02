@@ -1,5 +1,6 @@
 import SignAdaptiveMoment2752
 import SignLogCapMomentScanLaws2752
+import SignLogCapMomentTopTrace2752
 
 /-! FreshScanDomain2752. -/
 namespace Alias29.U2752.LogCap.Price
@@ -36,6 +37,21 @@ theorem sign_price_on_scan_domain (x : ScanInputs sk tree0 mark0)
     (sign_cover sk) setup (scan_laws sk tree0 mark0 x) replay (owner_message sk tree0 mark0)
 
 #print axioms sign_price_on_scan_domain
+
+/-- The keyed setup witness on the domain that contains every scan coordinate. -/
+theorem keyed_setup_on_scan_domain :
+    SetupTrace images2752 sk KeygenTie.plan
+      (traceOfMsg (atMessage sk (treeF sk) (markF sk))) := by
+  let trace := traceOfMsg (atMessage sk (treeF sk) (markF sk))
+  exact keyed_setup_trace (D := scanDomain sk) sk trace.inner
+
+theorem sign_price_keyed (x : ScanInputs sk (treeF sk) (markF sk))
+    (replay : ∀ m, Replay sheet15Flow (atMessage sk (treeF sk) (markF sk) m)) :
+    (𝔼 m, images2752.signPrice sk m) ≤ (2 : ℝ) ^ 16 :=
+  sign_price_on_scan_domain sk (treeF sk) (markF sk) x (keyed_setup_on_scan_domain sk) replay
+
+#print axioms keyed_setup_on_scan_domain
+#print axioms sign_price_keyed
 
 end FreshCut
 end
