@@ -25,17 +25,9 @@ open Polynomial _root_.Uniform2754.ChainRimPack
 open _root_.Short2755.Primary.RootGame.Alias29.Geometry
 
 
-structure Ready (W : RowPlan) (u k q : ℕ) (A : PairCharges) (D : EndCharges)
-    (d : Fin 4) (T : Offset.WordPrice) : Prop where
-  wildNN : ∀ p ≤ 7,∀ j,0 ≤ W.wild p j
-  majorNN : ∀ p < 7,∀ l ≤ q,∀ n j,0 ≤ W.major p l n j
-  safe : ∀ p < 7,∀ l ≤ q,∀ n t,t ≤ n → l+n ≤ q → n < k → ∀ j ≤ l+n,
-    A (index p) ∅ l n t j false + A (index p) ∅ l n t j true ≤ W.major p l n j
-  baseAll : ∀ s,Sound s q → pooled u k q d A D s T ≤ W.wild 0 s.base.lit
-  baseKept : ∀ s,Sound s q → W.keep 0 s → pooled u k q d A D s T ≤ W.quoted 0 s
-  rollAll : ∀ p < 7,∀ l ≤ q, fallback q k l (W.major p l) (W.wild p) ≤ W.wild (p+1) l
-  rollKept : ∀ p < 7,∀ s, Sound s q → W.keep (p+1) s →
-    W.step u k q A p s ≤ W.quoted (p+1) s
+abbrev Ready (W : RowPlan) (u k q : ℕ) (A : PairCharges) (D : EndCharges)
+    (d : Fin 4) (T : Offset.WordPrice) : Prop :=
+  W.ReadyFor u k q A (fun s => pooled u k q d A D s T)
 
 variable {u k q : ℕ} {A : PairCharges} {D : EndCharges} {d : Fin 4} {T : Offset.WordPrice}
 
@@ -45,8 +37,7 @@ theorem checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
       sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
       sweep u k q d A D T p s ≤ W.read p s :=
   RowPlan.checkedOfRecurrence (W:=W) (F:=sweep u k q d A D T) hu h
-    r.baseAll r.baseKept (fun _ _ => rfl)
-    r.wildNN r.majorNN r.safe r.rollAll r.rollKept hp
+    r (fun _ _ => rfl) hp
 
 theorem root {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
     (r : Ready W u k q A D d T) :

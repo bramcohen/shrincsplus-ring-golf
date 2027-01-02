@@ -41,17 +41,21 @@ def RowPlan.step (W : RowPlan) (u k q : ℕ) (A : PairCharges) (p : ℕ) (s : Ma
   pairedStep s q k (current u (index p)) (A (index p) ∅ s.base.lit)
     (fun j n t c z => W.read p (s.step j n t c z))
 
-structure RowPlan.Ready (W : RowPlan) (u k q : ℕ) (A : PairCharges) (D : EndCharges)
-    (d : Fin 4) (T : WordPrice) : Prop where
+structure RowPlan.ReadyFor (W : RowPlan) (u k q : ℕ) (A : PairCharges)
+    (seed : Marked → ℚ) : Prop where
   wildNN : ∀ p ≤ 7,∀ j,0 ≤ W.wild p j
   majorNN : ∀ p < 7,∀ l ≤ q,∀ n j,0 ≤ W.major p l n j
   safe : ∀ p < 7,∀ l ≤ q,∀ n t,t ≤ n → l+n ≤ q → n < k → ∀ j ≤ l+n,
     A (index p) ∅ l n t j false + A (index p) ∅ l n t j true ≤ W.major p l n j
-  baseAll : ∀ s,Sound s q → pooled u k q d A D s T ≤ W.wild 0 s.base.lit
-  baseKept : ∀ s,Sound s q → W.keep 0 s → pooled u k q d A D s T ≤ W.quoted 0 s
+  baseAll : ∀ s,Sound s q → seed s ≤ W.wild 0 s.base.lit
+  baseKept : ∀ s,Sound s q → W.keep 0 s → seed s ≤ W.quoted 0 s
   rollAll : ∀ p < 7,∀ l ≤ q, fallback q k l (W.major p l) (W.wild p) ≤ W.wild (p+1) l
   rollKept : ∀ p < 7,∀ s, Sound s q → W.keep (p+1) s →
     W.step u k q A p s ≤ W.quoted (p+1) s
+
+abbrev RowPlan.Ready (W : RowPlan) (u k q : ℕ) (A : PairCharges) (D : EndCharges)
+    (d : Fin 4) (T : WordPrice) : Prop :=
+  W.ReadyFor u k q A (fun s => pooled u k q d A D s T)
 
 variable {u k q : ℕ} {A : PairCharges} {D : EndCharges} {d : Fin 4} {T : WordPrice}
 
@@ -76,43 +80,35 @@ theorem pairedOrder (h : Accounts u q A D) {w : Fin 11} (hw : w.val<8)
 
 theorem RowPlan.checkedOfRecurrence {W : RowPlan} {F : ℕ → Marked → ℚ}
     (hu : Width u) (h : Accounts u q A D)
-    (baseAll : ∀ s, Sound s q → F 0 s ≤ W.wild 0 s.base.lit)
-    (baseKept : ∀ s, Sound s q → W.keep 0 s → F 0 s ≤ W.quoted 0 s)
+    (r : W.ReadyFor u k q A (F 0))
     (stepEq : ∀ p s, F (p+1) s =
       pairedStep s q k (current u (index p)) (A (index p) ∅ s.base.lit)
-        (fun j n t c z => F p (s.step j n t c z)))
-    (wildNN : ∀ p ≤ 7, ∀ j, 0 ≤ W.wild p j)
-    (majorNN : ∀ p < 7, ∀ l ≤ q, ∀ n j, 0 ≤ W.major p l n j)
-    (safe : ∀ p < 7, ∀ l ≤ q, ∀ n t, t ≤ n → l+n ≤ q → n < k → ∀ j ≤ l+n,
-      A (index p) ∅ l n t j false + A (index p) ∅ l n t j true ≤ W.major p l n j)
-    (rollAll : ∀ p < 7, ∀ l ≤ q, fallback q k l (W.major p l) (W.wild p) ≤ W.wild (p+1) l)
-    (rollKept : ∀ p < 7, ∀ s, Sound s q → W.keep (p+1) s →
-      W.step u k q A p s ≤ W.quoted (p+1) s) {p : ℕ} (hp : p ≤ 7) :
+        (fun j n t c z => F p (s.step j n t c z))) {p : ℕ} (hp : p ≤ 7) :
     ∀ s, Sound s q → F p s ≤ W.wild p s.base.lit ∧ F p s ≤ W.read p s := by
   induction p with
   | zero =>
     intro s hs
-    refine ⟨baseAll s hs,?_⟩
+    refine ⟨r.baseAll s hs,?_⟩
     unfold RowPlan.read
     split
-    · exact baseKept s hs ‹_›
-    exact baseAll s hs
+    · exact r.baseKept s hs ‹_›
+    exact r.baseAll s hs
   | succ p ih =>
     intro s hs
     have hb : (index p).val < 8 := by unfold index; simp; omega
     have hl : s.base.lit ≤ q := by unfold Sound Counts.size at hs; omega
     have hw : F (p+1) s ≤ W.wild (p+1) s.base.lit := by
       rw [stepEq]
-      refine le_trans ?_ (rollAll p hp _ hl)
+      refine le_trans ?_ (r.rollAll p hp _ hl)
       exact fallbackBound (w:=index p) (V:=F p) hu hs h hb
-        (wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (majorNN p hp _ hl)
-        (safe p hp _ hl)
+        (r.wildNN _ (by omega)) (fun v hv => (ih (by omega) v hv).1) (r.majorNN p hp _ hl)
+        (r.safe p hp _ hl)
     refine ⟨hw,?_⟩
     unfold RowPlan.read
     split
     · rename_i hk
       rw [stepEq]
-      refine le_trans ?_ (rollKept p hp s hs hk)
+      refine le_trans ?_ (r.rollKept p hp s hs hk)
       exact pairedOrder (w:=index p) (F:=F p) (G:=W.read p) h hb hs
         (fun v hv => (ih (by omega) v hv).2)
     exact hw
@@ -125,8 +121,7 @@ theorem RowPlan.checked {W : RowPlan} (hu : Width u) (h : Accounts u q A D)
       sweep u k q d A D T p s ≤ W.wild p s.base.lit ∧
       sweep u k q d A D T p s ≤ W.read p s :=
   RowPlan.checkedOfRecurrence (W:=W) (F:=sweep u k q d A D T) hu h
-    r.baseAll r.baseKept (fun _ _ => rfl)
-    r.wildNN r.majorNN r.safe r.rollAll r.rollKept hp
+    r (fun _ _ => rfl) hp
 
 def RowPlan.initial (W : RowPlan) (i : ℕ) :=
   if i=0 then 0 else W.read 7 ⟨⟨i,0,0,0⟩,0,0,0⟩
