@@ -11,7 +11,7 @@ open ShrincsGolf
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Images (Bank RawTable)
 open Short2755.Primary.RootGame.Alias29.External (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins frame frame_eq msg opening)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins frame frame_eq frame_msg msg opening)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
 open Uniform2754.Compiler.Tape
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (Tp)
@@ -136,6 +136,50 @@ theorem seeded_shared_upper_words {policy : RawTable → Coins → History image
     change d.release i.1 = d.release j.1
     rw [factor i.1, factor j.1, (agree same).1, coin]
 
+theorem seeded_shared_byte_three_words
+    (b : (seededTags a Q input).B) (E : List (Entry images2752.sizes))
+    (q : Query) (low : q.2.toNat % 256 = 3) :
+    letI := seededMemberTab a Q input
+    Compatible (WordAt copies b E q) := by
+  intro inst
+  letI := seededMemberTab a Q input
+  apply words_of_optional
+  rintro left right ⟨fr,_,i,es,_,ti,_,rfl⟩ ⟨_,_,j,fs,_,tj,_,rfl⟩
+  have same : tags i.1 = tags j.1 :=
+    (seeded_copy_selected_tag a Q input b₀ desks i.1 i.2).symm.trans
+      (ti.trans (tj.symm.trans (seeded_copy_selected_tag a Q input b₀ desks j.1 j.2)))
+  have off : q ∉ msgCoordinates := by
+    intro mem
+    unfold msgCoordinates at mem
+    obtain ⟨l,_,eq⟩ := Finset.mem_image.mp mem
+    rw [← eq,frame_msg] at fr
+    cases fr
+  have word := (seededPaidTag_same_words a Q input b₀ i.1 j.1 same).2.2 q off
+  rw [ordinaryRule_of_ungated data (bank a Q) (family i) es q (by omega) (by omega) (by omega),
+    ordinaryRule_of_ungated data (bank a Q) (family j) fs q (by omega) (by omega) (by omega)]
+  exact congrArg some word.symm
+
+theorem seeded_shared_desk_of_ring_words
+    {policy : RawTable → Coins → History images2752.sizes → Query → Bool}
+    (factor : ∀ t : SeededMember a Q input, d.release t =
+      policy t.val.2.1.1 (coinAt (seededTags a Q input) a (domain a Q)
+        (Tp (min 4 (Q - 2)) × Fin (decoded a Q input).N) t.val))
+    (bids : (seededTags a Q input).B → List (Entry images2752.sizes) → Query → Bid) :
+    letI := seededMemberTab a Q input
+    (∀ b E q, q.2.toNat % 256 = 231 → Compatible (WordAt copies b E q)) →
+    Realizable copies select bids := by
+  intro inst rings
+  letI := seededMemberTab a Q input
+  apply seeded_shared_desk a Q input b₀ desks d f menu bids
+  intro b E q header
+  rcases header with zero | three | four | ring
+  · exact seeded_shared_upper_words a Q input b₀ desks d f menu factor b E q (.inl zero)
+  · exact seeded_shared_byte_three_words a Q input b₀ desks d f menu b E q three
+  · exact seeded_shared_upper_words a Q input b₀ desks d f menu factor b E q (.inr four)
+  · exact rings b E q ring
+
+#print axioms seeded_shared_byte_three_words
+#print axioms seeded_shared_desk_of_ring_words
 #print axioms seeded_shared_upper_words
 #print axioms seeded_shared_payload
 #print axioms seeded_shared_signs
