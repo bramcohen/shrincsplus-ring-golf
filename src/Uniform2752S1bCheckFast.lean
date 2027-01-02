@@ -592,4 +592,58 @@ end CheckLoadFast
 #print axioms CheckConcreteFast.concrete_of_load
 #print axioms CheckLoadFast.tables_of_load
 end
+
+namespace DataHelpers
+namespace FastLit
+open Lean
+scoped instance (priority := high) natToExpr : ToExpr Nat where
+  toTypeExpr := .const ``Nat []
+  toExpr n := mkRawNatLit n
+end FastLit
+
+def takeSplits : Nat → List Nat → List (Nat × Nat) × List Nat
+  | 0, ws => ([], ws)
+  | _ + 1, [] => ([], [])
+  | k + 1, w :: ws =>
+    let r := takeSplits k ws
+    ((w % 256, w >>> 8) :: r.1, r.2)
+
+def unpackSlot : Nat → Nat → List Nat → List (List (Nat × Nat)) × List Nat
+  | 0, _, ws => ([], ws)
+  | z + 1, counts, ws =>
+    let sp := takeSplits ((counts % 4) + 1) ws
+    let more := unpackSlot z (counts >>> 2) sp.2
+    (sp.1 :: more.1, more.2)
+
+def unpackAll : Nat → Nat → List Nat → List (List (List (Nat × Nat)))
+  | 0, _, _ => []
+  | s + 1, counts, ws =>
+    let slot := unpackSlot 7 counts ws
+    slot.1 :: unpackAll s (counts >>> 14) slot.2
+
+def decodeAllPrices (decodeDate : Nat → Nat → Nat) : Nat → List Nat → List Nat → List (List Nat)
+  | 0, _, _ => []
+  | n + 1, prev, cs =>
+    let cur := List.zipWith decodeDate (cs.take 72) prev
+    cur :: decodeAllPrices decodeDate n cur (cs.drop 72)
+
+def epIdx (e : Nat) : Nat :=
+  match e with | 1 => 0 | 2 => 1 | 3 => 2 | 5 => 3 | 8 => 4 | 13 => 5 | 20 => 6 | 33 => 7 | _ => 8
+
+private def decFidxChars : List Char → List Nat
+  | [] => []
+  | '~' :: c :: rest => (90 + (c.toNat - 48)) :: decFidxChars rest
+  | c :: rest =>
+    let n := c.toNat
+    (if n > 92 then n - 36 else n - 35) :: decFidxChars rest
+
+private def splitByLens : List Nat → List Nat → List (List Nat)
+  | [], _ => []
+  | len :: ls, xs => xs.take len :: splitByLens ls (xs.drop len)
+
+def unpackFidx (lens : List Nat) (s : String) : List (List Nat) :=
+  splitByLens lens (decFidxChars s.toList)
+end DataHelpers
+
 end Short2755.Primary.RootGame.Alias29.Reentry.LargePort.S1b.Fast
+
