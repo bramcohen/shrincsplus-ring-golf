@@ -68,3 +68,26 @@ byte-for-byte equal with SHA-256
 Separate cmp checks confirm identical Solution.lean and claim.json.
 The pinned source checker reported 681 entries and only the size
 error on both trees. That result does not check proof elaboration.
+
+## Interaction with adjacent opens
+
+To measure both passes on the same inputs, first use
+`pack_adjacent_opens.py` from
+`9205c7fd7d1d9b9fcaf1932fdba3751bb3fec5a1` (PR #650). Supply the
+unmodified S2 venue tree, the S2 summary JSON and a new directory.
+Use that output instead of the venue tree as the input to the
+name-shortening command. Check the combined result with the pinned
+checker. This ordering keeps the RS-18 root exclusions fixed.
+
+The first pass merged 12,920 plain open commands across 329 files
+and measured 54,029,072 B. The SHA-256 reported by the open-command
+script was
+`586f1722eb577b96c8cf179d4ace657a9bd1bea10d3cad0668691ca1db6365be`.
+
+The name pass again removed 470,709 B. On this revision the two
+savings add to 535,309 B. The checker measured **53,558,363 B**,
+681 entries, and only the size error, **20,003,931 B over**.
+The root statement retained the same length and hash as above.
+Both Solution.lean and claim.json matched the original by cmp.
+This is a measurement of the combined output, with the same kernel
+and comparator gaps as for the name pass alone.
