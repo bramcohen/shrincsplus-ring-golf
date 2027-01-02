@@ -65,4 +65,12 @@ scoped instance (priority := high) treeToExprInst : ToExpr Tree where
   toTypeExpr := .const ``Tree []
   toExpr := treeToExprAux
 
+theorem fk {p : List Nat → Nat → Bool} {k : Nat} {l r : Tree}
+    (hl : l.check p = true) (hr : r.check p = true) :
+    (Tree.fork k l r).check p = true :=
+  (Bool.and_eq_true _ _).mpr ⟨hl, hr⟩
+
+theorem lf {p : List Nat → Nat → Bool} {t : Tree}
+    (h : t.check p = true := by decide +kernel) : t.check p = true := h
+
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted.Rank.TreeCodec
