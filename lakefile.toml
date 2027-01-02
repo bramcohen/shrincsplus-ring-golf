@@ -40888,6 +40888,7 @@ globs = [
   "Uniform2752InteriorJointMiddleSlot",
   "Uniform2752InteriorJointMinimal",
   "Uniform2752InteriorJointMode",
+  "Uniform2752InteriorJointModeWindow",
   "Uniform2752InteriorJointNetPrice",
   "Uniform2752InteriorJointObservedBlock",
   "Uniform2752InteriorJointOccupied",
