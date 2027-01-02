@@ -6,7 +6,7 @@ namespace Uniform2752.Reader.ConcreteKernel
 open Finset ShrincsGolf
 open _root_.Alias29.Digest (Answer)
 open Short2755.Primary.RootGame.Counter92 (Salt)
-open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab Starts start writeStart writeNat start_write)
+open Short2755.Primary.RootGame.Alias29.External.Projection (FibTab start writeStart writeNat start_write)
 open Uniform2752.Reader.Prep (Draw)
 open scoped Classical BigOperators
 noncomputable section
@@ -414,11 +414,11 @@ theorem start_fiber_card (r : Salt) :
         omega }
   rw [Fintype.card_congr indices, Fintype.card_fin]
 
-theorem start_table_fiber_fraction (r : Starts) :
+theorem start_table_fiber_fraction (r : Message → Salt) :
     (Fintype.card {salt : Message → BitVec 256 //
       (fun m => start (salt m)) = r} : ℚ) /
       (Fintype.card (Message → BitVec 256) : ℚ) =
-      (Fintype.card Starts : ℚ)⁻¹ := by
+      (Fintype.card (Message → Salt) : ℚ)⁻¹ := by
   let fiber : {salt : Message → BitVec 256 // (fun m => start (salt m)) = r} ≃
       ((m : Message) → {w : BitVec 256 // start w = r m}) :=
     { toFun := fun s m => ⟨s.val m, congrFun s.property m⟩
