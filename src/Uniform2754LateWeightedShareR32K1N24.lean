@@ -47,10 +47,10 @@ private def s1 := s2.step P 31
 private def s0 := s1.step P 32
 
 def ceiling23 : ℕ := 21122183897523145422819400898951494167141638858793875987513
-theorem bound23 : Shared factors (atLoad row 23) ceiling23 := s0.b 23 ceiling23
+theorem bound23 := s0.b 23 ceiling23
 
 def ceiling24 : ℕ := 23431950044949802388395906451799095223102480514244954399830
-theorem bound24 : Shared factors (atLoad row 24) ceiling24 := s0.b 24 ceiling24
+theorem bound24 := s0.b 24 ceiling24
 
 end Fast.ShareR32K1N24
 end Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.LateCount.Full.Alive.Prefix.Exact.Weighted
