@@ -92,6 +92,21 @@ theorem directFixed (t : Member F T a D R) :
     DirectGate.Fixed (compiled (directRows d hb) Q t).menu :=
   fun _ h => ⟨.inl (.inr h),.inl (.inl (.inr h))⟩
 
+/-- A direct query reads its member's word on the installed suffix table. -/
+theorem directRead
+    (ω : {w // (installedDraw (directRows d hb) Q sites back).usable w}) (i j : Half)
+    {q : Query} (direct : DirectGate.Direct q) :
+    let rs := directRows d hb
+    let B := installedDraw rs Q sites back
+    extend D ∅ (B.lastTable ω.val i j) q = ordinaryHash (indexAt rs Q sites back ω) q := by
+  let rs := directRows d hb
+  let B := installedDraw rs Q sites back
+  let t := indexAt rs Q sites back ω
+  have attached : Attached (compiled rs Q t).menu (rs t).seed (ordinaryHash t)
+      (key i j) (B.gate ω i j) :=
+    attachedExpanded (prepare (compiled rs Q)) sites (Q - 6) back ω i j
+  exact DirectGate.read attached (lastKeeps B ω i j) hb (directFixed d hb Q t) direct
+
 theorem directOptional
     (ω : {w // (installedDraw (directRows d hb) Q sites back).usable w}) (i j : Half) :
     evalWithAnswerFn (extend D ∅ ((installedDraw (directRows d hb) Q sites back).lastTable
@@ -176,6 +191,7 @@ theorem directRanks [Fintype E] (ok : DirectAgreement d hb Q sites back inside u
 #print axioms directRanks
 
 #print axioms directFixed
+#print axioms directRead
 #print axioms directOptional
 #print axioms directScan
 #print axioms directRaw
