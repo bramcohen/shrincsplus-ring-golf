@@ -3,6 +3,7 @@ import Uniform2752NonceFocusedInput
 import Uniform2752NonceAwayVector
 import ReaderPosteriorPaid2752
 import Uniform2752NonceOwnerStart
+import ReaderPaidOwnerWords2752
 
 /-! The ordered owner reads agree with the canonical paid block. See ReaderJointCarrier2752. -/
 namespace Uniform2752.Reader.ConcreteKernel.InstalledPosterior
@@ -19,19 +20,21 @@ open _root_.Uniform2752.Reuse.Mask (Addr layoutDeep)
 open _root_.Uniform2752.Reuse.Mask.LogRows (J_HT3 Uo₀ endpoint endpoint_fixed fullBlock leaves ownerCarry stop top_fixed)
 open _root_.Uniform2752.Reader.PM (Nonces quarter_book packets mask tupleCells)
 open _root_.Uniform2752.Reader.QuarterShift
-  (deepZeros phiShift_off_quarter phiShift_at_zero zeroMenu)
+  (deepZeros deepZeros_mask phiShift_off_quarter phiShift_at_zero zeroMenu realignAfterDeep
+    realignAfterDeep_mask realignAfterDeep_off_quarter realignAfterDeep_placed_word)
 open _root_.Uniform2752.Reader.ConcreteKernel.UpperNormalization
   (EndpointIndex canonicalEquiv canonical_unclassified endpointAt endpointClass)
 open _root_.Uniform2752.Reader.FocusedOwner (E focus)
 open _root_.Uniform2752.Reader.Prep.Measure.Owner (At at_iff first on_row reads zeroExit)
-open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase)
+open _root_.Uniform2752.Reader.PaidCylinder (PaidCell paidBase PaidOwnerWords)
 open _root_.Uniform2752.Reader.PM.UpperWalk (feedAt)
 open _root_.Uniform2752.Reader.PlaceLayers (idxL treesL)
 open Uniform2754.Calls.Wire (Ring widen)
-open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed (ringQuery ring_low deepQuery)
+open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
+  (ringQuery ring_low deepQuery deepAt deepAt_some deep_low shape_disj ring_shape)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Physical (isQuarter packed ring_inj)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed
-  (U labels_eq mask_deep_query operands ordinaryZeros packet)
+  (U base labels_eq mask_deep_query operands ordinaryZeros packet)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Count
@@ -66,6 +69,67 @@ theorem deepZeros_eq_ordinary {D : Finset Query} (hb : Bank.book ⊆ D)
   funext i
   unfold deepZeros ordinaryZeros
   rw [← labels]
+
+/-- Deep relocation and quarter realignment preserve the words of the same paid owner trace. -/
+theorem paidOwnerWords_realign {D : Finset Query} (hb : Bank.book ⊆ D)
+    (S S' : SeedWords) (before after : Tables D) (p : P) (G : Hash)
+    (agree : ∀ q : D, deepAt (base S (extend D ∅ before)) q.val = none → after q = before q)
+    (words : PaidOwnerWords p (ordinaryZeros S (extend D ∅ before) p) (extend D ∅ before) G) :
+    let aligned := realignAfterDeep D (quarter_book hb) S S' before after
+    PaidOwnerWords p (ordinaryZeros S' (extend D ∅ aligned) p) (extend D ∅ aligned) G := by
+  intro aligned
+  let H := extend D ∅ before
+  let H' := extend D ∅ aligned
+  have same (q : D) (offQuarter : ¬ ∃ r, isQuarter r ∧ ringQuery r = q.val)
+      (offDeep : deepAt (base S H) q.val = none) : H' q.val = H q.val := by
+    have eq := (realignAfterDeep_off_quarter D (quarter_book hb) S S' before after q offQuarter).trans
+      (agree q offDeep)
+    simpa only [H, H', extend, dif_pos q.property] using eq
+  constructor
+  · intro q pub
+    have inside := hb (Bank.included pub.1.1)
+    have low := pub.1.2.1
+    have offQuarter : ¬ ∃ r, isQuarter r ∧ ringQuery r = q := by
+      rintro ⟨r, _, eq⟩
+      rw [← eq] at low
+      simp only [ringQuery, BitVec.toNat_ofNat, Nat.mod_eq_of_lt r.bound, ring_low] at low
+      omega
+    have offDeep : deepAt (base S H) q = none := by
+      cases decoded : deepAt (base S H) q with
+      | none => rfl
+      | some c =>
+        have byte := deep_low c
+        rw [(deepAt_some (base S H) decoded).2.2] at byte
+        omega
+    exact (words.publicWord q pub).trans (same ⟨q, inside⟩ offQuarter offDeep).symm
+  · intro r pos small
+    have inside : ringQuery r ∈ D := hb (Bank.included rfl)
+    have offQuarter : ¬ ∃ r', isQuarter r' ∧ ringQuery r' = ringQuery r := by
+      rintro ⟨r', yes, eq⟩
+      have sameRing := ring_inj eq
+      subst r'
+      rcases small with row | degree
+      · have hit := congrArg Fin.val row
+        have quarter := yes.2.1
+        omega
+      · exact degree.ne yes.2.2
+    have offDeep := (shape_disj (base S H) (ring_shape r)).1
+    exact (words.low r pos small).trans (same ⟨ringQuery r, inside⟩ offQuarter offDeep).symm
+  · intro j
+    have zeros : deepZeros D S' aligned p = deepZeros D S' after p :=
+      congrFun (deepZeros_mask D S' aligned after (realignAfterDeep_mask D (quarter_book hb) S S' before after)) p
+    let q₀ := tupleCells (quarter_book hb) p (deepZeros D S before p) j
+    let q₁ := tupleCells (quarter_book hb) p (deepZeros D S' after p) j
+    have placed : aligned q₁ = after q₀ := realignAfterDeep_placed_word D (quarter_book hb) S S' before after p j
+    have oldQuarter : after q₀ = before q₀ :=
+      agree q₀ ((shape_disj (base S H) (ring_shape (packets p (deepZeros D S before p) j))).1)
+    rw [← deepZeros_eq_ordinary hb S' aligned p, zeros]
+    have old := words.quarter j
+    rw [← deepZeros_eq_ordinary hb S before p] at old
+    have sameQuarter : H q₀.val = H' q₁.val := by
+      simpa only [H, H', extend, dif_pos q₀.property, dif_pos q₁.property] using
+        (placed.trans oldQuarter).symm
+    exact old.trans sameQuarter
 
 private theorem paid_owner_at {D : Finset Query} (y : Tables D) (p : P) (q : D)
     (row : row2752 q.val = some (.leaf p)) (kept : E p q.val) :
@@ -291,6 +355,7 @@ theorem normalizedShift_paid_owner_succeeds (input : Input legacy2752.sizes .sig
   exact fun no => no ⟨rfl, i, replay⟩
 
 #print axioms deepZeros_eq_ordinary
+#print axioms paidOwnerWords_realign
 #print axioms normalizedShift_splice_on_row
 #print axioms normalizedSpliced_endpoint
 #print axioms paid_treeNumber_lt

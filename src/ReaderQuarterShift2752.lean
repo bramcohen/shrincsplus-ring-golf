@@ -196,6 +196,15 @@ theorem realignAfterDeep_off_quarter (S' : Loc → BitVec 256) (before after : T
   exact (phiShift_off_quarter D book S' _ q off).trans
     (congrArg after (cellSwap_off_quarter book (deepZeros D S before) q off))
 
+theorem realignAfterDeep_mask (S' : Loc → BitVec 256) (before after : Tables D) :
+    mask (realignAfterDeep D book S S' before after) = mask after := by
+  funext q
+  unfold mask
+  by_cases quarter : ∃ r, isQuarter r ∧ ringQuery r = q.val
+  · simp only [if_pos quarter]
+  · simp only [if_neg quarter]
+    exact realignAfterDeep_off_quarter D book S S' before after q quarter
+
 theorem realignAfterDeep_normalized_quarter (S' : Loc → BitVec 256) (before after : Tables D)
     (agree : ∀ q : ↥D, (∃ r, isQuarter r ∧ ringQuery r = q.val) → after q = before q)
     (q : ↥D) (hi : ∃ r, isQuarter r ∧ ringQuery r = q.val) :
@@ -210,14 +219,7 @@ theorem realignAfterDeep_placed_word (S' : Loc → BitVec 256) (before after : T
     realignAfterDeep D book S S' before after (tupleCells book p (deepZeros D S' after p) j) =
       after (tupleCells book p (deepZeros D S before p) j) := by
   let aligned := realignAfterDeep D book S S' before after
-  have masks : mask aligned = mask after := by
-    funext q
-    unfold mask
-    by_cases quarter : ∃ r, isQuarter r ∧ ringQuery r = q.val
-    · simp only [if_pos quarter]
-    · simp only [if_neg quarter]
-      exact realignAfterDeep_off_quarter D book S S' before after q quarter
-  have zeros := deepZeros_mask D S' aligned after masks
+  have zeros := deepZeros_mask D S' aligned after (realignAfterDeep_mask D book S S' before after)
   have placed := phiShift_at_zero D book S' aligned p j
   rw [zeros] at placed
   rw [← placed]
@@ -246,6 +248,7 @@ end PhiShift
 #print axioms phiShift_off_quarter
 #print axioms phiShift_at_zero
 #print axioms realignAfterDeep_off_quarter
+#print axioms realignAfterDeep_mask
 #print axioms realignAfterDeep_normalized_quarter
 #print axioms realignAfterDeep_placed_word
 #print axioms fresh_card_eq
