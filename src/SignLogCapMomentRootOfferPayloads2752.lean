@@ -180,10 +180,11 @@ theorem Produced.root_child_values {l : Layer} {I : Inputs} {H : Heap} (made : P
   | step h prior live _ haveIt => exact (succ_root_child_values live.1 haveIt).2
 
 /-- The native seek retains the values at every earlier occupied root-child slot. -/
-theorem SeekStop.root_child_extension {l : Layer} {I : Inputs} {h : Hash} {H : Heap} {L : Ledger}
+theorem SeekStop.root_child_data {l : Layer} {I : Inputs} {h : Hash} {H : Heap} {L : Ledger}
     {s : MachineState} {n : ℕ} (start : AtSeek l I H s) (shape : Shape l H none)
     (old : RootChildValues l H) (stop : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L⟩ n) :
-    ChildValuesExtend H ((succ l I h)^[n] ⟨H,.seek,L⟩).H := by
+    ChildValuesExtend H ((succ l I h)^[n] ⟨H,.seek,L⟩).H ∧
+      RootChildValues l ((succ l I h)^[n] ⟨H,.seek,L⟩).H := by
   let c : Config := ⟨H,.seek,L⟩
   let P := detPhases (I := I) (h := h) (Offer := RootHit l I) (books_true l) (fun _ _ x => x)
   have init : P.Real c s := ⟨⟨start,trivial,shape⟩,fun no => by cases no⟩
@@ -192,7 +193,13 @@ theorem SeekStop.root_child_extension {l : Layer} {I : Inputs} {h : Hash} {H : H
       obtain ⟨step,next⟩ := succ_root_child_values real.1 keep.2
       exact ⟨keep.1.trans step,next⟩)
     init ⟨fun _ _ => ⟨[],by simp⟩,old⟩ stop.early n le_rfl
-  exact holds.1.1
+  exact holds.1
+
+theorem SeekStop.root_child_extension {l : Layer} {I : Inputs} {h : Hash} {H : Heap} {L : Ledger}
+    {s : MachineState} {n : ℕ} (start : AtSeek l I H s) (shape : Shape l H none)
+    (old : RootChildValues l H) (stop : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L⟩ n) :
+    ChildValuesExtend H ((succ l I h)^[n] ⟨H,.seek,L⟩).H :=
+  (stop.root_child_data start shape old).1
 
 private theorem equal_retained_values_same_rank {l : Layer} {H G : Heap} {j i k : ℕ}
     (extension : ChildValuesExtend H G) (unique : RootChildValues l G)
@@ -251,10 +258,57 @@ theorem root_offer_query_ne {l : Layer} {I : Inputs} {H G : Heap} {s t : Machine
   have eqR := equal_retained_values_same_rank extension unique (.inr rfl) riBound riBound' sameR
   exact root_offer_ranks_ne progress firstPos nextPos (Prod.ext eqL eqR)
 
+private theorem NativeOfferRound.progress {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    (round : NativeOfferRound l I h H) (old : RootChildValues l H) :
+    RootPositionLT H round.offer.heap ∧ ChildValuesExtend H round.offer.heap ∧
+      RootChildValues l round.offer.heap :=
+  ⟨round.stop.root_progress round.seek round.shape round.hit.act,
+    round.stop.root_child_data round.seek round.shape old⟩
+
+/-- Every retained hit advances and extends the starting heap and its predecessors. -/
+theorem NativeOfferTape.ordered {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    {qs : List Query} {offers : List (NativeOffer l I)} (tape : NativeOfferTape l I h H qs offers)
+    (old : RootChildValues l H) :
+    (∀ o ∈ offers, RootPositionLT H o.heap ∧ ChildValuesExtend H o.heap ∧ RootChildValues l o.heap) ∧
+      offers.Pairwise (fun a b => RootPositionLT a.heap b.heap ∧ ChildValuesExtend a.heap b.heap ∧
+        RootChildValues l b.heap) := by
+  revert old
+  induction tape with
+  | miss => intro _; exact ⟨by intro o mem; cases mem,.nil⟩
+  | final round =>
+    intro old
+    refine ⟨?_,by simp⟩
+    intro o mem
+    have same := List.mem_singleton.mp mem
+    subst o
+    exact round.progress old
+  | more round _ ih =>
+    intro old
+    obtain ⟨advance,retain,data⟩ := round.progress old
+    obtain ⟨tail,ordered⟩ := ih data
+    constructor
+    · intro o mem
+      rcases List.mem_cons.mp mem with rfl | found
+      · exact ⟨advance,retain,data⟩
+      · obtain ⟨later,extends,values⟩ := tail o found
+        exact ⟨advance.trans later,retain.trans extends,values⟩
+    · exact List.pairwise_cons.mpr ⟨tail,ordered⟩
+
+/-- The exact real offer request list has no repeated physical packet. -/
+theorem NativeOfferTape.packets_nodup {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    {qs : List Query} {offers : List (NativeOffer l I)} (tape : NativeOfferTape l I h H qs offers)
+    (old : RootChildValues l H) : (offers.map NativeOffer.packet).Nodup := by
+  apply List.pairwise_map.mpr
+  refine (tape.ordered old).2.imp ?_
+  intro a b ordered
+  exact root_offer_query_ne a.hit b.hit ordered.1 ordered.2.1 ordered.2.2
+
 #print axioms succ_root_child_values
 #print axioms Produced.root_child_values
+#print axioms SeekStop.root_child_data
 #print axioms SeekStop.root_child_extension
 #print axioms root_offer_query_ne
+#print axioms NativeOfferTape.packets_nodup
 
 end
 end Alias29.U2752.LogHeap.Logical.Traverse

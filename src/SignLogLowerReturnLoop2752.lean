@@ -51,6 +51,51 @@ def TogetherWith (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s :
     ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
       ∃ v, FinishRun l I h H b tag qs v
 
+/-- One physical offer and the logical heap supplying its operands. -/
+structure NativeOffer (l : Layer) (I : Inputs) where
+  heap : Heap
+  state : MachineState
+  hit : RootHit l I heap state
+
+def NativeOffer.packet {l : Layer} {I : Inputs} (offer : NativeOffer l I) : Query :=
+  query (parent l) offer.state
+
+/-- The exact native search from the round entry to its offer. -/
+structure NativeOfferRound (l : Layer) (I : Inputs) (h : Hash) (H : Heap) where
+  start : MachineState
+  seek : AtSeek l I H start
+  shape : Shape l H none
+  n : ℕ
+  stop : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L₀⟩ n
+  state : MachineState
+  hit : RootHit l I ((succ l I h)^[n] ⟨H,.seek,L₀⟩).H state
+
+def NativeOfferRound.offer {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    (round : NativeOfferRound l I h H) : NativeOffer l I :=
+  ⟨((succ l I h)^[round.n] ⟨H,.seek,L₀⟩).H,round.state,round.hit⟩
+
+def NativeOfferRound.reads {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
+    (round : NativeOfferRound l I h H) : List Query :=
+  trail l I h ⟨H,.seek,L₀⟩ round.n ++ [round.offer.packet]
+
+/-- Separate every offer from its preceding native seek tape, in order. -/
+inductive NativeOfferTape (l : Layer) (I : Inputs) (h : Hash) : Heap → List Query → List (NativeOffer l I) → Prop
+  | miss {H : Heap} {n : ℕ} : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L₀⟩ n →
+      ((succ l I h)^[n] ⟨H,.seek,L₀⟩).H.active ≠ 1 →
+      NativeOfferTape l I h H (trail l I h ⟨H,.seek,L₀⟩ n) []
+  | final {H : Heap} (round : NativeOfferRound l I h H) :
+      NativeOfferTape l I h H round.reads [round.offer]
+  | more {H : Heap} (round : NativeOfferRound l I h H) {rs : List Query} {offers : List (NativeOffer l I)} :
+      NativeOfferTape l I h round.offer.heap rs offers →
+      NativeOfferTape l I h H (round.reads ++ rs) (round.offer :: offers)
+
+def TogetherWithOffers (p : Place) (l : Layer) (I : Inputs) (h : Hash) (H : Heap) (s : MachineState)
+    (P : Query → Prop) :=
+  ∃ tag qs t offers, ValidTag l I h tag ∧ FinishRun l I h H s tag qs t ∧ heapAllowed p l qs ∧
+    (∀ q ∈ qs, P q) ∧ NativeOfferTape l I h H qs offers ∧
+    ∀ b, AtSeek l I H b → Caller l I b → Side l s b →
+      ∃ v, FinishRun l I h H b tag qs v
+
 theorem allowJoin (a : heapAllowed p l qs) (b : heapAllowed p l rs) :
     heapAllowed p l (qs ++ rs) := by
   intro q mem
@@ -62,13 +107,13 @@ theorem SearchSpan.hit (r : SearchSpan l I h G qs L M s t k) (one : G.active = 1
   · exact (ne one).elim
   · exact hit
 
-theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+theorem together_with_offers {P : Query → Prop} {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
     (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H)
     (archive : Archive l I h H)
     (fromRow : ∀ q, row2752 q = some (addr (judgeIndex l) p) → P q)
     (callback : ∀ t, Preserved s t → P (query (parent l) t)) :
-    TogetherWith p l I h H s P := by
+    TogetherWithOffers p l I h H s P := by
   obtain ⟨n,charge,_⟩ := commonSeek (L := L₀) h (books_true l) at0 trivial shape one links
   let start : Config := ⟨H,.seek,L₀⟩
   let last := (succ l I h)^[n] start
@@ -84,12 +129,13 @@ theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Ha
   by_cases active : last.H.active = 1
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
-    refine ⟨none,qs,v,trivial,done,allow,classified,?_⟩
+    refine ⟨none,qs,v,[],trivial,done,allow,classified,.miss charge active,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
   have hit := r.hit active
   obtain ⟨u,v,j,act⟩ := rootAction h hit r.caller.env r.caller.pos
+  let round : NativeOfferRound l I h H := ⟨s,at0,shape,n,charge,t,hit⟩
   let calls := qs ++ [query (parent l) t]
   have ok : heapAllowed p l calls := by
     apply allowJoin allow
@@ -125,7 +171,7 @@ theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Ha
       split_ifs at mode <;> cases mode
       · exact trivial
       · exact ⟨built,saved⟩
-    refine ⟨tag,calls,v,valid,r.finish cost active act mine,ok,carryClass,?_⟩
+    refine ⟨tag,calls,v,[round.offer],valid,r.finish cost active act mine,ok,carryClass,.final round,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,_⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -137,11 +183,12 @@ theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Ha
     have first := r.repeatAt cost hit act mine
     have nextPermit : OffersAt p l v := fun w fr =>
       permit w (first.frame.trans fr)
-    obtain ⟨tag,rs,w,valid,tail,allowTail,tailClass,models⟩ := together_with h tree first.seek first.caller
+    obtain ⟨tag,rs,w,offers,valid,tail,allowTail,tailClass,receipts,models⟩ :=
+      together_with_offers h tree first.seek first.caller
       nextPermit hit.shape active lk built saved fromRow
       (fun t fr => callback t (first.frame.trans fr))
-    refine ⟨tag,calls ++ rs,w,valid,first.append tail,allowJoin ok allowTail,
-      fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),?_⟩
+    refine ⟨tag,calls ++ rs,w,round.offer :: offers,valid,first.append tail,allowJoin ok allowTail,
+      fun q mem => (List.mem_append.mp mem).elim (carryClass q) (tailClass q),.more round receipts,?_⟩
     intro b seek cb sd
     obtain ⟨y,i,c,z,m,other,rh,action,eq,resp,nextSide⟩ := peer b seek cb sd
     rw [mode] at resp
@@ -152,6 +199,17 @@ theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Ha
     exact ⟨w',step.append tail'⟩
 termination_by slots s
 decreasing_by exact first.smaller
+
+theorem together_with {P : Query → Prop} {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
+    (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
+    (shape : Shape l H none) (one : H.active = 1) (links : Links l H) (made : Produced l I H)
+    (archive : Archive l I h H)
+    (fromRow : ∀ q, row2752 q = some (addr (judgeIndex l) p) → P q)
+    (callback : ∀ t, Preserved s t → P (query (parent l) t)) :
+    TogetherWith p l I h H s P := by
+  obtain ⟨tag,qs,t,_,valid,run,allowed,classified,_,models⟩ :=
+    together_with_offers h tree at0 cs permit shape one links made archive fromRow callback
+  exact ⟨tag,qs,t,valid,run,allowed,classified,models⟩
 
 theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat = treeNumber p l)
     (at0 : AtSeek l I H s) (cs : Caller l I s) (permit : OffersAt p l s)
@@ -167,6 +225,7 @@ theorem together {H : Heap} {s : MachineState} (h : Hash) (tree : I.tree.toNat =
 #print axioms SearchSpan.hit
 #print axioms ValidTag
 #print axioms Together
+#print axioms together_with_offers
 #print axioms together_with
 #print axioms together
 end Alias29.U2752.LogHeap.Logical.Traverse
