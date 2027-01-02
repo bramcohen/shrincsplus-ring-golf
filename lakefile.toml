@@ -35144,6 +35144,7 @@ globs = [
   "ReaderMiddleGate2752",
   "ReaderNoncePanelRelease2752",
   "ReaderOperandBounds2752",
+  "ReaderOpportunityPayment2752",
   "ReaderOwnerAppend2752",
   "ReaderOwnerBoot2752",
   "ReaderOwnerCache2752",
