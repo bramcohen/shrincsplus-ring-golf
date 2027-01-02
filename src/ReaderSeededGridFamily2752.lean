@@ -76,13 +76,13 @@ theorem movedRow_grid (u : LiveCarrier (Q := Q) P) :
     movedRow a Q input ((P.link (Q - 6)).symm u).1 =
       matchedPerm2752 (F a Q input) (seededTags a Q input) a (domain a Q)
         (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input)
-        (gridRow (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P u.val) := by
+        (gridRow (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P u.val) := by
   unfold movedRow freshAtMember
   rw [liftedPerm2752_row] <;> rfl
 
 def gridPaidIndex (g : SeededGrid a Q input P) : SeededMember a Q input × Tp (Q - 6) :=
   (((P.link (Q - 6)).symm g.carrier).1,
-   gridSuffix (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P g.carrier.val)
+   gridSuffix (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P g.carrier.val)
 
 theorem grid_member_proposal (g : SeededGrid a Q input P) :
     proposal a Q input (movedRow a Q input (gridPaidIndex a Q input P g).1) = some g.tag := by
@@ -103,7 +103,7 @@ def seededGridPoint (b₀ : (seededTags a Q input).B) (i : SeededMember a Q inpu
     let u := (P.link (Q - 6)) (padIndex a Q input P i)
     change proposal a Q input (matchedPerm2752 (F a Q input) (seededTags a Q input) a (domain a Q)
       (Fin (decoded a Q input).N) (rowFresh a Q input) (seededSame a Q input)
-      (gridRow (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P u.val)) = _
+      (gridRow (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P u.val)) = _
     rw [← movedRow_grid a Q input P u]
     change proposal a Q input (movedRow a Q input ((P.link (Q - 6)).symm
       ((P.link (Q - 6)) (padIndex a Q input P i))).1) = _
@@ -134,7 +134,7 @@ theorem seededCopies_grid (g : SeededGrid a Q input P) :
   have picked := grid_member_proposal a Q input P g
   have head : obsHead a Q input e =
       seededGridHead a Q input
-        (gridRow (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P g.carrier.val) :=
+        (gridRow (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) P g.carrier.val) :=
     congrArg (obsHead a Q input) (movedRow_grid a Q input P g.carrier)
   change PaidCopy.mk _ _ (seededLabel a Q input b₀ e) (obsHead a Q input e)
       (seededGame a Q input desks b₀ e) =
@@ -160,14 +160,14 @@ theorem seededPopulation_tagged_ready
     (i : PairGrid ((seededPopulation a Q input desks b₀ d f menu point complete).P.space (Q - 6)))
     (b : (seededTags a Q input).B) :
     let S := seededPopulation a Q input desks b₀ d f menu point complete
-    gridTag (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) S.P S.tagRow i = some b →
+    gridTag (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N) S.P S.tagRow i = some b →
     ∃ g : SeededGrid a Q input S.P, g.carrier.val = i.1 ∧ g.halves = i.2 ∧ g.tag = b := by
   intro S tagged
   have live : S.B.usable i.1 := by
     by_contra idle
     rw [S.idle_of_unusable i idle] at tagged
     cases tagged
-  have picked : gridTag (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N)
+  have picked : gridTag (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin (decoded a Q input).N)
       S.P (seededGridTag a Q input) i = some b := by
     simpa only [seededPopulation_tagRow a Q input b₀ desks d f menu point complete] using tagged
   exact ⟨⟨⟨i.1,live⟩,i.2,b,picked⟩,rfl,rfl,rfl⟩

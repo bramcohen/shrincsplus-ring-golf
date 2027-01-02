@@ -83,7 +83,7 @@ theorem installed_grid_copy_coordinates (hQ : 6 ≤ Q)
     (leaf : ReaderLeaf) (len : Q - 6 = (Q - 2) - 4) :
     let x := gridPaidCopy _ tagRow obsHead game g
     let c := paidCopy d hb Q x
-    let y := gridObs T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
+    let y := gridObs (F := F) T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
     let c' : Copy size T.B ((Q - 2) - 4) := len ▸ c
     c.tree = leaf.physical.tree programs a (Q - 2) → c.Matches leaf.desk →
     leaf.physical.tree programs a (Q - 2) = c'.tree ∧ c'.Matches leaf.desk ∧
@@ -95,7 +95,7 @@ theorem installed_grid_copy_coordinates (hQ : 6 ≤ Q)
   funext j
   rw [hs]
   exact panelSuffix_joinTape Q hQ
-    (gridPrefix T a D Q R (paidGridTemplate (Q := Q) d hb sites) g.carrier.val) x.suffix j
+    (gridPrefix (F := F) T a D Q R (paidGridTemplate (Q := Q) d hb sites) g.carrier.val) x.suffix j
 
 theorem installed_grid_fee_count (hQ : 6 ≤ Q)
     (tagRow : Rows T a D R → Option T.B)
@@ -105,7 +105,7 @@ theorem installed_grid_fee_count (hQ : 6 ≤ Q)
     (leaf : ReaderLeaf) :
     let x := gridPaidCopy _ tagRow obsHead game g
     let c := paidCopy d hb Q x
-    let y := gridObs T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
+    let y := gridObs (F := F) T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
     let B := installedDraw (directRows d hb) Q sites back
     let GD := WalkGates.installedGridData (directRows d hb) Q sites back
     c.tree = leaf.physical.tree programs a (Q - 2) →
@@ -132,7 +132,7 @@ theorem installed_grid_mark_of_ask (hQ : 6 ≤ Q)
     (j : Fin ((Q - 2) - 4)) {r : Query} {es : History size} :
     let x := gridPaidCopy _ tagRow obsHead game g
     let c := paidCopy d hb Q x
-    let y := gridObs T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
+    let y := gridObs (F := F) T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
     let B := installedDraw (directRows d hb) Q sites back
     let GD := WalkGates.installedGridData (directRows d hb) Q sites back
     c.tree = leaf.physical.tree programs a (Q - 2) → c.Matches leaf.desk →

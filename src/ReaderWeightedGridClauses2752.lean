@@ -9,6 +9,7 @@ open ShrincsGolf Finset
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.Contest (machinePrograms)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs gridRow gridSuffix)
 open Short2755.Primary.RootGame.Alias29.External.Stopped (signal)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
@@ -48,26 +49,26 @@ local notation "pg" => machinePrograms images2752
 def sharedGridCopy (z : LiveGrid) : I :=
   letI := S.memberTab
   (indexAt S.rows Q (sites a Q) S.back ⟨z.val.1,z.property⟩,
-    gridSuffix T a D Q R S.P z.val.1)
+    gridSuffix (F := F a Q input) T a D Q R S.P z.val.1)
 
 local notation "idx" => sharedGridCopy a Q input b₀ desks d f menu point complete
 
 theorem sharedGridCopy_tag (z : LiveGrid) :
-    gridTag T a D Q R S.P S.tagRow z.val = some (family (idx z)).tag := by
+    gridTag (F := F a Q input) T a D Q R S.P S.tagRow z.val = some (family (idx z)).tag := by
   have tag := seededShared_gridTag a Q input desks b₀ d f menu point complete z.val z.property
   exact tag
 
 theorem sharedGridCopy_atom (z : LiveGrid) :
-    paidAtom Q family (seededPaidPrefix a Q input) (idx z) = gridObs T a D Q R S.P S.obsHead z.val := by
+    paidAtom Q family (seededPaidPrefix a Q input) (idx z) = gridObs (F := F a Q input) T a D Q R S.P S.obsHead z.val := by
   let i := idx z
-  have head : (family i).head = S.obsHead (gridRow T a D Q R S.P z.val.1) :=
+  have head : (family i).head = S.obsHead (gridRow (F := F a Q input) T a D Q R S.P z.val.1) :=
     congrArg (obsHead a Q input)
       (movedRow_grid a Q input S.P (⟨z.val.1,z.property⟩ : LiveCarrier (Q := Q) S.P))
   unfold paidAtom gridObs
   change ((family i).head.1, (family i).head.2,
       _root_.Uniform2752.Reader.SourceObservation.joinTape Q (seededPaidPrefix a Q input i) (family i).suffix) =
-    ((S.obsHead (gridRow T a D Q R S.P z.val.1)).1,
-      (S.obsHead (gridRow T a D Q R S.P z.val.1)).2, _)
+    ((S.obsHead (gridRow (F := F a Q input) T a D Q R S.P z.val.1)).1,
+      (S.obsHead (gridRow (F := F a Q input) T a D Q R S.P z.val.1)).2, _)
   rw [head] <;> rfl
 
 def copyCovered
@@ -107,7 +108,7 @@ theorem gridCovered_iff_marked
     (fit : Admissible row targets) (z : LiveGrid) :
     let b := (family (idx z)).tag
     let leaf := tagLeaf (seededRecord a Q input) desks b
-    let u := gridObs T a D Q R S.P S.obsHead z.val
+    let u := gridObs (F := F a Q input) T a D Q R S.P S.obsHead z.val
     gridCovered a Q input b₀ desks d f menu point complete row targets z.val ↔
       ((leaf.assign (fun k => row (b,k)) (fun k => targets (b,k))).paidTag
         pg a (Q - 2)).marked (seededGameAt a Q input b₀ desks b) u := by

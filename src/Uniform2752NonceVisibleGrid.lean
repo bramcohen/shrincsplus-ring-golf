@@ -47,15 +47,15 @@ theorem flatten_changeGridSuffix (u : LiveCarrier (Q := Q) P) (d : Tp (Q - 6)) :
   (P.flatten (Q - 6)).apply_symm_apply _
 
 theorem gridRow_changeGridSuffix (u : LiveCarrier (Q := Q) P) (d : Tp (Q - 6)) :
-    gridRow T a D Q R P (changeGridSuffix P u d).val = gridRow T a D Q R P u.val := by
+    gridRow (F := F) T a D Q R P (changeGridSuffix P u d).val = gridRow (F := F) T a D Q R P u.val := by
   simp only [gridRow, flatten_changeGridSuffix]
 
 theorem gridPrefix_changeGridSuffix (u : LiveCarrier (Q := Q) P) (d : Tp (Q - 6)) :
-    gridPrefix T a D Q R P (changeGridSuffix P u d).val = gridPrefix T a D Q R P u.val := by
+    gridPrefix (F := F) T a D Q R P (changeGridSuffix P u d).val = gridPrefix (F := F) T a D Q R P u.val := by
   simp only [gridPrefix, flatten_changeGridSuffix]
 
 theorem gridSuffix_changeGridSuffix (u : LiveCarrier (Q := Q) P) (d : Tp (Q - 6)) :
-    gridSuffix T a D Q R P (changeGridSuffix P u d).val = d := by
+    gridSuffix (F := F) T a D Q R P (changeGridSuffix P u d).val = d := by
   simp only [gridSuffix, flatten_changeGridSuffix]
 
 variable (tagRow : Rows T a D R → Option T.B)
@@ -64,7 +64,7 @@ structure TaggedPaidGrid where
   carrier : LiveCarrier (Q := Q) P
   halves : Half × Half
   tag : T.B
-  tagged : gridTag T a D Q R P tagRow (carrier.val,halves) = some tag
+  tagged : gridTag (F := F) T a D Q R P tagRow (carrier.val,halves) = some tag
 
 def TaggedPaidGrid.withTape (g : TaggedPaidGrid (Q := Q) P tagRow) (d : Tp (Q - 6)) :
     TaggedPaidGrid (Q := Q) P tagRow where
@@ -79,9 +79,9 @@ def gridPaidCopy (obsHead : Rows T a D R → Starts × DigTab)
     (game : T.B → Game _root_.Alias29.Digest.Answer) (g : TaggedPaidGrid (Q := Q) P tagRow) :
     PaidCopy (Member F T a D (Tp (min 4 (Q - 2)) × R)) T.B (Q - 6) where
   member := ((P.link (Q - 6)).symm g.carrier).1
-  suffix := gridSuffix T a D Q R P g.carrier.val
+  suffix := gridSuffix (F := F) T a D Q R P g.carrier.val
   tag := g.tag
-  head := obsHead (gridRow T a D Q R P g.carrier.val)
+  head := obsHead (gridRow (F := F) T a D Q R P g.carrier.val)
   game := game g.tag
 
 theorem gridPaidCopy_withTape (obsHead : Rows T a D R → Starts × DigTab)

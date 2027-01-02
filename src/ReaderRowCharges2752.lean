@@ -22,7 +22,7 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open ShrincsGolf Finset
-open Uniform2754.Compiler.Tape.Channel (Raw real)
+open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (actionTable2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
   (ReaderAllowance)

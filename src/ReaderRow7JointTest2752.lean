@@ -43,7 +43,7 @@ theorem installed_grid_fee_le_row7
     (leaf : ReaderLeaf) :
     let x := gridPaidCopy _ tagRow obsHead game g
     let c := paidCopy d hb Q x
-    let y := gridObs T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
+    let y := gridObs (F := F) T a D Q R (paidGridTemplate (Q := Q) d hb sites) obsHead (g.carrier.val,g.halves)
     let B := installedDraw (directRows d hb) Q sites back
     let GD := WalkGates.installedGridData (directRows d hb) Q sites back
     c.tree = leaf.physical.tree programs a (Q - 2) → c.Matches leaf.desk →

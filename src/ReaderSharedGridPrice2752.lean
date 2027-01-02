@@ -9,6 +9,7 @@ open Short2755.Windows (floorQ)
 open _root_.Alias29.U2752 (SignerLog legacy2752 images2752)
 open _root_.Alias29.U2754.Digest (Answer)
 open _root_.Alias29.Contest (machinePrograms)
+open _root_.Uniform2752.Reader.ConcretePopulation.ConcretePopulationSpec (F)
 open _root_.Uniform2752.Reader.SourceObservation (gridTag gridObs)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log
@@ -45,7 +46,7 @@ local notation "family" => seededCopies a Q input b₀ desks
 local notation "idx" => sharedGridCopy a Q input b₀ desks d f menu point complete
 local notation "leafs" => tagLeaf (seededRecord a Q input) desks
 local notation "pg" => machinePrograms images2752
-local notation "obs" => fun z : LiveGrid => gridObs T a D Q R S.P S.obsHead z.val
+local notation "obs" => fun z : LiveGrid => gridObs (F := F a Q input) T a D Q R S.P S.obsHead z.val
 
 def sharedInstalledFee (z : LiveGrid) : ℚ :=
   letI := S.memberTab
@@ -62,7 +63,7 @@ theorem shared_grid_fee_le_row7 (hQ : 6 ≤ Q)
   letI := S.memberTab
   have tagRow : S.tagRow = seededGridTag a Q input :=
     seededPopulation_tagRow a Q input b₀ desks d f menu point complete
-  have selected : gridTag T a D Q R S.P (seededGridTag a Q input) z.val =
+  have selected : gridTag (F := F a Q input) T a D Q R S.P (seededGridTag a Q input) z.val =
       some (family (idx z)).tag := by
     rw [← tagRow]
     exact sharedGridCopy_tag a Q input b₀ desks d f menu point complete z

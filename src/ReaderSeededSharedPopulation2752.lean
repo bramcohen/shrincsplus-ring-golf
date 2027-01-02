@@ -107,14 +107,14 @@ theorem seededShared_gridTag :
     letI := S.memberTab
     letI : Nonempty (Fin S.dk.N) := S.neFin
     ∀ (i : PairGrid (S.P.space (Q - 6))) (live : S.B.usable i.1),
-      gridTag (seededTags a Q input) a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i =
+      gridTag (F := F a Q input) (seededTags a Q input) a (domain a Q) Q (Fin S.dk.N) S.P S.tagRow i =
         some (seededPaidTag a Q input b₀ (indexAt S.rows Q (sites a Q) S.back ⟨i.1, live⟩)) := by
   intro S _ _ i live
   let T := seededTags a Q input
   let R := Fin (decoded a Q input).N
   let t := indexAt S.rows Q (sites a Q) S.back ⟨i.1, live⟩
   let e := matchedPerm2752 (F a Q input) T a (domain a Q) R
-    (rowFresh a Q input) (seededSame a Q input) (gridRow T a (domain a Q) Q R S.P i.1)
+    (rowFresh a Q input) (seededSame a Q input) (gridRow (F := F a Q input) T a (domain a Q) Q R S.P i.1)
   have moved : movedRow a Q input t = e := by
     unfold movedRow freshAtMember e
     rw [liftedPerm2752_row] <;> rfl
