@@ -153,3 +153,20 @@ The count follows from the four installed flag views and 44 sites
 per view. Kernel validation and its resource measurement are pending. The
 `Uniform2754` Lake globs were regenerated with the repository tool.
 This also reconciles the stale entries on the bundle base.
+
+Measured on `bramcohen/cedar-joint-book-transport` at
+`0bdfd9a17f992439770e18aa2a8ab7eaa9a2fb14` with
+`python3 tools/build.py --plan Uniform2752InteriorJointSiteCapPilot` and
+`--source-size`: this pilot imports 5,345 local modules and 110 external
+modules, with seven vendored modules; its package closure contains 5,351
+entries and 15,949,609 bytes. The 1,000-entry gate therefore fails for
+the standalone pilot even before a kernel run. This static measurement
+does not check its 176 arrival entries or settle the installed site cap.
+The heavy path is already present in `Uniform2752InteriorJointLedgerBuild`:
+its closure is 5,350 entries and 15,948,853 bytes by the same command.
+Among its direct imports, `Uniform2752InteriorJointFirstDispatch` has
+5,321 entries and `Uniform2752InteriorBandWaveCoverage` has 1,965;
+`Uniform2752InteriorBandRates` itself has four. Moving only the Boolean
+checker out of `LedgerBuild` would leave the selected rate computation
+behind these imports. A smaller standalone pilot needs a cut through the
+rate inputs as well; this is an open packaging task, not a checked proof.

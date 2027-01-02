@@ -1,6 +1,7 @@
 import Uniform2752InteriorJointResidual
 import Uniform2752InteriorBandEnds
 import Uniform2752InteriorBandAssembly
+import Uniform2752InteriorJointFeeCore
 
 /-! JointDated2752. The local operation window is after the first date. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Bands.Dated
@@ -23,8 +24,6 @@ structure Data where
   T0 : Vec
   T4 : Vec
   flags : Nat → List Flag
-
-def mk : Uniform2752InteriorBandMatrix.Consts := ⟨2^88,16,32,3963617280⟩
 
 def emit (c : Case) (b : Nat) (x : Flag) (l : Nat) :
     List (Nat × Uniform2752InteriorBandMatrix.MatIn) :=
