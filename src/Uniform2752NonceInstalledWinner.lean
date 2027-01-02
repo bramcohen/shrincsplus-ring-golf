@@ -10,9 +10,11 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2752.Reader.ConcretePopulation
 open Finset ShrincsGolf OracleComp OracleSpec OracleComp.EvalDist
-open Short2755.Windows (castQ biasFactor)
-open Short2755.Primary.RootGame.Alias29.External.Stopped (config)
-open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab Salt tab)
+open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge (castQ)
+open Short2755.Windows (biasFactor)
+open Short2755.Primary.RootGame.Alias29.External (config)
+open Short2755.Primary.RootGame.Alias29.External.Projection (Coins Starts DigTab tab)
+open Short2755.Primary.RootGame.Counter92 (Salt)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open _root_.Alias29.U2754.Images (RawTable Bank)
 open _root_.Alias29.U2752 (SignerLog legacy2752)

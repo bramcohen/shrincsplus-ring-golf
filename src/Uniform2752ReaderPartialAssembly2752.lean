@@ -35,10 +35,11 @@ open _root_.Uniform2752.Reader.Prep
 open _root_.Uniform2752.Reuse.Mask
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Compiler.Tape.Channel (Raw real follow walk_step)
+open Uniform2754.Compiler.Channel (states)
+open Uniform2754.Compiler (Raw real follow walk_step)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
   (Tp ind GridData gridServiceP gridDestP gridIEP key Run IsSign Diff
-   IGen ILaunch StepsOff HitDQ HitMid HitUp J states readerGamma readerGamma'
+   IGen ILaunch StepsOff HitDQ HitMid HitUp J readerGamma readerGamma'
    installedPath2752_gridData_pop)
 open Short2755.Windows (floorQ)
 open Finset
@@ -107,7 +108,7 @@ end TagSection
 state `i` rules out `Diff` at `Run p t x i`. -/
 theorem not_diff_of_agree_step {sz : ShrincsGolf.Sizes} {K : Type}
     {pg : _root_.Alias29.Contest.Programs sz} {sk : ShrincsGolf.SecretKey} {h : ShrincsGolf.Hash}
-    {p : Uniform2754.Compiler.Tape.Channel.Service sz (K × Coord)}
+    {p : Uniform2754.Compiler.Service sz (K × Coord)}
     {t : Raw sz Bool} {x : K × Coord → Label} {i : ℕ}
     (same : real pg sk h p t i = Run p t x i)
     (next : real pg sk h p t (i + 1) = Run p t x (i + 1)) :

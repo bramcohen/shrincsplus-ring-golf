@@ -22,13 +22,13 @@ set_option exponentiation.threshold 10000
 
 namespace Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed
 open ShrincsGolf Finset
-open Uniform2754.Compiler.Tape.Channel (Raw real)
+open Uniform2754.Compiler (Raw real)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeter (actionTable2752)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.PopGate47
   (ReaderAllowance)
 open Uniform2754.Menu (Label)
 open Uniform2754.Menu.Transport.QueueSite (Coord)
-open Uniform2754.Menu.Transport.QueueSite.Layout (Deep ReaderGateP)
+open Uniform2754.Compiler.Channel (states)
 open Short2755.Primary.RootGame.CellChoice.Build.KeyTail (Failures usable)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge
 open _root_.Uniform2752.Reader.Prep (Tags)
@@ -239,8 +239,8 @@ theorem gridBounds_of_rowCharges {sz : Sizes} {K V K₀ Z₀ : Type}
     {Ω₀ : Type} [Fintype Ω₀] [Nonempty Ω₀] (Us : Ω₀ → Prop)
     (X fee : PairValues Ω₀) (η : Ω₀ → Fin (2^128) → Fin (2^128) → Prop)
     (count : (Fintype.card {ω // ¬ Us ω} : ℚ) = lostMass F Tg * Fintype.card Ω₀)
-    (source : Short2755.Windows.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
-      ∑ b, Short2755.Windows.castQ (Tg.w b) * restAt F Tg Q z hu b)
+    (source : Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (gridMean (fun ω a s => fee ω a s + ind (η ω a s))) ≤
+      ∑ b, Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.castQ (Tg.w b) * restAt F Tg Q z hu b)
     (pg : Programs sz) (x1 : ∀ ω a s, X ω a s ≤ 1)
     (Δω : {ω // Us ω} → Deep sz K) (dω : {ω // Us ω} → Tp (Q - 6))
     (tω : {ω // Us ω} → Raw sz Bool) (xω : {ω // Us ω} → K × Coord → Label)

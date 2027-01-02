@@ -88,7 +88,7 @@ theorem OwnerView.halfRecord (view : OwnerView x A c L s)
   have atTip := (view.allPairs count lt (Nat.zero_le _)).choose lt (Nat.zero_le _)
   rw [ownerIndex,Nat.sub_zero,pow_zero,Nat.div_one,pow] at atTip
   obtain ⟨t,_,_,_,B,N,entry,field,_,_,_,_,kids,_,_,bound,high,query⟩ :=
-    view.origins.tipRead (j := h.count+o.val) view.lane.layout (by omega) (by omega) atTip
+    view.origins.boundedTipRead (j := h.count+o.val) view.lane.layout (by omega) (by omega) atTip
   let F := baseAt (h.count+o.val)
   let g := OwnerMenu.args t F B N
   have name : g.owner = w o.val := by
