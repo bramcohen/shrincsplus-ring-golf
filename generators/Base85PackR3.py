@@ -1,3 +1,5 @@
+import sys
+sys.set_int_max_str_digits(1000000)
 #!/usr/bin/env python3
 """R3: Base-85 numeral packer for Lean 4 files with large hex/decimal Nat literals.
 
@@ -18,6 +20,7 @@ ALPHABET = (
 assert len(ALPHABET) == 85 and '"' not in ALPHABET and '\\' not in ALPHABET and '-' not in ALPHABET
 
 HEX_RE = re.compile(r'\b0[xX]([0-9a-fA-F]+)\b')
+DEC_RE = re.compile(r'[1-9][0-9]{24,}')
 
 
 def encode_b85(n: int) -> str:
@@ -40,7 +43,7 @@ def decode_b85(s: str) -> int:
     return acc
 
 
-def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = 'Uniform2752.Base85.decodeNat') -> tuple[str, int, int]:
+def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = 'b8') -> tuple[str, int, int]:
     """Replace hex literals with >= min_hex_digits hex chars outside comments/strings."""
     # Only replace when the replacement is strictly shorter than the original literal.
     n_replaced = 0
@@ -82,9 +85,27 @@ def pack_hex_literals(src: str, *, min_hex_digits: int = 32, codec_call: str = '
             i = j
         elif c == '0' and i + 2 < n and src[i + 1] in 'xX':
             m = HEX_RE.match(src, i)
-            if m and len(m.group(1)) >= min_hex_digits:
+            if m and len(m.group(1)) >= min_hex_digits and (m.end() == n or src[m.end()] != '#'):
                 orig = m.group(0)
                 val = int(m.group(1), 16)
+                enc = encode_b85(val)
+                assert decode_b85(enc) == val
+                repl = f'({codec_call} "{enc}")'
+                if len(repl) < len(orig):
+                    out.append(repl)
+                    n_replaced += 1
+                    saved += len(orig) - len(repl)
+                else:
+                    out.append(orig)
+                i = m.end()
+            else:
+                out.append(c)
+                i += 1
+        elif '1' <= c <= '9' and (i == 0 or not (src[i - 1].isalnum() or src[i - 1] in '_.')):
+            m = DEC_RE.match(src, i)
+            if m and (m.end() == n or not (src[m.end()].isalnum() or src[m.end()] in '_.#')):
+                orig = m.group(0)
+                val = int(orig)
                 enc = encode_b85(val)
                 assert decode_b85(enc) == val
                 repl = f'({codec_call} "{enc}")'

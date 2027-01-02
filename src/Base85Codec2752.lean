@@ -75,3 +75,5 @@ theorem digit_ofNat_encCode {d : Nat} (hd : d < 85) :
 #print axioms digit_ofNat_encCode
 
 end Uniform2752.Base85
+
+abbrev b8 {α : Type} [NatCast α] (s : String) : α := (Uniform2752.Base85.decodeNat s : α)
