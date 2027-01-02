@@ -450,6 +450,63 @@ theorem normalized_placed_eq_canonicalTagTopPair {coin : Draw}
   unfold TopReplay.normalized canonicalTagTopPair
   rw [← tags,← run]
 
+theorem placed_digest_live_frame_iff_at_pick {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    (r.signing.digest r.menu (u.placed (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p → (src.Wins (domain a Q) p ↔ p ∈ FrameDigest.keep f)) := by
+  intro src old r w f marks
+  have word := placed_frame_word a Q u k
+  have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
+    simpa only [frameLive,decide_eq_true_eq] using live
+  have signing : (r.signing.digest r.menu (u.placed (bank a Q)) k).isSome = true ↔
+      ∃ p, picked r.signing.pair w p ∧ r.signing.accepted p := by
+    rw [FrameDigest.signing_isSome_iff_pick,word]
+  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
+      u.raw u.posteriorOrdinary = pairCarry old.pair :=
+    source_pair_carry a Q input u x owner menu
+  have decoder : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true ↔
+      ∃ p, picked r.signing.pair w p ∧ p ∈ FrameDigest.keep f := by
+    rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
+    have mark : TopTokens.mark r.signing.pair = TopTokens.mark old.pair := marks
+    simp only [FrameDigest.picked,← mark,FrameDigest.allowed_iff_usable_keep,usable,true_and]
+  rw [digest_frame_iff_of_word a Q input u r.signing r.menu x.1 k (u.placed (bank a Q)) word,
+    ← FrameDigest.eq_true_iff_eq,signing,decoder,FrameDigest.agree_iff_at_pick] <;> rfl
+
+theorem placed_digest_live_frame_iff_capped_visit {coin : Draw} (u : Snapshot (domain a Q) coin)
+    (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
+    (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
+    (tree : Raw SignerLog.sub.sizes Bool) (rule : ReturnChoice.Source.ReceiptRule)
+    (k : Salt × Message)
+    (live : frameLive a Q input u.posteriorOrdinary x.1 = true) :
+    let src := posteriorPlacedSourceWith a Q input u x owner menu
+    let old := posteriorSourceWith a Q input u x owner menu
+    let r := posteriorPlacedRowWith a Q input u x owner menu game shell tree rule
+    let w := observedWords a Q u.posteriorOrdinary k
+    let f := rowDecisions a Q input u.posteriorOrdinary x.1
+    TopTokens.mark src.pair = TopTokens.mark old.pair →
+    (r.signing.digest r.menu (u.placed (bank a Q)) k =
+      frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w ↔
+      ∀ p, picked r.signing.pair w p → p ∈ FrameDigest.keep f → HasCappedVisit src (domain a Q) p) := by
+  intro src old r w f marks
+  rw [placed_digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree rule k live marks]
+  constructor
+  · intro agrees p hit kept
+    exact wins_iff_capped_visit.mp ((agrees p hit).2 kept)
+  · intro trace p hit
+    exact ⟨posteriorPlacedWins_mem_shiftedKeep a Q input u x owner menu p,
+      fun kept => wins_iff_capped_visit.mpr (trace p hit kept)⟩
+
 theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
     (game : Game Answer) (shell : Panel SignerLog.sub.sizes Empty)
@@ -470,19 +527,6 @@ theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snaps
   let f := rowDecisions a Q input u.posteriorOrdinary x.1
   let w := observedWords a Q u.posteriorOrdinary k
   have word := placed_frame_word a Q u k
-  have usable : Short2755.Primary.RootGame.CellChoice.Build.KeyTail.usable f := by
-    simpa only [frameLive,decide_eq_true_eq] using live
-  have signing : (r.signing.digest r.menu (u.placed (bank a Q)) k).isSome = true ↔
-      ∃ p, picked r.signing.pair w p ∧ r.signing.accepted p := by
-    rw [FrameDigest.signing_isSome_iff_pick,word]
-  have carry : Uniform2752.Reader.ConcreteKernel.InstalledPosterior.carryOfTop
-      u.raw u.posteriorOrdinary = pairCarry old.pair :=
-    source_pair_carry a Q input u x owner menu
-  have decoder : (frameDecoder a Q input u.raw u.posteriorOrdinary x.1 w).isSome = true ↔
-      ∃ p, picked r.signing.pair w p ∧ p ∈ FrameDigest.keep f := by
-    rw [frameDecoder,carry_shift,carry,FrameDigest.decoder_isSome_iff_pick]
-    have mark : TopTokens.mark r.signing.pair = TopTokens.mark old.pair := marks
-    simp only [FrameDigest.picked,← mark,FrameDigest.allowed_iff_usable_keep,usable,true_and]
   have bridge (p : Place) (selected : picked r.signing.pair w p) :
       r.signing.accepted p ↔ p ∈ FrameDigest.keep f := by
     have hit : sourcePickAt src m i = some p := by
@@ -492,9 +536,8 @@ theorem placed_digest_live_frame_eq_after_digest_misses {coin : Draw} (u : Snaps
       exact selected
     exact posteriorPlacedWins_iff_shiftedKeep_after_digest_misses a Q input u x owner menu p m i room
       fit (active p hit) prior hit
-  have bits := signing.trans (((FrameDigest.agree_iff_at_pick _ _).2 bridge).trans decoder.symm)
-  exact (digest_frame_iff_of_word a Q input u r.signing r.menu x.1 k
-    (u.placed (bank a Q)) word).2 ((FrameDigest.eq_true_iff_eq _ _).1 bits)
+  exact (placed_digest_live_frame_iff_at_pick a Q input u x owner menu game shell tree
+    rule k live marks).2 bridge
 
 theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (domain a Q) coin)
     (x : Payload) (owner : SignedRow.PointOwner) (menu : Menu Supplier.Var)
@@ -519,6 +562,8 @@ theorem placed_digest_live_frame_eq_at_firstPick {coin : Draw} (u : Snapshot (do
 #print axioms normalized_placed_eq_of_top_triples
 #print axioms normalized_placed_eq_of_reference_scanInput
 #print axioms normalized_placed_eq_canonicalTagTopPair
+#print axioms placed_digest_live_frame_iff_at_pick
+#print axioms placed_digest_live_frame_iff_capped_visit
 #print axioms placed_digest_live_frame_eq_after_digest_misses
 #print axioms placed_digest_live_frame_eq_at_firstPick
 

@@ -1232,15 +1232,19 @@ private theorem capped_prefix_of_signing_halt
       exact ⟨i,j,fs,pre,scan.1.live,by simpa only [place] using selected,
         by simpa only [place] using offer.visitSuccess⟩
 
-theorem wins_iff_capped_visit {V : Type} {src : ReturnChoice.Source V}
-    {D : Finset Query} {p : Place} :
-    src.Wins D p ↔
+def HasCappedVisit {V : Type} (src : ReturnChoice.Source V)
+    (D : Finset Query) (p : Place) : Prop :=
       ∃ (trial : Trial Empty) (m : Message) (i j : ℕ) (fs : History Place),
         src.Fits D trial ∧ src.menu.active p ∧ CappedVisitPrefix trial m src.pair i j fs ∧
           Active i j ∧
           selectPhys (mark src.pair) fs (answer (tailEntry trial.sk m) trial.h i) = some p ∧
           evalWithAnswerFn trial.h (visit trial.sk m (saltAt (tailEntry trial.sk m) trial.h i)
-            (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr () := by
+            (answer (tailEntry trial.sk m) trial.h i) p) = Sum.inr ()
+
+theorem wins_iff_capped_visit {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place} :
+    src.Wins D p ↔ HasCappedVisit src D p := by
+  unfold HasCappedVisit
   constructor
   · rintro ⟨trial,m,sig,reached,place⟩
     have fit := reached.fit
@@ -1261,6 +1265,25 @@ theorem wins_iff_capped_visit {V : Type} {src : ReturnChoice.Source V}
   · rintro ⟨trial,m,i,j,fs,fit,owner,pre,live,selected,win⟩
     exact wins_at_capped_visit fit pre live selected win owner
 
+theorem wins_has_canonical_pick {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place} (win : src.Wins D p) :
+    ∃ (m : Message) (i : ℕ), i < 2^25 ∧ sourcePickAt src m i = some p := by
+  obtain ⟨trial,m,sig,reached,place⟩ := win
+  obtain ⟨i,room,_,chosen,_⟩ := ReturnChoice.Source.winnerOf reached.fit reached.out
+  have hit : picked trial m src.pair i = some p := by
+    simpa only [place] using chosen
+  exact ⟨m,i,room,(fitted_pickAt_eq reached.fit m room).symm.trans hit⟩
+
+theorem not_wins_of_no_canonical_pick {V : Type} {src : ReturnChoice.Source V}
+    {D : Finset Query} {p : Place}
+    (none : ∀ (m : Message) (i : ℕ), i < 2^25 → sourcePickAt src m i ≠ some p) :
+    ¬ src.Wins D p := by
+  intro win
+  obtain ⟨m,i,room,hit⟩ := wins_has_canonical_pick win
+  exact none m i room hit
+
+#print axioms wins_has_canonical_pick
+#print axioms not_wins_of_no_canonical_pick
 #print axioms wins_iff_capped_visit
 #print axioms CappedVisitPrefix.bankHistory
 #print axioms CappedVisitPrefix.stopped_eq
