@@ -302,11 +302,11 @@ private theorem same_ask (ω : {ω : Ω // B.usable ω}) {i : ℕ}
   obtain ⟨_, _, run⟩ := ask
   obtain ⟨_, _, run'⟩ := ask'
   have same := run'.symm.trans run
-  refine ⟨?_, congrArg (fun r => r.1.2) same⟩
-  have eq := congrArg (fun r => match r.1.1 with
+  refine ⟨?_, congrArg (fun r : RunState images2752.sizes (Empty × Coord) => r.1.2) same⟩
+  let query (r : RunState images2752.sizes (Empty × Coord)) : Option Query := match r.1.1 with
     | Raw.ask p _ => some p
-    | _ => none) same
-  exact Option.some.inj eq
+    | _ => none
+  exact Option.some.inj (congrArg query same)
 
 /-- A unary request retains its charge at the selected hidden source. Its hit depends on the label. -/
 theorem unary_opportunity_and_hit (ω : {ω : Ω // B.usable ω}) {i : ℕ} (hi : i < Q - 6)

@@ -68,7 +68,7 @@ theorem available_mono (pt : Point) (h : Hash) (k : P → Fin 3) (A : ℕ → �
   unfold available at released ⊢
   obtain ⟨p, pos, n, grant⟩ := of_decide_eq_true released
   apply decide_eq_true
-  refine ⟨p, pos, n, grant.mono ?_⟩
+  refine ⟨p, pos, n, Grant.mono ?_ grant⟩
   intro t
   obtain ⟨m, sig, event, read⟩ := t.property
   exact ⟨⟨t.val, m, sig, sub _ event, read⟩, rfl⟩
