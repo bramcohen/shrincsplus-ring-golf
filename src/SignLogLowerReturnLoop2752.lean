@@ -80,7 +80,8 @@ def NativeOfferRound.reads {l : Layer} {I : Inputs} {h : Hash} {H : Heap}
 
 /-- Separate every offer from its preceding native seek tape, in order. -/
 inductive NativeOfferTape (l : Layer) (I : Inputs) (h : Hash) : Heap → List Query → List (NativeOffer l I) → Prop
-  | miss {H : Heap} {n : ℕ} : SeekStop l I h (fun _ _ => True) ⟨H,.seek,L₀⟩ n →
+  | miss {H : Heap} {s : MachineState} {n : ℕ} : AtSeek l I H s → Shape l H none →
+      SeekStop l I h (fun _ _ => True) ⟨H,.seek,L₀⟩ n →
       ((succ l I h)^[n] ⟨H,.seek,L₀⟩).H.active ≠ 1 →
       NativeOfferTape l I h H (trail l I h ⟨H,.seek,L₀⟩ n) []
   | final {H : Heap} (round : NativeOfferRound l I h H) :
@@ -129,7 +130,7 @@ theorem together_with_offers {P : Query → Prop} {H : Heap} {s : MachineState} 
   by_cases active : last.H.active = 1
   case neg =>
     obtain ⟨v,done⟩ := r.fail cost active
-    refine ⟨none,qs,v,[],trivial,done,allow,classified,.miss charge active,?_⟩
+    refine ⟨none,qs,v,[],trivial,done,allow,classified,.miss at0 shape charge active,?_⟩
     intro b seek cb _
     obtain ⟨y,i,other⟩ := run b seek cb
     exact other.fail cost active
