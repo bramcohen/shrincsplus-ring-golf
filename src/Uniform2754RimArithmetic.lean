@@ -1,13 +1,55 @@
 import Uniform2754RimArithmeticThree
 import Uniform2754RimArithmeticDoubleCheck
 import Uniform2754RimArithmeticOneCheck
-import Uniform2754RimArithmeticCenterCheck
-import Uniform2754RimArithmeticSmall
+import Uniform2754RimArithmeticColumn
+import Uniform2754RimArithmeticScaleCenter
+import Uniform2754RimArithmeticEndCenter
+import Uniform2754RimArithmeticEndExact78Share2752
+import Uniform2754RimArithmeticScale
+import Uniform2754RimArithmeticEnd
 import Uniform2754RimArithmeticReplay
 import Uniform2754RimArithmeticDefNormalize
 import Uniform2754RimArithmeticEndBlock
-
 namespace Short2755.Primary.RootGame.Alias29.Reentry.Uniform2754.HighSource.Rolling.RimArithmetic
+set_option maxHeartbeats 16000000
+set_option maxRecDepth 29000
+section
+theorem transfer_small_le (c h : ℕ) (small : c+h ≤ 1) :
+    transfer c h ≤ limit sparseReceipt c h := by
+  apply le_trans _ (endpoint_le c h (by omega))
+  have p : (c = 0 ∧ h = 0) ∨ (c = 0 ∧ h = 1) ∨ (c = 1 ∧ h = 0) := by omega
+  rcases p with ⟨rfl,rfl⟩|⟨rfl,rfl⟩|⟨rfl,rfl⟩
+  · rw [transfer_small.1]
+    decide +kernel
+  · rw [transfer_small.2.1]
+    decide +kernel
+  · rw [transfer_small.2.2]
+    decide +kernel
+
+#print axioms transfer_small_le
+end
+
+section
+def checkedGuard (c : ℕ) : ℤ := centerValues[c]?.getD 0
+def columnEntry (c : ℕ) : ℤ := get (lookup candidate78 c) 0
+
+theorem columnChecked : columnTest centerPacked checkedGuard columnEntry = true := by
+  decide +kernel
+
+theorem numerator_center_checked (c : ℕ) (hc : c ≤ 78) :
+    numerator c 0 = (get (lookup candidate78 c) 0 : ℤ) :=
+  column_sound centerPacked checkedGuard columnEntry centerPacked_eq
+    (fun i hi => (centerGuard_eq i hi).symm) columnChecked c hc
+
+theorem transfer_center_le (c : ℕ) (hc : c ≤ 78) :
+    transfer c 0 ≤ limit sparseReceipt c 0 := by
+  unfold transfer
+  rw [numerator_center_checked c hc, Int.cast_natCast]
+  exact candidate78_le c 0 hc
+
+#print axioms columnChecked
+#print axioms transfer_center_le
+end
 
 /-- The unconditional part of the receipt comparison. -/
 theorem transfer_edge_le (c h : ℕ) (hc : c+h ≤ 78) (edge : h = 0 ∨ c+h ≤ 1) :
