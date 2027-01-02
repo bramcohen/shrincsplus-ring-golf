@@ -2552,6 +2552,12 @@ missing = "The two historical Fusion grid sources are external inputs"
 note = "ResidualMix2752.md"
 missing = "The ten pinned FullScope ledgers and selected supplier sources are external inputs"
 
+[signer_moment_build_2752]
+note = "SignerMomentBuild2752.md"
+needs = ["git"]
+commits = ["5051c1de8b29e2decace029414ad4035a3c19ab0", "683e1fa935612c8373bb79e5f7c6e7489508eaaf"]
+lines = ["units 10 modules 13 open fixes 3"]
+
 [SignerRepeat2752]
 note = "SignerRepeat2752.md"
 missing = "The selected signer and support ledgers and their historical sources are external inputs"
@@ -2908,9 +2914,3 @@ lines = ["halt-nonzero 646955327 1981323167 2064 72286", "success 547853695 1104
 [JointSiteCap2752]
 note = "JointSiteCap2752.md"
 lines = ["sites 1707904 maximum 3681 16 27 4 0 27 7 15"]
-
-[signer_moment_build_2752]
-note = "SignerMomentBuild2752.md"
-needs = ["git"]
-commits = ["5051c1de8b29e2decace029414ad4035a3c19ab0", "683e1fa935612c8373bb79e5f7c6e7489508eaaf"]
-lines = ["units 10 modules 13 open fixes 3"]
