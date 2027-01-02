@@ -54,7 +54,7 @@ theorem reach_zero {C m : ℕ} [NeZero m] (u : Tape C (Fin m)) : reach u 0 = 0 :
 
 /-- The linear node with offset `k` and per-line overhead `d`. -/
 theorem linearK {z : ℝ} {zn wt C n m b extra : ℕ} {l r : Uniform2752.Trees.Shape}
-    {A B : List ℕ} {ls : List Line} {rs : List Row}
+    {A B : List ℕ} {ls : List Line} {rs : List PrefixRow}
     (hz : 1 ≤ z) (hn : z * Alias29.SearchCost.S ≤ zn)
     (a : Table z wt l A) (c : Table z wt r B)
     (hc : 0 < C) (ha : C < A.length) (hb : C < B.length) (hm : 0 < m)
@@ -91,7 +91,7 @@ theorem linearK {z : ℝ} {zn wt C n m b extra : ℕ} {l r : Uniform2752.Trees.S
 
 /-- Offset `0` and one shared overhead `d`: the hypotheses of the present `fits` and `rowsOK`. -/
 theorem linearZero {z : ℝ} {zn wt C n m b d extra : ℕ} {l r : Uniform2752.Trees.Shape}
-    {A B : List ℕ} {ls : List Line} {rs : List Row}
+    {A B : List ℕ} {ls : List Line} {rs : List PrefixRow}
     (hz : 1 ≤ z) (hn : z * Alias29.SearchCost.S ≤ zn)
     (a : Table z wt l A) (c : Table z wt r B)
     (hc : 0 < C) (ha : C < A.length) (hb : C < B.length) (hm : 0 < m)
