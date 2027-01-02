@@ -101,6 +101,24 @@ theorem rule_upperHeader (fixed : DirectGate.Fixed d)
 #print axioms rule_upperHeader
 end Menu
 
+private def eraseDeskEntry {sz : Sizes} : Entry sz → Event sz
+  | .read q word => .read q word
+  | .issue m _ payload => .issue m payload
+
+private theorem erase_annotated_history {sz : Sizes} (opening : Message → Lookup) (es : History sz) :
+    (es.map (annotate opening)).map eraseDeskEntry = es := by
+  induction es with
+  | nil => rfl
+  | cons event es ih => cases event <;> simp [annotate, eraseDeskEntry, ih]
+
+theorem ordinary_history_of_same_entries {sz : Sizes}
+    {left right : Message → Lookup} {es fs : History sz}
+    (same : es.map (annotate left) = fs.map (annotate right)) : es = fs := by
+  have history := congrArg (List.map (eraseDeskEntry (sz := sz))) same
+  rwa [erase_annotated_history, erase_annotated_history] at history
+
+#print axioms ordinary_history_of_same_entries
+
 namespace SignedRow
 
 variable {J Z R : Type} [Fintype Z] [DecidableEq J] {F : J → Failures}
@@ -149,6 +167,25 @@ theorem ordinary_rule_upper_across (x y : PaidCopy (Member F T a D R) B (Q - 6))
   rw [Menu.rule_upperHeader _ _ _ _ _ _ (directFixed d hb Q x.member) low,
     Menu.rule_upperHeader _ _ _ _ _ _ (directFixed d hb Q y.member) low, packets, released, word q low]
 
+theorem ordinary_words_upper {I : Type}
+    (xs : I → PaidCopy (Member F T a D R) B (Q - 6))
+    (raw : ∀ i j, (xs i).tag = (xs j).tag →
+      (xs i).member.val.2.1.1 = (xs j).member.val.2.1.1)
+    (words : ∀ i j, (xs i).tag = (xs j).tag →
+      ∀ q : Query, q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4 →
+        ordinaryHash (xs i).member q = ordinaryHash (xs j).member q)
+    (release : ∀ i j, (xs i).tag = (xs j).tag → d.release (xs i).member = d.release (xs j).member)
+    (b : B) (E : List (Entry size)) (q : Query) (low : q.2.toNat % 256 = 0 ∨ q.2.toNat % 256 = 4) :
+    Compatible (WordAt (fun i => paidCopy d hb Q (xs i)) b E q) := by
+  apply words_of_optional
+  rintro left right ⟨_,_,i,es,_,ti,ei,rfl⟩ ⟨_,_,j,fs,_,tj,ej,rfl⟩
+  have tag : (xs i).tag = (xs j).tag := ti.trans tj.symm
+  have history : es = fs := ordinary_history_of_same_entries (ei.trans ej.symm)
+  subst fs
+  exact ordinary_rule_upper_across d hb (xs i) (xs j) (raw i j tag) (words i j tag) es q low
+    (congrFun (congrFun (release i j tag) es) q)
+
+#print axioms ordinary_words_upper
 #print axioms compiled_chain_packet
 #print axioms ordinary_rule_upper_across
 end SignedRow
