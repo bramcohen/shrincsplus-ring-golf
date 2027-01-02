@@ -75,3 +75,62 @@ The effect belongs inside the Heavy/Late/low migration.
 It carries no separate size or numerical credit until those
 providers and the measured packed closure confirm it.
 [Shared closure issue](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8296458642)
+
+## The SatDirect path is a separate restore
+
+On the same three-provider cut with the light pooled arithmetic,
+retaining `Uniform2754ChainLateProofSatDirect` still restores
+787 modules / 2,964,073 raw B. Retaining only
+`Uniform2754ChainLateProofSatRoots` restores 665 modules /
+2,567,869 raw B. Most of the restore therefore survives
+removing just the old terminal pricing wrapper.
+
+There is a narrower import seam inside the generic root proof.
+`SatRows` uses `runSheet` for the per-date book and
+`Sat.roots` uses `entry` and `Packed.beginning`. These three
+definitions require only the existing sheet step, the lift and
+boost constructors, and the binomial root sum. The rest of
+`PacketBack` proves conversion to `Badges.back` and to the
+specialized ending library. The existing `beginningEq` is
+also a conversion to a previously priced physical recurrence,
+rather than part of the definition of the natural root sum.
+
+Factor the three definitions through `PacketStep` and their
+light structural imports. Keep the conversion lemmas with
+legacy callers. In the matched source graph, modelling that
+split by keeping only `PacketStep` below `PacketBack` reduces
+the generic SatRoots restore to 367 modules / 1,198,280 raw B,
+an improvement of 1,369,589 raw B. Keeping `SatBill` or
+`SatDirect` still restores their complete prior footprint
+through parallel imports. This narrower book split works in
+the model only if the replacement keeps `Sat.roots` while
+supplying the physical invoice comparison independently.
+
+A precise sufficient physical interface uses the same
+`Sat.Invoices n S I` and an agreement proof for the deck D
+used by the per-date book. For each paid date p, prove
+
+```text
+Late.direct p k i <=
+  Late.scale k i * (Load.unitCap k *
+    (entry u n (block p) 0 D (cuts n) (menu n (S (block p).val (digit p)))
+       / (u^n * satUnit n))).
+```
+
+Read the numerator and denominator in rationals. In this
+statement u is the actual width and n is i.val+1. Sum the
+date bounds and apply `Sat.roots` with the same S and D.
+The positive original scale and unit cap transport the
+integer opening bound. This reproduces the existing
+`Census.satDirect` consumer. The numerical page checker
+supplies only its opening bound. It cannot replace the
+physical invoice comparison by rechecking the opening.
+
+The current `satPrice` proves that missing comparison from
+`pricedLower` using coarse terminal Controls and the fine
+`lowerLast` bound. A new production proof needs equivalent
+coarse and fine terminal guarantees on its own sheets, and
+the same `satUnit`. Reusing `satPrice` through its full import
+closure gives no book-split savings. These are conditional
+raw-source numbers, with no new Lean checked and no packed
+credit.
