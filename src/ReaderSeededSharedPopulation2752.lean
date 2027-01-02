@@ -12,7 +12,7 @@ open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Insta
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.PopulationScope
   (bank domain messages sites trials)
 open Uniform2754.Compiler.Tape.Outer.Joint.ExtMeterB.Seed.Population.Nonce.Installed.SignedRow
-  (AtDraw ChainReleaseLocal DirectData OwnerInputs PointOwner pinnedReads sharedAtDrawOfRelease
+  (AtDraw ChainReleaseLocal DirectData IssuedEvidence OwnerInputs PointOwner pinnedReads sharedAtDrawOfRelease
    sharedData sharedRelease_of_tape)
 open Short2755.Primary.RootGame.Alias29.External.Projection (Coins)
 open Short2755.Primary.RootGame.Alias29.External.Strong2754P.ReaderCharge.Log.CappedGrid.Sampling
@@ -40,6 +40,13 @@ def seededSharedPopulation :=
       (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
     orderedRoom := seededSharedRoom a Q input b₀ desks d f menu point }
 
+theorem seededSharedPopulation_issued :
+    let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+    letI := S.memberTab
+    IssuedEvidence S.rows Q (sites a Q) S.back (trials a Q) :=
+  let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
+  seededIssuedEvidence a Q input b₀ desks d (pinnedReads f) menu (sites a Q) S.back (trials a Q)
+
 theorem seededSharedAtDraw
     (release :
       let S := seededSharedPopulation a Q input desks b₀ d f menu point complete
@@ -54,8 +61,7 @@ theorem seededSharedAtDraw
   exact sharedAtDrawOfRelease input (seededPinnedData a Q input desks b₀ d menu) (pinnedReads f)
     (bank a Q) Q (seededPaidTag a Q input b₀) (seededPaidAccepted a Q input)
     (sites a Q) S.back (trials a Q) (tg a Q input (seededSelector a Q input)).rep_tags (messages a Q)
-    (seededIssuedEvidence a Q input b₀ desks d (pinnedReads f) menu
-      (sites a Q) S.back (trials a Q)) S.readout release
+    (seededSharedPopulation_issued a Q input desks b₀ d f menu point complete) S.readout release
 
 theorem seededSharedAtDraw_of_tape
     {policy : RawTable → Coins → History size → Query → Bool}
@@ -74,6 +80,7 @@ theorem seededSharedAtDraw_of_tape
 
 #print axioms seededSharedAtDraw_of_tape
 #print axioms seededSharedPopulation
+#print axioms seededSharedPopulation_issued
 #print axioms seededSharedAtDraw
 end
 end Uniform2752.Reader.ConcreteKernel.InstalledPosterior
