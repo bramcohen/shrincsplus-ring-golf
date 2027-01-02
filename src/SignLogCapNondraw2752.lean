@@ -1465,6 +1465,34 @@ theorem rootSlot_good_children (ω : Fin M.T → Ans)
 
 #print axioms rootSlot_good_children
 
+/-- A good completed root supplies its offer demand in the full old
+square of the two successful child slot lists. -/
+theorem rootSlot_good_old_square (ω : Fin M.T → Ans)
+    (good : (M.rootSlot ω).Good i) :
+    ∃ xs ys, M.left.evalSlot (ω ∘ M.eL) = some xs ∧
+      M.right.evalSlot (ω ∘ M.eR) = some ys ∧
+      (data i.val).offers ≤
+        (disc (rootAgree i) (xs.map M.toLabel)
+          (ys.map M.toLabel) (2 * oldWidth i.val)).length := by
+  obtain ⟨xs, ys, hL, hR⟩ := M.rootSlot_good_children ω good
+  have lenL : oldWidth i.val ≤ xs.length :=
+    M.left_old ▸ (M.left.slot_spec _ xs hL).2.1
+  have lenR : oldWidth i.val ≤ ys.length :=
+    M.right_old ▸ (M.right.slot_spec _ ys hR).2.1
+  have mapL : oldWidth i.val ≤ (xs.map M.toLabel).length := by
+    simpa only [List.length_map] using lenL
+  have mapR : oldWidth i.val ≤ (ys.map M.toLabel).length := by
+    simpa only [List.length_map] using lenR
+  have count := good.2.2
+  unfold rootSlot at count
+  rw [M.rawSlot_some ω xs ys hL hR] at count
+  simp only [Root.draws, List.length_map] at count
+  rw [rootFromRaw_old_square i (xs.map M.toLabel) (ys.map M.toLabel)
+    (oldWidth i.val) mapL mapR] at count
+  exact ⟨xs, ys, hL, hR, count⟩
+
+#print axioms rootSlot_good_old_square
+
 /-- Unconditional `Nodup` of `left`, `right`, and `order i` for every `z : Q → Ans`. -/
 theorem rootOf_nodup [DecidableEq Q] (z : Q → Ans) :
     (M.rootOf z).left.Nodup ∧ (M.rootOf z).right.Nodup ∧ ((M.rootOf z).order i).Nodup := by
