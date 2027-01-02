@@ -76,12 +76,14 @@ open ShrincsGolf
 open _root_.Alias29.Shortage (Ans)
 open _root_.Alias29.U2752 (legacy2752 LeafAnswer)
 open _root_.Alias29.U2754.Images (Bank)
-open _root_.Alias29.U2752.LogHeap.Logical.Upper (load)
+open _root_.Alias29.U2752.LogHeap.Logical.Upper (load layerNumber)
+open _root_.Alias29.U2752.Signer.Scan.Attached (Layer)
+open _root_.Uniform2752.CountScreen (newCT)
 open _root_.Uniform2752.GiveUp.LogRows.Orders.UpperModel (Atom)
 open _root_.Uniform2752.Digest (Place)
 open _root_.Uniform2752.Reuse.Mask (RowLayout layoutDeep)
 open _root_.Uniform2752.Reuse.Mask.LogRows
-  (Tri Opp leaves Calls Step top suffix taggedInputs)
+  (Tri Opp leaves Calls Cylinders Step top suffix taggedInputs)
 open Short2755.Primary.RootGame.FitsCert (Tail)
 open scoped Classical
 
@@ -100,10 +102,14 @@ private def firstAt {D : Finset Query} {A : Type} {R : RowLayout D A} {a : A}
     if ∃ j : R.J a, (R.block a j).val = q ∧ (r j).isSome then some q else none
   else none
 
-private def nodeAt {M : Type} {l : ℕ} (record : Option (Tri l × M × Opp l))
-    (leaf : ℕ) : Option (BitVec 129) := do
-  let (_,_,o) ← record
-  if h : leaf < leaves l then some (BitVec.ofNat 129 (o ⟨leaf,h⟩).val) else none
+private def nodeAt {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) (v : PaidCell D p l → Ans) (leaf : ℕ) : Option (BitVec 129) :=
+  if j : leaf < leaves (layerNumber l).val then
+    if hit : ∃ e : (PaidCell D p l → Option Ans) × Opp (layerNumber l).val,
+      paidHit p l t c e.1 e.2 ∧ Cylinders.matchesBlock e.1 v then
+      some (Classical.choose (paidHit_terminalNode (Classical.choose_spec hit).1 ⟨leaf,j⟩))
+    else none
+  else none
 
 variable {D : Finset Query} (hb : Bank.book ⊆ D) (input : Input legacy2752.sizes .sign)
     (y : D → Ans)
@@ -130,9 +136,16 @@ def paidLeafFirst (layer tree leaf nonce : ℕ) : Option Query :=
 
 def paidLeafNode (layer tree leaf : ℕ) : Option (BitVec 129) :=
   if layer = 2 then
-    if ht : tree < 412 then nodeAt (topRecord hb input y ⟨tree,ht⟩) leaf else none
+    if ht : tree < 412 then
+      let d : Fin 412 := ⟨tree,ht⟩
+      ((top hb (paidBase hb input)).tag hb d y).bind fun data =>
+        nodeAt (0,0,0,d) .ht2 data.2.1 data.2.2 (fun j => y j.val) leaf
+    else none
   else if layer = 1 then
-    if ht : tree < 512 * 412 then nodeAt (suffixRecord hb input y (suffixAt tree ht)) leaf
+    if ht : tree < 512 * 412 then
+      let s := suffixAt tree ht
+      ((suffix hb (paidBase hb input)).tag hb s y).bind fun data =>
+        nodeAt (0,0,s) .ht1 data.2.1 data.2.2 (fun j => y j.val) leaf
     else none
   else none
 

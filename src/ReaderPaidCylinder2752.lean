@@ -215,6 +215,26 @@ private theorem exists_showsOpp {l : Layer} {I : Inputs} {G : Heap} {z : Machine
   rw [hr, row_placeAt] at heq
   exact heq.symm
 
+def PaidTerminalNode {D : Finset Query} (p : Place) (l : Layer) (t : Tri (layerNumber l).val)
+    (c : Fin (newCT (layerNumber l).succ.val)) (r : PaidCell D p l → Option Ans)
+    (b : Opp (layerNumber l).val) (i : Fin (leaves (layerNumber l).val)) (node : BitVec 129) : Prop :=
+  ∃ h a G qs z, startsPaid p l t c h a ∧
+    FinishRun l (taggedInputs (layerNumber l) p t) h H₀ a (some G) qs z ∧
+    (∀ q ∈ qs, ∃ j : PaidCell D p l, j.val.val = q) ∧ r = seenMap D p l h qs ∧ showsOpp l z b ∧
+    ∃ pairs, Picked (placeAt l i) l pairs z ∧
+      let ptr := Lower.chosen (lower l) i.val 0 pairs
+      node = BitVec.ofNat 129 (HT3.value (z.getMem ptr) (z.getMem (ptr + 8)))
+
+theorem paidHit_terminalNode {D : Finset Query} {p : Place} {l : Layer}
+    {t : Tri (layerNumber l).val} {c : Fin (newCT (layerNumber l).succ.val)}
+    {r : PaidCell D p l → Option Ans} {b : Opp (layerNumber l).val}
+    (hit : paidHit p l t c r b) (i : Fin (leaves (layerNumber l).val)) :
+    ∃ node, PaidTerminalNode p l t c r b i node := by
+  obtain ⟨h,a,G,qs,z,start,run,covers,record,opp⟩ := hit
+  have won : Won l (taggedInputs (layerNumber l) p t) G z := run.result.1
+  obtain ⟨pairs,picked,_,_⟩ := won.shared won (placeAt l i)
+  exact ⟨_,h,a,G,qs,z,start,run,covers,record,opp,pairs,picked,rfl⟩
+
 private theorem showsOpp_unique {l : Layer} {I : Inputs} {G : Heap} {z₁ z₂ : MachineState}
     {b₁ b₂ : Opp (layerNumber l).val}
     (w₁ : Won l I G z₁) (w₂ : Won l I G z₂)
@@ -659,6 +679,7 @@ def reader_fo {D : Finset Query} (hb : Bank.book ⊆ D) (base : Calls D)
 
 #print axioms replayed_hit
 #print axioms paidHit_firstPackets
+#print axioms paidHit_terminalNode
 #print axioms paid_common
 #print axioms paid_separate
 #print axioms paid_covers

@@ -46,13 +46,10 @@ its word from W = ordinaryHash u gives the recorded response because
 r matches the block restriction of y. This approach requires no
 choice between packet bodies at one four-coordinate key.
 
-For the terminal projection use `BitVec.ofNat 129 (o j).val` at
-each valid leaf, including leading zero. The paid cylinder's
-showsOpp property identifies o with Lower.label at the selected
-path. The corresponding LeafAnswer.node has value below 2^128 by
-LeafAnswer.bound and node_nat. Hence its low 128-bit value suffices
-to identify the entire 129-bit value once the selected tip equality
-is available. There is no terminal target when the cylinder is absent.
+For the terminal projection read the selected pointer from the
+matching successful cylinder's returned state, as specified in
+ReaderLinkedSelectedTip2752. The Opp vector stores the sibling of
+the selected node at each index and cannot supply this coordinate.
 
 ## Physical identification still needed
 
