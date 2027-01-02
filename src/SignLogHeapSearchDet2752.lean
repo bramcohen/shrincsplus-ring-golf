@@ -179,6 +179,62 @@ theorem row_hit_half_step (H : Heap) {p : ℕ} (inside : p < H.rowEnd) :
   · simp only [Heap.hitLeft, Heap.hitRight, if_neg odd]
     split <;> omega
 
+/-- A frame's search position, ordered by its half-step and then its saved cursor. -/
+def frameCursorLe (a b : Frame) : Prop :=
+  a.step < b.step ∨ a.step = b.step ∧ a.cur.toNat ≤ b.cur.toNat
+
+theorem frame_cursor_le_refl (frame : Frame) : frameCursorLe frame frame :=
+  .inr ⟨rfl, le_rfl⟩
+
+theorem frame_cursor_le_trans {a b c : Frame} (left : frameCursorLe a b) (right : frameCursorLe b c) :
+    frameCursorLe a c := by
+  unfold frameCursorLe at *
+  omega
+
+private theorem record_cursor_nat {l : Layer} {j n : ℕ}
+    (frame : j < count l) (bound : n ≤ capacity l j) :
+    ((recAddr l j n).truncate 32).toNat = (lists l j).toNat + 32 * n := by
+  have fits := lists_fit (l := l) frame
+  rw [BitVec.truncate_eq_setWidth, BitVec.toNat_setWidth, rec_toNat (l := l) frame bound]
+  exact Nat.mod_eq_of_lt (by omega)
+
+/-- A lower row hit strictly advances the saved cursor within the same partner frame. -/
+theorem rowNext_hit_cursor_increases (l : Layer) (H : Heap) (c : ℕ) (L : Ledger) {i : ℕ}
+    (hit : firstHit (fun j => H.partTag (c + j) == H.drawnTag) (H.rowEnd - c) = some i)
+    (partner : H.other < count l) (room : H.rowEnd ≤ capacity l H.other)
+    (saved : H.top.cur = 0 ∨ H.top.cur = (recAddr l H.other c).truncate 32) :
+    H.top.cur.toNat < (rowNext l H c L).H.top.cur.toNat := by
+  have inside := ((firstHit_some _ _ _).mp hit).1
+  have rank : c + i + 1 ≤ capacity l H.other := by omega
+  simp only [rowNext, hit, Heap.cursored, restate_top]
+  rw [record_cursor_nat (l := l) partner rank]
+  rcases saved with zero | old
+  · rw [zero]
+    change 0 < (lists l H.other).toNat + 32 * (c + i + 1)
+    omega
+  · rw [old, record_cursor_nat (l := l) partner (show c ≤ capacity l H.other by omega)]
+    omega
+
+private theorem rowNext_frame_cursor_le (l : Layer) (H : Heap) (c : ℕ) (L : Ledger) (j : ℕ)
+    (partner : H.other < count l) (room : H.rowEnd ≤ capacity l H.other)
+    (saved : H.top.cur = 0 ∨ H.top.cur = (recAddr l H.other c).truncate 32) :
+    frameCursorLe (H.frame j) ((rowNext l H c L).H.frame j) := by
+  by_cases active : j = H.active
+  · subst j
+    change frameCursorLe H.top (rowNext l H c L).H.top
+    cases hit : firstHit (fun p => H.partTag (c + p) == H.drawnTag) (H.rowEnd - c)
+    · left
+      simp only [rowNext, hit, Heap.advanced, restate_top, Nat.lt_succ_self]
+    · right
+      refine ⟨?_, (rowNext_hit_cursor_increases l H c L hit partner room saved).le⟩
+      simp only [rowNext, hit, Heap.cursored, restate_top]
+  · unfold rowNext
+    split <;>
+      simpa only [Heap.advanced, Heap.cursored, restate_frame, if_neg active]
+        using frame_cursor_le_refl (H.frame j)
+
+#print axioms rowNext_hit_cursor_increases
+
 #print axioms rowNext_empty_pending
 #print axioms rowNext_pending_hit
 #print axioms row_hit_half_step
@@ -189,6 +245,23 @@ def rootNext (l : Layer) (G : Heap) (L : Ledger) : Config :=
   match (G.rootRest l).head? with
   | none => ⟨G.advanced,.seek,L.add (rowBook 0)⟩
   | some y => ⟨G.cursored ((y + 28).truncate 32),.stopped,L.add (rowBook 0)⟩
+
+private theorem rootNext_other_cursor_le (l : Layer) (H : Heap) (L : Ledger) {j : ℕ}
+    (other : j ≠ H.active) : frameCursorLe (H.frame j) ((rootNext l H L).H.frame j) := by
+  unfold rootNext
+  split <;>
+    simpa only [Heap.advanced, Heap.cursored, restate_frame, if_neg other]
+      using frame_cursor_le_refl (H.frame j)
+
+private theorem updated_frame_cursor_le (H : Heap) (frame : Frame) (j : ℕ)
+    (step : frame.step = H.top.step) (cursor : frame.cur = H.top.cur) :
+    frameCursorLe (H.frame j) ((Function.update H.frame H.active frame) j) := by
+  rw [Function.update_apply]
+  split_ifs with active
+  · subst j
+    change frameCursorLe H.top frame
+    exact .inr ⟨step.symm, by rw [cursor]⟩
+  · exact frame_cursor_le_refl _
 
 /-- A pair reply that a root child accepts: room in its bucket and no equal record. -/
 def Fresh (l : Layer) (H : Heap) (v : BitVec 256) : Prop :=
@@ -1064,6 +1137,103 @@ theorem head_step (B : Books l Inv) (offer : ∀ H t, RootHit l I H t → Offer 
     (c : Config) (s : MachineState) (r : RealS l I Offer Inv c s)
     (nd : c.phase ≠ .stopped) : HeadDet l I h Offer Inv c s :=
   FrameDet.head (step_frame B offer c s r nd)
+
+/-- Every realized step preserves or increases each nonroot frame's search position. -/
+theorem successor_nonroot_cursor_mono (c : Config) (real : Real l I Offer Inv c s)
+    {j : ℕ} (nonroot : 2 ≤ j) : frameCursorLe (c.H.frame j) ((succ l I h c).H.frame j) := by
+  rcases c with ⟨H, ph, L⟩
+  cases ph with
+  | seek =>
+    simp only [succ, seekNext]
+    split <;> exact frame_cursor_le_refl _
+  | stopped => exact frame_cursor_le_refl _
+  | tip =>
+    simp only [succ, Heap.tipped]
+    exact updated_frame_cursor_le H _ j rfl rfl
+  | matched li ri =>
+    simp only [succ, matchedNext]
+    split
+    · simp only [Heap.matched]
+      exact updated_frame_cursor_le H _ j rfl rfl
+    · split
+      · simp only [Heap.appended]
+        exact updated_frame_cursor_le H _ j rfl rfl
+      · exact frame_cursor_le_refl _
+  | row =>
+    obtain ⟨⟨here, _, seek, _⟩, _, shape⟩ := real
+    change Shape l H none at shape
+    have active := here.active
+    rw [succ_row]
+    by_cases deep : 2 ≤ H.active
+    · rw [if_pos deep]
+      have one : H.active ≠ 1 := by omega
+      have notFull : ¬ capacity l H.active ≤ H.top.recs.length := by
+        intro full
+        unfold seekCase at seek
+        rw [if_neg one, if_pos full] at seek
+        cases seek
+      have join : H.active < count l / 2 := by
+        by_contra outside
+        unfold seekCase at seek
+        rw [if_neg one, if_neg notFull, if_pos (by omega : count l / 2 ≤ H.active)] at seek
+        cases seek
+      have partner : H.other < count l := by unfold Heap.other; omega
+      have partnerDeep : 2 ≤ H.other := by unfold Heap.other; omega
+      have partners : (H.frame H.other).recs.length = H.rowEnd :=
+        shape.partner H.active active.1 join
+      have room : H.rowEnd ≤ capacity l H.other := by
+        rw [← partners]
+        exact here.real.room H.other partnerDeep partner
+      obtain ⟨c, _, inside, saved⟩ := shape.cursor H.active deep join (row_cur seek)
+      have cap : c ≤ capacity l H.other := inside.trans room
+      have cur := curIdx_eq (l := l) partner cap saved
+      exact rowNext_frame_cursor_le l H (H.curIdx l) L j partner room
+        (.inr (by rw [cur]; exact saved))
+    · rw [if_neg deep]
+      exact rootNext_other_cursor_le l H L (by omega)
+  | resume opened =>
+    obtain ⟨atResume, _, shape⟩ := real
+    change AtResume l I H s opened at atResume
+    change Shape l H (some opened) at shape
+    rw [succ_resume]
+    have active := atResume.active
+    by_cases deep : 4 ≤ H.active
+    · rw [if_pos deep]
+      obtain ⟨u, _, _, row⟩ := resume_row_frame atResume shape deep
+      have saved : H.popped.top.cur = 0 := shape.resume_facts.2.2.1
+      have room := row.partners.trans (row.here.real.room _ row.other_two row.other_lt)
+      exact rowNext_frame_cursor_le l H.popped 0 L j row.other_lt room (.inl saved)
+    · rw [if_neg deep]
+      have root : H.popped.active = 1 := by unfold Heap.popped; omega
+      exact rootNext_other_cursor_le l H.popped L (by omega)
+
+/-- The nonroot frame order is nondecreasing along every realized finite search prefix. -/
+theorem orbit_nonroot_cursor_mono (B : Books l Inv)
+    (offer : ∀ H t, RootHit l I H t → Offer H t)
+    (c : Config) (n : ℕ) (real : RealS l I Offer Inv c s) {j : ℕ} (nonroot : 2 ≤ j) :
+    frameCursorLe (c.H.frame j) (((succ l I h)^[n] c).H.frame j) := by
+  induction n generalizing c s with
+  | zero => exact frame_cursor_le_refl _
+  | succ n ih =>
+    have nextReal : ∃ t, RealS l I Offer Inv (succ l I h c) t := by
+      by_cases done : c.phase = .stopped
+      · refine ⟨s, ?_⟩
+        have step : succ l I h c = c := by
+          rcases c with ⟨H, ph, L⟩
+          change ph = .stopped at done
+          subst ph
+          rfl
+        rw [step]
+        exact real
+      · obtain ⟨_, t, _, next, _, _, _, _⟩ := head_step (h := h) B offer c s real done
+        exact ⟨t, next⟩
+    obtain ⟨t, next⟩ := nextReal
+    rw [Function.iterate_succ_apply]
+    exact frame_cursor_le_trans (successor_nonroot_cursor_mono (h := h) c real.1 nonroot)
+      (ih (c := succ l I h c) (s := t) next)
+
+#print axioms successor_nonroot_cursor_mono
+#print axioms orbit_nonroot_cursor_mono
 
 theorem det_seek_step (at0 : AtSeek l I H s) (inv : Inv H L) (sh : Shape l H none)
     (B : Books l Inv) :
