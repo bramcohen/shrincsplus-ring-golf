@@ -9,10 +9,11 @@ set_option maxHeartbeats 6400000
 set_option maxRecDepth 26000
 set_option exponentiation.threshold 65536
 
-private def sieveQ_16 : List (List (List ℕ)) := sieveCache 16
+private noncomputable def sieveQ_16 : List (List (List ℕ)) := sieveCacheFast 16
+private def coverQ_16 : List ℕ := coverCache 16
 
 private theorem pair_cached_0_16 :
-    0xa6e159fc7ed3b6a103a00b85972f35a44eb7e47e660aeab03f6612cfebd0c8a4501f89d9a7 * pairYList (fastJointKernelCached sieveQ_16) 0 16 ≤
+    0xa6e159fc7ed3b6a103a00b85972f35a44eb7e47e660aeab03f6612cfebd0c8a4501f89d9a7 * pairYList (fastJointKernelCached sieveQ_16 coverQ_16) 0 16 ≤
     cs75 0 16 * (0x923f47dfc80000000000000000000000000000 * ((16 * 2 ^ (0 : Fin 3).val) ^ 16 * 2 ^ 200)) := by
   decide +kernel
 
@@ -31,7 +32,7 @@ theorem pair_0_16 :
     (by decide) weight_0_16 pair_nat_0_16
 
 private theorem pair_cached_1_16 :
-    0x1b91db54b0e85a2770cd21af6ccd1a205f8919b7f7dda26c2eab68607a9543d685bf2fd8cb * pairYList (fastJointKernelCached sieveQ_16) 1 16 ≤
+    0x1b91db54b0e85a2770cd21af6ccd1a205f8919b7f7dda26c2eab68607a9543d685bf2fd8cb * pairYList (fastJointKernelCached sieveQ_16 coverQ_16) 1 16 ≤
     cs75 1 16 * (0x248fd1f7f20000000000000000000000000000 * ((16 * 2 ^ (1 : Fin 3).val) ^ 16 * 2 ^ 200)) := by
   decide +kernel
 
@@ -50,7 +51,7 @@ theorem pair_1_16 :
     (by decide) weight_1_16 pair_nat_1_16
 
 private theorem pair_cached_2_16 :
-    0x70e21c9564be5467d7198ca11275eaee590a2616a6474cfe77b780c18f521c7321e0f7d51 * pairYList (fastJointKernelCached sieveQ_16) 2 16 ≤
+    0x70e21c9564be5467d7198ca11275eaee590a2616a6474cfe77b780c18f521c7321e0f7d51 * pairYList (fastJointKernelCached sieveQ_16 coverQ_16) 2 16 ≤
     cs75 2 16 * (0x1247e8fbf900000000000000000000000000000 * ((16 * 2 ^ (2 : Fin 3).val) ^ 16 * 2 ^ 200)) := by
   decide +kernel
 
