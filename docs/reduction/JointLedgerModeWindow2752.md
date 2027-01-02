@@ -312,3 +312,11 @@ finite core cover lemma, followed by the already required tail cover.
 The estimate is in proof obligations, not a build-time or source-size
 measurement. The exact list identities in `crossOccurrences` are existing
 Lean theorems; this argument does not change their statements.
+
+The per-row `coreExactPiece` has now been written in `PiecePay`. It
+rewrites by `coreFee`, applies the existing gate lemma, then uses
+reflexive inequalities for the two split components and their sum.
+Measured with `python3 tools/build.py --source-size` in the working tree:
+`PiecePay` has 14/1,000 entries and 56,899/33,554,432 bytes. This is a
+static source measurement. The Lean proof and axiom report still need a
+shared VM check, and the finite core cover remains open.
