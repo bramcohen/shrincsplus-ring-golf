@@ -1,4 +1,5 @@
-import Uniform2752LargeFirstReadEdgeArrays
+import Uniform2752LargeFirstReadEdgeInterior
+import Uniform2752InteriorBandSmallColumn
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.FirstCover.Tariff
 open Finset SweepMatrix Contacts Paths Cases Refresh Retained.Prefix

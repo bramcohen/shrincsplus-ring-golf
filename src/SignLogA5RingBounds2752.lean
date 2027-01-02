@@ -1,6 +1,7 @@
 import SignLogRingCoverage2752
 import SignLogOwnerIsolated2752
-import SignRingEarlier
+import SignHeadEarlier
+import SignRingSeekFields
 
 /-! Exclude the first unary serial at a sibling write.
 See SignLogA5RingBounds2752.md. -/

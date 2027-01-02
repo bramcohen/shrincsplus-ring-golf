@@ -9,7 +9,7 @@ import Uniform2752FinalPProductCell24_16StepE1
 import Uniform2752FinalPProductCell24_16StepE
 import Uniform2752FinalPProductCell24_16StepF
 import Uniform2752FinalPProductGBankQ24Guard
-import Uniform2752FinalPProductEBank
+import Uniform2752FinalPProductEBankDefs
 
 /-!
 Statement and proofs; built by the lead before landing.

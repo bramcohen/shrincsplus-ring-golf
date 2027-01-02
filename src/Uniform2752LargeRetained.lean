@@ -1,5 +1,5 @@
 import Uniform2752LargeDirect
-import Uniform2752MarkedCaps
+import Uniform2752MarkedPartition
 
 /-!
 # H1 from estimates on retained physical draws

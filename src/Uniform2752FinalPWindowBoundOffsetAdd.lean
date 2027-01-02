@@ -1,4 +1,6 @@
-import Uniform2752FinalPWindowBoundOffset
+import Uniform2752FinalPWindow
+import Uniform2752FinalPJoinedOffset
+import Uniform2752FinalPFundedOffset
 import Uniform2752FinalPJoinedOffsetAdd
 
 /-! Statement and proofs; built by the lead before landing.

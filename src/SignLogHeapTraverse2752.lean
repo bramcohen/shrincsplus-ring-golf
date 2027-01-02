@@ -1,6 +1,7 @@
 import SignLogHeapRank2752
 import SignLogHeapRuleChildMiss2752
-import SignLogHeapRootMatchCost2752
+import SignLogHeapRootAllowance2752
+import SignLogHeapBudget2752
 import SignLogHeapRuleChildRun2752
 import SignLogHeapShape2752
 

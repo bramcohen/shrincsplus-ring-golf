@@ -1,4 +1,5 @@
-import Uniform2752LargeFirstReadHeadDirect
+import Uniform2752LargeFirstReadHeadDiscount
+import Uniform2752LargeFirstReadJointMenu
 
 namespace Short2755.Primary.RootGame.Alias29.Reentry.LargePort.Donor
 open Finset

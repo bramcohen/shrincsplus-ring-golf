@@ -1,6 +1,7 @@
 import Uniform2752InteriorParamBlock
 import Uniform2752InteriorParamFields
-import Uniform2752InteriorParamMargin
+import Uniform2752InteriorParamSweep
+import Uniform2752InteriorHistoryCertificate
 
 /-! Extract block counts and spill ceilings on the original event. -/
 namespace Short2755.Primary.RootGame.Alias29.Reentry.InteriorFold.Joint.History.Sites
