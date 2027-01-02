@@ -66,8 +66,11 @@ theorem check_iff_pick (pair : Node × Node)
       ∃ u, (if t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩ then some s else none) =
         some u ∧ u ∈ m.allowed
     by_cases ht : t = TopTokens.mark pair ⟨s,q,z,r,k,j⟩
-    · simp only [ht, and_true, if_pos, Option.some.injEq]
-      exact ⟨fun hs => ⟨s,rfl,hs⟩, fun ⟨_,e,hu⟩ => e.symm ▸ hu⟩
+    · rw [if_pos ht]
+      constructor
+      · exact fun h' => ⟨s,rfl,h'.1⟩
+      · rintro ⟨u,e,hu⟩
+        exact ⟨(Option.some.inj e).symm ▸ hu,ht⟩
     · simp [ht]
   · have hb : ¬ _root_.Alias29.U2754.DigestP.good point2752
         (_root_.Alias29.U2754.DigestP.limbs w.toFin) :=
