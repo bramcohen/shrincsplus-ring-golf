@@ -309,6 +309,12 @@ installed quarter and middle decoders are disjoint by
 on that hit. Summing over steps on the aligned installed
 grid bounds `drawMids` by the opportunity count. The
 factor `readerGamma` still comes from a population law.
+A deep hit likewise supplies a missing location, hence
+the classifier's deep, guard, or low opportunity. A quarter
+hit supplies its first missing zero and the quarter packet
+shape, which takes the `.deep` rate. The two hits therefore
+give request coverage for the `HitDQ` branch before the
+projected-word law is applied.
 
 The mark still uses the visible key
 `(tag, snapVisibleKey view)`. `Desk.bid` receives the stripped,
