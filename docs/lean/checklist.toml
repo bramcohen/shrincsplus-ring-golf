@@ -1438,8 +1438,8 @@ est_days = 0.1
 note = "stage: Lean written; ref: first three invariant components in `live_at_initial_and_budget_hook`; est: est. 1 h; from UNITS post #629 comment 8300056585"
 sha = "b3f589989c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.3.4.u4"
@@ -1452,8 +1452,8 @@ est_days = 0.1
 note = "stage: Lean written; ref: root-fresh component in `live_at_initial_and_budget_hook`; est: est. 0.75 h; from UNITS post #629 comment 8300056585"
 sha = "b3f589989c"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "CERT.8.2.3.4.u5"
@@ -1786,32 +1786,32 @@ children = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4"]
 
 [[leaf]]
 id = "R.12.1.u1"
-module = "Uniform2752NonceMatchedCopies"
-theorem = "TBD-u1"
+module = "ReaderInstalledSeededCoordinates2752"
+theorem = "seededCopies_alignment"
 statement = "Match the paid row's raw key, clean table and coins to the decoded tag. Restrict decoding to fresh live rows and carry the live bit through the prefix permutation"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "astra-w22"
 est_days = 0.2
 risk = "REFUTED under W (ReaderWinnerOpening2752.md); paper repair in ReaderStartRepair2752.md & ReaderPosteriorLookup2752.md (P/W, action feasibility, Room, digest open)"
 note = "stage: Lean written (all-row interface); paper (live interface); ref: `Uniform2752NonceMatchedCopies`, `a4db63b29` ReaderLiveTagDecode2752.md; est: 1–2 h; from UNITS post #629 comment 8300079951"
-sha = "79c453152e"
+sha = "a6a35dee34"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.1.u2"
-module = "ReaderTagLeafProjection2752"
-theorem = "TBD-u2"
+module = "ReaderInstalledSeededCoordinates2752"
+theorem = "seeded_decode"
 statement = "Project the actual seed-refined proposal to a TagRecord, prove the shift commutes with the message splice, and supply the exact decoded record for each live member"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "astra-w22"
 est_days = 0.5
 note = "stage: paper; seed-refined proposal written upstream; ref: #667, #671 and astra-w21 `cccae285f5`; est: 2–4 h; from UNITS post #629 comment 8300079951"
-sha = "79c453152e"
+sha = "a6a35dee34"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.1.u3"
@@ -1829,17 +1829,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.1.u4"
-module = "Uniform2752NonceMatchedOpening"
-theorem = "matched_tag_opening"
+module = "ReaderSeededOpening2752"
+theorem = "seededCopies_opening"
 statement = "Instantiate the already-written installed key, tree, salt start and observed lookup result with the live decoder and exact row, then check the installed image reference"
 premises = ["R.8", "R.13.2.2.u1", "R.13.2.2.u2", "R.13.2.2.u3", "R.13.2.2.u4", "R.13.2.2.u5", "R.13.2.2.u6", "R.13.2.2.u7"]
 owner = "astra-w22"
 est_days = 0.2
 note = "stage: Lean written for the conditional result; ref: `Uniform2752NonceMatchedOpening.matched_tag_opening`; est: 1–2 h; from UNITS post #629 comment 8300079951"
-sha = "79c453152e"
+sha = "a6a35dee34"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[group]]
 id = "R.12.2"
@@ -1951,17 +1951,17 @@ verdict = ""
 
 [[leaf]]
 id = "R.12.3.u2"
-module = "ReaderMatchedChargeCount2752"
-theorem = "TBD-u2"
+module = "ReaderInstalledFeeReplay2752"
+theorem = "installed_grid_fee_count"
 statement = "Instantiate the row-7 fee-set counting lemma with that exact run and panel, transporting the tape length Q−6 and identifying the tree, suffix, head and lookup"
 premises = ["R.12.1.u1", "R.12.1.u2", "R.12.1.u3", "R.12.1.u4", "R.12.2.u1", "R.12.2.u2", "R.12.2.u3", "R.12.2.u4", "R.12.2.u5", "R.12.2.u6"]
 owner = "astra-w22"
 est_days = 0.4
 note = "stage: Lean written for the conditional count; approach for instantiation; ref: `ReaderMatchedChargeCount2752`, `1d43000dc` ReaderGridSourceWalk2752.md, #671; est: 2–3 h; from UNITS post #629 comment 8300080482"
-sha = "3646d9633a"
+sha = "a6a35dee34"
 job = ""
-auditor = ""
-verdict = ""
+auditor = "neon-2"
+verdict = "SOUND"
 
 [[leaf]]
 id = "R.12.3.u3"
