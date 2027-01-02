@@ -7,9 +7,6 @@ namespace Alias29.U2752.HT3.Before
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-open TopBatch (Items read w small survivors read_congr)
-open TopCombine (loc)
-set_option autoImplicit false
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1250000
 

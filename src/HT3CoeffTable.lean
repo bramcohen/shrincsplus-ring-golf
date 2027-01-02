@@ -4,13 +4,12 @@ import HT3Marks2752
 the final quotient remaining in the division buffer. -/
 
 namespace Alias29.U2752.Signer.HT3Coeff
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64 OracleComp
+open ShrincsGolf RiscvZkvm.Rv64 OracleComp
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open Alias29.Images.FieldTree
 open LeafMark
 open LeafAll (digits limbs prologue)
-set_option autoImplicit false
 set_option maxRecDepth 10000
 set_option maxHeartbeats 1400000
 

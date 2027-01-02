@@ -14,7 +14,6 @@ open ShrincsGolfCandidate.S2795.Scheme (hQuery)
 open Uniform2752.JoinLabel
 open TopCombine (loc)
 open TopHash
-set_option autoImplicit false
 set_option maxRecDepth 7500
 set_option maxHeartbeats 1000000
 

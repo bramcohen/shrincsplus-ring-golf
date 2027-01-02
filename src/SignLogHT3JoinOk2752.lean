@@ -10,10 +10,9 @@ The join facts the second pass needs from the first-pass exit
 * `Inv.joinsOk` : the first-pass invariant gives it at a seek point and at a resume below the root.
 * `JoinsOk.root` (changing the root's cursor) and `JoinsOk.mono` (counts that only grow) keep it.
 -/
-set_option autoImplicit false
 
 namespace Alias29.U2752.SignerLog.HT3Walk
-open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
+open RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 

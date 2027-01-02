@@ -6,7 +6,6 @@ namespace Alias29.U2752.HT3.Frames
 open ShrincsGolf ShrincsGolf.Riscv RiscvZkvm.Rv64
 open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
-set_option autoImplicit false
 set_option maxRecDepth 5500
 set_option maxHeartbeats 850000
 

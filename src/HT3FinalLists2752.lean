@@ -10,7 +10,6 @@ open ShrincsGolfCandidate.M167_2832.Machine.Rv
 open ShrincsGolfCandidate.S2795.Machine.Base
 open TopBatch (Items read w small survivors)
 open Loop (Layout)
-set_option autoImplicit false
 set_option maxRecDepth 6500
 set_option maxHeartbeats 1250000
 

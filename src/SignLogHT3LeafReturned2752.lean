@@ -12,7 +12,6 @@ open Signer.Scan (Chosen)
 open Signer.TopTokens (mark)
 open SignerLog (image sub matched_blocks top_call_code code_length)
 open SignerLog.Log (LOG)
-set_option autoImplicit false
 set_option maxRecDepth 9000
 set_option maxHeartbeats 900000
 
