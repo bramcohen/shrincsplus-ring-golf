@@ -42,3 +42,44 @@ For each run apply the adjacent-open and name passes described
 in SizeNames2752. Check the three resulting trees separately with
 the pinned venue checker. Full elaboration and the comparator
 remain separate obligations.
+
+## Measured results
+
+All figures below are UTF-8 bytes. R4 through R1 are reported by
+the packer. The adjacent-open row comes from pack_adjacent_opens.py.
+The other venue rows use the pinned check_submission.py.
+
+| Stage | v4 | v5 including RS-16 |
+|---|---:|---:|
+| R4 | 59,568,499 | 59,442,634 |
+| R3 | 59,000,797 | 58,586,073 |
+| R1 | 51,014,621 | 50,616,871 |
+| R2 venue | 48,460,718 | 48,069,666 |
+| After adjacent opens | 48,396,153 | 48,011,251 |
+| After additional names | 47,982,646 | 47,630,721 |
+| After escaping comment markers | 47,985,214 | 47,633,289 |
+| Over 33,554,432 B | 14,430,782 | 14,078,857 |
+
+Before escaping, both checkers reported ten unclosed block comments
+in addition to size. The raw scanner interprets comment markers in
+strings. The source changes at ad49831ea5, 3322c5540a and ef9054dce4
+contain literal block openings. This input excludes RS-19.
+Run the same size_combined_2752.py with `--escape OLD NEW` on the
+venue directory after the name pass. This optional mode handles the
+plain ASCII data strings found here. It encodes slashes next to hyphens
+and hyphens followed by another hyphen as Lean hexadecimal escapes,
+checking that reversing the substitutions recovers the entire string.
+It is a staging experiment for these pins, not a general Lean lexer.
+In both runs 503 strings in 31 files grew by 2,568 B in total.
+The checker then reported only size, with 664 and 655 entries.
+
+The final v5 result saves 6,460,383 B against the local original
+54,093,672 B. No earlier isolated savings should be added again.
+The measured matched v4 to v5 difference in final size is 351,925 B.
+Within each run the 827-byte root statement matched byte for byte
+across R2, the two passes together and the escaped result.
+Its SHA-256 prefix is a27247c1cc04 on v4 and 22240396a947 on v5.
+The different R1 name maps preclude comparing statement text across
+versions. Solution.lean and claim.json matched within each run.
+These are source measurements only. Neither package meets the size
+limit. Full elaboration and comparator checks are open.

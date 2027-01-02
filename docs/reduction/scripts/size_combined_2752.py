@@ -1,5 +1,8 @@
 """Rebuild the RT-14 tree without replacing the working tree or index."""
+from collections import Counter
 import os
+import re
+import sys
 from pathlib import Path
 import subprocess
 import tempfile
@@ -19,6 +22,40 @@ fa76a6e26b7d657aceedc67aeb2d9429e30c44dc
 """.split()
 BIN = "src/Uniform2752InteriorBandSieveBinsData5"
 EXPECTED = "d51bc9e062e5247b0eddd42c40a648f7b418961f"
+
+
+def escape_literals(source, target):
+    """Screen the emitted ASCII data strings for the pinned raw comment scanner."""
+    literal = re.compile(r'"(?:[^"\\\n]|\\.)*"')
+    counts = Counter()
+
+    def clean(match):
+        s = match[0]
+        if not any(marker in s for marker in ("/-", "-/", "--")):
+            return s
+        if "\\" in s or not s.isascii():
+            raise ValueError("Expected unescaped ASCII data")
+        out = re.sub(r"/(?=-)|(?<=-)/|-(?=-)", lambda m: "\\x%02x" % ord(m[0]), s)
+        assert out.replace("\\x2f", "/").replace("\\x2d", "-") == s
+        assert not any(marker in out for marker in ("/-", "-/", "--"))
+        counts["strings"] += 1
+        counts["added"] += len(out) - len(s)
+        return out
+
+    if not (source / "claim.json").is_file() or source.resolve() in target.resolve().parents:
+        raise ValueError("Use a venue tree and a separate absent destination")
+    target.mkdir()
+    for path in sorted(source.rglob("*")):
+        dest = target / path.relative_to(source)
+        if path.is_dir():
+            dest.mkdir()
+            continue
+        a = path.read_bytes()
+        b = literal.sub(clean, a.decode()).encode() if path.suffix == ".lean" else a
+        if b != a:
+            counts["files"] += 1
+        dest.write_bytes(b)
+    print(counts)
 
 
 def run(index):
@@ -67,5 +104,8 @@ def run(index):
 if __name__ == "__main__":
     if not __debug__:
         raise RuntimeError("Run with assertions enabled")
+    if len(sys.argv) == 4 and sys.argv[1] == "--escape":
+        escape_literals(Path(sys.argv[2]), Path(sys.argv[3]))
+        sys.exit(0)
     with tempfile.TemporaryDirectory() as scratch:
         run(Path(scratch).resolve() / "index")
