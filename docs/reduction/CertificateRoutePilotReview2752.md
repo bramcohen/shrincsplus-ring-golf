@@ -53,6 +53,7 @@ or tick cuts. Check whether any decoder tables, source checks or
 ledger equalities still retain those files after the new endpoint
 is wired. The larger raw scenario in `CertificateSizeRoutes2752`
 needs this retained-source census before it can count toward the plan.
+[S2 attribution](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8295043278)
 
 ## RP-2 late recurrence
 
@@ -76,6 +77,8 @@ load with the same table support and budget. The reported
 exclusive post-RS-08 direct cut is 1,967,958 raw B. Shared bank
 tables used by Low receive zero separate credit, and any LateWeighted
 extension has to show its own exclusive packed reduction.
+[q=28 tick comparison](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8295850995),
+[shaped-slot and raw-cut estimates](https://github.com/bramcohen/shrincsplus-ring-golf/issues/629#issuecomment-8295819959)
 
 ## RP-1 stopped-chain manifest
 
@@ -128,7 +131,7 @@ support restriction. Measure maximum live factor width, peak
 table cells and arithmetic operations, and retreat if eliminating
 the first coordinate densifies the factor beyond the old term.
 
-At the screened bundle tip the named `Uniform2752FinalPProduct*`
+At bundle `cf64fc520` the named `Uniform2752FinalPProduct*`
 source family contains 793 files and 5,646,188 raw B. The S2
 namespace bucket for `Jw` alone was 266,270 B on a different root.
 The raw total includes files outside that bucket. Price this
